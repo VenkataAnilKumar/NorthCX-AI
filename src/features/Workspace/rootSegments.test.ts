@@ -1,11 +1,7 @@
 import type { RouteObject } from 'react-router';
 import { describe, expect, it } from 'vitest';
 
-import { desktopRoutes as webRoutes } from '@/spa/router/desktopRouter.config';
-import {
-  desktopRoutes as electronRoutes,
-  mainAreaMetaRoutes as electronMainAreaRoutes,
-} from '@/spa/router/desktopRouter.config.desktop';
+import { desktopRoutes } from '@/spa/router/desktopRouter.config';
 import { mobileRoutes } from '@/spa/router/mobileRouter.config';
 
 import {
@@ -14,7 +10,6 @@ import {
   RESERVED_ROOT_SEGMENTS,
   WORKSPACE_MIRRORED_ROOT_SEGMENTS,
 } from './rootSegments';
-import { isWorkspaceSlugCandidatePath } from './useWorkspaceUrlSync';
 
 const NON_LITERAL = new Set([':workspaceSlug', '*']);
 
@@ -40,7 +35,7 @@ const findWorkspaceRoutes = (routes: RouteObject[] = []): RouteObject[] =>
     return path ? [] : findWorkspaceRoutes(route.children);
   });
 
-const routeTables = [webRoutes, electronRoutes, electronMainAreaRoutes, mobileRoutes];
+const routeTables = [desktopRoutes, mobileRoutes];
 
 const rootSegments = new Set(routeTables.flatMap((routes) => [...collectRootSegments(routes)]));
 const mirroredSegments = new Set(
@@ -68,22 +63,5 @@ describe('root route segments', () => {
     expect(parseRootSegment('/goal/g1?x=1')).toBe('goal');
     expect(parseRootSegment('/airi')).toBe('airi');
     expect(parseRootSegment('/')).toBeNull();
-  });
-});
-
-describe('isWorkspaceSlugCandidatePath', () => {
-  it.each([
-    '/goal/goal_MkfdMJaxDdRp',
-    '/agent/agt_1/goal/goal_1',
-    '/task/task_1',
-    '/project/proj_1',
-    '/acceptance/acc_1',
-    '/dashboard',
-  ])('treats %s as personal, not as a workspace slug', (path) => {
-    expect(isWorkspaceSlugCandidatePath(path)).toBe(false);
-  });
-
-  it('treats an unknown root as a slug candidate', () => {
-    expect(isWorkspaceSlugCandidatePath('/r1018-team/goal/goal_1')).toBe(true);
   });
 });

@@ -8,7 +8,6 @@ import {
 } from './ExecutionRuntime';
 import { SkillsExecutor } from './executor';
 import { SkillsManifest } from './manifest';
-import { SkillsManifest as DesktopSkillsManifest } from './manifest.desktop';
 import { resolveSkillsManifest } from './resolveManifest';
 import { resolveSkillsRestrictedManifest } from './resolveRestrictedManifest';
 import {
@@ -33,7 +32,6 @@ describe('skills tool identifier', () => {
     expect(SkillsIdentifier).toBe('builtin-skills');
     expect(LegacySkillsIdentifier).toBe('northcx-skills');
     expect(SkillsManifest.identifier).toBe(SkillsIdentifier);
-    expect(DesktopSkillsManifest.identifier).toBe(SkillsIdentifier);
   });
 
   it('matches both ids and normalizes only the legacy one', () => {
@@ -46,11 +44,9 @@ describe('skills tool identifier', () => {
 });
 
 describe('skill authoring APIs', () => {
-  it('are offered by the web and desktop manifests of a normal run', () => {
+  it('are offered by the manifest of a normal run', () => {
     expect(offersAuthoring(SkillsManifest)).toEqual(authoringApis);
-    expect(offersAuthoring(DesktopSkillsManifest)).toEqual(authoringApis);
     expect(SkillsManifest.systemRole).toContain('<skill_authoring>');
-    expect(DesktopSkillsManifest.systemRole).toContain('<skill_authoring>');
   });
 
   it.each([
@@ -256,7 +252,6 @@ describe('skill self-update hook', () => {
   it('carries the hook and the ledger path into the authoring prompt', () => {
     expect(SkillsManifest.systemRole).toContain('<self_update_hook>');
     expect(SkillsManifest.systemRole).toContain(LEARNING_LOG_PATH);
-    expect(DesktopSkillsManifest.systemRole).toContain('<self_update_hook>');
   });
 });
 

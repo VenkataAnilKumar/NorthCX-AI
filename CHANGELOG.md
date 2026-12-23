@@ -33,6 +33,8 @@ What changed in NorthCX Workspace, newest first. For what came before, see "Base
 
 ### Removed
 
-- The desktop app and the command-line tool.
+- The desktop app and the command-line tool, with the screens, packages and tests only they used.
+- About 430 source files and 30 libraries that nothing used.
+- One-off scripts that moved data from much older versions: sign-in from Clerk or NextAuth, project environments, knowledge visibility, saved reasoning settings and leftover files.
 - Links, sign-ups and usage reports to outside services that NorthCX does not run, and the check for updates.
 - Sign-in from the original project's phone app and browser extension.

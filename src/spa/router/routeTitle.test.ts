@@ -1,13 +1,9 @@
 import { isValidElement } from 'react';
 import type { RouteObject } from 'react-router';
-import { Navigate } from 'react-router';
+import { matchRoutes, Navigate } from 'react-router';
 import { describe, expect, it } from 'vitest';
 
-import { matchRouteMeta } from '@/features/Electron/titlebar/TabBar/resolveRouteMeta';
-
 import { mainAreaMetaRoutes } from './desktopRouter.config';
-// vitest skips the platformResolve plugin, so the Electron adapter is imported by path.
-import { mainAreaMetaRoutes as electronMainAreaMetaRoutes } from './desktopRouter.config.desktop';
 import { mobileRoutes } from './mobileRouter.config';
 import { getRouteMetaFromHandle, type RouteMeta } from './routeMeta';
 
@@ -60,13 +56,15 @@ const UNTITLED_ALLOWED = [
 const unexpectedUntitled = (routes: RouteObject[]) =>
   collectUntitledLeaves(routes).filter((path) => !UNTITLED_ALLOWED.some((re) => re.test(path)));
 
+/** Meta of the deepest matched route that declares one, as `RouteMetaBridge` resolves it. */
+const metaOf = (routes: RouteObject[], url: string) =>
+  matchRoutes(routes, url)
+    ?.map(({ route }) => getRouteMetaFromHandle(route.handle))
+    .findLast(Boolean);
+
 describe('route document titles', () => {
   it('gives every desktop page a title', () => {
     expect(unexpectedUntitled(mainAreaMetaRoutes)).toEqual([]);
-  });
-
-  it('gives every Electron tab page a title', () => {
-    expect(unexpectedUntitled(electronMainAreaMetaRoutes)).toEqual([]);
   });
 
   it('gives every mobile page a title', () => {
@@ -99,10 +97,10 @@ describe('route document titles', () => {
   ];
 
   it.each(entityUrls)('resolves %s to a dynamic title on desktop', (url) => {
-    expect(matchRouteMeta(mainAreaMetaRoutes, url).meta?.DynamicMeta).toBeDefined();
+    expect(metaOf(mainAreaMetaRoutes, url)?.DynamicMeta).toBeDefined();
   });
 
   it.each(entityUrls)('resolves %s to a dynamic title on mobile', (url) => {
-    expect(matchRouteMeta(mobileRoutes, url).meta?.DynamicMeta).toBeDefined();
+    expect(metaOf(mobileRoutes, url)?.DynamicMeta).toBeDefined();
   });
 });

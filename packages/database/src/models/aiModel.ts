@@ -23,11 +23,10 @@ import type { NorthCXDatabase } from '../type';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 
 /**
- * Read-time counterpart of scripts/migrateReasoningEffort: a row the script has
- * not reached (e.g. a self-hosted upgrade) still declares its effort as a legacy
+ * A row saved by an older version still declares its effort as a legacy
  * `settings.extendParams` key, which the app no longer reads, so the composer
  * hid the control and the runtime sent no effort. Reads move it to
- * `settings.reasoningEffort` the same way the script and the write path do.
+ * `settings.reasoningEffort` the same way the write path does.
  */
 const withCurrentEffortSettings = <T extends { id: string; settings?: unknown }>(
   providerId: string,

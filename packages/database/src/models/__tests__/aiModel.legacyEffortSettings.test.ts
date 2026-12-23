@@ -17,8 +17,8 @@ const PROVIDER = 'my-openai-compatible';
 const MODEL = 'deepseek-v4.1-flash';
 
 // The custom-model form before `settings.reasoningEffort` stored the effort as an
-// extend param; a self-hosted server that has not run scripts/migrateReasoningEffort
-// still holds rows like this one. The current `AiModelSettings` type no longer
+// extend param; an
+// upgraded server still holds rows like this one. The current `AiModelSettings` type no longer
 // admits legacy keys, hence the cast for these stored-by-the-old-version values.
 const legacySettings = (extendParams: string[]) => ({ extendParams }) as unknown as AiModelSettings;
 

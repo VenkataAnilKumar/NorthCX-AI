@@ -1,6 +1,5 @@
 import { confirmModal, toast } from '@lobehub/ui';
 
-import { isDesktop } from '@/const/version';
 import { getUserStoreState } from '@/store/user';
 
 export const triggerResetOnboarding = () => {
@@ -18,16 +17,8 @@ export const triggerResetOnboarding = () => {
         return;
       }
 
-      if (isDesktop) {
-        toast.success({ title: 'User onboarding reset' });
-      } else {
-        window.location.href = '/onboarding';
-      }
+      window.location.href = '/onboarding';
     },
     title: 'Reset user onboarding?',
   });
-};
-
-export const triggerOpenDevtools = () => {
-  void import('@/services/electron/devtools').then((m) => m.electronDevtoolsService.openDevtools());
 };

@@ -10,9 +10,7 @@ import { Outlet } from 'react-router';
 
 import WorkspaceContextSlot from '@/business/client/WorkspaceContextSlot';
 import RouteSegmentSkeleton from '@/components/Skeleton/RouteSegment';
-import { isDesktop } from '@/const/version';
 import DesktopLayoutContainer from '@/features/DesktopLayoutContainer';
-import AuthRequiredModal from '@/features/Electron/AuthRequiredModal';
 import HotkeyHelperPanel from '@/features/HotkeyHelperPanel';
 import NavPanelShell from '@/features/NavPanel/Shell';
 import { DndContextWrapper } from '@/features/ResourceManager/DndContextWrapper';
@@ -25,23 +23,17 @@ import AppShellSkeleton from '@/spa/BootShell/AppShellSkeleton';
 import DesktopHome from '../home';
 import DesktopHomeLayout from '../home/_layout';
 import ClientLlmWaitResume from './ClientLlmWaitResume';
-import DesktopAutoOidcOnFirstOpen from './DesktopAutoOidcOnFirstOpen';
 import GatewayMuxWarmup from './GatewayMuxWarmup';
 import RegisterHotkeys from './RegisterHotkeys';
 import { styles } from './style';
 
 const GlobalApprovalNotification = dynamic(() => import('@/features/GlobalApprovalNotification'));
 
-// The Electron shell (title bar, tab bridges, overlays, zoom HUD) lives in
-// index.desktop.tsx; only the auth recovery pair stays here so a desktop build
-// that falls back to this layout can still re-login.
 const Layout: FC = () => {
   const { isPWA } = usePlatform();
 
   return (
     <HotkeysProvider initiallyActiveScopes={[HotkeyScopeEnum.Global]}>
-      {isDesktop && <DesktopAutoOidcOnFirstOpen />}
-      {isDesktop && <AuthRequiredModal />}
       <WorkspaceContextSlot fallback={<AppShellSkeleton />}>
         <RouteMetaBridge />
         <DndContextWrapper>

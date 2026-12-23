@@ -170,7 +170,6 @@ This generates:
 And updates:
 
 - `packages/database/migrations/meta/_journal.json`
-- `docs/development/database-schema.dbml`
 
 It then prunes `meta/*_snapshot.json` down to the newest 10 (`scripts/pruneMigrationSnapshots`). drizzle-kit only diffs against the latest snapshot and `migrate` reads only the journal and SQL, so commit the deletions with the migration.
 

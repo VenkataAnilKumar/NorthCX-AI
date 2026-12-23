@@ -262,9 +262,8 @@ const CATEGORY_RULES: Record<OrphanCategory, CategoryRule> = {
 };
 
 /**
- * Finds and deletes `files` rows the storage leaks of #23571 orphaned, for a
- * one-off hand-run cleanup (`scripts/cleanupOrphanedStorage`). It reads across
- * every owner, then deletes each owner's rows through {@link FileDeletionRepository}
+ * Finds and deletes `files` rows the storage leaks of #23571 orphaned.
+ * It reads across every owner, then deletes each owner's rows through {@link FileDeletionRepository}
  * under a row lock, re-checking every reference, so the deletion and its
  * `global_files` dedupe are exactly the ones `FileModel.deleteMany` performs.
  *

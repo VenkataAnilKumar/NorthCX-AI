@@ -1,13 +1,11 @@
 import {
   Activity,
-  AppWindow,
   ArrowUpDown,
   Bot,
   Cpu,
   Database,
   Flag,
   Gauge,
-  Gpu,
   GraduationCap,
   Languages,
   Layers3,
@@ -17,18 +15,15 @@ import {
   Route,
   Ruler,
   ScanEye,
-  Terminal,
-  Waypoints,
 } from 'lucide-react';
 
-import { isDesktop } from '@/const/version';
 import FlagOverrideBadge from '@/features/DevFeatureFlagPanel/Badge';
 import { localeOptions } from '@/locales/resources';
 import { useGlobalStore } from '@/store/global';
 import { globalGeneralSelectors } from '@/store/global/selectors';
 import type { LocaleMode } from '@/types/locale';
 
-import { triggerOpenDevtools, triggerResetOnboarding } from './actions';
+import { triggerResetOnboarding } from './actions';
 import { type DevDockItem, registerDevDockItems } from './registry';
 import { useDevDockStore } from './store';
 
@@ -114,25 +109,15 @@ export const registerBuiltinDevDockItems = () => {
       slot: 'right',
       type: 'readout',
     },
-    isDesktop
-      ? {
-          defaultPinned: true,
-          icon: Cpu,
-          id: 'cpu-usage',
-          label: 'CPU',
-          load: () => import('./widgets/CpuUsageWidget'),
-          slot: 'right',
-          type: 'readout',
-        }
-      : {
-          defaultPinned: true,
-          icon: Cpu,
-          id: 'cpu-pressure',
-          label: 'CPU',
-          load: () => import('./widgets/CpuPressureWidget'),
-          slot: 'right',
-          type: 'readout',
-        },
+    {
+      defaultPinned: true,
+      icon: Cpu,
+      id: 'cpu-pressure',
+      label: 'CPU',
+      load: () => import('./widgets/CpuPressureWidget'),
+      slot: 'right',
+      type: 'readout',
+    },
     {
       getChecked: () => useDevDockStore.getState().mesurer,
       icon: Ruler,
@@ -193,67 +178,6 @@ export const registerBuiltinDevDockItems = () => {
       type: 'select',
     },
   ];
-
-  if (isDesktop) {
-    items.push(
-      {
-        icon: Cpu,
-        id: 'background-processes',
-        label: 'Background Processes',
-        type: 'panel',
-        load: () => import('@/features/BackgroundActivity'),
-      },
-      {
-        defaultPinned: true,
-        icon: Gpu,
-        id: 'gpu-process',
-        label: 'GPU proc',
-        load: () => import('./widgets/GpuProcessWidget'),
-        slot: 'right',
-        type: 'readout',
-      },
-      {
-        icon: Gpu,
-        id: 'gpu-status',
-        label: 'GPU Status',
-        load: () => import('@/features/DevPanel/GpuStatus'),
-        type: 'panel',
-      },
-      {
-        defaultPinned: true,
-        icon: AppWindow,
-        id: 'tab-routers-count',
-        label: 'Live Tab Routers',
-        load: () => import('./widgets/TabRoutersWidget'),
-        slot: 'right',
-        type: 'readout',
-      },
-      {
-        defaultPinned: true,
-        icon: AppWindow,
-        id: 'tab-routers',
-        label: 'Tab Routers',
-        load: () => import('@/features/DevPanel/TabRouters'),
-        type: 'panel',
-      },
-      {
-        getChecked: () => useDevDockStore.getState().streamRelayOnly,
-        icon: Waypoints,
-        id: 'stream-relay-only',
-        label: 'Remote view via TURN only',
-        onToggle: (checked) => useDevDockStore.getState().setStreamRelayOnly(checked),
-        subscribe: subscribeDevDock,
-        type: 'toggle',
-      },
-      {
-        icon: Terminal,
-        id: 'open-devtools',
-        label: 'Open DevTools',
-        onTrigger: triggerOpenDevtools,
-        type: 'action',
-      },
-    );
-  }
 
   registerDevDockItems(items);
 };

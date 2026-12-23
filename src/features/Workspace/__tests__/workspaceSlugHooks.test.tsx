@@ -5,25 +5,19 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import * as useActiveWorkspaceIdModule from '@/business/client/hooks/useActiveWorkspaceId';
 import * as useIsWorkspaceLoadingModule from '@/business/client/hooks/useIsWorkspaceLoading';
-import * as useSwitchWorkspaceModule from '@/business/client/hooks/useSwitchWorkspace';
 import * as useWorkspacesModule from '@/business/client/hooks/useWorkspaces';
 
 import { useWorkspaceFromSlug } from '../useWorkspaceFromSlug';
-import { useWorkspaceUrlSync } from '../useWorkspaceUrlSync';
 
 interface WorkspaceStateMock {
   activeWorkspaceId: null | string;
   isWorkspaceLoading: boolean;
-  switchToPersonal: () => void;
-  switchWorkspace: (id: string) => void;
   workspaces: { id: string; lockedOut?: boolean; slug: string }[];
 }
 
 const createState = (overrides: Partial<WorkspaceStateMock> = {}): WorkspaceStateMock => ({
   activeWorkspaceId: null,
   isWorkspaceLoading: false,
-  switchToPersonal: vi.fn(),
-  switchWorkspace: vi.fn(),
   workspaces: [{ id: 'ws-1', slug: 'acme' }],
   ...overrides,
 });
@@ -36,10 +30,6 @@ const mockWorkspaceStore = (state: WorkspaceStateMock) => {
   vi.spyOn(useActiveWorkspaceIdModule, 'useActiveWorkspaceId').mockReturnValue(
     state.activeWorkspaceId,
   );
-  vi.spyOn(useSwitchWorkspaceModule, 'useSilentSwitchWorkspace').mockReturnValue({
-    switchToPersonal: state.switchToPersonal as any,
-    switchWorkspace: state.switchWorkspace as any,
-  });
 };
 
 const createRouteWrapper =
@@ -95,55 +85,5 @@ describe('useWorkspaceFromSlug', () => {
     });
 
     expect(result.current).toEqual({ status: 'no-slug' });
-  });
-});
-
-describe('useWorkspaceUrlSync', () => {
-  it('switches to the workspace when the first segment is a known slug', () => {
-    const state = createState();
-    mockWorkspaceStore(state);
-
-    renderHook(() => useWorkspaceUrlSync(), {
-      wrapper: createRouteWrapper('/acme/agent/inbox', '*'),
-    });
-
-    expect(state.switchWorkspace).toHaveBeenCalledWith('ws-1');
-    expect(state.switchToPersonal).not.toHaveBeenCalled();
-  });
-
-  it('does not switch while the workspace list is loading', () => {
-    const state = createState({ isWorkspaceLoading: true });
-    mockWorkspaceStore(state);
-
-    renderHook(() => useWorkspaceUrlSync(), {
-      wrapper: createRouteWrapper('/acme/agent/inbox', '*'),
-    });
-
-    expect(state.switchWorkspace).not.toHaveBeenCalled();
-    expect(state.switchToPersonal).not.toHaveBeenCalled();
-  });
-
-  it('leaves the current workspace untouched for an unknown slug', () => {
-    const state = createState({ activeWorkspaceId: 'ws-1' });
-    mockWorkspaceStore(state);
-
-    renderHook(() => useWorkspaceUrlSync(), {
-      wrapper: createRouteWrapper('/unknown/agent/inbox', '*'),
-    });
-
-    expect(state.switchWorkspace).not.toHaveBeenCalled();
-    expect(state.switchToPersonal).not.toHaveBeenCalled();
-  });
-
-  it('switches to personal mode on reserved personal routes', () => {
-    const state = createState({ activeWorkspaceId: 'ws-1' });
-    mockWorkspaceStore(state);
-
-    renderHook(() => useWorkspaceUrlSync(), {
-      wrapper: createRouteWrapper('/settings/profile', '*'),
-    });
-
-    expect(state.switchToPersonal).toHaveBeenCalled();
-    expect(state.switchWorkspace).not.toHaveBeenCalled();
   });
 });

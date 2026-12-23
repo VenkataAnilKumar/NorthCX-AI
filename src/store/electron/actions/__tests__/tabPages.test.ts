@@ -1,7 +1,6 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { resolveLiveTabIds } from '@/features/Electron/TabHost/resolveLiveTabIds';
 import { PERSONAL_TAB_SCOPE } from '@/features/Electron/titlebar/TabBar/scope';
 import { getTabPages, saveTabPages } from '@/features/Electron/titlebar/TabBar/storage';
 import { type TabItem } from '@/features/Electron/titlebar/TabBar/types';
@@ -64,7 +63,11 @@ describe('tabPages actions', () => {
         result.current.activateTab(newest.id);
       });
 
-      expect(resolveLiveTabIds(result.current.tabs, newest.id, 2)).toEqual([oldest.id, newest.id]);
+      const visited = Object.fromEntries(
+        result.current.tabs.map((tab) => [tab.id, tab.lastVisited]),
+      );
+      expect(visited[oldest.id]).toBeGreaterThan(visited[middle.id]);
+      expect(visited[newest.id]).toBeGreaterThan(visited[middle.id]);
     });
 
     it('refreshes recency when addTab reuses an existing tab', () => {
