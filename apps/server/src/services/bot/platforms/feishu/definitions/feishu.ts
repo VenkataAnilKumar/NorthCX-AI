@@ -1,5 +1,3 @@
-import { channelDocUrl } from '@northcx/const';
-
 import { PLATFORM_UNSUPPORTED_MESSAGE_APIS } from '../../messageCapabilities';
 import type { PlatformDefinition } from '../../types';
 import { DEFAULT_FEISHU_CONNECTION_MODE } from '../const';
@@ -13,7 +11,6 @@ export const feishu: PlatformDefinition = {
   description: 'Connect a Feishu bot',
   documentation: {
     portalUrl: 'https://open.feishu.cn/app',
-    setupGuideUrl: channelDocUrl('feishu'),
   },
   schema: sharedSchema,
   supportsMarkdown: false,

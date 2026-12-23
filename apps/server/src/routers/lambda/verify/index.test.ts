@@ -1,5 +1,4 @@
 import { getHTTPStatusCodeFromError } from '@trpc/server/http';
-import { strToU8, zipSync } from 'fflate';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type * as FileModelModule from '@/database/models/file';
@@ -150,96 +149,14 @@ describe('verifyRouter', () => {
     });
   });
 
-  describe('getSkillBundle compatibility', () => {
-    const snapshot = {
-      content: '---\nname: acceptance\nmetadata:\n  version: "0.5.0"\n---\n# Acceptance',
-      files: { 'scripts/capture.cjs': 'capture();', 'surfaces/cli.md': '# CLI' },
-      identifier: 'acceptance',
-      name: 'acceptance',
-      source: {
-        commit: 'a'.repeat(40),
-        path: 'skills/acceptance',
-        repository: 'lobehub/acceptance',
-        ref: 'HEAD',
-      },
-      version: '0.5.0',
-    };
-
-    const mockSnapshot = () => {
-      const files = { 'SKILL.md': snapshot.content, ...snapshot.files };
-      const zip = zipSync(
-        Object.fromEntries(
-          Object.entries(files).map(([file, text]) => [
-            `acceptance-${snapshot.source.commit}/skills/acceptance/${file}`,
-            strToU8(text),
-          ]),
-        ),
-      );
-      return vi
-        .spyOn(globalThis, 'fetch')
-        .mockResolvedValueOnce(Response.json({ sha: snapshot.source.commit }))
-        .mockResolvedValueOnce(new Response(new Uint8Array(zip).buffer));
-    };
-
-    it.each(['acceptance', 'verify'])(
-      'serves the default-branch source to legacy %s callers',
-      async (identifier) => {
-        mockSnapshot();
-        expect(await createCaller().getSkillBundle({ identifier })).toEqual(snapshot);
-      },
-    );
-
-    it.each(['acceptance', 'verify'])('serves %s without authentication', async (identifier) => {
-      mockSnapshot();
-      expect(await createPublicCaller().getSkillBundle({ identifier })).toEqual(snapshot);
-    });
-
-    it('rejects unknown identifiers without fetching upstream', async () => {
-      const fetchSpy = vi.spyOn(globalThis, 'fetch');
-      await expect(
-        createPublicCaller().getSkillBundle({ identifier: 'unknown' }),
-      ).rejects.toMatchObject({
-        code: 'NOT_FOUND',
-      });
-      expect(fetchSpy).not.toHaveBeenCalled();
-    });
-
-    it('keeps private verification reads and writes authenticated', async () => {
-      await expect(
-        createPublicCaller().getVerifyState({ operationId: 'operation-1' }),
-      ).rejects.toMatchObject({
-        code: 'UNAUTHORIZED',
-      });
-      await expect(
-        createPublicCaller().skipPlan({ operationId: 'operation-1' }),
-      ).rejects.toMatchObject({
-        code: 'UNAUTHORIZED',
-      });
-      expect(modelMocks.getServerDB).not.toHaveBeenCalled();
-    });
-
-    it('resolves an explicitly requested tag for newer clients', async () => {
-      const fetchSpy = mockSnapshot();
-
-      expect(
-        await createPublicCaller().getSkillBundle({ identifier: 'acceptance', version: 'v0.5.0' }),
-      ).toEqual({ ...snapshot, source: { ...snapshot.source, ref: 'v0.5.0' } });
-      expect(fetchSpy).toHaveBeenCalledWith(
-        'https://api.github.com/repos/lobehub/acceptance/commits/v0.5.0',
-        expect.any(Object),
-      );
-    });
-
-    it('does not initialize reporting services to download a public skill', async () => {
-      mockSnapshot();
-      modelMocks.getServerDB.mockRejectedValueOnce(new Error('Reporting database unavailable'));
-
-      expect(await createPublicCaller().getSkillBundle({ identifier: 'acceptance' })).toEqual(
-        snapshot,
-      );
-      expect(modelMocks.getServerDB).not.toHaveBeenCalled();
-      modelMocks.getServerDB.mockReset().mockResolvedValue({});
-    });
+  it('keeps verification reads and writes authenticated', async () => {
+    await expect(
+      createPublicCaller().getVerifyState({ operationId: 'operation-1' }),
+    ).rejects.toMatchObject({ code: 'UNAUTHORIZED' });
+    await expect(
+      createPublicCaller().skipPlan({ operationId: 'operation-1' }),
+    ).rejects.toMatchObject({ code: 'UNAUTHORIZED' });
+    expect(modelMocks.getServerDB).not.toHaveBeenCalled();
   });
 
   describe('generateCriteria', () => {

@@ -10,29 +10,9 @@ import { electronSyncSelectors } from '@/store/electron/selectors';
 import { type LobeAgentConfig } from '@/types/agent';
 import { type GlobalRuntimeConfig } from '@/types/serverConfig';
 
-// The app is no longer published to npm (`@lobehub/chat` stopped at 1.x), so the
-// latest stable GitHub release is the source of truth. `releases/latest` skips
-// prereleases (canary / nightly builds).
-const VERSION_URL = 'https://api.github.com/repos/lobehub/lobehub/releases/latest';
 const SERVER_VERSION_URL = '/api/version';
 
 class GlobalService extends BusinessGlobalService {
-  /**
-   * get latest stable version from GitHub releases
-   * @throws Error when the request fails (e.g. rate limited) or the response has no tag,
-   * so the UI can offer a retry instead of reading as "up to date"
-   */
-  getLatestVersion = async (): Promise<string> => {
-    const res = await fetch(VERSION_URL);
-    if (!res.ok) throw new Error(`Failed to fetch latest version: ${res.status}`);
-
-    const data = await res.json();
-    const tag: unknown = data?.['tag_name'];
-    if (typeof tag !== 'string') throw new Error('Latest release has no tag name');
-
-    return tag.replace(/^v/, '');
-  };
-
   /**
    * get server version from /api/version
    * @returns version string if available, null only if server returns 404 (API doesn't exist on old server)

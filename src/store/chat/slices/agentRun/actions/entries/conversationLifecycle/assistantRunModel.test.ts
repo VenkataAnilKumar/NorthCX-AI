@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { resolveAssistantRunModel } from './assistantRunModel';
 
-const agentModel = { model: 'deepseek-flash', provider: 'lobebase' };
+const agentModel = { model: 'deepseek-flash', provider: 'deepseek' };
 
 describe('resolveAssistantRunModel', () => {
   it('records the topic pin over the agent default', () => {
@@ -14,7 +14,7 @@ describe('resolveAssistantRunModel', () => {
   it("falls back to the agent's provider when the pin has none", () => {
     expect(
       resolveAssistantRunModel(agentModel, { model: 'claude-sonnet-5-5', provider: '' }),
-    ).toEqual({ model: 'claude-sonnet-5-5', provider: 'lobebase' });
+    ).toEqual({ model: 'claude-sonnet-5-5', provider: 'deepseek' });
   });
 
   it('keeps the agent pair without a pinned model', () => {

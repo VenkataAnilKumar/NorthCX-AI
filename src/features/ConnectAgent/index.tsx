@@ -28,14 +28,7 @@ import type { DeviceListItem } from '@northcx/types';
 import { agentDisplayName } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import { t as i18nT } from 'i18next';
-import {
-  ArrowLeft,
-  CheckCircle2,
-  Download,
-  LaptopIcon,
-  RefreshCw,
-  TerminalIcon,
-} from 'lucide-react';
+import { ArrowLeft, CheckCircle2, LaptopIcon, RefreshCw, TerminalIcon } from 'lucide-react';
 import { memo, type ReactNode, useCallback, useEffect, useMemo, useReducer, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -43,7 +36,6 @@ import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspace
 import AsyncError from '@/components/AsyncError';
 import CommandLine from '@/components/CommandLine';
 import { ICON_SIZE } from '@/const/iconSize';
-import { DOWNLOAD_URL } from '@/const/url';
 import CreateVisibilityField, {
   type CreateVisibility,
   useCreateVisibility,
@@ -778,33 +770,6 @@ export const ConnectAgentContent = memo<ConnectAgentContentProps>(
                 </Text>
               </Flexbox>
               <div {...stylex.props(styles.emptyOptions)}>
-                <div {...stylex.props(styles.emptyOption)}>
-                  <span {...stylex.props(styles.emptyOptionIcon)}>
-                    <Icon icon={Download} size={ICON_SIZE.xl} />
-                  </span>
-                  <Flexbox gap={3}>
-                    <Text weight={500}>{t('connectAgent.create.downloadDesktop')}</Text>
-                    <Text fontSize={12} type={'secondary'}>
-                      {t('connectAgent.create.noDevicesDesktopHint')}
-                    </Text>
-                  </Flexbox>
-                  <div {...stylex.props(styles.emptyOptionAction)}>
-                    <a
-                      href={DOWNLOAD_URL.default}
-                      rel={'noreferrer'}
-                      target={'_blank'}
-                      {...stylex.props(styles.emptyOptionActionChild)}
-                    >
-                      <Button
-                        icon={<Icon icon={Download} />}
-                        style={{ width: '100%' }}
-                        variant={'primary'}
-                      >
-                        {t('connectAgent.create.download')}
-                      </Button>
-                    </a>
-                  </div>
-                </div>
                 <div {...stylex.props(styles.emptyOption)}>
                   <span {...stylex.props(styles.emptyOptionIcon)}>
                     <Icon icon={TerminalIcon} size={ICON_SIZE.xl} />

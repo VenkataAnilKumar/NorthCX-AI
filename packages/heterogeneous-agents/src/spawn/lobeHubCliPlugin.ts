@@ -3,6 +3,8 @@ import { lstat, mkdir, rename, rm, writeFile } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
 import path from 'node:path';
 
+import { BRANDING_CLI_PACKAGE } from '@northcx/business-const';
+
 import { hasCliFlag, isClaudeCodeVersionAtLeast } from '../adapters/claudeCode/cli';
 import type { AgentContentBlock, AgentPromptInput } from '../protocol';
 import {
@@ -201,7 +203,8 @@ export const prepareClaudeCodeLobeHubCli = async (
   args: readonly string[] = [],
   options: { resumed?: boolean; rootDir?: string; version?: string } = {},
 ): Promise<ClaudeCodeLobeHubCliDelivery> => {
-  if (hasCliFlag(args, CLAUDE_CODE_DISABLE_SKILLS_FLAG)) return { args: [], prompt };
+  if (!BRANDING_CLI_PACKAGE || hasCliFlag(args, CLAUDE_CODE_DISABLE_SKILLS_FLAG))
+    return { args: [], prompt };
   if (!claudeCodeLoadsPluginSkills(options.version)) return { args: [], prompt };
 
   const pluginDir = await resolveLobeHubCliPluginDir(options);

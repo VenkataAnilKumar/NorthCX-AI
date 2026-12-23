@@ -62,7 +62,7 @@ export default {
   'environment.configurationFailed': 'Could not load this assistant’s settings. Try again.',
   'environment.configurationLoading': 'Loading this assistant’s settings…',
   'environment.connectorUpgradeRequired':
-    'This device’s LobeHub connector needs an update. Update LobeHub Desktop or the LobeHub CLI on that device, then reconnect and try again.',
+    'This device’s NorthCX connector needs an update. Update NorthCX Desktop or the NorthCX CLI on that device, then reconnect and try again.',
   'environment.deviceLabel': 'Device for {{name}}',
   'environment.deviceOffline': 'This device is offline. Reconnect it or choose another device.',
   'environment.deviceUnreachable':
@@ -450,5 +450,5 @@ export default {
   'userCard.toast.requestSent': 'Contact request sent',
   'userCard.unavailable.description': 'Contacts are not available for your account yet.',
   'userCard.unavailable.title': 'Contacts unavailable',
-  'userCard.unnamed': 'LobeHub user',
+  'userCard.unnamed': 'NorthCX user',
 };

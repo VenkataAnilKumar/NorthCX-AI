@@ -37,11 +37,9 @@ export interface ProviderDetailParams {
   identifier: string;
   /** Current UI language; the market resolves localized copy server-side. */
   locale?: string;
-  /** Ask the market to inline the provider readme in the detail. */
-  withReadme?: boolean;
 }
 
-/** Entry key of one provider detail (`identifier`, localized, readme or not). */
+/** Entry key of one provider detail (`identifier`, localized). */
 export const providerDetailQueryKey = (params: ProviderDetailParams): string =>
   stableQueryKey(params);
 

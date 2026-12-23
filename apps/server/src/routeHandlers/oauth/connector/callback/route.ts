@@ -1,5 +1,4 @@
 import { IssuerMismatchError } from '@modelcontextprotocol/client';
-import { OFFICIAL_CLOUD_URL, OFFICIAL_URL } from '@northcx/const';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 
@@ -37,15 +36,10 @@ import type { RouteRequest } from '@/server/utils/routeRequest';
 
 const log = debug('lobe-server:connector:oauth-callback');
 
-// The official cloud serves one app on two hosts, and `APP_URL` names only one of them: a page
-// on the other would never receive the result.
-const OFFICIAL_ORIGINS = [OFFICIAL_URL, OFFICIAL_CLOUD_URL];
-
 const targetOrigins = (): string[] => {
   try {
     if (!appEnv.APP_URL) return ['*'];
-    const { origin } = new URL(appEnv.APP_URL);
-    return OFFICIAL_ORIGINS.includes(origin) ? OFFICIAL_ORIGINS : [origin];
+    return [new URL(appEnv.APP_URL).origin];
   } catch {
     return ['*'];
   }

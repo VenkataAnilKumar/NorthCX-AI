@@ -1,5 +1,3 @@
-import { OFFICIAL_APP_ORIGINS } from '@/helpers/fileLinkOrigin';
-
 export const LOBE_FILE_LINK_TAG = 'lobeFileLink';
 
 // Matches this app's own file proxy path, e.g. `${APP_URL}/f/:fileId`
@@ -107,7 +105,7 @@ export const parseFileLinkHref = (
   let url: URL;
 
   try {
-    url = new URL(href, currentOrigin || 'https://lobehub.com');
+    url = new URL(href, currentOrigin || 'https://app.invalid');
   } catch {
     return null;
   }
@@ -120,11 +118,7 @@ export const parseFileLinkHref = (
     if (!currentOrigin) return null;
 
     try {
-      const current = new URL(currentOrigin).origin;
-      const sameApp =
-        url.origin === current ||
-        (OFFICIAL_APP_ORIGINS.has(url.origin) && OFFICIAL_APP_ORIGINS.has(current));
-      if (!sameApp) return null;
+      if (url.origin !== new URL(currentOrigin).origin) return null;
     } catch {
       return null;
     }

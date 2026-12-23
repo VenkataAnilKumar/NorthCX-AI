@@ -96,7 +96,7 @@
   "environment.checkingDevice": "Đang kiểm tra trạng thái",
   "environment.configurationFailed": "Không thể tải cài đặt của Ajan này. Thử lại.",
   "environment.configurationLoading": "Đang tải cài đặt của Ajan này…",
-  "environment.connectorUpgradeRequired": "Trình kết nối LobeHub của thiết bị này cần được cập nhật. Cập nhật LobeHub Desktop hoặc LobeHub CLI trên thiết bị đó, sau đó kết nối lại và thử lại.",
+  "environment.connectorUpgradeRequired": "Trình kết nối NorthCX của thiết bị này cần được cập nhật. Cập nhật NorthCX Desktop hoặc NorthCX CLI trên thiết bị đó, sau đó kết nối lại và thử lại.",
   "environment.deviceLabel": "Thiết bị cho {{name}}",
   "environment.deviceOffline": "Thiết bị này đang ngoại tuyến. Kết nối lại hoặc chọn một thiết bị khác.",
   "environment.deviceUnavailable": "Thiết bị này không khả dụng trong không gian hiện tại. Chọn một thiết bị có thể truy cập.",
@@ -389,7 +389,7 @@
   "userCard.toast.requestSent": "Đã gửi yêu cầu kết bạn",
   "userCard.unavailable.description": "Tính năng liên hệ chưa khả dụng cho tài khoản của bạn.",
   "userCard.unavailable.title": "Liên hệ không khả dụng",
-  "userCard.unnamed": "Người dùng LobeHub",
+  "userCard.unnamed": "Người dùng NorthCX",
   "visibilityFailed": "Không thể thay đổi ai có thể thấy kênh. Thử lại.",
   "visibilityForbidden": "Chỉ chủ sở hữu kênh hoặc quản trị viên mới có thể thay đổi ai có thể thấy kênh."
 }

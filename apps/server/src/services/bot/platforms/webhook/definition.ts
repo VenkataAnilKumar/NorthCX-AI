@@ -1,5 +1,3 @@
-import { channelDocUrl } from '@northcx/const';
-
 import { PLATFORM_UNSUPPORTED_MESSAGE_APIS } from '../messageCapabilities';
 import type { PlatformDefinition } from '../types';
 import { BotWebhookClientFactory } from './client';
@@ -12,9 +10,7 @@ export const webhook: PlatformDefinition = {
   connectionMode: 'webhook',
   description:
     'Connect any chat platform: signed HTTP POSTs in, agent replies POSTed to your callback URL.',
-  documentation: {
-    setupGuideUrl: channelDocUrl('webhook'),
-  },
+  documentation: {},
   schema,
   showWebhookUrl: true,
   supportsMarkdown: true,

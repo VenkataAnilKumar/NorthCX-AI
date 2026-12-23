@@ -7,7 +7,7 @@ import { LockIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useAcceptanceOrigin } from '@/features/Acceptance/origin';
+import { useAppOrigin } from '@/hooks/useAppOrigin';
 
 import { useSubmitBatch } from '../Board/useSubmitBatch';
 import { announceFinalized } from '../data/announceFinalized';
@@ -65,7 +65,7 @@ const issueText = (board: BoardModel, t: TFunction<'project'>, issue: StructureI
 const FinalizeBody = ({ board }: { board: BoardModel }) => {
   const { t } = useTranslation('project');
   const { close } = useModalContext();
-  const origin = useAcceptanceOrigin();
+  const origin = useAppOrigin();
   const submitBatch = useSubmitBatch(board);
   const [saving, setSaving] = useState(false);
   const [submitting, setSubmitting] = useState(false);

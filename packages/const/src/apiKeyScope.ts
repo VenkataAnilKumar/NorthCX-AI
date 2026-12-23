@@ -496,7 +496,6 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   brief: rw('chat:read', 'chat:write'),
   // publish opens a public site from stored files; no key-based client drives canvases
   canvas: 'blocked',
-  changelog: 'open',
   // Sending wakes Agent runs on members' devices; no key-based client drives Channels yet.
   // Only `channel.emoji.*` is granted, in TRPC_PROCEDURE_SCOPE_GRANTS
   channel: rw(null, null),

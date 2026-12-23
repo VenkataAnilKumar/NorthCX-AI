@@ -96,7 +96,7 @@
   "environment.checkingDevice": "Durum kontrol ediliyor",
   "environment.configurationFailed": "Bu Ajanın ayarları yüklenemedi. Tekrar deneyin.",
   "environment.configurationLoading": "Bu Ajanın ayarları yükleniyor…",
-  "environment.connectorUpgradeRequired": "Bu cihazın LobeHub bağlayıcısının güncellenmesi gerekiyor. O cihazdaki LobeHub Desktop'ı veya LobeHub CLI'yi güncelleyin, ardından yeniden bağlanıp tekrar deneyin.",
+  "environment.connectorUpgradeRequired": "Bu cihazın NorthCX bağlayıcısının güncellenmesi gerekiyor. O cihazdaki NorthCX Desktop'ı veya NorthCX CLI'yi güncelleyin, ardından yeniden bağlanıp tekrar deneyin.",
   "environment.deviceLabel": "{{name}} için cihaz",
   "environment.deviceOffline": "Bu cihaz çevrimdışı. Yeniden bağlayın veya başka bir cihaz seçin.",
   "environment.deviceUnavailable": "Bu cihaz mevcut alanda kullanılamıyor. Erişilebilir bir cihaz seçin.",
@@ -389,7 +389,7 @@
   "userCard.toast.requestSent": "Kişi isteği gönderildi",
   "userCard.unavailable.description": "Kişiler hesabınız için henüz kullanılamıyor.",
   "userCard.unavailable.title": "Kişiler kullanılamıyor",
-  "userCard.unnamed": "LobeHub kullanıcısı",
+  "userCard.unnamed": "NorthCX kullanıcısı",
   "visibilityFailed": "Kanalı kimlerin görebileceği değiştirilemedi. Tekrar deneyin.",
   "visibilityForbidden": "Kanalı kimlerin görebileceğini yalnızca kanal sahibi veya bir yönetici değiştirebilir."
 }

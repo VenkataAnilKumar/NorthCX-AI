@@ -1,7 +1,5 @@
 import urlJoin from 'url-join';
 
-import { integrationInstallOrigin } from '@/utils/integrationInstallOrigin';
-
 /** Where the install callback returns; the route forwards it to the connector page. */
 export const GITHUB_RETURN_TO = '/settings/integrations/github';
 
@@ -34,5 +32,5 @@ export const buildGithubInstallHref = (
   });
   if (workspaceId) query.set('workspaceId', workspaceId);
 
-  return `${urlJoin(integrationInstallOrigin(appOrigin), installPath)}?${query}`;
+  return `${urlJoin(appOrigin, installPath)}?${query}`;
 };

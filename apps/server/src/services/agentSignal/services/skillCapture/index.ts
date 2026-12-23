@@ -1,3 +1,4 @@
+import { BRANDING_CLI_PACKAGE } from '@northcx/business-const';
 import { messagePlugins, messages, topics } from '@northcx/database/schemas';
 import { isAgentOperationInFlight, type TopicSkillCaptureState } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
@@ -224,7 +225,8 @@ export class SkillCaptureService {
 
     return {
       current,
-      eligible: !handled && topicCount >= SKILL_CAPTURE_MIN_TOPICS,
+      // The run reads its source conversations with the command-line tool.
+      eligible: !!BRANDING_CLI_PACKAGE && !handled && topicCount >= SKILL_CAPTURE_MIN_TOPICS,
       matches,
       topicCount,
       tools,
@@ -286,6 +288,12 @@ export class SkillCaptureService {
       userId: this.userId,
       workspaceId: this.workspaceId,
     });
+    if (!BRANDING_CLI_PACKAGE) {
+      throw new TRPCError({
+        code: 'PRECONDITION_FAILED',
+        message: 'Saving a workflow as a skill needs the command-line tool, which is not set up.',
+      });
+    }
     const detail = await this.resolve(agentId, topicId);
     if (detail.state && detail.state.status !== 'failed' && detail.state.status !== 'dismissed') {
       return detail.state;

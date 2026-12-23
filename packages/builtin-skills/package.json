@@ -5,17 +5,13 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./acceptance": "./src/acceptance/index.ts",
     "./agentScoped": "./src/agentScoped.ts",
     "./manifests": "./src/manifests.ts"
   },
   "main": "./src/index.ts",
   "dependencies": {
     "@northcx/artifact-template": "workspace:*",
-    "@northcx/business-const": "workspace:*",
-    "fflate": "^0.8.3",
-    "yaml": "^2.9.0",
-    "zod": "^4.4.3"
+    "@northcx/business-const": "workspace:*"
   },
   "devDependencies": {
     "@northcx/types": "workspace:*"

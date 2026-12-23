@@ -568,7 +568,6 @@ export const marketRouter = router({
       z.object({
         identifier: marketPathParam,
         locale: z.string().optional(),
-        withReadme: z.boolean().optional(),
       }),
     )
     .query(async ({ input, ctx }) => {

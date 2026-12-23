@@ -243,7 +243,7 @@
   "createFromGithub.disconnected": "Connectez GitHub pour choisir parmi vos dépôts, ou collez l'URL d'un dépôt public ci-dessous.",
   "createFromGithub.duplicateIdentifier": "Un autre projet utilise déjà cet identifiant. Choisissez-en un autre.",
   "createFromGithub.duplicateName": "Un projet portant ce nom existe déjà, y compris dans la corbeille. Choisissez un autre nom.",
-  "createFromGithub.empty": "Les comptes GitHub connectés n'ont encore donné à LobeHub accès à aucun dépôt.",
+  "createFromGithub.empty": "Les comptes GitHub connectés n'ont encore donné à NorthCX accès à aucun dépôt.",
   "createFromGithub.extraRepositoriesLabel": "Autres dépôts",
   "createFromGithub.layoutHint": "Chaque dépôt est extrait dans son propre dossier, côte à côte. Vous pourrez les modifier plus tard dans les paramètres du projet.",
   "createFromGithub.loadFailed": "Impossible de charger les dépôts depuis GitHub.",

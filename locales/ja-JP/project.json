@@ -243,7 +243,7 @@
   "createFromGithub.disconnected": "GitHub を接続してリポジトリから選択するか、下に公開リポジトリの URL を貼り付けてください。",
   "createFromGithub.duplicateIdentifier": "別のプロジェクトがすでにこの識別子を使用しています。別の識別子を選択してください。",
   "createFromGithub.duplicateName": "この名前のプロジェクトがすでに存在します（ゴミ箱内を含む）。別の名前を選択してください。",
-  "createFromGithub.empty": "接続済みの GitHub アカウントは、まだ LobeHub にリポジトリへのアクセスを許可していません。",
+  "createFromGithub.empty": "接続済みの GitHub アカウントは、まだ NorthCX にリポジトリへのアクセスを許可していません。",
   "createFromGithub.extraRepositoriesLabel": "その他のリポジトリ",
   "createFromGithub.layoutHint": "各リポジトリはそれぞれのフォルダに並べてチェックアウトされます。後でプロジェクト設定で変更できます。",
   "createFromGithub.loadFailed": "GitHub からリポジトリを読み込めませんでした。",

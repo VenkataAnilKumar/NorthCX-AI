@@ -20,10 +20,6 @@ const EDGE_URL = process.env.EDGE_URL?.trim() || undefined;
 // front that caches it), instead of APP_URL's 302 to signed storage. Falls back to APP_URL.
 const LOBEHUB_URL = process.env.LOBEHUB_URL?.trim() || undefined;
 
-const ASSISTANT_INDEX_URL = 'https://registry.npmmirror.com/@lobehub/agents-index/v1/files/public';
-
-const PLUGINS_INDEX_URL = 'https://registry.npmmirror.com/@lobehub/plugins-index/v1/files/public';
-
 export const getAppConfig = () => {
   return createEnv({
     clientPrefix: 'NEXT_PUBLIC_',
@@ -31,12 +27,12 @@ export const getAppConfig = () => {
       NEXT_PUBLIC_ENABLE_SENTRY: z.boolean(),
     },
     server: {
-      AGENTS_INDEX_URL: z.string().url(),
+      AGENTS_INDEX_URL: z.string().url().optional(),
 
       DEFAULT_AGENT_CONFIG: z.string(),
       SYSTEM_AGENT: z.string().optional(),
 
-      PLUGINS_INDEX_URL: z.string().url(),
+      PLUGINS_INDEX_URL: z.string().url().optional(),
       PLUGIN_SETTINGS: z.string().optional(),
 
       APP_URL: z.string(),
@@ -115,16 +111,12 @@ export const getAppConfig = () => {
       // Sentry
       NEXT_PUBLIC_ENABLE_SENTRY: !!process.env.NEXT_PUBLIC_SENTRY_DSN,
 
-      AGENTS_INDEX_URL: !!process.env.AGENTS_INDEX_URL
-        ? process.env.AGENTS_INDEX_URL
-        : ASSISTANT_INDEX_URL,
+      AGENTS_INDEX_URL: process.env.AGENTS_INDEX_URL || undefined,
 
       DEFAULT_AGENT_CONFIG: process.env.DEFAULT_AGENT_CONFIG || '',
       SYSTEM_AGENT: process.env.SYSTEM_AGENT,
 
-      PLUGINS_INDEX_URL: !!process.env.PLUGINS_INDEX_URL
-        ? process.env.PLUGINS_INDEX_URL
-        : PLUGINS_INDEX_URL,
+      PLUGINS_INDEX_URL: process.env.PLUGINS_INDEX_URL || undefined,
 
       PLUGIN_SETTINGS: process.env.PLUGIN_SETTINGS,
 

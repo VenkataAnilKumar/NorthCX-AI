@@ -1,15 +1,9 @@
 'use client';
 
-import { Button, createStaticStyles, cssVar, Flexbox, Icon, Tabs, Text } from '@lobehub/ui';
-import { DOWNLOAD_URL } from '@northcx/const';
+import { Button, createStaticStyles, cssVar, Flexbox, Icon, Text } from '@lobehub/ui';
+import { BRANDING_CLI_PACKAGE } from '@northcx/business-const';
 import type { DeviceScope, DeviceVisibility } from '@northcx/types';
-import {
-  DownloadIcon,
-  KeyRoundIcon,
-  MonitorDownIcon,
-  ShieldCheckIcon,
-  TerminalIcon,
-} from 'lucide-react';
+import { KeyRoundIcon, ShieldCheckIcon } from 'lucide-react';
 import { memo, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -79,7 +73,6 @@ const Step = memo<StepProps>(({ index, title, desc, children, last }) => (
 ));
 
 interface DeviceConnectModalProps {
-  initialTab?: 'cli' | 'desktop';
   onClose: () => void;
   open: boolean;
   scope: DeviceScope;
@@ -94,196 +87,136 @@ interface DeviceConnectModalProps {
 
 /**
  * Device enrollment wizard, shared by the personal and workspace device pages.
- * - Personal: Desktop (auto-connect) + CLI tabs.
- * - Workspace: CLI-only (shared machines are headless), and the connect step
+ * - Workspace: the connect step
  *   carries the `--workspace <id>` flag that routes the device to the workspace
  *   principal (plus `--public` when enrolling from the Workspace tab — the CLI
  *   defaults to a private enrollment). Member+ on the server.
  */
-const DeviceConnectModal = memo<DeviceConnectModalProps>(
-  ({ onClose, open, initialTab, scope, visibility }) => {
-    const { t } = useTranslation('setting');
-    const workspaceId = useActiveWorkspaceId();
-    const isWorkspace = scope === 'workspace';
+const DeviceConnectModal = memo<DeviceConnectModalProps>(({ onClose, open, scope, visibility }) => {
+  const { t } = useTranslation('setting');
+  const workspaceId = useActiveWorkspaceId();
+  const isWorkspace = scope === 'workspace';
 
-    const [active, setActive] = useState<'cli' | 'desktop'>(initialTab ?? 'desktop');
-    useEffect(() => {
-      if (open) setActive(isWorkspace ? 'cli' : (initialTab ?? 'desktop'));
-    }, [open, initialTab, isWorkspace]);
-
-    // A one-time pairing code turns the sign-in step into a single pasteable command, so a
-    // headless machine — or an agent following one prompt — signs in without a browser.
-    const [pairing, setPairing] = useState<{ code: string; expiresIn: number }>();
-    const [pairingLoading, setPairingLoading] = useState(false);
-    const [pairingError, setPairingError] = useState(false);
-    useEffect(() => {
-      if (!open) {
-        setPairing(undefined);
-        setPairingError(false);
-      }
-    }, [open]);
-
-    const generatePairingCode = useCallback(async () => {
-      setPairingLoading(true);
+  // A one-time pairing code turns the sign-in step into a single pasteable command, so a
+  // headless machine — or an agent following one prompt — signs in without a browser.
+  const [pairing, setPairing] = useState<{ code: string; expiresIn: number }>();
+  const [pairingLoading, setPairingLoading] = useState(false);
+  const [pairingError, setPairingError] = useState(false);
+  useEffect(() => {
+    if (!open) {
+      setPairing(undefined);
       setPairingError(false);
-      try {
-        setPairing(await lambdaClient.auth.createCliPairingCode.mutate());
-      } catch {
-        setPairingError(true);
-      } finally {
-        setPairingLoading(false);
-      }
-    }, []);
+    }
+  }, [open]);
 
-    const connectCommand = isWorkspace
-      ? `lh connect --workspace ${workspaceId ?? '<workspace-id>'}${
-          visibility === 'public' ? ' --public' : ''
-        } --daemon`
-      : 'lh connect --daemon';
+  const generatePairingCode = useCallback(async () => {
+    setPairingLoading(true);
+    setPairingError(false);
+    try {
+      setPairing(await lambdaClient.auth.createCliPairingCode.mutate());
+    } catch {
+      setPairingError(true);
+    } finally {
+      setPairingLoading(false);
+    }
+  }, []);
 
-    const cliSteps = (
-      <Flexbox>
-        <Step index={1} title={t('devices.connectWizard.cli.installTitle')}>
-          <CommandLine command={'npm install -g @lobehub/cli'} />
-        </Step>
-        <Step
-          desc={t('devices.connectWizard.cli.loginDesc')}
-          index={2}
-          title={t('devices.connectWizard.cli.loginTitle')}
-        >
-          <Flexbox gap={8}>
-            <CommandLine command={pairing ? `lh login --pair ${pairing.code}` : 'lh login'} />
-            {pairing ? (
-              <Text color={cssVar.colorTextTertiary} fontSize={12}>
-                {t('devices.connectWizard.cli.pairDesc', {
-                  minutes: Math.max(1, Math.round(pairing.expiresIn / 60)),
-                })}
-              </Text>
-            ) : (
-              <Flexbox horizontal align={'center'} gap={8}>
-                <Button
-                  icon={<Icon icon={KeyRoundIcon} />}
-                  loading={pairingLoading}
-                  size={'small'}
-                  onClick={generatePairingCode}
-                >
-                  {t('devices.connectWizard.cli.pairButton')}
-                </Button>
-                {pairingError && (
-                  <Text fontSize={12} type={'danger'}>
-                    {t('devices.connectWizard.cli.pairError')}
-                  </Text>
-                )}
-              </Flexbox>
-            )}
-          </Flexbox>
-        </Step>
-        <Step
-          last
-          index={3}
-          title={t('devices.connectWizard.cli.connectTitle')}
-          desc={
-            isWorkspace
-              ? t(
-                  visibility === 'private'
-                    ? 'workspaceSetting.devices.enrollPrivateDesc'
-                    : 'workspaceSetting.devices.enrollDesc',
-                )
-              : t('devices.connectWizard.cli.connectDesc')
-          }
-        >
-          <CommandLine command={connectCommand} />
-        </Step>
-      </Flexbox>
-    );
+  const connectCommand = isWorkspace
+    ? `lh connect --workspace ${workspaceId ?? '<workspace-id>'}${
+        visibility === 'public' ? ' --public' : ''
+      } --daemon`
+    : 'lh connect --daemon';
 
-    return (
-      <ImperativeModal
-        footer={null}
-        open={open}
-        width={560}
-        title={
+  const cliSteps = (
+    <Flexbox>
+      <Step index={1} title={t('devices.connectWizard.cli.installTitle')}>
+        <CommandLine command={`npm install -g ${BRANDING_CLI_PACKAGE}`} />
+      </Step>
+      <Step
+        desc={t('devices.connectWizard.cli.loginDesc')}
+        index={2}
+        title={t('devices.connectWizard.cli.loginTitle')}
+      >
+        <Flexbox gap={8}>
+          <CommandLine command={pairing ? `lh login --pair ${pairing.code}` : 'lh login'} />
+          {pairing ? (
+            <Text color={cssVar.colorTextTertiary} fontSize={12}>
+              {t('devices.connectWizard.cli.pairDesc', {
+                minutes: Math.max(1, Math.round(pairing.expiresIn / 60)),
+              })}
+            </Text>
+          ) : (
+            <Flexbox horizontal align={'center'} gap={8}>
+              <Button
+                icon={<Icon icon={KeyRoundIcon} />}
+                loading={pairingLoading}
+                size={'small'}
+                onClick={generatePairingCode}
+              >
+                {t('devices.connectWizard.cli.pairButton')}
+              </Button>
+              {pairingError && (
+                <Text fontSize={12} type={'danger'}>
+                  {t('devices.connectWizard.cli.pairError')}
+                </Text>
+              )}
+            </Flexbox>
+          )}
+        </Flexbox>
+      </Step>
+      <Step
+        last
+        index={3}
+        title={t('devices.connectWizard.cli.connectTitle')}
+        desc={
           isWorkspace
             ? t(
                 visibility === 'private'
-                  ? 'workspaceSetting.devices.connectTitlePrivate'
-                  : 'workspaceSetting.devices.connectTitlePublic',
+                  ? 'workspaceSetting.devices.enrollPrivateDesc'
+                  : 'workspaceSetting.devices.enrollDesc',
               )
-            : t('devices.connectWizard.title')
+            : t('devices.connectWizard.cli.connectDesc')
         }
-        onCancel={onClose}
       >
-        <Flexbox gap={20}>
-          {open && (
-            <OwnDeviceQuotaBar onlyWhenFull scope={isWorkspace ? 'workspace' : 'personal'} />
-          )}
-          {!isWorkspace && (
-            <Text color={cssVar.colorTextTertiary}>{t('devices.connectWizard.subtitle')}</Text>
-          )}
+        <CommandLine command={connectCommand} />
+      </Step>
+    </Flexbox>
+  );
 
-          {isWorkspace ? null : (
-            <Tabs
-              activeKey={active}
-              items={[
-                {
-                  icon: <Icon icon={MonitorDownIcon} />,
-                  key: 'desktop',
-                  label: t('devices.connectWizard.method.desktop'),
-                },
-                {
-                  icon: <Icon icon={TerminalIcon} />,
-                  key: 'cli',
-                  label: t('devices.connectWizard.method.cli'),
-                },
-              ]}
-              styles={{
-                list: { display: 'flex', width: '100%' },
-                tab: { flex: 1 },
-              }}
-              onChange={(key) => setActive(key as 'cli' | 'desktop')}
-            />
-          )}
+  return (
+    <ImperativeModal
+      footer={null}
+      open={open}
+      width={560}
+      title={
+        isWorkspace
+          ? t(
+              visibility === 'private'
+                ? 'workspaceSetting.devices.connectTitlePrivate'
+                : 'workspaceSetting.devices.connectTitlePublic',
+            )
+          : t('devices.connectWizard.title')
+      }
+      onCancel={onClose}
+    >
+      <Flexbox gap={20}>
+        {open && <OwnDeviceQuotaBar onlyWhenFull scope={isWorkspace ? 'workspace' : 'personal'} />}
+        {!isWorkspace && (
+          <Text color={cssVar.colorTextTertiary}>{t('devices.connectWizard.subtitle')}</Text>
+        )}
 
-          {!isWorkspace && active === 'desktop' ? (
-            <Flexbox>
-              <Step
-                desc={t('devices.connectWizard.desktop.step1Desc')}
-                index={1}
-                title={t('devices.connectWizard.desktop.step1')}
-              >
-                <a href={DOWNLOAD_URL.default} rel="noreferrer" target="_blank">
-                  <Button icon={<Icon icon={DownloadIcon} />} variant={'primary'}>
-                    {t('devices.connectWizard.desktop.downloadLink')}
-                  </Button>
-                </a>
-              </Step>
-              <Step
-                desc={t('devices.connectWizard.desktop.step2Desc')}
-                index={2}
-                title={t('devices.connectWizard.desktop.step2')}
-              />
-              <Step
-                last
-                desc={t('devices.connectWizard.desktop.step3Desc')}
-                index={3}
-                title={t('devices.connectWizard.desktop.step3')}
-              />
-            </Flexbox>
-          ) : (
-            cliSteps
-          )}
+        {cliSteps}
 
-          <Flexbox horizontal align={'center'} className={styles.footer} gap={8}>
-            <Icon icon={ShieldCheckIcon} style={{ color: cssVar.colorTextTertiary }} />
-            <Text color={cssVar.colorTextTertiary} fontSize={12}>
-              {t('devices.connectWizard.footer')}
-            </Text>
-          </Flexbox>
+        <Flexbox horizontal align={'center'} className={styles.footer} gap={8}>
+          <Icon icon={ShieldCheckIcon} style={{ color: cssVar.colorTextTertiary }} />
+          <Text color={cssVar.colorTextTertiary} fontSize={12}>
+            {t('devices.connectWizard.footer')}
+          </Text>
         </Flexbox>
-      </ImperativeModal>
-    );
-  },
-);
+      </Flexbox>
+    </ImperativeModal>
+  );
+});
 
 DeviceConnectModal.displayName = 'DeviceConnectModal';
 

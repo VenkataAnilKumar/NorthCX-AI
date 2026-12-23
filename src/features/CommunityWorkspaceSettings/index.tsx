@@ -18,7 +18,6 @@ import {
   Upload,
 } from '@lobehub/ui';
 import { cssVar as sxVar } from '@lobehub/ui/stylex/cssVar.stylex';
-import { OFFICIAL_URL } from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
 import {
   ArrowLeft,
@@ -64,7 +63,7 @@ const NAMESPACE_MAX = 32;
 const NAMESPACE_MIN = 3;
 const DESCRIPTION_MAX = 200;
 const DISPLAY_NAME_MAX = 50;
-const ORGANIZATION_URL_PREFIX = `${OFFICIAL_URL.replace(/^https?:\/\//, '')}/community/org/`;
+const ORGANIZATION_URL_PREFIX = `${window.location.host}/community/org/`;
 const NAMESPACE_PATTERN = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
 
 const styles = stylex.create({

@@ -150,12 +150,10 @@ describe('ProviderSlice (replica)', () => {
   });
 
   describe('useFetchProviderDetail', () => {
-    it('requests the detail with identifier, readme flag and locale', async () => {
+    it('requests the detail with identifier and locale', async () => {
       const { discoverService } = await import('@/services/discover');
 
-      renderHook(() =>
-        useStore.getState().useFetchProviderDetail({ identifier: 'openai', withReadme: true }),
-      );
+      renderHook(() => useStore.getState().useFetchProviderDetail({ identifier: 'openai' }));
 
       const [call] = await syncCalls('providerDetail');
       await call.fetcher();
@@ -163,7 +161,6 @@ describe('ProviderSlice (replica)', () => {
       expect(discoverService.getProviderDetail).toHaveBeenCalledWith({
         identifier: 'openai',
         locale: 'en-US',
-        withReadme: true,
       });
     });
 
@@ -171,15 +168,6 @@ describe('ProviderSlice (replica)', () => {
       const { result } = renderHook(() => [
         useStore.getState().useFetchProviderDetail({ identifier: 'openai' }),
         useStore.getState().useFetchProviderDetail({ identifier: 'anthropic' }),
-      ]);
-
-      expect(new Set(result.current.map((sync) => sync.queryKey)).size).toBe(2);
-    });
-
-    it('keys the detail by the readme flag, so the readme variant is its own entry', () => {
-      const { result } = renderHook(() => [
-        useStore.getState().useFetchProviderDetail({ identifier: 'openai' }),
-        useStore.getState().useFetchProviderDetail({ identifier: 'openai', withReadme: true }),
       ]);
 
       expect(new Set(result.current.map((sync) => sync.queryKey)).size).toBe(2);

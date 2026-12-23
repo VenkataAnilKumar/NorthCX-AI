@@ -3,6 +3,7 @@ import {
   ArtifactsIdentifier,
   LobeHubIdentifier,
 } from '@northcx/builtin-skills/manifests';
+import { BRANDING_CLI_PACKAGE } from '@northcx/business-const';
 import { type LobeAgentChatConfig, resolveToolMode } from '@northcx/types';
 
 // #23412 changed an absent builtin skill preference from Auto to off. Older
@@ -62,6 +63,8 @@ export const isBuiltinSkillEnabled = (
   skillId: string,
   environment: BuiltinSkillEnvironment,
 ): boolean => {
+  // Teaches the command-line tool, so it is no use without one.
+  if (skillId === LobeHubIdentifier && !BRANDING_CLI_PACKAGE) return false;
   if (DEVICE_ONLY_BUILTIN_SKILLS.has(skillId)) return environment.canExecuteOnDevice;
   return true;
 };

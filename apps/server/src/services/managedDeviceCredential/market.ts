@@ -5,14 +5,12 @@ import {
 import { z } from 'zod';
 
 import { generateTrustedClientToken, type TrustedClientUserInfo } from '@/libs/trusted-client';
+import { getMarketPublicBaseUrl } from '@/server/services/market/baseUrl';
 
 const post = async (path: string, identity: TrustedClientUserInfo): Promise<unknown> => {
   const token = generateTrustedClientToken(identity);
   if (!token) throw new Error('Credential service unavailable');
-  const url = new URL(
-    `/api/v1/plugins/run-buildin-tools/${path}`,
-    process.env.MARKET_BASE_URL || 'https://market.lobehub.com',
-  );
+  const url = new URL(`/api/v1/plugins/run-buildin-tools/${path}`, getMarketPublicBaseUrl());
   if (url.protocol !== 'https:') throw new Error('Credential service unavailable');
   const response = await fetch(url, {
     cache: 'no-store',

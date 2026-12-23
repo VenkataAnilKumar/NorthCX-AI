@@ -29,7 +29,7 @@ export const tabFromHash = (hash: string): AcceptanceTabKey | undefined => {
 
 /**
  * The link to hand someone else — this page, this comment. `appOrigin` comes
- * from `useAcceptanceOrigin`, not `window.location`: on desktop that is the
+ * from `useAppOrigin`, not `window.location`: on desktop that is the
  * `app://renderer` shell, which nobody else can open.
  */
 export const commentAnchorUrl = (commentId: string, appOrigin: string) => {

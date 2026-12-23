@@ -8,8 +8,6 @@ import type {
   EmailWebhookEvent,
 } from './types';
 
-export const DEFAULT_API_BASE_URL = 'https://api.lobe.id';
-
 /** Default tolerance for the webhook signature timestamp — 5 minutes. */
 export const DEFAULT_SIGNATURE_TOLERANCE_SECONDS = 300;
 
@@ -115,9 +113,9 @@ export class LobeMailApiClient {
 
   private readonly fetchImpl: typeof fetch;
 
-  constructor(options: { apiKey: string; baseUrl?: string; fetchImpl?: typeof fetch }) {
+  constructor(options: { apiKey: string; baseUrl: string; fetchImpl?: typeof fetch }) {
     this.apiKey = options.apiKey;
-    this.baseUrl = stripTrailingSlashes(options.baseUrl || DEFAULT_API_BASE_URL);
+    this.baseUrl = stripTrailingSlashes(options.baseUrl);
     this.fetchImpl = options.fetchImpl ?? fetch;
   }
 

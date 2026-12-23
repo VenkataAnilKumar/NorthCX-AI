@@ -122,7 +122,6 @@ export class ProviderActionImpl {
     const normalized: ProviderDetailParams = {
       identifier: params.identifier,
       locale: globalHelpers.getCurrentLanguage(),
-      withReadme: params.withReadme,
     };
     const queryKey = providerDetailQueryKey(normalized);
     const sync = this.#detail.useSync(normalized, { enabled, revalidateOnFocus: false });

@@ -2,7 +2,7 @@
 
 import { Avatar, Button, copyToClipboard, Flexbox, Icon, Markdown, Text, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
-import { AGENT_CHAT_URL, AGENTS_OFFICIAL_URL } from '@northcx/const';
+import { AGENT_CHAT_URL, discoverUrl } from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
 import { ChevronRight, Puzzle, UsersRound } from 'lucide-react';
 import { memo, type ReactNode, useState } from 'react';
@@ -254,7 +254,9 @@ const AgentDetail = memo<{ detail: Partial<DiscoverAssistantDetail>; mobile?: bo
               <Button
                 variant={'secondary'}
                 onClick={async () => {
-                  await copyToClipboard(urlJoin(AGENTS_OFFICIAL_URL, identifier));
+                  await copyToClipboard(
+                    urlJoin(window.location.origin, discoverUrl('agent', identifier)),
+                  );
                   toast.success(t('copySuccess', { ns: 'common' }));
                 }}
               >

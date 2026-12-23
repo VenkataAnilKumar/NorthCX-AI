@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
 
 import { DESKTOP_HEADER_ICON_SMALL_SIZE } from '@/const/layoutTokens';
-import { AGENTS_OFFICIAL_URL } from '@/const/url';
+import { discoverUrl } from '@/const/url';
 import SocialShare from '@/features/SocialShare';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { useAgentStore } from '@/store/agent';
@@ -25,7 +25,7 @@ export const getAgentPublicUrl = (
   status: string | null,
 ): string | undefined =>
   marketIdentifier && status === 'published'
-    ? urlJoin(AGENTS_OFFICIAL_URL, marketIdentifier)
+    ? urlJoin(window.location.origin, discoverUrl('agent', marketIdentifier))
     : undefined;
 
 /** Header entry that posts the current agent's public Marketplace page to social media. */

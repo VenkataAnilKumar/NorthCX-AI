@@ -1,10 +1,8 @@
-import { act, renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import * as activeWorkspaceSlugModule from '@/business/client/hooks/useActiveWorkspaceSlug';
 import type * as VersionConstants from '@/const/version';
-import { CURRENT_VERSION } from '@/const/version';
-import { globalService } from '@/services/global';
 import { useGlobalStore } from '@/store/global';
 import { initialState } from '@/store/global/initialState';
 import { switchLang } from '@/utils/client/switchLang';
@@ -208,94 +206,6 @@ describe('generalActionSlice', () => {
       expect(useGlobalStore.getState().status.showCommandMenu).toBe(false);
       expect(useGlobalStore.getState().status.showHotkeyHelper).toBe(false);
       expect(useGlobalStore.getState().status.noWideScreen).toBe(false);
-    });
-  });
-
-  describe('useCheckLatestVersion', () => {
-    it.each([
-      { desktop: false, expected: undefined, latest: '2.3.0' },
-      { desktop: false, expected: true, latest: '2.4.0' },
-      { desktop: true, expected: true, latest: '2.3.0' },
-    ])(
-      'compares $latest against the platform version (desktop: $desktop)',
-      async ({ desktop, expected, latest }) => {
-        versionContext.desktop = desktop;
-        versionContext.webVersion = '2.3.0';
-        vi.mocked(globalService.getLatestVersion).mockResolvedValueOnce(latest);
-
-        const { result } = renderHook(() => useGlobalStore().useCheckLatestVersion(), {
-          wrapper: withSWR,
-        });
-
-        await waitFor(() => expect(result.current.data).toBe(latest));
-
-        expect(useGlobalStore.getState().hasNewVersion).toBe(expected);
-        expect(useGlobalStore.getState().latestVersion).toBe(expected ? latest : undefined);
-      },
-    );
-
-    it('should not fetch version when check is disabled', () => {
-      const getLatestVersionSpy = vi.spyOn(globalService, 'getLatestVersion');
-
-      renderHook(() => useGlobalStore().useCheckLatestVersion(false), {
-        wrapper: withSWR,
-      });
-
-      expect(getLatestVersionSpy).not.toHaveBeenCalled();
-    });
-
-    it('should set hasNewVersion when major version is newer', async () => {
-      const latestVersion = '999.0.0';
-      vi.spyOn(globalService, 'getLatestVersion').mockResolvedValueOnce(latestVersion);
-
-      const { result } = renderHook(() => useGlobalStore().useCheckLatestVersion(), {
-        wrapper: withSWR,
-      });
-
-      await act(async () => {
-        await result.current.data;
-      });
-
-      expect(useGlobalStore.getState().hasNewVersion).toBe(true);
-      expect(useGlobalStore.getState().latestVersion).toBe(latestVersion);
-    });
-
-    it('should not set hasNewVersion for same major.minor version', async () => {
-      const currentParts = CURRENT_VERSION.split('.');
-      const latestVersion = `${currentParts[0]}.${currentParts[1]}.999`;
-      vi.spyOn(globalService, 'getLatestVersion').mockResolvedValueOnce(latestVersion);
-
-      const { result } = renderHook(() => useGlobalStore().useCheckLatestVersion(), {
-        wrapper: withSWR,
-      });
-
-      await act(async () => {
-        await result.current.data;
-      });
-
-      // Reset hasNewVersion and latestVersion
-      useGlobalStore.setState({ hasNewVersion: undefined, latestVersion: undefined });
-
-      expect(useGlobalStore.getState().hasNewVersion).toBeUndefined();
-      expect(useGlobalStore.getState().latestVersion).toBeUndefined();
-    });
-
-    it('should not set hasNewVersion when version is invalid', async () => {
-      vi.spyOn(globalService, 'getLatestVersion').mockResolvedValueOnce('invalid.version');
-
-      const { result } = renderHook(() => useGlobalStore().useCheckLatestVersion(), {
-        wrapper: withSWR,
-      });
-
-      await act(async () => {
-        await result.current.data;
-      });
-
-      // Reset hasNewVersion and latestVersion
-      useGlobalStore.setState({ hasNewVersion: undefined, latestVersion: undefined });
-
-      expect(useGlobalStore.getState().hasNewVersion).toBeUndefined();
-      expect(useGlobalStore.getState().latestVersion).toBeUndefined();
     });
   });
 });

@@ -51,7 +51,6 @@ const LEGACY_SWR_KEYS = [
   'electronKeys.workspaceDeviceId',
   'gatewayKeys.clientLlmWaits',
   'gatewayKeys.reconnect',
-  'globalKeys.latestVersion',
   'globalKeys.serverVersion',
   'globalKeys.systemStatus',
   'goalKeys.pendingClarifications',

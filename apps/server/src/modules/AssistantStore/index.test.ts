@@ -5,7 +5,7 @@ import { EdgeConfig } from '@/server/services/edgeConfig';
 
 import { AssistantStore } from './index';
 
-const baseURL = 'https://registry.npmmirror.com/@lobehub/agents-index/v1/files/public';
+const baseURL = 'https://agents.example.com/index';
 
 vi.mock('@/server/services/edgeConfig', () => {
   const EdgeConfigMock = vi.fn();
@@ -23,57 +23,66 @@ describe('AssistantStore', () => {
     global.fetch = undefined;
   });
 
-  it('should return the default index URL when no language is provided', () => {
+  it('is empty and calls nobody when no index is set', async () => {
+    global.fetch = vi.fn();
     const agentMarket = new AssistantStore();
-    const url = agentMarket['getAgentIndexUrl']();
+
+    expect(await agentMarket.getAgentIndex()).toEqual([]);
+    expect(await agentMarket.getAgent('agent-123')).toBeUndefined();
+    expect(global.fetch).not.toHaveBeenCalled();
+  });
+
+  it('should return the default index URL when no language is provided', () => {
+    const agentMarket = new AssistantStore(baseURL);
+    const url = agentMarket['getAgentIndexUrl'](baseURL);
     expect(url).toBe(`${baseURL}/index.en-US.json`);
   });
 
   it('should return the index URL for a not supported language', () => {
-    const agentMarket = new AssistantStore();
-    const url = agentMarket['getAgentIndexUrl']('xxx' as any);
+    const agentMarket = new AssistantStore(baseURL);
+    const url = agentMarket['getAgentIndexUrl'](baseURL, 'xxx' as any);
     expect(url).toBe(baseURL);
   });
 
   it('should return the zh-CN URL for zh locale', () => {
-    const agentMarket = new AssistantStore();
-    const url = agentMarket['getAgentIndexUrl']('zh' as any);
+    const agentMarket = new AssistantStore(baseURL);
+    const url = agentMarket['getAgentIndexUrl'](baseURL, 'zh' as any);
     expect(url).toBe(`${baseURL}/index.zh-CN.json`);
   });
 
   it('should return the default URL for en locale', () => {
-    const agentMarket = new AssistantStore();
-    const url = agentMarket['getAgentIndexUrl']('en' as any);
+    const agentMarket = new AssistantStore(baseURL);
+    const url = agentMarket['getAgentIndexUrl'](baseURL, 'en' as any);
     expect(url).toBe(`${baseURL}/index.en-US.json`);
   });
 
   it('should return the base URL if the provided language is not supported', () => {
-    const agentMarket = new AssistantStore();
-    const url = agentMarket['getAgentIndexUrl']('fr' as any);
+    const agentMarket = new AssistantStore(baseURL);
+    const url = agentMarket['getAgentIndexUrl'](baseURL, 'fr' as any);
     expect(url).toBe(baseURL);
   });
 
   it('should return the agent URL with default language when no language is provided', () => {
-    const agentMarket = new AssistantStore();
-    const url = agentMarket.getAgentUrl('agent-123');
+    const agentMarket = new AssistantStore(baseURL);
+    const url = agentMarket['getAgentUrl'](baseURL, 'agent-123');
     expect(url).toBe(`${baseURL}/agent-123.en-US.json`);
   });
 
   it('should return the agent URL for a supported language', () => {
-    const agentMarket = new AssistantStore();
-    const url = agentMarket.getAgentUrl('agent-123', 'zh-CN');
+    const agentMarket = new AssistantStore(baseURL);
+    const url = agentMarket['getAgentUrl'](baseURL, 'agent-123', 'zh-CN');
     expect(url).toBe(`${baseURL}/agent-123.zh-CN.json`);
   });
 
   it('should return the agent URL without language suffix if the provided language is not supported', () => {
-    const agentMarket = new AssistantStore();
-    const url = agentMarket.getAgentUrl('agent-123', 'fr' as any);
+    const agentMarket = new AssistantStore(baseURL);
+    const url = agentMarket['getAgentUrl'](baseURL, 'agent-123', 'fr' as any);
     expect(url).toBe(`${baseURL}/agent-123.json`);
   });
 
   it('should return empty agents array with schema version when fetch fails', async () => {
     global.fetch = vi.fn().mockRejectedValue(new Error('fetch failed'));
-    const store = new AssistantStore();
+    const store = new AssistantStore(baseURL);
     const result = await store.getAgentIndex();
     expect(result).toEqual([]);
   });
@@ -83,7 +92,7 @@ describe('AssistantStore', () => {
       ok: false,
       text: () => Promise.resolve('Error'),
     });
-    const store = new AssistantStore();
+    const store = new AssistantStore(baseURL);
     const result = await store.getAgentIndex();
     expect(result).toEqual([]);
   });
@@ -107,7 +116,7 @@ describe('AssistantStore', () => {
     // @ts-expect-error
     EdgeConfig.isEnabled.mockReturnValue(true);
 
-    const store = new AssistantStore();
+    const store = new AssistantStore(baseURL);
     (EdgeConfig as any).prototype.getAgentRestrictions.mockResolvedValue({
       whitelist: ['agent1'],
       blacklist: undefined,
@@ -138,7 +147,7 @@ describe('AssistantStore', () => {
     // @ts-expect-error
     EdgeConfig.isEnabled.mockReturnValue(true);
 
-    const store = new AssistantStore();
+    const store = new AssistantStore(baseURL);
     (EdgeConfig as any).prototype.getAgentRestrictions.mockResolvedValue({
       whitelist: undefined,
       blacklist: ['agent2'],
@@ -177,7 +186,7 @@ describe('AssistantStore', () => {
     // @ts-expect-error
     EdgeConfig.isEnabled.mockReturnValue(false);
 
-    const store = new AssistantStore();
+    const store = new AssistantStore(baseURL);
     const result = await store.getAgentIndex('zh-CN');
     expect(result).toEqual([
       { identifier: 'agent1', meta: {}, author: '', createAt: '', createdAt: '', homepage: '' },
@@ -187,7 +196,7 @@ describe('AssistantStore', () => {
 
   it('should throw error for unexpected error in getAgentIndex', async () => {
     global.fetch = vi.fn().mockRejectedValue(new Error('something else'));
-    const store = new AssistantStore();
+    const store = new AssistantStore(baseURL);
 
     vi.spyOn(console, 'error').mockImplementation(() => {});
 

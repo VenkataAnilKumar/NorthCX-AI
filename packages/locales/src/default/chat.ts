@@ -42,7 +42,7 @@ export default {
   'sharePage.app.browserGuide.title.weibo':
     'Weibo can’t open the app directly. Open this page in your browser to continue.',
   'sharePage.app.fallback.desc':
-    'You may not have the LobeHub app yet, or this browser blocked the jump.',
+    'You may not have the NorthCX app yet, or this browser blocked the jump.',
   'sharePage.app.fallback.dismiss': 'Keep reading',
   'sharePage.app.fallback.download': 'Get the app',
   'sharePage.app.fallback.title': 'App didn’t open?',
@@ -567,7 +567,7 @@ export default {
   'cliDetectionTimeoutGuide.actions.openSystemTools': 'Open System tools',
   'cliDetectionTimeoutGuide.actions.retry': 'Detect again',
   'cliDetectionTimeoutGuide.desc':
-    'LobeHub took too long to locate `{{command}}` from your login shell environment.',
+    'NorthCX took too long to locate `{{command}}` from your login shell environment.',
   'cliDetectionTimeoutGuide.errorDetails': 'Technical details',
   'cliDetectionTimeoutGuide.hint':
     'This is often caused by a slow shell startup script. Try again, or open System tools to check the detected command path.',
@@ -870,7 +870,7 @@ export default {
   'heteroAgent.claudeQuota.calendar.monthlyHistory': 'Monthly windows',
   'heteroAgent.claudeQuota.calendar.noLedgerSpend': 'No token usage recorded in this window',
   'heteroAgent.claudeQuota.calendar.noLedgerSpendHint':
-    'Token history is only recorded for runs started in LobeHub after usage tracking was enabled. Earlier usage and runs started directly from the terminal cannot be backfilled.',
+    'Token history is only recorded for runs started in NorthCX after usage tracking was enabled. Earlier usage and runs started directly from the terminal cannot be backfilled.',
   'heteroAgent.claudeQuota.calendar.noLedgerSpendShort': 'History not recorded',
   'heteroAgent.claudeQuota.calendar.partialCost': 'at least {{cost}}',
   'heteroAgent.claudeQuota.calendar.partialCostCompact': '{{cost}}+',
@@ -948,7 +948,7 @@ export default {
   'heteroAgent.codexQuota.creditsUsdEstimate': '≈ {{amount}}',
   'heteroAgent.codexQuota.doesNotExpire': 'Does not expire',
   'heteroAgent.codexQuota.errorConnection':
-    "Couldn't reach the Codex quota endpoint. Check your network or LobeHub proxy settings.",
+    "Couldn't reach the Codex quota endpoint. Check your network or NorthCX proxy settings.",
   'heteroAgent.codexQuota.errorGeneric': "Couldn't load Codex quota. Try again later.",
   'heteroAgent.codexQuota.expiresIn': 'Expires in {{duration}}',
   'heteroAgent.codexQuota.expiresSoon': 'Expires soon',
@@ -1082,11 +1082,11 @@ export default {
   'heteroAgent.cloudNotConfigured.desc':
     'Configure your Claude Code token in assistant profile to start sending messages.',
   'heteroAgent.cloudNotConfigured.title': 'Cloud credentials required',
-  'heteroAgent.apiMode.agentUnsupported': '{{name}} does not support LobeHub provider binding.',
+  'heteroAgent.apiMode.agentUnsupported': '{{name}} does not support NorthCX provider binding.',
   'heteroAgent.apiMode.configMissing':
     'Provider binding requires a provider and model. Open the assistant profile to configure it.',
   'heteroAgent.apiMode.defaultProviderConfigMissing':
-    'LobeHub requires a compatible model. Open the assistant profile to select one.',
+    'NorthCX requires a compatible model. Open the assistant profile to select one.',
   'heteroAgent.apiMode.credentialUnsupported':
     'The provider "{{providerId}}" uses an authentication method this assistant does not support.',
   'heteroAgent.apiMode.credentialsMissing':
@@ -1205,7 +1205,7 @@ export default {
   'historySummary': 'Historical message summary',
   'inactive': 'Inactive',
   'inbox.desc': 'Collaborate in one workspace and move ideas into outcomes.',
-  'inbox.title': 'Lobe AI',
+  'inbox.title': 'NorthCX AI',
   'input.agentModeUnsupportedModel':
     'The current model can’t use tools. Switch to a model that can.',
   'input.agentRunFeeUnfunded.desc': 'Top up or upgrade your plan, then send again.',
@@ -1222,11 +1222,11 @@ export default {
   'input.agentRunFeeUnfunded.free.descOwnKey':
     'Resets on {{date}}. Upgrade to {{plan}} for model usage and more assistant runs, or choose {{basic}} ({{price}}/month) if you only use your own API key.',
   'input.agentRunFeeUnfunded.free.descOwnKeyNoReset':
-    'Besides your API key, running assistants in LobeHub’s cloud carries a run fee of {{fee}} per task. {{basic}} ({{price}}/month) includes a monthly run fee allowance, and {{plan}} also includes LobeHub-hosted models.',
+    'Besides your API key, running assistants in NorthCX’s cloud carries a run fee of {{fee}} per task. {{basic}} ({{price}}/month) includes a monthly run fee allowance, and {{plan}} also includes NorthCX-hosted models.',
   'input.agentRunFeeUnfunded.free.title': 'Upgrade to keep running assistants',
   'input.agentRunFeeUnfunded.free.upgrade': 'Upgrade plan',
   'input.agentRunFeeUnfunded.ownKey.desc':
-    'Besides your API key, running assistants in LobeHub’s cloud carries a run fee of {{fee}} per task, and your credits can’t cover it right now.',
+    'Besides your API key, running assistants in NorthCX’s cloud carries a run fee of {{fee}} per task, and your credits can’t cover it right now.',
   'input.agentRunFeeUnfunded.title': 'Not enough credits for the assistant run fee',
   'input.agentRunFeeUnfunded.titleSwitchToAuto':
     'Usage is used up. Switch to Auto model to continue',
@@ -1418,11 +1418,11 @@ export default {
   'messageAction.regenerate': 'Regenerate',
   'messageAction.select': 'Select',
   'messageLink.openInSideBrowser': 'Open in side browser',
-  'clientLlmWait.title': 'Waiting for a LobeHub client to run {{provider}}',
+  'clientLlmWait.title': 'Waiting for a NorthCX client to run {{provider}}',
   'clientLlmWait.descHere':
     'This run needs {{provider}}, which only your own device can reach. Continue it on this device, or it stops waiting at {{time}}.',
   'clientLlmWait.descElsewhere':
-    'This run needs {{provider}}, which only your own device can reach. Open LobeHub on the device running {{provider}} and the run continues on its own. It stops waiting at {{time}}.',
+    'This run needs {{provider}}, which only your own device can reach. Open NorthCX on the device running {{provider}} and the run continues on its own. It stops waiting at {{time}}.',
   'clientLlmWait.continue': 'Continue on this device',
   'clientLlmWait.notWaiting':
     'This run is no longer waiting. It may have been picked up by another device, stopped, or timed out.',
@@ -1505,7 +1505,7 @@ export default {
   'messages.tokenDetails.average': 'Average price per 1M tokens',
   'messages.tokenDetails.cliCredits.title': '{{value}} credits',
   'messages.tokenDetails.cliCredits.tooltip':
-    'Subscription credits reported by the agent CLI for this turn. The CLI bills in credits instead of reporting tokens; this is separate from your LobeHub usage.',
+    'Subscription credits reported by the agent CLI for this turn. The CLI bills in credits instead of reporting tokens; this is separate from your NorthCX usage.',
   'messages.tokenDetails.cacheRate': 'Cache rate',
   'messages.tokenDetails.input': 'Input',
   'messages.tokenDetails.inputAudio': 'Audio input',
@@ -1557,12 +1557,12 @@ export default {
   'createModal.skillSuggestion.actions.install': 'Add skill',
   'createModal.skillSuggestion.actions.installing': 'Adding…',
   'createModal.skillSuggestion.actions.openSkills': 'View in skills',
-  'createModal.skillSuggestion.actions.tryInLobeAI': 'Use in LobeAI',
+  'createModal.skillSuggestion.actions.tryInLobeAI': 'Use in NorthCX AI',
   'createModal.skillSuggestion.description':
     'This looks like a reusable workflow. Install the skill once, then use it across assistants.',
   'createModal.skillSuggestion.installed.description':
-    'You can use this skill in LobeAI or add it to any assistant.',
-  'createModal.skillSuggestion.installed.ready': 'Ready in LobeAI',
+    'You can use this skill in NorthCX AI or add it to any assistant.',
+  'createModal.skillSuggestion.installed.ready': 'Ready in NorthCX AI',
   'createModal.skillSuggestion.installed.title': 'Skill added',
   'createModal.skillSuggestion.installError':
     "Skill wasn't added. Retry, or create an assistant anyway.",
@@ -1575,7 +1575,7 @@ export default {
   'antigravityInstallGuide.desc':
     'Install or update the Antigravity CLI for your operating system. Run `agy acp --help` to check for ACP support.',
   'antigravityInstallGuide.menuNotification.title': 'Antigravity CLI not found',
-  'antigravityInstallGuide.reason': 'LobeHub could not start Antigravity: {{message}}',
+  'antigravityInstallGuide.reason': 'NorthCX could not start Antigravity: {{message}}',
   'antigravityInstallGuide.title': 'Install Antigravity CLI',
   'connectAgent.providerDesc.antigravity': 'Google coding agent CLI',
   'ampInstallGuide.actions.openDocs': 'Open install guide',
@@ -1587,7 +1587,7 @@ export default {
   'ampInstallGuide.installWithBrew': 'Homebrew (macOS)',
   'ampInstallGuide.installWithNpm': 'Recommended install',
   'ampInstallGuide.menuNotification.title': 'Amp CLI not found',
-  'ampInstallGuide.reason': 'LobeHub could not start Amp: {{message}}',
+  'ampInstallGuide.reason': 'NorthCX could not start Amp: {{message}}',
   'ampInstallGuide.title': 'Install Amp CLI',
   'claudeCodeInstallGuide.actions.openDocs': 'Open install guide',
   'claudeCodeInstallGuide.actions.openSystemTools': 'Open System tools',
@@ -1598,7 +1598,7 @@ export default {
   'claudeCodeInstallGuide.installWithBrew': 'Homebrew',
   'claudeCodeInstallGuide.installWithNpm': 'Recommended install',
   'claudeCodeInstallGuide.menuNotification.title': 'Claude Code CLI not found',
-  'claudeCodeInstallGuide.reason': 'LobeHub could not start Claude Code: {{message}}',
+  'claudeCodeInstallGuide.reason': 'NorthCX could not start Claude Code: {{message}}',
   'claudeCodeInstallGuide.title': 'Install Claude Code CLI',
   'codeBuddyInstallGuide.actions.openDocs': 'Open install guide',
   'codeBuddyInstallGuide.actions.openSystemTools': 'Open System tools',
@@ -1609,7 +1609,7 @@ export default {
   'codeBuddyInstallGuide.installWithBrew': 'Homebrew (macOS)',
   'codeBuddyInstallGuide.installWithNpm': 'Recommended install',
   'codeBuddyInstallGuide.menuNotification.title': 'CodeBuddy CLI not found',
-  'codeBuddyInstallGuide.reason': 'LobeHub could not start CodeBuddy: {{message}}',
+  'codeBuddyInstallGuide.reason': 'NorthCX could not start CodeBuddy: {{message}}',
   'codeBuddyInstallGuide.title': 'Install CodeBuddy CLI',
   'cliAuthGuide.actions.openDocs': 'Open sign-in guide',
   'cliAuthGuide.actions.openCloudCredentials': 'Update cloud token',
@@ -1685,7 +1685,7 @@ export default {
   'codexInstallGuide.installWithBrew': 'Homebrew (macOS)',
   'codexInstallGuide.installWithNpm': 'Recommended install',
   'codexInstallGuide.menuNotification.title': 'Codex CLI not found',
-  'codexInstallGuide.reason': 'LobeHub could not start Codex: {{message}}',
+  'codexInstallGuide.reason': 'NorthCX could not start Codex: {{message}}',
   'codexInstallGuide.title': 'Install Codex CLI',
   'copilotInstallGuide.actions.openDocs': 'Open install guide',
   'copilotInstallGuide.actions.openSystemTools': 'Open System tools',
@@ -1696,7 +1696,7 @@ export default {
   'copilotInstallGuide.installWithBrew': 'Homebrew (macOS / Linux)',
   'copilotInstallGuide.installWithNpm': 'Recommended install',
   'copilotInstallGuide.menuNotification.title': 'GitHub Copilot CLI not found',
-  'copilotInstallGuide.reason': 'LobeHub could not start GitHub Copilot: {{message}}',
+  'copilotInstallGuide.reason': 'NorthCX could not start GitHub Copilot: {{message}}',
   'copilotInstallGuide.title': 'Install GitHub Copilot CLI',
   'cursorInstallGuide.actions.openDocs': 'Open install guide',
   'cursorInstallGuide.actions.openSystemTools': 'Open System tools',
@@ -1706,7 +1706,7 @@ export default {
     'Cursor needs the Cursor CLI to run locally. Install it and make sure the `agent` command is available in your PATH.',
   'cursorInstallGuide.installWithNpm': 'Recommended install',
   'cursorInstallGuide.menuNotification.title': 'Cursor CLI not found',
-  'cursorInstallGuide.reason': 'LobeHub could not start Cursor: {{message}}',
+  'cursorInstallGuide.reason': 'NorthCX could not start Cursor: {{message}}',
   'cursorInstallGuide.title': 'Install Cursor CLI',
   'droidInstallGuide.actions.openDocs': 'Open install guide',
   'droidInstallGuide.actions.openSystemTools': 'Open System tools',
@@ -1716,7 +1716,7 @@ export default {
     'Factory Droid needs the Droid CLI to run locally. Install it and make sure the `droid` command is available in your PATH.',
   'droidInstallGuide.installWithNpm': 'Recommended install',
   'droidInstallGuide.menuNotification.title': 'Factory Droid CLI not found',
-  'droidInstallGuide.reason': 'LobeHub could not start Factory Droid: {{message}}',
+  'droidInstallGuide.reason': 'NorthCX could not start Factory Droid: {{message}}',
   'droidInstallGuide.title': 'Install Factory Droid CLI',
   'devinInstallGuide.actions.openDocs': 'Open install guide',
   'devinInstallGuide.actions.openSystemTools': 'Open System tools',
@@ -1727,7 +1727,7 @@ export default {
   'devinInstallGuide.installWithBrew': 'Windows PowerShell',
   'devinInstallGuide.installWithNpm': 'macOS / Linux / WSL',
   'devinInstallGuide.menuNotification.title': 'Devin CLI not found',
-  'devinInstallGuide.reason': 'LobeHub could not start Devin: {{message}}',
+  'devinInstallGuide.reason': 'NorthCX could not start Devin: {{message}}',
   'devinInstallGuide.title': 'Install Devin CLI',
   'grokBuildInstallGuide.actions.openDocs': 'Open install guide',
   'grokBuildInstallGuide.actions.openSystemTools': 'Open System tools',
@@ -1738,7 +1738,7 @@ export default {
   'grokBuildInstallGuide.installWithBrew': 'Windows PowerShell',
   'grokBuildInstallGuide.installWithNpm': 'macOS / Linux',
   'grokBuildInstallGuide.menuNotification.title': 'Grok Build CLI not found',
-  'grokBuildInstallGuide.reason': 'LobeHub could not start Grok Build: {{message}}',
+  'grokBuildInstallGuide.reason': 'NorthCX could not start Grok Build: {{message}}',
   'grokBuildInstallGuide.title': 'Install Grok Build CLI',
   'workingDirectoryGuide.actions.resetToSource': 'Switch back to {{name}} and retry',
   'workingDirectoryGuide.actions.retry': 'Retry',
@@ -1760,7 +1760,7 @@ export default {
   'opencodeInstallGuide.installWithBrew': 'Alternative install',
   'opencodeInstallGuide.installWithNpm': 'Recommended install',
   'opencodeInstallGuide.menuNotification.title': 'OpenCode CLI not found',
-  'opencodeInstallGuide.reason': 'LobeHub could not start OpenCode: {{message}}',
+  'opencodeInstallGuide.reason': 'NorthCX could not start OpenCode: {{message}}',
   'opencodeInstallGuide.title': 'Install OpenCode CLI',
   'piInstallGuide.actions.openDocs': 'Open install guide',
   'piInstallGuide.actions.openSystemTools': 'Open System tools',
@@ -1770,7 +1770,7 @@ export default {
     'Pi needs its CLI to run locally. Install it and make sure the pi command is available in your PATH.',
   'piInstallGuide.installWithNpm': 'Recommended install',
   'piInstallGuide.menuNotification.title': 'Pi CLI not found',
-  'piInstallGuide.reason': 'LobeHub could not start Pi: {{message}}',
+  'piInstallGuide.reason': 'NorthCX could not start Pi: {{message}}',
   'piInstallGuide.title': 'Install Pi CLI',
   'qoderInstallGuide.actions.openDocs': 'Open install guide',
   'qoderInstallGuide.actions.openSystemTools': 'Open System tools',
@@ -1781,7 +1781,7 @@ export default {
   'qoderInstallGuide.installWithBrew': 'npm install',
   'qoderInstallGuide.installWithNpm': 'Recommended install',
   'qoderInstallGuide.menuNotification.title': 'Qoder CLI not found',
-  'qoderInstallGuide.reason': 'LobeHub could not start Qoder: {{message}}',
+  'qoderInstallGuide.reason': 'NorthCX could not start Qoder: {{message}}',
   'qoderInstallGuide.title': 'Install Qoder CLI',
   'quickChatSwitcher.empty': 'No assistants found',
   'quickChatSwitcher.more': 'More assistants',
@@ -1795,7 +1795,7 @@ export default {
   'kimiCodeInstallGuide.installWithBrew': 'Windows PowerShell',
   'kimiCodeInstallGuide.installWithNpm': 'Recommended install',
   'kimiCodeInstallGuide.menuNotification.title': 'Kimi Code CLI not found',
-  'kimiCodeInstallGuide.reason': 'LobeHub could not start Kimi Code: {{message}}',
+  'kimiCodeInstallGuide.reason': 'NorthCX could not start Kimi Code: {{message}}',
   'kimiCodeInstallGuide.title': 'Install Kimi Code CLI',
   'traeInstallGuide.actions.openDocs': 'Open official docs',
   'traeInstallGuide.actions.openSystemTools': 'Open System tools',
@@ -1804,7 +1804,7 @@ export default {
   'traeInstallGuide.desc':
     'TRAE CLI requires the TRAE Enterprise (TraeCode) command-line tool. Follow the official documentation to install or enable it for your account.',
   'traeInstallGuide.menuNotification.title': 'TRAE CLI not found',
-  'traeInstallGuide.reason': 'LobeHub could not start TRAE CLI: {{message}}',
+  'traeInstallGuide.reason': 'NorthCX could not start TRAE CLI: {{message}}',
   'traeInstallGuide.title': 'Install TRAE CLI',
   'addAgent': 'Add assistant',
   'addAgentFromList': 'Add from assistant list',
@@ -1917,7 +1917,7 @@ export default {
   'connectAgent.create.doneTitleMany': '{{total}} assistants connected',
   'connectAgent.create.syncHistory': 'Sync chat history',
   'connectAgent.create.syncHistoryHint':
-    'Bring earlier local sessions into LobeHub as topics you can continue',
+    'Bring earlier local sessions into NorthCX as topics you can continue',
   'connectAgent.create.syncHistoryNone': 'No local history to sync',
   'connectAgent.create.syncHistoryResult': 'Synced {{sessions}} sessions · {{messages}} messages',
   'connectAgent.create.syncHistoryFailed': ', {{count}} failed',
@@ -2104,7 +2104,7 @@ export default {
   'chatMode.agent': 'Assistant',
   'plus.search.appSearch': 'Smart search',
   'plus.search.appSearchDesc':
-    'LobeHub optimized search service, delivering best retrieval results.',
+    'NorthCX optimized search service, delivering best retrieval results.',
   'plus.search.modelSearch': 'Provider search',
   'plus.search.modelSearchDesc': 'May cause unexpected behavior when enabled, not recommended.',
   'plus.search.off': 'Off',
@@ -2358,7 +2358,7 @@ export default {
   'sharePage.file.noPreview.desc': 'Download it to open it on your device.',
   'sharePage.file.noPreview.title': "This file can't be previewed here",
   'sharePage.menu.copyLink': 'Copy link',
-  'sharePage.menu.goToLobeHub': 'Go to LobeHub',
+  'sharePage.menu.goToLobeHub': 'Go to NorthCX',
   'sharePage.menu.more': 'More',
   'sharePage.menu.report': 'Report',
   'sharePage.meta.artifactDescription': 'An artifact shared from {{appName}}.',
@@ -3878,7 +3878,7 @@ export default {
     "Couldn't load sub-tasks. Click the progress badge to retry.",
   'taskList.title': 'Tasks',
   'taskList.unassigned': 'Unassigned',
-  'taskList.unassignedAgentHint': 'Lobe AI will run this task when no assistant is selected',
+  'taskList.unassignedAgentHint': 'NorthCX AI will run this task when no assistant is selected',
   'taskList.assignTo': 'Assign to',
   'taskList.assigneeSearch.agentEmpty': 'No matching assistant',
   'taskList.assigneeSearch.agentPlaceholder': 'Search assistant...',
@@ -4413,7 +4413,7 @@ export default {
   'workingPanel.overview.pr.autoFix.disableFailed': "Couldn't turn off auto-fix for {{name}}",
   'workingPanel.overview.pr.autoFix.enableFailed': "Couldn't turn on auto-fix for {{name}}",
   'workingPanel.overview.pr.autoFix.noApp':
-    'Install the LobeHub GitHub App on this repository to use auto-fix',
+    'Install the NorthCX GitHub App on this repository to use auto-fix',
   'workingPanel.overview.pr.autoFix.openOwner': 'Go to that topic',
   'workingPanel.overview.pr.autoFix.otherTopic': 'Notifies the assistant in the topic "{{title}}"',
   'workingPanel.overview.pr.autoFix.otherTopicHidden': 'Notifies the assistant in another topic',

@@ -1,8 +1,7 @@
-import { fetchAcceptanceSkillBundle } from '@northcx/builtin-skills/acceptance';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 
-import { publicProcedure, router } from '@/libs/trpc/lambda';
+import { router } from '@/libs/trpc/lambda';
 import { markSilentTRPCErrorLog } from '@/libs/trpc/utils/errorLogger';
 import { finalizeVerifyRun } from '@/server/services/verify';
 
@@ -180,29 +179,6 @@ export const executionRouter = router({
         outputTokens: row.outputTokens ?? null,
         provider: row.provider ?? null,
       };
-    }),
-  /**
-   * Serve a pullable skill bundle (`SKILL.md` + inline resource files) by
-   * identifier without authentication. Keep the legacy alias while sourcing
-   * all installers from the upstream default branch (or an explicitly selected tag).
-   */
-  getSkillBundle: publicProcedure
-    .input(
-      z.object({
-        identifier: z.string(),
-        version: z
-          .string()
-          .regex(/^v?\d+\.\d+\.\d+$/)
-          .optional(),
-      }),
-    )
-    .query(async ({ input }) => {
-      if (input.identifier !== 'acceptance' && input.identifier !== 'verify')
-        throw new TRPCError({
-          code: 'NOT_FOUND',
-          message: `No pullable skill with identifier "${input.identifier}"`,
-        });
-      return fetchAcceptanceSkillBundle(input.version);
     }),
   getVerifyState: verifyProcedure
     .input(z.object({ operationId: z.string() }))

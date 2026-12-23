@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useUserStore } from '@/store/user';
 
 import AcceptanceEmptyDetail from './EmptyDetail';
-import AcceptanceWorkspace, { shouldShowAcceptanceOnboarding } from './index';
+import AcceptanceWorkspace from './index';
 
 const { panel, listRead } = vi.hoisted(() => ({
   listRead: vi.fn<(enabled: boolean, options: unknown) => object>(() => ({})),
@@ -107,42 +107,5 @@ describe('AcceptanceWorkspace public access', () => {
     act(() => useUserStore.setState({ isSignedIn: true }));
     expect(screen.getByText('acceptance.workspace.emptyDetail.description')).toBeInTheDocument();
     expect(screen.queryByText('auth:login')).not.toBeInTheDocument();
-    expect(listRead.mock.calls.some(([enabled]) => enabled)).toBe(true);
-  });
-});
-
-describe('shouldShowAcceptanceOnboarding', () => {
-  it('uses the full-page onboarding only after the complete list resolves empty', () => {
-    expect(shouldShowAcceptanceOnboarding({ data: [], enabled: true, isLoading: false })).toBe(
-      true,
-    );
-    expect(shouldShowAcceptanceOnboarding({ data: [{}], enabled: true, isLoading: false })).toBe(
-      false,
-    );
-    expect(shouldShowAcceptanceOnboarding({ data: [], enabled: true, isLoading: true })).toBe(
-      false,
-    );
-    expect(
-      shouldShowAcceptanceOnboarding({
-        data: [],
-        enabled: true,
-        error: new Error('network'),
-        isLoading: false,
-      }),
-    ).toBe(false);
-    expect(shouldShowAcceptanceOnboarding({ data: [], enabled: false, isLoading: false })).toBe(
-      false,
-    );
-  });
-
-  it('never swallows a deep-linked acceptance behind the onboarding, even with an empty own list', () => {
-    expect(
-      shouldShowAcceptanceOnboarding({
-        data: [],
-        enabled: true,
-        hasDeepLink: true,
-        isLoading: false,
-      }),
-    ).toBe(false);
   });
 });

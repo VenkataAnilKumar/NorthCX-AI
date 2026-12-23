@@ -1,14 +1,11 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { major, minor } from 'semver';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import * as activeWorkspaceModule from '@/business/client/hooks/useActiveWorkspaceId';
-import { CURRENT_VERSION } from '@/const/version';
 import {
   HOME_CUSTOMIZE_DEFAULTS,
   HOME_DEFAULTS_VERSION,
 } from '@/features/Home/CustomizeModal/config';
-import { globalService } from '@/services/global';
 import { useGlobalStore } from '@/store/global/index';
 import { createInitialSystemStatus, initialState } from '@/store/global/initialState';
 import { withSWR } from '~test-utils';
@@ -435,103 +432,6 @@ describe('createPreferenceSlice', () => {
       });
 
       expect(navigate).toHaveBeenCalledWith('/agent/session-id');
-    });
-  });
-
-  describe('useCheckLatestVersion', () => {
-    it('should set hasNewVersion to false if there is no new version', async () => {
-      const latestVersion = '0.0.1';
-
-      vi.spyOn(globalService, 'getLatestVersion').mockResolvedValueOnce(latestVersion);
-
-      const { result } = renderHook(() => useGlobalStore().useCheckLatestVersion(), {
-        wrapper: withSWR,
-      });
-
-      await waitFor(() => {
-        expect(result.current.data).toBe(latestVersion);
-      });
-
-      expect(useGlobalStore.getState().hasNewVersion).toBeUndefined();
-      expect(useGlobalStore.getState().latestVersion).toBeUndefined();
-    });
-
-    it('should set hasNewVersion to true if there is a new version', async () => {
-      const latestVersion = '10000000.0.0';
-
-      vi.spyOn(globalService, 'getLatestVersion').mockResolvedValueOnce(latestVersion);
-
-      const { result } = renderHook(() => useGlobalStore().useCheckLatestVersion(), {
-        wrapper: withSWR,
-      });
-
-      await waitFor(() => {
-        expect(result.current.data).toBe(latestVersion);
-      });
-
-      expect(useGlobalStore.getState().hasNewVersion).toBe(true);
-      expect(useGlobalStore.getState().latestVersion).toBe(latestVersion);
-    });
-
-    it('should set hasNewVersion to false if the version is same minor', async () => {
-      const latestVersion = `${major(CURRENT_VERSION)}.${minor(CURRENT_VERSION)}.9999999`;
-
-      vi.spyOn(globalService, 'getLatestVersion').mockResolvedValueOnce(latestVersion);
-
-      const { result } = renderHook(() => useGlobalStore().useCheckLatestVersion(), {
-        wrapper: withSWR,
-      });
-
-      await waitFor(() => {
-        expect(result.current.data).toBe(latestVersion);
-      });
-
-      expect(useGlobalStore.getState().hasNewVersion).toBeUndefined();
-      expect(useGlobalStore.getState().latestVersion).toBeUndefined();
-    });
-
-    it('should set hasNewVersion to true if there is a minor version', async () => {
-      const latestVersion = `${major(CURRENT_VERSION)}.${minor(CURRENT_VERSION) + 10}.0`;
-
-      vi.spyOn(globalService, 'getLatestVersion').mockResolvedValueOnce(latestVersion);
-
-      const { result } = renderHook(() => useGlobalStore().useCheckLatestVersion(), {
-        wrapper: withSWR,
-      });
-
-      await waitFor(() => {
-        expect(result.current.data).toBe(latestVersion);
-      });
-
-      expect(useGlobalStore.getState().hasNewVersion).toBe(true);
-      expect(useGlobalStore.getState().latestVersion).toBe(latestVersion);
-    });
-
-    it('should handle invalid latest version', async () => {
-      const latestVersion = 'invalid.version';
-
-      vi.spyOn(globalService, 'getLatestVersion').mockResolvedValueOnce(latestVersion);
-
-      const { result } = renderHook(() => useGlobalStore().useCheckLatestVersion(), {
-        wrapper: withSWR,
-      });
-
-      await waitFor(() => {
-        expect(result.current.data).toBe(latestVersion);
-      });
-
-      expect(useGlobalStore.getState().hasNewVersion).toBeUndefined();
-      expect(useGlobalStore.getState().latestVersion).toBeUndefined();
-    });
-
-    it('should not fetch version when check is disabled', () => {
-      const getLatestVersionSpy = vi.spyOn(globalService, 'getLatestVersion');
-
-      renderHook(() => useGlobalStore().useCheckLatestVersion(false), {
-        wrapper: withSWR,
-      });
-
-      expect(getLatestVersionSpy).not.toHaveBeenCalled();
     });
   });
 

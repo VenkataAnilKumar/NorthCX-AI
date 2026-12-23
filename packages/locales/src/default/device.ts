@@ -58,7 +58,7 @@ export default {
   'showcase.hero.ctaCreate': 'Create cloud machine',
   'showcase.hero.ctaUpgrade': 'Upgrade to unlock cloud machines',
   'showcase.hero.personal.desc':
-    'Skip local setup and keep your computer off. LobeHub runs a dedicated cloud machine with persistent files that wakes on demand.',
+    'Skip local setup and keep your computer off. NorthCX runs a dedicated cloud machine with persistent files that wakes on demand.',
   'showcase.hero.personal.hintUpgrade':
     'Included on paid plans with monthly cloud machine runtime.',
   'showcase.hero.personal.pillars.alwaysOn.desc':
@@ -89,7 +89,7 @@ export default {
   'showcase.toolbar.ctaCreate': 'Create cloud machine',
   'showcase.toolbar.ctaUpgrade': 'Get cloud machine',
   'streaming.access.accessibility.desc':
-    'System Settings is open on {{name}}. Turn on LobeHub in the Accessibility list there, then try again.',
+    'System Settings is open on {{name}}. Turn on NorthCX in the Accessibility list there, then try again.',
   'streaming.access.consent.expires': 'The request is declined after 30 seconds without an answer.',
   'streaming.access.consent.stepAllow':
     'Click “Allow”. To skip this next time, click “Always Allow This Device”.',
@@ -101,7 +101,7 @@ export default {
   'streaming.access.denied.title': 'Viewing {{name}} needs approval',
   'streaming.access.retry': 'Try again',
   'streaming.access.screenRecording.stepAllow':
-    'Turn on LobeHub in the list. If macOS asks, quit and reopen LobeHub.',
+    'Turn on NorthCX in the list. If macOS asks, quit and reopen NorthCX.',
   'streaming.access.screenRecording.stepFind':
     'On that Mac, go to System Settings. It is open at the screen recording permission.',
   'streaming.access.screenRecording.stepRetry':
@@ -122,7 +122,7 @@ export default {
   'streaming.clipboard.sync': 'Sync automatically',
   'streaming.clipboard.syncFailed': 'Clipboard sync is not working: {{detail}}',
   'streaming.clipboard.syncOutdated':
-    'Update LobeHub on the remote Mac to bring what you copy there back here',
+    'Update NorthCX on the remote Mac to bring what you copy there back here',
   'streaming.clipboard.syncTooLarge': 'Not synced: the copied content is over 10 MB',
   'streaming.clipboard.title': 'Clipboard',
   'streaming.clipboard.writeFailed': 'Could not write to this clipboard: {{detail}}',
@@ -134,26 +134,26 @@ export default {
   'streaming.ended.close': 'Close window',
   'streaming.ended.closePortal': 'Close',
   'streaming.ended.connect_timeout':
-    'The Mac did not answer. Make sure it is online and runs the latest LobeHub.',
+    'The Mac did not answer. Make sure it is online and runs the latest NorthCX.',
   'streaming.ended.connection_failed': 'Could not connect to the Mac',
   'streaming.ended.connection_lost': 'The connection was lost',
   'streaming.ended.disconnected_on_host': 'Disconnected on the Mac',
   'streaming.ended.host_exited': 'Streaming stopped unexpectedly',
   'streaming.ended.host_start_failed':
-    "Remote view couldn't start on this Mac. Update LobeHub and try again.",
+    "Remote view couldn't start on this Mac. Update NorthCX and try again.",
   'streaming.ended.local_network_denied':
-    "LobeHub can't reach your local network. If it's already on in System Settings → Privacy & Security → Local Network, restart LobeHub. Otherwise, turn it on there first.",
+    "NorthCX can't reach your local network. If it's already on in System Settings → Privacy & Security → Local Network, restart NorthCX. Otherwise, turn it on there first.",
   'streaming.ended.not_personal': 'Only your own devices can be viewed',
   'streaming.ended.peer_closed': 'The Mac ended the session',
   'streaming.ended.peer_local_network_denied':
-    "LobeHub on {{name}} can't reach the local network. Restart LobeHub on that Mac. If that doesn't help, turn it on there in System Settings → Privacy & Security → Local Network.",
+    "NorthCX on {{name}} can't reach the local network. Restart NorthCX on that Mac. If that doesn't help, turn it on there in System Settings → Privacy & Security → Local Network.",
   'streaming.ended.relay_unavailable':
     "These two Macs can't connect directly, and relayed connections aren't included in your plan. Put both on the same network and try again.",
   'streaming.ended.replaced': 'A newer session replaced this one',
   'streaming.ended.self': 'This is the Mac you are using',
   'streaming.ended.signed_out': 'You signed out',
   'streaming.ended.target_cannot_stream':
-    'This device cannot be viewed remotely. Update LobeHub on that Mac.',
+    'This device cannot be viewed remotely. Update NorthCX on that Mac.',
   'streaming.ended.target_offline': 'The Mac is offline',
   'streaming.ended.title': 'Remote view ended',
   'streaming.ended.unknown': 'The session ended',
@@ -164,9 +164,9 @@ export default {
   'streaming.error.boot_failed': 'The Simulator could not boot',
   'streaming.error.consent_denied': 'Viewing the desktop was not allowed on the Mac',
   'streaming.error.input_unavailable':
-    'You can watch but not control. Controlling the desktop needs Accessibility permission for LobeHub on that Mac.',
+    'You can watch but not control. Controlling the desktop needs Accessibility permission for NorthCX on that Mac.',
   'streaming.error.screen_recording_denied':
-    'That Mac has not given LobeHub Screen Recording permission. System Settings is now open on it.',
+    'That Mac has not given NorthCX Screen Recording permission. System Settings is now open on it.',
   'streaming.error.source_stopped': 'What you were viewing has stopped',
   'streaming.error.source_unavailable': 'This is no longer available on the Mac',
   'streaming.error.unknown': 'Something went wrong',
@@ -181,11 +181,11 @@ export default {
   'streaming.files.dropRefused': 'Files can be sent while you view the desktop',
   'streaming.files.failed.cancelled': 'Cancelled',
   'streaming.files.failed.downloads_denied':
-    "LobeHub on {{name}} can't save to Downloads. Allow it on that Mac in System Settings → Privacy & Security → Files & Folders.",
+    "NorthCX on {{name}} can't save to Downloads. Allow it on that Mac in System Settings → Privacy & Security → Files & Folders.",
   'streaming.files.failed.ended': 'The view ended before this file was sent',
   'streaming.files.failed.folder': "Folders can't be sent yet. Compress it and send the archive.",
   'streaming.files.failed.not_allowed': 'Open the desktop first, then send the file again',
-  'streaming.files.failed.outdated': 'Update LobeHub on {{name}} to receive files',
+  'streaming.files.failed.outdated': 'Update NorthCX on {{name}} to receive files',
   'streaming.files.failed.unreadable': "This file couldn't be read",
   'streaming.files.failed.write_failed': "{{name}} couldn't save this file: {{message}}",
   'streaming.files.progress': '{{sent}} of {{size}}',
@@ -203,26 +203,26 @@ export default {
   'streaming.keys.volumeDown': 'Volume down',
   'streaming.keys.volumeUp': 'Volume up',
   'streaming.localNetwork.openSettings': 'Open System Settings',
-  'streaming.localNetwork.restart': 'Restart LobeHub',
+  'streaming.localNetwork.restart': 'Restart NorthCX',
   'streaming.localNetwork.restartConfirm.content':
-    'LobeHub quits and opens again. Assistant runs, terminals and remote views running in it stop.',
+    'NorthCX quits and opens again. Assistant runs, terminals and remote views running in it stop.',
   'streaming.localNetwork.restartConfirm.ok': 'Restart',
-  'streaming.localNetwork.restartConfirm.title': 'Restart LobeHub?',
-  'streaming.localNetwork.restartPeer': 'Restart LobeHub on {{name}}',
+  'streaming.localNetwork.restartConfirm.title': 'Restart NorthCX?',
+  'streaming.localNetwork.restartPeer': 'Restart NorthCX on {{name}}',
   'streaming.localNetwork.restartPeerConfirm.content':
-    'LobeHub on {{name}} quits and opens again. Assistant runs, terminals and remote views running in it stop.',
-  'streaming.localNetwork.restartPeerConfirm.title': 'Restart LobeHub on {{name}}?',
-  'streaming.localNetwork.restartPeerFailed': "Couldn't restart LobeHub on {{name}}: {{message}}",
+    'NorthCX on {{name}} quits and opens again. Assistant runs, terminals and remote views running in it stop.',
+  'streaming.localNetwork.restartPeerConfirm.title': 'Restart NorthCX on {{name}}?',
+  'streaming.localNetwork.restartPeerFailed': "Couldn't restart NorthCX on {{name}}: {{message}}",
   'streaming.localNetwork.restartPeerSent':
-    'LobeHub on {{name}} is restarting. Try again in a moment.',
+    'NorthCX on {{name}} is restarting. Try again in a moment.',
   'streaming.localNetwork.restartPeerUnsupported':
-    'LobeHub on {{name}} is too old to restart from here. Restart it on that Mac.',
+    'NorthCX on {{name}} is too old to restart from here. Restart it on that Mac.',
   'streaming.openFailed': 'Could not open remote view: {{message}}',
   'streaming.portal.openInWindow': 'Open in a window (desktop included)',
   'streaming.portal.title': '{{name}} · Simulator',
   'streaming.quality.auto': 'Automatic',
   'streaming.quality.maxBitrate': 'Maximum bitrate',
-  'streaming.quality.outdated': 'Update LobeHub on {{name}} to change the picture quality',
+  'streaming.quality.outdated': 'Update NorthCX on {{name}} to change the picture quality',
   'streaming.quality.resolution': 'Resolution',
   'streaming.quality.title': 'Picture quality',
   'streaming.remoteView': 'Remote view',
@@ -257,7 +257,7 @@ export default {
   'streaming.unattended.revoked': 'Revoked. {{name}} will be asked next time.',
   'streaming.unattended.title': 'Devices that view this Mac without asking',
   'streaming.unlock.notAllowed':
-    'This Mac can’t be unlocked from here. Allow viewing its desktop, and allow LobeHub under Privacy & Security → Accessibility on that Mac.',
+    'This Mac can’t be unlocked from here. Allow viewing its desktop, and allow NorthCX under Privacy & Security → Accessibility on that Mac.',
   'streaming.unlock.placeholder': 'Login password of {{name}}',
   'streaming.unlock.remember': 'Remember in Vault',
   'streaming.unlock.saveFailed': 'Unlocked, but the password couldn’t be saved to Vault',
@@ -463,7 +463,7 @@ export default {
   // Branch picked for a new topic, switched or forked on send.
   'workingDirectory.branchCheckedOutHere': 'Checked out here',
   'workingDirectory.deviceOutdated':
-    'The LobeHub app or lh CLI on this device is too old for this. Update it and try again.',
+    'The NorthCX app or lh CLI on this device is too old for this. Update it and try again.',
   'workingDirectory.drive.pickFailedRetry':
     "Couldn't switch to this folder. Check your network and try again.",
   'workingDirectory.occupiedBranchConfirm': 'Create branch and send',

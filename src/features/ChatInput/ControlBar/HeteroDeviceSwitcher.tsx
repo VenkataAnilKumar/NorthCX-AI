@@ -7,21 +7,13 @@ import { HETEROGENEOUS_TYPE_LABELS } from '@northcx/heterogeneous-agents';
 import type { DeviceExecutionTarget, DeviceListItem } from '@northcx/types';
 import { agentDisplayName, isManagedCloudDevice } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
-import {
-  ChevronDownIcon,
-  ExternalLinkIcon,
-  InfoIcon,
-  MonitorDownIcon,
-  SettingsIcon,
-  ShieldCheckIcon,
-} from 'lucide-react';
+import { ChevronDownIcon, InfoIcon, SettingsIcon, ShieldCheckIcon } from 'lucide-react';
 import { memo, type ReactNode, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import ManagedDeviceCreateEntry from '@/business/client/features/ManagedDeviceCreateEntry';
 import InstantSwitch from '@/components/InstantSwitch';
 import { ICON_SIZE } from '@/const/iconSize';
-import { DOWNLOAD_URL } from '@/const/url';
 import { useChatInputResourceAccess } from '@/features/ChatInput/hooks/useChatInputResourceAccess';
 import { useLocalSandboxCapability } from '@/features/ChatInput/hooks/useLocalSandboxCapability';
 import {
@@ -104,13 +96,6 @@ const styles = stylex.create({
     backgroundColor: { 'default': null, ':hover': 'transparent' },
     backgroundImage: { 'default': null, ':hover': 'none' },
   },
-  desc: {
-    display: 'flex',
-    gap: '6px',
-    alignItems: 'center',
-    fontSize: '11px',
-    color: cssVar.colorTextDescription,
-  },
   extraInfo: {
     cursor: 'help',
     display: 'flex',
@@ -124,38 +109,6 @@ const styles = stylex.create({
     fontSize: '12px',
     color: cssVar.colorTextQuaternary,
   },
-  downloadCard: {
-    cursor: 'pointer',
-    display: 'flex',
-    gap: '8px',
-    alignItems: 'center',
-    paddingBlock: densityTokens['--lobe-density-space-xs'],
-    paddingInline: '8px',
-    borderRadius: cssVar.borderRadius,
-    textDecoration: 'none',
-    transition: 'background-color 0.2s',
-    backgroundColor: { 'default': null, ':hover': cssVar.colorFillTertiary },
-    backgroundImage: { 'default': null, ':hover': 'none' },
-  },
-  downloadCardArrow: { flex: 'none', marginInlineStart: 'auto', color: cssVar.colorTextQuaternary },
-  optionIcon: {
-    display: 'flex',
-    flex: 'none',
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '16px',
-    height: '16px',
-    color: cssVar.colorText,
-  },
-  optionMeta: { display: 'flex', flex: '1', flexDirection: 'column', gap: '1px', minWidth: '0' },
-  optionTitle: {
-    overflow: 'hidden',
-    fontSize: '13px',
-    fontWeight: 500,
-    color: cssVar.colorText,
-    textOverflow: 'ellipsis',
-    whiteSpace: 'nowrap',
-  },
   header: {
     display: 'flex',
     gap: '6px',
@@ -167,15 +120,6 @@ const styles = stylex.create({
   headerInfo: {
     cursor: 'help',
     color: { 'default': cssVar.colorTextQuaternary, ':hover': cssVar.colorTextSecondary },
-    transition: 'color 0.2s',
-  },
-  headerLink: {
-    display: 'flex',
-    gap: '4px',
-    alignItems: 'center',
-    fontSize: '11px',
-    color: { 'default': cssVar.colorTextQuaternary, ':hover': cssVar.colorPrimary },
-    textDecoration: 'none',
     transition: 'color 0.2s',
   },
   headerTitle: { fontSize: '12px', fontWeight: 500, color: cssVar.colorTextTertiary },
@@ -740,17 +684,7 @@ const HeteroDeviceSwitcher = memo<HeteroDeviceSwitcherProps>(({ agentId, placeme
             <Icon icon={SettingsIcon} />
             <span>{t('heteroAgent.executionTarget.manage')}</span>
           </button>
-        ) : (
-          <a
-            {...stylex.props(styles.headerLink)}
-            href={DOWNLOAD_URL.default}
-            rel="noreferrer"
-            target="_blank"
-          >
-            <Icon icon={ExternalLinkIcon} />
-            <span>{t('heteroAgent.executionTarget.downloadDesktop')}</span>
-          </a>
-        )}
+        ) : null}
       </div>
       {scopeView.scoped && scopeView.scope ? (
         <ExecutionScopeSwitch
@@ -987,33 +921,6 @@ const HeteroDeviceSwitcher = memo<HeteroDeviceSwitcherProps>(({ agentId, placeme
             void handleSelect('device', created.deviceId);
           }}
         />
-      ) : null}
-      {/* On web with no remote device, guide the user to the desktop app (which
-          unlocks local execution + `lh connect`) rather than a muted dead-end. */}
-      {showWebDownloadCard ? (
-        <a
-          {...stylex.props(styles.downloadCard)}
-          href={DOWNLOAD_URL.default}
-          rel="noreferrer"
-          target="_blank"
-        >
-          <div {...stylex.props(styles.optionIcon)}>
-            <Icon icon={MonitorDownIcon} size={ICON_SIZE.xs} />
-          </div>
-          <div {...stylex.props(styles.optionMeta)}>
-            <div {...stylex.props(styles.optionTitle)}>
-              {t('heteroAgent.executionTarget.downloadDesktopTitle')}
-            </div>
-            <div {...stylex.props(styles.desc)}>
-              {t('heteroAgent.executionTarget.downloadDesktopDesc')}
-            </div>
-          </div>
-          <Icon
-            className={stylex.props(styles.downloadCardArrow).className}
-            icon={ExternalLinkIcon}
-            size={ICON_SIZE.xs}
-          />
-        </a>
       ) : null}
     </Flexbox>
   );

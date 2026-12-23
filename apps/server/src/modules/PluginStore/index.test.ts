@@ -1,26 +1,37 @@
 // @vitest-environment node
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { PluginStore } from './index';
 
-const baseURL = 'https://registry.npmmirror.com/@lobehub/plugins-index/v1/files/public';
+const baseURL = 'https://plugins.example.com/index';
+
+const mockIndex = () =>
+  vi
+    .spyOn(globalThis, 'fetch')
+    .mockImplementation(async () => Response.json({ plugins: [{ identifier: 'weather' }] }));
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 describe('PluginStore', () => {
-  it('should return the default index URL when no language is provided', () => {
-    const pluginStore = new PluginStore();
-    const url = pluginStore.getPluginIndexUrl();
-    expect(url).toBe(`${baseURL}/index.en-US.json`);
+  it('is empty and calls nobody when no index is set', async () => {
+    const fetchSpy = mockIndex();
+
+    expect(await new PluginStore().getPluginList('en-US')).toEqual([]);
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 
-  it('should return the index URL for a supported language', () => {
-    const pluginStore = new PluginStore();
-    const url = pluginStore.getPluginIndexUrl('en-US');
-    expect(url).toBe(`${baseURL}/index.en-US.json`);
-  });
+  it.each([
+    [undefined, 'index.en-US.json'],
+    ['en-US', 'index.en-US.json'],
+    ['fr-FR', 'index.fr-FR.json'],
+  ])('reads the index for %s', async (locale, file) => {
+    const fetchSpy = mockIndex();
 
-  it('should return the base URL if the provided language is not supported', () => {
-    const pluginStore = new PluginStore();
-    const url = pluginStore.getPluginIndexUrl('fr-FR');
-    expect(url).toBe(`${baseURL}/index.fr-FR.json`);
+    expect(await new PluginStore(baseURL).getPluginList(locale)).toEqual([
+      { identifier: 'weather' },
+    ]);
+    expect(fetchSpy).toHaveBeenCalledWith(`${baseURL}/${file}`, expect.anything());
   });
 });

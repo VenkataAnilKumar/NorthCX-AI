@@ -1,3 +1,5 @@
+import { BRANDING_CLI_PACKAGE } from '@northcx/business-const';
+
 import { LOBEHUB_CLI_GUIDE_CONTEXT, lobeHubCliGuide } from './lobeHubCliGuide';
 import type { AgentContentBlock, AgentImageBlock } from './types';
 
@@ -64,7 +66,7 @@ const topicReferenceGuidanceProvider: HeterogeneousPromptContextProvider = {
 const lobeHubCliProvider: HeterogeneousPromptContextProvider = {
   context: LOBEHUB_CLI_GUIDE_CONTEXT,
   getContext: ({ isNewSession, lobeHubCli }) =>
-    isNewSession && lobeHubCli !== false ? lobeHubCliGuide : undefined,
+    BRANDING_CLI_PACKAGE && isNewSession && lobeHubCli !== false ? lobeHubCliGuide : undefined,
   name: 'LobeHubCliProvider',
 };
 

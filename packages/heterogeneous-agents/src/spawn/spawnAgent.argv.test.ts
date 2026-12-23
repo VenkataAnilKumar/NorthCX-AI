@@ -5,10 +5,16 @@ import * as os from 'node:os';
 import path from 'node:path';
 import { PassThrough } from 'node:stream';
 
+import type * as BusinessConst from '@northcx/business-const';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type * as resolveCliCommand from './resolveCliCommand';
 import type { SpawnAgentOptions } from './spawnAgent';
+
+vi.mock('@northcx/business-const', async (importOriginal) => ({
+  ...(await importOriginal<typeof BusinessConst>()),
+  BRANDING_CLI_PACKAGE: '@example/cli',
+}));
 
 /**
  * Golden argv of every one-shot CLI harness as `lh hetero exec` launches it.

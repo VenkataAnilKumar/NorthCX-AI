@@ -2,8 +2,8 @@ import { BRANDING_NAME } from '@northcx/business-const';
 import { kebabCase } from 'es-toolkit/compat';
 import { Hono } from 'hono';
 
+import { appEnv } from '@/envs/app';
 import { manifestModule } from '@/libs/metadata/manifest';
-import { getCanonicalUrl } from '@/server/utils/url';
 
 interface RobotsRule {
   allow?: string[];
@@ -58,7 +58,7 @@ const DAY_CACHE = 'public, max-age=86400';
 const seoRoutes = new Hono()
   .get('/robots.txt', (c) => {
     c.header('Cache-Control', DAY_CACHE);
-    return c.text(renderRobotsTxt(getCanonicalUrl()));
+    return c.text(renderRobotsTxt(appEnv.APP_URL));
   })
   .get('/manifest.webmanifest', (c) => {
     c.header('Cache-Control', DAY_CACHE);

@@ -139,7 +139,7 @@ export default {
   'response.FreePlanLimit':
     'Your free allowance is used up. Top up or upgrade your plan to continue, or use a model on your own API key.',
   'response.InsufficientBudgetForAgentRunFee':
-    'Not enough credits for the assistant run fee. Running assistants in LobeHub’s cloud carries a run fee per task, including when you use your own API key or CLI account. Top up or upgrade your plan, then try again.',
+    'Not enough credits for the assistant run fee. Running assistants in NorthCX’s cloud carries a run fee per task, including when you use your own API key or CLI account. Top up or upgrade your plan, then try again.',
   'response.InsufficientBudgetForModel':
     'Your remaining balance is insufficient for this model. Please top up, upgrade your plan, or try a less expensive model.',
   'response.GoogleAIBlockReason.BLOCKLIST':
@@ -343,7 +343,7 @@ export default {
   'unlock.visitWebsite': 'Visit Website',
   'upload.desc': 'Details: {{detail}}',
   'upload.fileOnlySupportInServerMode':
-    'The current deployment mode does not support uploading non-image files. To upload files in {{ext}} format, please switch to server database deployment or use the {{cloud}} service.',
+    'The current deployment mode does not support uploading non-image files. To upload {{ext}} files, switch to server database deployment.',
   'upload.fileTooLarge': 'This file is over the {{max}} upload limit and can’t be uploaded.',
   'upload.networkError':
     "Please check your network connection and ensure that the file storage service's cross-origin configuration is correct.",

@@ -243,7 +243,7 @@
   "createFromGithub.disconnected": "Collega GitHub per scegliere tra i tuoi repository oppure incolla un URL di repository pubblico qui sotto.",
   "createFromGithub.duplicateIdentifier": "Un altro progetto usa già questo identificatore. Scegline uno diverso.",
   "createFromGithub.duplicateName": "Esiste già un progetto con questo nome, anche nel cestino. Scegli un nome diverso.",
-  "createFromGithub.empty": "Gli account GitHub collegati non hanno ancora concesso a LobeHub l'accesso a nessun repository.",
+  "createFromGithub.empty": "Gli account GitHub collegati non hanno ancora concesso a NorthCX l'accesso a nessun repository.",
   "createFromGithub.extraRepositoriesLabel": "Altri repository",
   "createFromGithub.layoutHint": "Ogni repository viene estratto in una propria cartella, affiancata alle altre. Puoi modificarle in seguito nelle impostazioni del progetto.",
   "createFromGithub.loadFailed": "Impossibile caricare i repository da GitHub.",

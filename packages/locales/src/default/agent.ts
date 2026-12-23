@@ -165,7 +165,7 @@ export default {
   'channel.paidFeature.noticeBadge': 'Pro soon',
   'channel.comingSoon': 'Coming soon',
   'channel.comingSoonDesc':
-    'We are working on bringing this integration to LobeHub. Stay tuned for updates.',
+    'We are working on bringing this integration to NorthCX. Stay tuned for updates.',
   'channel.comingSoonTitle': '{{name}} integration is coming soon',
   'channel.copy': 'Copy',
   'channel.deleteAllChannels': 'Remove all IM bots',
@@ -215,7 +215,7 @@ export default {
     'Connect this assistant to Discord server for channel chat and direct messages.',
   'channel.documentation': 'Documentation',
   'channel.messengerPromo.action': 'Try Messenger',
-  'channel.messengerPromo.desc': 'No bot setup. Chat with LobeHub on Slack, Discord, Telegram.',
+  'channel.messengerPromo.desc': 'No bot setup. Chat with NorthCX on Slack, Discord, Telegram.',
   'channel.messengerPromo.dismiss': 'Dismiss',
   'channel.messengerPromo.title': 'Skip the setup',
   'channel.exportConfig': 'Export configuration',
@@ -240,7 +240,7 @@ export default {
   'channel.connectionError.bot_not_installed':
     "The bot isn't in any server yet. Open the invite link in the setup steps, add the bot to your server, then test again.",
   'channel.connectionError.connection_closed':
-    'The platform connection was interrupted. LobeHub will try to reconnect automatically.',
+    'The platform connection was interrupted. NorthCX will try to reconnect automatically.',
   'channel.connectionError.invalid_credentials':
     'The bot credentials are invalid. Check the application ID, secret, and access tokens.',
   'channel.connectionError.message_content_intent_disabled':
@@ -254,7 +254,7 @@ export default {
   'channel.connectionError.session_expired':
     'The bot session has expired. Save the bot again to reconnect it.',
   'channel.connectionError.upstream_unavailable':
-    'The platform service is temporarily unavailable. LobeHub will try again later.',
+    'The platform service is temporarily unavailable. NorthCX will try again later.',
   'channel.connectionError.webhook_mode_required':
     'This deployment can only connect this platform in Webhook mode. Switch the connection mode to Webhook and update the callback address in the platform console.',
   'channel.endpointUrl': 'Webhook URL',
@@ -279,25 +279,25 @@ export default {
   'channel.feishu.webhookMigrationDesc':
     'WebSocket mode provides real-time event delivery without needing a public callback URL. To migrate, switch the Connection Mode to WebSocket under Connection options on the Connect tab. No additional configuration is needed on the Feishu/Lark Open Platform.',
   'channel.imessage.description':
-    'Connect this assistant to iMessage through the local LobeHub Desktop BlueBubbles bridge.',
+    'Connect this assistant to iMessage through the local NorthCX Desktop BlueBubbles bridge.',
   'channel.imessage.applicationIdHint':
     'A stable identifier shared by the cloud bot and the Desktop bridge.',
   'channel.imessage.applicationIdPlaceholder': 'e.g. home-mac-mini',
   'channel.imessage.blueBubblesPassword': 'BlueBubbles password',
   'channel.imessage.blueBubblesPasswordHint':
-    'Stored locally in LobeHub Desktop and used only to call the local BlueBubbles server.',
+    'Stored locally in NorthCX Desktop and used only to call the local BlueBubbles server.',
   'channel.imessage.blueBubblesServerUrl': 'BlueBubbles server URL',
   'channel.imessage.blueBubblesServerUrlHint':
     'The local BlueBubbles server URL reachable from this desktop app.',
   'channel.imessage.blueBubblesServerUrlTip':
-    'If BlueBubbles and LobeHub Desktop run on the same Mac, use 127.0.0.1; if they run on different devices, enter the LAN IP.',
+    'If BlueBubbles and NorthCX Desktop run on the same Mac, use 127.0.0.1; if they run on different devices, enter the LAN IP.',
   'channel.imessage.bridgeEnabled': 'Enable bridge',
   'channel.imessage.bridgeEnabledHint':
-    'When enabled, LobeHub Desktop receives local BlueBubbles webhooks and forwards them to LobeHub.',
+    'When enabled, NorthCX Desktop receives local BlueBubbles webhooks and forwards them to NorthCX.',
   'channel.imessage.bridgeRunningDesc':
-    'This local relay forwards iMessage messages to LobeHub. You can now test the BlueBubbles connection.',
+    'This local relay forwards iMessage messages to NorthCX. You can now test the BlueBubbles connection.',
   'channel.imessage.bridgeRunningDescListening':
-    'Listening on {url}, relaying iMessage messages to LobeHub. You can now test the BlueBubbles connection.',
+    'Listening on {url}, relaying iMessage messages to NorthCX. You can now test the BlueBubbles connection.',
   'channel.imessage.bridgeRunningTitle': 'Bridge service running',
   'channel.imessage.bridgeSectionDesc':
     'Confirm the Server URL and password first, then enable the bridge and test the connection.',
@@ -306,7 +306,7 @@ export default {
   'channel.imessage.bridgeStatusFailed': 'Connection failed',
   'channel.imessage.bridgeStatusPending': 'Pending test',
   'channel.imessage.bridgeStoppedDesc':
-    'Enable the bridge to relay iMessage messages to LobeHub, then test the connection.',
+    'Enable the bridge to relay iMessage messages to NorthCX, then test the connection.',
   'channel.imessage.bridgeStoppedTitle': 'Bridge service stopped',
   'channel.imessage.bridgeTestDisabledHint': 'Enable the bridge service first.',
   'channel.imessage.bridgeMissingApplicationId': 'Enter the application ID first.',
@@ -326,11 +326,11 @@ export default {
   'channel.imessage.bridgeTestSuccess': 'BlueBubbles connection passed',
   'channel.imessage.desktopDeviceId': 'Desktop device ID',
   'channel.imessage.desktopDeviceIdHint':
-    'The LobeHub Desktop device that runs the local BlueBubbles bridge. Find it in Desktop Gateway settings.',
+    'The NorthCX Desktop device that runs the local BlueBubbles bridge. Find it in Desktop Gateway settings.',
   'channel.imessage.desktopBridge': 'Desktop bridge',
   'channel.imessage.webhookSecret': 'Webhook secret',
   'channel.imessage.webhookSecretHint':
-    'A shared secret used between LobeHub Desktop and the cloud webhook. Use the same value in the Desktop bridge config.',
+    'A shared secret used between NorthCX Desktop and the cloud webhook. Use the same value in the Desktop bridge config.',
   'channel.lark.description': 'Connect this assistant to Lark for private and group chats.',
   'channel.line.description':
     'Connect this assistant to LINE Messaging API for direct and group chats.',
@@ -366,17 +366,17 @@ export default {
     'WebSocket mode provides real-time event delivery and automatic reconnection without needing a callback URL. To migrate, create a new bot on QQ Open Platform without configuring a callback URL, then switch the Connection Mode to WebSocket under Connection options on the Connect tab.',
   'channel.webhook.botId': 'Bot ID',
   'channel.webhook.botIdHint':
-    'A name for this bot, unique across LobeHub. It is part of the inbound URL and is sent back as `botId` in every callback.',
+    'A name for this bot, unique across NorthCX. It is part of the inbound URL and is sent back as `botId` in every callback.',
   'channel.webhook.botIdPlaceholder': 'e.g. support-bot',
   'channel.webhook.botIdInvalid':
     'Use 3–64 letters, digits, "-" or "_", starting with a letter or digit (not a UUID).',
   'channel.webhook.callbackUrl': 'Callback URL',
   'channel.webhook.callbackUrlHint':
-    "Where LobeHub POSTs the assistant's replies. It must be publicly reachable; private and internal addresses are refused.",
+    "Where NorthCX POSTs the assistant's replies. It must be publicly reachable; private and internal addresses are refused.",
   'channel.webhook.callbackUrlInvalid': 'Enter an http:// or https:// URL.',
   'channel.webhook.signingSecret': 'Signing Secret',
   'channel.webhook.signingSecretHint':
-    'Shared by both directions: sign inbound requests with it, and verify the X-LobeHub-Signature on callbacks. At least 32 characters; stored encrypted.',
+    'Shared by both directions: sign inbound requests with it, and verify the X-NorthCX-Signature on callbacks. At least 32 characters; stored encrypted.',
   'channel.webhook.signingSecretInvalid':
     'The secret must be at least 32 characters with no spaces.',
   'channel.webhook.generateSecret': 'Generate secret',
@@ -434,7 +434,7 @@ export default {
   'channel.slack.webhookMigrationDesc':
     'Socket Mode provides real-time event delivery via WebSocket without exposing a public HTTP endpoint. To migrate, enable Socket Mode in your Slack app settings, generate an App-Level Token, then switch the Connection Mode to WebSocket under Connection options on the Connect tab.',
   'channel.secretTokenHint':
-    'Used to verify webhook requests from Telegram. Leave blank and LobeHub derives one for this bot — verification is always on.',
+    'Used to verify webhook requests from Telegram. Leave blank and NorthCX derives one for this bot — verification is always on.',
   'channel.secretTokenPlaceholder': 'Leave blank to auto-generate',
   'channel.telegram.description': 'Connect this assistant to Telegram for private and group chats.',
   'channel.testConnection': 'Test connection',
@@ -1058,11 +1058,11 @@ export default {
   'share.settings.link.modelDisabledTitle': 'Switch model providers to enable sharing',
   'share.settings.link.changeModel': 'Change model',
   'share.settings.modelRestriction.title':
-    'Sharing is on: models are limited to the LobeHub provider',
+    'Sharing is on: models are limited to the NorthCX provider',
   'share.settings.modelRestriction.description':
     'To choose a model from another provider, turn off sharing first.',
   'share.settings.link.modelDisabled':
-    'Your current model uses another provider. Choose a model provided by LobeHub, then turn on sharing.',
+    'Your current model uses another provider. Choose a model provided by NorthCX, then turn on sharing.',
   'share.settings.link.slugError.invalid':
     'Use lowercase letters, numbers and hyphens only, and don’t start or end with a hyphen.',
   'share.settings.link.slugError.reserved': 'This word is reserved. Please pick another one.',
@@ -1380,7 +1380,7 @@ export default {
   'share.visitor.tip.treat.coffee': '☕ Coffee',
   'share.visitor.tip.treat.gift': '🎁 Gift',
   'share.visitor.tip.unavailable': 'This assistant isn’t accepting tips right now.',
-  'share.visitor.topBar.home': 'Go to my LobeHub',
+  'share.visitor.topBar.home': 'Go to my NorthCX',
   'share.visitor.upload.creatorStorageBlocked':
     "This assistant's upload space is full. Ask its creator to free up room or raise the cap.",
   'share.visitor.upload.fileTooLarge': 'Files must be under {{max}}.',

@@ -36,7 +36,9 @@ export const createAgentAccountRegistry = (
 export const createDefaultAgentAccountRegistry = (): AgentAccountProviderRegistry =>
   createAgentAccountRegistry({
     agentMail:
-      agentIdentityEnv.ENABLED_AGENT_MAIL && agentIdentityEnv.AGENT_MAIL_API_KEY
+      agentIdentityEnv.ENABLED_AGENT_MAIL &&
+      agentIdentityEnv.AGENT_MAIL_API_KEY &&
+      agentIdentityEnv.AGENT_MAIL_API_BASE_URL
         ? {
             apiBaseUrl: agentIdentityEnv.AGENT_MAIL_API_BASE_URL,
             apiKey: agentIdentityEnv.AGENT_MAIL_API_KEY,

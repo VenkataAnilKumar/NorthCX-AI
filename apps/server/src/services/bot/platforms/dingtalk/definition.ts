@@ -1,5 +1,3 @@
-import { channelDocUrl } from '@northcx/const';
-
 import { PLATFORM_UNSUPPORTED_MESSAGE_APIS } from '../messageCapabilities';
 import type { PlatformDefinition } from '../types';
 import { DingTalkClientFactory } from './client';
@@ -15,7 +13,6 @@ export const dingtalk: PlatformDefinition = {
   nodeMessageGatewayOnly: true,
   documentation: {
     portalUrl: 'https://open-dev.dingtalk.com/',
-    setupGuideUrl: channelDocUrl('dingtalk'),
   },
   schema,
   // Replies go out as `sampleMarkdown` whenever they contain markdown.

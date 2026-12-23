@@ -43,6 +43,7 @@
     "@modelcontextprotocol/node": "~2.1.2",
     "@modelcontextprotocol/server": "~2.4.0",
     "@northcx/agent-gateway-client": "workspace:*",
+    "@northcx/business-const": "workspace:*",
     "@northcx/types": "workspace:*",
     "@northcx/utils": "workspace:*",
     "diff": "^8.0.4",

@@ -1,5 +1,3 @@
-import { channelDocUrl } from '@northcx/const';
-
 import { PLATFORM_UNSUPPORTED_MESSAGE_APIS } from '../messageCapabilities';
 import type { PlatformDefinition } from '../types';
 import { QQClientFactory } from './client';
@@ -13,7 +11,6 @@ export const qq: PlatformDefinition = {
   description: 'Connect a QQ bot',
   documentation: {
     portalUrl: 'https://q.qq.com/',
-    setupGuideUrl: channelDocUrl('qq'),
   },
   schema,
   supportsMarkdown: false,

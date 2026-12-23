@@ -17,7 +17,6 @@ import {
   useModalContext,
 } from '@lobehub/ui';
 import { Form, useForm, useWatch } from '@lobehub/ui/form';
-import { OFFICIAL_URL } from '@northcx/const';
 import { CircleHelp, Globe, ImagePlus, Trash2 } from 'lucide-react';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -55,7 +54,7 @@ const trimOptional = (value: string | undefined) => {
 };
 
 const MAX_FILE_SIZE = 2 * 1024 * 1024;
-const ORGANIZATION_URL_PREFIX = `${OFFICIAL_URL.replace(/^https?:\/\//, '')}/community/org/`;
+const ORGANIZATION_URL_PREFIX = `${window.location.host}/community/org/`;
 
 const normalizeNamespace = (value: string) =>
   value

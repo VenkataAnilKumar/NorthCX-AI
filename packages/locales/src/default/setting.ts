@@ -16,7 +16,7 @@ export default {
   'connectorMarket.refresh': 'Refresh',
   'connectorMarket.search.placeholder': 'Search connectors',
   'connectorMarket.section.installed': 'Installed',
-  'connectorMarket.section.lobehub': 'LobeHub',
+  'connectorMarket.section.lobehub': 'NorthCX',
   'connectorMarket.section.showAll': 'Show all',
   'connectorMarket.section.showLess': 'Show less',
   'connectorMarket.source': 'Source',
@@ -79,9 +79,9 @@ export default {
   'completionSound.title': 'In-app completion sound',
   'completionSound.enabled': 'Play completion sound',
   'completionSound.desc':
-    'Play a chime when a chat finishes while LobeHub is in the foreground. The sound, volume and imports stay on this device and are not synced.',
+    'Play a chime when a chat finishes while NorthCX is in the foreground. The sound, volume and imports stay on this device and are not synced.',
   'completionSound.sound': 'Sound',
-  'completionSound.builtin.lobehub': 'LobeHub chime',
+  'completionSound.builtin.lobehub': 'NorthCX chime',
   'completionSound.builtin.glassBell': 'Glass bell',
   'completionSound.builtin.softTone': 'Soft tone',
   'completionSound.builtin.xylophone': 'Xylophone',
@@ -96,13 +96,13 @@ export default {
   'completionSound.banner.title': 'Background notification',
   'completionSound.banner.label': 'Notification sound',
   'completionSound.banner.desc':
-    'Sound the notification banner carries when a chat finishes while LobeHub is in the background. macOS Focus and per-app notification settings still apply.',
+    'Sound the notification banner carries when a chat finishes while NorthCX is in the background. macOS Focus and per-app notification settings still apply.',
   'completionSound.banner.system': 'System default',
-  'completionSound.banner.lobehub': 'LobeHub chime',
+  'completionSound.banner.lobehub': 'NorthCX chime',
   'completionSound.banner.previewTitle': 'Notification preview',
   'completionSound.banner.previewBody': 'This is how a finished chat will sound in the background.',
   'completionSound.banner.systemMuted':
-    'macOS has notification sounds turned off for LobeHub, so background notifications stay silent. Turn them back on in System Settings › Notifications › LobeHub.',
+    'macOS has notification sounds turned off for NorthCX, so background notifications stay silent. Turn them back on in System Settings › Notifications › NorthCX.',
   '_cloud.officialProvider': '{{name}} official model service',
   'about.title': 'About',
   'agentImport.action': 'Copy to workspace...',
@@ -198,7 +198,7 @@ export default {
   'artworkStudio.remove': 'Remove',
   'artworkStudio.style.anime': 'Anime',
   'artworkStudio.style.lineArt': 'Hand-drawn lines',
-  'artworkStudio.style.lobe': 'Lobe style',
+  'artworkStudio.style.lobe': 'NorthCX style',
   'artworkStudio.style.painterly': 'Hand-painted',
   'artworkStudio.style.pixel': 'Pixel art',
   'artworkStudio.style.title': 'Style',
@@ -473,7 +473,7 @@ export default {
   'identity.inbox.title': 'Inbox',
   'identity.inbox.unread': '{{count}} unread',
   'identity.loadFailed': "Couldn't load the addresses.",
-  'identity.mail.desc': 'A @lobe.id inbox the assistant can receive mail at and reply from.',
+  'identity.mail.desc': 'An inbox the assistant can receive mail at and reply from.',
   'identity.mail.title': 'Email',
   'identity.more': 'More actions',
   'identity.noAgent': 'Select an assistant to see the addresses it owns.',
@@ -675,7 +675,7 @@ export default {
   'heterogeneousStatus.account.label': 'Account',
   'heterogeneousStatus.apiMode.configureProvider': 'Go to provider settings',
   'heterogeneousStatus.apiMode.localOnly': 'Available only for desktop local execution',
-  'heterogeneousStatus.apiMode.defaultProvider': 'LobeHub',
+  'heterogeneousStatus.apiMode.defaultProvider': 'NorthCX',
   'heterogeneousStatus.apiMode.model': 'Model',
   'heterogeneousStatus.apiMode.modelPlaceholder': 'Select a model',
   'heterogeneousStatus.apiMode.noProviders':
@@ -710,7 +710,7 @@ export default {
   'heterogeneousStatus.command.placeholder': 'Command name or absolute path',
   'heterogeneousStatus.detecting': 'Detecting {{name}} CLI...',
   'heterogeneousStatus.entrypoint.description':
-    'LobeHub reports {{name}} as the launch source to Claude Code by default. You can turn this off to use Claude Code’s default for future runs.',
+    'NorthCX reports {{name}} as the launch source to Claude Code by default. You can turn this off to use Claude Code’s default for future runs.',
   'heterogeneousStatus.entrypoint.label': 'Launch source',
   'heterogeneousStatus.plan.label': 'Plan',
   'heterogeneousStatus.redetect': 'Re-detect',
@@ -769,7 +769,7 @@ export default {
   'heterogeneousStatus.device.offline': '{{device}} is offline. Check again once it reconnects.',
   'heterogeneousStatus.device.openDocs': 'Installation guide',
   'heterogeneousStatus.device.scanFailed':
-    'Couldn’t check {{name}} CLI on {{device}}. Update LobeHub on that device and try again.',
+    'Couldn’t check {{name}} CLI on {{device}}. Update NorthCX on that device and try again.',
   'heterogeneousStatus.device.scanFailedTag': 'Unknown',
   'heterogeneousStatus.device.showDetails': 'Show details',
   'heterogeneousStatus.device.unavailable': '{{name}} CLI not found on {{device}}',
@@ -890,7 +890,7 @@ export default {
   'devices.actions.remove': 'Remove',
   'devices.appUpdate.checkFailed': "Couldn't check for updates: {{message}}",
   'devices.appUpdate.confirmDesc':
-    'LobeHub on this device will quit and restart. Anything it is running, including assistant tasks, will be interrupted.',
+    'NorthCX on this device will quit and restart. Anything it is running, including assistant tasks, will be interrupted.',
   'devices.appUpdate.confirmTitle': 'Restart and update to v{{version}}?',
   'devices.appUpdate.downloading': 'Downloading v{{version}}',
   'devices.appUpdate.installFailed':
@@ -1007,10 +1007,10 @@ export default {
   'devices.connectWizard.cli.pairDesc':
     'Single use, expires in {{minutes}} minutes. Whoever runs it signs in as you, so only hand it to machines and assistants you trust.',
   'devices.connectWizard.cli.pairError': 'Could not generate a pairing code. Please try again.',
-  'devices.connectWizard.desktop.downloadLink': 'Download LobeHub Desktop',
+  'devices.connectWizard.desktop.downloadLink': 'Download NorthCX Desktop',
   'devices.connectWizard.desktop.step1': 'Download the desktop app',
   'devices.connectWizard.desktop.step1Desc':
-    'Visit the LobeHub downloads page and get the app for your operating system.',
+    'Visit the NorthCX downloads page and get the app for your operating system.',
   'devices.connectWizard.desktop.step2': 'Sign in',
   'devices.connectWizard.desktop.step2Desc':
     'After you sign in, the desktop app connects to the device gateway automatically. To see its status or turn it off, enable Show device gateway in title bar under Settings → Devices.',
@@ -1021,10 +1021,10 @@ export default {
     'Only device metadata is registered — your data is never accessed.',
   'devices.connectWizard.method.cli': 'Via CLI',
   'devices.connectWizard.method.desktop': 'Via desktop',
-  'devices.connectWizard.subtitle': 'Choose how to connect your computer to LobeHub.',
+  'devices.connectWizard.subtitle': 'Choose how to connect your computer to NorthCX.',
   'devices.connectWizard.title': 'Connect device',
   'devices.empty.desc':
-    'Once connected, LobeHub assistants can read/write files, run commands, and call system tools directly on your computer.',
+    'Once connected, NorthCX assistants can read/write files, run commands, and call system tools directly on your computer.',
   'devices.empty.methodCli.desc':
     'Install the CLI in your terminal — great for servers or headless machines.',
   'devices.empty.methodCli.title': 'Connect via CLI',
@@ -1112,10 +1112,10 @@ export default {
   'devices.health.load_one': 'Load · {{count}} core',
   'devices.health.load_other': 'Load · {{count}} cores',
   'devices.health.empty':
-    'No health data yet. It starts recording once this device runs the latest LobeHub desktop app or CLI.',
+    'No health data yet. It starts recording once this device runs the latest NorthCX desktop app or CLI.',
   'devices.health.memory': 'Memory',
   'devices.health.now': 'Now',
-  'devices.health.status.missing': 'No data — asleep, off, or LobeHub not running',
+  'devices.health.status.missing': 'No data — asleep, off, or NorthCX not running',
   'devices.health.status.offline': 'Running but disconnected',
   'devices.health.status.online': 'Online',
   'devices.health.status.pending': 'Not uploaded yet',
@@ -1123,7 +1123,7 @@ export default {
   'devices.lastSeen': 'Last connected {{time}}',
   'devices.managed.badge': 'Cloud',
   'devices.managed.badgeTooltip':
-    'A cloud machine that LobeHub runs for you. It sleeps when idle and wakes when an assistant needs it.',
+    'A cloud machine that NorthCX runs for you. It sleeps when idle and wakes when an assistant needs it.',
   'devices.managed.create.button': 'Create cloud machine',
   'devices.managed.create.class.label': 'Size',
   'devices.managed.create.class.notIncluded': 'Not in your plan',
@@ -1134,7 +1134,7 @@ export default {
   'devices.managed.create.custom.memoryLabel': 'Memory',
   'devices.managed.create.custom.memoryValue': '{{gib}} GiB',
   'devices.managed.create.desc':
-    'LobeHub runs this cloud machine for you. It sleeps when idle and wakes when an assistant needs it.',
+    'NorthCX runs this cloud machine for you. It sleeps when idle and wakes when an assistant needs it.',
   'devices.managed.create.failed': 'Could not create the cloud machine. Try again.',
   'devices.managed.create.forbidden':
     'Only workspace members who can add devices can create a cloud machine.',
@@ -1247,7 +1247,7 @@ export default {
     'The shell runs on the device and starts in your home directory. It closes when you leave this tab or the page.',
   'devices.terminal.offline': 'This device is offline',
   'devices.terminal.offlineDesc':
-    'Start LobeHub Desktop or run lh connect on the device, then come back to open a terminal.',
+    'Start NorthCX Desktop or run lh connect on the device, then come back to open a terminal.',
   'devices.terminal.reopen': 'Open a new shell',
   'devices.terminal.restart': 'Restart the shell',
   'devices.terminal.retry': 'Try again',
@@ -1259,7 +1259,7 @@ export default {
   'devices.terminal.title': 'Terminal',
   'devices.terminal.unsupported': 'This device cannot open a terminal yet',
   'devices.terminal.unsupportedDesc':
-    'Its LobeHub CLI or Desktop version is too old. Update the CLI (lh) or the desktop app on the device, then reconnect.',
+    'Its NorthCX CLI or Desktop version is too old. Update the CLI (lh) or the desktop app on the device, then reconnect.',
   'devices.terminal.wakeFailed': 'Could not wake this cloud device',
   'devices.terminal.wakeSlow': 'The cloud device is still starting',
   'devices.terminal.waking': 'Waking the cloud device…',
@@ -1388,7 +1388,7 @@ export default {
   'memory.effort.medium': 'Medium — Balanced behavior',
   'memory.effort.title': 'Aggressiveness',
   'memory.enabled.desc':
-    'Allow LobeHub to extract preferences and info from conversations and use them later. You can view, edit, or clear memory anytime.',
+    'Allow NorthCX to extract preferences and info from conversations and use them later. You can view, edit, or clear memory anytime.',
   'memory.enabled.title': 'Enable memory',
   'memory.manageEntry': 'Manage memories',
   'memory.title': 'Memory settings',
@@ -1406,18 +1406,18 @@ export default {
   'notification.email.desc': 'Receive email notifications when important events occur',
   'notification.im.banner.platformUnlinked': '{{platform}} is not linked yet',
   'notification.im.desc':
-    'Deliver notifications to your linked messenger (Telegram, Discord, Slack, or WeChat) via the LobeHub bot',
+    'Deliver notifications to your linked messenger (Telegram, Discord, Slack, or WeChat) via the NorthCX bot',
   'notification.im.linkAccount': 'Link account',
   'notification.im.title': 'Messenger notifications',
   'notification.im.platform.desc':
-    'Deliver notifications to your {{platform}} DM via the LobeHub bot',
+    'Deliver notifications to your {{platform}} DM via the NorthCX bot',
   'notification.im.platform.enable': 'Enable {{platform}} notifications',
   'notification.im.platform.viewSetup': 'View setup',
   'notification.email.title': 'Email notifications',
   'notification.inbox.desc': 'Show notifications in the in-app inbox',
   'notification.inbox.title': 'Inbox notifications',
   'notification.push.desc':
-    'Send push notifications to your mobile devices (LobeHub mobile app required)',
+    'Send push notifications to your mobile devices (NorthCX mobile app required)',
   'notification.push.title': 'Mobile push notifications',
   'notification.test.action': 'Send test notification',
   'notification.test.failed': 'Test notification failed: {{reason}}',
@@ -1674,7 +1674,7 @@ export default {
   'settingAgent.driver.externalPicker.scanFailedDetails': 'Details',
   'settingAgent.driver.externalPicker.scanning': 'Looking for external agents on this device…',
   'settingAgent.driver.externalPicker.title': 'Choose an external agent',
-  'settingAgent.driver.harness': 'LobeHub',
+  'settingAgent.driver.harness': 'NorthCX',
   'settingAgent.driver.brings.harness': 'You choose the model, tools, and instruction.',
   'settingAgent.driver.brings.hetero':
     'Brings its own model, tools and instruction; you set where it runs.',
@@ -1869,19 +1869,19 @@ export default {
     'Packs the last 24 hours of logs with the app version and system details into one file. Attach it when you report a problem.',
   'settingAbout.diagnostics.bundle.title': 'Diagnostics package',
   'settingAbout.remoteDebugging.activeDesc':
-    'On: programs on this computer can control LobeHub through port {{port}}. Turn it off when you finish debugging.',
+    'On: programs on this computer can control NorthCX through port {{port}}. Turn it off when you finish debugging.',
   'settingAbout.remoteDebugging.confirm.content':
-    'After you restart LobeHub, programs on this computer can connect to port {{port}}, control LobeHub windows, and read your signed-in session and data. The port opens on every launch until you turn this off. Turn it on only while debugging.',
+    'After you restart NorthCX, programs on this computer can connect to port {{port}}, control NorthCX windows, and read your signed-in session and data. The port opens on every launch until you turn this off. Turn it on only while debugging.',
   'settingAbout.remoteDebugging.confirm.ok': 'Allow',
   'settingAbout.remoteDebugging.confirm.title': 'Allow remote debugging?',
   'settingAbout.remoteDebugging.desc':
-    'For developers troubleshooting LobeHub. When on, other programs on this computer can control LobeHub and read your signed-in session and data. Keep it off for everyday use.',
+    'For developers troubleshooting NorthCX. When on, other programs on this computer can control NorthCX and read your signed-in session and data. Keep it off for everyday use.',
   'settingAbout.remoteDebugging.launchOptionDesc':
     'Remote debugging was turned on by a launch option for this session.',
-  'settingAbout.remoteDebugging.restartToApply': 'Restart LobeHub to apply this change.',
+  'settingAbout.remoteDebugging.restartToApply': 'Restart NorthCX to apply this change.',
   'settingAbout.remoteDebugging.title': 'Remote debugging',
   'settingAppearance.appTray.desc':
-    'Show the LobeHub icon in the system tray or macOS menu bar. Disabling it also removes tray menu access.',
+    'Show the NorthCX icon in the system tray or macOS menu bar. Disabling it also removes tray menu access.',
   'settingAppearance.appTray.title': 'Show app tray',
   'settingAppearance.animationMode.agile': 'Agile',
   'settingAppearance.animationMode.desc':
@@ -2236,7 +2236,7 @@ export default {
   'serviceModel.contextLimit.placeholder': 'Context limit',
   'serviceModel.customModel': 'Choose a model',
   'serviceModel.desc':
-    'Models LobeHub uses for background tasks. They follow the system recommendation by default and upgrade automatically when new models arrive.',
+    'Models NorthCX uses for background tasks. They follow the system recommendation by default and upgrade automatically when new models arrive.',
   'serviceModel.off': 'Off',
   'serviceModel.systemRecommended': 'System recommended',
   'serviceModel.tierPicker': 'Model',
@@ -2300,7 +2300,7 @@ export default {
   'settingSystemTools.tools.grep.desc': 'GNU grep - standard text search tool',
   'settingSystemTools.tools.kimi.desc': 'Kimi Code - Moonshot AI agentic coding CLI',
   'settingSystemTools.tools.mdfind.desc': 'macOS Spotlight search (fast indexed search)',
-  'settingSystemTools.tools.lobehub.desc': 'LobeHub CLI - manage and connect to LobeHub services',
+  'settingSystemTools.tools.lobehub.desc': 'NorthCX CLI - manage and connect to NorthCX services',
   'settingSystemTools.tools.bun.desc': 'Bun - fast JavaScript runtime and package manager',
   'settingSystemTools.tools.bunx.desc': 'bunx - Bun package runner for executing npm packages',
   'settingSystemTools.tools.node.desc': 'Node.js - JavaScript runtime for executing JS/TS',
@@ -2352,7 +2352,7 @@ export default {
   'skillStore.search': 'Search skills by name or keyword, press Enter to search…',
   'skillStore.tabs.community': 'Marketplace',
   'skillStore.tabs.custom': 'Custom',
-  'skillStore.tabs.lobehub': 'LobeHub',
+  'skillStore.tabs.lobehub': 'NorthCX',
   'skillStore.tabs.mcp': 'MCP',
   'skillStore.tabs.skills': 'Skills',
   'skillStore.title': 'Skill store',
@@ -2399,7 +2399,7 @@ When I am ___, I need ___
   'startConversation': 'Start conversation',
   'storage.actions.transfer.button': 'Move to…',
   'storage.actions.transfer.desc':
-    'Move assistants and their data to another workspace or your personal account. The originals leave the current space. LobeAI cannot be moved; copy it instead.',
+    'Move assistants and their data to another workspace or your personal account. The originals leave the current space. NorthCX AI cannot be moved; copy it instead.',
   'storage.actions.transfer.title': 'Move assistants',
   'storage.actions.transferAgentGroups.button': 'Move to…',
   'storage.actions.transferAgentGroups.desc':
@@ -3452,7 +3452,7 @@ When I am ___, I need ___
   'workspace.apiKey.policy.title': 'API key creation',
   'workspace.apiKey.policy.updateFailed': 'Failed to update the API key creation policy',
   'workspace.apiKey.upgrade.benefits.integration.desc':
-    'Call workspace assistants and resources from your own systems via the LobeHub API.',
+    'Call workspace assistants and resources from your own systems via the NorthCX API.',
   'workspace.apiKey.upgrade.benefits.integration.title': 'Programmatic access',
   'workspace.apiKey.upgrade.benefits.security.desc':
     'Requests stay bound to the workspace and can never exceed the issuer’s current permissions.',
@@ -3715,7 +3715,7 @@ When I am ___, I need ___
   'workspace.create.title': 'Create a new workspace',
   'workspace.description.title': 'Description',
   'workspace.general.avatar.description':
-    "This is your workspace's avatar. Upload your own, or generate one in the Lobe official style.",
+    "This is your workspace's avatar. Upload your own, or generate one in the NorthCX official style.",
   'workspace.general.avatar.generating': 'Creating an avatar that matches this workspace…',
   'workspace.general.avatar.hint': 'An avatar is optional but strongly recommended.',
   'workspace.general.avatar.studio.diyHint':
@@ -3766,7 +3766,7 @@ When I am ___, I need ___
   'workspace.general.devReset.confirm.title': 'Rerun setup wizard?',
   'workspace.general.devReset.cta': 'Rerun setup',
   'workspace.general.devReset.description':
-    'Reopens the setup wizard so you can revise LobeAI, pick new scenarios, or invite more teammates. Your existing settings and data are kept.',
+    'Reopens the setup wizard so you can revise NorthCX AI, pick new scenarios, or invite more teammates. Your existing settings and data are kept.',
   'workspace.general.devReset.failed': 'Could not reopen setup wizard',
   'workspace.general.devReset.hint': '',
   'workspace.general.devReset.success': 'Setup wizard reopened',
@@ -3880,7 +3880,7 @@ When I am ___, I need ___
   'workspace.general.copyLobeAI.modal.copyOptions.title': 'Copy options',
   'workspace.general.copyLobeAI.modal.copyOptions.unsupported': 'Unavailable',
   'workspace.general.copyLobeAI.modal.create': 'Copy {{count}} assistant(s)',
-  'workspace.general.copyLobeAI.modal.defaultInboxTitle': 'LobeAI',
+  'workspace.general.copyLobeAI.modal.defaultInboxTitle': 'NorthCX AI',
   'workspace.general.copyLobeAI.modal.done': 'Done',
   'workspace.general.copyLobeAI.modal.failed': 'Failed to copy assistants',
   'workspace.general.copyLobeAI.modal.goToTarget': 'Go to {{target}}',
@@ -3984,16 +3984,6 @@ When I am ___, I need ___
   'workspace.general.url.renameWarning': 'Renaming will break existing links to this workspace.',
   'workspace.general.url.taken': 'This URL is already taken.',
   'workspace.general.url.title': 'Workspace URL',
-  'workspace.slugBrandApply.button': 'Apply',
-  'workspace.slugBrandApply.mailBody':
-    'Hi LobeHub team,\n\nI would like to request the workspace URL "{{slug}}" (https://lobehub.com/{{slug}}).\n\n- Brand / organization I represent:\n- Official website / domain:\n- My role in the organization:\n- Organization email (please reply from this address):\n\nThanks!',
-  'workspace.slugBrandApply.mailButton': 'Apply via email',
-  'workspace.slugBrandApply.mailSubject': 'Workspace URL brand request: {{slug}}',
-  'workspace.slugBrandApply.modalCreateTip':
-    'You can also create your workspace with another URL now and email us at {{email}} from your organization email to request this one later.',
-  'workspace.slugBrandApply.modalDesc':
-    'This URL is reserved for a protected brand. If you own this brand, apply from your organization email and we’ll review your request shortly.',
-  'workspace.slugBrandApply.modalTitle': 'Request a protected brand URL',
   'workspace.member.demote': 'Demote to member',
   'workspace.member.editProfile': 'Edit profile...',
   'workspace.member.demoteConfirm.content': 'This member will lose owner privileges.',
@@ -4135,7 +4125,7 @@ When I am ___, I need ___
   'workspace.waitlistPage.enabledSubtitle': 'Workspace is already enabled for your account.',
   'workspace.waitlistPage.enabledTitle': 'Workspace is ready for you',
   'workspace.waitlistPage.entryCta': 'Join workspace beta',
-  'workspace.waitlistPage.goHome': 'Back to LobeHub',
+  'workspace.waitlistPage.goHome': 'Back to NorthCX',
   'workspace.waitlistPage.learnMore': 'Learn more about workspace',
   'workspace.waitlistPage.learnMoreNewTabHint': 'Opens in a new tab',
   'workspace.waitlistPage.organizationLabel': 'Organization / Group (optional)',
@@ -4495,7 +4485,7 @@ When I am ___, I need ___
   'workspace.onboarding.finish': 'Finish',
   'workspace.onboarding.skipConfirm.title': 'Skip workspace setup?',
   'workspace.onboarding.skipConfirm.description':
-    'You can always customize LobeAI and add assistants later in workspace settings.',
+    'You can always customize NorthCX AI and add assistants later in workspace settings.',
   'workspace.onboarding.skipConfirm.ok': 'Skip',
   'workspace.onboarding.skipConfirm.cancel': 'Continue setup',
   'workspace.onboarding.skipFailed': "Couldn't skip setup. Please try again.",
@@ -4503,15 +4493,15 @@ When I am ___, I need ___
   'workspace.onboarding.toast.failed': 'Could not save. Please try again.',
   'workspace.onboarding.toast.installAgentsFailed':
     "Couldn't add the selected assistants. You can install them later from the marketplace.",
-  'workspace.onboarding.step1.heading': 'Personalize LobeAI',
+  'workspace.onboarding.step1.heading': 'Personalize NorthCX AI',
   'workspace.onboarding.step1.subtitle':
     'Give your workspace assistant an identity your team will recognize.',
   'workspace.onboarding.step1.avatarLabel': 'Avatar',
   'workspace.onboarding.step1.avatarHint': 'Pick an emoji or upload an image.',
   'workspace.onboarding.step1.avatarTooLarge': 'Avatar file must be smaller than 5MB.',
   'workspace.onboarding.step1.avatarUploadFailed': 'Failed to upload avatar',
-  'workspace.onboarding.step1.nameLabel': "LobeAI's name",
-  'workspace.onboarding.step1.namePlaceholder': 'e.g. LobeAI',
+  'workspace.onboarding.step1.nameLabel': "NorthCX AI's name",
+  'workspace.onboarding.step1.namePlaceholder': 'e.g. NorthCX AI',
   'workspace.onboarding.step1.suggestion.title': 'Need ideas? Pick one to start.',
   'workspace.onboarding.step1.suggestion.switch': 'Try another set',
   'workspace.onboarding.step1.guide.name.title': 'Give it a name',
@@ -4524,7 +4514,7 @@ When I am ___, I need ___
   'workspace.onboarding.step1.guide.growTogether.desc':
     "Every conversation teaches me your team's vibe — the longer we work together, the better.",
   'workspace.onboarding.step1.footer':
-    "Set up your workspace's LobeAI assistant — it learns from every conversation and grows into your team's go-to teammate.",
+    "Set up your workspace's NorthCX AI assistant — it learns from every conversation and grows into your team's go-to teammate.",
   'workspace.onboarding.step1.sentence.1': "Ready? Let me be your team's go-to teammate.",
   'workspace.onboarding.step1.sentence.2': 'What role do you want me to play in this workspace?',
   'workspace.onboarding.step1.sentence.3': 'First, give me a name your team will love :)',
@@ -4715,13 +4705,13 @@ When I am ___, I need ___
   'workspace.onboarding.flow.devices.description':
     'Once a team computer is connected, {{name}} can read and write files, run commands and use local tools on it to get work done for the team.',
   'workspace.onboarding.flow.devices.highlight': "and I'll handle the busywork.",
-  'workspace.onboarding.flow.devices.installStep': 'Install and sign in to the LobeHub CLI',
+  'workspace.onboarding.flow.devices.installStep': 'Install and sign in to the NorthCX CLI',
   'workspace.onboarding.flow.devices.connectStep':
     'Connect the computer to the workspace for every member',
   'workspace.onboarding.flow.devices.methodDesktop': 'Desktop app (recommended)',
   'workspace.onboarding.flow.devices.methodCli': 'Command line',
   'workspace.onboarding.flow.devices.desktopInstall':
-    'Download and install the LobeHub desktop app on a team computer',
+    'Download and install the NorthCX desktop app on a team computer',
   'workspace.onboarding.flow.devices.desktopDownload': 'Download desktop app',
   'workspace.onboarding.flow.devices.desktopShare':
     'Sign in with your account, find this computer in your personal Settings → Devices, choose "Share to workspace…", then pick this workspace and make it visible to all members',
@@ -4957,8 +4947,8 @@ When I am ___, I need ___
     'Create, manage, and orchestrate AI assistants',
   'tools.builtins.lobe-agent-management.title': 'Assistant management',
   'tools.builtins.lobe-agent.description':
-    'Built-in Lobe Assistant capabilities: plan and todo management, sub-agent dispatch, and multimodal media analysis',
-  'tools.builtins.lobe-agent.title': 'Lobe Assistant',
+    'Built-in NorthCX Assistant capabilities: plan and todo management, sub-agent dispatch, and multimodal media analysis',
+  'tools.builtins.lobe-agent.title': 'NorthCX Assistant',
   'tools.builtins.lobe-brief.description':
     'Report progress, deliver results, and request user decisions',
   'tools.builtins.lobe-brief.title': 'Brief tools',
@@ -4990,7 +4980,7 @@ When I am ___, I need ___
     'Manage connections to your desktop devices. List online devices, activate a device for remote operations, and check connection status.',
   'tools.builtins.lobe-remote-device.title': 'Remote device',
   'tools.builtins.lobe-skill-store.description':
-    'Browse and install assistant skills from the LobeHub marketplace. Use this when you need extended capabilities or want to install a specific skill.',
+    'Browse and install assistant skills from the NorthCX marketplace. Use this when you need extended capabilities or want to install a specific skill.',
   'tools.builtins.lobe-skill-store.title': 'Skill store',
   'tools.builtins.builtin-skills.description':
     "Activate and use reusable skill packages, and write this assistant's own skills",
@@ -5010,12 +5000,12 @@ When I am ___, I need ___
     'Search the web for current information and crawl web pages to extract content. Supports multiple search engines, categories, and time ranges for comprehensive research.',
   'tools.builtins.lobe-web-browsing.title': 'Web browsing',
   'tools.builtins.lobe-image-generation.description':
-    'Generate images through LobeHub providers when the current chat model has no native image output.',
+    'Generate images through NorthCX providers when the current chat model has no native image output.',
   'tools.builtins.lobe-image-generation.readme':
     'Opt-in image generation for models without native image output. Enable this tool to use it in chat or assistant mode; disable it to avoid exposing the tool.',
   'tools.builtins.lobe-image-generation.title': 'Image generation',
   'tools.builtins.lobe-video-generation.description':
-    'Generate videos through LobeHub providers from text or reference images.',
+    'Generate videos through NorthCX providers from text or reference images.',
   'tools.builtins.lobe-video-generation.readme':
     'Opt-in video generation. Enable this tool to use it in chat or assistant mode; disable it to avoid exposing the tool.',
   'tools.builtins.lobe-video-generation.title': 'Video generation',
@@ -5030,8 +5020,8 @@ When I am ___, I need ___
     'Browser automation CLI for AI assistants. Use when tasks involve website or Electron interaction such as navigation, form filling, clicking, screenshot capture, scraping data, login flows, and end-to-end app testing.',
   'tools.builtins.lobe-agent-browser.title': 'Assistant Browser',
   'tools.builtins.lobehub.description':
-    'Manage the LobeHub platform via CLI — knowledge bases, memory, assistants, files, search, generation, and more.',
-  'tools.builtins.lobehub.title': 'LobeHub',
+    'Manage the NorthCX platform via CLI — knowledge bases, memory, assistants, files, search, generation, and more.',
+  'tools.builtins.lobehub.title': 'NorthCX',
   'tools.builtins.task.description':
     'Task management and execution — create, track, review, and complete tasks via CLI.',
   'tools.builtins.task.title': 'Task',
@@ -5204,7 +5194,7 @@ When I am ___, I need ___
   'tools.connectorFeedback.askAdminCopied':
     'Request copied. Send it to a workspace owner or admin.',
   'tools.connectorFeedback.askAdminMessage':
-    'Could you connect {{name}} for our LobeHub workspace? {{url}}',
+    'Could you connect {{name}} for our NorthCX workspace? {{url}}',
   'tools.connectorFeedback.connectFailed': 'Connection failed: {{reason}}',
   'tools.connectorFeedback.manageOnly': 'Only workspace owners and admins can change connectors',
   'tools.connectorFeedback.reason.authIncomplete':
@@ -5915,13 +5905,13 @@ When I am ___, I need ___
   'automations.status.paused': 'Paused',
   'automations.error.auth': "The connector's authorization has expired.",
   'automations.error.connection_refused':
-    'The connector could not connect to LobeHub to deliver events.',
-  'automations.error.timeout': 'The connector timed out delivering events to LobeHub.',
-  'automations.error.tls_error': 'The connector could not open a secure connection to LobeHub.',
-  'automations.error.http_4xx': "LobeHub rejected the connector's deliveries.",
-  'automations.error.http_5xx': "LobeHub failed while receiving the connector's deliveries.",
+    'The connector could not connect to NorthCX to deliver events.',
+  'automations.error.timeout': 'The connector timed out delivering events to NorthCX.',
+  'automations.error.tls_error': 'The connector could not open a secure connection to NorthCX.',
+  'automations.error.http_4xx': "NorthCX rejected the connector's deliveries.",
+  'automations.error.http_5xx': "NorthCX failed while receiving the connector's deliveries.",
   'automations.error.challenge_failed':
-    "The connector could not verify LobeHub's callback address.",
+    "The connector could not verify NorthCX's callback address.",
   'automations.error.delivery_suspended':
     'The connector had paused delivery after repeated failures and has been asked to resume. This clears when the next event arrives.',
   'automations.error.wake_cap':

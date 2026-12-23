@@ -7,10 +7,8 @@ import { TriangleAlert, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { MANUAL_UPGRADE_URL } from '@/const/url';
+import { SETUP_GUIDE } from '@/const/url';
 import { CURRENT_VERSION } from '@/const/version';
-import { useElectronStore } from '@/store/electron';
-import { electronSyncSelectors } from '@/store/electron/selectors';
 import { useGlobalStore } from '@/store/global';
 
 const styles = stylex.create({
@@ -70,7 +68,6 @@ const ServerVersionOutdatedAlert = () => {
   const { t } = useTranslation('common');
   const [dismissed, setDismissed] = useState(false);
   const isServerVersionOutdated = useGlobalStore((s) => s.isServerVersionOutdated);
-  const isOfficialServer = useElectronStore(electronSyncSelectors.isOfficialServer);
 
   const cssVariables = useMemo<Record<string, string>>(
     () => ({
@@ -80,7 +77,7 @@ const ServerVersionOutdatedAlert = () => {
     [theme.yellowBorder, theme.yellowBg],
   );
 
-  if (isOfficialServer || !isServerVersionOutdated || dismissed) return null;
+  if (!isServerVersionOutdated || dismissed) return null;
 
   return (
     <div {...stylex.props(styles.container)}>
@@ -102,7 +99,7 @@ const ServerVersionOutdatedAlert = () => {
           <div {...stylex.props(styles.warning)}>{t('serverVersionOutdated.warning')}</div>
 
           <Flexbox horizontal gap={8} justify="flex-end" style={{ marginTop: 8 }}>
-            <a href={MANUAL_UPGRADE_URL} rel="noreferrer" target="_blank">
+            <a href={SETUP_GUIDE} rel="noreferrer" target="_blank">
               <Button size="small" variant="primary">
                 {t('serverVersionOutdated.upgrade')}
               </Button>

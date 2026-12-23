@@ -22,18 +22,14 @@ vi.mock('@northcx/electron-client-ipc', () => ({
 vi.mock('@/services/electron/autoUpdate', () => ({ autoUpdateService }));
 vi.mock('@/services/electron/rendererOta', () => ({ rendererOtaService }));
 vi.mock('@/components/Branding', () => ({ ProductLogo: () => null }));
-vi.mock('@/features/User/UserPanel/useNewVersion', () => ({ useNewVersion: () => false }));
 vi.mock('@/store/global', () => ({
   useGlobalStore: (selector: (s: unknown) => unknown) =>
     selector({
-      latestVersion: undefined,
       serverVersion: undefined,
-      useCheckLatestVersion: () => ({}),
       useCheckServerVersion: () => {},
     }),
 }));
 vi.mock('@/store/serverConfig', () => ({
-  featureFlagsSelectors: () => ({ enableCheckUpdates: false }),
   useServerConfigStore: (selector: (s: unknown) => unknown) =>
     selector({ canAccessDevDock: false }),
 }));

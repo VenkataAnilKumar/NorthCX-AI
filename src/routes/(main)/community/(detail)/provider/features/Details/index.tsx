@@ -7,7 +7,6 @@ import { useQueryState } from '@/hooks/useQueryParam';
 import { ProviderNavKey } from '@/types/discover';
 
 import Sidebar from '../Sidebar';
-import Guide from './Guide';
 import Nav from './Nav';
 import Overview from './Overview';
 import Related from './Related';
@@ -34,7 +33,6 @@ const Details = memo<{ mobile?: boolean }>(({ mobile: isMobile }) => {
           }}
         >
           {activeTab === ProviderNavKey.Overview && <Overview />}
-          {activeTab === ProviderNavKey.Guide && <Guide />}
           {activeTab === ProviderNavKey.Related && <Related />}
         </Flexbox>
         <Sidebar mobile={mobile} />

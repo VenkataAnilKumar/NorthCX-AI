@@ -243,7 +243,7 @@
   "createFromGithub.disconnected": "Verbinden Sie GitHub, um aus Ihren Repositories auszuwählen, oder fügen Sie unten eine öffentliche Repository-URL ein.",
   "createFromGithub.duplicateIdentifier": "Ein anderes Projekt verwendet diese Kennung bereits. Wählen Sie eine andere.",
   "createFromGithub.duplicateName": "Ein Projekt mit diesem Namen existiert bereits, auch im Papierkorb. Wählen Sie einen anderen Namen.",
-  "createFromGithub.empty": "Die verbundenen GitHub-Konten haben LobeHub noch keinen Zugriff auf Repositories gewährt.",
+  "createFromGithub.empty": "Die verbundenen GitHub-Konten haben NorthCX noch keinen Zugriff auf Repositories gewährt.",
   "createFromGithub.extraRepositoriesLabel": "Weitere Repositories",
   "createFromGithub.layoutHint": "Jedes Repository wird in einem eigenen Ordner nebeneinander ausgecheckt. Sie können dies später in den Projekteinstellungen ändern.",
   "createFromGithub.loadFailed": "Repositories konnten nicht von GitHub geladen werden.",

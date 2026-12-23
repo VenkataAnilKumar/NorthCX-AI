@@ -341,8 +341,7 @@ const AcceptanceListPanel = memo<AcceptanceListPanelProps>(
     const isLoading = searching ? search.isLoading : isLoadingInitial;
     const mutate = searching ? search.mutate : pagedRest.mutate;
 
-    // Deduped against the workspace shell's own `filter: 'all'` read, so this
-    // probe costs no extra request — it only answers whether a zero-result
+    // Only read when the current filter shows nothing: it answers whether that
     // filter is hiding anything at all (see acceptanceListEmptyVariant).
     const allProbe = useAcceptanceList(!error && !isLoading && items.length === 0, {
       filter: 'all',

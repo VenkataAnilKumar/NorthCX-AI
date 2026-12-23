@@ -1,4 +1,4 @@
-import { promptAssistantName } from '@northcx/const';
+import { DEFAULT_INBOX_TITLE } from '@northcx/const';
 
 /**
  * Inbox Agent System Role Template
@@ -25,7 +25,7 @@ export interface InboxIdentity {
  * product default no matter what it is called.
  */
 export const createSystemRole = ({ name, title }: InboxIdentity = {}) => {
-  const personalName = name?.trim() || promptAssistantName('Lobe');
+  const personalName = name?.trim() || DEFAULT_INBOX_TITLE;
   const role = title?.trim();
   const identity = role ? `${personalName} (${role})` : personalName;
 

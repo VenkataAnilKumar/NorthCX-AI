@@ -58,12 +58,11 @@ export default {
 1. Add keys to `packages/locales/src/default/{namespace}.ts`
 2. Export new namespace in `packages/locales/src/default/index.ts`
 3. For dev preview: manually translate `locales/zh-CN/{namespace}.json` and `locales/en-US/{namespace}.json`
-4. Leave all other locales to `.github/workflows/auto-i18n.yml`, which runs daily and opens an automated translation PR
-5. Run `bun run i18n` manually only when the branch needs those translations immediately; it is slow and requires `OPENAI_API_KEY`
+4. Other languages fall back to English for a missing key. `bun run i18n` translates missing keys with a model; it is slow and needs `OPENAI_API_KEY`
 
 ### Changing an existing key's English text
 
-`lobe-i18n` (both the daily workflow and `bun run i18n`) only translates keys that are **missing** from a locale. It never re-translates a key whose English value changed, so editing an existing value leaves every generated locale on the old text indefinitely (e.g. expanded `settingsSearch.tabKeywords.*` stayed stale in 16 locales for weeks).
+`bun run i18n` only translates keys that are **missing** from a locale. It never re-translates a key whose English value changed, so editing an existing value leaves every generated locale on the old text indefinitely (e.g. expanded `settingsSearch.tabKeywords.*` stayed stale in 16 locales for weeks).
 
 When a change alters an existing key's meaning or content (not just a typo), do one of:
 

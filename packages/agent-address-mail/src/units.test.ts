@@ -51,7 +51,11 @@ describe('LobeMailApiClient', () => {
       Response.json({ error: { code: 'not_found', message: 'Inbox not found' } }, { status: 404 }),
     ) as unknown as typeof fetch;
 
-    const client = new LobeMailApiClient({ apiKey: 'am_x', fetchImpl });
+    const client = new LobeMailApiClient({
+      apiKey: 'am_x',
+      baseUrl: 'https://mail.example.com',
+      fetchImpl,
+    });
     await expect(client.getInbox('inb_missing')).rejects.toThrow(/404 — Inbox not found/);
   });
 
@@ -69,7 +73,11 @@ describe('LobeMailApiClient', () => {
       ),
     ) as unknown as typeof fetch;
 
-    const client = new LobeMailApiClient({ apiKey: 'am_x', fetchImpl });
+    const client = new LobeMailApiClient({
+      apiKey: 'am_x',
+      baseUrl: 'https://mail.example.com',
+      fetchImpl,
+    });
     await expect(client.getInbox('inb_1')).rejects.toThrow(
       /422 — Invalid request \(to: Invalid input: expected array, received string\)/,
     );
@@ -82,7 +90,11 @@ describe('LobeMailApiClient', () => {
       return Response.json({ id: 'msg_1' }, { status: 201 });
     }) as unknown as typeof fetch;
 
-    const client = new LobeMailApiClient({ apiKey: 'am_x', fetchImpl });
+    const client = new LobeMailApiClient({
+      apiKey: 'am_x',
+      baseUrl: 'https://mail.example.com',
+      fetchImpl,
+    });
     await client.sendMessage('inb_1', { subject: 'Hi', text: 'Hello', to: 'i@innei.in' });
 
     expect(JSON.parse(body)).toEqual({ subject: 'Hi', text: 'Hello', to: ['i@innei.in'] });
@@ -100,7 +112,7 @@ describe('LobeMailApiClient', () => {
 
     const client = new LobeMailApiClient({
       apiKey: 'am_x',
-      baseUrl: 'https://api.lobe.id',
+      baseUrl: 'https://mail.example.com',
       fetchImpl,
     });
     const inbox = await client.createInbox({ clientId: 'agt_1', endUserId: 'user:u1' });
@@ -112,7 +124,7 @@ describe('LobeMailApiClient', () => {
     expect(inbox.id).toBe('inb_1');
     expect(hook.secret).toBe('whsec_1');
     expect(JSON.parse(calls[0]!.body!)).toEqual({ clientId: 'agt_1', endUserId: 'user:u1' });
-    expect(calls[1]!.url).toBe('https://api.lobe.id/v1/webhooks');
+    expect(calls[1]!.url).toBe('https://mail.example.com/v1/webhooks');
   });
 
   it('long-polls the wait endpoint with the from / timeout filters', async () => {
@@ -124,7 +136,7 @@ describe('LobeMailApiClient', () => {
 
     const client = new LobeMailApiClient({
       apiKey: 'am_x',
-      baseUrl: 'https://api.lobe.id',
+      baseUrl: 'https://mail.example.com',
       fetchImpl,
     });
     const result = await client.waitForMessage('inb_1', { from: 'github', timeout: 30 });
@@ -144,14 +156,14 @@ describe('LobeMailApiClient', () => {
 
     const client = new LobeMailApiClient({
       apiKey: 'am_x',
-      baseUrl: `https://api.lobe.id${'/'.repeat(50_000)}`,
+      baseUrl: `https://mail.example.com${'/'.repeat(50_000)}`,
       fetchImpl,
     });
 
     // Every trailing slash is dropped, exactly once, and the request still runs.
-    expect(client.baseUrl).toBe('https://api.lobe.id');
+    expect(client.baseUrl).toBe('https://mail.example.com');
     await client.getInbox('inb_1');
-    expect(seen).toBe('https://api.lobe.id/v1/inboxes/inb_1');
+    expect(seen).toBe('https://mail.example.com/v1/inboxes/inb_1');
   });
 });
 

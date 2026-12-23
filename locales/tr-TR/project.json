@@ -243,7 +243,7 @@
   "createFromGithub.disconnected": "Depolarınızdan seçmek için GitHub'ı bağlayın veya aşağıya herkese açık bir depo URL'si yapıştırın.",
   "createFromGithub.duplicateIdentifier": "Bu tanımlayıcıyı zaten başka bir proje kullanıyor. Farklı bir tanımlayıcı seçin.",
   "createFromGithub.duplicateName": "Bu adda bir proje zaten var, çöp kutusundakiler dahil. Farklı bir ad seçin.",
-  "createFromGithub.empty": "Bağlı GitHub hesapları henüz LobeHub'a hiçbir depo için erişim izni vermedi.",
+  "createFromGithub.empty": "Bağlı GitHub hesapları henüz NorthCX'a hiçbir depo için erişim izni vermedi.",
   "createFromGithub.extraRepositoriesLabel": "Daha fazla depo",
   "createFromGithub.layoutHint": "Her depo kendi klasöründe, yan yana açılır. Bunları daha sonra proje ayarlarından değiştirebilirsiniz.",
   "createFromGithub.loadFailed": "GitHub'dan depolar yüklenemedi.",

@@ -7,8 +7,8 @@ import { createStreamExecutionError } from './streamExecutionError';
 describe('createStreamExecutionError', () => {
   // What the browser hands over when `/webapi/chat` rejects a request for a provider without a key.
   const missingKey = {
-    body: { errorType: 'InvalidProviderAPIKey', provider: 'lobebase' },
-    message: 'LobeBase API key is incorrect or empty',
+    body: { errorType: 'InvalidProviderAPIKey', provider: 'openai' },
+    message: 'OpenAI API key is incorrect or empty',
     type: AgentRuntimeErrorType.InvalidProviderAPIKey,
   };
 
@@ -19,17 +19,17 @@ describe('createStreamExecutionError', () => {
 
     expect(formatted.type).toBe(AgentRuntimeErrorType.InvalidProviderAPIKey);
     expect(formatted.type).not.toBe(ChatErrorType.InternalServerError);
-    expect(formatted.message).toBe('LobeBase API key is incorrect or empty');
-    expect(formatted.body).toMatchObject({ provider: 'lobebase' });
+    expect(formatted.message).toBe('OpenAI API key is incorrect or empty');
+    expect(formatted.body).toMatchObject({ provider: 'openai' });
   });
 
   it('prefixes the message only when asked', () => {
     expect(createStreamExecutionError(missingKey).message).toBe(
-      'LobeBase API key is incorrect or empty',
+      'OpenAI API key is incorrect or empty',
     );
     expect(
       createStreamExecutionError(missingKey, { messagePrefix: 'LLM stream error: ' }).message,
-    ).toBe('LLM stream error: LobeBase API key is incorrect or empty');
+    ).toBe('LLM stream error: OpenAI API key is incorrect or empty');
   });
 
   it('does not promote provider-vocabulary type values', () => {

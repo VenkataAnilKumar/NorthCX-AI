@@ -1,9 +1,8 @@
-import { OFFICIAL_URL } from '@northcx/const';
+import { BRANDING_CLI_PACKAGE } from '@northcx/business-const';
 import debug from 'debug';
 
 import { appEnv } from '@/envs/app';
 import { signHeteroOperationJWT, signUserJWT } from '@/libs/trpc/utils/internalJwt';
-import { isDev } from '@/utils/env';
 
 import { buildCliShimCommand, shellSingleQuote } from './cliShim';
 
@@ -134,7 +133,7 @@ export const buildDeviceLhEnv = ({
 };
 
 /** The server a token minted here is valid against. */
-const resolveLhServerUrl = () => (isDev ? OFFICIAL_URL : appEnv.APP_URL);
+const resolveLhServerUrl = () => appEnv.APP_URL;
 
 /**
  * Longest a device command's run token lives. Every use also re-checks that the
@@ -153,7 +152,8 @@ const DEVICE_RUN_TOKEN_TTL = '1h';
  * `lh work create` attach what the run produced to its own reply, which the
  * server asks of every operation token. Bound to the device the command runs on.
  *
- * Returns `undefined` — no sign-in, the command still runs — for a share
+ * Returns `undefined` — no sign-in, the command still runs — when no command-line
+ * tool is configured (`BRANDING_CLI_PACKAGE`), for a share
  * visitor's run (a token acting as the creator inside a shell the visitor
  * drives) and when there is no operation to bind it to. A signing failure is
  * logged, not thrown: the command runs as before, and only `lh` reports the
@@ -172,7 +172,7 @@ export const signDeviceRunToken = async ({
   userId?: string;
   workspaceId?: string;
 }): Promise<string | undefined> => {
-  if (shareVisitor || !operationId || !userId) return undefined;
+  if (!BRANDING_CLI_PACKAGE || shareVisitor || !operationId || !userId) return undefined;
 
   try {
     return await signHeteroOperationJWT({
@@ -210,7 +210,7 @@ const LH_WRAPPER_MAX_SECONDS = 5 * 60;
  * ```sh
  * __lobehub_lh_bin=$(mktemp -d) && trap 'rm -rf …' EXIT && … && cat > …/lh <<'…' && chmod 700 … && export PATH=…
  * #!/bin/sh
- * LOBEHUB_JWT='…' LOBEHUB_SERVER='…' LOBEHUB_WORKSPACE_ID='…' exec npx -y @lobehub/cli "$@"
+ * LOBEHUB_JWT='…' LOBEHUB_SERVER='…' LOBEHUB_WORKSPACE_ID='…' exec npx -y <BRANDING_CLI_PACKAGE> "$@"
  * …
  * (
  * <original command>
@@ -293,6 +293,9 @@ export const preprocessLhCommand = async (
     };
   }
 
+  // No command-line tool to run: leave the command alone and sign nothing.
+  if (!BRANDING_CLI_PACKAGE) return { command, isLhCommand: false, skipSkillLookup: false };
+
   try {
     const jwt = await signUserJWT(userId);
 
@@ -315,7 +318,7 @@ export const preprocessLhCommand = async (
       functionShim: true,
       maxWrapperSeconds: LH_WRAPPER_MAX_SECONDS,
       name: 'lh',
-      wrapperBody: `${envAssignments} exec npx -y @lobehub/cli "$@"`,
+      wrapperBody: `${envAssignments} exec npx -y ${BRANDING_CLI_PACKAGE} "$@"`,
     });
 
     log(

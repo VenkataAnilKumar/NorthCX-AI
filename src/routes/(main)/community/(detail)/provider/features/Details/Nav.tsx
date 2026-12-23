@@ -2,9 +2,8 @@
 
 import { Flexbox, Icon, Tabs } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
-import { BRANDING_PROVIDER } from '@northcx/business-const';
 import * as stylex from '@stylexjs/stylex';
-import { BookOpenIcon, BrainCircuitIcon, ListIcon, SquareArrowOutUpRight } from 'lucide-react';
+import { BookOpenIcon, ListIcon, SquareArrowOutUpRight } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
@@ -38,24 +37,12 @@ const Nav = memo<NavProps>(({ mobile, setActiveTab, activeTab = ProviderNavKey.O
   const { t } = useTranslation('discover');
   const { identifier } = useDetailContext();
 
-  // Hide Guide tab for branding provider as it doesn't have integration docs
-  const showGuideTab = identifier !== BRANDING_PROVIDER;
-
   const items = [
     {
       icon: <Icon icon={BookOpenIcon} />,
       key: ProviderNavKey.Overview,
       label: t('providers.details.overview.title'),
     },
-    ...(showGuideTab
-      ? [
-          {
-            icon: <Icon icon={BrainCircuitIcon} />,
-            key: ProviderNavKey.Guide,
-            label: t('providers.details.guide.title'),
-          },
-        ]
-      : []),
     {
       icon: <Icon icon={ListIcon} />,
       key: ProviderNavKey.Related,

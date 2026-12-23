@@ -5,9 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { Manifest, manifestModule } from './manifest';
 
 // Mock external dependencies
-vi.mock('@/server/utils/url', () => ({
-  getCanonicalUrl: vi.fn().mockReturnValue('https://example.com/manifest.webmanifest'),
-}));
+vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'https://example.com' } }));
 
 describe('Manifest', () => {
   const manifest = new Manifest();

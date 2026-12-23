@@ -1,6 +1,3 @@
-import urlJoin from 'url-join';
-
-import { OFFICIAL_SITE } from '@/const/url';
 import { cacheScope } from '@/libs/replica';
 import { errorInScope } from '@/utils/connectorActionError';
 
@@ -105,7 +102,6 @@ export const lobehubSkillStoreSelectors = {
           manifest: {
             api: apis,
             author: 'NorthCX Market',
-            homepage: urlJoin(OFFICIAL_SITE, 'market'),
             identifier: server.identifier,
             meta: {
               avatar: server.icon || '🔗',

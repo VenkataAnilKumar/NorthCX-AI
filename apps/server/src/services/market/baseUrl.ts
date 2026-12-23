@@ -1,4 +1,8 @@
-export const DEFAULT_MARKET_BASE_URL = 'https://market.lobehub.com';
+/**
+ * Used when no marketplace is configured. `.invalid` never resolves (RFC 2606), so a request
+ * fails at once instead of reaching a marketplace nobody chose.
+ */
+export const DEFAULT_MARKET_BASE_URL = 'https://marketplace.invalid';
 
 /**
  * Market origin that browsers and users can reach.
@@ -9,7 +13,7 @@ export const DEFAULT_MARKET_BASE_URL = 'https://market.lobehub.com';
  * - Calling the Market OIDC endpoints (`/lobehub-oidc/*`) that belong to sign-in
  *
  * Returns:
- * - `MARKET_BASE_URL` verbatim, or the official Market when it is unset or empty
+ * - `MARKET_BASE_URL` verbatim, or {@link DEFAULT_MARKET_BASE_URL} when it is unset or empty
  */
 export const getMarketPublicBaseUrl = (): string =>
   process.env.MARKET_BASE_URL || DEFAULT_MARKET_BASE_URL;

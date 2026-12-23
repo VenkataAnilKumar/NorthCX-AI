@@ -89,7 +89,12 @@ describe('GatewayClient handshake', () => {
   });
 
   it('reports an explicit platform over process.platform', () => {
-    const c = new GatewayClient({ autoReconnect: false, platform: 'android', token: 'tok' });
+    const c = new GatewayClient({
+      autoReconnect: false,
+      gatewayUrl: 'https://gateway.example.com',
+      platform: 'android',
+      token: 'tok',
+    });
     c.connect();
     const ws = (c as any).ws;
     expect(new URL(ws.url).searchParams.get('platform')).toBe('android');
@@ -97,7 +102,11 @@ describe('GatewayClient handshake', () => {
   });
 
   it('should default connectionId to a generated UUID when omitted', () => {
-    const c = new GatewayClient({ autoReconnect: false, token: 'tok' });
+    const c = new GatewayClient({
+      autoReconnect: false,
+      gatewayUrl: 'https://gateway.example.com',
+      token: 'tok',
+    });
     c.connect();
     const ws = (c as any).ws;
     expect(ws.url).toContain(`connectionId=${c.currentConnectionId}`);

@@ -243,7 +243,7 @@
   "createFromGithub.disconnected": "اربط GitHub للاختيار من مستودعاتك، أو ألصق رابط مستودع عام أدناه.",
   "createFromGithub.duplicateIdentifier": "يستخدم مشروع آخر هذا المعرّف بالفعل. اختر معرّفًا مختلفًا.",
   "createFromGithub.duplicateName": "يوجد مشروع بهذا الاسم بالفعل، بما في ذلك في سلة المهملات. اختر اسمًا مختلفًا.",
-  "createFromGithub.empty": "لم تمنح حسابات GitHub المتصلة LobeHub حق الوصول إلى أي مستودعات بعد.",
+  "createFromGithub.empty": "لم تمنح حسابات GitHub المتصلة NorthCX حق الوصول إلى أي مستودعات بعد.",
   "createFromGithub.extraRepositoriesLabel": "مزيد من المستودعات",
   "createFromGithub.layoutHint": "يُستنسخ كل مستودع في مجلد خاص به، جنبًا إلى جنب. يمكنك تغييرها لاحقًا في إعدادات المشروع.",
   "createFromGithub.loadFailed": "تعذر تحميل المستودعات من GitHub.",

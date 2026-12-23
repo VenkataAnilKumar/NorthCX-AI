@@ -399,7 +399,6 @@ export const userMemoryKeys = {
 
 // ---- global -------------------------------------------------------------
 export const globalKeys = {
-  latestVersion: def('global:latestVersion', () => ['global:latestVersion']),
   serverVersion: def('global:serverVersion', () => ['global:serverVersion']),
   systemStatus: def('global:systemStatus', () => ['global:systemStatus']),
 };

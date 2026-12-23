@@ -7,8 +7,6 @@ const FeatureFlagValue = z.union([z.boolean(), z.array(z.string())]);
 const isDev = process.env.NODE_ENV === 'development';
 
 export const FeatureFlagsSchema = z.object({
-  check_updates: FeatureFlagValue.optional(),
-
   // settings
   provider_settings: FeatureFlagValue.optional(),
 
@@ -32,7 +30,6 @@ export const FeatureFlagsSchema = z.object({
   token_counter: FeatureFlagValue.optional(),
 
   welcome_suggest: FeatureFlagValue.optional(),
-  changelog: FeatureFlagValue.optional(),
 
   market: FeatureFlagValue.optional(),
   knowledge_base: FeatureFlagValue.optional(),
@@ -179,7 +176,6 @@ export const FeatureFlagsSchema = z.object({
   dev_dock_workspaces: z.array(z.string()).optional(),
   // Cloud feature flag. Keep here until cloud owns a separate runtime flag domain.
   auth_captcha: FeatureFlagValue.optional(),
-  cloud_promotion: FeatureFlagValue.optional(),
   onboarding_v2: FeatureFlagValue.optional(),
   mobile_new_tier_sales: FeatureFlagValue.optional(),
   mobile_sandbox_grant: FeatureFlagValue.optional(),
@@ -260,7 +256,6 @@ export const DEFAULT_FEATURE_FLAGS: IFeatureFlags = {
   ai_image: true,
 
   // Asks GitHub for LobeHub's latest release, which is not a release of this app.
-  check_updates: false,
   welcome_suggest: true,
   token_counter: true,
 
@@ -303,7 +298,6 @@ export const DEFAULT_FEATURE_FLAGS: IFeatureFlags = {
 
   dev_dock: isDev,
   auth_captcha: true,
-  cloud_promotion: false,
   onboarding_v2: isDev,
   // Cloud-only grayscale for the new subscription tiers: off until an admin
   // publishes a whitelist (array of user IDs) or flips it to true.
@@ -319,8 +313,6 @@ export const DEFAULT_FEATURE_FLAGS: IFeatureFlags = {
   // Lists what LobeHub's marketplace offers, so it is off unless an admin turns it on.
   market: false,
   speech_to_text: true,
-  // LobeHub's changelog, not this app's.
-  changelog: false,
 
   // the flags below can only be used with commercial license
   // if you want to use it in the commercial usage
@@ -387,9 +379,7 @@ export const mapFeatureFlagsEnvToState = (
     showApiKeyManage: evaluateFeatureFlag(config.api_key_manage, userId, 'api_key_manage'),
 
     showAiImage: evaluateFeatureFlag(config.ai_image, userId, 'ai_image'),
-    showChangelog: evaluateFeatureFlag(config.changelog, userId, 'changelog'),
 
-    enableCheckUpdates: evaluateFeatureFlag(config.check_updates, userId, 'check_updates'),
     showWelcomeSuggest: evaluateFeatureFlag(config.welcome_suggest, userId, 'welcome_suggest'),
 
     enableKnowledgeBase: evaluateFeatureFlag(config.knowledge_base, userId, 'knowledge_base'),
@@ -405,7 +395,6 @@ export const mapFeatureFlagsEnvToState = (
       'mobile_new_tier_sales',
     ),
 
-    showCloudPromotion: evaluateFeatureFlag(config.cloud_promotion, userId, 'cloud_promotion'),
     // Deprecated compatibility field for released LobeHub Mobile clients; see IFeatureFlagsState.
     enableWorkspace: ENABLE_BUSINESS_FEATURES,
 

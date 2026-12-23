@@ -243,7 +243,7 @@
   "createFromGithub.disconnected": "برای انتخاب از مخزن‌های خود، GitHub را متصل کنید، یا URL یک مخزن عمومی را در پایین جای‌گذاری کنید.",
   "createFromGithub.duplicateIdentifier": "پروژه دیگری از این شناسه استفاده می‌کند. شناسه دیگری انتخاب کنید.",
   "createFromGithub.duplicateName": "پروژه‌ای با این نام از قبل وجود دارد، از جمله در سطل زباله. نام دیگری انتخاب کنید.",
-  "createFromGithub.empty": "حساب‌های GitHub متصل هنوز هیچ مخزنی را در اختیار LobeHub قرار نداده‌اند.",
+  "createFromGithub.empty": "حساب‌های GitHub متصل هنوز هیچ مخزنی را در اختیار NorthCX قرار نداده‌اند.",
   "createFromGithub.extraRepositoriesLabel": "مخزن‌های بیشتر",
   "createFromGithub.layoutHint": "هر مخزن در پوشه‌ای مخصوص خود و در کنار هم چک‌اوت می‌شود. می‌توانید بعداً آن‌ها را در تنظیمات پروژه تغییر دهید.",
   "createFromGithub.loadFailed": "مخزن‌ها از GitHub بارگذاری نشد.",

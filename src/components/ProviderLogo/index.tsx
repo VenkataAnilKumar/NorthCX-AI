@@ -3,7 +3,6 @@ import { BRANDING_PROVIDER } from '@northcx/business-const';
 
 import { ProductLogo } from '@/components/Branding';
 import { ProviderIcon } from '@/components/LobeIcons';
-import { isCustomBranding } from '@/const/version';
 import { AiProviderSourceEnum, type AiProviderSourceType } from '@/types/aiProvider';
 
 const AVATAR_SIZE = 22;
@@ -35,8 +34,7 @@ export const ProviderLogo = ({ id, logo, name, source }: ProviderLogoProps) => {
         style={AVATAR_STYLE}
       />
     );
-  if (isCustomBranding && id === BRANDING_PROVIDER)
-    return <ProductLogo size={PRODUCT_LOGO_SIZE} type={'flat'} />;
+  if (id === BRANDING_PROVIDER) return <ProductLogo size={PRODUCT_LOGO_SIZE} type={'flat'} />;
 
   return (
     <ProviderIcon

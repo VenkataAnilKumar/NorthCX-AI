@@ -19,6 +19,7 @@ interface MockGlobalConfigOptions {
   agentGatewayProtocol?: number;
   agentGatewayUrl?: string;
   appUrl?: string;
+  cliPackage?: string;
   edgeUrl?: string;
   enableAgentGateway?: boolean;
   enablePageCollab?: boolean;
@@ -33,6 +34,7 @@ const mockGlobalConfigDependencies = (
   options: MockGlobalConfigOptions = {},
 ) => {
   vi.doMock('@northcx/business-const', () => ({
+    BRANDING_CLI_PACKAGE: options.cliPackage ?? '',
     ENABLE_BUSINESS_FEATURES: enableBusinessFeatures,
   }));
 
@@ -319,7 +321,10 @@ describe('getServerGlobalConfig', () => {
 
     vi.stubEnv('DEVICE_GATEWAY_URL', 'https://internal-gateway.example.com');
     vi.stubEnv('DEVICE_GATEWAY_PUBLIC_URL', undefined);
-    const config = await loadServerConfig(false);
+    // No command-line tool, so no machine could connect to it.
+    await expect(loadServerConfig(false)).resolves.toHaveProperty('deviceGatewayConfigured', false);
+
+    const config = await loadServerConfig(false, { cliPackage: '@example/cli' });
     expect(config.deviceGatewayConfigured).toBe(true);
     expect(config.deviceGatewayUrl).toBeUndefined();
   });

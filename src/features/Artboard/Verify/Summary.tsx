@@ -4,8 +4,8 @@ import * as stylex from '@stylexjs/stylex';
 import { ArrowUpRightIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { useAcceptanceOrigin } from '@/features/Acceptance/origin';
 import { FLOW_HASH } from '@/features/Acceptance/Viewer/Comments/anchor';
+import { useAppOrigin } from '@/hooks/useAppOrigin';
 
 import { useBoard } from '../BoardContext';
 import { type JourneyView, nodeState } from './flow';
@@ -31,7 +31,7 @@ const styles = stylex.create({
 const FlowLink = () => {
   const { t } = useTranslation('project');
   const { acceptanceId } = useBoardAcceptance();
-  const origin = useAcceptanceOrigin();
+  const origin = useAppOrigin();
   if (!acceptanceId) return null;
   return (
     <a

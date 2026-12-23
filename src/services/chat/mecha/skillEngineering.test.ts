@@ -1,3 +1,4 @@
+import type * as BusinessConst from '@northcx/business-const';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { agentSkillService } from '@/services/skill';
@@ -5,6 +6,11 @@ import { getToolStoreState } from '@/store/tool';
 import { confirmedUninstalledBuiltinTools } from '@/store/tool/slices/builtin/projection';
 
 import { resolveClientRunHasSkills, resolveClientSkills } from './skillEngineering';
+
+vi.mock('@northcx/business-const', async (importOriginal) => ({
+  ...(await importOriginal<typeof BusinessConst>()),
+  BRANDING_CLI_PACKAGE: '@example/cli',
+}));
 
 vi.mock('@/store/agent', () => ({ getAgentStoreState: () => ({}) }));
 

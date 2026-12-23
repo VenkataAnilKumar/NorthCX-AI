@@ -1,5 +1,3 @@
-import { channelDocUrl } from '@northcx/const';
-
 import type { PlatformDefinition } from '../types';
 import { LineClientFactory } from './client';
 import { schema } from './schema';
@@ -11,7 +9,6 @@ export const line: PlatformDefinition = {
   description: 'Connect a LINE Messaging API bot for direct and group chats.',
   documentation: {
     portalUrl: 'https://developers.line.biz/console/',
-    setupGuideUrl: channelDocUrl('line'),
   },
   schema,
   showWebhookUrl: true,

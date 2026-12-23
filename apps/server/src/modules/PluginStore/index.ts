@@ -6,26 +6,29 @@ import { type Locales } from '@/locales/resources';
 import { normalizeLocale } from '@/locales/resources';
 
 export class PluginStore {
-  private readonly baseUrl: string;
+  /** The plugin index set in PLUGINS_INDEX_URL. Without one the store is empty. */
+  private readonly baseUrl?: string;
 
   constructor(baseUrl?: string) {
     this.baseUrl = baseUrl || appEnv.PLUGINS_INDEX_URL;
   }
 
-  getPluginIndexUrl = (lang: Locales = DEFAULT_LANG) => {
-    if (isLocaleNotSupport(lang)) return this.baseUrl;
-    return urlJoin(this.baseUrl, `index.${normalizeLocale(lang)}.json`);
+  private getPluginIndexUrl = (baseUrl: string, lang: Locales = DEFAULT_LANG) => {
+    if (isLocaleNotSupport(lang)) return baseUrl;
+    return urlJoin(baseUrl, `index.${normalizeLocale(lang)}.json`);
   };
 
   getPluginList = async (locale?: string): Promise<any[]> => {
+    if (!this.baseUrl) return [];
+
     try {
-      let res = await fetch(this.getPluginIndexUrl(locale as Locales), {
+      let res = await fetch(this.getPluginIndexUrl(this.baseUrl, locale as Locales), {
         next: {
           revalidate: 3600,
         },
       });
       if (!res.ok) {
-        res = await fetch(this.getPluginIndexUrl(DEFAULT_LANG), {
+        res = await fetch(this.getPluginIndexUrl(this.baseUrl, DEFAULT_LANG), {
           next: {
             revalidate: 3600,
           },

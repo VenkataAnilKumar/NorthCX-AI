@@ -3,12 +3,18 @@ import {
   LocalSystemIdentifier,
   LocalSystemManifest,
 } from '@northcx/builtin-tool-local-system';
+import type * as BusinessConst from '@northcx/business-const';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type * as AppEnvModule from '@/envs/app';
 import type * as InternalJwtModule from '@/libs/trpc/utils/internalJwt';
 
 import { type ToolExecutionContext } from '../../types';
+
+vi.mock('@northcx/business-const', async (importOriginal) => ({
+  ...(await importOriginal<typeof BusinessConst>()),
+  BRANDING_CLI_PACKAGE: '@example/cli',
+}));
 
 const mockExecuteToolCall = vi.fn();
 vi.mock('@/server/services/deviceGateway/authorizedToolCall', () => ({

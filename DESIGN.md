@@ -1,125 +1,41 @@
----
-version: alpha
-name: LobeHub
-description: LobeHub's design system, built on lobe-ui (@lobehub/ui). Tokens are themeable — primary and neutral colors are user-configurable and resolve to CSS variables (cssVar key `lobe-vars`). This is the Light theme; the Dark theme uses the same token names with different values and is documented in DESIGN.dark.md.
-themeable:
-  # Users pick a primary and a neutral; components must read the semantic tokens
-  # below rather than hard-coding any single value from this list.
-  primaryColor:
-    default: ~ # monochrome (near-black in light) when unset — see colorPrimary
-    options:
-      [red, orange, gold, yellow, lime, green, cyan, blue, geekblue, purple, magenta, volcano]
-  neutralColor:
-    default: ~ # the built-in `gray` scale when unset
-    options: [mauve, slate, sage, olive, sand]
-colors:
-  # Semantic tokens (lobe-ui token names) — the real contract components consume via
-  # `cssVar.colorPrimary`, `cssVar.colorText`, etc. Light-theme defaults shown.
-  colorPrimary: '#222222' # monochrome by default; becomes the chosen primaryColor[9]
-  colorSuccess: '#379d4a' # green
-  colorWarning: '#ee9e0b' # gold
-  colorError: '#ec5e41' # volcano
-  colorInfo: '#0072f5' # geekblue
-  # Text — solid neutrals from the `gray` scale; rank info with these
-  colorText: '#080808' # primary text and icons
-  colorTextSecondary: '#666666' # secondary text, labels
-  colorTextTertiary: '#999999' # placeholder, captions
-  colorTextQuaternary: '#bbbbbb' # disabled
-  # Surfaces — separate scale from text; never substitute one for the other
-  colorBgLayout: '#f8f8f8' # page background
-  colorBgContainer: '#ffffff' # primary card / panel surface
-  colorBgContainerSecondary: '#fbfbfb' # subtle secondary surface (lobe-ui custom token)
-  colorBgElevated: '#ffffff' # popovers, menus, modals
-  colorBgSpotlight: '#dddddd' # tooltips
-  # Borders & fills — translucent, layer over any background
-  colorBorder: '#e3e3e3' # stronger edge
-  colorBorderSecondary: '#eeeeee' # default divider / subtle border
-  colorFill: 'rgba(0, 0, 0, 0.12)'
-  colorFillSecondary: 'rgba(0, 0, 0, 0.06)'
-  colorFillTertiary: 'rgba(0, 0, 0, 0.03)' # hover wash
-  colorFillQuaternary: 'rgba(0, 0, 0, 0.015)' # active wash
-elevation:
-  # Shared by both themes; pair each with the matching radius
-  boxShadowTertiary: '0 3px 1px -1px rgba(26, 26, 26, 0.06)' # raised cards
-  boxShadowSecondary: '0 8px 16px -4px rgba(0, 0, 0, 0.2)' # popovers, menus
-  boxShadow: '0 20px 20px -8px rgba(0, 0, 0, 0.24)' # modals, dialogs
-typography:
-  fontFamily: 'Geist, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif'
-  fontFamilyCode: '"Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, "Cascadia Code", Consolas, "HarmonyOS Sans SC", monospace'
-  # Body & label scale (lobe-ui)
-  fontSizeSM: 12 # captions, dense metadata
-  fontSize: 14 # default body and UI text
-  fontSizeLG: 16 # emphasis, large controls
-  fontSizeXL: 20
-  lineHeight: 1.5714 # ~22px at 14px
-  lineHeightSM: 1.6667 # ~20px at 12px
-  # Headings
-  fontSizeHeading1: 38
-  fontSizeHeading2: 30
-  fontSizeHeading3: 24
-  fontSizeHeading4: 20
-  fontSizeHeading5: 16
-  fontWeightStrong: 600
-spacing:
-  # 4px base scale (lobe-ui padding/margin tokens)
-  XXS: 4
-  XS: 8
-  SM: 12
-  base: 16
-  MD: 20
-  LG: 24
-  XL: 32
-radius:
-  borderRadiusXS: 4 # tags, chips
-  borderRadiusSM: 6 # inputs, small controls
-  borderRadius: 8 # default — buttons, cards
-  borderRadiusLG: 12 # menus, modals, large surfaces
-controls:
-  controlHeightSM: 28
-  controlHeight: 36 # default (lobe-ui base)
-  controlHeightLG: 40
----
+# NorthCX design
 
-# LobeHub
+How the app looks and sounds. The `ux` skill covers how screens behave.
 
 ## Overview
 
-LobeHub is an AI-native product suite (chat, agents, tools). Its design system is built on `lobe-ui` ([@lobehub/ui](https://github.com/lobehub/lobe-ui)) — LobeHub's own component and theming layer — and is themed at runtime through `ThemeProvider` with the cssVar key `lobe-vars`.
+People use NorthCX for hours while supervising customer conversations, so the screens are calm: a near-neutral canvas, few colours, and the conversation or record in front. Every screen works in light and dark, and on a computer and a phone.
 
-The aesthetic is calm and content-first: generous whitespace, restrained color, and a near-neutral canvas so the conversation and the user's content stay in focus. Color carries state and hierarchy, not decoration. Every surface is designed for both light and dark appearance and for desktop and mobile.
-
-The YAML above lists the default Light theme. The Dark theme redefines the same token names with different values and lives in [DESIGN.dark.md](./DESIGN.dark.md) — every other section here (typography, layout, motion, shapes, components, voice, values) is theme-independent and applies to both. Build against token names, not values.
+Components come from `@lobehub/ui`. NorthCX sets its own values for that library's tokens in `src/styles/northcx.css`, which is the one place to change a colour. Use tokens by name (`cssVar.colorText`), never the values below.
 
 ## Colors
 
-LobeHub uses lobe-ui's semantic token model. A token's name encodes its role, so the same name resolves to the right value in light, dark, and under any user theme. Always consume tokens by name — `cssVar.colorText`, `cssVar.colorBgContainer`, and so on.
+**Colour shows who is acting.** This is the one rule that is ours alone:
 
-Text uses solid neutrals from the `gray` scale that hold contrast on any surface — rank information with them rather than reaching for color:
+| Colour | Meaning                                      | Light     | Dark      | Variable             |
+| ------ | -------------------------------------------- | --------- | --------- | -------------------- |
+| Teal   | A customer agent is acting, or acted         | `#0f8f86` | `#2ab3a6` | `--ncx-agent-solid`  |
+| Amber  | A person acted, or something waits for one   | `#ffb321` | `#ffb321` | `--ncx-person-solid` |
+| Petrol | The brand: the navigation rail, main buttons | `#0f2f33` | `#0b2225` | `--ncx-rail`         |
 
-- `colorText` — primary text and icons
-- `colorTextSecondary` — secondary text, form labels
-- `colorTextTertiary` — placeholders, captions, metadata
-- `colorTextQuaternary` — disabled
-
-Surfaces are a separate scale from text; do not swap one for the other. `colorBgLayout` is the page canvas, `colorBgContainer` is the primary card/panel surface, `colorBgContainerSecondary` gives subtle separation, `colorBgElevated` backs popovers, menus, and modals, and `colorBgSpotlight` backs tooltips.
-
-Borders and fills are translucent (`rgba`/alpha), so they layer over any background. Use `colorBorderSecondary` for the everyday divider and `colorBorder` for a stronger edge; use the `colorFill*` ramp for hover/active washes (`colorFillTertiary` hover, `colorFillQuaternary` active).
-
-Functional color is reserved for meaning: `colorPrimary` for the single most important action, focus, and links — note it is monochrome by default (near-black in light, near-white in dark) and only takes on a hue when the user picks a primary color, which keeps the default UI calm; `colorSuccess`, `colorWarning`, `colorError`, `colorInfo` for state. Each functional and accent color also exposes a derived ramp — `color{Name}`, `color{Name}Hover`, `color{Name}Active`, `color{Name}Bg`, `color{Name}Border`, `color{Name}Text`, and `color{Name}Fill*` — so you can build tinted backgrounds, borders, and text without picking raw values.
-
-Applying tokens in components. The text ramp and the functional tints are full token sets, but component prop shorthands expose only part of them — so apply the token directly when no shorthand covers it. In `@lobehub/ui`, the `Text` `type` prop accepts `secondary | success | warning | danger | info` only (there is no `tertiary` / `quaternary`), and `Tag` `color` has no `primary`. For `colorTextTertiary` / `colorTextQuaternary` text, and for any `colorPrimary` or functional tint a shorthand lacks, set the token via `color={cssVar.colorTextTertiary}` (or a styled class) instead of `type="tertiary"` / `color="primary"` — the invalid prop values fail silently (rendered as a literal color or ignored), not with an error.
+- Teal and amber mean nothing else. For success, warning and error use `colorSuccess`, `colorWarning` and `colorError`.
+- Colour never carries a meaning alone: add a word or an icon.
+- `colorPrimary` is for the one most important action on a screen, focus and links.
+- Rank text with `colorText`, `colorTextSecondary`, `colorTextTertiary` and `colorTextQuaternary` (disabled), not with colour.
+- Page: `colorBgLayout`. Cards and panels: `colorBgContainer`. Menus and dialogs: `colorBgElevated`. Do not use a text colour as a surface or the reverse.
+- Dividers: `colorBorderSecondary`; stronger edges: `colorBorder`. Hover: `colorFillTertiary`.
+- Some shorthands of `@lobehub/ui` cover only part of the tokens. `Text` has no `tertiary` type and `Tag` has no `primary` colour, and a wrong value fails silently, so set the token itself: `color={cssVar.colorTextTertiary}`.
 
 ## Typography
 
-`Geist` sets UI and prose; `Geist Mono` sets code, data, and tabular figures. Use the scale tokens rather than setting size, weight, or line height by hand:
+Hanken Grotesk for the interface and `Geist Mono` for code and figures that must line up.
 
-- Body & labels — `fontSize` (14px) covers most UI and body text; `fontSizeSM` (12px) for captions and dense metadata; `fontSizeLG` (16px) for emphasis and large controls. Line height is generous (\~1.57) for readability. The body/label scale is 12 / 14 / 16 — there is no 13px token. Some legacy UI hard-codes `fontSize={13}` for secondary text; treat that as drift and round to 12 or 14, and rank text with the `colorText*` opacity ramp rather than reaching for an in-between size. Don't introduce new off-scale sizes.
-- Headings — `fontSizeHeading1`–`fontSizeHeading5` (38 → 16px) title pages and sections; pair with `fontWeightStrong` (600).
-- Code & numbers — the `fontFamilyCode` stack; prefer tabular figures when numbers must align.
+- Text: `fontSize` 14px for most, `fontSizeSM` 12px for captions, `fontSizeLG` 16px for emphasis. There is no 13px.
+- Headings: `fontSizeHeading1` to `fontSizeHeading5` (38 to 16px) with `fontWeightStrong` (600).
 
 ## Layout
 
-Spacing follows a 4px scale via lobe-ui padding/margin tokens: `XXS` 4, `XS` 8, `SM` 12, base 16, `MD` 20, `LG` 24, `XL` 32. Keep a clear rhythm — tight space inside a group (8px), more between groups (16px), most between sections (24–32px). Cards use 16–24px padding.
+Spacing follows a 4px scale through the padding and margin tokens: `XXS` 4, `XS` 8, `SM` 12, base 16, `MD` 20, `LG` 24, `XL` 32. Keep a clear rhythm — tight space inside a group (8px), more between groups (16px), most between sections (24–32px). Cards use 16–24px padding.
 
 The 4px scale governs gaps, padding, and margins — and only those. Two things are deliberately not on it: radius is a separate scale (see [Shapes](#shapes); it includes a 6px step, `borderRadiusSM`), so never reuse a radius value as spacing; and icon pixel sizes and 1px hairline borders are dimensions, not spacing. Icon sizes come from `ICON_SIZE` (10 / 12 / 14 / 16 / 18 / 20 / 24) and `ICON_DISPLAY_SIZE` (28 – 96) in `@northcx/const/iconSize`; an icon beside a text label omits its size and inherits the label's font-size, so it is never larger than the label. Off-scale spacing values (6, 10, 13…) are drift — round to the nearest scale step. Reserve a one-off off-scale value for genuine optical tuning, never as a default.
 
@@ -159,35 +75,25 @@ Prefer the system's components over bespoke markup, in this order:
 1. `@lobehub/ui/base-ui` — headless primitives, first choice for new code (`Select`, `Modal` / `createModal` / `confirmModal`, `DropdownMenu`, `ContextMenu`, `Popover`, `ScrollArea`, `Switch`, `Toast`, `FloatingSheet`).
 2. `@lobehub/ui` root — richer composed components when base-ui has no counterpart.
 
-When base-ui has the component, use it — don't reach for the root version, and only drop to an underlying primitive when lobe-ui has no counterpart at all.
+When base-ui has the component, use it — don't reach for the root version, and only drop to an underlying primitive when the library has no counterpart at all.
 
-Default control height is 36px (`controlHeight`); use `controlHeightSM` 28px and `controlHeightLG` 40px for the other sizes. Buttons follow lobe-ui's hierarchy — one primary (`colorPrimary` fill) per view for the most important action, default (surface fill + `colorBorder`) for ordinary actions, text/link for low-emphasis, and danger (`colorError`) for destructive actions. Hover and active states step through the `colorFill*` / `color{Name}Hover` ramps; disabled uses `colorTextQuaternary` text with a not-allowed cursor. Every interactive element shows a visible focus ring at `:focus-visible`.
+Default control height is 36px (`controlHeight`); use `controlHeightSM` 28px and `controlHeightLG` 40px for the other sizes. One primary (`colorPrimary` fill) per view for the most important action, default (surface fill + `colorBorder`) for ordinary actions, text/link for low-emphasis, and danger (`colorError`) for destructive actions. Hover and active states step through the `colorFill*` / `color{Name}Hover` ramps; disabled uses `colorTextQuaternary` text with a not-allowed cursor. Every interactive element shows a visible focus ring at `:focus-visible`.
 
-Use StyleX with lobe-ui theme tokens for new SPA styles. Follow the [React styling guide](.agents/skills/react/SKILL.md#styling) for dynamic values, existing styles and migration exceptions.
+Use StyleX with the theme tokens for new SPA styles. Follow the [React styling guide](.agents/skills/react/SKILL.md#styling) for dynamic values, existing styles and migration exceptions.
 
 ## Voice & Content
 
-Copy is part of the design — precise, calm, and free of filler. The voice is youthful, friendly, and modern on the surface; professional, reliable, and control-first underneath (reference points: Notion, Figma, Apple, Discord, OpenAI).
+Copy is part of the design: precise, calm and free of filler.
 
-- Never alternate synonyms (no "bot / assistant / AI agent" drift for Agent). Canonical terms: Workspace, Agent, Agent Profile, Group, Context, Memory, Integration, Skill, Topic, Page, Community, Resource, Library, MCP, Provider, Evaluation, Benchmark, Dataset, Test Case.
+- One word per thing. An **agent** talks to customers; an **assistant** helps the team. The other fixed names are the menu's: Inbox, Conversations, Customers, Tasks, Knowledge, Simulations, Automations, Quality, Analytics.
 - Prefer plain words over jargon; when a technical term is unavoidable, gloss it in plain English.
 - Clarity first — short sentences, strong verbs, few adjectives. No hype ("revolutionary", "epic", "100%").
 - Layered, not split — one main line that is simple and actionable, plus an optional second line (subtitle, helper text, tooltip) for precision or boundaries. Don't ship "simple vs pro" variants.
 - Consistent verbs — reuse the same verb for the same action everywhere: Create / Connect / Run / Pause / Retry / View details / Clear memory.
-- Write English UI text in sentence case: capitalize only the first word and proper nouns (`Start new topic`, `Scheduled tasks`, `Create API key`). Product concepts in the canonical list are ordinary nouns in running text (`agent`, `topic`, `workspace`). Keep the capitals of brands, products and named destinations (LobeHub, GitHub, Claude Code, Marketplace, Eval Lab), plan names (Free, Pro) and a third-party console's own field names.
+- Write English UI text in sentence case: capitalize only the first word and proper nouns (`Start new topic`, `Scheduled tasks`, `Create API key`). Product concepts in the canonical list are ordinary nouns in running text (`agent`, `topic`, `workspace`). Keep the capitals of brands and products (NorthCX, GitHub, Claude Code) and a third-party console's own field names.
 - Every message tells the user what to do next. Name actions with a verb and a noun (`Create agent`, `Delete session`), never a bare `Confirm`, `OK`, or `Submit`.
 - Confirm outcomes by naming the specific thing that changed; skip "successfully" and superlatives.
 - In-progress states use a present participle with an ellipsis (`Generating…`, `Saving…`).
-
-### Human warmth
-
-Reduce anxiety and restore control without being sentimental. Default to 80% information, 20% warmth; at key moments (first run, empty state, long waits, failures, data-loss risk, collaboration conflicts) up to 70/30. Hard cap: at most half a sentence to one sentence of warmth, always followed by a clear next step. Order every sensitive message as:
-
-1. Acknowledge the situation, without judgment.
-2. Restore control — pause, replay, edit, undo, clear Memory, view Context.
-3. Give the next action (button or path).
-
-Avoid preachy encouragement ("don't worry"), grand narratives, and over-anthropomorphizing ("I understand you", "I'll always remember you"). The stance: Agents accelerate output, but the user owns the judgment and the final decision.
 
 ## Do's and Don'ts
 

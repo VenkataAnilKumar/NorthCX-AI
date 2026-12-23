@@ -1,8 +1,14 @@
 import { AgentBrowserIdentifier } from '@northcx/builtin-skills/manifests';
+import type * as BusinessConst from '@northcx/business-const';
 import type { SkillMeta } from '@northcx/context-engine';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { assembleSkillPool, isBuiltinSkillEnabled } from './skillPool';
+
+vi.mock('@northcx/business-const', async (importOriginal) => ({
+  ...(await importOriginal<typeof BusinessConst>()),
+  BRANDING_CLI_PACKAGE: '@example/cli',
+}));
 
 const skill = (identifier: string, name = identifier, extra: Partial<SkillMeta> = {}): SkillMeta =>
   ({ description: '', identifier, name, ...extra }) as SkillMeta;

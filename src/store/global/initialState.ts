@@ -718,7 +718,6 @@ export interface GlobalNavigationRef {
 export const createNavigationRef = (): GlobalNavigationRef => ({ current: null });
 
 export interface GlobalState {
-  hasNewVersion?: boolean;
   isMobile?: boolean;
   isNavPanelResizing?: boolean;
   /**
@@ -727,7 +726,6 @@ export interface GlobalState {
    */
   isServerVersionOutdated?: boolean;
   isStatusInit?: boolean;
-  latestVersion?: string;
   /** Imperative router navigate; see `NavigatorRegistrar` in `src/utils/router.tsx`. */
   navigationRef: GlobalNavigationRef;
   /**

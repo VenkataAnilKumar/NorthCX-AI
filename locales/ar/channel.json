@@ -96,7 +96,7 @@
   "environment.checkingDevice": "جارٍ التحقق من الحالة",
   "environment.configurationFailed": "تعذر تحميل إعدادات هذا الوكيل. حاول مرة أخرى.",
   "environment.configurationLoading": "جارٍ تحميل إعدادات هذا الوكيل…",
-  "environment.connectorUpgradeRequired": "يحتاج موصل LobeHub على هذا الجهاز إلى تحديث. حدّث LobeHub Desktop أو LobeHub CLI على ذلك الجهاز، ثم أعد الاتصال وحاول مرة أخرى.",
+  "environment.connectorUpgradeRequired": "يحتاج موصل NorthCX على هذا الجهاز إلى تحديث. حدّث NorthCX Desktop أو NorthCX CLI على ذلك الجهاز، ثم أعد الاتصال وحاول مرة أخرى.",
   "environment.deviceLabel": "الجهاز لـ {{name}}",
   "environment.deviceOffline": "هذا الجهاز غير متصل. أعد الاتصال أو اختر جهازًا آخر.",
   "environment.deviceUnavailable": "هذا الجهاز غير متاح في المساحة الحالية. اختر جهازًا يمكن الوصول إليه.",
@@ -389,7 +389,7 @@
   "userCard.toast.requestSent": "تم إرسال طلب جهة الاتصال",
   "userCard.unavailable.description": "جهات الاتصال غير متاحة لحسابك بعد.",
   "userCard.unavailable.title": "جهات الاتصال غير متاحة",
-  "userCard.unnamed": "مستخدم LobeHub",
+  "userCard.unnamed": "مستخدم NorthCX",
   "visibilityFailed": "تعذر تغيير من يمكنه رؤية القناة. حاول مرة أخرى.",
   "visibilityForbidden": "فقط مالك القناة أو المسؤول يمكنه تغيير من يمكنه رؤيتها."
 }

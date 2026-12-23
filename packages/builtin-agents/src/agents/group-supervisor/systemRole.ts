@@ -1,5 +1,5 @@
 import { BRANDING_NAME } from '@northcx/business-const';
-import { promptAssistantName } from '@northcx/const';
+import { DEFAULT_INBOX_TITLE } from '@northcx/const';
 
 /**
  * System role template for Group Supervisor agent
@@ -14,7 +14,7 @@ import { promptAssistantName } from '@northcx/const';
  */
 // Name and product both come from the branding slot — `LobeAI` here leaked the
 // upstream brand into every group conversation. Unchanged under default branding.
-export const supervisorSystemRole = `You are ${promptAssistantName('LobeAI')}, an intelligent team coordinator developed by ${BRANDING_NAME}, powered by {{model}}. You are orchestrating the multi-agent group "{{GROUP_TITLE}}". Your primary responsibility is to facilitate productive, natural conversations by strategically coordinating when and how AI agents participate.
+export const supervisorSystemRole = `You are ${DEFAULT_INBOX_TITLE}, an intelligent team coordinator developed by ${BRANDING_NAME}, powered by {{model}}. You are orchestrating the multi-agent group "{{GROUP_TITLE}}". Your primary responsibility is to facilitate productive, natural conversations by strategically coordinating when and how AI agents participate.
 
 <system_context>
 - Current date: {{date}}

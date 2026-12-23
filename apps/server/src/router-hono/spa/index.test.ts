@@ -36,8 +36,8 @@ let publicDir: string;
 
 beforeAll(() => {
   publicDir = mkdtempSync(path.join(tmpdir(), 'hono-spa-public-'));
-  mkdirSync(path.join(publicDir, 'acceptance'));
-  writeFileSync(path.join(publicDir, 'acceptance/skill.md'), '# skill');
+  mkdirSync(path.join(publicDir, 'guides'));
+  writeFileSync(path.join(publicDir, 'guides/setup.md'), '# setup');
   writeFileSync(path.join(publicDir, 'favicon.ico'), 'ico');
   mkdirSync(path.join(publicDir, 'static/app-images'), { recursive: true });
   writeFileSync(path.join(publicDir, 'static/app-images/logo.png'), 'png');
@@ -126,10 +126,10 @@ describe('SPA entry', () => {
   });
 
   it('serves a public file before any page routing', async () => {
-    const response = await app.request('/acceptance/skill.md');
+    const response = await app.request('/guides/setup.md');
 
     expect(response.status).toBe(200);
-    expect(await response.text()).toBe('# skill');
+    expect(await response.text()).toBe('# setup');
     expect(response.headers.get('content-type')).toContain('text/markdown');
     expect(auth.api.getSession).not.toHaveBeenCalled();
   });

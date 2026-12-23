@@ -724,11 +724,6 @@ describe('Google context-caching pricing', () => {
     [ModelProvider.VertexAI, 'gemini-nano-banana-3', 0.15],
     [ModelProvider.VertexAI, 'gemini-3.1-flash-image-preview', 0.05],
     [ModelProvider.VertexAI, 'gemini-3-pro-image-preview', 0.2],
-    [ModelProvider.LobeBase, 'gemini-nano-banana-3', 0.15],
-    [ModelProvider.LobeBase, 'gemini-nano-banana-2.1', 0.15],
-    [ModelProvider.LobeBase, 'gemini-3.1-flash-image', 0.05],
-    [ModelProvider.LobeBase, 'gemini-3.1-flash-lite-image', 0.025],
-    [ModelProvider.LobeBase, 'gemini-3-pro-image-preview', 0.2],
   ])(
     'lists text and image cache reads for Nano Banana model %s/%s',
     (providerId, id, expectedRate) => {

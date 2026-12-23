@@ -1,5 +1,3 @@
-import { channelDocUrl } from '@northcx/const';
-
 import { PLATFORM_UNSUPPORTED_MESSAGE_APIS } from '../messageCapabilities';
 import type { PlatformDefinition } from '../types';
 import { ImessageClientFactory } from './client';
@@ -12,7 +10,6 @@ export const imessage: PlatformDefinition = {
   description: 'Connect iMessage through the local NorthCX Desktop BlueBubbles bridge.',
   documentation: {
     portalUrl: 'https://bluebubbles.app/',
-    setupGuideUrl: channelDocUrl('imessage'),
   },
   // Both of these are written and read by the user's own desktop bridge, which
   // holds `webhookSecret` as a shared secret with the cloud side and has no way

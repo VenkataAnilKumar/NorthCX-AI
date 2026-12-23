@@ -48,7 +48,7 @@ describe('createDefaultAgentAccountRegistry', () => {
 
     const { createAgentAccountRegistry } = await loadProviders();
     const registry = createAgentAccountRegistry({
-      agentMail: { apiKey: 'am_injected' },
+      agentMail: { apiBaseUrl: 'https://mail.example.com', apiKey: 'am_injected' },
     });
 
     expect(registry.list().map((provider) => provider.provider)).toEqual(['agent-mail']);

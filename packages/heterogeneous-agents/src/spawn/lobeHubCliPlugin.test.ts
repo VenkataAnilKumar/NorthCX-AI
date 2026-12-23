@@ -2,7 +2,8 @@ import { chmod, mkdir, mkdtemp, readFile, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import type * as BusinessConst from '@northcx/business-const';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { parse } from 'yaml';
 
 import {
@@ -17,6 +18,11 @@ import {
   prepareClaudeCodeLobeHubCli,
   resolveLobeHubCliPluginDir,
 } from './lobeHubCliPlugin';
+
+vi.mock('@northcx/business-const', async (importOriginal) => ({
+  ...(await importOriginal<typeof BusinessConst>()),
+  BRANDING_CLI_PACKAGE: '@example/cli',
+}));
 
 const posixOnly = process.platform === 'win32' ? it.skip : it;
 

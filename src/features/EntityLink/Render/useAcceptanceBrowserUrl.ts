@@ -1,6 +1,6 @@
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import { useAcceptanceOrigin } from '@/features/Acceptance/origin';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
+import { useAppOrigin } from '@/hooks/useAppOrigin';
 
 import type { InternalLinkReference } from '../internalLink';
 
@@ -10,7 +10,7 @@ import type { InternalLinkReference } from '../internalLink';
  * origin: a relative URL is something the desktop system browser cannot resolve.
  */
 export const useAcceptanceBrowserUrl = (reference: InternalLinkReference): string | undefined => {
-  const appOrigin = useAcceptanceOrigin();
+  const appOrigin = useAppOrigin();
   const activeWorkspaceSlug = useActiveWorkspaceSlug();
 
   if (reference.type !== 'acceptance' || !appOrigin) return;

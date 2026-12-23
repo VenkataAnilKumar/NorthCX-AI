@@ -6,7 +6,6 @@ import urlJoin from 'url-join';
 
 import { ModelIcon } from '@/components/LobeIcons';
 import { ICON_DISPLAY_SIZE } from '@/const/iconSize';
-import { OFFICIAL_URL } from '@/const/url';
 
 import ShareButton from '../../../../features/ShareButton';
 import { useDetailContext } from '../../DetailProvider';
@@ -23,7 +22,7 @@ const ActionButton = memo(() => {
           desc: description,
           hashtags: providers?.map((item) => item.name) || [],
           title: displayName || identifier,
-          url: urlJoin(OFFICIAL_URL, '/community/model', identifier as string),
+          url: urlJoin(window.location.origin, '/community/model', identifier as string),
         }}
       />
     </Flexbox>

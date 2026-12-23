@@ -243,7 +243,7 @@
   "createFromGithub.disconnected": "Koppel GitHub om uit je repositories te kiezen, of plak hieronder een URL van een openbare repository.",
   "createFromGithub.duplicateIdentifier": "Een ander project gebruikt deze identificator al. Kies een andere.",
   "createFromGithub.duplicateName": "Er bestaat al een project met deze naam, ook in de prullenbak. Kies een andere naam.",
-  "createFromGithub.empty": "De gekoppelde GitHub-accounts hebben LobeHub nog geen toegang tot repositories gegeven.",
+  "createFromGithub.empty": "De gekoppelde GitHub-accounts hebben NorthCX nog geen toegang tot repositories gegeven.",
   "createFromGithub.extraRepositoriesLabel": "Meer repositories",
   "createFromGithub.layoutHint": "Elke repository wordt in een eigen map naast elkaar uitgecheckt. Je kunt ze later wijzigen in de instellingen van het project.",
   "createFromGithub.loadFailed": "Kon repositories niet laden van GitHub.",

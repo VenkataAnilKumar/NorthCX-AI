@@ -1,7 +1,7 @@
 'use client';
 
 import { ActionIcon, Block, cssVar, Flexbox, Icon, Tooltip, TooltipGroup } from '@lobehub/ui';
-import { BadgeCheck, BookIcon, ChevronRightIcon, KeyIcon } from 'lucide-react';
+import { BadgeCheck, ChevronRightIcon, KeyIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
@@ -10,7 +10,6 @@ import InlineTable from '@/components/InlineTable';
 import { ProviderIcon } from '@/components/LobeIcons';
 import { ModelInfoTags } from '@/components/ModelSelect';
 import { ICON_SIZE } from '@/const/iconSize';
-import { BASE_PROVIDER_DOC_URL } from '@/const/url';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
 import { formatPriceByCurrency, formatTokenNumber } from '@/utils/format';
 import { getTextInputUnitRate, getTextOutputUnitRate } from '@/utils/pricing';
@@ -155,15 +154,6 @@ const ProviderList = memo(() => {
                         />
                       </Tooltip>
                     )}
-                    <Tooltip title={t('models.guide')}>
-                      <a
-                        href={urlJoin(BASE_PROVIDER_DOC_URL, record.id)}
-                        rel="noreferrer"
-                        target={'_blank'}
-                      >
-                        <ActionIcon icon={BookIcon} size={'small'} variant={'filled'} />
-                      </a>
-                    </Tooltip>
                     <WorkspaceLink
                       style={{ color: 'inherit' }}
                       to={urlJoin('/marketplace/provider', record.id)}

@@ -1,6 +1,4 @@
 export default {
-  'changelog.description': 'Stay updated on the new features and improvements of {{appName}}',
-  'changelog.title': 'Changelog',
   'chat.description':
     '{{appName}} is where your team supervises customer service agents: it approves risky actions, takes over conversations and reviews answers.',
   'chat.title': '{{appName}} · Customer service agents your team supervises',

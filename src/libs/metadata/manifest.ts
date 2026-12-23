@@ -1,6 +1,7 @@
 import qs from 'query-string';
+import urlJoin from 'url-join';
 
-import { getCanonicalUrl } from '@/server/utils/url';
+import { appEnv } from '@/envs/app';
 
 const MAX_AGE = 31_536_000;
 const COLOR = '#000000';
@@ -55,7 +56,7 @@ export class Manifest {
       related_applications: [
         {
           platform: 'webapp',
-          url: getCanonicalUrl('manifest.webmanifest'),
+          url: urlJoin(appEnv.APP_URL, 'manifest.webmanifest'),
         },
       ],
       scope: '/',

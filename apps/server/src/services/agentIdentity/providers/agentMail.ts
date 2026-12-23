@@ -24,10 +24,10 @@ import type {
 
 import { AgentAccountError } from '../errors';
 
-/** Server-side configuration for the Agent Mail (`lobe.id`) provider. */
+/** Server-side configuration for the Agent Mail provider. */
 export interface AgentMailProviderConfig {
-  /** REST base override. Defaults to the package's `https://api.lobe.id`. */
-  apiBaseUrl?: string;
+  /** Base address of the mail service. */
+  apiBaseUrl: string;
   /** Agent Mail API key (`am_…`). */
   apiKey: string;
   /**
@@ -84,7 +84,7 @@ const defaultDedupeStore = createInMemoryLinqWebhookDedupeStore();
 const messageIdOf = (detail: { id?: string } | null | undefined): string => detail?.id ?? '';
 
 /**
- * The Agent Mail (`lobe.id`) provider: an agent's own `mail` address.
+ * The Agent Mail provider: an agent's own `mail` address.
  *
  * Thin by design — every byte of protocol work (REST, signature over the raw
  * body, quoted-history stripping, loop protection) already lives in

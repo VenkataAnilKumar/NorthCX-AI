@@ -243,7 +243,7 @@
   "createFromGithub.disconnected": "連接 GitHub 以從您的儲存庫中選擇，或在下方貼上公用儲存庫網址。",
   "createFromGithub.duplicateIdentifier": "另一個專案已使用此識別碼。請選擇其他識別碼。",
   "createFromGithub.duplicateName": "此名稱的專案已存在（包括垃圾桶中的專案）。請選擇其他名稱。",
-  "createFromGithub.empty": "已連接的 GitHub 帳號尚未授予 LobeHub 存取任何儲存庫的權限。",
+  "createFromGithub.empty": "已連接的 GitHub 帳號尚未授予 NorthCX 存取任何儲存庫的權限。",
   "createFromGithub.extraRepositoriesLabel": "更多儲存庫",
   "createFromGithub.layoutHint": "每個儲存庫都會簽出到各自的資料夾中，並排存放。您之後可以在專案設定中變更。",
   "createFromGithub.loadFailed": "無法從 GitHub 載入儲存庫。",

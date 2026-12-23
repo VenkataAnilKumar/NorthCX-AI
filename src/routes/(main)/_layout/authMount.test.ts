@@ -9,7 +9,7 @@ const { nullComponent, passthrough } = vi.hoisted(() => ({
 vi.mock('@/const/version', () => ({ isDesktop: true }));
 vi.mock('@/hooks/usePlatform', () => ({ usePlatform: () => ({ isPWA: false }) }));
 vi.mock('@/store/serverConfig', () => ({
-  featureFlagsSelectors: () => ({ showCloudPromotion: false }),
+  featureFlagsSelectors: () => ({}),
   useServerConfigStore: (selector: (s: unknown) => unknown) => selector({}),
 }));
 vi.mock('@/libs/next/dynamic', () => ({ default: () => () => null }));
@@ -23,7 +23,6 @@ vi.mock('@/features/Electron/TabHost', () => ({
   useSeedTabsOnBoot: () => {},
 }));
 vi.mock('@/features/ResourceManager/DndContextWrapper', () => ({ DndContextWrapper: () => null }));
-vi.mock('@/features/AlertBanner/CloudBanner', () => ({ BANNER_HEIGHT: 0, default: () => null }));
 vi.mock('@/features/RouteMeta', () => ({ RouteMetaBridge: () => null }));
 vi.mock('./style', () => ({ styles: {} }));
 vi.mock('react-router', () => ({ Outlet: () => null }));

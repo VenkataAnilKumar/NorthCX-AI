@@ -1,7 +1,13 @@
-import { describe, expect, it } from 'vitest';
+import type * as BusinessConst from '@northcx/business-const';
+import { describe, expect, it, vi } from 'vitest';
 
 import { lobeHubCliGuide, lobeHubCliGuideBlock } from './lobeHubCliGuide';
 import { buildHeterogeneousPrompt, HeterogeneousPromptEngine } from './promptEngine';
+
+vi.mock('@northcx/business-const', async (importOriginal) => ({
+  ...(await importOriginal<typeof BusinessConst>()),
+  BRANDING_CLI_PACKAGE: '@example/cli',
+}));
 
 describe('HeterogeneousPromptEngine', () => {
   it('orders system context, provider context, user prompt, and images', () => {

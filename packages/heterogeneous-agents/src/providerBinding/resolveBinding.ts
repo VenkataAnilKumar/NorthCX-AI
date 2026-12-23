@@ -46,11 +46,9 @@ const DEFAULT_PROVIDER_ENDPOINTS: Partial<
     google: 'https://generativelanguage.googleapis.com/v1beta',
   },
   'openai-chat-completions': {
-    lobebase: 'https://api.lobebase.com/v1',
     openai: 'https://api.openai.com/v1',
   },
   'openai-responses': {
-    lobebase: 'https://api.lobebase.com/v1',
     openai: 'https://api.openai.com/v1',
   },
 };

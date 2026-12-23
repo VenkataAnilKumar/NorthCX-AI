@@ -375,7 +375,6 @@ class DiscoverService {
   getProviderDetail = async (params: {
     identifier: string;
     locale?: string;
-    withReadme?: boolean;
   }): Promise<DiscoverProviderDetail | undefined> => {
     const locale = globalHelpers.getCurrentLanguage();
     return lambdaClient.market.getProviderDetail.query({

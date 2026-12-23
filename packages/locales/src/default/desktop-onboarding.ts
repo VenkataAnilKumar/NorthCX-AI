@@ -4,7 +4,7 @@ export default {
 
   'back': 'Back',
   'keepAwake.description':
-    "LobeHub connects this computer as a device, so assistants running in the cloud, on the web or on your phone can use its files and tools. When the computer goes to sleep, the device drops offline and those tasks can't reach it.",
+    "NorthCX connects this computer as a device, so assistants running in the cloud, on the web or on your phone can use its files and tools. When the computer goes to sleep, the device drops offline and those tasks can't reach it.",
   'keepAwake.footerNote':
     'You can change this anytime in Settings → Devices. Closing a laptop lid without an external display still puts it to sleep.',
   'keepAwake.off.description':
@@ -57,7 +57,7 @@ export default {
   'screen3.permissions.4.title': 'Accessibility',
   'screen3.actions.continue': 'Continue',
   'screen3.actions.waiting': 'Waiting for access',
-  'screen3.hint.guide': 'Drag LobeHub into the list in System Settings',
+  'screen3.hint.guide': 'Drag NorthCX into the list in System Settings',
   'screen3.hint.incomplete': 'Not finished yet. You can try again.',
   'screen3.hint.prompt': 'Choose Allow in the system dialog',
   'screen3.permissions.microphone.description': 'Use voice input and voice conversations',
@@ -80,11 +80,11 @@ export default {
   'screen4.privacy.items.3': 'All processing stays local',
   'screen4.privacy.title': 'Privacy mode',
   'screen4.share.description':
-    'Share anonymized usage data to help us improve LobeHub. This helps us understand how assistants are used and make them better.',
+    'Share anonymized usage data to help us improve NorthCX. This helps us understand how assistants are used and make them better.',
   'screen4.share.items.1': 'Performance metrics',
   'screen4.share.items.2': 'Model usage patterns',
   'screen4.share.items.3': 'Feature interactions',
-  'screen4.share.title': 'Help improve LobeHub',
+  'screen4.share.title': 'Help improve NorthCX',
   'screen4.title': 'How would you like to share data?',
   'screen4.title2': 'Your choice helps us improve',
   'screen4.title3': 'You can change this anytime in settings',
@@ -93,7 +93,7 @@ export default {
   'screen5.actions.connectToServer': 'Connect to server',
   'screen5.actions.connecting': 'Connecting...',
   'screen5.actions.done': 'Done',
-  'screen5.actions.signInCloud': 'Sign in to LobeHub Cloud',
+  'screen5.actions.signInCloud': 'Sign in to NorthCX',
   'screen5.actions.signOut': 'Sign out',
   'screen5.actions.signingIn': 'Signing in...',
   'screen5.actions.signingOut': 'Signing out...',
@@ -110,13 +110,13 @@ export default {
   'screen5.errors.timedOut': 'Authorization timed out, please try again',
   'screen5.legacyLocalDb.link': 'Migrate legacy local database',
   'screen5.methods.cloud.description':
-    'Sign in with your LobeHub Cloud account to sync everything seamlessly',
-  'screen5.methods.cloud.name': 'LobeHub Cloud',
-  'screen5.methods.selfhost.description': 'Connect to your own LobeHub server instance',
+    'Sign in with your NorthCX account to sync everything seamlessly',
+  'screen5.methods.cloud.name': 'NorthCX',
+  'screen5.methods.selfhost.description': 'Connect to your own NorthCX server instance',
   'screen5.methods.selfhost.name': 'Self-hosted instance',
   'screen5.navigation.next': 'Get started',
   'screen5.selfhost.endpointPlaceholder': 'Enter your server URL (e.g., https://your-server.com)',
-  'screen5.status.cloud.title': 'Connected to LobeHub Cloud',
+  'screen5.status.cloud.title': 'Connected to NorthCX',
   'screen5.status.description':
     'Assistants, groups, settings, and context are syncing across all your devices.',
   'screen5.status.selfhost.description':

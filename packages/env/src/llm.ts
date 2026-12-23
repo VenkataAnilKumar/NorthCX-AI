@@ -256,10 +256,6 @@ export const getLLMConfig = () => {
       ENABLED_STRAICO: z.boolean(),
       STRAICO_API_KEY: z.string().optional(),
 
-      ENABLED_LOBEBASE: z.boolean(),
-      LOBEBASE_API_KEY: z.string().optional(),
-      LOBEBASE_PROXY_URL: z.string().optional(),
-
       ENABLED_LOBEHUB: z.boolean(),
 
       ENABLED_OPENCODEZEN: z.boolean(),
@@ -536,10 +532,6 @@ export const getLLMConfig = () => {
 
       ENABLED_STRAICO: !!process.env.STRAICO_API_KEY,
       STRAICO_API_KEY: process.env.STRAICO_API_KEY,
-
-      ENABLED_LOBEBASE: process.env.ENABLED_LOBEBASE === '1',
-      LOBEBASE_API_KEY: process.env.LOBEBASE_API_KEY,
-      LOBEBASE_PROXY_URL: process.env.LOBEBASE_PROXY_URL,
 
       ENABLED_LOBEHUB: !!process.env.ENABLED_LOBEHUB,
 

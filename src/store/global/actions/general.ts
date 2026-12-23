@@ -1,19 +1,16 @@
 import { AGENT_CHAT_TOPIC_URL, GROUP_CHAT_TOPIC_URL } from '@northcx/const';
 import isEqual from 'fast-deep-equal';
-import { gt, parse, valid } from 'semver';
+import { parse, valid } from 'semver';
 import type { SWRResponse } from 'swr';
 
 import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { getActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import { WEB_APP_VERSION } from '@/const/appVersion';
 import { CURRENT_VERSION, isDesktop } from '@/const/version';
 import { migrateHomeCustomization } from '@/features/Home/CustomizeModal/config';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { useOnlyFetchOnceSWR } from '@/libs/swr';
 import { globalKeys } from '@/libs/swr/keys';
 import { globalService } from '@/services/global';
-import { getElectronStoreState } from '@/store/electron';
-import { electronSyncSelectors } from '@/store/electron/selectors';
 import type { SystemStatus } from '@/store/global/initialState';
 import {
   DEFAULT_HOME_SIDEBAR_EXPANDED_KEYS,
@@ -251,37 +248,9 @@ export class GlobalGeneralActionImpl {
     this.#get().statusStorage.saveToLocalStorage(nextStatus);
   };
 
-  useCheckLatestVersion = (enabledCheck: boolean = true): SWRResponse<string> => {
-    return useOnlyFetchOnceSWR(
-      enabledCheck ? globalKeys.latestVersion() : null,
-      async () => globalService.getLatestVersion(),
-      {
-        focusThrottleInterval: 1000 * 60 * 30,
-        onSuccess: (data: string) => {
-          const version = isDesktop ? CURRENT_VERSION : WEB_APP_VERSION;
-          if (!valid(version) || !valid(data)) return;
-
-          const currentVersion = parse(version);
-          const latestVersion = parse(data);
-
-          if (!currentVersion || !latestVersion) return;
-
-          const currentMajorMinor = `${currentVersion.major}.${currentVersion.minor}.0`;
-          const latestMajorMinor = `${latestVersion.major}.${latestVersion.minor}.0`;
-
-          if (gt(latestMajorMinor, currentMajorMinor)) {
-            this.#set({ hasNewVersion: true, latestVersion: data }, false, n('checkLatestVersion'));
-          }
-        },
-      },
-    );
-  };
-
   useCheckServerVersion = (): SWRResponse<string | null> => {
     return useOnlyFetchOnceSWR(
-      isDesktop && !electronSyncSelectors.isOfficialServer(getElectronStoreState())
-        ? globalKeys.serverVersion()
-        : null,
+      isDesktop ? globalKeys.serverVersion() : null,
       async () => globalService.getServerVersion(),
       {
         onSuccess: (data: string | null) => {

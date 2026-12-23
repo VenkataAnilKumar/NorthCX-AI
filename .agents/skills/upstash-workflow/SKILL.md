@@ -136,12 +136,11 @@ Every layer is a handler mounted on a per-workflow Hono app under `apps/server/s
 
 Pick the reference that matches what you're doing:
 
-| You want to...                                       | Read                                                             |
-| ---------------------------------------------------- | ---------------------------------------------------------------- |
-| Write the Workflow class + 3 routes from scratch     | [`references/implementation.md`](./references/implementation.md) |
-| Tune flowControl, error handling, logging, testing   | [`references/best-practices.md`](./references/best-practices.md) |
-| See two real workflows end-to-end                    | [`references/examples.md`](./references/examples.md)             |
-| Deploy on lobehub-cloud (re-exports, cloud-only ops) | [`references/cloud.md`](./references/cloud.md)                   |
+| You want to...                                     | Read                                                             |
+| -------------------------------------------------- | ---------------------------------------------------------------- |
+| Write the Workflow class + 3 routes from scratch   | [`references/implementation.md`](./references/implementation.md) |
+| Tune flowControl, error handling, logging, testing | [`references/best-practices.md`](./references/best-practices.md) |
+| See two real workflows end-to-end                  | [`references/examples.md`](./references/examples.md)             |
 
 ---
 
@@ -182,7 +181,6 @@ QSTASH_URL=https://custom-qstash.com
 ### Quality & Deployment
 
 - [ ] Return consistent response shapes
-- [ ] Configure cloud deployment ([`references/cloud.md`](./references/cloud.md) if on lobehub-cloud)
 - [ ] Write integration tests (`dryRun` path + full path)
 - [ ] Smoke-test with dry-run first
 - [ ] Test with a small batch before full rollout

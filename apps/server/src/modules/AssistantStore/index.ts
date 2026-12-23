@@ -8,34 +8,37 @@ import { EdgeConfig } from '@/server/services/edgeConfig';
 import { CacheRevalidate, CacheTag } from '@/types/discover';
 
 export class AssistantStore {
-  private readonly baseUrl: string;
+  /** The assistant index set in AGENTS_INDEX_URL. Without one the store is empty. */
+  private readonly baseUrl?: string;
 
   constructor(baseUrl?: string) {
     this.baseUrl = baseUrl || appEnv.AGENTS_INDEX_URL;
   }
 
-  private getAgentIndexUrl = (lang: Locales = DEFAULT_LANG) => {
-    if (isLocaleNotSupport(lang)) return this.baseUrl;
+  private getAgentIndexUrl = (baseUrl: string, lang: Locales = DEFAULT_LANG) => {
+    if (isLocaleNotSupport(lang)) return baseUrl;
 
-    return urlJoin(this.baseUrl, `index.${normalizeLocale(lang)}.json`);
+    return urlJoin(baseUrl, `index.${normalizeLocale(lang)}.json`);
   };
 
-  getAgentUrl = (identifier: string, lang: Locales = DEFAULT_LANG) => {
-    if (isLocaleNotSupport(lang)) return urlJoin(this.baseUrl, `${identifier}.json`);
+  private getAgentUrl = (baseUrl: string, identifier: string, lang: Locales = DEFAULT_LANG) => {
+    if (isLocaleNotSupport(lang)) return urlJoin(baseUrl, `${identifier}.json`);
 
-    return urlJoin(this.baseUrl, `${identifier}.${normalizeLocale(lang)}.json`);
+    return urlJoin(baseUrl, `${identifier}.${normalizeLocale(lang)}.json`);
   };
 
   getAgentIndex = async (locale: Locales = DEFAULT_LANG): Promise<any[]> => {
+    if (!this.baseUrl) return [];
+
     let res: Response;
     try {
-      res = await fetch(this.getAgentIndexUrl(locale as any), {
+      res = await fetch(this.getAgentIndexUrl(this.baseUrl, locale as any), {
         cache: 'force-cache',
         next: { revalidate: CacheRevalidate.List, tags: [CacheTag.Discover, CacheTag.Assistants] },
       });
 
       if (res.status === 404) {
-        res = await fetch(this.getAgentIndexUrl(DEFAULT_LANG), {
+        res = await fetch(this.getAgentIndexUrl(this.baseUrl, DEFAULT_LANG), {
           cache: 'force-cache',
           next: {
             revalidate: CacheRevalidate.List,
@@ -86,7 +89,9 @@ export class AssistantStore {
   };
 
   getAgent = async (identifier: string, lang: Locales = DEFAULT_LANG): Promise<any> => {
-    let res = await fetch(this.getAgentUrl(identifier, lang), {
+    if (!this.baseUrl) return;
+
+    let res = await fetch(this.getAgentUrl(this.baseUrl, identifier, lang), {
       cache: 'force-cache',
       next: {
         revalidate: CacheRevalidate.Details,
@@ -94,7 +99,7 @@ export class AssistantStore {
       },
     });
     if (!res.ok) {
-      res = await fetch(this.getAgentUrl(identifier, DEFAULT_LANG), {
+      res = await fetch(this.getAgentUrl(this.baseUrl, identifier, DEFAULT_LANG), {
         cache: 'force-cache',
         next: {
           revalidate: CacheRevalidate.Details,

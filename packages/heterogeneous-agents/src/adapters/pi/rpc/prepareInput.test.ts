@@ -1,12 +1,18 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
+import type * as BusinessConst from '@northcx/business-const';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { buildHeterogeneousPrompt } from '../../../protocol';
 import { lobeHubCliGuide, lobeHubCliSkillBody } from '../../../protocol/lobeHubCliGuide';
 import * as cliPlugin from '../../../spawn/lobeHubCliPlugin';
 import { preparePiRpcInput } from './prepareInput';
+
+vi.mock('@northcx/business-const', async (importOriginal) => ({
+  ...(await importOriginal<typeof BusinessConst>()),
+  BRANDING_CLI_PACKAGE: '@example/cli',
+}));
 
 const options = { args: ['--model', 'test-model'], lobeHubContext: true };
 

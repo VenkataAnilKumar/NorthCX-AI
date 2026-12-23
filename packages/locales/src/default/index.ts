@@ -2,7 +2,6 @@ import agent from './agent';
 import agentGroup from './agentGroup';
 import auth from './auth';
 import authError from './authError';
-import changelog from './changelog';
 import channel from './channel';
 import chat from './chat';
 import color from './color';
@@ -62,7 +61,6 @@ const resources = {
   agentGroup,
   auth,
   authError,
-  changelog,
   chat,
   channel,
   color,

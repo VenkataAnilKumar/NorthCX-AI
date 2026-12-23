@@ -1,9 +1,8 @@
 'use client';
 
 import { Alert, Button, Flexbox } from '@lobehub/ui';
-import { SELF_HOSTING_DOCUMENTS } from '@northcx/const';
+import { SETUP_GUIDE } from '@northcx/const';
 import { useTranslation } from 'react-i18next';
-import urlJoin from 'url-join';
 
 import { useMarketAuth } from '@/layout/AuthProvider/MarketAuth';
 import { useGlobalStore } from '@/store/global';
@@ -11,11 +10,6 @@ import { systemStatusSelectors } from '@/store/global/selectors';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 
 type UnavailableReason = 'marketUnauthorized' | 'noGateway' | 'sandboxUnconfigured';
-
-const DOCS: Record<Exclude<UnavailableReason, 'marketUnauthorized'>, string> = {
-  noGateway: urlJoin(SELF_HOSTING_DOCUMENTS, '/environment-variables/basic#enable_agent_gateway'),
-  sandboxUnconfigured: urlJoin(SELF_HOSTING_DOCUMENTS, '/environment-variables/cloud-sandbox'),
-};
 
 /**
  * Why the page agent can't edit the page here: it runs on the server
@@ -50,7 +44,7 @@ const PageAgentUnavailableAlert = () => {
         {t('pageEditor.agentUnavailable.connectMarket')}
       </Button>
     ) : (
-      <Button href={DOCS[reason]} size={'small'} target={'_blank'}>
+      <Button href={SETUP_GUIDE} size={'small'} target={'_blank'}>
         {t('pageEditor.agentUnavailable.viewDocs')}
       </Button>
     );

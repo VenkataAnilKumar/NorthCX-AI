@@ -1,9 +1,10 @@
 import { getTrustedClientTokenForSession } from '@/libs/trusted-client';
 import { withNoStore } from '@/server/routeHandlers/middleware/cacheControl';
 import { MarketService } from '@/server/services/market';
+import { getMarketPublicBaseUrl } from '@/server/services/market/baseUrl';
 import type { RouteRequest } from '@/server/utils/routeRequest';
 
-const MARKET_BASE_URL = process.env.MARKET_BASE_URL || 'https://market.lobehub.com';
+const MARKET_BASE_URL = getMarketPublicBaseUrl();
 
 type RouteContext = {
   params: Promise<{

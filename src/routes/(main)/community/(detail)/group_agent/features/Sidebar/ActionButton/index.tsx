@@ -4,8 +4,6 @@ import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 import urlJoin from 'url-join';
 
-import { OFFICIAL_URL } from '@/const/url';
-
 import ShareButton from '../../../../features/ShareButton';
 import { useDetailContext } from '../../DetailProvider';
 import ForkGroupAndChat from './ForkGroupAndChat';
@@ -23,7 +21,7 @@ const ActionButton = memo<{ mobile?: boolean }>(({ mobile }) => {
             desc: description,
             hashtags: tags,
             title,
-            url: urlJoin(OFFICIAL_URL, '/community/group_agent', identifier),
+            url: urlJoin(window.location.origin, '/community/group_agent', identifier),
           }}
         />
       )}

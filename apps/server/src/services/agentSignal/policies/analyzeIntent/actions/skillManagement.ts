@@ -5,7 +5,7 @@ import type {
   SignalAttempt,
 } from '@northcx/agent-signal';
 import { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
-import { DEFAULT_PROVIDER } from '@northcx/business-const';
+import { BRANDING_CLI_PACKAGE, DEFAULT_PROVIDER } from '@northcx/business-const';
 import { DEFAULT_MODEL } from '@northcx/const';
 
 import type { LobeChatDatabase } from '@/database/type';
@@ -299,6 +299,11 @@ export const executeSkillManagementAction = async (
         'Missing skill-management action message.',
         startedAt,
       );
+    }
+
+    // A run with sources reads them with the command-line tool.
+    if (action.payload.sources?.length && !BRANDING_CLI_PACKAGE) {
+      return toSkippedResult(action.actionId, 'No command-line tool is set up.', startedAt);
     }
 
     const agentId = action.payload.agentId;

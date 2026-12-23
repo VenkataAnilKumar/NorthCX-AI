@@ -1,7 +1,13 @@
-import { describe, expect, it } from 'vitest';
+import type * as BusinessConst from '@northcx/business-const';
+import { describe, expect, it, vi } from 'vitest';
 
 import { buildHeteroExecStdinPayload } from './execStdinPayload';
 import { lobeHubCliGuideBlock } from './lobeHubCliGuide';
+
+vi.mock('@northcx/business-const', async (importOriginal) => ({
+  ...(await importOriginal<typeof BusinessConst>()),
+  BRANDING_CLI_PACKAGE: '@example/cli',
+}));
 
 describe('buildHeteroExecStdinPayload', () => {
   it('returns a plain JSON string when no systemContext or images', () => {

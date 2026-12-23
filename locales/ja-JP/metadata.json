@@ -1,6 +1,4 @@
 {
-  "changelog.description": "{{appName}} の新機能と改善を継続的に追跡する",
-  "changelog.title": "更新履歴",
   "chat.description": "{{appName}} は、あなたと共に成長するエージェントチームを見つけ、構築し、協力できるワーク＆ライフスタイル空間です。",
   "chat.title": "{{appName}} · あなたと共に成長するエージェントチーム",
   "discover.assistants.description": "コンテンツ、Q&A、画像、動画、音声、ワークフロー。マーケットプレイスからエージェントを探して追加できます。",

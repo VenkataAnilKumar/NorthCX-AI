@@ -1,5 +1,7 @@
 import path from 'node:path';
 
+import { BRANDING_CLI_PACKAGE } from '@northcx/business-const';
+
 import type { AgentPromptInput } from '../../../protocol';
 import {
   LOBEHUB_CLI_SKILL_NAME,
@@ -22,7 +24,7 @@ export const preparePiRpcInput = async (
   let args = options.args;
   let prompt = input;
 
-  if (options.lobeHubContext) {
+  if (BRANDING_CLI_PACKAGE && options.lobeHubContext) {
     // Reuse the private, content-addressed portable SKILL.md. Pi loads only
     // that file, not the accompanying Claude Code plugin manifest.
     const pluginDir = await resolveLobeHubCliPluginDir();

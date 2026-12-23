@@ -78,8 +78,7 @@ asserting it from a schema.
 ## For presentation — Tidwell, _Designing Interfaces_
 
 Already the benchmark of the [`ux`](../../ux/SKILL.md) skill, and it stays there.
-Density, hierarchy, interface patterns — those questions belong to `ux` and
-`ux-audit`. **This skill should not re-derive them.** If a finding is about how
+Density, hierarchy, interface patterns — those questions belong to `ux`. **This skill should not re-derive them.** If a finding is about how
 something _looks_ rather than what it _means_, it is in the wrong file.
 
 ---

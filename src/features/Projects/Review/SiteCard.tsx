@@ -14,7 +14,7 @@ import {
   Tooltip,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
-import { ACCEPTANCE_REVIEW_ACTIVATION_PARAM, isDesktop, OFFICIAL_URL } from '@northcx/const';
+import { ACCEPTANCE_REVIEW_ACTIVATION_PARAM } from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
 import dayjs from 'dayjs';
 import { ExternalLinkIcon, MoreHorizontalIcon, PencilIcon, TrashIcon } from 'lucide-react';
@@ -57,13 +57,11 @@ const styles = stylex.create({
   },
 });
 
-const reviewServer = () => (isDesktop ? OFFICIAL_URL : window.location.origin);
-
 export function SiteCard({ onChanged, site }: { onChanged: () => void; site: ProjectSiteItem }) {
   const { t } = useTranslation('project');
   const [deleting, setDeleting] = useState(false);
   const link = reviewLink(site.origins, site.acceptanceId);
-  const snippet = siteSnippet(site.id, reviewServer());
+  const snippet = siteSnippet(site.id, window.location.origin);
   const detection = getSiteDetection(site.lastSeenAt);
 
   const remove = () =>

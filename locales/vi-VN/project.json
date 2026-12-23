@@ -243,7 +243,7 @@
   "createFromGithub.disconnected": "Kết nối GitHub để chọn từ các kho lưu trữ của bạn, hoặc dán URL kho lưu trữ công khai bên dưới.",
   "createFromGithub.duplicateIdentifier": "Một dự án khác đã sử dụng định danh này. Hãy chọn định danh khác.",
   "createFromGithub.duplicateName": "Đã có dự án trùng tên này, kể cả trong thùng rác. Hãy chọn tên khác.",
-  "createFromGithub.empty": "Các tài khoản GitHub đã kết nối chưa cấp cho LobeHub quyền truy cập kho lưu trữ nào.",
+  "createFromGithub.empty": "Các tài khoản GitHub đã kết nối chưa cấp cho NorthCX quyền truy cập kho lưu trữ nào.",
   "createFromGithub.extraRepositoriesLabel": "Thêm kho lưu trữ",
   "createFromGithub.layoutHint": "Mỗi kho lưu trữ được tải về một thư mục riêng, nằm cạnh nhau. Bạn có thể thay đổi sau trong cài đặt dự án.",
   "createFromGithub.loadFailed": "Không thể tải kho lưu trữ từ GitHub.",

@@ -1,7 +1,7 @@
+import { HttpsProxyAgent } from 'https-proxy-agent';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { GatewayClient } from './client';
-import { HttpsProxyAgent } from 'https-proxy-agent';
 
 // Flag to control mock WS behavior
 let mockWsShouldThrow = false;
@@ -80,7 +80,7 @@ describe('GatewayClient', () => {
 
   describe('constructor', () => {
     it('should set default values', () => {
-      const c = new GatewayClient({ token: 'tok' });
+      const c = new GatewayClient({ gatewayUrl: 'https://gateway.example.com', token: 'tok' });
       expect(c.connectionStatus).toBe('disconnected');
       expect(c.currentDeviceId).toBeDefined();
     });

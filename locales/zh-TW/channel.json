@@ -96,7 +96,7 @@
   "environment.checkingDevice": "正在檢查狀態",
   "environment.configurationFailed": "無法加載此代理的設置。請再試一次。",
   "environment.configurationLoading": "正在加載此代理的設置…",
-  "environment.connectorUpgradeRequired": "此裝置的 LobeHub 連接器需要更新。請在該裝置上更新 LobeHub Desktop 或 LobeHub CLI，然後重新連接並再試一次。",
+  "environment.connectorUpgradeRequired": "此裝置的 NorthCX 連接器需要更新。請在該裝置上更新 NorthCX Desktop 或 NorthCX CLI，然後重新連接並再試一次。",
   "environment.deviceLabel": "{{name}} 的裝置",
   "environment.deviceOffline": "此裝置已離線。重新連接或選擇其他裝置。",
   "environment.deviceUnavailable": "此裝置在當前空間中不可用。選擇一個可訪問的裝置。",
@@ -389,7 +389,7 @@
   "userCard.toast.requestSent": "已送出聯絡人邀請",
   "userCard.unavailable.description": "您的帳號尚無法使用聯絡人功能。",
   "userCard.unavailable.title": "聯絡人功能無法使用",
-  "userCard.unnamed": "LobeHub 使用者",
+  "userCard.unnamed": "NorthCX 使用者",
   "visibilityFailed": "無法變更誰能看到此頻道。請再試一次。",
   "visibilityForbidden": "只有頻道擁有者或管理員可以變更誰能看到它。"
 }

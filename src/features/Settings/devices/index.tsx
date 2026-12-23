@@ -11,15 +11,9 @@ interface PageProps {
 
 const Page = memo<PageProps>(() => {
   const [open, setOpen] = useState(false);
-  const [initialTab, setInitialTab] = useState<'cli' | 'desktop'>();
   // `/settings/devices/:sub` — the second level is one device's detail page.
   const { sub: deviceId } = useParams<{ sub?: string }>();
   const navigate = useNavigate();
-
-  const handleConnect = (tab?: 'cli' | 'desktop') => {
-    setInitialTab(tab);
-    setOpen(true);
-  };
 
   // Personal-only route: plain `navigate` keeps it out of any active workspace.
   const openDevice = (id: string) => navigate(`/settings/devices/${encodeURIComponent(id)}`);
@@ -29,16 +23,11 @@ const Page = memo<PageProps>(() => {
   // has no visibility tabs, and the shared settings header already shows the
   // page title, so the toolbar's leading slot stays empty.
   const list = (
-    <DeviceManager scope={'personal'} onConnect={handleConnect} onOpenDevice={openDevice} />
+    <DeviceManager scope={'personal'} onConnect={() => setOpen(true)} onOpenDevice={openDevice} />
   );
 
   const connectModal = (
-    <DeviceConnectModal
-      initialTab={initialTab}
-      open={open}
-      scope={'personal'}
-      onClose={() => setOpen(false)}
-    />
+    <DeviceConnectModal open={open} scope={'personal'} onClose={() => setOpen(false)} />
   );
 
   const content = deviceId ? (

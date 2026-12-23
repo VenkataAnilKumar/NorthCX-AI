@@ -102,6 +102,7 @@ const createMailFetch = () => {
 const buildService = (fetchImpl: typeof fetch) => {
   const registry = new AgentAccountProviderRegistry().register(
     createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
       apiKey: 'am_svc',
       fetchImpl,
       webhookUrl: 'https://app.lobehub.com/hook',
@@ -531,7 +532,12 @@ describe('AgentAccountService — actions', () => {
 
     const { calls, fetchImpl } = createMailFetch();
     const registry = new AgentAccountProviderRegistry().register(
-      createAgentMailProvider({ apiKey: 'am_svc', fetchImpl, webhookUrl: 'https://x/hook' }),
+      createAgentMailProvider({
+        apiBaseUrl: 'https://mail.example.com',
+        apiKey: 'am_svc',
+        fetchImpl,
+        webhookUrl: 'https://x/hook',
+      }),
     );
     const serviceFor = (id: string) =>
       new AgentAccountService(serverDB, id, { gateKeeper, registry, workspaceId });
@@ -584,7 +590,12 @@ describe('AgentAccountService — actions', () => {
 
     const { calls, fetchImpl } = createMailFetch();
     const registry = new AgentAccountProviderRegistry().register(
-      createAgentMailProvider({ apiKey: 'am_svc', fetchImpl, webhookUrl: 'https://x/hook' }),
+      createAgentMailProvider({
+        apiBaseUrl: 'https://mail.example.com',
+        apiKey: 'am_svc',
+        fetchImpl,
+        webhookUrl: 'https://x/hook',
+      }),
     );
     const serviceFor = (id: string) =>
       new AgentAccountService(serverDB, id, { gateKeeper, registry, workspaceId });

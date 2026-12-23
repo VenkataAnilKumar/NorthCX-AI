@@ -1,4 +1,5 @@
 // @vitest-environment node
+import type * as BusinessConst from '@northcx/business-const';
 import { DEFAULT_MODEL } from '@northcx/const';
 import { type LobeChatDatabase } from '@northcx/database';
 import {
@@ -18,6 +19,11 @@ import {
 } from '@/server/routers/lambda/__tests__/integration/setup';
 
 import { SkillCaptureService } from '../index';
+
+vi.mock('@northcx/business-const', async (importOriginal) => ({
+  ...(await importOriginal<typeof BusinessConst>()),
+  BRANDING_CLI_PACKAGE: '@example/cli',
+}));
 
 const mocks = vi.hoisted(() => ({
   enqueueSelfIterationRun: vi.fn(async () => ({ operationId: 'op-skill', topicId: 'tpc-run' })),

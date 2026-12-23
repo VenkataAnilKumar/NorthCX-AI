@@ -8,16 +8,15 @@ import { useTranslation } from 'react-i18next';
 
 import { ProductLogo } from '@/components/Branding';
 import { ICON_DISPLAY_SIZE } from '@/const/iconSize';
-import { DOWNLOAD_URL, GITHUB, MANUAL_UPGRADE_URL } from '@/const/url';
+import { GITHUB, SETUP_GUIDE } from '@/const/url';
 import { CURRENT_VERSION } from '@/const/version';
 import { applyCoreUpdate } from '@/features/Electron/updater/applyCoreUpdate';
 import { formatCoreVersion } from '@/features/Electron/updater/coreVersion';
 import { useStagedCoreUpdate } from '@/features/Electron/updater/useStagedCoreUpdate';
-import { useNewVersion } from '@/features/User/UserPanel/useNewVersion';
 import { autoUpdateService } from '@/services/electron/autoUpdate';
 import { rendererOtaService } from '@/services/electron/rendererOta';
 import { useGlobalStore } from '@/store/global';
-import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
+import { useServerConfigStore } from '@/store/serverConfig';
 import {
   advanceDevDockClickSequence,
   INITIAL_DEV_DOCK_CLICK_SEQUENCE,
@@ -52,29 +51,16 @@ OtaVersionTag.displayName = 'OtaVersionTag';
 const styles = stylex.create({ logo: { borderRadius: `calc(${cssVar.borderRadiusLG} * 2)` } });
 
 const Version = memo<{ mobile?: boolean }>(({ mobile }) => {
-  const hasNewVersion = useNewVersion();
-  const [latestVersion, serverVersion, useCheckServerVersion, useCheckLatestVersion] =
-    useGlobalStore((s) => [
-      s.latestVersion,
-      s.serverVersion,
-      s.useCheckServerVersion,
-      s.useCheckLatestVersion,
-    ]);
+  const [serverVersion, useCheckServerVersion] = useGlobalStore((s) => [
+    s.serverVersion,
+    s.useCheckServerVersion,
+  ]);
   const { t } = useTranslation(['common', 'setting', 'electron']);
 
   useCheckServerVersion();
 
-  // Read the shared latest-version check state (deduped by key, no extra fetch)
-  // so a failed update check can surface a retry instead of silently rendering
-  // nothing — which is indistinguishable from "up to date".
-  const { enableCheckUpdates } = useServerConfigStore(featureFlagsSelectors);
   const canAccessDevDock = useServerConfigStore((s) => s.canAccessDevDock);
   const devDockClickSequence = useRef(INITIAL_DEV_DOCK_CLICK_SEQUENCE);
-  const {
-    error: updateCheckError,
-    isValidating: isCheckingUpdate,
-    mutate: recheckUpdate,
-  } = useCheckLatestVersion(enableCheckUpdates);
 
   const showServerVersion = serverVersion && serverVersion !== CURRENT_VERSION;
   const isDesktop = useMemo(() => !!getElectronIpc(), []);
@@ -120,26 +106,7 @@ const Version = memo<{ mobile?: boolean }>(({ mobile }) => {
   };
 
   const renderUpdateButton = () => {
-    if (!isDesktop) {
-      if (hasNewVersion) {
-        return (
-          <a href={MANUAL_UPGRADE_URL} rel="noreferrer" style={{ flex: 1 }} target="_blank">
-            <Button block={mobile} variant={'primary'}>
-              {t('upgradeVersion.action')}
-            </Button>
-          </a>
-        );
-      }
-      // A failed update check must not read as "up to date" — offer a retry.
-      if (updateCheckError) {
-        return (
-          <Button block={mobile} loading={isCheckingUpdate} onClick={() => recheckUpdate()}>
-            {t('checkForUpdates')}
-          </Button>
-        );
-      }
-      return null;
-    }
+    if (!isDesktop) return null;
 
     const { stage, progress } = updaterState;
 
@@ -206,7 +173,7 @@ const Version = memo<{ mobile?: boolean }>(({ mobile }) => {
       case 'unsupported': {
         return (
           <Tooltip title={t('updateUnsupported.desc')}>
-            <a href={DOWNLOAD_URL.default} rel="noreferrer" style={{ flex: 1 }} target="_blank">
+            <a href={SETUP_GUIDE} rel="noreferrer" style={{ flex: 1 }} target="_blank">
               <Button block={mobile}>{t('updateUnsupported.action')}</Button>
             </a>
           </Tooltip>
@@ -264,11 +231,6 @@ const Version = memo<{ mobile?: boolean }>(({ mobile }) => {
             )}
             {showServerVersion && (
               <Tag>{t('upgradeVersion.serverVersion', { version: `v${serverVersion}` })}</Tag>
-            )}
-            {hasNewVersion && (
-              <Tag color={'info'}>
-                {t('upgradeVersion.newVersion', { version: `v${latestVersion}` })}
-              </Tag>
             )}
             {stagedCoreUpdate && (
               <Tag color={'info'}>

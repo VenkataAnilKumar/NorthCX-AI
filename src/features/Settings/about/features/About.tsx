@@ -7,7 +7,7 @@ import { isDesktop } from '@northcx/const';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { GITHUB, UPSTREAM_GITHUB } from '@/const/url';
+import { GITHUB, LICENSE_URL } from '@/const/url';
 
 import AboutList from './AboutList';
 import ItemLink from './ItemLink';
@@ -32,11 +32,7 @@ const About = memo<{ mobile?: boolean }>(({ mobile }) => {
           ItemRender={ItemLink}
           items={[
             { href: GITHUB, label: 'GitHub', value: 'github' },
-            {
-              href: UPSTREAM_GITHUB,
-              label: 'Based on LobeHub (LobeHub Community License)',
-              value: 'upstream',
-            },
+            { href: LICENSE_URL, label: t('aboutLicense'), value: 'license' },
           ]}
         />
       </Flexbox>

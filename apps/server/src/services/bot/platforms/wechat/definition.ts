@@ -1,5 +1,3 @@
-import { channelDocUrl } from '@northcx/const';
-
 import { PLATFORM_UNSUPPORTED_MESSAGE_APIS } from '../messageCapabilities';
 import type { PlatformDefinition } from '../types';
 import { WechatClientFactory } from './client';
@@ -10,9 +8,7 @@ export const wechat: PlatformDefinition = {
   name: 'WeChat',
   connectionMode: 'polling',
   description: 'Connect a WeChat bot via iLink API',
-  documentation: {
-    setupGuideUrl: channelDocUrl('wechat'),
-  },
+  documentation: {},
   // The QR handshake writes botId / userId / botToken together, and with no
   // credentials in `schema` there is no `type: 'password'` marking to separate
   // them. Name the two identifiers so the connected-account panel keeps showing

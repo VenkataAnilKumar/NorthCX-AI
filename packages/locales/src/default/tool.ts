@@ -171,7 +171,7 @@ export default {
   'connector.error.network':
     'The network connection was interrupted. Check your connection and try again.',
   'connector.error.stdioDesktopOnly':
-    'Stdio connectors can only sync in the desktop app. Open LobeHub Desktop to sync this connector.',
+    'Stdio connectors can only sync in the desktop app. Open NorthCX Desktop to sync this connector.',
   'connector.add.advanced': 'Advanced settings',
   'connector.add.authError': 'Authorization failed: {{reason}}',
   'connector.add.authFailed':
@@ -209,8 +209,8 @@ export default {
   'connector.edit.success': 'Connector updated',
   'connector.enabled': 'Enabled',
   'connector.feishuCli.app.desc':
-    'Creates an app in your Feishu or Lark organization that LobeHub assistants use to reach your Base, Docs, Sheets and Wiki.',
-  'connector.feishuCli.app.title': 'Scan with Feishu to create the LobeHub app',
+    'Creates an app in your Feishu or Lark organization that NorthCX assistants use to reach your Base, Docs, Sheets and Wiki.',
+  'connector.feishuCli.app.title': 'Scan with Feishu to create the NorthCX app',
   'connector.feishuCli.connected': 'Feishu connected',
   'connector.feishuCli.connection': 'Connection',
   'connector.feishuCli.continue': 'Continue',

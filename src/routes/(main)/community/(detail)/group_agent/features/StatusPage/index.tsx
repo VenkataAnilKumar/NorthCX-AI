@@ -6,7 +6,6 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import StatusIcon from '@/components/StatusIcon';
-import SupportContactLink from '@/components/SupportContactLink';
 import { ICON_DISPLAY_SIZE } from '@/const/iconSize';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 
@@ -45,9 +44,9 @@ const StatusPage = memo<StatusPageProps>(({ status }) => {
           subTitle={
             <Text fontSize={16} type={'secondary'}>
               {t('groupAgents.status.unpublished.subtitle', {
-                defaultValue: 'This group agent is under review. If you have questions, contact:',
-              })}{' '}
-              <SupportContactLink />
+                defaultValue:
+                  'This group agent is under review by the marketplace that will publish it.',
+              })}
             </Text>
           }
           title={

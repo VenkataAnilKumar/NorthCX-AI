@@ -1,52 +1,19 @@
-import { Flexbox, Hotkey, Icon, Tag } from '@lobehub/ui';
-import { LOBE_CHAT_CLOUD, UTM_SOURCE } from '@northcx/business-const';
+import { Hotkey, Icon } from '@lobehub/ui';
 import { isDesktop } from '@northcx/const';
-import { BrainCircuit, Cloudy, Download, HardDriveDownload, LogOut, Settings2 } from 'lucide-react';
-import type { PropsWithChildren } from 'react';
-import { memo } from 'react';
+import { BrainCircuit, HardDriveDownload, LogOut, Settings2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import useBusinessMenuItems from '@/business/client/features/User/useBusinessMenuItems';
 import { type MenuProps } from '@/components/Menu';
 import { DEFAULT_DESKTOP_HOTKEY_CONFIG } from '@/const/desktop';
-import { OFFICIAL_URL } from '@/const/url';
 import DataImporter from '@/features/DataImporter';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useNavLayout } from '@/hooks/useNavLayout';
-import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/selectors';
 
-import { useNewVersion } from './useNewVersion';
-
-const NewVersionBadge = memo(
-  ({
-    children,
-    showBadge,
-    onClick,
-  }: PropsWithChildren & { onClick?: () => void; showBadge?: boolean }) => {
-    const { t } = useTranslation('common');
-    if (!showBadge)
-      return (
-        <Flexbox flex={1} onClick={onClick}>
-          {children}
-        </Flexbox>
-      );
-    return (
-      <Flexbox horizontal align={'center'} flex={1} gap={8} width={'100%'} onClick={onClick}>
-        {children}
-        <Tag color={'info'} size={'small'} style={{ borderRadius: 16, paddingInline: 8 }}>
-          {t('upgradeVersion.hasNew')}
-        </Tag>
-      </Flexbox>
-    );
-  },
-);
-
 export const useMenu = () => {
-  const hasNewVersion = useNewVersion();
   const { t } = useTranslation(['common', 'setting', 'auth']);
-  const { showCloudPromotion, hideDocs } = useServerConfigStore(featureFlagsSelectors);
   const [isLogin, isLoginWithAuth] = useUserStore((s) => [
     authSelectors.isLogin(s),
     authSelectors.isLoginWithAuth(s),
@@ -67,7 +34,7 @@ export const useMenu = () => {
       ) : undefined,
       icon: <Icon icon={Settings2} />,
       key: 'setting',
-      label: <NewVersionBadge showBadge={hasNewVersion}>{t('userPanel.setting')}</NewVersionBadge>,
+      label: t('userPanel.setting'),
       // Lands on the active space's own settings (a workspace's General, the
       // personal space's first tab); the sidebar card opens account settings.
       onClick: () => navigate('/settings'),
@@ -83,22 +50,6 @@ export const useMenu = () => {
         ]
       : []),
   ];
-
-  const helps: MenuProps['items'] = [
-    showCloudPromotion && {
-      icon: <Icon icon={Cloudy} />,
-      key: 'cloud',
-      label: (
-        <a
-          href={`${OFFICIAL_URL}?utm_source=${UTM_SOURCE}`}
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          {t('userPanel.cloud', { name: LOBE_CHAT_CLOUD })}
-        </a>
-      ),
-    },
-  ].filter(Boolean) as MenuProps['items'];
 
   const mainItems = [
     {
@@ -119,7 +70,6 @@ export const useMenu = () => {
           },
         ]
       : []),
-    ...(!hideDocs ? helps : []),
   ]
     .filter(Boolean)
     // Remove consecutive dividers to prevent double divider lines

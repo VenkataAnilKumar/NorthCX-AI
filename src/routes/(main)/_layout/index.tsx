@@ -11,7 +11,6 @@ import { Outlet } from 'react-router';
 import WorkspaceContextSlot from '@/business/client/WorkspaceContextSlot';
 import RouteSegmentSkeleton from '@/components/Skeleton/RouteSegment';
 import { isDesktop } from '@/const/version';
-import { BANNER_HEIGHT } from '@/features/AlertBanner/CloudBanner';
 import DesktopLayoutContainer from '@/features/DesktopLayoutContainer';
 import AuthRequiredModal from '@/features/Electron/AuthRequiredModal';
 import HotkeyHelperPanel from '@/features/HotkeyHelperPanel';
@@ -22,7 +21,6 @@ import { usePlatform } from '@/hooks/usePlatform';
 import CmdkLazy from '@/layout/GlobalProvider/CmdkLazy';
 import dynamic from '@/libs/next/dynamic';
 import AppShellSkeleton from '@/spa/BootShell/AppShellSkeleton';
-import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
 
 import DesktopHome from '../home';
 import DesktopHomeLayout from '../home/_layout';
@@ -32,16 +30,13 @@ import GatewayMuxWarmup from './GatewayMuxWarmup';
 import RegisterHotkeys from './RegisterHotkeys';
 import { styles } from './style';
 
-const CloudBanner = dynamic(() => import('@/features/AlertBanner/CloudBanner'));
 const GlobalApprovalNotification = dynamic(() => import('@/features/GlobalApprovalNotification'));
-const WhatsNew = dynamic(() => import('@/features/WhatsNew'));
 
 // The Electron shell (title bar, tab bridges, overlays, zoom HUD) lives in
 // index.desktop.tsx; only the auth recovery pair stays here so a desktop build
 // that falls back to this layout can still re-login.
 const Layout: FC = () => {
   const { isPWA } = usePlatform();
-  const { showCloudPromotion } = useServerConfigStore(featureFlagsSelectors);
 
   return (
     <HotkeysProvider initiallyActiveScopes={[HotkeyScopeEnum.Global]}>
@@ -49,11 +44,10 @@ const Layout: FC = () => {
       {isDesktop && <AuthRequiredModal />}
       <WorkspaceContextSlot fallback={<AppShellSkeleton />}>
         <RouteMetaBridge />
-        <Suspense fallback={null}>{showCloudPromotion && <CloudBanner />}</Suspense>
         <DndContextWrapper>
           <Flexbox
             horizontal
-            height={showCloudPromotion ? `calc(100% - ${BANNER_HEIGHT}px)` : '100%'}
+            height={'100%'}
             width={'100%'}
             className={
               stylex.props(isPWA ? styles.mainContainerPWA : styles.mainContainer).className
@@ -77,7 +71,6 @@ const Layout: FC = () => {
           <RegisterHotkeys />
           <CmdkLazy />
           <GlobalApprovalNotification />
-          <WhatsNew />
         </Suspense>
       </WorkspaceContextSlot>
     </HotkeysProvider>

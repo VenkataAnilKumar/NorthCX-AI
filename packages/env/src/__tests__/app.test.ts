@@ -8,15 +8,11 @@ describe('getServerConfig', () => {
   });
 
   describe('index url', () => {
-    it('should return default URLs when no environment variables are set', async () => {
+    it('has no index by default', async () => {
       const { getAppConfig } = await import('../app');
       const config = getAppConfig();
-      expect(config.AGENTS_INDEX_URL).toBe(
-        'https://registry.npmmirror.com/@lobehub/agents-index/v1/files/public',
-      );
-      expect(config.PLUGINS_INDEX_URL).toBe(
-        'https://registry.npmmirror.com/@lobehub/plugins-index/v1/files/public',
-      );
+      expect(config.AGENTS_INDEX_URL).toBeUndefined();
+      expect(config.PLUGINS_INDEX_URL).toBeUndefined();
     });
 
     it('should return custom URLs when environment variables are set', async () => {
@@ -28,18 +24,14 @@ describe('getServerConfig', () => {
       expect(config.PLUGINS_INDEX_URL).toBe('https://custom-plugins-url.com');
     });
 
-    it('should return default URLs when environment variables are empty string', async () => {
+    it('treats an empty value as not set', async () => {
       process.env.AGENTS_INDEX_URL = '';
       process.env.PLUGINS_INDEX_URL = '';
 
       const { getAppConfig } = await import('../app');
       const config = getAppConfig();
-      expect(config.AGENTS_INDEX_URL).toBe(
-        'https://registry.npmmirror.com/@lobehub/agents-index/v1/files/public',
-      );
-      expect(config.PLUGINS_INDEX_URL).toBe(
-        'https://registry.npmmirror.com/@lobehub/plugins-index/v1/files/public',
-      );
+      expect(config.AGENTS_INDEX_URL).toBeUndefined();
+      expect(config.PLUGINS_INDEX_URL).toBeUndefined();
     });
   });
 

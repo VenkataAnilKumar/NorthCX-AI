@@ -243,7 +243,7 @@
   "createFromGithub.disconnected": "Свържете GitHub, за да избирате от хранилищата си, или поставете URL на публично хранилище по-долу.",
   "createFromGithub.duplicateIdentifier": "Друг проект вече използва този идентификатор. Изберете друг.",
   "createFromGithub.duplicateName": "Вече съществува проект с това име, включително в кошчето. Изберете друго име.",
-  "createFromGithub.empty": "Свързаните GitHub акаунти все още не са предоставили на LobeHub достъп до хранилища.",
+  "createFromGithub.empty": "Свързаните GitHub акаунти все още не са предоставили на NorthCX достъп до хранилища.",
   "createFromGithub.extraRepositoriesLabel": "Още хранилища",
   "createFromGithub.layoutHint": "Всяко хранилище се изтегля в отделна папка, една до друга. Можете да ги промените по-късно в настройките на проекта.",
   "createFromGithub.loadFailed": "Хранилищата от GitHub не можаха да се заредят.",

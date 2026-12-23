@@ -50,7 +50,6 @@ function expected(): Array<
     ['getRubricCriteria', 'query', 12],
     ['getRun', 'query', 12],
     ['getRunAcceptanceRound', 'query', 8],
-    ['getSkillBundle', 'query', 7],
     ['getVerifierThread', 'query', 12],
     ['getVerifierTracing', 'query', 12],
     ['getVerifyState', 'query', 12],

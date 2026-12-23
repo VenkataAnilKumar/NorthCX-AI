@@ -1,7 +1,7 @@
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import { useAcceptanceOrigin } from '@/features/Acceptance/origin';
 import { acceptanceCheckPath } from '@/features/Acceptance/Viewer/routes';
 import { type PortalMoreMenuConfig } from '@/features/Portal/components/PortalMoreMenu/types';
+import { useAppOrigin } from '@/hooks/useAppOrigin';
 import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors } from '@/store/chat/selectors';
 import { useVerifyStore } from '@/store/verify';
@@ -11,7 +11,7 @@ import { buildPortalShareUrl } from '../components/PortalMoreMenu/shareUrl';
 
 export const useAcceptanceCheckMoreMenu = (): PortalMoreMenuConfig | undefined => {
   const portal = useChatStore(chatPortalSelectors.acceptanceCheckPortal);
-  const appOrigin = useAcceptanceOrigin();
+  const appOrigin = useAppOrigin();
   const workspaceSlug = useActiveWorkspaceSlug();
   const shareUrl = buildPortalShareUrl(
     appOrigin,

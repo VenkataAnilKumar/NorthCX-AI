@@ -96,7 +96,7 @@
   "environment.checkingDevice": "Проверка на състоянието",
   "environment.configurationFailed": "Не може да се заредят настройките на този агент. Опитайте отново.",
   "environment.configurationLoading": "Зареждане на настройките на този агент…",
-  "environment.connectorUpgradeRequired": "Конекторът LobeHub на това устройство се нуждае от актуализация. Актуализирайте LobeHub Desktop или LobeHub CLI на това устройство, след което се свържете отново и опитайте пак.",
+  "environment.connectorUpgradeRequired": "Конекторът NorthCX на това устройство се нуждае от актуализация. Актуализирайте NorthCX Desktop или NorthCX CLI на това устройство, след което се свържете отново и опитайте пак.",
   "environment.deviceLabel": "Устройство за {{name}}",
   "environment.deviceOffline": "Това устройство е офлайн. Свържете го отново или изберете друго устройство.",
   "environment.deviceUnavailable": "Това устройство не е налично в текущото пространство. Изберете достъпно устройство.",
@@ -389,7 +389,7 @@
   "userCard.toast.requestSent": "Заявката за контакт е изпратена",
   "userCard.unavailable.description": "Контактите все още не са достъпни за вашия акаунт.",
   "userCard.unavailable.title": "Контактите не са налични",
-  "userCard.unnamed": "Потребител на LobeHub",
+  "userCard.unnamed": "Потребител на NorthCX",
   "visibilityFailed": "Не може да се промени кой може да вижда канала. Опитайте отново.",
   "visibilityForbidden": "Само собственикът на канала или администратор може да промени кой може да го вижда."
 }

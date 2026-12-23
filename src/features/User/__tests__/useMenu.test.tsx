@@ -33,10 +33,6 @@ vi.mock('react-i18next', () => ({
   })),
 }));
 
-vi.mock('./useNewVersion', () => ({
-  useNewVersion: vi.fn(() => false),
-}));
-
 const hasKey = (item: unknown, key: string) =>
   typeof item === 'object' && item !== null && 'key' in item && item.key === key;
 

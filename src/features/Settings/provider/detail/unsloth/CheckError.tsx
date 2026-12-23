@@ -1,5 +1,4 @@
 import { Flexbox, Text } from '@lobehub/ui';
-import { BASE_PROVIDER_DOC_URL } from '@northcx/const';
 import { useTranslation } from 'react-i18next';
 
 import type { CheckErrorRender } from '../../features/ProviderConfig/Checker';
@@ -13,9 +12,6 @@ export const CheckError: CheckErrorRender = ({ defaultError, error }) => {
     <Flexbox gap={8}>
       {defaultError}
       <Text type={'secondary'}>{t('unsloth.checker.guidance')}</Text>
-      <a href={`${BASE_PROVIDER_DOC_URL}/unsloth`} rel={'noreferrer'} target={'_blank'}>
-        {t('unsloth.checker.setupGuide')}
-      </a>
     </Flexbox>
   );
 };

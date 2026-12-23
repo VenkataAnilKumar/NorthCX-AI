@@ -116,6 +116,7 @@ const webhookProviderOptions = (
   fetchImpl: typeof fetch,
 ): Parameters<typeof createAgentMailProvider>[0] => ({
   ...isolated(),
+  apiBaseUrl: 'https://mail.example.com',
   apiKey: 'am_test',
   fetchImpl,
   webhookUrl: 'https://app.lobehub.com/hook',
@@ -129,7 +130,11 @@ const replyInput = (): Parameters<ReturnType<typeof createAgentMailProvider>['se
 
 describe('agent-mail provider — declaration', () => {
   it('declares the mail identity it issues and what it can do', () => {
-    const provider = createAgentMailProvider({ ...isolated(), apiKey: 'am_test' });
+    const provider = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
+      ...isolated(),
+      apiKey: 'am_test',
+    });
 
     expect(provider.provider).toBe('agent-mail');
     expect(provider.kind).toBe('mail');
@@ -196,7 +201,12 @@ describe('agent-mail provider — provisioning', () => {
 
   it('opens an inbox and stores the returned handle as the identifier', async () => {
     const { calls, fetchImpl } = createMailFetch();
-    const provider = createAgentMailProvider({ ...isolated(), apiKey: 'am_test', fetchImpl });
+    const provider = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
+      ...isolated(),
+      apiKey: 'am_test',
+      fetchImpl,
+    });
 
     const result = await provider.provision({ agentId: 'agent_7', userId: 'user_1' });
 
@@ -207,7 +217,12 @@ describe('agent-mail provider — provisioning', () => {
 
   it('asks for the inbox on behalf of the person who owns it', async () => {
     const { calls, fetchImpl } = createMailFetch();
-    const provider = createAgentMailProvider({ ...isolated(), apiKey: 'am_test', fetchImpl });
+    const provider = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
+      ...isolated(),
+      apiKey: 'am_test',
+      fetchImpl,
+    });
 
     await provider.provision({ agentId: 'agent_7', prefix: 'sales', userId: 'user_1' });
 
@@ -224,7 +239,12 @@ describe('agent-mail provider — provisioning', () => {
     // provision, which is what a generic 500 would say.
     const fetchImpl: typeof fetch = async () =>
       json({ error: { code: 'address_reserved', message: 'sales@lobe.id was released' } }, 409);
-    const provider = createAgentMailProvider({ ...isolated(), apiKey: 'am_test', fetchImpl });
+    const provider = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
+      ...isolated(),
+      apiKey: 'am_test',
+      fetchImpl,
+    });
 
     const error = await provider
       .provision({ agentId: 'agent_7', prefix: 'sales', userId: 'user_1' })
@@ -237,6 +257,7 @@ describe('agent-mail provider — provisioning', () => {
   it('registers the webhook and returns its one-time secret as the credential', async () => {
     const { calls, fetchImpl } = createMailFetch();
     const provider = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
       apiKey: 'am_test',
       fetchImpl,
       webhookUrl: 'https://app.lobehub.com/hook',
@@ -251,7 +272,12 @@ describe('agent-mail provider — provisioning', () => {
 
   it('asks for the inbox by the agent id, so a retry is handed the one already opened', async () => {
     const { calls, fetchImpl } = createMailFetch();
-    const provider = createAgentMailProvider({ ...isolated(), apiKey: 'am_test', fetchImpl });
+    const provider = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
+      ...isolated(),
+      apiKey: 'am_test',
+      fetchImpl,
+    });
 
     await provider.provision({ agentId: 'agent_7', userId: 'user_1' });
 
@@ -263,7 +289,12 @@ describe('agent-mail provider — provisioning', () => {
 
   it('opens a further mailbox for a different prefix instead of returning the first', async () => {
     const { calls, fetchImpl } = createMailFetch();
-    const provider = createAgentMailProvider({ ...isolated(), apiKey: 'am_test', fetchImpl });
+    const provider = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
+      ...isolated(),
+      apiKey: 'am_test',
+      fetchImpl,
+    });
 
     await provider.provision({ agentId: 'agent_7', prefix: 'sales', userId: 'user_1' });
 
@@ -295,7 +326,12 @@ describe('agent-mail provider — provisioning', () => {
 
   it('releases the inbox on release', async () => {
     const { calls, fetchImpl } = createMailFetch();
-    const provider = createAgentMailProvider({ ...isolated(), apiKey: 'am_test', fetchImpl });
+    const provider = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
+      ...isolated(),
+      apiKey: 'am_test',
+      fetchImpl,
+    });
 
     await provider.release(ref());
 
@@ -307,14 +343,24 @@ describe('agent-mail provider — provisioning', () => {
   it('treats an inbox that is already gone as released', async () => {
     const fetchImpl: typeof fetch = async () =>
       json({ error: { code: 'not_found', message: 'Inbox not found' } }, 404);
-    const provider = createAgentMailProvider({ ...isolated(), apiKey: 'am_test', fetchImpl });
+    const provider = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
+      ...isolated(),
+      apiKey: 'am_test',
+      fetchImpl,
+    });
 
     await expect(provider.release(ref())).resolves.toBeUndefined();
   });
 
   it('still surfaces a release the provider actually refused', async () => {
     const fetchImpl: typeof fetch = async () => json({ error: { message: 'boom' } }, 500);
-    const provider = createAgentMailProvider({ ...isolated(), apiKey: 'am_test', fetchImpl });
+    const provider = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
+      ...isolated(),
+      apiKey: 'am_test',
+      fetchImpl,
+    });
 
     await expect(provider.release(ref())).rejects.toThrow(/500/);
   });
@@ -322,7 +368,11 @@ describe('agent-mail provider — provisioning', () => {
 
 describe('agent-mail provider — inbound', () => {
   it('routes a delivery by the inbox address in its payload', () => {
-    const provider = createAgentMailProvider({ ...isolated(), apiKey: 'am_test' });
+    const provider = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
+      ...isolated(),
+      apiKey: 'am_test',
+    });
 
     expect(provider.resolveInboundIdentifier({ body: inboundBody(), headers: {} })).toBe(
       'agent-7@lobe.id',
@@ -331,7 +381,11 @@ describe('agent-mail provider — inbound', () => {
   });
 
   it('accepts a correctly signed delivery and rejects a forged one', async () => {
-    const provider = createAgentMailProvider({ ...isolated(), apiKey: 'am_test' });
+    const provider = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
+      ...isolated(),
+      apiKey: 'am_test',
+    });
     const body = inboundBody();
     const timestamp = Math.floor(Date.now() / 1000);
 
@@ -362,7 +416,11 @@ describe('agent-mail provider — inbound', () => {
   });
 
   it('flags a replay of an event it already accepted as a duplicate', async () => {
-    const provider = createAgentMailProvider({ ...isolated(), apiKey: 'am_test' });
+    const provider = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
+      ...isolated(),
+      apiKey: 'am_test',
+    });
     const body = inboundBody();
     const headers = {
       'x-agentmail-signature': computeAgentMailSignature(
@@ -390,8 +448,14 @@ describe('agent-mail provider — inbound', () => {
       ),
     };
 
-    const firstRequest = createAgentMailProvider({ apiKey: 'am_test' });
-    const secondRequest = createAgentMailProvider({ apiKey: 'am_test' });
+    const firstRequest = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
+      apiKey: 'am_test',
+    });
+    const secondRequest = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
+      apiKey: 'am_test',
+    });
 
     await expect(firstRequest.verifyInbound({ body, headers }, ref())).resolves.toEqual(
       expect.objectContaining({ eventId: 'evt_cross_instance' }),
@@ -403,6 +467,7 @@ describe('agent-mail provider — inbound', () => {
 
   it('falls back to the shared secret when the account carries none', async () => {
     const provider = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
       ...isolated(),
       apiKey: 'am_test',
       webhookSecret: SECRET,
@@ -430,7 +495,12 @@ describe('agent-mail provider — inbound', () => {
         return json({ error: { message: 'temporarily unavailable' } }, 503);
       return base(input, init);
     };
-    const provider = createAgentMailProvider({ ...isolated(), apiKey: 'am_test', fetchImpl });
+    const provider = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
+      ...isolated(),
+      apiKey: 'am_test',
+      fetchImpl,
+    });
     const body = inboundBody();
     const request = {
       body,
@@ -456,7 +526,12 @@ describe('agent-mail provider — inbound', () => {
 
   it('normalizes a message, stripping the quoted history', async () => {
     const { fetchImpl } = createMailFetch();
-    const provider = createAgentMailProvider({ ...isolated(), apiKey: 'am_test', fetchImpl });
+    const provider = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
+      ...isolated(),
+      apiKey: 'am_test',
+      fetchImpl,
+    });
 
     const message = await provider.normalizeInbound(
       { eventId: 'evt_1', payload: JSON.parse(inboundBody()) },
@@ -478,7 +553,12 @@ describe('agent-mail provider — inbound', () => {
     // key. A caller who installs their own webhook secret can sign a delivery
     // whose payload names their inbox but whose message id lives elsewhere.
     const { fetchImpl } = createMailFetch({ detail: { inboxId: 'inb_someone_else' } });
-    const provider = createAgentMailProvider({ ...isolated(), apiKey: 'am_test', fetchImpl });
+    const provider = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
+      ...isolated(),
+      apiKey: 'am_test',
+      fetchImpl,
+    });
 
     const message = await provider.normalizeInbound(
       { eventId: 'evt_1', payload: JSON.parse(inboundBody()) },
@@ -498,7 +578,12 @@ describe('agent-mail provider — inbound', () => {
         text: null,
       },
     });
-    const provider = createAgentMailProvider({ ...isolated(), apiKey: 'am_test', fetchImpl });
+    const provider = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
+      ...isolated(),
+      apiKey: 'am_test',
+      fetchImpl,
+    });
 
     const message = await provider.normalizeInbound(
       { eventId: 'evt_1', payload: JSON.parse(inboundBody()) },
@@ -511,13 +596,13 @@ describe('agent-mail provider — inbound', () => {
         mimeType: 'application/pdf',
         name: 'invoice.pdf',
         size: 1024,
-        url: 'https://api.lobe.id/v1/messages/msg_in_1/attachments/0',
+        url: 'https://mail.example.com/v1/messages/msg_in_1/attachments/0',
       },
       {
         mimeType: 'application/octet-stream',
         name: undefined,
         size: undefined,
-        url: 'https://api.lobe.id/v1/messages/msg_in_1/attachments/1',
+        url: 'https://mail.example.com/v1/messages/msg_in_1/attachments/1',
       },
     ]);
   });
@@ -535,7 +620,12 @@ describe('agent-mail provider — inbound', () => {
         replyTo: [{ address: 'reply@example.com', name: 'Desk' }],
       },
     });
-    const provider = createAgentMailProvider({ ...isolated(), apiKey: 'am_test', fetchImpl });
+    const provider = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
+      ...isolated(),
+      apiKey: 'am_test',
+      fetchImpl,
+    });
 
     const message = await provider.normalizeInbound(
       { eventId: 'evt_1', payload: JSON.parse(inboundBody()) },
@@ -560,7 +650,12 @@ describe('agent-mail provider — inbound', () => {
     const { fetchImpl } = createMailFetch({
       raw: 'From: human@example.com\r\nSubject: Hello\r\nAuto-Submitted: auto-replied\r\n\r\nx',
     });
-    const provider = createAgentMailProvider({ ...isolated(), apiKey: 'am_test', fetchImpl });
+    const provider = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
+      ...isolated(),
+      apiKey: 'am_test',
+      fetchImpl,
+    });
 
     const message = await provider.normalizeInbound(
       { eventId: 'evt_1', payload: JSON.parse(inboundBody()) },
@@ -591,7 +686,12 @@ describe('agent-mail provider — inbound', () => {
         'Verification code: 206069',
       ].join('\r\n'),
     });
-    const provider = createAgentMailProvider({ ...isolated(), apiKey: 'am_test', fetchImpl });
+    const provider = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
+      ...isolated(),
+      apiKey: 'am_test',
+      fetchImpl,
+    });
 
     const message = await provider.normalizeInbound(
       { eventId: 'evt_1', payload: JSON.parse(inboundBody()) },
@@ -611,7 +711,11 @@ describe('agent-mail provider — inbound', () => {
 describe('agent-mail provider — outbound', () => {
   it('sends through the inbox and returns the provider message id', async () => {
     const { calls, fetchImpl } = createMailFetch();
-    const provider = createAgentMailProvider({ apiKey: 'am_test', fetchImpl });
+    const provider = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
+      apiKey: 'am_test',
+      fetchImpl,
+    });
 
     const result = await provider.send(ref(), {
       subject: 'Re: Hello',
@@ -631,7 +735,11 @@ describe('agent-mail provider — outbound', () => {
 
   it('answers through the reply call so the reply lands in the original thread', async () => {
     const { calls, fetchImpl } = createMailFetch();
-    const provider = createAgentMailProvider({ apiKey: 'am_test', fetchImpl });
+    const provider = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
+      apiKey: 'am_test',
+      fetchImpl,
+    });
 
     const result = await provider.send(ref(), {
       replyToProviderMessageId: 'msg_in_1',
@@ -651,7 +759,11 @@ describe('agent-mail provider — outbound', () => {
 
   it('renders the agent Markdown into an HTML part plus a plain-text alternative', async () => {
     const { calls, fetchImpl } = createMailFetch();
-    const provider = createAgentMailProvider({ apiKey: 'am_test', fetchImpl });
+    const provider = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
+      apiKey: 'am_test',
+      fetchImpl,
+    });
 
     await provider.send(ref(), {
       subject: 'Brief',
@@ -676,7 +788,11 @@ describe('agent-mail provider — reply ownership', () => {
     // inbox that owns the message. Answering a foreign id would speak as another
     // agent, skipping every lifecycle and capability check done for this one.
     const { calls, fetchImpl } = createMailFetch({ detail: { inboxId: 'inb_other' } });
-    const provider = createAgentMailProvider({ apiKey: 'am_test', fetchImpl });
+    const provider = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
+      apiKey: 'am_test',
+      fetchImpl,
+    });
 
     await expect(provider.send(ref(), replyInput())).rejects.toMatchObject({
       code: 'reply_target_not_owned',
@@ -689,7 +805,11 @@ describe('agent-mail provider — reply ownership', () => {
 
   it('replies when the target belongs to the account’s own inbox', async () => {
     const { calls, fetchImpl } = createMailFetch();
-    const provider = createAgentMailProvider({ apiKey: 'am_test', fetchImpl });
+    const provider = createAgentMailProvider({
+      apiBaseUrl: 'https://mail.example.com',
+      apiKey: 'am_test',
+      fetchImpl,
+    });
 
     const result = await provider.send(ref(), replyInput());
 

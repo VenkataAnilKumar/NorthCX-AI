@@ -1,5 +1,3 @@
-import { channelDocUrl } from '@northcx/const';
-
 import { PLATFORM_UNSUPPORTED_MESSAGE_APIS } from '../messageCapabilities';
 import type { PlatformDefinition } from '../types';
 import { SlackClientFactory } from './client';
@@ -13,7 +11,6 @@ export const slack: PlatformDefinition = {
   description: 'Connect a Slack bot',
   documentation: {
     portalUrl: 'https://api.slack.com/apps',
-    setupGuideUrl: channelDocUrl('slack'),
   },
   schema,
   unsupportedMessageApis: PLATFORM_UNSUPPORTED_MESSAGE_APIS.slack,

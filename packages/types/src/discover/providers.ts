@@ -9,7 +9,6 @@ export enum ProviderSorts {
 }
 
 export enum ProviderNavKey {
-  Guide = 'guide',
   Overview = 'overview',
   Related = 'related',
 }
@@ -43,6 +42,5 @@ export interface DiscoverProviderDetailModelItem extends LobeDefaultAiModelListI
 
 export interface DiscoverProviderDetail extends Omit<DiscoverProviderItem, 'models'> {
   models: DiscoverProviderDetailModelItem[];
-  readme?: string;
   related: DiscoverProviderItem[];
 }

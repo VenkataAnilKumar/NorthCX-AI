@@ -1,5 +1,4 @@
 import { type IconAvatarProps } from '@lobehub/icons';
-import { LobeHub } from '@lobehub/icons';
 import { type FlexboxProps } from '@lobehub/ui';
 import { Avatar, Flexbox, Icon, Tag, Text, Tooltip, useResponsive } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
@@ -24,7 +23,6 @@ import { useTranslation } from 'react-i18next';
 import { ProductLogo } from '@/components/Branding/ProductLogo';
 import { ModelIcon, ProviderIcon } from '@/components/LobeIcons';
 import { ICON_SIZE } from '@/const/iconSize';
-import { isCustomBranding } from '@/const/version';
 import { useDensityTokens, useInterfaceDensity } from '@/styles/density';
 import { type AiProviderSourceType } from '@/types/aiProvider';
 import { formatTokenNumber } from '@/utils/format';
@@ -390,10 +388,8 @@ export const ProviderItemRender = memo<ProviderItemRenderProps>(
             style={isMono ? { filter: 'grayscale(1)' } : {}}
             title={name}
           />
-        ) : isCustomBranding && provider === BRANDING_PROVIDER ? (
+        ) : provider === BRANDING_PROVIDER ? (
           <ProductLogo size={size} type={isMono ? 'mono' : 'flat'} />
-        ) : provider === 'lobehub' ? (
-          <LobeHub.Morden size={size} />
         ) : (
           <ProviderIcon provider={provider} size={size} type={type} />
         )}

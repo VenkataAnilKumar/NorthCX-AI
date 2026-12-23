@@ -243,7 +243,7 @@
   "createFromGithub.disconnected": "리포지토리에서 선택하려면 GitHub을 연결하거나, 아래에 공개 리포지토리 URL을 붙여넣으세요.",
   "createFromGithub.duplicateIdentifier": "다른 프로젝트에서 이미 이 식별자를 사용하고 있습니다. 다른 것을 선택하세요.",
   "createFromGithub.duplicateName": "이 이름의 프로젝트가 이미 있습니다(휴지통 포함). 다른 이름을 선택하세요.",
-  "createFromGithub.empty": "연결된 GitHub 계정이 아직 LobeHub에 어떤 리포지토리 접근 권한도 부여하지 않았습니다.",
+  "createFromGithub.empty": "연결된 GitHub 계정이 아직 NorthCX에 어떤 리포지토리 접근 권한도 부여하지 않았습니다.",
   "createFromGithub.extraRepositoriesLabel": "더 많은 리포지토리",
   "createFromGithub.layoutHint": "각 리포지토리는 각자의 폴더에 나란히 체크아웃됩니다. 나중에 프로젝트 설정에서 변경할 수 있습니다.",
   "createFromGithub.loadFailed": "GitHub에서 리포지토리를 불러오지 못했습니다.",

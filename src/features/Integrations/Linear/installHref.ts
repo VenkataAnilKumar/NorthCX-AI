@@ -1,7 +1,5 @@
 import urlJoin from 'url-join';
 
-import { integrationInstallOrigin } from '@/utils/integrationInstallOrigin';
-
 /** Where the OAuth callback returns; the route forwards it to the connector page. */
 export const LINEAR_RETURN_TO = '/settings/integrations/linear';
 
@@ -31,5 +29,5 @@ export const buildLinearInstallHref = (
   });
   if (workspaceId) query.set('workspaceId', workspaceId);
 
-  return `${urlJoin(integrationInstallOrigin(appOrigin), installPath)}?${query}`;
+  return `${urlJoin(appOrigin, installPath)}?${query}`;
 };

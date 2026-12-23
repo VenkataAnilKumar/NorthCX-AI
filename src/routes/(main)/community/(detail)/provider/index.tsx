@@ -25,7 +25,6 @@ const ProviderDetailPage = memo<ProviderDetailPageProps>(({ mobile }) => {
   const useProviderDetail = useDiscoverStore((s) => s.useFetchProviderDetail);
   const { error, isLoading, mutate, queryKey } = useProviderDetail({
     identifier,
-    withReadme: true,
   });
   const data = useDiscoverStore(providerSelectors.providerDetail(queryKey));
   if (data === undefined) {

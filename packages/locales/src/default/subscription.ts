@@ -520,7 +520,7 @@ export default {
   'limitation.insufficientBudget.required': 'Required amount',
   'limitation.insufficientBudget.rescue.basic.configApi': 'Set up API key',
   'limitation.insufficientBudget.rescue.basic.desc':
-    "Basic doesn't include LobeHub-hosted model usage, and your free allowance is used up",
+    "Basic doesn't include NorthCX-hosted model usage, and your free allowance is used up",
   'limitation.insufficientBudget.rescue.basic.ownKeyHint':
     'Models on your own API key keep working.',
   'limitation.insufficientBudget.rescue.desc': 'This request needs {{shortfall}} more to continue',
@@ -733,10 +733,10 @@ export default {
   'plans.limits.agentRunCredit.ownKey': 'Use your own API key',
   'plans.limits.agentRunCredit.runs': '{{runs}} platform run fees/mo',
   'plans.limits.agentRunCredit.tooltip':
-    'Covers platform run fees for assistant tasks only, not model usage. LobeHub adds nothing for models on your own API key; LobeHub-hosted models draw on your free allowance and top-ups.',
+    'Covers platform run fees for assistant tasks only, not model usage. NorthCX adds nothing for models on your own API key; NorthCX-hosted models draw on your free allowance and top-ups.',
   'plans.limits.agentRunFee': 'Assistant run fee {{value}} per task',
   'plans.limits.agentRunFee.tooltip':
-    'Covers your assistants running tasks in LobeHub’s cloud, separate from model usage, and applies on your own API key too. Charged when a task finishes; tasks that fail, or that you stop within 30 seconds, are free.',
+    'Covers your assistants running tasks in NorthCX’s cloud, separate from model usage, and applies on your own API key too. Charged when a task finishes; tasks that fail, or that you stop within 30 seconds, are free.',
   'plans.limits.artifactSiteSize': 'Up to {{value}} per published site',
   'plans.limits.artifactSites': '{{value}} active artifact sites',
   'plans.limits.concurrentAgentRuns': '{{value}} assistant tasks at once',
@@ -883,7 +883,7 @@ export default {
   'plans.plan.free.desc': 'For first-time users',
   'plans.plan.free.title': 'Free',
   'plans.plan.basic.desc':
-    'Run assistants with your own model API keys. LobeHub-hosted model usage not included',
+    'Run assistants with your own model API keys. NorthCX-hosted model usage not included',
   'plans.plan.basic.title': 'Basic',
   'plans.plan.hobby.desc': 'For users with their own API who pay as they go',
   'plans.plan.hobby.title': 'Hobby',
@@ -960,14 +960,14 @@ export default {
     'This model is available on paid plans. Upgrade to use the full model lineup.',
   'plansModal.modelAccess.title': 'Unlock all models',
   'plansModal.ownApiKey.desc':
-    'Basic pays for assistant runs on your own API keys. Plus and above also include LobeHub-hosted model usage.',
+    'Basic pays for assistant runs on your own API keys. Plus and above also include NorthCX-hosted model usage.',
   'plansModal.ownApiKey.title': 'Plans for your own API keys',
   'plansModal.ultraModelAccess.desc':
     'Pro models are the most capable and most expensive ones, available on the Pro plan and above. Upgrade to use them.',
   'plansModal.ultraModelAccess.title': 'Pro models need the Pro plan or above',
   'providerBasicEntry.action': 'View Basic',
   'providerBasicEntry.desc':
-    'Basic ({{price}}/month) pays for assistant runs on your own keys. LobeHub-hosted model usage not included.',
+    'Basic ({{price}}/month) pays for assistant runs on your own keys. NorthCX-hosted model usage not included.',
   'providerBasicEntry.title': 'Using your own API keys?',
   'qa.desc':
     'If your question is not answered, check <1>Product documentation</1> for more FAQs, or contact us.',
@@ -996,15 +996,15 @@ export default {
     'On the "{{plans}}" page, you can "Upgrade / Downgrade" your current subscription plan, or switch between yearly and monthly billing. Through "{{usage}}-{{management}}" you can go to Stripe for subscription management, and you can cancel your subscription at any time. After cancellation, you will be automatically downgraded to the free version when your current plan expires.',
   'qa.list.management.q': 'How do I change or cancel my subscription?',
   'qa.list.modelTier.a':
-    'LobeHub-hosted models are grouped by price. Plus models are more capable, higher-priced models, available on {{plus}} and above. Pro models are the flagship models at the top of the price range, available on {{pro}} and above; their usage counts toward your weekly limit and also has a weekly limit of its own. Tiers follow each provider’s pricing, so a model may change tier when its price changes. Models you call with your own API key are not tiered.',
+    'NorthCX-hosted models are grouped by price. Plus models are more capable, higher-priced models, available on {{plus}} and above. Pro models are the flagship models at the top of the price range, available on {{pro}} and above; their usage counts toward your weekly limit and also has a weekly limit of its own. Tiers follow each provider’s pricing, so a model may change tier when its price changes. Models you call with your own API key are not tiered.',
   'qa.list.modelTier.q': 'What are Plus and Pro models?',
   'qa.list.runFee.a':
     'The assistant run fee covers your assistants running tasks in {{name}}’s cloud. It is charged per task, separately from model usage, whether you use {{name}}-hosted models or your own API key. Tasks that fail, or that you stop within 30 seconds, are free.',
   'qa.list.runFee.basic':
-    'Only use your own API keys: subscribe to <basicLink>{{basic}}</basicLink>. It includes a monthly run fee allowance, without LobeHub-hosted model usage.',
+    'Only use your own API keys: subscribe to <basicLink>{{basic}}</basicLink>. It includes a monthly run fee allowance, without NorthCX-hosted model usage.',
   'qa.list.runFee.lead': 'When your credits can’t cover the run fee:',
   'qa.list.runFee.plans':
-    'Also use LobeHub-hosted models: subscribe to {{plus}}, {{pro}} or {{max}}; run fees count toward your plan’s usage.',
+    'Also use NorthCX-hosted models: subscribe to {{plus}}, {{pro}} or {{max}}; run fees count toward your plan’s usage.',
   'qa.list.runFee.q': 'What is the assistant run fee?',
   'qa.support.community': 'Community support',
   'qa.support.email': 'Email support',

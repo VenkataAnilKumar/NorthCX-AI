@@ -1,14 +1,4 @@
 export default {
-  'reportProblem.attachments.uploadFailed':
-    "Couldn't upload the attachments. Your report is still here. Try again.",
-  'reportProblem.attachments.invalid': 'Choose a non-empty file with a name under 256 characters.',
-  'reportProblem.attachments.tooLarge': 'Attachments must be 4 MB or less in total.',
-  'reportProblem.attachments.tooMany': 'You can attach up to 5 files.',
-  'reportProblem.attachments.remove': 'Remove {{name}}',
-  'reportProblem.attachments.hint':
-    'Optional · Up to 5 files, 4 MB total. Attachments are sent to the support team.',
-  'reportProblem.attachments.add': 'Add attachments',
-  'reportProblem.attachments.trigger': 'Paste, drop, or click to add files',
   'standalone.notFound': 'This topic does not exist, or you do not have access',
   'actions.addNewTopic': 'Start new topic',
   'actions.addNewTopicInProject': 'Start new topic in {{directory}}',
@@ -165,9 +155,9 @@ export default {
   'heteroImport.action.watch': 'Watch: pin to the Watched group on top; new sessions can auto-sync',
   'heteroImport.allSessions': 'All sessions',
   'heteroImport.badge.imported': 'Imported',
-  'heteroImport.badge.linked': 'From LobeHub',
+  'heteroImport.badge.linked': 'From NorthCX',
   'heteroImport.badge.linkedTip':
-    'This session was started from LobeHub and already lives in your topic list',
+    'This session was started from NorthCX and already lives in your topic list',
   'heteroImport.badge.syncable': 'New messages',
   'heteroImport.badge.syncableTip':
     'Imported before, and the local transcript has grown since — importing again only adds the new part',
@@ -180,7 +170,7 @@ export default {
   'heteroImport.empty.title': 'No local assistant sessions found',
   'heteroImport.entry': 'Import local assistant sessions',
   'heteroImport.error.desc':
-    'Could not read the local sessions. Check that LobeHub can access your transcripts, then retry.',
+    'Could not read the local sessions. Check that NorthCX can access your transcripts, then retry.',
   'heteroImport.error.title': 'Scan failed',
   'heteroImport.footer.hint':
     'Pick sessions to import — re-imports skip existing content automatically',
@@ -337,17 +327,6 @@ export default {
   'management.view.card': 'Card',
   'management.view.list': 'List',
   'newTopic': 'New topic',
-  'reportProblem.desc':
-    "This topic's IDs and your app environment are sent to the LobeHub support team, who can then look into this topic's runs, errors and conversation.",
-  'reportProblem.recentDesc':
-    "Your most recent topic's IDs and your app environment are sent to the LobeHub support team, who can then look into that topic's runs, errors and conversation.",
-  'reportProblem.failed': "Couldn't submit the report. Try again.",
-  'reportProblem.rateLimited': "You've sent a lot of reports recently. Try again later.",
-  'reportProblem.placeholder': 'What went wrong? (optional)',
-  'reportProblem.submit': 'Report bug',
-  'reportProblem.success': 'Report submitted',
-  'reportProblem.successDesc': 'Report ID: {{id}}',
-  'reportProblem.title': 'Report bug',
   'renameModal.description': 'Keep it short and easy to recognize.',
   'renameModal.title': 'Rename topic',
   'scheduledStatusTip': 'Scheduled to run at {{time}}.',

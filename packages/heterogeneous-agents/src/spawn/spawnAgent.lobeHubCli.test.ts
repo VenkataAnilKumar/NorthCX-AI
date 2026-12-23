@@ -5,10 +5,16 @@ import * as os from 'node:os';
 import path from 'node:path';
 import { PassThrough } from 'node:stream';
 
+import type * as BusinessConst from '@northcx/business-const';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildHeterogeneousPrompt, lobeHubCliGuide } from '../protocol';
 import { spawnAgent } from './spawnAgent';
+
+vi.mock('@northcx/business-const', async (importOriginal) => ({
+  ...(await importOriginal<typeof BusinessConst>()),
+  BRANDING_CLI_PACKAGE: '@example/cli',
+}));
 
 const spawnCalls: Array<{ args: string[]; command: string }> = [];
 let nextFakeProc: any = null;

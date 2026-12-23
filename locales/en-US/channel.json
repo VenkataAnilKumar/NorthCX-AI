@@ -96,7 +96,7 @@
   "environment.checkingDevice": "Checking status",
   "environment.configurationFailed": "Could not load this assistant’s settings. Try again.",
   "environment.configurationLoading": "Loading this assistant’s settings…",
-  "environment.connectorUpgradeRequired": "This device’s LobeHub connector needs an update. Update LobeHub Desktop or the LobeHub CLI on that device, then reconnect and try again.",
+  "environment.connectorUpgradeRequired": "This device’s NorthCX connector needs an update. Update NorthCX Desktop or the NorthCX CLI on that device, then reconnect and try again.",
   "environment.deviceLabel": "Device for {{name}}",
   "environment.deviceOffline": "This device is offline. Reconnect it or choose another device.",
   "environment.deviceUnavailable": "This device is unavailable in the current space. Choose an accessible device.",
@@ -390,7 +390,7 @@
   "userCard.toast.requestSent": "Contact request sent",
   "userCard.unavailable.description": "Contacts are not available for your account yet.",
   "userCard.unavailable.title": "Contacts unavailable",
-  "userCard.unnamed": "LobeHub user",
+  "userCard.unnamed": "NorthCX user",
   "visibilityFailed": "Could not change who can see the channel. Try again.",
   "visibilityForbidden": "Only the channel owner or an administrator can change who can see it."
 }

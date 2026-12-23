@@ -15,10 +15,8 @@ import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwar
 import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/selectors';
 
-import { useAcceptanceList } from '../hooks';
 import { acceptanceHomePath } from '../Viewer/routes';
 import AcceptanceListPanel from './AcceptanceListPanel';
-import AcceptanceOnboarding from './AcceptanceOnboarding';
 import { useAcceptanceProjectActionItems } from './AcceptanceProjectActions';
 import AcceptanceScopeSwitcher from './AcceptanceScopeSwitcher';
 import { useReportPanelExpand } from './useReportPanelExpand';
@@ -52,23 +50,6 @@ const styles = stylex.create({
     backgroundImage: 'none',
   },
 });
-
-interface AcceptanceOnboardingState {
-  data?: unknown[];
-  enabled: boolean;
-  error?: unknown;
-  hasDeepLink?: boolean;
-  isLoading?: boolean;
-}
-
-export const shouldShowAcceptanceOnboarding = ({
-  data,
-  enabled,
-  error,
-  hasDeepLink,
-  isLoading,
-}: AcceptanceOnboardingState) =>
-  enabled && !hasDeepLink && !isLoading && !error && data?.length === 0;
 
 interface AcceptanceWorkspaceProps {
   projectId?: string;
@@ -105,22 +86,6 @@ const AcceptanceWorkspace = memo<AcceptanceWorkspaceProps>(({ projectId }) => {
     setListOpen(false);
   }, [acceptanceId, listInDrawer]);
 
-  const {
-    data: allAcceptances,
-    error,
-    isLoading,
-  } = useAcceptanceList(!!isSignedIn && (standalone ? !acceptanceId : showList), {
-    filter: 'all',
-    projectId,
-  });
-  const isFirstUse = shouldShowAcceptanceOnboarding({
-    data: allAcceptances,
-    enabled: !!isSignedIn && (standalone ? !acceptanceId : showList && !projectId),
-    error,
-    hasDeepLink: Boolean(acceptanceId),
-    isLoading,
-  });
-
   const topBar = standalone ? (
     <ShellTopBar
       scope={isSignedIn ? <AcceptanceScopeSwitcher /> : undefined}
@@ -148,21 +113,6 @@ const AcceptanceWorkspace = memo<AcceptanceWorkspaceProps>(({ projectId }) => {
       onBack={() => navigate(acceptanceHomePath())}
     />
   ) : null;
-
-  if (isFirstUse) {
-    return standalone ? (
-      <Flexbox height={'100dvh'} style={{ overflow: 'hidden' }} width={'100%'}>
-        <RouteMetaBridge />
-        {topBar}
-        <AcceptanceOnboarding />
-      </Flexbox>
-    ) : (
-      <>
-        <RouteMetaBridge />
-        <AcceptanceOnboarding />
-      </>
-    );
-  }
 
   if (!listInDrawer)
     return (

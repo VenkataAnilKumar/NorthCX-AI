@@ -33,7 +33,6 @@ import { createWebSocketProxyAgent } from './wsProxyAgent';
 
 // ─── Constants ───
 
-const DEFAULT_GATEWAY_URL = 'https://device-gateway.lobehub.com';
 const HEARTBEAT_INTERVAL = 30_000; // 30s
 const INITIAL_RECONNECT_DELAY = 1000; // 1s
 const MAX_RECONNECT_DELAY = 30_000; // 30s
@@ -124,7 +123,7 @@ export interface GatewayClientOptions {
    */
   connectTimeoutMs?: number;
   deviceId?: string;
-  gatewayUrl?: string;
+  gatewayUrl: string;
   /**
    * Optional token provider invoked before every (re)connection attempt so
    * automatic reconnects never replay a stale JWT that expired while the
@@ -223,7 +222,7 @@ export class GatewayClient extends EventEmitter {
     this.tokenType = options.tokenType;
     this.clientVersion = options.clientVersion;
     this.userAgent = options.userAgent;
-    this.gatewayUrl = options.gatewayUrl || DEFAULT_GATEWAY_URL;
+    this.gatewayUrl = options.gatewayUrl;
     this.getToken = options.getToken;
     this.deviceId = options.deviceId || randomUUID();
     this.connectionId = options.connectionId || randomUUID();

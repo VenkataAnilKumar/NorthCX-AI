@@ -1,4 +1,5 @@
 // @vitest-environment node
+import type * as BusinessConst from '@northcx/business-const';
 import { sql } from 'drizzle-orm';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -8,6 +9,11 @@ import * as agentSignalService from '@/server/services/agentSignal';
 import type { RuntimeProcessorContext } from '../../../runtime/context';
 import { createCompletionSkillSynthesisSourceHandler } from '../completionSkillSynthesis';
 import type { PendingSkillSynthesis, RecordedSkillIntent } from '../skillIntentRecord';
+
+vi.mock('@northcx/business-const', async (importOriginal) => ({
+  ...(await importOriginal<typeof BusinessConst>()),
+  BRANDING_CLI_PACKAGE: '@example/cli',
+}));
 
 /**
  * Deferred skill synthesis on `agent.execution.completed` — skill synthesis

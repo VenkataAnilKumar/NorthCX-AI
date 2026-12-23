@@ -35,8 +35,8 @@ bunx vitest run --silent=passed-only src/features/NorthCX apps/server/src/servic
 
 One rule: colour shows who is acting. Teal is an AI agent, amber is a person, or something waiting for one. Neither colour is used for anything else in NorthCX screens. The colours are in `src/styles/northcx.css`, and the font is Hanken Grotesk (SIL Open Font License, `public/fonts/hanken-grotesk/OFL.txt`).
 
-Code that NorthCX adds is in `src/features/NorthCX`, `apps/server/src/services/northcx` and `apps/server/src/routers/lambda/northcx.ts`. Internal package names such as `@northcx/*` keep their original names so that LobeHub's updates can still be merged.
+Code that NorthCX adds is in `src/features/NorthCX`, `apps/server/src/services/northcx` and `apps/server/src/routers/lambda/northcx.ts`.
 
-## Based on
+## Licence
 
-This is a private, personal product. It is based on [LobeHub](https://github.com/lobehub/lobehub) 2.3.11 and stays under LobeHub's [licence](./LICENSE). Read it before you share this code, publish it or use it commercially.
+This is a private, personal product. It is built on other people's code and stays under the terms in [LICENSE](./LICENSE). Read them before you share this code, publish it or use it commercially.

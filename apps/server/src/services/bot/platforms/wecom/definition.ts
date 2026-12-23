@@ -1,5 +1,3 @@
-import { channelDocUrl } from '@northcx/const';
-
 import { PLATFORM_UNSUPPORTED_MESSAGE_APIS } from '../messageCapabilities';
 import type { PlatformDefinition } from '../types';
 import { WeComClientFactory } from './client';
@@ -12,7 +10,6 @@ export const wecom: PlatformDefinition = {
   description: 'Connect a WeCom (企业微信) AI bot over its long connection',
   documentation: {
     portalUrl: 'https://work.weixin.qq.com/wework_admin/frame',
-    setupGuideUrl: channelDocUrl('wecom'),
   },
   // Replies ride the bot's own long connection (see protocol-spec.md), so only a single
   // long-running server can serve it.

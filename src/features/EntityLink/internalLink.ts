@@ -1,7 +1,9 @@
 import { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
-import { OFFICIAL_SITE, OFFICIAL_URL } from '@northcx/const';
 
 import { getIdFromIdentifier } from '@/utils/identifier';
+
+/** Lets `new URL` parse a root-relative link when the caller knows no origin. */
+const PLACEHOLDER_ORIGIN = 'https://app.invalid';
 
 const ROUTE_ROOTS = new Set([
   'acceptance',
@@ -72,19 +74,15 @@ const getRouteSegments = (pathname: string, workspaceSlugs: ReadonlySet<string>)
 };
 
 const isInternalHost = (url: URL, currentOrigin?: string) => {
-  const officialHosts = new Set([new URL(OFFICIAL_SITE).host, new URL(OFFICIAL_URL).host]);
-  if (!currentOrigin) return officialHosts.has(url.host);
+  if (!currentOrigin) return false;
 
   try {
     const originUrl = new URL(currentOrigin);
     if (originUrl.protocol !== 'http:' && originUrl.protocol !== 'https:') {
-      return officialHosts.has(url.host);
+      return false;
     }
 
-    return (
-      url.host === originUrl.host ||
-      (officialHosts.has(originUrl.host) && officialHosts.has(url.host))
-    );
+    return url.host === originUrl.host;
   } catch {
     return false;
   }
@@ -149,7 +147,7 @@ const parseInternalLinkReference = (
   let url: URL;
 
   try {
-    url = new URL(href, currentOrigin || OFFICIAL_URL);
+    url = new URL(href, currentOrigin || PLACEHOLDER_ORIGIN);
   } catch {
     return null;
   }

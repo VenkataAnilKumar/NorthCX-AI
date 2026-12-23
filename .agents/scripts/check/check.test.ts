@@ -70,7 +70,7 @@ describe('pipelineFor', () => {
   });
 
   it('keeps oxlint from failing when every passed file is ignored', () => {
-    // Vendored skills such as `.agents/skills/lobe-design/scripts/*.mjs` are
+    // Vendored skills such as `.agents/skills/example/scripts/*.mjs` are
     // ignored by oxlint; without this flag it exits 1 with "No files found".
     for (const file of ['a.mjs', 'a.js', 'a.ts']) {
       const oxlint = pipelineFor(lobehubPipelines, file)?.tools.find(([tool]) => tool === 'oxlint');
@@ -169,13 +169,13 @@ describe('findNewComponentTestAdvisories', () => {
     const advisories = await findNewComponentTestAdvisories(
       ['src/New.test.tsx', 'src/Existing.test.tsx', 'src/useFeature.test.ts'],
       async (file) => ({
-        baseRef: 'origin/canary',
+        baseRef: 'origin/main',
         exists: file.includes('Existing'),
       }),
     );
 
     expect(advisories).toEqual([
-      expect.stringContaining('src/New.test.tsx: new .test.tsx file relative to origin/canary'),
+      expect.stringContaining('src/New.test.tsx: new .test.tsx file relative to origin/main'),
     ]);
     expect(advisories[0]).toContain(
       '.agents/skills/testing/SKILL.md (Core Principles: "No new component tests")',
@@ -241,7 +241,7 @@ describe('checkFileSizes', () => {
     checkFileSizes(
       files,
       async (file) => current[file],
-      async (file) => ({ baseRef: 'origin/canary', lines: base[file] }),
+      async (file) => ({ baseRef: 'origin/main', lines: base[file] }),
     );
 
   it('fails new and newly oversized files and only advises on grown legacy files', async () => {

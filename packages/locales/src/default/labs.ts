@@ -29,13 +29,13 @@ export default {
     'Adds a message action that captures a conversation turn — its prior context, input and the answer it produced — as an evaluation test case.',
   'features.evalCapture.title': 'Save a turn as an eval case',
   'features.deviceStreaming.desc':
-    'View and control another of your Macs from here: its desktop, or an iOS Simulator beside the conversation. That Mac needs LobeHub Desktop signed in to the same account.',
+    'View and control another of your Macs from here: its desktop, or an iOS Simulator beside the conversation. That Mac needs NorthCX Desktop signed in to the same account.',
   'features.deviceStreaming.title': 'Remote view',
   'features.deviceTunnel.desc':
     'Give a port on the working device a link, so a dev server running there can be opened from here. The link only works for people who can reach that device.',
   'features.deviceTunnel.title': 'Remote port links',
   'features.imessage.desc':
-    'Connect assistants to iMessage through the local LobeHub Desktop BlueBubbles bridge.',
+    'Connect assistants to iMessage through the local NorthCX Desktop BlueBubbles bridge.',
   'features.imessage.title': 'iMessage channel',
   'features.inAppBrowser.desc':
     'Show the Browser tab in the conversation side panel: an embedded browser that opens search results in place and lets assistants browse visibly.',
@@ -65,7 +65,7 @@ export default {
     'This runs model calls in the background and uses additional quota. Each nightly review covers up to 50 conversations.',
   'features.selfLearning.title': 'Self-evolving',
   'features.topicBugReport.desc':
-    'Adds Report bug to the topic menu. Send the topic’s IDs, your app environment, and optional attachments to the LobeHub support team.',
+    'Adds Report bug to the topic menu. Send the topic’s IDs, your app environment, and optional attachments to the NorthCX support team.',
   'features.topicBugReport.title': 'Report bug',
   'group.desktop': 'Desktop',
   'group.general': 'General',

@@ -59,7 +59,6 @@ import { authRouter } from './auth';
 import { botMessageRouter } from './botMessage';
 import { briefRouter } from './brief';
 import { canvasRouter } from './canvas';
-import { changelogRouter } from './changelog';
 import { chunkRouter } from './chunk';
 import { comfyuiRouter } from './comfyui';
 import { composioRouter } from './composio';
@@ -169,7 +168,6 @@ export const lambdaRouter = router({
   a2ui: a2uiRouter,
   artboard: artboardRouter,
   canvas: canvasRouter,
-  changelog: changelogRouter,
   channel: channelRouter,
   contact: contactRouter,
   brief: briefRouter,

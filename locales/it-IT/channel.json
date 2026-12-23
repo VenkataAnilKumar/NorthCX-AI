@@ -96,7 +96,7 @@
   "environment.checkingDevice": "Verifica dello stato",
   "environment.configurationFailed": "Impossibile caricare le impostazioni di questo agente. Riprova.",
   "environment.configurationLoading": "Caricamento delle impostazioni di questo agente…",
-  "environment.connectorUpgradeRequired": "Il connettore LobeHub di questo dispositivo deve essere aggiornato. Aggiorna LobeHub Desktop o la CLI di LobeHub su quel dispositivo, quindi riconnettiti e riprova.",
+  "environment.connectorUpgradeRequired": "Il connettore NorthCX di questo dispositivo deve essere aggiornato. Aggiorna NorthCX Desktop o la CLI di NorthCX su quel dispositivo, quindi riconnettiti e riprova.",
   "environment.deviceLabel": "Dispositivo per {{name}}",
   "environment.deviceOffline": "Questo dispositivo è offline. Riconnettilo o scegli un altro dispositivo.",
   "environment.deviceUnavailable": "Questo dispositivo non è disponibile nello spazio attuale. Scegli un dispositivo accessibile.",
@@ -389,7 +389,7 @@
   "userCard.toast.requestSent": "Richiesta di contatto inviata",
   "userCard.unavailable.description": "I contatti non sono ancora disponibili per il tuo account.",
   "userCard.unavailable.title": "Contatti non disponibili",
-  "userCard.unnamed": "Utente LobeHub",
+  "userCard.unnamed": "Utente NorthCX",
   "visibilityFailed": "Impossibile modificare chi può vedere il canale. Riprova.",
   "visibilityForbidden": "Solo il proprietario del canale o un amministratore può modificare chi può vederlo."
 }

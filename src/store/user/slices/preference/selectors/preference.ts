@@ -22,9 +22,6 @@ const hideSettingsMoveGuide = (s: UserStore) => s.preference.guide?.moveSettings
 /** Whether the "Pages and Resources are now Docs" notice was acknowledged. */
 const docsMergedNoticeSeen = (s: UserStore) => !!s.preference.guide?.docsMerged;
 
-const NO_SEEN_WHATS_NEW: string[] = [];
-const seenWhatsNew = (s: UserStore): string[] => s.preference.guide?.whatsNew ?? NO_SEEN_WHATS_NEW;
-
 const showUploadFileInKnowledgeBaseTip = (s: UserStore) =>
   s.preference.guide?.uploadFileInKnowledgeBase;
 
@@ -51,7 +48,6 @@ export const preferenceSelectors = {
   hideSyncAlert,
   isPreferenceInit,
   projectTopicGroupMode,
-  seenWhatsNew,
   shouldTriggerFileInKnowledgeBaseTip,
   showUploadFileInKnowledgeBaseTip,
   terminalFontFamily,

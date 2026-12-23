@@ -4,7 +4,7 @@ import type { AcceptanceVisibility } from '@northcx/const/verify';
 import { Check, Share2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { useAcceptanceOrigin } from '@/features/Acceptance/origin';
+import { useAppOrigin } from '@/hooks/useAppOrigin';
 import { verifyService } from '@/services/verify';
 import { useVerifyStore } from '@/store/verify';
 
@@ -58,7 +58,7 @@ const AcceptanceShare = () => {
   const { t } = useTranslation('verify');
   const { acceptanceId } = useAcceptanceScope();
   const { data, mutate } = useAcceptanceBundle(acceptanceId);
-  const appOrigin = useAcceptanceOrigin();
+  const appOrigin = useAppOrigin();
   if (!data || !canReviewAcceptance(data)) return null;
 
   const current = data.acceptance.visibility;

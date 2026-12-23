@@ -2,8 +2,6 @@
 // if you want to use it in the commercial usage
 // please contact us for more information: hello@lobehub.com
 
-export const LOBE_CHAT_CLOUD = 'NorthCX Cloud';
-
 export const BRANDING_NAME: string = 'NorthCX';
 export const BRANDING_LOGO_URL = '/northcx-logo.svg';
 
@@ -13,8 +11,7 @@ export const BRANDING_LOGO_URL = '/northcx-logo.svg';
  * Kept separate from `BRANDING_NAME` because it reads as a persona, not a
  * product: white-label deployments usually want something like
  * `'<Brand> AI'` rather than the bare product name. Drives
- * `DEFAULT_INBOX_TITLE` and the i18n brand post-processor, so overriding this
- * one constant renames the assistant everywhere.
+ * `DEFAULT_INBOX_TITLE`.
  */
 export const BRANDING_INBOX_TITLE = 'NorthCX AI';
 
@@ -31,19 +28,18 @@ export const BRANDING_URL: Record<
   terms: undefined,
 };
 
-export const SOCIAL_URL = {
-  discord: 'https://discord.gg/AYFPHvv2jT',
-  github: 'https://github.com/lobehub',
-  medium: 'https://medium.com/@lobehub',
-  x: 'https://x.com/lobehub',
-  youtube: 'https://www.youtube.com/@lobehub',
-};
-
 export const BRANDING_EMAIL = {
   business: '',
   replyTo: undefined,
   support: '',
 };
+
+/**
+ * npm package of the product's own command-line tool, `lh`. NorthCX has not released one, so
+ * this is empty: nothing is downloaded, no credentials are signed for it, and agents are not
+ * told about it. Name a package here only once it is published under an npm scope you own.
+ */
+export const BRANDING_CLI_PACKAGE: string = '';
 
 export const BRANDING_PROVIDER = 'lobehub';
 

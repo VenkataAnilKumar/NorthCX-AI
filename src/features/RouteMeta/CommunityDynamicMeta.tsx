@@ -69,7 +69,7 @@ export const ModelDynamicMeta = ({ onResolve, params }: DynamicRouteMetaProps) =
 
 export const ProviderDynamicMeta = ({ onResolve, params }: DynamicRouteMetaProps) => {
   const useFetchDetail = useDiscoverStore((s) => s.useFetchProviderDetail);
-  const { queryKey } = useFetchDetail({ identifier: decodeSlug(params.slug), withReadme: true });
+  const { queryKey } = useFetchDetail({ identifier: decodeSlug(params.slug) });
   const title = useDiscoverStore((s) => providerSelectors.providerDetail(queryKey)(s)?.name);
 
   usePublishDynamicRouteMeta({ title: title || undefined }, onResolve);

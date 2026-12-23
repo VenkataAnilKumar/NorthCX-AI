@@ -30,7 +30,6 @@ export type IFeatureFlagsState = {
    * hidden and the Channel APIs answer FORBIDDEN.
    */
   enableChannels: boolean | undefined;
-  enableCheckUpdates: boolean | undefined;
   /**
    * Dashboards and the `builtin-dashboard` agent tool (`dashboard`). Off by
    * default: the pages, Portal view, in-chat previews and the tool are hidden
@@ -129,8 +128,6 @@ export type IFeatureFlagsState = {
   isAgentEditable: boolean | undefined;
   showAiImage: boolean | undefined;
   showApiKeyManage: boolean | undefined;
-  showChangelog: boolean | undefined;
-  showCloudPromotion: boolean | undefined;
   showMarket: boolean | undefined;
   showOpenAIApiKey: boolean | undefined;
   showOpenAIProxyUrl: boolean | undefined;

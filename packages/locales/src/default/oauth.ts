@@ -96,7 +96,7 @@ export default {
   'consent.scope.oauth_app-write':
     'Create, edit and delete your OAuth apps and rotate their secrets',
   'consent.scope.offline_access': 'Allow the client to access your data',
-  'consent.scope.openid': 'Authenticate using your LobeHub account',
+  'consent.scope.openid': 'Authenticate using your NorthCX account',
   'consent.scope.profile': 'Access your basic profile information (name, avatar, etc.)',
   'consent.scope.run-read': 'View your assistant runs, their status and live output',
   'consent.scope.run-write':
@@ -118,7 +118,7 @@ export default {
   'consent.thirdParty.footnote':
     '{{clientName}} is built by {{developerName}}, not operated by {{productName}}. Once authorized, it can act on your behalf and use your account credits.',
   'consent.thirdParty.notice':
-    'This application is created by a third-party developer and is not operated by LobeHub. Once authorized, it can act on your behalf and use your account quota.',
+    'This application is created by a third-party developer and is not operated by NorthCX. Once authorized, it can act on your behalf and use your account quota.',
   'consent.thirdParty.privacyPolicy': 'Privacy Policy',
   'consent.thirdParty.unknownDeveloper': 'a third-party developer',
   'consent.title': 'Authorize {{clientName}}',

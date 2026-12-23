@@ -1,5 +1,4 @@
 import { toast } from '@lobehub/ui';
-import { LOBE_CHAT_CLOUD } from '@northcx/business-const';
 import { t } from 'i18next';
 
 import { handleFileUploadError } from '@/business/client/handleFileUploadError';
@@ -227,7 +226,6 @@ export class FileUploadActionImpl {
             onStatusUpdate?.({ id: statusId, type: 'removeFile' });
             toast.info({
               description: t('upload.fileOnlySupportInServerMode', {
-                cloud: LOBE_CHAT_CLOUD,
                 ext: normalizedFile.name.split('.').pop(),
                 ns: 'error',
               }),

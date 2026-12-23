@@ -96,7 +96,7 @@
   "environment.checkingDevice": "در حال بررسی وضعیت",
   "environment.configurationFailed": "تنظیمات این عامل بارگذاری نشد. دوباره تلاش کنید.",
   "environment.configurationLoading": "در حال بارگذاری تنظیمات این عامل…",
-  "environment.connectorUpgradeRequired": "کانکتور LobeHub این دستگاه نیاز به به‌روزرسانی دارد. LobeHub Desktop یا LobeHub CLI را روی آن دستگاه به‌روزرسانی کنید، سپس دوباره متصل شوید و تلاش کنید.",
+  "environment.connectorUpgradeRequired": "کانکتور NorthCX این دستگاه نیاز به به‌روزرسانی دارد. NorthCX Desktop یا NorthCX CLI را روی آن دستگاه به‌روزرسانی کنید، سپس دوباره متصل شوید و تلاش کنید.",
   "environment.deviceLabel": "دستگاه برای {{name}}",
   "environment.deviceOffline": "این دستگاه آفلاین است. آن را دوباره متصل کنید یا دستگاه دیگری انتخاب کنید.",
   "environment.deviceUnavailable": "این دستگاه در فضای فعلی در دسترس نیست. یک دستگاه قابل دسترسی انتخاب کنید.",
@@ -389,7 +389,7 @@
   "userCard.toast.requestSent": "درخواست مخاطب ارسال شد",
   "userCard.unavailable.description": "مخاطبان هنوز برای حساب شما در دسترس نیستند.",
   "userCard.unavailable.title": "مخاطبان در دسترس نیستند",
-  "userCard.unnamed": "کاربر LobeHub",
+  "userCard.unnamed": "کاربر NorthCX",
   "visibilityFailed": "تغییر اینکه چه کسی می‌تواند کانال را ببیند ممکن نشد. دوباره تلاش کنید.",
   "visibilityForbidden": "فقط مالک کانال یا مدیر می‌تواند تغییر دهد چه کسی می‌تواند آن را ببیند."
 }

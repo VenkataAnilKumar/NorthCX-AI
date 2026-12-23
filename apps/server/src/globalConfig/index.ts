@@ -1,4 +1,4 @@
-import { ENABLE_BUSINESS_FEATURES } from '@northcx/business-const';
+import { BRANDING_CLI_PACKAGE, ENABLE_BUSINESS_FEATURES } from '@northcx/business-const';
 import { parseToolNameMaxLength } from '@northcx/const/plugin';
 import { ModelProvider } from 'model-bank';
 
@@ -196,7 +196,8 @@ export const getServerGlobalConfig = async () => {
     defaultAgent: {
       config: parseAgentConfig(DEFAULT_AGENT_CONFIG),
     },
-    deviceGatewayConfigured: !!gatewayEnv.DEVICE_GATEWAY_URL,
+    // A machine connects through the command-line tool, so the gateway is no use without one.
+    deviceGatewayConfigured: !!gatewayEnv.DEVICE_GATEWAY_URL && !!BRANDING_CLI_PACKAGE,
     // Never fall back to the server-internal DEVICE_GATEWAY_URL.
     ...(gatewayEnv.DEVICE_GATEWAY_PUBLIC_URL
       ? { deviceGatewayUrl: gatewayEnv.DEVICE_GATEWAY_PUBLIC_URL }

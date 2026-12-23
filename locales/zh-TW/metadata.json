@@ -1,6 +1,4 @@
 {
-  "changelog.description": "持續追蹤 {{appName}} 的新功能和改進",
-  "changelog.title": "更新日誌",
   "chat.description": "{{appName}} 是一個結合工作與生活的空間，讓你能夠尋找、建立並與隨你一同成長的智能代理團隊合作。",
   "chat.title": "{{appName}} · 與你一同成長的智能代理團隊",
   "discover.assistants.description": "內容、問答、圖像、影片、語音、工作流程——瀏覽並從市場新增代理。",

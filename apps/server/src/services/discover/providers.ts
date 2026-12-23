@@ -6,16 +6,11 @@ import {
   type ProviderListResponse,
   type ProviderQueryParams,
 } from '@northcx/types';
-import { CacheTag, ProviderSorts } from '@northcx/types';
+import { ProviderSorts } from '@northcx/types';
 import dayjs from 'dayjs';
-import { cloneDeep, merge, uniq, uniqBy } from 'es-toolkit/compat';
-import matter from 'gray-matter';
+import { merge, uniq, uniqBy } from 'es-toolkit/compat';
 import { isAiModelVisible } from 'model-bank';
 import { getDefaultModelProviderList } from 'model-bank/modelProviders';
-import urlJoin from 'url-join';
-
-import { normalizeLocale } from '@/locales/resources';
-import { safeMatterOptions } from '@/server/utils/safeMatterOptions';
 
 import type { DiscoverService } from './index';
 import { loadBuiltinModels, log } from './utils';
@@ -35,7 +30,7 @@ export const listProviderItems = async (): Promise<DiscoverProviderItem[]> => {
       modelCount: models.length,
       models,
     };
-    return merge(cloneDeep(DEFAULT_DISCOVER_PROVIDER_ITEM), provider);
+    return merge(structuredClone(DEFAULT_DISCOVER_PROVIDER_ITEM), provider);
   });
   log('_getProviderList: returning %d providers', result.length);
   return result;
@@ -46,11 +41,10 @@ export const getProviderDetail = async (
   params: {
     identifier: string;
     locale?: string;
-    withReadme?: boolean;
   },
 ): Promise<DiscoverProviderDetail | undefined> => {
   log('getProviderDetail: params=%O', params);
-  const { identifier, locale, withReadme } = params;
+  const { identifier } = params;
   const builtinModels = await loadBuiltinModels();
   const all = await listProviderItems();
   const provider = all.find((item) => item.identifier === identifier);
@@ -64,39 +58,12 @@ export const getProviderDetail = async (
     pageSize: 7,
   });
 
-  let readme;
-
-  if (withReadme) {
-    log('getProviderDetail: fetching readme for provider=%s', identifier);
-    try {
-      const normalizedLocale = normalizeLocale(locale);
-      const readmeUrl = urlJoin(
-        'https://raw.githubusercontent.com/lobehub/lobehub/refs/heads/main/docs/usage/providers',
-        normalizedLocale === 'zh-CN' ? `${identifier}.zh-CN.mdx` : `${identifier}.mdx`,
-      );
-      log('getProviderDetail: readme URL=%s', readmeUrl);
-      const res = await fetch(readmeUrl, {
-        next: {
-          tags: [CacheTag.Discover, CacheTag.Providers],
-        },
-      });
-
-      const data = await res.text();
-      const { content } = matter(data, safeMatterOptions);
-      readme = content.trimEnd();
-      log('getProviderDetail: readme loaded successfully, length=%d', readme.length);
-    } catch (error) {
-      log('getProviderDetail: failed to load readme for provider=%s, error: %O', identifier, error);
-    }
-  }
-
   const result = {
     ...provider,
     models: uniqBy(
       builtinModels.filter((m) => m.providerId === provider.id && isAiModelVisible(m)),
       (item) => item.id,
     ),
-    readme,
     related: list.items.filter((item) => item.identifier !== provider.identifier).slice(0, 6),
   };
   log(

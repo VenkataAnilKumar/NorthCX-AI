@@ -3,10 +3,9 @@
 import { Button, Result, Text } from '@lobehub/ui';
 import { CircleAlertIcon, FolderOpenIcon, Hourglass } from 'lucide-react';
 import { memo } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 import StatusIcon from '@/components/StatusIcon';
-import SupportContactLink from '@/components/SupportContactLink';
 import { ICON_DISPLAY_SIZE } from '@/const/iconSize';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 
@@ -44,13 +43,7 @@ const StatusPage = memo<StatusPageProps>(({ status }) => {
           }
           subTitle={
             <Text fontSize={16} type={'secondary'}>
-              <Trans
-                i18nKey="assistants.status.unpublished.subtitle"
-                ns="discover"
-                components={{
-                  email: <SupportContactLink />,
-                }}
-              />
+              {t('assistants.status.unpublished.subtitle')}
             </Text>
           }
           title={
@@ -98,15 +91,7 @@ const StatusPage = memo<StatusPageProps>(({ status }) => {
               <li>{t(`assistants.status.${statusKey}.reasons.owner`)}</li>
               <li>{t(`assistants.status.${statusKey}.reasons.official`)}</li>
             </ul>
-            <p>
-              <Trans
-                i18nKey="assistants.status.support"
-                ns="discover"
-                components={{
-                  email: <SupportContactLink />,
-                }}
-              />
-            </p>
+            <p>{t('assistants.status.support')}</p>
           </div>
         }
       />

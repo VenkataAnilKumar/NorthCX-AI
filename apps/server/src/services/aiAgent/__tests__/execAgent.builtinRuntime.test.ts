@@ -2,7 +2,7 @@ import { GeneralChatAgent, GraphAgent } from '@northcx/agent-runtime';
 import { getAgentRuntimeConfig } from '@northcx/builtin-agents';
 import { PageAgentIdentifier } from '@northcx/builtin-tool-page-agent';
 import { SELF_FEEDBACK_INTENT_IDENTIFIER } from '@northcx/builtin-tool-self-iteration';
-import { promptAssistantName } from '@northcx/const';
+import { DEFAULT_INBOX_TITLE } from '@northcx/const';
 import { RequestTrigger } from '@northcx/types';
 import type * as ModelBankModule from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -464,7 +464,7 @@ describe('AiAgentService.execAgent - builtin agent runtime config', () => {
     const callArgs = mockCreateOperation.mock.calls[0][0];
     // Derived, not a literal: the assistant's name comes from the branding slot,
     // so a hardcoded 'Lobe' here only passes on the upstream default.
-    expect(callArgs.agentConfig.systemRole).toContain(`You are ${promptAssistantName('Lobe')}`);
+    expect(callArgs.agentConfig.systemRole).toContain(`You are ${DEFAULT_INBOX_TITLE}`);
     // Model identity and date are injected by context providers rather than
     // template placeholders; compare against the inbox runtime config directly.
     expect(callArgs.agentConfig.systemRole).toBe(

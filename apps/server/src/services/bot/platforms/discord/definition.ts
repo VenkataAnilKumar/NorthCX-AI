@@ -1,5 +1,3 @@
-import { channelDocUrl } from '@northcx/const';
-
 import type { PlatformDefinition } from '../types';
 import { DiscordClientFactory } from './client';
 import { DEFAULT_DISCORD_CONNECTION_MODE } from './const';
@@ -12,7 +10,6 @@ export const discord: PlatformDefinition = {
   description: 'Connect a Discord bot',
   documentation: {
     portalUrl: 'https://discord.com/developers/applications',
-    setupGuideUrl: channelDocUrl('discord'),
   },
   schema,
   clientFactory: new DiscordClientFactory(),

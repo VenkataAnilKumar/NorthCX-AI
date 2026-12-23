@@ -9,7 +9,7 @@ export const params = {
   baseURL: 'https://api.together.xyz/v1',
   constructorOptions: {
     defaultHeaders: {
-      'HTTP-Referer': 'https://chat-preview.lobehub.com',
+      'HTTP-Referer': 'https://github.com/VenkataAnilKumar/NorthCX',
       'X-Title': 'Lobe Chat',
     },
   },

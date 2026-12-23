@@ -244,18 +244,6 @@ export default {
   'menu.allPages': 'All pages',
   'networkError':
     'Failed to retrieve knowledge bases. Please check your network connection and try again.',
-  'notSupportGuide.desc':
-    'The current deployment mode does not support file management. Switch to <1>server database deployment mode</1>, or use <3>LobeHub Cloud</3>.',
-  'notSupportGuide.features.allKind.desc':
-    'Supports mainstream file types, including common page formats like Word, PPT, Excel, PDF, TXT, as well as popular code files like JS and Python.',
-  'notSupportGuide.features.allKind.title': 'Multiple file type parsing',
-  'notSupportGuide.features.embeddings.desc':
-    'Utilizes high-performance vector models to vectorize text chunks, enabling semantic search of file content.',
-  'notSupportGuide.features.embeddings.title': 'Vector semantics',
-  'notSupportGuide.features.libraries.desc':
-    'Create knowledge bases and add files to build your own knowledge base.',
-  'notSupportGuide.features.libraries.title': 'Knowledge base',
-  'notSupportGuide.title': 'The current deployment mode does not support file management',
   'imageViewer.ai.brushSize': 'Brush size',
   'imageViewer.ai.cancelled': 'Edit cancelled. The original image is unchanged.',
   'imageViewer.ai.erase.empty': 'Paint over an area first',
@@ -453,7 +441,7 @@ export default {
   'pageEditor.comments.title': 'Comments',
   'pageEditor.comments.toggle': 'Comments',
   'pageEditor.comments.updateFailed': 'Failed to update comment. Try again.',
-  'pageEditor.copilot.toggle': 'Ask Lobe AI',
+  'pageEditor.copilot.toggle': 'Ask NorthCX AI',
   'pageEditor.likes.failed': 'Failed to update your like. Try again.',
   'pageEditor.likes.like': 'Find this page helpful? Give it a like',
   'pageEditor.likes.liked': 'Liked',

@@ -99,7 +99,7 @@ A visual block that both reads and writes is a read atom + a write atom, joined 
 Two seam types — do not mix them:
 
 - **Domain slot** — same feature, optional capability (`editSlot`, `toolbar`). The host imports the write atom and passes it in.
-- **Host seam** — only some runtimes can resolve it (chat store, topic drawer, Electron). Context default is `null`. The micro-app / share page never imports the provider value. See `split-micro-app` for the runtime cut.
+- **Host seam** — only some runtimes can resolve it (chat store, topic drawer, Electron). Context default is `null`. The micro-app / share page never imports the provider value.
 
 ## Ownership
 
@@ -185,7 +185,6 @@ Read `AcceptanceGoal` (read + `editSlot`) and `AcceptanceGoalEdit` (write) for t
 ## Related skills
 
 - **`react`**: single-surface boundaries, styling, memoization.
-- **`split-micro-app`**: worker / SSR / gateway / stubs. This skill is how the shared UI is cut afterwards.
 - **`spa-routes`**: route files stay thin assemblers.
 - **`data-fetching-architecture`**: how the isolated hook fetches, not where a host may import it from.
 - **`zustand`**: narrow selectors inside an atom; do not put the whole store on scope context.

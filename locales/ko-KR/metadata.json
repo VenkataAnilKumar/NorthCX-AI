@@ -1,6 +1,4 @@
 {
-  "changelog.description": "{{appName}}의 새로운 기능과 개선 사항을 지속적으로 추적하세요",
-  "changelog.title": "업데이트 로그",
   "chat.description": "{{appName}}는 함께 성장하는 에이전트 팀을 찾고, 구축하고, 협업할 수 있는 워크 앤 라이프스타일 공간입니다.",
   "chat.title": "{{appName}} · 함께 성장하는 에이전트 팀",
   "discover.assistants.description": "콘텐츠, Q&A, 이미지, 영상, 음성, 워크플로우까지—마켓플레이스에서 에이전트를 찾아 추가해 보세요.",

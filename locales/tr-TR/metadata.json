@@ -1,6 +1,4 @@
 {
-  "changelog.description": "{{appName}} uygulamasındaki yeni özellikler ve iyileştirmelerden haberdar olun",
-  "changelog.title": "Sürüm Notları",
   "chat.description": "{{appName}}, sizinle birlikte büyüyen ajan ekiplerini bulabileceğiniz, oluşturabileceğiniz ve iş birliği yapabileceğiniz bir iş ve yaşam alanıdır.",
   "chat.title": "{{appName}} · Sizinle birlikte büyüyen ajan ekipleri",
   "discover.assistants.description": "İçerik, soru-cevap, görseller, video, ses, iş akışları—Pazar Yeri'nden Ajanlara göz atın ve ekleyin.",
