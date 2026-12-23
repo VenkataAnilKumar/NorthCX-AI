@@ -16650,8 +16650,8 @@ components:
             - type: "null"
         coordinatorAgentId:
           type: string
-          description: The project's main agent; NorthCXAI when the project has none of its
-            own.
+          description: The project's main agent; NorthCXAI when the project has none of
+            its own.
         createdAt:
           type: string
           format: date-time
