@@ -34,7 +34,7 @@ export const pushTokens = pgTable(
     platform: text('platform').notNull(),
 
     /** The app the token belongs to; a push for one app never reaches the other. */
-    app: text('app').$type<PushApp>().default('lobehub').notNull(),
+    app: text('app').$type<PushApp>().default('northcx').notNull(),
 
     /** APNs environment of native pushes: ActivityKit, and every push to Lobot. */
     apnsEnvironment: text('apns_environment').$type<ApnsEnvironment>(),

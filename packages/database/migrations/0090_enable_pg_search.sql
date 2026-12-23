@@ -1,6 +1,6 @@
 -- Custom SQL migration file, put your code below! --
 -- pg_search is optional: plain PostgreSQL services (Aiven, RDS, Neon projects without the
--- extension) run LobeHub with FTS_SEARCH_PROVIDER=pg_like or elasticsearch, so a missing
+-- extension) run the app with FTS_SEARCH_PROVIDER=pg_like or elasticsearch, so a missing
 -- extension must not block the remaining migrations. Some providers (e.g. Neon) still list
 -- pg_search in pg_available_extensions while refusing CREATE EXTENSION with
 -- insufficient_privilege ("extension is deprecated and no longer allowed"), so a refused
