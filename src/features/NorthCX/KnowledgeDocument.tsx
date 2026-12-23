@@ -94,14 +94,13 @@ export const KnowledgeDocument = memo<KnowledgeDocumentProps>(
 );
 
 interface KnowledgePanelProps extends DocumentProps {
-  editing: boolean;
   onDeleted: () => void;
   onEdit: () => void;
   source?: NorthCXKnowledgeSource;
 }
 
 export const KnowledgePanel = memo<KnowledgePanelProps>(
-  ({ editing, externalId, onChanged, onDeleted, onEdit, source, sourceId }) => {
+  ({ externalId, onChanged, onDeleted, onEdit, source, sourceId }) => {
     // The document beside this panel shows the loading and error states.
     const { data, mutate } = useDocument(sourceId, externalId);
     const canEdit = useCan('knowledge:write');
@@ -184,7 +183,7 @@ export const KnowledgePanel = memo<KnowledgePanelProps>(
             />
           )}
         </Facts>
-        {canEdit && !editing && (
+        {canEdit && (
           <Flexbox gap={8}>
             <Button block type={'primary'} onClick={onEdit}>
               Edit

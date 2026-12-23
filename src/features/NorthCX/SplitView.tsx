@@ -24,6 +24,7 @@ const styles = stylex.create({
     display: 'grid',
     gridTemplateColumns: { default: 'minmax(0, 1fr) 320px', [NARROW]: 'minmax(0, 1fr)' },
     gridTemplateRows: { default: 'minmax(0, 1fr)', [NARROW]: 'auto' },
+    alignContent: { default: null, [NARROW]: 'start' },
     minHeight: 0,
     overflowY: { default: 'hidden', [NARROW]: 'auto' },
   },

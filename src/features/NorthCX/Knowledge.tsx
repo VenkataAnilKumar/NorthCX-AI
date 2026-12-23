@@ -146,9 +146,10 @@ const KnowledgeView = memo(() => {
         </>
       }
       panel={
-        selected && (
+        // The editor takes the whole width: on a phone the facts would push it out of sight.
+        selected &&
+        editing !== itemKey && (
           <KnowledgePanel
-            editing={editing === itemKey}
             externalId={selected.externalId}
             source={sources.data.find(({ id }) => id === selected.sourceId)}
             sourceId={selected.sourceId}
