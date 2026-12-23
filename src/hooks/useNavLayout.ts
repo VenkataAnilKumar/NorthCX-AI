@@ -1,5 +1,6 @@
 import {
   BookOpenIcon,
+  ChartColumnIcon,
   ClipboardCheckIcon,
   ContactIcon,
   FlaskConicalIcon,
@@ -127,6 +128,13 @@ export const useNavLayout = (): NavLayout => {
           key: SidebarTabKey.Quality,
           title: 'Quality',
           url: '/quality',
+        },
+        {
+          group: 'Improve',
+          icon: ChartColumnIcon,
+          key: SidebarTabKey.Analytics,
+          title: 'Analytics',
+          url: '/analytics',
         },
         {
           // Keyed `project` to match the sidebar layout id; the page is `/projects`.

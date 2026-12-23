@@ -131,6 +131,7 @@ const LoadedAgent = memo<LoadedAgentProps>(
         itemKey={`${number} ${form}`}
         listLabel={'Versions'}
         panelLabel={form ? 'Try it' : 'About this version'}
+        panelLast={form}
         title={form ? `Change the ${agentName(id)}` : versionName(number)}
         list={
           <Rows>

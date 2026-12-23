@@ -13,6 +13,7 @@ import { type TopicGroupMode } from '@/types/topic';
 import { AsyncLocalStorage } from '@/utils/localStorage';
 
 export enum SidebarTabKey {
+  Analytics = 'analytics',
   Chat = 'chat',
   Community = 'community',
   Conversations = 'conversations',

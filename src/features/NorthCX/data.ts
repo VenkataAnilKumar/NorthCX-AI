@@ -62,6 +62,13 @@ export const useQualityResults = (days: number) =>
     keepPreviousData: true,
   });
 
+export const useAnalytics = (days: number, agentId?: string) =>
+  useClientDataSWR(
+    ['northcx', 'analytics', days, agentId],
+    () => northcxService.analytics(days, agentId),
+    { keepPreviousData: true },
+  );
+
 export const useScorecard = () =>
   useClientDataSWR(['northcx', 'scorecard'], northcxService.scorecard);
 

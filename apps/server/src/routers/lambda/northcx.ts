@@ -413,6 +413,10 @@ export const northcxRouter = router({
     .input(z.object({ sessionId: id }))
     .mutation(({ ctx, input }) => call(() => ctx.northcx.opinion(input.sessionId))),
 
+  analytics: connectedProcedure
+    .input(z.object({ agentId: id.optional(), days: z.number().int().min(1).max(90) }))
+    .query(({ ctx, input }) => call(() => ctx.northcx.analytics(input.days, input.agentId))),
+
   overview: connectedProcedure.query(({ ctx }) => call(ctx.northcx.overview)),
 
   qualityResults: connectedProcedure

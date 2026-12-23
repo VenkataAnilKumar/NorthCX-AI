@@ -67,6 +67,13 @@ const styles = stylex.create({
     borderBlockEndColor: cssVar.colorBorderSecondary,
     padding: '20px',
   },
+  panelLast: {
+    order: 1,
+    borderBlockStartWidth: { default: 0, [NARROW]: '1px' },
+    borderBlockStartStyle: 'solid',
+    borderBlockStartColor: cssVar.colorBorderSecondary,
+    borderBlockEndWidth: 0,
+  },
   queue: {
     display: 'flex',
     flexDirection: 'column',
@@ -189,6 +196,8 @@ interface SplitViewProps {
   /** Without one, the item takes the whole width. */
   panel?: ReactNode;
   panelLabel: string;
+  /** On a narrow screen, puts the panel under the item instead of above it. */
+  panelLast?: boolean;
   title: string;
   /** Sits above the list and does not scroll with it. */
   tools: ReactNode;
@@ -203,6 +212,7 @@ export const SplitView = ({
   listLabel,
   onBack,
   panel,
+  panelLast,
   panelLabel,
   title,
   tools,
@@ -234,7 +244,10 @@ export const SplitView = ({
             {children}
           </section>
           {panel && (
-            <aside aria-label={panelLabel} {...stylex.props(styles.panel)}>
+            <aside
+              aria-label={panelLabel}
+              {...stylex.props(styles.panel, panelLast && styles.panelLast)}
+            >
               {panel}
             </aside>
           )}

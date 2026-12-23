@@ -193,8 +193,40 @@ export interface NorthCXOverview {
   approvalRate: NorthCXRate;
   containmentRate: NorthCXRate;
   conversations: number;
+  /** Absent unless the server knows what its AI model costs. */
+  estimatedCost?: { amount: number };
+  guardrails: Record<string, number>;
+  handoffs: { byTrigger: Record<string, number>; total: number };
+  /** Seconds. The slowest 1 in 20 took `p95` or longer. */
+  latencySeconds: { p50: number | null; p95: number | null };
   period: { from: number; to: number };
-  toolErrorRate: NorthCXRate;
+  /** Counts a customer who came back against the agent, where the customer is known. */
+  resolutionFirm: NorthCXRate & { windowDays: number };
+  satisfaction: { average: number | null; responses: number };
+  tokens: { modelCalls: number; total: number };
+  tools: { errors: Record<string, number>; used: Record<string, number> };
+  /** There were too many conversations to count them all. */
+  truncated: boolean;
+}
+
+export interface NorthCXDay {
+  conversations: number;
+  errors: number;
+  /** Midnight UTC, in seconds since 1970. */
+  start: number;
+  turns: number;
+}
+
+export interface NorthCXAnalytics {
+  days: NorthCXDay[];
+  /** What customers asked for in vain. Personal data in it is masked. */
+  gaps: {
+    messagesBeforeHandoff: { count: number; message: string }[];
+    unansweredSearches: { count: number; query: string }[];
+  };
+  /** The period of the same length just before. */
+  previous: NorthCXOverview;
+  summary: NorthCXOverview;
 }
 
 export interface NorthCXStatus {

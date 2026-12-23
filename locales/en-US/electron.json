@@ -23,6 +23,7 @@
   "gateway.workspaceStatusUnavailable": "Workspace device status is temporarily unavailable",
   "navigation.agentShare": "Share",
   "navigation.agents": "Assistants",
+  "navigation.analytics": "Analytics",
   "navigation.appMenu": "App menu",
   "navigation.automations": "Automations",
   "navigation.channels": "IM bots",

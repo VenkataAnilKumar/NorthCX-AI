@@ -1,5 +1,6 @@
 import {
   BookOpenIcon,
+  ChartColumnIcon,
   ClipboardCheckIcon,
   ContactIcon,
   FlaskConicalIcon,
@@ -92,6 +93,18 @@ export const northcxRoutes: RouteObject[] = [
       }),
     },
     path: 'quality',
+  },
+  {
+    element: dynamicElement(() => import('@/routes/(main)/analytics'), 'NorthCX > Analytics'),
+    errorElement: <ErrorBoundary />,
+    handle: {
+      meta: routeMeta({
+        icon: ChartColumnIcon,
+        Skeleton: createSurfaceSkeleton('list'),
+        titleKey: 'navigation.analytics',
+      }),
+    },
+    path: 'analytics',
   },
   {
     element: dynamicElement(() => import('@/routes/(main)/simulations'), 'NorthCX > Simulations'),

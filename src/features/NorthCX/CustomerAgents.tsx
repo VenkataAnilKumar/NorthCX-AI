@@ -5,7 +5,7 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { HeadsetIcon } from 'lucide-react';
 import { memo } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router';
 
 import Loading from '@/components/Loading/BrandTextLoading';
 import NavHeader from '@/features/NavHeader';
@@ -15,6 +15,7 @@ import { AgentPage } from './AgentPage';
 import { AgentSetup } from './AgentSetup';
 import ConnectGate, { AccessButton } from './ConnectGate';
 import { useCan, useCustomerAgents, useOverview, useQueue } from './data';
+import { Figure, Figures } from './Figure';
 import { agentName, formatRate } from './format';
 import LoadError from './LoadError';
 
@@ -26,14 +27,6 @@ const styles = stylex.create({
     borderRadius: '16px',
     padding: '20px',
     backgroundColor: cssVar.colorBgContainer,
-  },
-  figure: { margin: 0, fontSize: '34px', fontWeight: 700, lineHeight: 1.1 },
-  figureName: { margin: 0, fontSize: '14px', color: cssVar.colorTextSecondary },
-  figures: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
-    gap: '24px',
-    margin: 0,
   },
   page: {
     display: 'flex',
@@ -56,34 +49,9 @@ const styles = stylex.create({
     whiteSpace: 'pre-line',
   },
   title: { margin: 0, fontSize: '16px', fontWeight: 700 },
-  waiting: { color: 'var(--ncx-person)' },
 });
 
-interface FigureProps {
-  /** The counts behind a percentage. */
-  detail?: string;
-  link?: string;
-  name: string;
-  value: number | string;
-}
-
-const Figure = ({ detail, link, name, value }: FigureProps) => (
-  <Flexbox gap={4}>
-    <dt {...stylex.props(styles.figureName)}>{name}</dt>
-    <dd {...stylex.props(styles.figure, !!link && styles.waiting)}>
-      {link ? (
-        <Link style={{ color: 'inherit' }} to={link}>
-          {value}
-        </Link>
-      ) : (
-        value
-      )}
-    </dd>
-    {detail && <dd {...stylex.props(styles.figureName)}>{detail}</dd>}
-  </Flexbox>
-);
-
-const Figures = memo(() => {
+const Overview = memo(() => {
   const { data, error, mutate } = useOverview();
   const queue = useQueue();
   if (error && !data) return <LoadError error={error} onRetry={() => mutate()} />;
@@ -93,7 +61,7 @@ const Figures = memo(() => {
 
   return (
     <section>
-      <dl {...stylex.props(styles.figures)}>
+      <Figures>
         {waiting !== undefined && (
           <Figure
             link={waiting ? '/inbox' : undefined}
@@ -112,7 +80,7 @@ const Figures = memo(() => {
           name={'Waited for approval'}
           value={formatRate(data.approvalRate)}
         />
-      </dl>
+      </Figures>
     </section>
   );
 });
@@ -147,7 +115,7 @@ const AgentsView = memo(() => {
   return (
     <div {...stylex.props(styles.scroll)}>
       <div {...stylex.props(styles.page)}>
-        <Figures />
+        <Overview />
         {data.length === 0 && (
           <Empty
             description={'Agents you publish in NorthCX appear here.'}
