@@ -1,4 +1,4 @@
-import { HeadsetIcon, InboxIcon, MessagesSquareIcon } from 'lucide-react';
+import { BookOpenIcon, HeadsetIcon, InboxIcon, MessagesSquareIcon } from 'lucide-react';
 import type { RouteObject } from 'react-router';
 
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
@@ -48,5 +48,17 @@ export const northcxRoutes: RouteObject[] = [
       }),
     },
     path: 'customer-agents',
+  },
+  {
+    element: dynamicElement(() => import('@/routes/(main)/knowledge'), 'NorthCX > Knowledge'),
+    errorElement: <ErrorBoundary />,
+    handle: {
+      meta: routeMeta({
+        icon: BookOpenIcon,
+        Skeleton: createSurfaceSkeleton('list'),
+        titleKey: 'navigation.customerKnowledge',
+      }),
+    },
+    path: 'knowledge',
   },
 ];

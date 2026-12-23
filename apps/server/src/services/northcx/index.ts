@@ -4,15 +4,27 @@ import type {
   NorthCXConversation,
   NorthCXConversationFilter,
   NorthCXConversationSummary,
+  NorthCXCrawl,
+  NorthCXCrawlSchedule,
   NorthCXDecision,
   NorthCXHandoff,
+  NorthCXKnowledgeDocument,
+  NorthCXKnowledgeDocumentText,
+  NorthCXKnowledgeSource,
   NorthCXOverview,
+  NorthCXPassage,
+  NorthCXSaveStatus,
+  NorthCXSearchIndex,
+  NorthCXWebsites,
+  NorthCXWebsiteSettings,
 } from '@lobechat/types';
 import { safeParseJSON } from '@lobechat/utils';
 
 const TIMEOUT_MS = 30_000;
 /** Deciding also runs the action and the agent's next turn before NorthCX answers. */
 const DECISION_TIMEOUT_MS = 120_000;
+/** NorthCX gives itself 25 seconds to read a PDF, after the upload. */
+const IMPORT_TIMEOUT_MS = 60_000;
 
 export class NorthCXError extends Error {
   constructor(
@@ -27,6 +39,11 @@ export class NorthCXError extends Error {
 
 /** The most conversations NorthCX returns for one search. */
 const MAX_CONVERSATIONS = 200;
+/** The most documents NorthCX lists at once. */
+const MAX_DOCUMENTS = 1000;
+
+const documentPath = (sourceId: string, externalId: string) =>
+  `/v1/knowledge/sources/${encodeURIComponent(sourceId)}/documents/${encodeURIComponent(externalId)}`;
 
 /** Address the MCP connector of this NorthCX server has. */
 export const northcxMcpUrl = (baseUrl: string) => new URL('/v1/mcp', baseUrl).toString();
@@ -58,10 +75,16 @@ export class NorthCXService {
     let text: string;
     try {
       response = await fetch(url, {
-        body: body === undefined ? undefined : JSON.stringify(body),
+        body:
+          body === undefined || body instanceof Uint8Array
+            ? (body as Uint8Array<ArrayBuffer> | undefined)
+            : JSON.stringify(body),
         headers: {
           Authorization: `Bearer ${this.key}`,
-          ...(body !== undefined && { 'Content-Type': 'application/json' }),
+          ...(body !== undefined && {
+            'Content-Type':
+              body instanceof Uint8Array ? 'application/octet-stream' : 'application/json',
+          }),
         },
         method,
         redirect: 'error',
@@ -163,4 +186,97 @@ export class NorthCXService {
       note,
       returnToAgent,
     });
+
+  knowledgeSources = async () =>
+    (await this.request<{ sources: NorthCXKnowledgeSource[] }>('/v1/knowledge/sources')).sources;
+
+  createKnowledgeSource = (source: { id: string; name: string; staleAfterDays?: number }) =>
+    this.request<{ id: string }>('/v1/knowledge/sources', source);
+
+  deleteKnowledgeSource = (id: string) =>
+    this.request<{ documents: number }>(
+      `/v1/knowledge/sources/${encodeURIComponent(id)}`,
+      undefined,
+      { method: 'DELETE' },
+    );
+
+  documents = async ({ sourceId, stale }: { sourceId?: string; stale?: boolean }) => {
+    const query = new URLSearchParams({ limit: String(MAX_DOCUMENTS) });
+    if (sourceId) query.set('source', sourceId);
+    if (stale) query.set('stale', 'true');
+    const { documents } = await this.request<{ documents: NorthCXKnowledgeDocument[] }>(
+      `/v1/knowledge/documents?${query}`,
+    );
+    return { documents, more: documents.length >= MAX_DOCUMENTS };
+  };
+
+  document = (sourceId: string, externalId: string) =>
+    this.request<NorthCXKnowledgeDocumentText>(documentPath(sourceId, externalId));
+
+  /** A person has just been through the text, so it counts as right from now. */
+  saveDocument = (
+    sourceId: string,
+    externalId: string,
+    { text, title, url }: { text: string; title: string; url?: string },
+  ) =>
+    this.request<{ status: NorthCXSaveStatus }>(
+      documentPath(sourceId, externalId),
+      { sourceUpdatedAt: Date.now() / 1000, text, title, url },
+      { method: 'PUT' },
+    );
+
+  deleteDocument = (sourceId: string, externalId: string) =>
+    this.request<{ deleted: boolean }>(documentPath(sourceId, externalId), undefined, {
+      method: 'DELETE',
+    });
+
+  /** NorthCX names the document after the file, so the same file name replaces the earlier one. */
+  importFile = (sourceId: string, filename: string, file: Uint8Array) =>
+    this.request<{ status: NorthCXSaveStatus }>(
+      `/v1/knowledge/sources/${encodeURIComponent(sourceId)}/import?${new URLSearchParams({ filename })}`,
+      file,
+      { timeout: IMPORT_TIMEOUT_MS },
+    );
+
+  searchKnowledge = async (question: string, sourceId?: string) => {
+    const query = new URLSearchParams({ q: question });
+    if (sourceId) query.set('source', sourceId);
+    return (await this.request<{ passages: NorthCXPassage[] }>(`/v1/knowledge/search?${query}`))
+      .passages;
+  };
+
+  searchIndex = () => this.request<NorthCXSearchIndex>('/v1/knowledge/index');
+
+  websites = async (): Promise<NorthCXWebsites> => {
+    const [{ crawls, enabled }, { schedules }] = await Promise.all([
+      this.request<{ crawls: NorthCXCrawl[]; enabled: boolean }>('/v1/knowledge/crawls'),
+      this.request<{ schedules: NorthCXCrawlSchedule[] }>('/v1/knowledge/schedules'),
+    ]);
+    return { crawls, enabled, schedules };
+  };
+
+  readWebsite = (sourceId: string, settings: NorthCXWebsiteSettings) =>
+    this.request<NorthCXCrawl>(
+      `/v1/knowledge/sources/${encodeURIComponent(sourceId)}/crawl`,
+      settings,
+    );
+
+  scheduleWebsite = (sourceId: string, settings: NorthCXWebsiteSettings, everyHours: number) =>
+    this.request<NorthCXCrawlSchedule>(
+      `/v1/knowledge/sources/${encodeURIComponent(sourceId)}/schedule`,
+      { ...settings, everyHours },
+    );
+
+  enableSchedule = (id: string, enabled: boolean) =>
+    this.request<{ enabled: boolean }>(
+      `/v1/knowledge/schedules/${encodeURIComponent(id)}/enabled`,
+      { enabled },
+    );
+
+  deleteSchedule = (id: string) =>
+    this.request<{ deleted: boolean }>(
+      `/v1/knowledge/schedules/${encodeURIComponent(id)}`,
+      undefined,
+      { method: 'DELETE' },
+    );
 }

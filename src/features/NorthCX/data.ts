@@ -5,6 +5,7 @@ import { useClientDataSWR } from '@/libs/swr';
 import { northcxService } from '@/services/northcx';
 
 import { buildQueue } from './format';
+import { isReading } from './knowledge';
 
 const REFRESH = { refreshInterval: 5000 };
 
@@ -49,3 +50,31 @@ export const useCustomerAgents = () =>
 
 export const useOverview = () =>
   useClientDataSWR(['northcx', 'overview'], northcxService.overview, { refreshInterval: 60_000 });
+
+export const useKnowledgeSources = () =>
+  useClientDataSWR(['northcx', 'knowledgeSources'], northcxService.knowledgeSources);
+
+/** Documents arrive while a website is being read, so the list then refreshes more often. */
+export const useDocuments = (filter: { sourceId?: string; stale?: boolean }, reading: boolean) =>
+  useClientDataSWR(['northcx', 'documents', filter], () => northcxService.documents(filter), {
+    keepPreviousData: true,
+    refreshInterval: reading ? 3000 : 30_000,
+  });
+
+export const useDocument = (sourceId: string, externalId: string) =>
+  useClientDataSWR(['northcx', 'document', sourceId, externalId], () =>
+    northcxService.document(sourceId, externalId),
+  );
+
+export const useWebsites = () =>
+  useClientDataSWR(['northcx', 'websites'], northcxService.websites, {
+    refreshInterval: (data) => (data?.crawls.some(isReading) ? 3000 : 30_000),
+  });
+
+export const useKnowledgeSearch = (question: string, sourceId?: string) =>
+  useClientDataSWR(question ? ['northcx', 'knowledgeSearch', question, sourceId] : null, () =>
+    northcxService.searchKnowledge(question, sourceId),
+  );
+
+export const useSearchIndex = () =>
+  useClientDataSWR(['northcx', 'searchIndex'], northcxService.searchIndex);

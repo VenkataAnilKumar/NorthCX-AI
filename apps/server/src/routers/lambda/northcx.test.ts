@@ -18,6 +18,8 @@ const MCP = `${API}/v1/mcp`;
 const ANA = 'ncx_ana_key';
 const BEN = 'ncx_ben_key';
 
+const WEBSITE = { includePaths: [], maxPages: 50, prune: false, url: 'https://help.test/' };
+
 const db = await getTestDB();
 const fetchMock = vi.fn<typeof fetch>();
 
@@ -75,6 +77,9 @@ describe('northcxRouter without a usable key', () => {
     reply: (userId: string) => caller(userId).reply({ id: 'h1', text: 'Hello' }),
     resolve: (userId: string) =>
       caller(userId).resolve({ id: 'h1', note: 'Done', returnToAgent: true }),
+    documents: (userId: string) => caller(userId).documents({}),
+    importFile: (userId: string) =>
+      caller(userId).importFile({ base64: '', filename: 'a.txt', sourceId: 'help' }),
     tag: (userId: string) => caller(userId).tag({ on: true, sessionId: 's1', tag: 'late' }),
   };
 
@@ -292,6 +297,56 @@ describe('northcxRouter with a key', () => {
     });
   });
 
+  it('hands an uploaded file on byte for byte', async () => {
+    const bytes = Buffer.from([0x25, 0x50, 0x44, 0x46, 0xff, 0, 0x0a]);
+
+    await caller('ana').importFile({
+      base64: bytes.toString('base64'),
+      filename: 'refunds.pdf',
+      sourceId: 'help',
+    });
+
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(String(url)).toBe(`${API}/v1/knowledge/sources/help/import?filename=refunds.pdf`);
+    expect(Buffer.from(init!.body as Uint8Array)).toEqual(bytes);
+  });
+
+  it('takes a file of 10 MB and refuses a larger one', async () => {
+    const upload = (size: number) =>
+      caller('ana').importFile({
+        base64: Buffer.alloc(size).toString('base64'),
+        filename: 'big.pdf',
+        sourceId: 'help',
+      });
+
+    await upload(10 * 1024 * 1024);
+    expect(fetchMock).toHaveBeenCalledOnce();
+    await expect(upload(10 * 1024 * 1024 + 3)).rejects.toMatchObject({ code: 'BAD_REQUEST' });
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
+  it('does not save a document without text', async () => {
+    await expect(
+      caller('ana').saveDocument({ externalId: 'd1', sourceId: 'help', text: ' \n', title: 'A' }),
+    ).rejects.toMatchObject({ message: 'Write the document’s text first.' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('repeats a website with the same settings it was read with', async () => {
+    await caller('ana').readWebsite({ ...WEBSITE, sourceId: 'help' });
+    await caller('ana').scheduleWebsite({ ...WEBSITE, everyHours: 24, sourceId: 'help' });
+
+    expect(
+      fetchMock.mock.calls.map(([url, init]) => [
+        new URL(String(url)).pathname,
+        JSON.parse(init!.body as string),
+      ]),
+    ).toEqual([
+      ['/v1/knowledge/sources/help/crawl', WEBSITE],
+      ['/v1/knowledge/sources/help/schedule', { ...WEBSITE, everyHours: 24 }],
+    ]);
+  });
+
   it('never reports a refused key as the session of this app ending', async () => {
     delete people[ANA];
     try {
@@ -349,6 +404,15 @@ describe('northcxRouter with a key', () => {
       () => agent.reply({ id: 'h1', text: 'Hello' }),
       () => agent.resolve({ id: 'h1', note: 'Done', returnToAgent: true }),
       () => agent.tag({ on: true, sessionId: 's1', tag: 'late' }),
+      () => agent.createKnowledgeSource({ id: 'help', name: 'Help' }),
+      () => agent.deleteKnowledgeSource({ id: 'help' }),
+      () => agent.saveDocument({ externalId: 'd1', sourceId: 'help', text: 'Hi', title: 'Hi' }),
+      () => agent.deleteDocument({ externalId: 'd1', sourceId: 'help' }),
+      () => agent.importFile({ base64: 'SGk=', filename: 'a.txt', sourceId: 'help' }),
+      () => agent.readWebsite({ ...WEBSITE, sourceId: 'help' }),
+      () => agent.scheduleWebsite({ ...WEBSITE, everyHours: 24, sourceId: 'help' }),
+      () => agent.enableSchedule({ enabled: true, id: 's1' }),
+      () => agent.deleteSchedule({ id: 's1' }),
     ])
       await expect(run()).rejects.toMatchObject({ code: 'FORBIDDEN' });
     expect(fetchMock).not.toHaveBeenCalled();

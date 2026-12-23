@@ -23,15 +23,18 @@ const styles = stylex.create({
   detail: {
     display: 'grid',
     gridTemplateColumns: { default: 'minmax(0, 1fr) 320px', [NARROW]: 'minmax(0, 1fr)' },
+    gridTemplateRows: { default: 'minmax(0, 1fr)', [NARROW]: 'auto' },
     minHeight: 0,
     overflowY: { default: 'hidden', [NARROW]: 'auto' },
   },
   container: { display: 'flex', flex: '1', minHeight: 0, containerType: 'inline-size' },
+  detailAlone: { gridTemplateColumns: 'minmax(0, 1fr)' },
   detailBehind: { display: { default: 'grid', [PHONE]: 'none' } },
   layout: {
     display: 'grid',
     flex: '1',
     gridTemplateColumns: { default: '330px minmax(0, 1fr)', [PHONE]: 'minmax(0, 1fr)' },
+    gridTemplateRows: 'minmax(0, 1fr)',
     minHeight: 0,
   },
   list: {
@@ -43,6 +46,14 @@ const styles = stylex.create({
     margin: 0,
     padding: '8px',
     listStyle: 'none',
+  },
+  note: {
+    margin: 0,
+    paddingBlock: '12px',
+    paddingInline: '20px',
+    fontSize: '13px',
+    lineHeight: 1.5,
+    color: cssVar.colorTextSecondary,
   },
   panel: {
     overflowY: { default: 'auto', [NARROW]: 'visible' },
@@ -153,12 +164,19 @@ export const Rows = ({ children }: { children: ReactNode }) => (
   <ul {...stylex.props(styles.list)}>{children}</ul>
 );
 
+/** Text under the list, such as what it leaves out. */
+export const ListNote = ({ alert, children }: { alert?: boolean; children: ReactNode }) => (
+  <p role={alert ? 'alert' : undefined} {...stylex.props(styles.note)}>
+    {children}
+  </p>
+);
+
 export const PageTitle = ({ children }: { children: ReactNode }) => (
   <h1 {...stylex.props(styles.title)}>{children}</h1>
 );
 
 interface SplitViewProps {
-  /** The conversation. */
+  /** The conversation, document or form. */
   children: ReactNode;
   /** The person opened an item themselves; a phone then shows it in place of the list. */
   chosen: boolean;
@@ -167,14 +185,15 @@ interface SplitViewProps {
   list: ReactNode;
   listLabel: string;
   onBack: () => void;
-  panel: ReactNode;
+  /** Without one, the item takes the whole width. */
+  panel?: ReactNode;
   panelLabel: string;
   title: string;
   /** Sits above the list and does not scroll with it. */
   tools: ReactNode;
 }
 
-/** A list, the conversation opened from it, and a panel about that conversation. */
+/** A list, the item opened from it, and a panel about that item. */
 export const SplitView = ({
   children,
   chosen,
@@ -194,7 +213,14 @@ export const SplitView = ({
         {list}
       </section>
       {itemKey ? (
-        <div key={itemKey} {...stylex.props(styles.detail, !chosen && styles.detailBehind)}>
+        <div
+          key={itemKey}
+          {...stylex.props(
+            styles.detail,
+            !panel && styles.detailAlone,
+            !chosen && styles.detailBehind,
+          )}
+        >
           <div {...stylex.props(styles.back)}>
             <Button icon={ArrowLeftIcon} type={'text'} onClick={onBack}>
               Back to the list
@@ -206,9 +232,11 @@ export const SplitView = ({
             </div>
             {children}
           </section>
-          <aside aria-label={panelLabel} {...stylex.props(styles.panel)}>
-            {panel}
-          </aside>
+          {panel && (
+            <aside aria-label={panelLabel} {...stylex.props(styles.panel)}>
+              {panel}
+            </aside>
+          )}
         </div>
       ) : (
         <div />

@@ -1,9 +1,7 @@
 'use client';
 
 import type { NorthCXConversationSummary } from '@lobechat/types';
-import { Button, Center, Empty, Flexbox, SearchBar, Select, type SelectProps } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
-import * as stylex from '@stylexjs/stylex';
+import { Button, Center, Empty, Flexbox, SearchBar } from '@lobehub/ui';
 import { useDebounceFn } from 'ahooks';
 import {
   BotIcon,
@@ -23,36 +21,10 @@ import ConnectGate, { AccessButton } from './ConnectGate';
 import Conversation from './Conversation';
 import ConversationPanel from './ConversationPanel';
 import { useConversations, useCustomerAgents } from './data';
+import { FilterSelect } from './FilterSelect';
 import { agentName, DEFAULT_DAYS, filterFrom, humanize, outcomeOf, OUTCOMES } from './format';
 import LoadError from './LoadError';
-import { PageTitle, Row, RowMeta, Rows, SplitView } from './SplitView';
-
-const styles = stylex.create({
-  filter: { display: 'block', flex: '1', minWidth: 0, position: 'relative' },
-  filterName: {
-    clipPath: 'inset(50%)',
-    overflow: 'hidden',
-    position: 'absolute',
-    width: '1px',
-    height: '1px',
-    whiteSpace: 'nowrap',
-  },
-  note: {
-    margin: 0,
-    paddingBlock: '12px',
-    paddingInline: '20px',
-    fontSize: '13px',
-    color: cssVar.colorTextSecondary,
-  },
-});
-
-/** The library's Select drops `aria-label`, so its name comes from a label around it. */
-const FilterSelect = ({ name, ...props }: SelectProps & { name: string }) => (
-  <label {...stylex.props(styles.filter)}>
-    <span {...stylex.props(styles.filterName)}>{name}</span>
-    <Select {...props} style={{ width: '100%' }} />
-  </label>
-);
+import { ListNote, PageTitle, Row, RowMeta, Rows, SplitView } from './SplitView';
 
 const ALL = 'all';
 const PERIODS = [
@@ -110,11 +82,7 @@ const ConversationsView = memo(() => {
       title={agentName(selected?.agentId)}
       list={
         <>
-          {error && (
-            <p role={'alert'} {...stylex.props(styles.note)}>
-              This list could not be updated: {error.message}
-            </p>
-          )}
+          {error && <ListNote alert>This list could not be updated: {error.message}</ListNote>}
           {conversations.length === 0 ? (
             <Center flex={1} padding={24}>
               <Empty
@@ -148,9 +116,9 @@ const ConversationsView = memo(() => {
             </Rows>
           )}
           {more && (
-            <p {...stylex.props(styles.note)}>
+            <ListNote>
               These are the newest {conversations.length}. Narrow the search to find others.
-            </p>
+            </ListNote>
           )}
         </>
       }

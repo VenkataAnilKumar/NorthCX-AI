@@ -1,4 +1,11 @@
-import { HeadsetIcon, HomeIcon, InboxIcon, MessagesSquareIcon, SearchIcon } from 'lucide-react';
+import {
+  BookOpenIcon,
+  HeadsetIcon,
+  HomeIcon,
+  InboxIcon,
+  MessagesSquareIcon,
+  SearchIcon,
+} from 'lucide-react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -89,6 +96,13 @@ export const useNavLayout = (): NavLayout => {
           key: SidebarTabKey.CustomerAgents,
           title: 'Agents',
           url: '/customer-agents',
+        },
+        {
+          group: 'Build',
+          icon: BookOpenIcon,
+          key: SidebarTabKey.Knowledge,
+          title: 'Knowledge',
+          url: '/knowledge',
         },
         {
           // Keyed `project` to match the sidebar layout id; the page is `/projects`.

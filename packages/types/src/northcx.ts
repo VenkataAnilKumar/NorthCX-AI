@@ -83,6 +83,101 @@ export interface NorthCXAgent {
   version: number | null;
 }
 
+/** A group of documents, for example a help centre. */
+export interface NorthCXKnowledgeSource {
+  createdAt: number;
+  id: string;
+  name: string;
+  /** Days after which its documents count as out of date; `null` for never. */
+  staleAfterDays: number | null;
+}
+
+export interface NorthCXKnowledgeDocument {
+  /** How many passages agents can find in it. */
+  chunks: number;
+  /** Unique within its source. */
+  externalId: string;
+  id: string;
+  ingestedAt: number;
+  sourceId: string;
+  /** When its content was last known to be right, if anyone said so. */
+  sourceUpdatedAt: number | null;
+  stale: boolean;
+  title: string;
+  url: string | null;
+}
+
+export interface NorthCXKnowledgeDocumentText extends NorthCXKnowledgeDocument {
+  text: string;
+  /** Saved before NorthCX kept originals, so the text was put together from its passages. */
+  textRebuilt: boolean;
+}
+
+export type NorthCXSaveStatus = 'created' | 'unchanged' | 'updated';
+
+export interface NorthCXPassage {
+  documentId: string;
+  section: string;
+  sourceId: string;
+  stale: boolean;
+  text: string;
+  title: string;
+  updatedAt: number;
+  url: string | null;
+}
+
+/** One reading of a website into a source. */
+export interface NorthCXCrawl {
+  created: number;
+  fetched: number;
+  finishedAt: number | null;
+  host: string;
+  jobId: string;
+  message: string | null;
+  pruned: number;
+  /** Reason → number of pages. */
+  skipped: Record<string, number>;
+  sourceId: string;
+  startedAt: number;
+  state: string;
+  unchanged: number;
+  updated: number;
+}
+
+export interface NorthCXCrawlSchedule {
+  enabled: boolean;
+  everyHours: number;
+  id: string;
+  lastResult: string | null;
+  nextRun: number;
+  sourceId: string;
+  url: string;
+}
+
+export interface NorthCXWebsites {
+  crawls: NorthCXCrawl[];
+  /** The operator has listed websites NorthCX may read. */
+  enabled: boolean;
+  schedules: NorthCXCrawlSchedule[];
+}
+
+export interface NorthCXWebsiteSettings {
+  /** Path prefixes, such as `/help/`. Empty reads every page. */
+  includePaths: string[];
+  maxPages: number;
+  /** Remove documents whose page no longer exists. */
+  prune: boolean;
+  url: string;
+}
+
+/** Whether search also matches by meaning, or by words alone. */
+export interface NorthCXSearchIndex {
+  enabled: boolean;
+  lastError?: string | null;
+  /** Passages still being prepared. */
+  pending?: number;
+}
+
 export interface NorthCXRate {
   denominator: number;
   numerator: number;

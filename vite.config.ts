@@ -108,6 +108,12 @@ const openExternalBrowser = async (
   });
 };
 
+const devPort = isMobile
+  ? Number(process.env.MOBILE_SPA_PORT) || 3012
+  : isAuth
+    ? Number(process.env.AUTH_SPA_PORT) || 3013
+    : Number(process.env.SPA_PORT) || 9876;
+
 export default defineConfig({
   base: isDev ? '/' : process.env.VITE_CDN_BASE || (isAuth ? '/_spa-auth/' : '/_spa/'),
   build: {
@@ -364,11 +370,9 @@ export default defineConfig({
   server: {
     cors: true,
     host: true,
-    port: isMobile
-      ? Number(process.env.MOBILE_SPA_PORT) || 3012
-      : isAuth
-        ? Number(process.env.AUTH_SPA_PORT) || 3013
-        : Number(process.env.SPA_PORT) || 9876,
+    // The API server renders the page, so fonts and pictures in stylesheets need this server's address.
+    origin: `http://localhost:${devPort}`,
+    port: devPort,
     // The dev orchestrator (scripts/devStartupSequence.mts) pre-resolves a free
     // port and injects it via env; never silently drift to another port, since
     // downstream consumers locate this server through that env contract.

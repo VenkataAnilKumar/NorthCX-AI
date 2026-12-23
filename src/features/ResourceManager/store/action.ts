@@ -495,7 +495,7 @@ export class ResourceManagerStoreActionImpl {
         await kbStore.removeKnowledgeBase(libraryId);
 
         if (typeof window !== 'undefined') {
-          window.location.href = '/knowledge';
+          window.location.href = '/resource';
         }
       }
     }

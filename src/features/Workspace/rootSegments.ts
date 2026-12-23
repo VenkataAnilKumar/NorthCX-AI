@@ -29,6 +29,7 @@ export const WORKSPACE_MIRRORED_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
   'group',
   'image',
   'inbox',
+  'knowledge',
   // Formerly `community`, which stays mirrored as a redirect route.
   'marketplace',
   'memory',
@@ -67,7 +68,6 @@ export const RESERVED_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
   ...WORKSPACE_MIRRORED_ROOT_SEGMENTS,
   ...OFF_TABLE_ROOT_SEGMENTS,
   // Personal-only roots in the SPA route table.
-  'apps',
   'desktop-onboarding',
   'me',
   'onboarding',

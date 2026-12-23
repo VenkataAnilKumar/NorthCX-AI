@@ -76,7 +76,7 @@ const northcxProcedure = authedProcedure.use(serverDatabase).use(async ({ ctx, n
   });
 });
 
-/** Never an API key or an agent's own login: an agent must not decide what waits for a person. */
+/** Never an API key or an agent's own login: an agent must not decide what waits for a person, or change what agents answer from. */
 const requirePerson = trpc.middleware(({ ctx, next }) => {
   if (!isPersonSession(ctx))
     throw new TRPCError({ code: 'FORBIDDEN', message: 'Only a signed-in person can do this.' });
@@ -96,9 +96,20 @@ const connectedProcedure = northcxProcedure.use(async ({ ctx, next }) => {
   return next({ ctx: { northcx: ctx.northcx } });
 });
 
-const decisionProcedure = connectedProcedure.use(requirePerson);
+/** For anything that changes NorthCX. */
+const personProcedure = connectedProcedure.use(requirePerson);
 
 const id = z.string().min(1).max(200);
+const documentId = z.object({ externalId: id, sourceId: id });
+const website = z.object({
+  includePaths: z.array(z.string().max(200)).max(20),
+  maxPages: z.number().int().min(1).max(200),
+  prune: z.boolean(),
+  url: z.string().trim().min(8).max(500),
+});
+
+/** NorthCX takes files of up to 10 MB; base64 makes that a third longer. */
+const MAX_FILE_BASE64 = Math.ceil((10 * 1024 * 1024) / 3) * 4;
 
 export const northcxRouter = router({
   agents: connectedProcedure.query(({ ctx }) => call(ctx.northcx.agents)),
@@ -166,7 +177,7 @@ export const northcxRouter = router({
     )
     .query(({ ctx, input }) => call(() => ctx.northcx.conversations(input))),
 
-  decide: decisionProcedure
+  decide: personProcedure
     .input(z.object({ approved: z.boolean(), id, note: z.string().trim().max(1000).optional() }))
     .mutation(({ ctx, input }) => {
       if (!input.approved && !input.note)
@@ -174,21 +185,111 @@ export const northcxRouter = router({
       return call(() => ctx.northcx.decide(input.id, input.approved, input.note));
     }),
 
+  deleteDocument: personProcedure
+    .input(documentId)
+    .mutation(({ ctx, input }) =>
+      call(() => ctx.northcx.deleteDocument(input.sourceId, input.externalId)),
+    ),
+
+  deleteKnowledgeSource: personProcedure
+    .input(z.object({ id }))
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.deleteKnowledgeSource(input.id))),
+
+  createKnowledgeSource: personProcedure
+    .input(
+      z.object({
+        id,
+        name: z.string().trim().min(1).max(200),
+        staleAfterDays: z.number().int().min(1).max(3650).optional(),
+      }),
+    )
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.createKnowledgeSource(input))),
+
+  deleteSchedule: personProcedure
+    .input(z.object({ id }))
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.deleteSchedule(input.id))),
+
+  document: connectedProcedure
+    .input(documentId)
+    .query(({ ctx, input }) => call(() => ctx.northcx.document(input.sourceId, input.externalId))),
+
+  documents: connectedProcedure
+    .input(z.object({ sourceId: id.optional(), stale: z.boolean().optional() }))
+    .query(({ ctx, input }) => call(() => ctx.northcx.documents(input))),
+
+  enableSchedule: personProcedure
+    .input(z.object({ enabled: z.boolean(), id }))
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.enableSchedule(input.id, input.enabled))),
+
   handoffs: connectedProcedure.query(({ ctx }) => call(ctx.northcx.handoffs)),
+
+  importFile: personProcedure
+    .input(
+      z.object({
+        base64: z.string().max(MAX_FILE_BASE64),
+        filename: z.string().min(1).max(255),
+        sourceId: id,
+      }),
+    )
+    .mutation(({ ctx, input }) =>
+      call(() =>
+        ctx.northcx.importFile(
+          input.sourceId,
+          input.filename,
+          new Uint8Array(Buffer.from(input.base64, 'base64')),
+        ),
+      ),
+    ),
+
+  knowledgeSources: connectedProcedure.query(({ ctx }) => call(ctx.northcx.knowledgeSources)),
 
   overview: connectedProcedure.query(({ ctx }) => call(ctx.northcx.overview)),
 
-  reply: decisionProcedure
+  readWebsite: personProcedure
+    .input(website.extend({ sourceId: id }))
+    .mutation(({ ctx, input: { sourceId, ...settings } }) =>
+      call(() => ctx.northcx.readWebsite(sourceId, settings)),
+    ),
+
+  reply: personProcedure
     .input(z.object({ id, text: z.string().trim().min(1).max(2000) }))
     .mutation(({ ctx, input }) => call(() => ctx.northcx.reply(input.id, input.text))),
 
-  resolve: decisionProcedure
+  resolve: personProcedure
     .input(z.object({ id, note: z.string().trim().min(1).max(1000), returnToAgent: z.boolean() }))
     .mutation(({ ctx, input }) =>
       call(() => ctx.northcx.resolve(input.id, input.note, input.returnToAgent)),
     ),
 
-  tag: decisionProcedure
+  saveDocument: personProcedure
+    .input(
+      documentId.extend({
+        text: z.string().max(500_000),
+        title: z.string().trim().min(1).max(300),
+        url: z.string().trim().max(2000).optional(),
+      }),
+    )
+    .mutation(({ ctx, input: { externalId, sourceId, ...content } }) => {
+      if (!content.text.trim())
+        throw new TRPCError({ code: 'BAD_REQUEST', message: 'Write the document’s text first.' });
+      return call(() => ctx.northcx.saveDocument(sourceId, externalId, content));
+    }),
+
+  scheduleWebsite: personProcedure
+    .input(website.extend({ everyHours: z.number().min(1).max(720), sourceId: id }))
+    .mutation(({ ctx, input: { everyHours, sourceId, ...settings } }) =>
+      call(() => ctx.northcx.scheduleWebsite(sourceId, settings, everyHours)),
+    ),
+
+  searchIndex: connectedProcedure.query(({ ctx }) => call(ctx.northcx.searchIndex)),
+
+  searchKnowledge: connectedProcedure
+    .input(z.object({ question: z.string().trim().min(2).max(300), sourceId: id.optional() }))
+    .query(({ ctx, input }) =>
+      call(() => ctx.northcx.searchKnowledge(input.question, input.sourceId)),
+    ),
+
+  tag: personProcedure
     .input(z.object({ on: z.boolean(), sessionId: id, tag: z.string().max(200) }))
     .mutation(({ ctx, input }) => {
       if (!/^[\da-z][\d_a-z-]{0,39}$/.test(input.tag))
@@ -212,4 +313,6 @@ export const northcxRouter = router({
       return call(() => Promise.reject(error));
     }
   }),
+
+  websites: connectedProcedure.query(({ ctx }) => call(ctx.northcx.websites)),
 });

@@ -11,6 +11,7 @@ export const PINNED_KEYS = new Set([
   'conversations',
   'tasks',
   'customer-agents',
+  'knowledge',
   'resource',
 ]);
 

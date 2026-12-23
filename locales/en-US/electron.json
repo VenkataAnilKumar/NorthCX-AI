@@ -30,6 +30,7 @@
   "navigation.conversations": "Conversations",
   "navigation.credentials": "Agent Credentials",
   "navigation.customerAgents": "Agents",
+  "navigation.customerKnowledge": "Knowledge",
   "navigation.dashboard": "Dashboards",
   "navigation.deliveries": "Deliveries",
   "navigation.document": "Document",

@@ -1,4 +1,4 @@
-import type { NorthCXConversationFilter } from '@lobechat/types';
+import type { NorthCXConversationFilter, NorthCXWebsiteSettings } from '@lobechat/types';
 
 import { lambdaClient } from '@/libs/trpc/client';
 
@@ -18,6 +18,35 @@ class NorthCXClientService {
   tag = (sessionId: string, tag: string, on: boolean) =>
     lambdaClient.northcx.tag.mutate({ on, sessionId, tag });
   status = () => lambdaClient.northcx.status.query();
+
+  createKnowledgeSource = (source: { id: string; name: string; staleAfterDays?: number }) =>
+    lambdaClient.northcx.createKnowledgeSource.mutate(source);
+  deleteDocument = (sourceId: string, externalId: string) =>
+    lambdaClient.northcx.deleteDocument.mutate({ externalId, sourceId });
+  deleteKnowledgeSource = (id: string) => lambdaClient.northcx.deleteKnowledgeSource.mutate({ id });
+  deleteSchedule = (id: string) => lambdaClient.northcx.deleteSchedule.mutate({ id });
+  document = (sourceId: string, externalId: string) =>
+    lambdaClient.northcx.document.query({ externalId, sourceId });
+  documents = (filter: { sourceId?: string; stale?: boolean }) =>
+    lambdaClient.northcx.documents.query(filter);
+  enableSchedule = (id: string, enabled: boolean) =>
+    lambdaClient.northcx.enableSchedule.mutate({ enabled, id });
+  importFile = (sourceId: string, filename: string, base64: string) =>
+    lambdaClient.northcx.importFile.mutate({ base64, filename, sourceId });
+  knowledgeSources = () => lambdaClient.northcx.knowledgeSources.query();
+  readWebsite = (sourceId: string, settings: NorthCXWebsiteSettings) =>
+    lambdaClient.northcx.readWebsite.mutate({ ...settings, sourceId });
+  saveDocument = (
+    sourceId: string,
+    externalId: string,
+    content: { text: string; title: string; url?: string },
+  ) => lambdaClient.northcx.saveDocument.mutate({ ...content, externalId, sourceId });
+  scheduleWebsite = (sourceId: string, settings: NorthCXWebsiteSettings, everyHours: number) =>
+    lambdaClient.northcx.scheduleWebsite.mutate({ ...settings, everyHours, sourceId });
+  searchIndex = () => lambdaClient.northcx.searchIndex.query();
+  searchKnowledge = (question: string, sourceId?: string) =>
+    lambdaClient.northcx.searchKnowledge.query({ question, sourceId });
+  websites = () => lambdaClient.northcx.websites.query();
 
   connect = (key: string) => lambdaClient.northcx.connect.mutate({ key });
 
