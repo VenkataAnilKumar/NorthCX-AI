@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import type { LobeGoogleAI } from '../../providers/google';
-import { LobeVertexAI } from '../../providers/vertexai';
+import type { NorthCXGoogleAI } from '../../providers/google';
+import { NorthCXVertexAI } from '../../providers/vertexai';
 import { createRuntimeFromOption } from './optionRuntime';
 import type { RouterRuntimeDeps } from './routeSelection';
 
@@ -22,24 +22,24 @@ describe('createRuntimeFromOption', () => {
     });
 
     const { runtime } = await createRuntimeFromOption(
-      createDeps('lobehub'),
+      createDeps('northcx'),
       { apiType: 'google', id: 'gemini', options: [] },
       { apiKey: credentials, apiType: 'vertexai', id: 'vertexai', project: 'project' },
     );
     const { runtime: googleRuntime } = await createRuntimeFromOption(
-      createDeps('lobehub'),
+      createDeps('northcx'),
       { apiType: 'google', id: 'gemini', options: [] },
       { apiKey: 'google-key', apiType: 'google', id: 'google' },
     );
 
     // `provider` selects the pricing card in getModelPricing, so a Vertex channel must not fall
     // back to the static `vertexai` card (official price) while other channels use the router's.
-    expect((runtime as LobeGoogleAI).provider).toBe('lobehub');
-    expect((googleRuntime as LobeGoogleAI).provider).toBe('lobehub');
+    expect((runtime as NorthCXGoogleAI).provider).toBe('northcx');
+    expect((googleRuntime as NorthCXGoogleAI).provider).toBe('northcx');
   });
 
   it('keeps the vertexai provider id for standalone Vertex AI runtimes', () => {
-    const runtime = LobeVertexAI.initFromVertexAI({ project: 'project' });
+    const runtime = NorthCXVertexAI.initFromVertexAI({ project: 'project' });
 
     expect(runtime.provider).toBe('vertexai');
   });

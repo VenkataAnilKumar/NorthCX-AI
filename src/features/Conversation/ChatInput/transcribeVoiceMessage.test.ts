@@ -18,7 +18,7 @@ afterEach(() => {
 
 describe('transcribeVoiceMessage', () => {
   it('transcribes the uploaded recording by file id with the configured STT model', async () => {
-    setAsr({ model: 'gpt-4o-mini-transcribe', provider: 'lobehub' });
+    setAsr({ model: 'gpt-4o-mini-transcribe', provider: 'northcx' });
     const transcribeFile = vi
       .spyOn(asrService, 'transcribeFile')
       .mockResolvedValue({ text: '  list the files here \n' });
@@ -26,7 +26,7 @@ describe('transcribeVoiceMessage', () => {
 
     await expect(transcribeVoiceMessage('file-1', signal)).resolves.toBe('list the files here');
     expect(transcribeFile).toHaveBeenCalledWith(
-      { fileId: 'file-1', model: 'gpt-4o-mini-transcribe', provider: 'lobehub' },
+      { fileId: 'file-1', model: 'gpt-4o-mini-transcribe', provider: 'northcx' },
       signal,
     );
   });

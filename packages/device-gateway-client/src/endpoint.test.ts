@@ -8,7 +8,7 @@ import {
   toDeviceGatewayWebSocketUrl,
 } from './endpoint';
 
-const OFFICIAL = 'https://device-gateway.lobehub.com';
+const OFFICIAL = 'https://device-gateway.example.com';
 
 describe('normalizeDeviceGatewayUrl', () => {
   it('keeps a path prefix and drops trailing slashes', () => {
@@ -35,8 +35,8 @@ describe('normalizeDeviceGatewayUrl', () => {
 
 describe('deviceGatewayServerKey', () => {
   it('treats trailing slashes and default ports as the same server', () => {
-    expect(deviceGatewayServerKey('https://lobe.example.com:443/')).toBe(
-      deviceGatewayServerKey('https://lobe.example.com'),
+    expect(deviceGatewayServerKey('https://northcx.example.com:443/')).toBe(
+      deviceGatewayServerKey('https://northcx.example.com'),
     );
   });
 

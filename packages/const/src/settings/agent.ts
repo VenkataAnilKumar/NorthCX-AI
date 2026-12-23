@@ -1,15 +1,15 @@
 import { DEFAULT_PROVIDER } from '@northcx/business-const';
 import {
-  type LobeAgentChatConfig,
-  type LobeAgentConfig,
-  type LobeAgentTTSConfig,
+  type NorthCXAgentChatConfig,
+  type NorthCXAgentConfig,
+  type NorthCXAgentTTSConfig,
   type UserDefaultAgent,
 } from '@northcx/types';
 
 import { DEFAULT_AGENT_META } from '../meta';
 import { DEFAULT_MODEL } from './llm';
 
-export const DEFAUTT_AGENT_TTS_CONFIG: LobeAgentTTSConfig = {
+export const DEFAUTT_AGENT_TTS_CONFIG: NorthCXAgentTTSConfig = {
   showAllLocaleVoice: false,
   ttsService: 'openai',
   voice: {
@@ -22,7 +22,7 @@ export const DEFAULT_AGENT_SEARCH_FC_MODEL = {
   provider: DEFAULT_PROVIDER,
 };
 
-export const DEFAULT_AGENT_CHAT_CONFIG: LobeAgentChatConfig = {
+export const DEFAULT_AGENT_CHAT_CONFIG: NorthCXAgentChatConfig = {
   enableAgentMode: true,
   enableCompressHistory: true,
   enableContextCompression: true,
@@ -39,7 +39,7 @@ export const DEFAULT_AGENT_CHAT_CONFIG: LobeAgentChatConfig = {
   },
 };
 
-export const DEFAULT_AGENT_CONFIG: LobeAgentConfig = {
+export const DEFAULT_AGENT_CONFIG: NorthCXAgentConfig = {
   chatConfig: DEFAULT_AGENT_CHAT_CONFIG,
   model: DEFAULT_MODEL,
   openingQuestions: [],

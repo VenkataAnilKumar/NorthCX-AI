@@ -4,12 +4,12 @@ import debug from 'debug';
 import { onChangeRequestSettled } from '@/business/server/scm/onChangeRequestSettled';
 import { isFailingCheck, ScmChangeRequestModel, ScmInstallationModel } from '@/database/models/scm';
 import type { ScmChangeRequestItem, ScmInstallationItem } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { resolveChangeRequestLinks, resolveChangeRequestOwner } from './links';
 import type { ScmInboundEvent, ScmIngestOutcome } from './types';
 
-const log = debug('lobe-server:scm:ingest');
+const log = debug('northcx-server:scm:ingest');
 
 /**
  * Apply one normalized provider event to the database. This is the whole
@@ -23,7 +23,7 @@ const log = debug('lobe-server:scm:ingest');
  * instead of guarding each write.
  */
 export class ScmIngestService {
-  constructor(private db: LobeChatDatabase) {}
+  constructor(private db: NorthCXDatabase) {}
 
   /**
    * Hook for the control half: called after a change-request-level event
@@ -62,8 +62,8 @@ export class ScmIngestService {
 
   /**
    * Webhook-side installation lifecycle. A `created` event for an
-   * installation LobeHub has never bound is *not* inserted: the row needs a
-   * LobeHub user, which only the install callback knows. Until that
+   * installation NorthCX has never bound is *not* inserted: the row needs a
+   * NorthCX user, which only the install callback knows. Until that
    * callback runs, events for the installation are skipped as unbound.
    */
   private applyInstallation = async (

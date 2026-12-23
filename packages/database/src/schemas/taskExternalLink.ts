@@ -39,7 +39,7 @@ export const taskExternalLinks = pgTable(
     externalUpdatedAt: timestamptz('external_updated_at'),
     /**
      * Hash of the task fields the last sync wrote. A task whose current fields
-     * no longer match was edited in LobeHub, and the next sync keeps the edit.
+     * no longer match was edited in NorthCX, and the next sync keeps the edit.
      */
     syncedHash: text('synced_hash').notNull(),
     lastSyncedAt: timestamptz('last_synced_at').notNull().defaultNow(),

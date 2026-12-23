@@ -118,7 +118,7 @@ describe('resolveAgentSenderFromOperation', () => {
   });
 
   /**
-   * `LOBEHUB_OPERATION_ID` is an ambient env var: a shell, or a long-lived child
+   * `NORTHCX_OPERATION_ID` is an ambient env var: a shell, or a long-lived child
    * process, keeps it after its run finishes, and the public API can replay any
    * prior id. A settled run must therefore stop granting authorship.
    */

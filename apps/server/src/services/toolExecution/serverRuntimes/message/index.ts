@@ -275,7 +275,7 @@ export const messageRuntime: ServerRuntimeRegistration = {
 
     // No usable per-agent WeChat bot (none, or all failed) → the user's own
     // System Bot WeChat connection, which is where the user most likely talks
-    // to LobeHub anyway.
+    // to NorthCX anyway.
     serviceFactories.wechat = async () => {
       try {
         return await serviceForProvider('wechat');
@@ -786,7 +786,7 @@ export const messageRuntime: ServerRuntimeRegistration = {
       listMessengerPlatforms: async () => {
         // Mirror of `messenger.availablePlatforms` — surfaces per-deployment
         // OAuth deep-link fields (appId / botUsername) so the LLM can tell the
-        // user *which* LobeHub bot identity they'd be installing.
+        // user *which* NorthCX bot identity they'd be installing.
         const enabled = await getEnabledMessengerPlatforms();
         const enabledSet = new Set<string>(enabled);
         const definitions = messengerPlatformRegistry

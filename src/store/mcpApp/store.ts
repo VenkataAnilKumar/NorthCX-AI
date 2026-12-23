@@ -1,5 +1,5 @@
 import { matchesLinkPrefix, type McpAppDisplayMode } from '@northcx/const/mcpApp';
-import type { LobeTool, SendMessageParams } from '@northcx/types';
+import type { NorthCXTool, SendMessageParams } from '@northcx/types';
 import { shallow } from 'zustand/shallow';
 import { createWithEqualityFn } from 'zustand/traditional';
 
@@ -66,7 +66,7 @@ export interface McpAppState {
     { content: string; identifier: string; scope: string; sent?: string; title: string }
   >;
   /** Session-only plugin manifests learned by runtime discovery; never persisted. */
-  discoveredPluginManifests: Record<string, LobeTool['manifest']>;
+  discoveredPluginManifests: Record<string, NorthCXTool['manifest']>;
   discoveryAttempts: Record<string, number>;
   elicitationWatchUntil: Record<string, number>;
   entries: Record<string, McpAppEntryState>;

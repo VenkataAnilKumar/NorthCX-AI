@@ -10,7 +10,7 @@ import {
 } from '@/business/server/bot/featureAccess';
 import { AgentBotProviderModel } from '@/database/models/agentBotProvider';
 import { WorkspaceMemberModel } from '@/database/models/workspaceMember';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { authedProcedure, router } from '@/libs/trpc/lambda';
 import {
   assertBotAccessSettings,
@@ -63,7 +63,7 @@ const BOT_NOT_FOUND_MESSAGE = 'Bot integration not found';
  * already settled it.
  */
 async function assertStrandedWorkspaceStillManageable(
-  ctx: { serverDB: LobeChatDatabase; userId: string },
+  ctx: { serverDB: NorthCXDatabase; userId: string },
   workspaceId: string | null,
 ): Promise<void> {
   if (!workspaceId) return;
@@ -95,7 +95,7 @@ async function assertStrandedWorkspaceStillManageable(
  * naming the agent, the workspace or the owner.
  */
 async function describeApplicationIdConflict(
-  ctx: { serverDB: LobeChatDatabase; userId: string },
+  ctx: { serverDB: NorthCXDatabase; userId: string },
   platform: string,
   applicationId: string,
 ): Promise<string> {

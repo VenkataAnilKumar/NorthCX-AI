@@ -7,7 +7,7 @@ import { ExternalAgentRegistrationSchema } from '@northcx/types';
 
 /**
  * The device-side registry of external agents a person connected themselves: one JSON file per
- * agent under `~/.lobehub/external-agents/<id>.json`. The file is the only place an agent's
+ * agent under `~/.northcx/external-agents/<id>.json`. The file is the only place an agent's
  * command lives — an agent row on the server names it by id, so whoever can edit the row can
  * pick among the agents this machine's owner registered, never make the machine run something
  * new. Node only (`lh connect`, Electron main).
@@ -28,11 +28,11 @@ export const toExternalAgentId = (name: string) =>
     .slice(0, 64);
 
 /**
- * Shared by the CLI and the desktop app on one machine. `LOBEHUB_CLI_HOME` moves it with the
+ * Shared by the CLI and the desktop app on one machine. `NORTHCX_CLI_HOME` moves it with the
  * rest of the CLI's state, as it does for credentials; an absolute value is used as is.
  */
 export const resolveExternalAgentRegistryDir = (
-  dirName = process.env.LOBEHUB_CLI_HOME?.trim() || '.lobehub',
+  dirName = process.env.NORTHCX_CLI_HOME?.trim() || '.northcx',
 ) => path.resolve(homedir(), dirName, 'external-agents');
 
 const fileFor = (id: string, dir: string) => {

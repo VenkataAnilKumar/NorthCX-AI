@@ -31,8 +31,8 @@ export const CANVAS_DATA_COMPONENTS: readonly CanvasComponentSpec[] = [
     children: 'none',
     description: 'Key number with label and optional trend.',
     example:
-      '<lobe-stat title="Total cost" value="18420" prefix="$" trend="up" trend-text="+23%"></lobe-stat>',
-    tag: 'lobe-stat',
+      '<northcx-stat title="Total cost" value="18420" prefix="$" trend="up" trend-text="+23%"></northcx-stat>',
+    tag: 'northcx-stat',
   },
   {
     attributes: {
@@ -55,8 +55,8 @@ export const CANVAS_DATA_COMPONENTS: readonly CanvasComponentSpec[] = [
     children: 'none',
     description: 'Data table.',
     example:
-      '<lobe-table columns=\'[{"title":"Model","key":"model"},{"title":"Cost","key":"cost","align":"right","format":"currency"}]\' data=\'[{"model":"Opus","cost":11236}]\'></lobe-table>',
-    tag: 'lobe-table',
+      '<northcx-table columns=\'[{"title":"Model","key":"model"},{"title":"Cost","key":"cost","align":"right","format":"currency"}]\' data=\'[{"model":"Opus","cost":11236}]\'></northcx-table>',
+    tag: 'northcx-table',
   },
   {
     attributes: {
@@ -73,8 +73,8 @@ export const CANVAS_DATA_COMPONENTS: readonly CanvasComponentSpec[] = [
     category: 'data',
     children: 'none',
     description: 'Progress bar or ring.',
-    example: '<lobe-progress percent="61"></lobe-progress>',
-    tag: 'lobe-progress',
+    example: '<northcx-progress percent="61"></northcx-progress>',
+    tag: 'northcx-progress',
   },
   {
     attributes: {
@@ -90,8 +90,8 @@ export const CANVAS_DATA_COMPONENTS: readonly CanvasComponentSpec[] = [
     children: 'none',
     description: 'Ordered steps or a timeline.',
     example:
-      '<lobe-steps vertical items=\'[{"title":"Collect usage"},{"title":"Compare plans"}]\'></lobe-steps>',
-    tag: 'lobe-steps',
+      '<northcx-steps vertical items=\'[{"title":"Collect usage"},{"title":"Compare plans"}]\'></northcx-steps>',
+    tag: 'northcx-steps',
   },
   {
     attributes: {
@@ -108,8 +108,8 @@ export const CANVAS_DATA_COMPONENTS: readonly CanvasComponentSpec[] = [
     children: 'none',
     description: 'Label/value pairs, e.g. metadata or a comparison.',
     example:
-      '<lobe-descriptions items=\'[{"label":"Period","value":"Oct 2026"}]\'></lobe-descriptions>',
-    tag: 'lobe-descriptions',
+      '<northcx-descriptions items=\'[{"label":"Period","value":"Oct 2026"}]\'></northcx-descriptions>',
+    tag: 'northcx-descriptions',
   },
   {
     attributes: {
@@ -123,10 +123,10 @@ export const CANVAS_DATA_COMPONENTS: readonly CanvasComponentSpec[] = [
     category: 'data',
     children: 'none',
     description:
-      'One strip of several headline numbers. Use instead of a grid of <lobe-stat> for a row of KPIs.',
+      'One strip of several headline numbers. Use instead of a grid of <northcx-stat> for a row of KPIs.',
     example:
-      '<lobe-stat-group items=\'[{"label":"Cost","value":"$18,420","delta":"+23%","trend":"up"},{"label":"Calls","value":"1.28M"}]\'></lobe-stat-group>',
-    tag: 'lobe-stat-group',
+      '<northcx-stat-group items=\'[{"label":"Cost","value":"$18,420","delta":"+23%","trend":"up"},{"label":"Calls","value":"1.28M"}]\'></northcx-stat-group>',
+    tag: 'northcx-stat-group',
   },
   {
     attributes: {
@@ -148,8 +148,8 @@ export const CANVAS_DATA_COMPONENTS: readonly CanvasComponentSpec[] = [
     children: 'none',
     description: 'Feature matrix comparing a few options side by side.',
     example:
-      '<lobe-comparison-table options=\'["Pro","Team"]\' rows=\'[{"feature":"SSO","values":[false,true]},{"feature":"Seats","values":["1","Unlimited"]}]\'></lobe-comparison-table>',
-    tag: 'lobe-comparison-table',
+      '<northcx-comparison-table options=\'["Pro","Team"]\' rows=\'[{"feature":"SSO","values":[false,true]},{"feature":"Seats","values":["1","Unlimited"]}]\'></northcx-comparison-table>',
+    tag: 'northcx-comparison-table',
   },
   {
     attributes: {
@@ -162,10 +162,10 @@ export const CANVAS_DATA_COMPONENTS: readonly CanvasComponentSpec[] = [
     },
     category: 'data',
     children: 'none',
-    description: 'Vertical timeline of dated events. Use <lobe-steps> for how-to steps.',
+    description: 'Vertical timeline of dated events. Use <northcx-steps> for how-to steps.',
     example:
-      '<lobe-timeline items=\'[{"title":"Beta","time":"Sep 12","status":"done"},{"title":"GA","time":"Nov 3","status":"upcoming"}]\'></lobe-timeline>',
-    tag: 'lobe-timeline',
+      '<northcx-timeline items=\'[{"title":"Beta","time":"Sep 12","status":"done"},{"title":"GA","time":"Nov 3","status":"upcoming"}]\'></northcx-timeline>',
+    tag: 'northcx-timeline',
   },
   {
     attributes: {
@@ -181,8 +181,8 @@ export const CANVAS_DATA_COMPONENTS: readonly CanvasComponentSpec[] = [
     children: 'none',
     description: 'Calendar agenda: days with timed events, e.g. a conference or a week plan.',
     example:
-      '<lobe-agenda days=\'[{"date":"2026-10-05","events":[{"title":"Budget review","time":"10:00"}]}]\'></lobe-agenda>',
-    tag: 'lobe-agenda',
+      '<northcx-agenda days=\'[{"date":"2026-10-05","events":[{"title":"Budget review","time":"10:00"}]}]\'></northcx-agenda>',
+    tag: 'northcx-agenda',
   },
   {
     attributes: {
@@ -205,10 +205,11 @@ export const CANVAS_DATA_COMPONENTS: readonly CanvasComponentSpec[] = [
     },
     category: 'data',
     children: 'options',
-    description: 'List of rich items, each a <lobe-list-item>. A plain list of text is <ul>/<ol>.',
+    description:
+      'List of rich items, each a <northcx-list-item>. A plain list of text is <ul>/<ol>.',
     example:
-      '<lobe-list marker="number"><lobe-list-item label="Collect usage" description="Billing export"></lobe-list-item><lobe-list-item label="Compare plans"></lobe-list-item></lobe-list>',
-    tag: 'lobe-list',
+      '<northcx-list marker="number"><northcx-list-item label="Collect usage" description="Billing export"></northcx-list-item><northcx-list-item label="Compare plans"></northcx-list-item></northcx-list>',
+    tag: 'northcx-list',
   },
   {
     attributes: {
@@ -224,11 +225,11 @@ export const CANVAS_DATA_COMPONENTS: readonly CanvasComponentSpec[] = [
     },
     category: 'data',
     children: 'content',
-    description: 'One item of a <lobe-list>. Content below the label is optional.',
+    description: 'One item of a <northcx-list>. Content below the label is optional.',
     example:
-      '<lobe-list-item icon="database" label="Billing export" value="Oct 31"></lobe-list-item>',
-    parents: ['lobe-list'],
-    tag: 'lobe-list-item',
+      '<northcx-list-item icon="database" label="Billing export" value="Oct 31"></northcx-list-item>',
+    parents: ['northcx-list'],
+    tag: 'northcx-list-item',
   },
   {
     attributes: {
@@ -251,8 +252,8 @@ export const CANVAS_DATA_COMPONENTS: readonly CanvasComponentSpec[] = [
     children: 'none',
     description: 'Card for one product, place, person or listing.',
     example:
-      '<lobe-entity-card title="Team plan" subtitle="NorthCX" meta="$29 / seat / month" description="Shared agents and SSO."></lobe-entity-card>',
-    tag: 'lobe-entity-card',
+      '<northcx-entity-card title="Team plan" subtitle="NorthCX" meta="$29 / seat / month" description="Shared agents and SSO."></northcx-entity-card>',
+    tag: 'northcx-entity-card',
   },
   {
     attributes: {
@@ -263,8 +264,8 @@ export const CANVAS_DATA_COMPONENTS: readonly CanvasComponentSpec[] = [
     category: 'data',
     children: 'none',
     description: 'Read-only star rating.',
-    example: '<lobe-rating value="4.5" count="128"></lobe-rating>',
-    tag: 'lobe-rating',
+    example: '<northcx-rating value="4.5" count="128"></northcx-rating>',
+    tag: 'northcx-rating',
   },
   {
     attributes: {
@@ -277,8 +278,8 @@ export const CANVAS_DATA_COMPONENTS: readonly CanvasComponentSpec[] = [
     category: 'data',
     children: 'none',
     description: 'Person avatar with name and subtitle.',
-    example: '<lobe-avatar name="Ana Ruiz" subtitle="Finance"></lobe-avatar>',
-    tag: 'lobe-avatar',
+    example: '<northcx-avatar name="Ana Ruiz" subtitle="Finance"></northcx-avatar>',
+    tag: 'northcx-avatar',
   },
   {
     attributes: {
@@ -294,8 +295,8 @@ export const CANVAS_DATA_COMPONENTS: readonly CanvasComponentSpec[] = [
     children: 'none',
     description: 'Overlapping avatar stack with +N overflow.',
     example:
-      '<lobe-avatar-group people=\'[{"name":"Ana"},{"name":"Bo"}]\' label="Owners"></lobe-avatar-group>',
-    tag: 'lobe-avatar-group',
+      '<northcx-avatar-group people=\'[{"name":"Ana"},{"name":"Bo"}]\' label="Owners"></northcx-avatar-group>',
+    tag: 'northcx-avatar-group',
   },
   {
     attributes: {
@@ -303,10 +304,10 @@ export const CANVAS_DATA_COMPONENTS: readonly CanvasComponentSpec[] = [
     },
     category: 'data',
     children: 'options',
-    description: 'Grid of project images with captions; each image is a <lobe-image>.',
+    description: 'Grid of project images with captions; each image is a <northcx-image>.',
     example:
-      '<lobe-image-gallery columns="2"><lobe-image src="img/before.png" caption="Before"></lobe-image><lobe-image src="img/after.png" caption="After"></lobe-image></lobe-image-gallery>',
-    tag: 'lobe-image-gallery',
+      '<northcx-image-gallery columns="2"><northcx-image src="img/before.png" caption="Before"></northcx-image><northcx-image src="img/after.png" caption="After"></northcx-image></northcx-image-gallery>',
+    tag: 'northcx-image-gallery',
   },
   {
     attributes: {
@@ -315,9 +316,9 @@ export const CANVAS_DATA_COMPONENTS: readonly CanvasComponentSpec[] = [
     },
     category: 'data',
     children: 'none',
-    description: 'One image of a <lobe-image-gallery>.',
-    example: '<lobe-image src="img/before.png" caption="Before"></lobe-image>',
-    parents: ['lobe-image-gallery'],
-    tag: 'lobe-image',
+    description: 'One image of a <northcx-image-gallery>.',
+    example: '<northcx-image src="img/before.png" caption="Before"></northcx-image>',
+    parents: ['northcx-image-gallery'],
+    tag: 'northcx-image',
   },
 ];

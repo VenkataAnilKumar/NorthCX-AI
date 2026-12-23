@@ -7,7 +7,7 @@ import { TopicModel } from '@/database/models/topic';
 import type { TrashRegisterEntry } from '@/database/models/trash';
 import { FileDeletionRepository } from '@/database/repositories/fileDeletion';
 import type { FileItem, TopicItem } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import {
   type TrashCascade,
@@ -74,7 +74,7 @@ export const topicHandler: TrashHandler = {
     await assertNoPendingWorktreeCleanup(topicModel, root.resourceId);
 
     const removedFiles = await ctx.db.transaction(async (tx): Promise<FileItem[]> => {
-      const db = tx as unknown as LobeChatDatabase;
+      const db = tx as unknown as NorthCXDatabase;
       const fileModel = new FileModel(db, ctx.userId, ctx.workspaceId);
       const fileDeletion = new FileDeletionRepository(db, ctx.userId, ctx.workspaceId);
 

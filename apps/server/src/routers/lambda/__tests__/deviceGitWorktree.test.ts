@@ -32,13 +32,13 @@ describe('device.addGitWorktree', () => {
   });
 
   it('sends the central worktree path the renderer previews', async () => {
-    await caller.addGitWorktree({ branch: 'feat/x', deviceId: 'device', path: '/code/lobehub' });
+    await caller.addGitWorktree({ branch: 'feat/x', deviceId: 'device', path: '/code/northcx' });
 
     const { worktreePath } = mocks.addGitWorktree.mock.calls[0][0];
     expect(worktreePath).toBe(
-      deriveWorktreePath('/code/lobehub', 'feat/x', { homeDir: '/Users/me' }),
+      deriveWorktreePath('/code/northcx', 'feat/x', { homeDir: '/Users/me' }),
     );
-    expect(worktreePath).toMatch(/^\/Users\/me\/\.lobehub\/worktrees\/lobehub-[\da-f]{8}\/feat-x$/);
+    expect(worktreePath).toMatch(/^\/Users\/me\/\.northcx\/worktrees\/northcx-[\da-f]{8}\/feat-x$/);
     expect(mocks.queryDeviceSystemInfo).toHaveBeenCalledWith('user', 'device', undefined, {
       maxAgeMs: expect.any(Number),
     });
@@ -50,34 +50,34 @@ describe('device.addGitWorktree', () => {
     await caller.addGitWorktree({
       branch: 'feat/x',
       deviceId: 'device',
-      path: '/Users/me/.lobehub/worktrees/lobehub-0000beef/feat-a',
-      sourcePath: '/code/lobehub',
+      path: '/Users/me/.northcx/worktrees/northcx-0000beef/feat-a',
+      sourcePath: '/code/northcx',
     });
 
     expect(mocks.addGitWorktree.mock.calls[0][0]).toMatchObject({
-      path: '/Users/me/.lobehub/worktrees/lobehub-0000beef/feat-a',
-      worktreePath: deriveWorktreePath('/code/lobehub', 'feat/x', { homeDir: '/Users/me' }),
+      path: '/Users/me/.northcx/worktrees/northcx-0000beef/feat-a',
+      worktreePath: deriveWorktreePath('/code/northcx', 'feat/x', { homeDir: '/Users/me' }),
     });
   });
 
   it('falls back to the sibling layout when the device reports no home', async () => {
     mocks.queryDeviceSystemInfo.mockResolvedValue(undefined);
 
-    await caller.addGitWorktree({ branch: 'feat/x', deviceId: 'device', path: '/code/lobehub' });
+    await caller.addGitWorktree({ branch: 'feat/x', deviceId: 'device', path: '/code/northcx' });
 
-    expect(mocks.addGitWorktree.mock.calls[0][0].worktreePath).toBe('/code/lobehub-feat-x');
+    expect(mocks.addGitWorktree.mock.calls[0][0].worktreePath).toBe('/code/northcx-feat-x');
   });
 
   it('ignores a client-supplied absolute target', async () => {
     await caller.addGitWorktree({
       branch: 'feat/x',
       deviceId: 'device',
-      path: '/code/lobehub',
+      path: '/code/northcx',
       worktreePath: '/etc/evil',
     } as never);
 
     expect(mocks.addGitWorktree.mock.calls[0][0].worktreePath).toBe(
-      deriveWorktreePath('/code/lobehub', 'feat/x', { homeDir: '/Users/me' }),
+      deriveWorktreePath('/code/northcx', 'feat/x', { homeDir: '/Users/me' }),
     );
   });
 
@@ -87,18 +87,18 @@ describe('device.addGitWorktree', () => {
     await caller.addGitWorktree({
       branch: 'feat/x',
       deviceId: 'device',
-      path: '/code/lobehub',
+      path: '/code/northcx',
       sourcePath: '/Users/me/.ssh/x',
     });
 
-    expect(mocks.addGitWorktree.mock.calls[0][0].worktreePath).toBe('/code/lobehub-feat-x');
+    expect(mocks.addGitWorktree.mock.calls[0][0].worktreePath).toBe('/code/northcx-feat-x');
   });
 
   it('forwards the start point to the device', async () => {
     await caller.addGitWorktree({
       branch: 'feat/x',
       deviceId: 'device',
-      path: '/code/lobehub',
+      path: '/code/northcx',
       startPoint: 'canary',
     });
 
@@ -112,13 +112,13 @@ describe('device.addGitWorktree', () => {
     await caller.addGitWorktree({
       branch,
       deviceId: 'device',
-      path: '/code/lobehub',
+      path: '/code/northcx',
       stripBranchPrefix: true,
     });
-    await caller.addGitWorktree({ branch, deviceId: 'device', path: '/code/lobehub' });
+    await caller.addGitWorktree({ branch, deviceId: 'device', path: '/code/northcx' });
 
     const [stripped, plain] = mocks.addGitWorktree.mock.calls.map((call) => call[0].worktreePath);
-    expect(stripped).toMatch(/\/lobehub-[\da-f]{8}\/202611170300-quiet-hill$/);
-    expect(plain).toBe(deriveWorktreePath('/code/lobehub', branch, { homeDir: '/Users/me' }));
+    expect(stripped).toMatch(/\/northcx-[\da-f]{8}\/202611170300-quiet-hill$/);
+    expect(plain).toBe(deriveWorktreePath('/code/northcx', branch, { homeDir: '/Users/me' }));
   });
 });

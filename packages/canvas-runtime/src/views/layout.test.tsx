@@ -10,7 +10,7 @@ import { layoutViews } from './layout';
 
 beforeAll(() => {
   const hosts = createHostRoot({ onError: vi.fn(), wrap: (children) => children });
-  for (const tag of ['lobe-card', 'lobe-grid'])
+  for (const tag of ['northcx-card', 'northcx-grid'])
     customElements.define(
       tag,
       defineCanvasElement(CANVAS_COMPONENT_MAP.get(tag)!, layoutViews[tag], () => hosts),
@@ -29,20 +29,20 @@ const mount = async (html: string) => {
 describe('layout views', () => {
   it('draws a card with its title above the slotted content', async () => {
     const main = await mount(
-      '<lobe-card title="By model" variant="filled"><p id="body">x</p></lobe-card>',
+      '<northcx-card title="By model" variant="filled"><p id="body">x</p></northcx-card>',
     );
-    const card = main.querySelector('[data-lobe-canvas-card]')!;
+    const card = main.querySelector('[data-northcx-canvas-card]')!;
 
-    expect(card.getAttribute('data-lobe-canvas-card')).toBe('filled');
-    expect(card.querySelector('[data-lobe-canvas-card-title]')?.textContent).toBe('By model');
-    expect(card.querySelector('[data-lobe-canvas-card-body] #body')).not.toBeNull();
+    expect(card.getAttribute('data-northcx-canvas-card')).toBe('filled');
+    expect(card.querySelector('[data-northcx-canvas-card-title]')?.textContent).toBe('By model');
+    expect(card.querySelector('[data-northcx-canvas-card-body] #body')).not.toBeNull();
   });
 
   it('marks the grid with its column count', async () => {
-    const main = await mount('<lobe-grid rows="3"><div>a</div></lobe-grid>');
+    const main = await mount('<northcx-grid rows="3"><div>a</div></northcx-grid>');
 
     expect(
-      main.querySelector('[data-lobe-canvas-grid]')?.getAttribute('data-lobe-canvas-grid'),
+      main.querySelector('[data-northcx-canvas-grid]')?.getAttribute('data-northcx-canvas-grid'),
     ).toBe('3');
   });
 });

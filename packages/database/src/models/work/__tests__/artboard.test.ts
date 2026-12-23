@@ -132,7 +132,7 @@ describe('WorkModel · artboard publish', () => {
     publishedRevision: 4,
     publisherUserId: userId,
     snapshotHash: 'hash_1',
-    url: 'https://board.lobe.page',
+    url: 'https://board.pages.example.com',
   };
 
   it('records the share on the Work and finds it again', async () => {
@@ -142,7 +142,7 @@ describe('WorkModel · artboard publish', () => {
     await model.recordArtboardPublish(artboardId, publish);
     const work = await model.findArtboardWork(artboardId);
 
-    expect(work?.url).toBe('https://board.lobe.page');
+    expect(work?.url).toBe('https://board.pages.example.com');
     expect(work?.metadata?.artboardPublish).toEqual({
       deploymentId: 'dep_1',
       publishedRevision: 4,
@@ -161,7 +161,7 @@ describe('WorkModel · artboard publish', () => {
     );
     const work = await model.findArtboardWork(artboardId);
 
-    expect(work?.url).toBe('https://board.lobe.page');
+    expect(work?.url).toBe('https://board.pages.example.com');
     expect(work?.metadata?.artboardPublish?.deploymentId).toBe('dep_1');
   });
 
@@ -206,7 +206,7 @@ describe('WorkModel · artboard publish', () => {
 
     expect(await model.findArtboardPublishedUrls([])).toEqual(new Map());
     expect([...(await model.findArtboardPublishedUrls([artboardId, unpublished.id]))]).toEqual([
-      [artboardId, 'https://board.lobe.page'],
+      [artboardId, 'https://board.pages.example.com'],
     ]);
     // Another user's Work stays out of scope even for the same board id.
     expect(await new WorkModel(serverDB, userId2).findArtboardPublishedUrls([artboardId])).toEqual(
@@ -238,7 +238,7 @@ describe('WorkModel · artboard publish', () => {
     // A bare link without publish metadata is not a share either.
     await serverDB
       .update(works)
-      .set({ metadata: {}, url: 'https://board.lobe.page' })
+      .set({ metadata: {}, url: 'https://board.pages.example.com' })
       .where(eq(works.id, work.id));
     expect(await model.findArtboardPublishedUrls([artboardId])).toEqual(new Map());
   });

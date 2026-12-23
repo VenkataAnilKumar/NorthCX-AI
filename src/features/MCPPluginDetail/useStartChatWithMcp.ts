@@ -63,7 +63,7 @@ export const buildMcpChatDraft = (identifier: string, name: string) => {
 };
 
 /**
- * Open a new LobeAI topic with the MCP server's chip staged in the composer,
+ * Open a new NorthCXAI topic with the MCP server's chip staged in the composer,
  * unsent. Returns `undefined` until the inbox agent is known.
  */
 export const useStartChatWithMcp = () => {

@@ -2,14 +2,14 @@ import type { CheckpointConfig } from '@northcx/types';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { TaskModel } from '@/database/models/task';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { normalizeCheckpointTaskRefs } from './utils';
 
 afterEach(() => vi.restoreAllMocks());
 describe('normalizeCheckpointTaskRefs', () => {
   it('preserves a consistent round-trip without a task lookup, including original order', async () => {
-    const model = new TaskModel({} as LobeChatDatabase, 'user');
+    const model = new TaskModel({} as NorthCXDatabase, 'user');
     const resolve = vi.spyOn(model, 'resolveRefs');
     const checkpoint: CheckpointConfig = {
       tasks: {
@@ -27,7 +27,7 @@ describe('normalizeCheckpointTaskRefs', () => {
     expect(resolve).not.toHaveBeenCalled();
   });
   it('clears stale pairs alongside an explicitly emptied list', async () => {
-    const model = new TaskModel({} as LobeChatDatabase, 'user');
+    const model = new TaskModel({} as NorthCXDatabase, 'user');
     vi.spyOn(model, 'resolveRefs').mockResolvedValue({
       ambiguous: [],
       missing: [],

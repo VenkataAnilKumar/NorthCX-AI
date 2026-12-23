@@ -11,7 +11,7 @@ import {
   acceptanceFlowNodes as nodes,
   acceptanceFlows as flows,
 } from '../../schemas/acceptanceFlow';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AcceptanceFlowModel } from '../acceptanceFlow';
 import { createProxyTestDB } from './_proxyTestDB';
 
@@ -312,7 +312,7 @@ describe('AcceptanceFlowModel coverage · graph expansion', () => {
     await expect(
       db.transaction(async (tx) => {
         await tx.delete(verifyCriteria).where(eq(verifyCriteria.id, assetId));
-        await new AcceptanceFlowModel(tx as unknown as LobeChatDatabase, owner).list(acceptanceId);
+        await new AcceptanceFlowModel(tx as unknown as NorthCXDatabase, owner).list(acceptanceId);
       }),
     ).rejects.toThrow('Check asset not found');
 
@@ -336,7 +336,7 @@ describe('AcceptanceFlowModel coverage · graph expansion', () => {
     await expect(
       db.transaction(async (tx) => {
         await tx.delete(flows).where(eq(flows.id, child.flowId));
-        await new AcceptanceFlowModel(tx as unknown as LobeChatDatabase, owner).list(acceptanceId);
+        await new AcceptanceFlowModel(tx as unknown as NorthCXDatabase, owner).list(acceptanceId);
       }),
     ).rejects.toThrow('Flow not found');
 

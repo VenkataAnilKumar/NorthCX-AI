@@ -33,23 +33,23 @@ const toolMessage = (
 });
 
 const readFileResult = (path: string, content: string, loc?: [number, number]) =>
-  toolMessage('lobe-local-system', 'readFile', content, {
+  toolMessage('northcx-local-system', 'readFile', content, {
     plugin: {
       apiName: 'readFile',
       // Canonical wire shape: arguments arrive as the serialized JSON string
       // from the model's tool call, not a parsed object.
       arguments: JSON.stringify({ loc, path }),
-      identifier: 'lobe-local-system',
+      identifier: 'northcx-local-system',
     },
     pluginState: { loc, path },
   });
 
 const writeFileResult = (path: string) =>
-  toolMessage('lobe-local-system', 'writeFile', `Successfully wrote to ${path}`, {
+  toolMessage('northcx-local-system', 'writeFile', `Successfully wrote to ${path}`, {
     plugin: {
       apiName: 'writeFile',
       arguments: JSON.stringify({ path }),
-      identifier: 'lobe-local-system',
+      identifier: 'northcx-local-system',
     },
     pluginState: { path, success: true },
   });
@@ -121,7 +121,7 @@ describe('StaleToolResultTrimProcessor', () => {
     const images = (n: number) =>
       Array.from({ length: n }, (_, i) => ({ mediaType: 'image/png', url: `https://app/f/${i}` }));
     const readWithImages = (n: number) =>
-      toolMessage('lobe-message', 'readMessages', 'Fetched 3 messages', {
+      toolMessage('northcx-message', 'readMessages', 'Fetched 3 messages', {
         pluginState: { images: images(n), messages: [] },
       });
     // Old read, filler pushing it out of the recency tail, then the turn boundary.
@@ -182,8 +182,8 @@ describe('StaleToolResultTrimProcessor', () => {
 
   it('trims stale browser snapshots outside the recency window', async () => {
     const messages = [
-      toolMessage('lobe-browser', 'snapshot', '- button "写作" [ref=e1]\n'.repeat(100)),
-      toolMessage('lobe-browser', 'snapshot', '- button "大纲" [ref=e2]\n'.repeat(100)),
+      toolMessage('northcx-browser', 'snapshot', '- button "写作" [ref=e1]\n'.repeat(100)),
+      toolMessage('northcx-browser', 'snapshot', '- button "大纲" [ref=e2]\n'.repeat(100)),
       ...recencyPadding(3),
     ];
 
@@ -199,7 +199,7 @@ describe('StaleToolResultTrimProcessor', () => {
   // dropping it wholesale.
   it('keeps a head excerpt of old readPage text instead of dropping it', async () => {
     const pageText = `Page: Example (https://example.com)\n${'article body '.repeat(500)}`;
-    const messages = [toolMessage('lobe-browser', 'readPage', pageText), ...recencyPadding(3)];
+    const messages = [toolMessage('northcx-browser', 'readPage', pageText), ...recencyPadding(3)];
 
     const result = await createProcessor().process(createContext(messages));
 
@@ -214,7 +214,7 @@ describe('StaleToolResultTrimProcessor', () => {
 
   it('leaves short readPage results intact', async () => {
     const messages = [
-      toolMessage('lobe-browser', 'readPage', 'short page text'),
+      toolMessage('northcx-browser', 'readPage', 'short page text'),
       ...recencyPadding(3),
     ];
 
@@ -226,7 +226,7 @@ describe('StaleToolResultTrimProcessor', () => {
   it('keeps the head and tail of old command output', async () => {
     const longOutput = `HEAD-${'a'.repeat(2000)}-TAIL`;
     const messages = [
-      toolMessage('lobe-local-system', 'runCommand', longOutput),
+      toolMessage('northcx-local-system', 'runCommand', longOutput),
       ...recencyPadding(3),
     ];
 
@@ -246,7 +246,7 @@ describe('StaleToolResultTrimProcessor', () => {
   it('trims old web-browsing results to a head excerpt', async () => {
     const longPage = `<crawlResults>${'p'.repeat(5000)}</crawlResults>`;
     const messages = [
-      toolMessage('lobe-web-browsing', 'crawlSinglePage', longPage),
+      toolMessage('northcx-web-browsing', 'crawlSinglePage', longPage),
       ...recencyPadding(3),
     ];
 
@@ -264,7 +264,7 @@ describe('StaleToolResultTrimProcessor', () => {
 
   it('never trims error results', async () => {
     const messages = [
-      toolMessage('lobe-browser', 'snapshot', 'e'.repeat(5000), {
+      toolMessage('northcx-browser', 'snapshot', 'e'.repeat(5000), {
         pluginError: { message: 'Script failed to execute' },
       }),
       ...recencyPadding(3),
@@ -278,7 +278,7 @@ describe('StaleToolResultTrimProcessor', () => {
   it('never touches the recency window', async () => {
     const messages = [
       ...recencyPadding(3),
-      toolMessage('lobe-browser', 'snapshot', 'recent snapshot '.repeat(100)),
+      toolMessage('northcx-browser', 'snapshot', 'recent snapshot '.repeat(100)),
     ];
 
     const result = await createProcessor().process(createContext(messages));
@@ -305,7 +305,7 @@ describe('StaleToolResultTrimProcessor', () => {
     const messages = [
       readFileResult('/a.ts', 'x'.repeat(5000), [0, 200]),
       writeFileResult('/a.ts'),
-      toolMessage('lobe-browser', 'snapshot', 'snap '.repeat(500)),
+      toolMessage('northcx-browser', 'snapshot', 'snap '.repeat(500)),
       ...recencyPadding(3),
     ];
 
@@ -358,7 +358,7 @@ describe('StaleToolResultTrimProcessor', () => {
       keepRecentMessages: 3,
       minTotalToolChars: 0,
     });
-    const staleSnapshot = toolMessage('lobe-browser', 'snapshot', 'snap '.repeat(500));
+    const staleSnapshot = toolMessage('northcx-browser', 'snapshot', 'snap '.repeat(500));
     const messages = [
       { content: 'older turn', id: 'm0', role: 'assistant' },
       staleSnapshot, // index 1: inside the 3-message protected tail at turn start
@@ -375,22 +375,22 @@ describe('StaleToolResultTrimProcessor', () => {
   });
 
   it('parses serialized string arguments when pluginState is absent', async () => {
-    const legacyRead = toolMessage('lobe-local-system', 'readFile', 'x'.repeat(5000), {
+    const legacyRead = toolMessage('northcx-local-system', 'readFile', 'x'.repeat(5000), {
       plugin: {
         apiName: 'readFile',
         arguments: JSON.stringify({ path: '/legacy.ts' }),
-        identifier: 'lobe-local-system',
+        identifier: 'northcx-local-system',
       },
     });
     const legacyWrite = toolMessage(
-      'lobe-local-system',
+      'northcx-local-system',
       'writeFile',
       'Successfully wrote to /legacy.ts',
       {
         plugin: {
           apiName: 'writeFile',
           arguments: JSON.stringify({ path: '/legacy.ts' }),
-          identifier: 'lobe-local-system',
+          identifier: 'northcx-local-system',
         },
       },
     );
@@ -508,7 +508,7 @@ describe('StaleToolResultTrimProcessor', () => {
         apiName: 'readFile',
         arguments: JSON.stringify({ loc: [0, 200], path: '/a.ts' }),
         id: 'call_read',
-        identifier: 'lobe-local-system',
+        identifier: 'northcx-local-system',
         type: 'builtin',
       };
       const writeCall = {
@@ -603,7 +603,7 @@ describe('StaleToolResultTrimProcessor', () => {
           role: 'user',
         },
         // in-flight output appended as the operation progresses
-        toolMessage('lobe-local-system', 'runCommand', 'y'.repeat(inFlightChars)),
+        toolMessage('northcx-local-system', 'runCommand', 'y'.repeat(inFlightChars)),
         ...recencyPadding(3),
       ];
 
@@ -629,7 +629,7 @@ describe('StaleToolResultTrimProcessor', () => {
         writeFileResult('/a.ts'),
         { content: 'start', id: 'u1', role: 'user' },
         // in-flight tool output pushes total tool chars past the gate
-        toolMessage('lobe-local-system', 'runCommand', 'y'.repeat(50_000)),
+        toolMessage('northcx-local-system', 'runCommand', 'y'.repeat(50_000)),
         ...recencyPadding(3),
       ];
 
@@ -844,11 +844,11 @@ describe('StaleToolResultTrimProcessor', () => {
     it('ignores failed writes when superseding reads', async () => {
       const messages = [
         readFileResult('/a.ts', 'x'.repeat(5000), [0, 200]),
-        toolMessage('lobe-local-system', 'writeFile', 'Error: disk full', {
+        toolMessage('northcx-local-system', 'writeFile', 'Error: disk full', {
           plugin: {
             apiName: 'writeFile',
             arguments: JSON.stringify({ path: '/a.ts' }),
-            identifier: 'lobe-local-system',
+            identifier: 'northcx-local-system',
           },
           pluginError: { message: 'disk full' },
           pluginState: { path: '/a.ts', success: false },
@@ -891,11 +891,11 @@ describe('StaleToolResultTrimProcessor', () => {
     // drop pluginState.images, or MessageContentProcessor still sends the
     // stale image as image_url parts.
     it('clears image attachments when an image read result is trimmed', async () => {
-      const imageRead = toolMessage('lobe-local-system', 'readFile', '[Image: design.png]', {
+      const imageRead = toolMessage('northcx-local-system', 'readFile', '[Image: design.png]', {
         plugin: {
           apiName: 'readFile',
           arguments: JSON.stringify({ path: '/design.png' }),
-          identifier: 'lobe-local-system',
+          identifier: 'northcx-local-system',
         },
         pluginState: {
           images: [
@@ -916,7 +916,7 @@ describe('StaleToolResultTrimProcessor', () => {
     // grow once the trim notice is appended — never admit it.
     it('rejects replacements that would grow the payload', async () => {
       const messages = [
-        toolMessage('lobe-web-browsing', 'crawlSinglePage', 'p'.repeat(101)),
+        toolMessage('northcx-web-browsing', 'crawlSinglePage', 'p'.repeat(101)),
         ...recencyPadding(3),
       ];
 
@@ -1029,13 +1029,13 @@ describe('StaleToolResultTrimProcessor', () => {
     it('trims oversized writeFile, editFile, and executeCode arguments into valid JSON placeholders', async () => {
       const messages = [
         assistantToolCall(
-          'lobe-local-system',
+          'northcx-local-system',
           'writeFile',
           { content: 'a'.repeat(5000), path: '/src/app.ts' },
           'a1',
         ),
         assistantToolCall(
-          'lobe-local-system',
+          'northcx-local-system',
           'editFile',
           {
             file_path: '/src/app.ts',
@@ -1045,7 +1045,7 @@ describe('StaleToolResultTrimProcessor', () => {
           'a2',
         ),
         assistantToolCall(
-          'lobe-cloud-sandbox',
+          'northcx-cloud-sandbox',
           'editFile',
           {
             path: '/workspace/main.py',
@@ -1055,7 +1055,7 @@ describe('StaleToolResultTrimProcessor', () => {
           'a3',
         ),
         assistantToolCall(
-          'lobe-cloud-sandbox',
+          'northcx-cloud-sandbox',
           'executeCode',
           {
             code: 'x = 1\n'.repeat(1000),
@@ -1116,7 +1116,7 @@ describe('StaleToolResultTrimProcessor', () => {
             {
               function: {
                 arguments: JSON.stringify({ content: 'z'.repeat(4000), path: '/out.txt' }),
-                name: 'lobe-cloud-sandbox____writeFile',
+                name: 'northcx-cloud-sandbox____writeFile',
               },
               id: 'tc-1',
               type: 'function',
@@ -1136,13 +1136,13 @@ describe('StaleToolResultTrimProcessor', () => {
 
     it('keeps small arguments and recency-window tool calls untouched', async () => {
       const smallCall = assistantToolCall(
-        'lobe-local-system',
+        'northcx-local-system',
         'writeFile',
         { content: 'small body', path: '/small.ts' },
         'small',
       );
       const recentBigCall = assistantToolCall(
-        'lobe-local-system',
+        'northcx-local-system',
         'writeFile',
         { content: 'b'.repeat(6000), path: '/recent.ts' },
         'recent',
@@ -1157,7 +1157,7 @@ describe('StaleToolResultTrimProcessor', () => {
 
     it('skips trimming tool-call arguments on a warm follow-up when savings do not pay back', async () => {
       const writeCall = assistantToolCall(
-        'lobe-local-system',
+        'northcx-local-system',
         'writeFile',
         { content: 'w'.repeat(3000), path: '/a.ts' },
         'warm-write',
@@ -1181,7 +1181,7 @@ describe('StaleToolResultTrimProcessor', () => {
     it('counts closed tool-call arguments toward minTotalToolChars', async () => {
       const messages = [
         assistantToolCall(
-          'lobe-local-system',
+          'northcx-local-system',
           'writeFile',
           { content: 'w'.repeat(120_000), path: '/huge.ts' },
           'huge-write',
@@ -1199,8 +1199,8 @@ describe('StaleToolResultTrimProcessor', () => {
     it('protects whitelisted instructional tools from both result and call-arg trimming', async () => {
       const defaultProtectedMessages = [
         toolMessage('builtin-skills', 'runCommand', 's'.repeat(5000)),
-        toolMessage('lobe-skills', 'runCommand', 'l'.repeat(5000)),
-        toolMessage('lobe-activator', 'activateTools', 'a'.repeat(5000)),
+        toolMessage('northcx-skills', 'runCommand', 'l'.repeat(5000)),
+        toolMessage('northcx-activator', 'activateTools', 'a'.repeat(5000)),
         ...recencyPadding(3),
       ];
       const defaultResult = await createProcessor().process(
@@ -1213,7 +1213,7 @@ describe('StaleToolResultTrimProcessor', () => {
 
       const readResult = readFileResult('/a.ts', 'x'.repeat(5000), [0, 200]);
       const writeCall = assistantToolCall(
-        'lobe-local-system',
+        'northcx-local-system',
         'writeFile',
         { content: 'w'.repeat(5000), path: '/a.ts' },
         'protected-write',
@@ -1223,7 +1223,7 @@ describe('StaleToolResultTrimProcessor', () => {
       const processor = new StaleToolResultTrimProcessor({
         keepRecentMessages: 3,
         minTotalToolChars: 0,
-        protectedToolIdentifiers: ['lobe-local-system'],
+        protectedToolIdentifiers: ['northcx-local-system'],
       });
       const result = await processor.process(createContext(messages));
       expect(result.messages[0].content).toBe('x'.repeat(5000));

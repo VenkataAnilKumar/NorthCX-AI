@@ -90,7 +90,7 @@ const Agent = memo<BuiltinRenderProps<AgentArgs, unknown, string>>(
         {prompt && (
           <Flexbox>
             <Text className={stylex.props(styles.label).className} style={{ marginBlockEnd: 4 }}>
-              {t('builtins.lobe-claude-code.agent.instruction')}
+              {t('builtins.northcx-claude-code.agent.instruction')}
             </Text>
             <Flexbox className={stylex.props(styles.promptBox).className}>
               <Markdown style={{ maxHeight: 240, overflow: 'auto' }} variant={'chat'}>
@@ -109,7 +109,7 @@ const Agent = memo<BuiltinRenderProps<AgentArgs, unknown, string>>(
               justify={'space-between'}
             >
               <Text className={stylex.props(styles.label).className}>
-                {t('builtins.lobe-claude-code.agent.result')}
+                {t('builtins.northcx-claude-code.agent.result')}
               </Text>
               {subagentThread && (
                 <Button

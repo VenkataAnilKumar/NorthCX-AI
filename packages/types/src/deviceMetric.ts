@@ -27,8 +27,8 @@ export const DEVICE_METRIC_MAX_BATCH = 500;
  * `connected` records whether the device held a live gateway connection when
  * the sample was taken. Samples are buffered on the device and uploaded later,
  * so a stretch of `connected: false` samples means "the machine was running
- * but could not reach LobeHub", while a stretch with no samples at all means
- * the machine (or the LobeHub process on it) was not running.
+ * but could not reach NorthCX", while a stretch with no samples at all means
+ * the machine (or the NorthCX process on it) was not running.
  */
 export const deviceMetricSampleSchema = z.object({
   connected: z.boolean(),
@@ -89,7 +89,7 @@ const average = (values: (number | null | undefined)[]): number | null => {
 /**
  * Average raw samples into `bucketMs`-wide buckets over `[from, to]`,
  * ascending. Buckets with no samples are absent — the gap IS the signal (the
- * machine, or LobeHub on it, was not running).
+ * machine, or NorthCX on it, was not running).
  */
 export const bucketDeviceMetrics = (
   samples: DeviceMetricSample[],

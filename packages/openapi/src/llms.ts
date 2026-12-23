@@ -25,7 +25,7 @@ const HTTP_METHODS = ['get', 'post', 'put', 'patch', 'delete'];
 const SCHEMA_REF_PREFIX = '#/components/schemas/';
 const MAX_DEPTH = 12;
 const RULES = [
-  'Authenticate every request with `Authorization: Bearer <token>`. The token is an API key (`sk-lh-...`) a person creates in Settings → API Keys, or an OIDC access token. Never invent one: ask the user for it.',
+  'Authenticate every request with `Authorization: Bearer <token>`. The token is an API key (`sk-ncx-...`) a person creates in Settings → API Keys, or an OIDC access token. Never invent one: ask the user for it.',
   'Most responses are an envelope `{ success: true, data, timestamp }`; read the payload from `data`. The reference below names the type of `data`.',
   'Errors answer `{ success: false, code, message, details?, requestId }`. Branch on `code`, not on `message`. `validation_error` lists each failing field in `details`. Quote `requestId` when reporting a problem.',
   'Each operation lists the API key scopes it needs. A 403 `insufficient_scope` means the key lacks one: tell the user which scope to add instead of retrying.',
@@ -33,7 +33,7 @@ const RULES = [
   'Lists take `limit` (1–100, default 20) and `cursor`. Follow `nextCursor` until it is `null`. Do not use the deprecated `page`, `pageSize` or `offset`.',
   'On 429 `rate_limited`, wait `Retry-After` seconds. Retry 500, 502 and 503 with backoff, and send the same `Idempotency-Key` header on every retry of a POST so it runs once.',
   'Long work is asynchronous: `POST /runs` and `POST /videos/generations` answer 202 with an id. Poll the resource or stream `GET /runs/{id}/events` instead of waiting on the first response.',
-  'In TypeScript prefer the official SDK `@northcx/sdk` (`createLobeHub({ apiKey })`): its method names are the operationIds listed here, such as `agents.list`.',
+  'In TypeScript prefer the official SDK `@northcx/sdk` (`createNorthCX({ apiKey })`): its method names are the operationIds listed here, such as `agents.list`.',
 ];
 
 const isRecord = (value: unknown): value is Schema =>

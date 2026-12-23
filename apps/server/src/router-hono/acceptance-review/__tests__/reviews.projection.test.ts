@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { randomUUID } from 'node:crypto';
 
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import {
   acceptances,
   files,
@@ -25,7 +25,7 @@ import {
 } from '@/server/routers/lambda/__tests__/integration/setup';
 import { ProjectReviewService } from '@/server/services/projectReview';
 
-let serverDB: LobeChatDatabase;
+let serverDB: NorthCXDatabase;
 
 vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: async () => serverDB }));
 vi.mock('@/libs/oidc-provider/jwt', () => ({
@@ -33,7 +33,7 @@ vi.mock('@/libs/oidc-provider/jwt', () => ({
     const [userId, kind, id, origin] = token.split('|');
     if (kind === 'site')
       return {
-        clientId: 'lobehub-acceptance',
+        clientId: 'northcx-acceptance',
         expiresAt: 2_000_000_000,
         site: { origin, siteId: id },
         userId,
@@ -53,7 +53,7 @@ vi.mock('@/server/workflows/expertiseRejection', () => ({
 }));
 vi.mock('@/envs/app', async (importOriginal) => {
   const original = await importOriginal<{ appEnv: Record<string, unknown> }>();
-  return { ...original, appEnv: { ...original.appEnv, APP_URL: 'https://app.lobehub.test/' } };
+  return { ...original, appEnv: { ...original.appEnv, APP_URL: 'https://app.northcx.test/' } };
 });
 
 const { default: app } = await import('../index');
@@ -245,7 +245,7 @@ describe('a submitted review with a delivery', () => {
     expect(body).toMatchObject({
       counts: { agentPassed: 1, humanPassed: 0, marks: 2 },
       phase: 'delivered',
-      reportUrl: `https://app.lobehub.test/acceptance/${deliveryId}`,
+      reportUrl: `https://app.northcx.test/acceptance/${deliveryId}`,
     });
     expect(body.marks[0].result).toEqual({
       agent: {

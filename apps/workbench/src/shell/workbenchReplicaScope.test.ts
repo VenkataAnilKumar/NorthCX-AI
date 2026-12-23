@@ -34,7 +34,7 @@ import {
   workbenchReplicaScope,
 } from './workbenchReplicaScope';
 
-const ACTIVE_SCOPE_KEY = 'lobehub:active-scope';
+const ACTIVE_SCOPE_KEY = 'northcx:active-scope';
 const READER: AgentDocumentReaderParams = { agentId: 'agt_1', documentId: 'docs_1' };
 const READER_KEY = agentDocumentReaderResource.storageKey(READER);
 

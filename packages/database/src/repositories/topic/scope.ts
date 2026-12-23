@@ -2,13 +2,13 @@ import type { SQL } from 'drizzle-orm';
 import { and } from 'drizzle-orm';
 
 import { messages, topics } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { notShareVisitorTopic } from '../../utils/shareVisitor';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 
 /** Caller identity every TopicRepository write is scoped to. */
 export interface TopicRepositoryScope {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   userId: string;
   workspaceId?: string;
 }

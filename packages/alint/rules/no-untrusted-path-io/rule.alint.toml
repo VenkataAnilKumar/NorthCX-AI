@@ -1,7 +1,7 @@
 name = "no-untrusted-path-io"
 builtInAgent = "basic-structured"
 instruction = """
-You are reviewing one TypeScript file from the LobeHub server or Electron main process.
+You are reviewing one TypeScript file from the NorthCX server or Electron main process.
 
 Prevent the temporary-file path traversal fixed in #13684 / GHSA-2g9j-v25c-4j97 and attachment-cache filename traversal fixed in #13937.
 

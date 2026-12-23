@@ -27,7 +27,7 @@ const styles = stylex.create({
   cell: {
     'paddingBlockStart': {
       // 8px loose, 6px compact: a single 20px text line fills the 32 / 36px row height.
-      'default': 'calc((var(--lobe-density-row-height) - 20px) / 2)',
+      'default': 'calc((var(--northcx-density-row-height) - 20px) / 2)',
       '@container (max-width: 600px)': {
         'default': '6px',
         ":is([data-list-slot='title'])": '8px',
@@ -35,7 +35,7 @@ const styles = stylex.create({
       },
     },
     'paddingBlockEnd': {
-      'default': 'calc((var(--lobe-density-row-height) - 20px) / 2)',
+      'default': 'calc((var(--northcx-density-row-height) - 20px) / 2)',
       '@container (max-width: 600px)': {
         'default': '6px',
         ":is([data-list-slot='title'])": '8px',
@@ -137,8 +137,8 @@ const styles = stylex.create({
     },
   },
   heading: {
-    paddingBlockStart: 'calc((var(--lobe-density-row-height) - 20px) / 2)',
-    paddingBlockEnd: 'calc((var(--lobe-density-row-height) - 20px) / 2)',
+    paddingBlockStart: 'calc((var(--northcx-density-row-height) - 20px) / 2)',
+    paddingBlockEnd: 'calc((var(--northcx-density-row-height) - 20px) / 2)',
     paddingInlineStart: { 'default': '8px', ':first-child': '24px' },
     paddingInlineEnd: { 'default': '8px', ':last-child': '24px' },
     textAlign: 'start',
@@ -181,7 +181,7 @@ const styles = stylex.create({
   },
   wideCell: {
     'paddingBlockStart': {
-      'default': 'calc((var(--lobe-density-row-height) - 20px) / 2)',
+      'default': 'calc((var(--northcx-density-row-height) - 20px) / 2)',
       '@container (max-width: 800px)': {
         'default': '6px',
         ":is([data-list-slot='title'])": '8px',
@@ -189,7 +189,7 @@ const styles = stylex.create({
       },
     },
     'paddingBlockEnd': {
-      'default': 'calc((var(--lobe-density-row-height) - 20px) / 2)',
+      'default': 'calc((var(--northcx-density-row-height) - 20px) / 2)',
       '@container (max-width: 800px)': {
         'default': '6px',
         ":is([data-list-slot='title'])": '8px',
@@ -291,8 +291,8 @@ const styles = stylex.create({
     },
   },
   wideHeading: {
-    paddingBlockStart: 'calc((var(--lobe-density-row-height) - 20px) / 2)',
-    paddingBlockEnd: 'calc((var(--lobe-density-row-height) - 20px) / 2)',
+    paddingBlockStart: 'calc((var(--northcx-density-row-height) - 20px) / 2)',
+    paddingBlockEnd: 'calc((var(--northcx-density-row-height) - 20px) / 2)',
     paddingInlineStart: { 'default': '8px', ':first-child': '24px' },
     paddingInlineEnd: { 'default': '8px', ':last-child': '24px' },
     textAlign: 'start',

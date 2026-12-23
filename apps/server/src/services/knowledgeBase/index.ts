@@ -1,4 +1,4 @@
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import {
   type ChatSemanticSearchChunk,
   clampSemanticSearchTopK,
@@ -94,7 +94,7 @@ const groupAndRankFiles = (chunks: ChatSemanticSearchChunk[], topK: number): Fil
  * place.
  */
 export class KnowledgeBaseSearchService {
-  private serverDB: LobeChatDatabase;
+  private serverDB: NorthCXDatabase;
   private userId: string;
   private chunkModel: ChunkModel;
   private documentModel: DocumentModel;
@@ -105,7 +105,7 @@ export class KnowledgeBaseSearchService {
   private workspaceId?: string;
 
   constructor(
-    serverDB: LobeChatDatabase,
+    serverDB: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     callerAgentVisibility?: 'private' | 'public' | null,

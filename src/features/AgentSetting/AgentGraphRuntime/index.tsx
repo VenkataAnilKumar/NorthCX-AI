@@ -2,7 +2,7 @@
 
 import { Alert, Button, Flexbox, Switch, TextArea } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
-import type { AgentGraph, LobeAgentChatConfig } from '@northcx/types';
+import type { AgentGraph, NorthCXAgentChatConfig } from '@northcx/types';
 import { AgentGraphSchema } from '@northcx/types/agent/graph';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
@@ -18,7 +18,7 @@ const styles = stylex.create({
   actions: { justifyContent: 'flex-end' },
   editor: { fontFamily: cssVar.fontFamilyCode },
   item: {
-    padding: densityTokens['--lobe-density-card-padding'],
+    padding: densityTokens['--northcx-density-card-padding'],
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: cssVar.colorBorderSecondary,
@@ -29,7 +29,7 @@ const styles = stylex.create({
   itemDesc: { margin: '0', fontSize: '13px', lineHeight: 1.5, color: cssVar.colorTextSecondary },
   itemTitle: {
     margin: '0',
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     fontWeight: 600,
     color: cssVar.colorText,
   },
@@ -46,7 +46,7 @@ const AgentGraphRuntime = memo(() => {
   // editor must show the effective config — otherwise an actively-running graph
   // agent would render as disabled with an empty snapshot.
   const legacyChatConfig = config.chatConfig as
-    (LobeAgentChatConfig & { enableGraphMode?: boolean; graph?: AgentGraph | null }) | undefined;
+    (NorthCXAgentChatConfig & { enableGraphMode?: boolean; graph?: AgentGraph | null }) | undefined;
   const initialEnabled =
     config.agencyConfig?.enableGraphMode === true || legacyChatConfig?.enableGraphMode === true;
   const initialGraphText = useMemo(

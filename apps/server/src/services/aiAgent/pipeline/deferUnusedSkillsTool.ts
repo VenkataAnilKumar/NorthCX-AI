@@ -4,20 +4,20 @@ import {
   SkillsIdentifier,
 } from '@northcx/builtin-tool-skills';
 import { PLUGIN_SCHEMA_SEPARATOR } from '@northcx/const';
-import type { LobeToolManifest, OperationSkillSet } from '@northcx/context-engine';
+import type { NorthCXToolManifest, OperationSkillSet } from '@northcx/context-engine';
 import {
   applySkillsToolDeferral,
   canDeferSkillsTool,
   planSkillsToolDeferral,
 } from '@northcx/mecha';
-import type { LobeAgentChatConfig, UIChatMessage } from '@northcx/types';
+import type { NorthCXAgentChatConfig, UIChatMessage } from '@northcx/types';
 
 import { applyShareGateToActivator } from '../shareGate/toolSet';
 import { dropToolFromSet } from '../shareGate/toolSetMutation';
 import type { ShareGateToolSet } from '../shareGate/types';
 
 export interface DeferUnusedSkillsToolParams {
-  agentChatConfig?: Pick<LobeAgentChatConfig, 'enableAgentMode' | 'toolMode'> | null;
+  agentChatConfig?: Pick<NorthCXAgentChatConfig, 'enableAgentMode' | 'toolMode'> | null;
   allMessages: UIChatMessage[];
   evalAllowedTools?: readonly string[];
   exclusivePluginIds?: readonly string[];
@@ -30,12 +30,12 @@ export interface DeferUnusedSkillsToolParams {
    * engine is not obliged to report it; a run without it is left untouched.
    */
   toolSet: Omit<ShareGateToolSet, 'enabledToolIds'> & {
-    deferredManifestMap?: Record<string, LobeToolManifest>;
+    deferredManifestMap?: Record<string, NorthCXToolManifest>;
     enabledToolIds?: string[];
   };
 }
 
-// Eval cases saved before the rename name the tool `lobe-skills`.
+// Eval cases saved before the rename name the tool `northcx-skills`.
 const isExplicitlyAllowedByEval = (evalAllowedTools?: readonly string[]): boolean =>
   !!evalAllowedTools?.some((entry) =>
     [SkillsIdentifier, LegacySkillsIdentifier].some(
@@ -51,7 +51,7 @@ const isExplicitlyAllowedByEval = (evalAllowedTools?: readonly string[]): boolea
  * The sandbox shell, `exportFile` and the authoring APIs stay enabled: they do
  * not depend on the run having a skill. Only `activateSkill` / `readReference` /
  * `execScript` leave, and the full manifest moves to `deferredManifestMap` so
- * installing a skill mid-run (`lobe-skill-store`) restores them on the next
+ * installing a skill mid-run (`northcx-skill-store`) restores them on the next
  * step. Remote device runs retain file export without the sandbox shell.
  * Share runs cannot install skills, so there the tool is dropped outright.
  *

@@ -12,7 +12,7 @@ export const signWebhookPayload = (secret: string, timestamp: number, body: stri
 export type InboundSignatureFailure = 'invalid_signature' | 'missing_signature' | 'stale_timestamp';
 
 /**
- * Check an inbound request signed with the bot's secret, the same scheme LobeHub uses
+ * Check an inbound request signed with the bot's secret, the same scheme NorthCX uses
  * to sign what it sends: `v1=<hex HMAC-SHA256(secret, "<timestamp>.<raw body>")>`.
  * The timestamp is part of the signed string and must be within the tolerance window,
  * so a captured request cannot be replayed later.

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { users, userSettings } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -81,7 +81,7 @@ vi.mock('@/server/services/memory/userMemory/extract', () => ({
   resolveRuntimeAgentConfig: vi.fn().mockResolvedValue({}),
 }));
 
-let db: LobeChatDatabase;
+let db: NorthCXDatabase;
 const userId = 'user-persona-service';
 
 beforeEach(async () => {

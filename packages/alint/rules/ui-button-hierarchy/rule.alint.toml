@@ -1,7 +1,7 @@
 name = "ui-button-hierarchy"
 builtInAgent = "basic-structured"
 instruction = """
-You are reviewing one React component file from LobeHub's web client. Buttons come from `@lobehub/ui`, whose `Button` takes `variant: 'primary' | 'secondary' | 'outline' | 'dashed' | 'ghost' | 'text' | 'link' | 'destructive'` (default `outline`), a `danger` flag that turns any variant red, and `size: 'small' | 'middle' | 'large'`. A "primary" button below is a `variant="primary"` or `variant="destructive"` one. Older code may still use the deprecated `type="primary"` (= `variant="primary"`), `type="fill"` (= `secondary`) and `type="text"` / `ghost` (= `ghost`); treat them the same way.
+You are reviewing one React component file from NorthCX's web client. Buttons come from `@lobehub/ui`, whose `Button` takes `variant: 'primary' | 'secondary' | 'outline' | 'dashed' | 'ghost' | 'text' | 'link' | 'destructive'` (default `outline`), a `danger` flag that turns any variant red, and `size: 'small' | 'middle' | 'large'`. A "primary" button below is a `variant="primary"` or `variant="destructive"` one. Older code may still use the deprecated `type="primary"` (= `variant="primary"`), `type="fill"` (= `secondary`) and `type="text"` / `ghost` (= `ghost`); treat them the same way.
 
 Team rule, distilled from the product owner's review rejections ("按钮用 filled 而不是 primary", "这个需要用轻量的 filled，不是 primary", "检查更新用文本按钮", "声明指标做成文本按钮", "按钮太小了，换成默认按钮大小", "默认用 small 不对吧，应该默认 default"): a button's visual weight must match how important the action is on its surface.
 

@@ -29,7 +29,7 @@ const isValidJSON = (text: string) => {
   }
 };
 
-const log = debug('lobe-store:streaming-handler');
+const log = debug('northcx-store:streaming-handler');
 
 /**
  * Streaming message handler

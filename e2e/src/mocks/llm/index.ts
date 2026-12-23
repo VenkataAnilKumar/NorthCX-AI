@@ -56,13 +56,13 @@ interface LLMStreamPlan {
   streamDelay: number;
 }
 
-const LLM_MOCK_BINDING = '__lobehubE2ELLMMock';
+const LLM_MOCK_BINDING = '__northcxE2ELLMMock';
 
 /**
  * Page global counting mocked streams still sending chunks, so a test can wait
  * for a reply that streams in a chat the user is not looking at.
  */
-export const LLM_ACTIVE_STREAMS_GLOBAL = '__lobehubE2ELLMActiveStreams';
+export const LLM_ACTIVE_STREAMS_GLOBAL = '__northcxE2ELLMActiveStreams';
 
 // ============================================
 // Default Configuration
@@ -94,7 +94,7 @@ export const userQueryOf = (content: string): string =>
 
 /**
  * Build SSE formatted response chunks
- * Follows LobeChat's actual streaming format
+ * Follows NorthCX's actual streaming format
  */
 export function buildSSEChunks(
   content: string,
@@ -268,7 +268,7 @@ export class LLMMockManager {
     await page.addInitScript({
       content: `
         (() => {
-          if (window.__lobehubE2ELLMFetchInstalled) return;
+          if (window.__northcxE2ELLMFetchInstalled) return;
 
           const bindingName = ${JSON.stringify(LLM_MOCK_BINDING)};
           const originalFetch = window.fetch.bind(window);
@@ -320,7 +320,7 @@ export class LLMMockManager {
                 cancelled = true;
               },
               start(controller) {
-                window.__lobehubE2ELLMActiveStreams = (window.__lobehubE2ELLMActiveStreams || 0) + 1;
+                window.__northcxE2ELLMActiveStreams = (window.__northcxE2ELLMActiveStreams || 0) + 1;
                 void (async () => {
                   try {
                     // Chunk i is due at startedAt + i * streamDelay, like bytes from a
@@ -343,7 +343,7 @@ export class LLMMockManager {
                   } catch (error) {
                     if (!cancelled) controller.error(error);
                   } finally {
-                    window.__lobehubE2ELLMActiveStreams -= 1;
+                    window.__northcxE2ELLMActiveStreams -= 1;
                   }
                 })();
               },
@@ -358,7 +358,7 @@ export class LLMMockManager {
             });
           };
 
-          window.__lobehubE2ELLMFetchInstalled = true;
+          window.__northcxE2ELLMFetchInstalled = true;
         })();
       `,
     });
@@ -422,7 +422,7 @@ export const llmMockManager = new LLMMockManager();
 export const presetResponses = {
   codeHelp: 'I can help you with coding! Please share the code you would like me to review.',
   error: 'I apologize, but I encountered an error processing your request.',
-  greeting: 'Hello! I am Lobe AI, your AI assistant. How can I help you today?',
+  greeting: 'Hello! I am NorthCX AI, your AI assistant. How can I help you today?',
 
   // Much longer response so the chat surely exceeds the viewport and scroll
   // behavior is observable (used by @AGENT-SCROLL-* scenarios).
@@ -445,5 +445,5 @@ export const presetResponses = {
 
   nameRecall: '你刚才说你的名字是小明。',
   // Regenerate response
-  regenerated: '这是重新生成的回复内容。我是 Lobe AI，很高兴为你服务！',
+  regenerated: '这是重新生成的回复内容。我是 NorthCX AI，很高兴为你服务！',
 };

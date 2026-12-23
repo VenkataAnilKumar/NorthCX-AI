@@ -4,7 +4,7 @@ import sharp from 'sharp';
 
 import type { FileService } from '@/server/services/file';
 
-const log = debug('lobe-server:verify-model-frames');
+const log = debug('northcx-server:verify-model-frames');
 
 /**
  * Ceiling on a frame sent inline. Evidence screenshots sit far below it; past it

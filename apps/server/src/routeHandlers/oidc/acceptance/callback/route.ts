@@ -4,7 +4,7 @@ import debug from 'debug';
 import { OIDCService } from '@/server/services/oidc';
 import type { RouteRequest } from '@/server/utils/routeRequest';
 
-const log = debug('lobe-oidc:review-callback');
+const log = debug('northcx-oidc:review-callback');
 
 const scriptJson = (value: unknown) =>
   JSON.stringify(value).replaceAll('<', '\\u003c').replaceAll('>', '\\u003e');
@@ -25,7 +25,7 @@ const READ_QUERY = 'var q=new URLSearchParams(location.search)';
 // so it goes to any opener; the SDK still matches it against its own state.
 const deniedPage = () =>
   page(
-    `${READ_QUERY};window.opener&&window.opener.postMessage({error:${scriptJson(REPORTED_ERRORS)}.indexOf(q.get("error"))<0?"error":q.get("error"),state:q.get("state"),type:"lobehub-acceptance:denied"},"*")`,
+    `${READ_QUERY};window.opener&&window.opener.postMessage({error:${scriptJson(REPORTED_ERRORS)}.indexOf(q.get("error"))<0?"error":q.get("error"),state:q.get("state"),type:"northcx-acceptance:denied"},"*")`,
   );
 
 export async function GET(request: RouteRequest) {
@@ -45,7 +45,7 @@ export async function GET(request: RouteRequest) {
     // The target origin comes from the authorization code itself, never from
     // the query, so a copied tag on another origin cannot receive the code.
     return page(
-      `${READ_QUERY};window.opener&&window.opener.postMessage({code:q.get("code"),state:q.get("state"),type:"lobehub-acceptance:authorized"},${scriptJson(targetOrigin)})`,
+      `${READ_QUERY};window.opener&&window.opener.postMessage({code:q.get("code"),state:q.get("state"),type:"northcx-acceptance:authorized"},${scriptJson(targetOrigin)})`,
     );
   } catch (error) {
     log('acceptance callback failed: %O', error);

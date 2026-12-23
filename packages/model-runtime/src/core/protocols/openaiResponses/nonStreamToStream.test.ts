@@ -118,7 +118,7 @@ describe('nonStreamToStream', () => {
         arguments: '{"description":"Check menus"}',
         call_id: 'call_001',
         id: 'fc_001',
-        name: 'lobe-agent____callSubAgent',
+        name: 'northcx-agent____callSubAgent',
         status: 'completed',
         type: 'function_call',
       };

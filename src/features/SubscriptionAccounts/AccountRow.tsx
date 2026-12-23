@@ -83,9 +83,9 @@ const styles = stylex.create({
   row: {
     display: 'flex',
     alignItems: 'center',
-    gap: densityTokens['--lobe-density-section-gap'],
-    paddingBlock: densityTokens['--lobe-density-content-gap'],
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-section-gap'],
+    paddingBlock: densityTokens['--northcx-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderRadius: cssVar.borderRadius,
     cursor: 'pointer',
     backgroundColor: { 'default': 'transparent', ':hover': cssVar.colorFillTertiary },

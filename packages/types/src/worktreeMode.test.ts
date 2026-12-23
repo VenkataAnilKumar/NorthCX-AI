@@ -9,8 +9,8 @@ import {
 
 describe('normalizeDirectoryPath', () => {
   it('drops surrounding space and trailing separators', () => {
-    expect(normalizeDirectoryPath(' /code/lobehub/ ')).toBe('/code/lobehub');
-    expect(normalizeDirectoryPath('C:\\code\\lobehub\\\\')).toBe('C:\\code\\lobehub');
+    expect(normalizeDirectoryPath(' /code/northcx/ ')).toBe('/code/northcx');
+    expect(normalizeDirectoryPath('C:\\code\\northcx\\\\')).toBe('C:\\code\\northcx');
   });
 
   it('keeps a bare root', () => {
@@ -20,8 +20,8 @@ describe('normalizeDirectoryPath', () => {
 
 describe('getWorktreeModeKey', () => {
   it('keys the same directory identically however it is spelled', () => {
-    expect(getWorktreeModeKey('dev-1', '/code/lobehub/')).toBe(
-      getWorktreeModeKey('dev-1', '/code/lobehub'),
+    expect(getWorktreeModeKey('dev-1', '/code/northcx/')).toBe(
+      getWorktreeModeKey('dev-1', '/code/northcx'),
     );
   });
 

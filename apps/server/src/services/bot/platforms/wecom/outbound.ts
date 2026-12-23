@@ -42,7 +42,7 @@ export const resetWeComGatewayConnectionIds = (): void => connectionIds.clear();
 
 /**
  * Waits between attempts while the gateway does not hold the bot's connection. A gateway restart
- * (deploy) drops every connection and re-registers them from lobehub's desired set, which took
+ * (deploy) drops every connection and re-registers them from northcx's desired set, which took
  * ~30 s in production (T-14145); a reply that lands in that window must wait for it, not be lost.
  * About a minute in total, well inside the callback's function budget.
  */

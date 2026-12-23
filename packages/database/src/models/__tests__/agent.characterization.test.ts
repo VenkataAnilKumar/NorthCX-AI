@@ -11,13 +11,13 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import * as agentModule from '../agent';
 import { AgentModel } from '../agent';
 import { AGENT_COPY_IN_PROGRESS, AgentCopyJobModel } from '../agentCopyJob';
 import { AGENT_TRANSFER_IN_PROGRESS, AgentTransferJobModel } from '../agentTransferJob';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'agent-char-user';
 const otherUserId = 'agent-char-other';
@@ -191,10 +191,10 @@ describe('AgentModel - characterization', () => {
 
     // All four starter tools use the two-state on-demand representation; Chat mode accepts auto too.
     const expected = [
-      { identifier: 'lobe-image-generation', mode: 'auto' },
-      { identifier: 'lobe-video-generation', mode: 'auto' },
-      { identifier: 'lobe-agent-documents', mode: 'auto' },
-      { identifier: 'lobe-agent', mode: 'auto' },
+      { identifier: 'northcx-image-generation', mode: 'auto' },
+      { identifier: 'northcx-video-generation', mode: 'auto' },
+      { identifier: 'northcx-agent-documents', mode: 'auto' },
+      { identifier: 'northcx-agent', mode: 'auto' },
     ];
     expect(created.plugins).toEqual(expected);
     expect(ordinary.plugins).toEqual(expected);
@@ -395,7 +395,7 @@ describe('AgentModel - characterization', () => {
       expect(await model.lockTrashedForPurge([])).toEqual([]);
       expect(
         await serverDB.transaction(async (tx) =>
-          new AgentModel(tx as unknown as LobeChatDatabase, userId).lockTrashedForPurge([
+          new AgentModel(tx as unknown as NorthCXDatabase, userId).lockTrashedForPurge([
             'own-private',
             'foreign',
           ]),

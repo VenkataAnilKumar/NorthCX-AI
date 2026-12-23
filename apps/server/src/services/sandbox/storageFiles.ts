@@ -1,7 +1,7 @@
 import type { EnvironmentConfiguration } from '@northcx/types';
 import debug from 'debug';
 
-const log = debug('lobe-server:sandbox:workspace-files');
+const log = debug('northcx-server:sandbox:workspace-files');
 
 /**
  * Client for the execution plane's persistent-workspace file API.

@@ -43,7 +43,7 @@ const styles = stylex.create({
     display: 'flex',
     gap: 8,
     paddingBlock: 6,
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
   },
   searchInput: {
     'backgroundColor': 'transparent',

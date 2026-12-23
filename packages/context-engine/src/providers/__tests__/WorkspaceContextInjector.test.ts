@@ -38,8 +38,8 @@ describe('WorkspaceContextInjector', () => {
   it('appends the workspace scope and slug-prefixed link rule to the system message', async () => {
     const provider = new WorkspaceContextInjector({
       context: {
-        appUrl: 'https://app.lobehub.com',
-        workspace: { slug: 'lobehub' },
+        appUrl: 'https://app.example.com',
+        workspace: { slug: 'northcx' },
       },
     });
 
@@ -49,16 +49,16 @@ describe('WorkspaceContextInjector', () => {
     expect(result.messages[0].role).toBe('system');
     expect(result.messages[0].content).toContain('You are a helpful assistant.');
     expect(result.messages[0].content).toContain('<workspace_context>');
-    expect(result.messages[0].content).toContain('<workspace_slug>lobehub</workspace_slug>');
+    expect(result.messages[0].content).toContain('<workspace_slug>northcx</workspace_slug>');
     expect(result.messages[0].content).toContain(
-      '<link_base>https://app.lobehub.com/lobehub</link_base>',
+      '<link_base>https://app.example.com/northcx</link_base>',
     );
     expect(result.metadata.workspaceContextInjected).toBe(true);
   });
 
   it('creates a system message when none exists', async () => {
     const provider = new WorkspaceContextInjector({
-      context: { appUrl: 'https://app.lobehub.com' },
+      context: { appUrl: 'https://app.example.com' },
     });
 
     const result = await provider.process(createContext([userMessage]) as any);
@@ -70,7 +70,7 @@ describe('WorkspaceContextInjector', () => {
 
   it('skips injection when disabled', async () => {
     const provider = new WorkspaceContextInjector({
-      context: { appUrl: 'https://app.lobehub.com', workspace: { slug: 'lobehub' } },
+      context: { appUrl: 'https://app.example.com', workspace: { slug: 'northcx' } },
       enabled: false,
     });
 

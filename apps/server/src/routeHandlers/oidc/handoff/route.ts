@@ -5,7 +5,7 @@ import { serverDB } from '@/database/server';
 import { withNoStore } from '@/server/routeHandlers/middleware/cacheControl';
 import type { RouteRequest } from '@/server/utils/routeRequest';
 
-const log = debug('lobe-oidc:handoff');
+const log = debug('northcx-oidc:handoff');
 
 /**
  * GET /oidc/handoff?id=xxx&client=xxx

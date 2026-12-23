@@ -2,10 +2,10 @@
 import { eq } from 'drizzle-orm';
 
 import { goalEvents, goalNodes, messagePlugins, messages } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 export class GoalNodeModel {
-  constructor(private readonly db: LobeChatDatabase) {}
+  constructor(private readonly db: NorthCXDatabase) {}
 
   async updateStatus(id: string, status: string) {
     return this.db.transaction(async (tx) => {

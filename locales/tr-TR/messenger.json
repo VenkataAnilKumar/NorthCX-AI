@@ -203,7 +203,7 @@
   "verify.confirm.defaultAgent": "Varsayılan ajan",
   "verify.confirm.defaultAgentMarketplaceHint": "Mesajlarınız önce buraya yönlendirilecek. Bottaki /agents komutuyla veya Marketplace → Apps üzerinden istediğiniz zaman değiştirebilirsiniz.",
   "verify.confirm.defaultAgentPlaceholder": "Bir ajan seçin",
-  "verify.confirm.fields.lobeHubAccount": "NorthCX hesabı",
+  "verify.confirm.fields.northcxHubAccount": "NorthCX hesabı",
   "verify.confirm.fields.platformAccount": "{{platform}} hesabı",
   "verify.confirm.fields.workspace": "Çalışma alanı",
   "verify.confirm.noAgents": "Henüz hiçbir ajanınız yok. NorthCX'da bir tane oluşturun, ardından bağlantıyı tamamlamak için geri dönün.",
@@ -222,7 +222,7 @@
   "verify.error.unlinkBeforeRelink": "Bu NorthCX hesabı zaten bu platformdaki başka bir hesaba bağlı. Yeni bir hesap bağlamadan önce Marketplace → Apps üzerinden bağlantısını kesin.",
   "verify.signInCta": "Devam etmek için giriş yapın",
   "verify.signInRequired": "Bağlantıyı onaylamak için NorthCX'a giriş yapın.",
-  "verify.success.backToLobeHub": "NorthCX'a Dön",
+  "verify.success.backToNorthCX": "NorthCX'a Dön",
   "verify.success.description": "Hesabınız artık {{platform}} ile bağlı. {{platform}}'u açın ve ilk mesajınızı gönderin.",
   "verify.success.openBot": "{{platform}}'da aç",
   "verify.success.title": "Başarıyla bağlandı!"

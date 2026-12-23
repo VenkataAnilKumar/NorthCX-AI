@@ -23,7 +23,7 @@ export const getRedisEnv = () => {
       INTERNAL_REDIS_URL: process.env.INTERNAL_REDIS_URL?.trim() || undefined,
       REDIS_DATABASE: parseNumber(process.env.REDIS_DATABASE),
       REDIS_PASSWORD: process.env.REDIS_PASSWORD,
-      REDIS_PREFIX: process.env.REDIS_PREFIX || 'lobechat',
+      REDIS_PREFIX: process.env.REDIS_PREFIX || 'northcx',
       REDIS_TLS: parseRedisTls(process.env.REDIS_TLS),
       REDIS_URL: process.env.REDIS_URL,
       REDIS_USERNAME: process.env.REDIS_USERNAME,

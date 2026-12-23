@@ -240,7 +240,7 @@ export const CreateRunRequestSchema = z
     input: z.string().min(1),
     /** Run on this model instead of the agent's own; give `provider` with it. */
     model: z.string().min(1).optional(),
-    /** The provider of `model`, e.g. `lobehub` or `openai`. */
+    /** The provider of `model`, e.g. `northcx` or `openai`. */
     provider: z.string().min(1).optional(),
     reasoningEffort: ReasoningEffortLevelSchema.optional().meta({
       description:
@@ -248,13 +248,13 @@ export const CreateRunRequestSchema = z
     }),
     /**
      * `none` sends the model only the agent's system role, the conversation,
-     * `contexts` and `tools`: no built-in LobeHub tools, and none of the
-     * runtime context LobeHub adds (agent identity, model info, date,
+     * `contexts` and `tools`: no built-in NorthCX tools, and none of the
+     * runtime context NorthCX adds (agent identity, model info, date,
      * workspace links, memory, skills, agent management). The prompt prefix
      * then changes only when your own input does. On an external runtime
      * (Claude Code, Codex) the agent keeps its own built-in tools unless
-     * `builtinTools` is `none`, but LobeHub no longer describes its `lh` CLI;
-     * while it has file tools, LobeHub still says which worktree to edit.
+     * `builtinTools` is `none`, but NorthCX no longer describes its `lh` CLI;
+     * while it has file tools, NorthCX still says which worktree to edit.
      * Default `default`.
      */
     runtimePrompt: z.enum(['default', 'none']).optional(),

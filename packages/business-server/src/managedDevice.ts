@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { ManagedDevicePhase } from '@northcx/types';
 
 /**
@@ -21,7 +21,7 @@ export interface ManagedDeviceScope {
  * `devices.visibility`, so the deployment can update companion rows atomically.
  */
 export interface ManagedDeviceVisibilityChange {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   deviceId: string;
   userId: string;
   visibility: 'private' | 'public';

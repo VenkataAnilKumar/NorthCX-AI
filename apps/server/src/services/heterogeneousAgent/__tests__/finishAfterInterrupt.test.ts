@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getTestDB } from '@/database/core/getTestDB';
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { agentOperations, users } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { CompletionLifecycle } from '@/server/services/agentRuntime/CompletionLifecycle';
 
 import { HeterogeneousAgentService } from '..';
@@ -31,7 +31,7 @@ const PARTIAL = {
   ],
 };
 
-let db: LobeChatDatabase;
+let db: NorthCXDatabase;
 
 const memoryStore = () => {
   const partials = new Map<string, unknown>([[OPERATION_ID, structuredClone(PARTIAL)]]);

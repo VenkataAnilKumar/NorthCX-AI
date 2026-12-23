@@ -31,7 +31,7 @@ const createEnvironment = async (owner: string | null, id: string = crypto.rando
           url: 'https://mock.test/mcp/ds/gmail',
         },
       },
-      connectorBindings: { gmail: { connectorId: `env:${id}:gmail`, transport: 'lobe-bench' } },
+      connectorBindings: { gmail: { connectorId: `env:${id}:gmail`, transport: 'northcx-bench' } },
       mock: { services: ['gmail'] },
       toolManifests: { gmail: manifest },
     },
@@ -73,7 +73,7 @@ describe('connections stored in Environments', () => {
       mutable: true,
       service: 'gmail',
       toolManifest: manifest,
-      transport: 'lobe-bench',
+      transport: 'northcx-bench',
     });
     expect(await repo.find(other.id, `env:${environmentId}:gmail`)).toBeUndefined();
     expect(await repo.find(used.id, `env:${environmentId}:slack`)).toBeUndefined();

@@ -203,7 +203,7 @@
   "verify.confirm.defaultAgent": "الوكيل الافتراضي",
   "verify.confirm.defaultAgentMarketplaceHint": "سيتم توجيه رسائلك إلى هذا الوكيل أولاً. يمكنك التبديل في أي وقت عبر /agents في البوت أو من Marketplace → Apps.",
   "verify.confirm.defaultAgentPlaceholder": "اختر وكيلًا",
-  "verify.confirm.fields.lobeHubAccount": "حساب NorthCX",
+  "verify.confirm.fields.northcxHubAccount": "حساب NorthCX",
   "verify.confirm.fields.platformAccount": "حساب {{platform}}",
   "verify.confirm.fields.workspace": "مساحة العمل",
   "verify.confirm.noAgents": "ليس لديك أي وكلاء بعد. قم بإنشاء واحد في NorthCX، ثم عد لإكمال الربط.",
@@ -222,7 +222,7 @@
   "verify.error.unlinkBeforeRelink": "حساب NorthCX هذا مرتبط بالفعل بحساب آخر على هذه المنصة. افصله في Marketplace → Apps قبل ربط حساب جديد.",
   "verify.signInCta": "تسجيل الدخول للمتابعة",
   "verify.signInRequired": "يرجى تسجيل الدخول إلى NorthCX لتأكيد الرابط.",
-  "verify.success.backToLobeHub": "العودة إلى NorthCX",
+  "verify.success.backToNorthCX": "العودة إلى NorthCX",
   "verify.success.description": "تم الآن ربط حسابك بـ {{platform}}. افتح {{platform}} وأرسل رسالتك الأولى.",
   "verify.success.openBot": "افتح في {{platform}}",
   "verify.success.title": "تم الربط بنجاح!"

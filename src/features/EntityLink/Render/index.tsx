@@ -56,6 +56,6 @@ const Render = memo<EntityLinkElementProps>(({ node }) => {
   return <LinkChip href={linkHref} icon={<WebFavicon size={ICON_SIZE} />} label={label} />;
 });
 
-Render.displayName = 'LobeLinkRender';
+Render.displayName = 'NorthCXLinkRender';
 
 export default Render;

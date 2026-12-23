@@ -346,7 +346,7 @@ describe('createAgentInboxKey', () => {
     mocks.createWithPlaintext.mockResolvedValue({
       expiresAt: new Date('2027-01-04'),
       id: 'key_1',
-      key: 'sk-lh-plain',
+      key: 'sk-ncx-plain',
       name: 'Dot inbox',
     });
 
@@ -360,7 +360,7 @@ describe('createAgentInboxKey', () => {
     expect(result).toEqual({
       expiresAt: new Date('2027-01-04'),
       id: 'key_1',
-      key: 'sk-lh-plain',
+      key: 'sk-ncx-plain',
       name: 'Dot inbox',
     });
   });

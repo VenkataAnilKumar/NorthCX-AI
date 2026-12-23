@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { rehypeLobeLink } from '@/features/EntityLink/rehypePlugin';
+import { rehypeNorthCXLink } from '@/features/EntityLink/rehypePlugin';
 
-import { LOBE_LOCAL_FILE_LINK_TAG } from './parse';
+import { NORTHCX_LOCAL_FILE_LINK_TAG } from './parse';
 import { rehypeLocalFileLink } from './rehypePlugin';
 
 vi.mock('@northcx/const', async (importOriginal) => ({
@@ -30,7 +30,7 @@ describe('rehypeLocalFileLink', () => {
         linkHref: '/Users/me/project/src/Group.tsx:265',
         linkLabel: 'Group.tsx',
       },
-      tagName: LOBE_LOCAL_FILE_LINK_TAG,
+      tagName: NORTHCX_LOCAL_FILE_LINK_TAG,
       type: 'element',
     });
   });
@@ -42,9 +42,9 @@ describe('rehypeLocalFileLink', () => {
       const tree = { children: [anchor], type: 'root' };
 
       rehypeLocalFileLink()(tree);
-      rehypeLobeLink()(tree);
+      rehypeNorthCXLink()(tree);
 
-      expect(anchor.tagName).toBe(LOBE_LOCAL_FILE_LINK_TAG);
+      expect(anchor.tagName).toBe(NORTHCX_LOCAL_FILE_LINK_TAG);
       expect(anchor.properties).toEqual({ linkHref: href, linkLabel: 'client.ts' });
     },
   );

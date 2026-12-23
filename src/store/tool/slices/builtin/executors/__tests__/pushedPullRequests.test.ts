@@ -26,7 +26,7 @@ const lookup = (state = 'OPEN') => ({
     number: 12,
     state,
     title: 'Feat',
-    url: 'https://github.com/lobehub/lobehub/pull/12',
+    url: 'https://github.com/northcx/northcx/pull/12',
   },
   pullRequestStatus: 'ok',
   upstream: { branch: 'feat/x', remote: 'origin' },
@@ -42,11 +42,11 @@ describe('linkPushedPullRequests', () => {
   it("offers the device's open PR for the remote branch and refreshes the list", async () => {
     mocks.getLinkedPullRequest.mockResolvedValue(lookup());
     mocks.linkPushedPullRequests.mockResolvedValue({
-      linked: ['lobehub/lobehub#12'],
+      linked: ['northcx/northcx#12'],
       status: 'linked',
     });
 
-    expect(await linkPushedPullRequests(PARAMS)).toEqual(['lobehub/lobehub#12']);
+    expect(await linkPushedPullRequests(PARAMS)).toEqual(['northcx/northcx#12']);
     expect(mocks.getLinkedPullRequest).toHaveBeenCalledWith({
       branch: 'local',
       deviceId: undefined,
@@ -60,7 +60,7 @@ describe('linkPushedPullRequests', () => {
           number: 12,
           state: 'OPEN',
           title: 'Feat',
-          url: 'https://github.com/lobehub/lobehub/pull/12',
+          url: 'https://github.com/northcx/northcx/pull/12',
         },
       ],
       toolCallId: 'call-1',

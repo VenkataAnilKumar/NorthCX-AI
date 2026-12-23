@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import {
   agentDocuments,
   agents,
@@ -17,7 +17,7 @@ import { AgentDocumentsService } from '@/server/services/agentDocuments';
 import { agentDocumentRouter } from '../../agentDocument';
 import { cleanupTestUser, createTestUser } from './setup';
 
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
@@ -41,7 +41,7 @@ const caller = (userId: string, workspaceId?: string) =>
   agentDocumentRouter.createCaller(context(userId, workspaceId));
 
 describe('agentDocument.associateDocument', () => {
-  let db: LobeChatDatabase;
+  let db: NorthCXDatabase;
   let ownerId: string;
   let memberId: string;
   let workspaceId: string | undefined;

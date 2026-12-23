@@ -33,7 +33,7 @@ const run = async () => {
   addContentMd5ToDeleteObjects(s3);
 
   const db = new Client({
-    application_name: 'lobehub-s3-orphan-cleanup',
+    application_name: 'northcx-s3-orphan-cleanup',
     connectionString: requireEnv('DATABASE_URL'),
     connectionTimeoutMillis: 8000,
     statement_timeout: 600_000,

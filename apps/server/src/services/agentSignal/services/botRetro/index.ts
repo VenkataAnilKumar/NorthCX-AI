@@ -11,7 +11,7 @@ import debug from 'debug';
 import { z } from 'zod';
 
 import { AgentBotRetroModel, type BotRetroVentRow } from '@/database/models/agentSignal/botRetro';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AgentDocumentsService } from '@/server/services/agentDocuments';
 import { AgentDocumentVfsError } from '@/server/services/agentDocumentVfs/errors';
 import { AiGenerationService } from '@/server/services/aiGeneration';
@@ -29,7 +29,7 @@ import {
 
 export * from './documents';
 
-const log = debug('lobe-server:agent-signal:bot-retro');
+const log = debug('northcx-server:agent-signal:bot-retro');
 
 /** Bounds on how much of one day the retro reads. */
 const MAX_TOPICS = 30;
@@ -118,11 +118,11 @@ export const toBotRetroVent = (row: BotRetroVentRow): BotRetroVentInput => {
  * or not, and the agent's own mistakes).
  */
 export class BotRetroService {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly model: AgentBotRetroModel;
   private readonly userId: string;
 
-  constructor(db: LobeChatDatabase, userId: string) {
+  constructor(db: NorthCXDatabase, userId: string) {
     this.db = db;
     this.userId = userId;
     this.model = new AgentBotRetroModel(db, userId);

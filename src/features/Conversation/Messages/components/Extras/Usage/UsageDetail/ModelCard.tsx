@@ -2,11 +2,11 @@ import { Flexbox, Icon, Tabs, Tag, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { ArrowDownToDot, ArrowUpFromDot, BookUp2Icon, CircleFadingArrowUp } from 'lucide-react';
-import { type LobeDefaultAiModelListItem } from 'model-bank';
+import { type NorthCXDefaultAiModelListItem } from 'model-bank';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ModelIcon } from '@/components/LobeIcons';
+import { ModelIcon } from '@/components/NorthCXIcons';
 import { ICON_SIZE } from '@/const/iconSize';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
@@ -25,7 +25,7 @@ export const styles = stylex.create({
   priceItem: { whiteSpace: 'nowrap' },
 });
 
-interface ModelCardProps extends LobeDefaultAiModelListItem {
+interface ModelCardProps extends NorthCXDefaultAiModelListItem {
   /**
    * Hide the Token / cost switch and the per-token pricing, leaving token counts only.
    * See `canShowUsageCost`.

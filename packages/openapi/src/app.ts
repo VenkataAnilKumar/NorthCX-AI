@@ -90,7 +90,7 @@ app.get(
   }),
   (c) => {
     return c.json({
-      service: 'lobe-chat-api',
+      service: 'northcx-api',
       status: 'ok',
       timestamp: new Date().toISOString(),
     });
@@ -128,13 +128,13 @@ type ScalarLocale = (typeof SCALAR_BUILTIN_LOCALES)[number];
 
 /**
  * Resolve the docs UI locale with the same priority the main app uses:
- * `?hl=` query > `LOBE_LOCALE` cookie > `Accept-Language` header.
+ * `?hl=` query > `NORTHCX_LOCALE` cookie > `Accept-Language` header.
  * Returns undefined for English (Scalar's default) or unsupported locales.
  */
 const resolveDocsLocale = (c: Context): ScalarLocale | undefined => {
   const sources = [
     c.req.query('hl'),
-    getCookie(c, 'LOBE_LOCALE'),
+    getCookie(c, 'NORTHCX_LOCALE'),
     c.req.header('Accept-Language'),
   ].filter(Boolean) as string[];
 

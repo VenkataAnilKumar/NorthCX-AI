@@ -192,7 +192,7 @@ const ModelDetailPanel: FC<ModelDetailPanelProps> = memo(
 
     // Model ids can contain `:` (e.g. `gemini-3-pro-image-preview:image`). i18next
     // defaults nsSeparator to `:`, so without disabling it the lookup splits into the
-    // wrong namespace and never hits `models.lobehub.<id>.description`.
+    // wrong namespace and never hits `models.northcx.<id>.description`.
     const descriptionKey = getModelDescriptionI18nKey(model.id, provider);
     const description = resolveModelDescription({
       hasLanguageKey: !!i18n.getResource(i18n.language, 'models', descriptionKey, {

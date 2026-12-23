@@ -181,7 +181,7 @@ export class BotWebhookClientFactory extends ClientFactory {
   /**
    * Format checks, then a signed `bot.ping` to the callback URL: the check passes only
    * when the developer's receiver answers 2xx, which proves both reachability and that
-   * they accept LobeHub's signature.
+   * they accept NorthCX's signature.
    */
   async validateCredentials(
     credentials: Record<string, string>,

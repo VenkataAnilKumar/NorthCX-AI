@@ -14,7 +14,7 @@ const subAgentCall: ChatToolPayload = {
   apiName: 'callSubAgent',
   arguments: '{"instruction":"research"}',
   id: 'call_sub_agent',
-  identifier: 'lobe-agent',
+  identifier: 'northcx-agent',
   type: 'builtin',
 };
 
@@ -22,17 +22,17 @@ const askUserCall: ChatToolPayload = {
   apiName: 'askUserQuestion',
   arguments: '{"question":"Which option?"}',
   id: 'call_ask_user',
-  identifier: 'lobe-agent',
+  identifier: 'northcx-agent',
   type: 'builtin',
 };
 
 const toolManifestMap = {
-  'lobe-agent': {
+  'northcx-agent': {
     api: [
       { description: '', humanIntervention: 'never', name: 'callSubAgent', parameters: {} },
       { description: '', humanIntervention: 'always', name: 'askUserQuestion', parameters: {} },
     ],
-    identifier: 'lobe-agent',
+    identifier: 'northcx-agent',
     meta: {},
     type: 'builtin',
   },

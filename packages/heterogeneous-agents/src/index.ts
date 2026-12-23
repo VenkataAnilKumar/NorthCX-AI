@@ -107,14 +107,6 @@ export {
 } from './externalAgentInvocation';
 export { heteroAgentSupportsImageInput } from './imageInput';
 export { getHeterogeneousTypeLabel, HETEROGENEOUS_TYPE_LABELS } from './labels';
-export {
-  buildHeterogeneousSystemPrompt,
-  computerUsePrompt,
-  lobeHubIdentityPrompt,
-  persistentTerminalPrompt,
-  remoteViewerFilePrompt,
-  shareVisitorContextPrompt,
-} from './lobeHubSystemPrompt';
 export type {
   CreateAssistantIntent,
   MainAgentIntent,
@@ -134,6 +126,14 @@ export type {
   SetErrorIntent,
 } from './mainAgentCoordinator';
 export { createMainAgentRunState, reduceMainAgent } from './mainAgentCoordinator';
+export {
+  buildHeterogeneousSystemPrompt,
+  computerUsePrompt,
+  northcxHubIdentityPrompt,
+  persistentTerminalPrompt,
+  remoteViewerFilePrompt,
+  shareVisitorContextPrompt,
+} from './northcxHubSystemPrompt';
 export type {
   EnabledProviderBindingModelRef,
   HeterogeneousProviderBindingCapability,

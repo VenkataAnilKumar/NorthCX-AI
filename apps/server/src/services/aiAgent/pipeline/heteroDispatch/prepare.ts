@@ -56,7 +56,7 @@ import { settleInOrder } from './utils';
 /** How many stored attachment keys are signed at once, per level. */
 const SIGN_URL_CONCURRENCY = 5;
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 /**
  * Everything a dispatch target needs that does not depend on where the run
@@ -165,7 +165,7 @@ export const prepareHeteroRun = async (
 
   // Resolve GitHub OAuth token for the sandbox. Always attempt so CC can use
   // git / gh CLI even when no repos are pre-selected. Falls back to the
-  // standard 'github' key (LobeHub OAuth connector default); agent config can
+  // standard 'github' key (NorthCX OAuth connector default); agent config can
   // override via GITHUB_CRED_KEY. Never rejects: a missing token is no token.
   const githubCredKey =
     agentConfig.agencyConfig?.heterogeneousProvider?.env?.GITHUB_CRED_KEY ?? 'github';
@@ -391,7 +391,7 @@ export const prepareHeteroRun = async (
 
   const providerContext = agentConfig.agencyConfig?.heterogeneousProvider?.systemContext;
   // `runtimePrompt: 'none'` callers bring their own instructions: the agent keeps
-  // its own context and role, and nothing LobeHub would add about the conversation.
+  // its own context and role, and nothing NorthCX would add about the conversation.
   const bareRuntime = input.runtimePrompt === 'none';
   const appendsSystemPrompt = usesHeterogeneousAgentSystemRole(heteroType);
   const callerToolPlan = planHeteroCallerTools({
@@ -438,7 +438,7 @@ export const prepareHeteroRun = async (
   // recovery history): a resumed CLI session keeps the copy its first turn
   // received, so sending it every turn would stack one copy per turn in the
   // session and send it twice in a resumed run's payload.
-  // The topic's repositories are LobeHub's context about the conversation.
+  // The topic's repositories are NorthCX's context about the conversation.
   const contextRepos = bareRuntime ? [] : topicRepos;
   const systemContext = buildCloudHeteroContext({
     agentSystemContext,

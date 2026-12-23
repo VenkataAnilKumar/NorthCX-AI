@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { getTestDB } from '@northcx/database/test-utils';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -33,7 +33,7 @@ const TOKEN = 'token';
 const TEAM = 'team-1';
 
 // Module-level: the first call migrates a fresh database.
-const db: LobeChatDatabase = await getTestDB();
+const db: NorthCXDatabase = await getTestDB();
 
 const issue = (overrides: Partial<LinearIssue> & { id: string }): LinearIssue => ({
   description: `Body of ${overrides.id}`,

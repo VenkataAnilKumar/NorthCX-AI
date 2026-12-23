@@ -1,9 +1,9 @@
 name = "docker-layer-cache"
 builtInAgent = "basic-structured"
 instruction = """
-You are reviewing one Dockerfile from LobeHub (the open-source image or the Cloud image). Images are built on CI runners and pushed to a registry; a layer is uploaded again whenever its digest changes, and a layer is rebuilt whenever any layer before it in the same stage changes.
+You are reviewing one Dockerfile from NorthCX (the open-source image or the Cloud image). Images are built on CI runners and pushed to a registry; a layer is uploaded again whenever its digest changes, and a layer is rebuilt whenever any layer before it in the same stage changes.
 
-Team rule, from the owner's review of the image that ships ffmpeg: "这两个 Dockerfile 缓存有问题吧，按理说 ffmpeg 可以放到最前面，现在看起来代码改了重新构建以后 ffmpeg 层每次都会重新上传" and "强调下 Docker 缓存的问题". In the fixed case, the Cloud runtime stage copied the 153 MB ffmpeg binary after `.next/standalone`, and the open-source image copied busybox, node, ffmpeg and the app into the final `FROM scratch` stage with one `COPY --from=app / /`, so every code change re-uploaded all of it (lobehub#24874, lobehub#24875).
+Team rule, from the owner's review of the image that ships ffmpeg: "这两个 Dockerfile 缓存有问题吧，按理说 ffmpeg 可以放到最前面，现在看起来代码改了重新构建以后 ffmpeg 层每次都会重新上传" and "强调下 Docker 缓存的问题". In the fixed case, the Cloud runtime stage copied the 153 MB ffmpeg binary after `.next/standalone`, and the open-source image copied busybox, node, ffmpeg and the app into the final `FROM scratch` stage with one `COPY --from=app / /`, so every code change re-uploaded all of it (northcx#24874, northcx#24875).
 
 Order layers from the least to the most often changed, and keep content that does not change with the app code out of the layers that do.
 

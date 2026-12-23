@@ -178,7 +178,7 @@ export interface WorkspaceUserPreference {
   worktreeModeDirs?: string[];
 }
 
-export interface LobeUser {
+export interface NorthCXUser {
   avatar?: string;
   email?: string | null;
   firstName?: string | null;
@@ -322,7 +322,7 @@ export type UserLab = z.infer<typeof UserLabSchema>;
 export interface GithubIntegrationPreference {
   /** Merging a linked pull request accepts its acceptance. */
   acceptOnMerge?: boolean;
-  /** Post a LobeHub comment (acceptance + conversation links) on pull requests in private repositories. Default on. */
+  /** Post a NorthCX comment (acceptance + conversation links) on pull requests in private repositories. Default on. */
   commentOnPrivateRepositories?: boolean;
   /** Same for public repositories. Default off: a public thread is not the place for internal links. */
   commentOnPublicRepositories?: boolean;

@@ -20,7 +20,7 @@ const UnsubscribeEventRender = memo<
 
   return (
     <Text style={{ fontSize: 13 }} type={'secondary'}>
-      {t('builtins.lobe-mcp-events.render.unsubscribed')}
+      {t('builtins.northcx-mcp-events.render.unsubscribed')}
     </Text>
   );
 });

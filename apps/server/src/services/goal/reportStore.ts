@@ -16,7 +16,7 @@ import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
 import { WorkModel } from '@/database/models/work';
 import { goalEvents } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { reconcileGoalReport, validateGoalReport } from './report';
 import { writeGoalReportPage } from './reportPage';
@@ -55,7 +55,7 @@ export class GoalReportStore {
   private readonly workModel: WorkModel;
 
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {

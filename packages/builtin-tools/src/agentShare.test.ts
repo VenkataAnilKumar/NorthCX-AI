@@ -9,7 +9,7 @@ describe('getShareTurnedOffToolIds', () => {
         chatConfig: { memory: { enabled: false }, searchMode: 'off' },
         plugins: [{ identifier: 'mcp-x', mode: 'disabled' }],
       }),
-    ).toEqual(['mcp-x', 'lobe-user-memory', 'lobe-web-browsing']);
+    ).toEqual(['mcp-x', 'northcx-user-memory', 'northcx-web-browsing']);
   });
 
   it('keeps web browsing on when no search mode is stored', () => {
@@ -27,10 +27,10 @@ describe('getShareAgentEnabledToolIds', () => {
     expect(ids).toEqual(
       expect.arrayContaining([
         'mcp-pinned',
-        'lobe-web-browsing',
-        'lobe-user-memory',
-        'lobe-calculator',
-        'lobe-image-generation',
+        'northcx-web-browsing',
+        'northcx-user-memory',
+        'northcx-calculator',
+        'northcx-image-generation',
       ]),
     );
   });
@@ -44,7 +44,7 @@ describe('getShareAgentEnabledToolIds', () => {
     ).not.toContain('mcp-auto');
     expect(
       getShareAgentEnabledToolIds({ chatConfig: { toolMode: 'chat' }, plugins }),
-    ).not.toContain('lobe-calculator');
+    ).not.toContain('northcx-calculator');
     expect(
       getShareAgentEnabledToolIds({ chatConfig: { enableAgentMode: false }, plugins }),
     ).not.toContain('mcp-auto');
@@ -56,7 +56,7 @@ describe('getShareAgentEnabledToolIds', () => {
     ).toContain('mcp-auto');
     expect(
       getShareAgentEnabledToolIds({ chatConfig: { toolMode: 'custom' }, plugins }),
-    ).not.toContain('lobe-calculator');
+    ).not.toContain('northcx-calculator');
   });
 
   it('limits extensions to the activatable list when one is given', () => {
@@ -88,17 +88,17 @@ describe('getShareAgentEnabledToolIds', () => {
     const ids = getShareAgentEnabledToolIds({
       chatConfig: { searchMode: 'off' },
       plugins: [
-        { identifier: 'lobe-calculator', mode: 'disabled' },
+        { identifier: 'northcx-calculator', mode: 'disabled' },
         'skill-pinned',
-        'lobe-local-system',
+        'northcx-local-system',
       ],
       skillIds: ['skill-pinned'],
     });
 
-    expect(ids).not.toContain('lobe-calculator');
-    expect(ids).not.toContain('lobe-web-browsing');
-    expect(ids).not.toContain('lobe-user-memory');
+    expect(ids).not.toContain('northcx-calculator');
+    expect(ids).not.toContain('northcx-web-browsing');
+    expect(ids).not.toContain('northcx-user-memory');
     expect(ids).not.toContain('skill-pinned');
-    expect(ids).not.toContain('lobe-local-system');
+    expect(ids).not.toContain('northcx-local-system');
   });
 });

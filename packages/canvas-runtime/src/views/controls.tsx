@@ -38,7 +38,7 @@ const canvasButtonVariant = (type: unknown) => {
 };
 
 export const controlViews: Record<string, CanvasView> = {
-  'lobe-button': (context) => (
+  'northcx-button': (context) => (
     <Button
       block={context.props.block}
       disabled={context.props.disabled}
@@ -50,7 +50,7 @@ export const controlViews: Record<string, CanvasView> = {
       <Slot slot={context.slot} />
     </Button>
   ),
-  'lobe-checkbox': (context) => (
+  'northcx-checkbox': (context) => (
     <Checkbox
       checked={context.checked}
       disabled={context.props.disabled}
@@ -59,7 +59,7 @@ export const controlViews: Record<string, CanvasView> = {
       <Slot slot={context.slot} />
     </Checkbox>
   ),
-  'lobe-input': (context) => (
+  'northcx-input': (context) => (
     <Input
       defaultValue={context.value as string | undefined}
       disabled={context.props.disabled}
@@ -69,7 +69,7 @@ export const controlViews: Record<string, CanvasView> = {
       onChange={(event) => context.change(event.target.value)}
     />
   ),
-  'lobe-radio-group': (context) => (
+  'northcx-radio-group': (context) => (
     <RadioGroup
       disabled={context.props.disabled}
       label={context.props.label}
@@ -78,7 +78,7 @@ export const controlViews: Record<string, CanvasView> = {
       onChange={(value) => context.change(value)}
     />
   ),
-  'lobe-segmented': (context) => (
+  'northcx-segmented': (context) => (
     <Segmented
       disabled={context.props.disabled}
       label={context.props.label}
@@ -88,7 +88,7 @@ export const controlViews: Record<string, CanvasView> = {
       onChange={(value) => context.change(value)}
     />
   ),
-  'lobe-select': (context) => (
+  'northcx-select': (context) => (
     <Select
       disabled={context.props.disabled}
       label={context.props.label}
@@ -100,7 +100,7 @@ export const controlViews: Record<string, CanvasView> = {
       onChange={(value) => context.change(value)}
     />
   ),
-  'lobe-slider': (context) => (
+  'northcx-slider': (context) => (
     <Slider
       disabled={context.props.disabled}
       label={context.props.label}
@@ -111,7 +111,7 @@ export const controlViews: Record<string, CanvasView> = {
       onChange={(value) => context.change(value)}
     />
   ),
-  'lobe-switch': (context) => (
+  'northcx-switch': (context) => (
     <Switch
       checked={context.checked}
       disabled={context.props.disabled}
@@ -119,7 +119,7 @@ export const controlViews: Record<string, CanvasView> = {
       onChange={(checked) => context.change(checked)}
     />
   ),
-  'lobe-chip-select': (context) => (
+  'northcx-chip-select': (context) => (
     <ChipSelect
       disabled={context.props.disabled}
       label={context.props.label}
@@ -128,7 +128,7 @@ export const controlViews: Record<string, CanvasView> = {
       onChange={(value) => context.change(value)}
     />
   ),
-  'lobe-combobox': (context) => (
+  'northcx-combobox': (context) => (
     <Combobox
       disabled={context.props.disabled}
       label={context.props.label}
@@ -138,7 +138,7 @@ export const controlViews: Record<string, CanvasView> = {
       onChange={(value) => context.change(value)}
     />
   ),
-  'lobe-date-picker': (context) => (
+  'northcx-date-picker': (context) => (
     <DatePicker
       disabled={context.props.disabled}
       label={context.props.label}
@@ -148,7 +148,7 @@ export const controlViews: Record<string, CanvasView> = {
       onChange={(date) => context.change(isoDate(date))}
     />
   ),
-  'lobe-textarea': (context) => (
+  'northcx-textarea': (context) => (
     <TextArea
       defaultValue={context.value as string | undefined}
       disabled={context.props.disabled}

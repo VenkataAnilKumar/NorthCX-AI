@@ -31,7 +31,7 @@ export const AGENT_EXAMPLE = {
   model: 'gpt-5.1',
   params: { temperature: 0.3 },
   personal: false,
-  plugins: [{ identifier: 'lobe-web-browsing', mode: 'auto' as const }],
+  plugins: [{ identifier: 'northcx-web-browsing', mode: 'auto' as const }],
   provider: 'openai',
   slug: 'code-reviewer',
   systemRole: 'You are a meticulous senior code reviewer.',

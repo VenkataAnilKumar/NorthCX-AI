@@ -5,7 +5,7 @@ import { deviceService } from '@/services/device';
 
 import { type TerminalSessionSink, xtermManager } from './xtermManager';
 
-const log = debug('lobe-desktop:chat-terminal');
+const log = debug('northcx-desktop:chat-terminal');
 
 /**
  * How long an idle terminal waits before asking its device for new output.

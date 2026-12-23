@@ -14,12 +14,12 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AgentAccountModel } from '../agentAccount';
 import { AgentInboxModel } from '../agentInbox';
 import { AgentMailModel } from '../agentMail';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const ownerId = 'inbox-coverage-owner';
 const otherId = 'inbox-coverage-other';
@@ -46,7 +46,7 @@ beforeEach(async () => {
   const account = await new AgentAccountModel(serverDB, ownerId, undefined, workspaceId).create({
     agentId,
     capabilities: { receive: true, send: true },
-    identifier: 'coverage@lobe.id',
+    identifier: 'coverage@mail.example.com',
     kind: 'mail',
     provider: 'agent-mail',
   });
@@ -143,7 +143,7 @@ describe('AgentInboxModel unscoped reads', () => {
         providerMessageId: 'msg_entry',
         subject: 'Invoice',
         text: 'Code 839201',
-        to: [{ address: 'coverage@lobe.id' }],
+        to: [{ address: 'coverage@mail.example.com' }],
       },
       scope,
     );
@@ -167,7 +167,7 @@ describe('AgentInboxModel unscoped reads', () => {
       from: 'login@service.com',
       subject: 'Invoice',
       text: 'Code 839201',
-      to: 'coverage@lobe.id',
+      to: 'coverage@mail.example.com',
     });
 
     expect(
@@ -414,7 +414,7 @@ describe('AgentInboxModel count fallbacks', () => {
   const stubEmptyAggregate = () =>
     vi.spyOn(serverDB, 'select').mockReturnValueOnce({
       from: () => ({ where: async () => [] }),
-    } as unknown as ReturnType<LobeChatDatabase['select']>);
+    } as unknown as ReturnType<NorthCXDatabase['select']>);
 
   it('degrades unreadCount to 0 when the aggregate returns no row', async () => {
     stubEmptyAggregate();

@@ -37,7 +37,7 @@ const PAD = 12;
 /** Wheel delta → scale factor; small enough for trackpad pinch deltas (≈1–10 per event). */
 const WHEEL_ZOOM_SPEED = 0.01;
 const STEP = 1.25;
-const MODE_STORAGE_KEY = 'lobehub-acceptance-comparison-mode';
+const MODE_STORAGE_KEY = 'northcx-acceptance-comparison-mode';
 
 /** `side` shows both halves at once; `flip` shows one at a time in the same place. */
 type ComparisonMode = 'flip' | 'side';

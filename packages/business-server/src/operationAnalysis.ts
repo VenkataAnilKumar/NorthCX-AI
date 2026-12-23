@@ -1,8 +1,8 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { OperationClassificationResult } from '@northcx/types';
 
 export interface AnalyzeOperationParams {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /** The settled root operation to classify. */
   operationId: string;
   topicId?: string;

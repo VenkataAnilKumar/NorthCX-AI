@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { LobeDoubaoSpeechAI, LobeFishAudioAI, ModelRuntime } from '@northcx/model-runtime';
+import { ModelRuntime, NorthCXDoubaoSpeechAI, NorthCXFishAudioAI } from '@northcx/model-runtime';
 import { ModelProvider } from 'model-bank';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -25,7 +25,7 @@ describe('initModelRuntimeWithUserPayload: Fish Audio', () => {
     });
 
     expect(runtime).toBeInstanceOf(ModelRuntime);
-    expect(runtime['_runtime']).toBeInstanceOf(LobeFishAudioAI);
+    expect(runtime['_runtime']).toBeInstanceOf(NorthCXFishAudioAI);
     expect(runtime['_runtime']).toMatchObject({
       apiKey: 'user-fish-key',
       baseURL: 'https://proxy.example.com',
@@ -60,14 +60,14 @@ describe('Doubao Speech credentials', () => {
   it('initializes from the user API key or the legacy credentials', () => {
     const withKey = initModelRuntimeWithUserPayload(ModelProvider.DoubaoSpeech, {
       apiKey: 'user-key',
-    })['_runtime'] as LobeDoubaoSpeechAI;
-    expect(withKey).toBeInstanceOf(LobeDoubaoSpeechAI);
+    })['_runtime'] as NorthCXDoubaoSpeechAI;
+    expect(withKey).toBeInstanceOf(NorthCXDoubaoSpeechAI);
     expect(withKey['credentials']).toMatchObject({ apiKey: 'user-key' });
 
     const legacy = initModelRuntimeWithUserPayload(ModelProvider.DoubaoSpeech, {
       doubaoSpeechAccessToken: 'token',
       doubaoSpeechAppId: 'app',
-    })['_runtime'] as LobeDoubaoSpeechAI;
+    })['_runtime'] as NorthCXDoubaoSpeechAI;
     expect(legacy['credentials']).toMatchObject({ accessToken: 'token', appId: 'app' });
     expect(legacy['credentials'].apiKey).toBeFalsy();
   });
@@ -77,7 +77,7 @@ describe('Doubao Speech credentials', () => {
 
     const runtime = initModelRuntimeWithUserPayload(ModelProvider.DoubaoSpeech, {})[
       '_runtime'
-    ] as LobeDoubaoSpeechAI;
+    ] as NorthCXDoubaoSpeechAI;
     expect(runtime['credentials']).toMatchObject({ apiKey: 'server-doubao-key' });
     expect(runtime.baseURL).toBe('https://proxy.example.com');
   });

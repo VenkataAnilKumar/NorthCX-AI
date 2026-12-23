@@ -20,7 +20,7 @@ import {
   topics,
   users,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AiAgentService } from '@/server/services/aiAgent';
 import { mockSkillStorage } from '@/server/services/userSkill/testUtils';
 
@@ -28,7 +28,7 @@ import { GoalCriteriaGeneratorService } from './criteriaGenerator';
 import { GoalService } from './index';
 import { approveRelease, pendingRelease } from './testUtils';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'goal-release-review-test-user';
 
 beforeEach(async () => {

@@ -2,7 +2,7 @@ import { pluginPrompts } from '@northcx/prompts';
 import type { ToolActivationPlan } from '@northcx/types';
 
 import { BaseProcessor } from '../base/BaseProcessor';
-import type { LobeToolManifest } from '../engine/tools/types';
+import type { NorthCXToolManifest } from '../engine/tools/types';
 import { generateToolsFromManifest } from '../engine/tools/utils';
 import { toToolPrompt } from '../providers/ToolSystemRole';
 import type { PipelineContext, ProcessorOptions } from '../types';
@@ -16,7 +16,7 @@ import { parsePlaceholderVariables } from './PlaceholderVariables';
 import { replayToolActivationPlan } from './replayToolActivationPlan';
 
 export interface ToolActivationAnchorConfig {
-  manifests?: LobeToolManifest[];
+  manifests?: NorthCXToolManifest[];
   variableGenerators?: Record<string, () => string>;
 }
 
@@ -51,7 +51,7 @@ export class ToolActivationAnchorProcessor extends BaseProcessor {
     if (!manifests.length || typeof system?.content !== 'string')
       return this.markAsExecuted(context);
 
-    const render = (tools: LobeToolManifest[]) =>
+    const render = (tools: NorthCXToolManifest[]) =>
       parsePlaceholderVariables(
         pluginPrompts({ tools: tools.map(toToolPrompt) }),
         variableGenerators,
@@ -67,7 +67,7 @@ export class ToolActivationAnchorProcessor extends BaseProcessor {
         !isActivateToolsCall(message.plugin?.identifier, message.plugin?.apiName)
       )
         continue;
-      const activated: LobeToolManifest[] = [];
+      const activated: NorthCXToolManifest[] = [];
       for (const id of readActivatedToolIds(message.pluginState)) {
         const manifest = remaining.get(id);
         if (!manifest?.api.length) continue;

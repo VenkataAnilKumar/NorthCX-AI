@@ -9,8 +9,8 @@ import type {
   ProviderBindingPlan,
 } from '../runtimeTypes';
 
-const TOKEN_ENV = 'LOBEHUB_OPENCODE_API_KEY';
-const PROVIDER = 'lobehub-server-default';
+const TOKEN_ENV = 'NORTHCX_OPENCODE_API_KEY';
+const PROVIDER = 'northcx-server-default';
 const CONTROLLED_VALUE_FLAGS = [
   '--model',
   '-m',
@@ -69,7 +69,7 @@ export class OpenCodeRuntime implements HarnessRuntime {
       small_model: selectedModel,
       provider: {
         [PROVIDER]: {
-          name: 'LobeHub Server Default',
+          name: 'NorthCX Server Default',
           npm: '@ai-sdk/openai',
           options: {
             apiKey: `{env:${TOKEN_ENV}}`,

@@ -6,7 +6,7 @@ import { dynamicElement, ErrorBoundary } from '@/utils/router';
 
 /**
  * `/eval/*`: the eval workspace (Agent Eval home, benchmark-scoped pages) and
- * Lobe Bench. Mounted in `desktopRouter.shared.tsx` among the main-area routes.
+ * NorthCX Bench. Mounted in `desktopRouter.shared.tsx` among the main-area routes.
  */
 export const evalRoute: RouteObject = {
   children: [
@@ -54,78 +54,78 @@ export const evalRoute: RouteObject = {
         { preloadId: 'eval' },
       ),
     },
-    // Lobe Bench: LobeHub's standard cases, compared across models
+    // NorthCX Bench: NorthCX's standard cases, compared across models
     {
       children: [
         {
           element: dynamicElement(
-            () => import('@/routes/(main)/eval/lobe-bench'),
-            'Desktop > Eval > Lobe Bench > Overview',
+            () => import('@/routes/(main)/eval/northcx-bench'),
+            'Desktop > Eval > NorthCX Bench > Overview',
           ),
           index: true,
         },
         {
           element: dynamicElement(
-            () => import('@/routes/(main)/eval/lobe-bench/experiments/new'),
-            'Desktop > Eval > Lobe Bench > New Experiment',
+            () => import('@/routes/(main)/eval/northcx-bench/experiments/new'),
+            'Desktop > Eval > NorthCX Bench > New Experiment',
           ),
           path: 'experiments/new',
         },
         {
           element: dynamicElement(
-            () => import('@/routes/(main)/eval/lobe-bench/experiments/[experimentId]'),
-            'Desktop > Eval > Lobe Bench > Experiment',
+            () => import('@/routes/(main)/eval/northcx-bench/experiments/[experimentId]'),
+            'Desktop > Eval > NorthCX Bench > Experiment',
           ),
           path: 'experiments/:experimentId',
         },
         {
           element: dynamicElement(
-            () => import('@/routes/(main)/eval/lobe-bench/library'),
-            'Desktop > Eval > Lobe Bench > Library',
+            () => import('@/routes/(main)/eval/northcx-bench/library'),
+            'Desktop > Eval > NorthCX Bench > Library',
           ),
           path: 'library',
         },
         {
           element: dynamicElement(
-            () => import('@/routes/(main)/eval/lobe-bench/environments'),
-            'Desktop > Eval > Lobe Bench > Environments',
+            () => import('@/routes/(main)/eval/northcx-bench/environments'),
+            'Desktop > Eval > NorthCX Bench > Environments',
           ),
           path: 'environments',
         },
         {
           element: dynamicElement(
-            () => import('@/routes/(main)/eval/lobe-bench/contenders'),
-            'Desktop > Eval > Lobe Bench > Contenders',
+            () => import('@/routes/(main)/eval/northcx-bench/contenders'),
+            'Desktop > Eval > NorthCX Bench > Contenders',
           ),
           path: 'contenders',
         },
         {
           element: dynamicElement(
-            () => import('@/routes/(main)/eval/lobe-bench/settings'),
-            'Desktop > Eval > Lobe Bench > Settings',
+            () => import('@/routes/(main)/eval/northcx-bench/settings'),
+            'Desktop > Eval > NorthCX Bench > Settings',
           ),
           path: 'settings',
         },
         {
           element: dynamicElement(
-            () => import('@/routes/(main)/eval/lobe-bench/benchmarks/[benchmarkId]'),
-            'Desktop > Eval > Lobe Bench > Benchmark',
+            () => import('@/routes/(main)/eval/northcx-bench/benchmarks/[benchmarkId]'),
+            'Desktop > Eval > NorthCX Bench > Benchmark',
           ),
           path: 'benchmarks/:benchmarkId',
         },
         {
           element: dynamicElement(
-            () => import('@/routes/(main)/eval/lobe-bench/datasets/[datasetId]'),
-            'Desktop > Eval > Lobe Bench > Case set',
+            () => import('@/routes/(main)/eval/northcx-bench/datasets/[datasetId]'),
+            'Desktop > Eval > NorthCX Bench > Case set',
           ),
           path: 'datasets/:datasetId',
         },
       ],
       element: dynamicElement(
-        () => import('@/routes/(main)/eval/lobe-bench/_layout'),
-        'Desktop > Eval > Lobe Bench > Layout',
+        () => import('@/routes/(main)/eval/northcx-bench/_layout'),
+        'Desktop > Eval > NorthCX Bench > Layout',
       ),
-      path: 'lobe-bench',
+      path: 'northcx-bench',
     },
     // Bench routes (with dedicated sidebar)
     {

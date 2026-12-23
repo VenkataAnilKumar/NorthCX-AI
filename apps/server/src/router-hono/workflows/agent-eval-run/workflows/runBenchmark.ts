@@ -13,7 +13,7 @@ import { AgentEvalRunWorkflow, type RunBenchmarkPayload } from '@/server/workflo
 import { resolveAgentEvalRunWorkspace } from '@/server/workflows/agentEvalRun/utils';
 import { runStep } from '@/server/workflows/step';
 
-const log = debug('lobe-server:workflows:run-benchmark');
+const log = debug('northcx-server:workflows:run-benchmark');
 
 /**
  * Run benchmark workflow - entry point for agent eval run execution

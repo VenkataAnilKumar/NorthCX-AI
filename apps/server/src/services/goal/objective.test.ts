@@ -3,13 +3,13 @@ import { describe, expect, it } from 'vitest';
 
 import { getTestDB } from '@/database/core/getTestDB';
 import { GoalGraphModel } from '@/database/models/goalGraph';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { GoalService } from './GoalService';
 import { buildLeaderboard, GoalObjectiveService, MANUAL_LANE } from './objective';
 import { registerGoalServiceTestCleanup } from './testUtils';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'goal-objective-test-user';
 
 registerGoalServiceTestCleanup(serverDB, userId);

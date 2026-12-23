@@ -297,15 +297,15 @@ describe('resolveRunCredentialSpawnEnv (openai-relay for Codex)', () => {
     const result = await resolveRunCredentialSpawnEnv('codex', codexRelayCredential(), options());
 
     expect(result).toEqual({
-      env: { CODEX_HOME: relayHome(), LOBEHUB_CODEX_RELAY_TOKEN: CODEX_RELAY_TOKEN },
+      env: { CODEX_HOME: relayHome(), NORTHCX_CODEX_RELAY_TOKEN: CODEX_RELAY_TOKEN },
       kind: 'spawn',
       unsetEnv: ['CODEX_API_KEY', 'OPENAI_API_KEY'],
     });
     const config = await readFile(path.join(relayHome(), 'config.toml'), 'utf8');
-    expect(config.startsWith('model_provider = "lobehub_relay"\n')).toBe(true);
-    expect(config).toContain('[model_providers.lobehub_relay]');
+    expect(config.startsWith('model_provider = "northcx_relay"\n')).toBe(true);
+    expect(config).toContain('[model_providers.northcx_relay]');
     expect(config).toContain(`base_url = "${CODEX_RELAY_BASE_URL}"`);
-    expect(config).toContain('env_key = "LOBEHUB_CODEX_RELAY_TOKEN"');
+    expect(config).toContain('env_key = "NORTHCX_CODEX_RELAY_TOKEN"');
     expect(config).toContain('wire_api = "responses"');
     expect(await readTree(rootDir)).not.toContain(CODEX_RELAY_TOKEN);
   });
@@ -314,9 +314,9 @@ describe('resolveRunCredentialSpawnEnv (openai-relay for Codex)', () => {
     await resolveRunCredentialSpawnEnv('codex', codexRelayCredential(), options());
 
     const config = await readFile(path.join(relayHome(), 'config.toml'), 'utf8');
-    const provider = config.slice(config.indexOf('[model_providers.lobehub_relay]'));
+    const provider = config.slice(config.indexOf('[model_providers.northcx_relay]'));
     expect(provider).toContain(
-      'http_headers = { "x-openai-actor-authorization" = "lobehub-relay" }',
+      'http_headers = { "x-openai-actor-authorization" = "northcx-relay" }',
     );
     expect(provider).not.toContain('requires_openai_auth = true');
   });

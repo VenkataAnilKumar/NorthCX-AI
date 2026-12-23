@@ -269,7 +269,7 @@ export interface GatewayMuxClientOptions {
    * protocol v2 has not worked yet, and is redialed with backoff.
    */
   connectTimeoutMs?: number;
-  /** Gateway URL base (e.g. https://gateway.lobehub.com); the client appends `/v2/ws`. */
+  /** Gateway URL base (e.g. https://gateway.example.com); the client appends `/v2/ws`. */
   gatewayUrl: string;
   /** Called before EVERY connect attempt; must return a fresh user JWT. */
   getToken: () => Promise<string>;

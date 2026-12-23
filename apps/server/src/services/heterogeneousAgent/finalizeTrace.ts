@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import debug from 'debug';
 
 import {
@@ -15,7 +15,7 @@ import {
   type PreparedHeteroTrace,
 } from './HeteroTraceRecorder';
 
-const log = debug('lobe-server:hetero-trace-finalize');
+const log = debug('northcx-server:hetero-trace-finalize');
 
 export const createHeteroTraceRecorder = () =>
   new HeteroTraceRecorder(
@@ -39,7 +39,7 @@ export const toOperationTotals = (
 });
 
 interface OperationOwner {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   operationId: string;
   userId: string;
   workspaceId?: string;

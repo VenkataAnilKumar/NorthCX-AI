@@ -1,7 +1,7 @@
 /**
  * A model the user starred in the model switch panel, listed under its Favorites tab.
  *
- * Keyed by provider as well as model: the same model served by two providers (LobeHub and the
+ * Keyed by provider as well as model: the same model served by two providers (NorthCX and the
  * user's own Anthropic key) is two choices with different billing, so each is starred on its own.
  */
 export interface FavoriteModel {

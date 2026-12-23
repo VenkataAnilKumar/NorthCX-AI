@@ -84,7 +84,7 @@ describe('Kubernetes lifecycle in a real process', { timeout: 20_000 }, () => {
     expect(Date.now() - signalledAt).toBeGreaterThanOrEqual(3000);
     await expect(subscription.body).rejects.toThrow();
     await vi.waitFor(async () =>
-      expect((await probe('/metrics')).body).toMatch(/lobehub_http_requests_in_flight 1\n/),
+      expect((await probe('/metrics')).body).toMatch(/northcx_http_requests_in_flight 1\n/),
     );
     expect(child.exitCode).toBeNull();
 

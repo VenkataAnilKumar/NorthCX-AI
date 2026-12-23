@@ -6,11 +6,11 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { messages, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { MessageModel } from '../../message';
 import { seedCursorRounds } from './cursorQueryTestUtils';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'stable-head-query-test';
 const messageModel = new MessageModel(serverDB, userId);

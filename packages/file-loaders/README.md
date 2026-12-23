@@ -1,8 +1,8 @@
 # @northcx/file-loaders
 
-`@northcx/file-loaders` is a toolkit within the LobeHub project, specifically designed for loading various types of files from local file paths and converting their content into standardized `Document` object arrays.
+`@northcx/file-loaders` is a toolkit within the NorthCX project, specifically designed for loading various types of files from local file paths and converting their content into standardized `Document` object arrays.
 
-Its primary purpose is to provide a unified interface for reading different file formats, extracting their core text content, and preparing them for subsequent processing (such as file preview, content extraction, or serving as knowledge base data sources in LobeHub).
+Its primary purpose is to provide a unified interface for reading different file formats, extracting their core text content, and preparing them for subsequent processing (such as file preview, content extraction, or serving as knowledge base data sources in NorthCX).
 
 ## ✨ Features
 
@@ -60,31 +60,3 @@ The `loadFile` function returns a `FileDocument` object containing file-level in
 | `metadata.totalChunks`     | `number?` | Total chunks if split into chunks.              |
 | `...`                      | `any`     | Other page/block-specific metadata.             |
 | `pageContent`              | `string`  | Core text content of this page/block.           |
-
-## 🤝 Contribution
-
-File formats and parsing requirements are constantly evolving. We welcome community contributions to expand format support and improve parsing accuracy. You can participate in improvements through:
-
-### How to Contribute
-
-1. **New File Format Support**: Add support for additional file types
-2. **Parser Improvements**: Enhance existing parsers for better content extraction
-3. **Metadata Enhancement**: Improve metadata extraction capabilities
-4. **Performance Optimization**: Optimize file loading and processing performance
-
-### Contribution Process
-
-1. Fork the [LobeHub repository](https://github.com/lobehub/lobe-chat)
-2. Add new format support or improve existing parsers
-3. Submit a Pull Request describing:
-
-- New file formats supported or improvements made
-- Testing with various file samples
-- Performance impact analysis
-- Documentation updates
-
-## 📌 Note
-
-This is an internal module of LobeHub (`"private": true`), designed specifically for LobeHub and not published as a standalone package.
-
-If you're interested in our project, feel free to check it out, star it, or contribute code on [GitHub](https://github.com/lobehub/lobe-chat)!

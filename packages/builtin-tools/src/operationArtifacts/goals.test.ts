@@ -49,15 +49,15 @@ describe('deriveOperationGoals', () => {
           apiName: 'Bash',
           arguments: JSON.stringify({
             command:
-              'lh goal create "整理 LobeHub 目标页区块清单" --conversation -r "需求" --criterion "至少 4 个区块" --criterion "保存为文稿" --json',
-            description: 'Create LobeHub goal bound to conversation',
+              'lh goal create "整理 NorthCX 目标页区块清单" --conversation -r "需求" --criterion "至少 4 个区块" --criterion "保存为文稿" --json',
+            description: 'Create NorthCX goal bound to conversation',
           }),
           id: 'toolu_create',
           identifier: 'claude-code',
           result: {
             content: JSON.stringify({
               edges: [],
-              goal: { id: 'goal_P0NhivSBktCf', title: '整理 LobeHub 目标页区块清单' },
+              goal: { id: 'goal_P0NhivSBktCf', title: '整理 NorthCX 目标页区块清单' },
               turnToken: 'token',
             }),
             id: 'msg_create',
@@ -81,7 +81,7 @@ describe('deriveOperationGoals', () => {
       {
         criteriaCount: 2,
         goalId: 'goal_P0NhivSBktCf',
-        name: '整理 LobeHub 目标页区块清单',
+        name: '整理 NorthCX 目标页区块清单',
         source: 'command',
       },
     ]);
@@ -123,14 +123,14 @@ describe('deriveOperationGoals', () => {
             apiName: 'createGoal',
             arguments: '{}',
             id: 'pending',
-            identifier: 'lobe-task',
+            identifier: 'northcx-task',
             type: 'builtin',
           },
           {
             apiName: 'createGoal',
             arguments: '{}',
             id: 'failed',
-            identifier: 'lobe-task',
+            identifier: 'northcx-task',
             result: {
               content: 'failed',
               error: { message: 'boom' },
@@ -143,7 +143,7 @@ describe('deriveOperationGoals', () => {
             apiName: 'createTask',
             arguments: '{}',
             id: 'task',
-            identifier: 'lobe-task',
+            identifier: 'northcx-task',
             result: {
               content: 'created',
               id: 'tool-task',
@@ -173,7 +173,7 @@ describe('deriveOperationGoals', () => {
               goal: { id: 'goal_abc123', status: 'running', title: 'Weekly digest' },
               nodes: [],
               turnToken: 'tt-1',
-              url: 'https://app.lobehub.com/goal/goal_abc123',
+              url: 'https://app.example.com/goal/goal_abc123',
             }),
             id: 'tool-1',
           },
@@ -199,7 +199,7 @@ describe('deriveOperationGoals', () => {
           identifier: 'codex',
           result: {
             content:
-              'Weekly digest goal_abc123 [running]\n\ngoal: https://app.lobehub.com/goal/goal_abc123',
+              'Weekly digest goal_abc123 [running]\n\ngoal: https://app.example.com/goal/goal_abc123',
             id: 'tool-1',
           },
           type: 'default',
@@ -227,7 +227,7 @@ describe('deriveOperationGoals', () => {
           identifier: 'claude-code',
           result: {
             content:
-              '{\n  "decisions": [],\n  "events": [\n    {\n      "goalId": "goal_4aVZVqoD5jhu",\n      "eventType": "created",\n      "resolvedAt": null,\nShell cwd was reset to /Users/lobehub',
+              '{\n  "decisions": [],\n  "events": [\n    {\n      "goalId": "goal_4aVZVqoD5jhu",\n      "eventType": "created",\n      "resolvedAt": null,\nShell cwd was reset to /Users/northcx',
             id: 'tool-1',
           },
           type: 'default',

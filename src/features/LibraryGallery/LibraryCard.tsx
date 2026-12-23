@@ -40,7 +40,7 @@ export const libraryCardStyles = stylex.create({
     gap: '8px',
     alignItems: 'center',
     justifyContent: 'center',
-    minHeight: `calc(172px + 2 * ${densityTokens['--lobe-density-space-base']})`,
+    minHeight: `calc(172px + 2 * ${densityTokens['--northcx-density-space-base']})`,
     borderWidth: '1px',
     borderStyle: 'dashed',
     borderColor: { 'default': cssVar.colorBorder, ':hover': cssVar.colorTextQuaternary },
@@ -65,11 +65,11 @@ export const libraryCardStyles = stylex.create({
   grid: {
     display: 'grid',
     gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
-    gap: densityTokens['--lobe-density-section-gap'],
+    gap: densityTokens['--northcx-density-section-gap'],
   },
   name: {
     overflow: 'hidden',
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     fontWeight: 600,
     color: cssVar.colorText,
     textOverflow: 'ellipsis',

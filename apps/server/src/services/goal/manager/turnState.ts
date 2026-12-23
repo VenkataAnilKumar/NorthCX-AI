@@ -7,13 +7,13 @@ import { eq, sql } from 'drizzle-orm';
 import type { AgentOperationModel } from '@/database/models/agentOperation';
 import { GoalGraphModel } from '@/database/models/goalGraph';
 import { goals } from '@/database/schemas/goal';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { withoutGoalReport } from '../report';
 
 /** The owner a manager operation runs as; every extracted stage takes it explicitly. */
 export interface ManagerContext {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   userId: string;
   workspaceId?: string;
 }
@@ -129,7 +129,7 @@ export const turnOperation = async (operations: AgentOperationModel, state: Goal
       );
 
 export const saveManagerState = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   id: string,
   state: GoalManagerState,
 ) => {

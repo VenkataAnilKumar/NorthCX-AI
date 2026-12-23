@@ -164,7 +164,7 @@ const claudeRelaySpawnEnv = (secret: AgentRunAnthropicRelaySecret, claudeConfigD
   }) satisfies AgentCredentialSpawnEnv;
 
 /** Env the Codex relay provider reads the run token from (named in its config, never stored). */
-export const CODEX_RELAY_TOKEN_ENV = 'LOBEHUB_CODEX_RELAY_TOKEN';
+export const CODEX_RELAY_TOKEN_ENV = 'NORTHCX_CODEX_RELAY_TOKEN';
 
 /**
  * Spawn env for Codex on a relay credential: a `CODEX_HOME` whose config selects the relay as

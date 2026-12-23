@@ -33,7 +33,7 @@ const styles = stylex.create({
   // dark bg + near-white text in light theme, white bg + near-black text
   // in dark theme. We use colorBgLayout directly instead of the
   // semantically-named colorTextLightSolid because the cssVar proxy doesn't
-  // pick up LobeHub's JS-level override of that token.
+  // pick up NorthCX's JS-level override of that token.
   visibilitySelect: {
     width: '130px',
     borderColor: cssVar.colorPrimary,

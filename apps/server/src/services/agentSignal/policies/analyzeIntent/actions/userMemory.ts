@@ -6,7 +6,7 @@ import type {
   SignalAttempt,
 } from '@northcx/agent-signal';
 import { MemoryIdentifier } from '@northcx/builtin-tool-memory';
-import type { LobeToolManifest, ToolExecutor, ToolSource } from '@northcx/context-engine';
+import type { NorthCXToolManifest, ToolExecutor, ToolSource } from '@northcx/context-engine';
 import {
   createAgentSignalMemoryWriterPrompt,
   createAgentSignalMemoryWriterSystemRole,
@@ -18,7 +18,7 @@ import { MessageModel } from '@/database/models/message';
 import { PluginModel } from '@/database/models/plugin';
 import { ThreadModel } from '@/database/models/thread';
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import {
   InMemoryAgentStateManager,
   InMemoryStreamEventManager,
@@ -61,7 +61,7 @@ export { resolveMemoryActionResultFromState, resolveMemoryActionTargetFromState 
 
 export interface UserMemoryActionHandlerOptions {
   agentService?: Pick<AgentService, 'getAgentConfig'>;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   memoryActionRunner?: (input: {
     agentId?: string;
     conflictPolicy?: AgentSignalFeedbackDomainConflictPolicy;
@@ -148,8 +148,8 @@ const createInitialContext = (
   };
 };
 
-const toManifestRecord = (manifestMap: Map<string, LobeToolManifest>) => {
-  return Object.fromEntries(manifestMap) as Record<string, LobeToolManifest>;
+const toManifestRecord = (manifestMap: Map<string, NorthCXToolManifest>) => {
+  return Object.fromEntries(manifestMap) as Record<string, NorthCXToolManifest>;
 };
 
 const createFunctionCallSupportChecker = async () => {

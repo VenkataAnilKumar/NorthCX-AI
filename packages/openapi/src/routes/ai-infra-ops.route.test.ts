@@ -60,13 +60,13 @@ const STRANGER = 'r12-infra-stranger';
 const MEMBER = 'r12-infra-member';
 const WORKSPACE = 'r12-infra-ws';
 
-/** `sk-lh-` + exactly 16 lowercase alphanumerics. */
-const FULL_KEY = 'sk-lh-r12infrafull0001';
-const READ_KEY = 'sk-lh-r12infraread0001';
-const WRITE_KEY = 'sk-lh-r12infrawrit0001';
-const STRANGER_KEY = 'sk-lh-r12infrastrg0001';
-const WS_KEY = 'sk-lh-r12infrawsky0001';
-const WS_MEMBER_KEY = 'sk-lh-r12infrawsmb0001';
+/** `sk-ncx-` + exactly 16 lowercase alphanumerics. */
+const FULL_KEY = 'sk-ncx-r12infrafull0001';
+const READ_KEY = 'sk-ncx-r12infraread0001';
+const WRITE_KEY = 'sk-ncx-r12infrawrit0001';
+const STRANGER_KEY = 'sk-ncx-r12infrastrg0001';
+const WS_KEY = 'sk-ncx-r12infrawsky0001';
+const WS_MEMBER_KEY = 'sk-ncx-r12infrawsmb0001';
 
 const SECRET = 'sk-upstream-secret-value';
 

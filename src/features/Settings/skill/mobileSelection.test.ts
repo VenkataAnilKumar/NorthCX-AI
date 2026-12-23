@@ -4,7 +4,7 @@ import { encodeMobileSelection, parseMobileSelection } from './mobileSelection';
 
 describe('mobile skill selection param', () => {
   it('round-trips a selection, including identifiers that contain a colon', () => {
-    const selection = { identifier: 'lobehub:web-search', type: 'builtin' as const };
+    const selection = { identifier: 'northcx:web-search', type: 'builtin' as const };
 
     expect(parseMobileSelection(encodeMobileSelection(selection))).toEqual(selection);
   });

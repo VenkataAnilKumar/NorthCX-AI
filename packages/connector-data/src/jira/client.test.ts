@@ -38,7 +38,7 @@ const issuesResult = {
       {
         assignee: {
           account_id: '7120',
-          display_name: 'LobeHub bot',
+          display_name: 'NorthCX bot',
           email_address: 'bot@example.com',
         },
         browser_url: 'https://acme.atlassian.net/browse/DP-14',
@@ -96,7 +96,7 @@ describe('createJiraConnectorClient', () => {
     );
     expect(issues).toEqual([
       {
-        assignee: 'LobeHub bot',
+        assignee: 'NorthCX bot',
         key: 'DP-14',
         labels: ['release'],
         priority: 'Medium',

@@ -100,7 +100,7 @@ export const buildAgentProfileTabOptions = ({
    */
   hosted?: boolean;
   /**
-   * The agent's core instruction reaches the model (`instruction`): every LobeHub agent, and a
+   * The agent's core instruction reaches the model (`instruction`): every NorthCX agent, and a
    * heterogeneous one that appends it to its own system prompt. Defaults to `!heterogeneous`.
    */
   instructionSupported?: boolean;
@@ -126,7 +126,7 @@ export const buildAgentProfileTabOptions = ({
   const showKnowledge = (canConfigure && !heterogeneous) || active === 'knowledge';
   const showInstruction =
     (canConfigure && (instructionSupported ?? !heterogeneous)) || active === 'instruction';
-  // Where the agent runs and what it needs there. A LobeHub agent's tools reach a device just as a
+  // Where the agent runs and what it needs there. A NorthCX agent's tools reach a device just as a
   // heterogeneous agent's CLI does, so nearly every agent has the page. A hosted agent runs on its
   // own platform: there is nothing of ours to pick or configure, so it has none.
   const showEnvironment =
@@ -138,8 +138,8 @@ export const buildAgentProfileTabOptions = ({
   const showCredentials = (canConfigure && !heterogeneous) || active === 'credentials';
   const showOpening = (canConfigure && openingSupported) || active === 'opening';
   const showGraph = (canConfigure && graphSupported) || active === 'graph';
-  // A hosted agent already lives on its own platform, with its own presence there: LobeHub reaches
-  // it through its inbox alone, so it gets no LobeHub mail address and no IM bots.
+  // A hosted agent already lives on its own platform, with its own presence there: NorthCX reaches
+  // it through its inbox alone, so it gets no NorthCX mail address and no IM bots.
   const showMail = (canConfigure && mailSupported && !hosted) || active === 'mail';
   // Channels can dispatch to a bound device; cloud sandbox support is not required.
   const showChannel = (canConfigure && !hosted) || active === 'channel';
@@ -155,7 +155,7 @@ export const buildAgentProfileTabOptions = ({
   const showSelfLearning = selfLearningSupported || active === 'self-evolving';
   // Like Statistics, a read-only record: every member who can see the agent may look.
   const showDeliveries = deliveriesSupported || active === 'deliveries';
-  // Statistics counts the tokens LobeHub spends running the agent. A hosted agent runs on its own
+  // Statistics counts the tokens NorthCX spends running the agent. A hosted agent runs on its own
   // platform and spends none here, so the page would only ever be empty.
   const showStatistics = !hosted || active === 'statistics';
   // The page applies the same edit gate and bounces anyone else back with a toast.

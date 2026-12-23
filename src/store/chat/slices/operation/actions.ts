@@ -40,7 +40,7 @@ const isRetryableWriteError = (error: unknown) => {
   return typeof status !== 'number' || status >= 500;
 };
 
-const log = debug('lobe-store:operation');
+const log = debug('northcx-store:operation');
 
 const isSameNullableContextValue = (left?: string | null, right?: string | null): boolean =>
   (left ?? null) === (right ?? null);

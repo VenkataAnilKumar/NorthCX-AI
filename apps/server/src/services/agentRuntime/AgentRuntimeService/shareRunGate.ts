@@ -4,7 +4,7 @@ import debug from 'debug';
 import { type AgentExecutionResult } from '../types';
 import type { AgentRuntimeDelegate, AgentRuntimeServiceContext } from './types';
 
-const log = debug('lobe-server:agent-runtime-service');
+const log = debug('northcx-server:agent-runtime-service');
 
 /** What this module reads off the service. */
 export type ShareRunGateDeps = Pick<

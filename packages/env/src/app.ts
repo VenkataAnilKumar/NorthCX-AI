@@ -12,13 +12,13 @@ const APP_URL =
 const INTERNAL_APP_URL = process.env.INTERNAL_APP_URL || APP_URL;
 
 // EDGE_URL is a public host that serves edge functions rather than the app: `/f/:id` answers
-// with the file itself. File links are built on it first, then on LOBEHUB_URL.
+// with the file itself. File links are built on it first, then on NORTHCX_URL.
 const EDGE_URL = process.env.EDGE_URL?.trim() || undefined;
 
-// LOBEHUB_URL is the public origin used for `/f/:id` file links. Set it when another
+// NORTHCX_URL is the public origin used for `/f/:id` file links. Set it when another
 // host serves the same app and answers `/f/:id` with the file itself (e.g. a CDN in
 // front that caches it), instead of APP_URL's 302 to signed storage. Falls back to APP_URL.
-const LOBEHUB_URL = process.env.LOBEHUB_URL?.trim() || undefined;
+const NORTHCX_URL = process.env.NORTHCX_URL?.trim() || undefined;
 
 export const getAppConfig = () => {
   return createEnv({
@@ -38,7 +38,7 @@ export const getAppConfig = () => {
       APP_URL: z.string(),
       INTERNAL_APP_URL: z.string().optional(),
       EDGE_URL: z.string().url().optional(),
-      LOBEHUB_URL: z.string().url().optional(),
+      NORTHCX_URL: z.string().url().optional(),
       VIDEO_GENERATION_PREFER_WEBHOOK: z.boolean().optional(),
       WEBHOOK_PROXY_URL: z.string().url().optional(),
 
@@ -67,7 +67,7 @@ export const getAppConfig = () => {
       /**
        * Trusted Client ID for Market API authentication
        * Must be registered in Market's TRUSTED_CLIENT_IDS whitelist
-       * e.g., "lobechat-com", "lobehub-desktop"
+       * e.g., "lobechat-com", "northcx-desktop"
        */
       MARKET_TRUSTED_CLIENT_ID: z.string().optional(),
 
@@ -75,7 +75,7 @@ export const getAppConfig = () => {
       ENABLE_AGENT_GATEWAY: z.boolean().optional(),
       /**
        * Realtime page collaboration through the gateway's document rooms
-       * (LobeHub Cloud only; the self-hosted gateway has no rooms). Off: pages
+       * (NorthCX Cloud only; the self-hosted gateway has no rooms). Off: pages
        * save over HTTP and the page agent writes back to the stored row.
        */
       ENABLE_PAGE_COLLAB: z.boolean().optional(),
@@ -92,7 +92,7 @@ export const getAppConfig = () => {
        * `2` means it exposes the per-user multiplexed socket (`GET /v2/ws`);
        * `1` means only the per-operation socket (`GET /ws`). Unset is resolved
        * from the build: business builds ship against the v2 gateway, every
-       * other deployment gets 1, which is what `lobehub/lobehub-gateway`
+       * other deployment gets 1, which is what `northcx/northcx-gateway`
        * serves. Set it explicitly when that guess is wrong — a client that
        * dials `/v2/ws` on a gateway without it has no stream until it has
        * burned its fallback budget on 404s.
@@ -123,7 +123,7 @@ export const getAppConfig = () => {
       APP_URL,
       INTERNAL_APP_URL,
       EDGE_URL,
-      LOBEHUB_URL,
+      NORTHCX_URL,
       VIDEO_GENERATION_PREFER_WEBHOOK: process.env.VIDEO_GENERATION_PREFER_WEBHOOK === '1',
       WEBHOOK_PROXY_URL: process.env.WEBHOOK_PROXY_URL,
 

@@ -93,7 +93,7 @@ export interface OptionCardProps {
  *
  * Presentational and self-contained — shared across the ask-user surfaces
  * (Claude Code `AskUserQuestion`, the builtin `user-interaction` /
- * `lobe-agent` clarification form) so the tiled options read identically
+ * `northcx-agent` clarification form) so the tiled options read identically
  * everywhere.
  */
 export const OptionCard = memo<OptionCardProps>(

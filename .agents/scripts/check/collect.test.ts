@@ -11,10 +11,10 @@ let root: string;
 
 beforeEach(() => {
   root = mkdtempSync(path.join(tmpdir(), 'check-collect-'));
-  mkdirSync(path.join(root, 'lobehub/.agents/skills/design/scripts'), { recursive: true });
-  writeFileSync(path.join(root, 'lobehub/.agents/skills/design/scripts/run.mjs'), '');
+  mkdirSync(path.join(root, 'northcx/.agents/skills/design/scripts'), { recursive: true });
+  writeFileSync(path.join(root, 'northcx/.agents/skills/design/scripts/run.mjs'), '');
   mkdirSync(path.join(root, '.agents/skills'), { recursive: true });
-  symlinkSync('../../lobehub/.agents/skills/design', path.join(root, '.agents/skills/design'));
+  symlinkSync('../../northcx/.agents/skills/design', path.join(root, '.agents/skills/design'));
   mkdirSync(path.join(root, 'src'));
   writeFileSync(path.join(root, 'src/app.ts'), '');
   // A link that leaves the repo, like a skill installed from the user's home.
@@ -24,7 +24,7 @@ beforeEach(() => {
   setConfig({
     repos: [
       { dir: '', pipelines: [] },
-      { dir: 'lobehub', pipelines: [] },
+      { dir: 'northcx', pipelines: [] },
     ],
     rootDir: root,
   });
@@ -37,7 +37,7 @@ afterEach(() => {
 describe('normalizeArgs', () => {
   it('routes a host path that links into a sub-repo to its real sub-repo path', () => {
     expect(normalizeArgs([path.join(root, '.agents/skills/design/scripts/run.mjs')])).toEqual([
-      'lobehub/.agents/skills/design/scripts/run.mjs',
+      'northcx/.agents/skills/design/scripts/run.mjs',
     ]);
   });
 
@@ -45,14 +45,14 @@ describe('normalizeArgs', () => {
     expect(
       normalizeArgs([
         path.join(root, '.agents/skills/design/scripts/run.mjs'),
-        path.join(root, 'lobehub/.agents/skills/design/scripts/run.mjs'),
+        path.join(root, 'northcx/.agents/skills/design/scripts/run.mjs'),
       ]),
-    ).toEqual(['lobehub/.agents/skills/design/scripts/run.mjs']);
+    ).toEqual(['northcx/.agents/skills/design/scripts/run.mjs']);
   });
 
   it('resolves the linked directory of a deleted file', () => {
     expect(normalizeArgs([path.join(root, '.agents/skills/design/scripts/gone.mjs')])).toEqual([
-      'lobehub/.agents/skills/design/scripts/gone.mjs',
+      'northcx/.agents/skills/design/scripts/gone.mjs',
     ]);
   });
 

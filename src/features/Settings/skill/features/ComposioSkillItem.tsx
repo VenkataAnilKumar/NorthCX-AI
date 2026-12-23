@@ -3,7 +3,7 @@
 import {
   Avatar,
   Button,
-  Button as LobeButton,
+  Button as NorthCXButton,
   confirmModal,
   cssVar,
   DropdownMenu,
@@ -228,13 +228,13 @@ const ComposioSkillItem = memo<ComposioSkillItemProps>(
       if (!server) return;
       confirmModal({
         cancelText: t('cancel', { ns: 'common' }),
-        content: t('tools.lobehubSkill.disconnectConfirm.desc', { name: serverType.label }),
+        content: t('tools.northcxSkill.disconnectConfirm.desc', { name: serverType.label }),
         okButtonProps: { danger: true },
-        okText: t('tools.lobehubSkill.disconnect'),
+        okText: t('tools.northcxSkill.disconnect'),
         onOk: async () => {
           await removeComposioConnection(server.identifier);
         },
-        title: t('tools.lobehubSkill.disconnectConfirm.title', { name: serverType.label }),
+        title: t('tools.northcxSkill.disconnectConfirm.title', { name: serverType.label }),
       });
     };
 
@@ -336,7 +336,7 @@ const ComposioSkillItem = memo<ComposioSkillItemProps>(
             ]}
           >
             <Tooltip title={isRestricted ? t('tools.connectorFeedback.manageOnly') : editReason}>
-              <LobeButton disabled={!canEdit || !canManage} icon={MoreHorizontalIcon} />
+              <NorthCXButton disabled={!canEdit || !canManage} icon={MoreHorizontalIcon} />
             </Tooltip>
           </DropdownMenu>
         );
@@ -358,7 +358,7 @@ const ComposioSkillItem = memo<ComposioSkillItemProps>(
             ]}
           >
             <Tooltip title={isRestricted ? t('tools.connectorFeedback.manageOnly') : editReason}>
-              <LobeButton disabled={!canEdit || !canManage} icon={MoreHorizontalIcon} />
+              <NorthCXButton disabled={!canEdit || !canManage} icon={MoreHorizontalIcon} />
             </Tooltip>
           </DropdownMenu>
         );

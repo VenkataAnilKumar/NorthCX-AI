@@ -305,7 +305,7 @@ const createSession = (
     onStderr: () => {},
     operationId: 'op-1',
     prompt: [{ text: 'hello', type: 'text' }],
-    sessionId: 'lobe-session',
+    sessionId: 'northcx-session',
     ...overrides,
   });
   return { events, onModel, onSessionId, session };

@@ -17,7 +17,7 @@ import {
   userMemoriesPreferences,
   userPersonaDocuments,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { notAgentShareDocument } from '../../utils/documentVisibility';
 import { notAgentShareFile, notAgentShareFileReference } from '../../utils/fileVisibility';
 import { searchableMessage } from '../../utils/searchableMessage';
@@ -118,7 +118,7 @@ const dedupeKeys = (keys: FtsSearchDocumentKey[]) =>
  * the projection boundary; product reads still use FtsSearchRepo, whose hydration reapplies access.
  */
 export class FtsSearchDocumentBuilder {
-  constructor(private db: LobeChatDatabase) {}
+  constructor(private db: NorthCXDatabase) {}
 
   async buildBatch(
     entity: FtsSearchDocumentEntity,

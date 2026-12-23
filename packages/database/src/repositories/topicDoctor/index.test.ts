@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { messageGroups, messages, topics, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { TopicDoctorRepo } from './index';
 
 const userId = 'topic-doctor-test-user';
@@ -13,7 +13,7 @@ const topicId = 'topic-doctor-topic';
 const otherTopicId = 'topic-doctor-other-topic';
 const groupId = 'mg_topic_doctor_group';
 
-let serverDB: LobeChatDatabase;
+let serverDB: NorthCXDatabase;
 let repo: TopicDoctorRepo;
 
 const at = (seconds: number) => new Date(Date.parse('2024-01-01T00:00:00Z') + seconds * 1000);

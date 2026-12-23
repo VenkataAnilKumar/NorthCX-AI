@@ -36,7 +36,7 @@ import { getItemPathFromEventPath, isItemToggleEventPath } from './eventPath';
 import NameInputHint from './NameInputHint';
 import { type PendingCreate, useInlineNameEdit } from './useInlineNameEdit';
 
-const log = debug('lobe-explorer-tree');
+const log = debug('northcx-explorer-tree');
 
 const asDirectory = (
   handle: FileTreeItemHandle | null | undefined,

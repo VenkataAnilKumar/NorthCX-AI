@@ -9,7 +9,7 @@ import { FileModel } from '@/database/models/file';
 import { MessageModel } from '@/database/models/message';
 import { TopicModel } from '@/database/models/topic';
 import { type AgentOperationItem, agentOperations, messages } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import {
   createAgentStateManager,
   createStreamEventManager,
@@ -73,10 +73,10 @@ import {
 import { assertReasoningEffortLevel } from './reasoning-effort';
 import { toContextFragments } from './run-context';
 
-/** Function tools the API caller supplied and runs itself (`lobe-client-fn____<name>`). */
-const CALLER_TOOL_IDENTIFIER = 'lobe-client-fn';
+/** Function tools the API caller supplied and runs itself (`northcx-client-fn____<name>`). */
+const CALLER_TOOL_IDENTIFIER = 'northcx-client-fn';
 /** Built-in tool whose calls ask the user a question instead of asking for approval. */
-const USER_INTERACTION_IDENTIFIER = 'lobe-user-interaction';
+const USER_INTERACTION_IDENTIFIER = 'northcx-user-interaction';
 /** Stored on the parked operation's metadata when this API resumes it as a new run. */
 export const CONTINUED_BY_METADATA_KEY = 'continuedByRunId';
 
@@ -231,7 +231,7 @@ export class RunRestService extends BaseService {
   private readonly oauthClientId?: string;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string | null,
     workspaceId?: string,
     options: RunRestServiceOptions = {},

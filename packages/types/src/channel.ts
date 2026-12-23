@@ -1,4 +1,4 @@
-import type { LobeAgentConfig } from './agent';
+import type { NorthCXAgentConfig } from './agent';
 import {
   EXTERNAL_AGENT_TYPES,
   LocalExecutionHeterogeneousAgentTypeSchema,
@@ -36,7 +36,7 @@ const EXTERNAL_RUNTIMES = EXTERNAL_AGENT_TYPES;
 
 /**
  * Runtimes a Channel can seat: every runtime an Agent can have, derived rather than listed.
- * LobeHub's own `native` loop, every heterogeneous runtime that executes on its user's machine
+ * NorthCX's own `native` loop, every heterogeneous runtime that executes on its user's machine
  * and every external agent. A new runtime joins Channels when it joins the registry.
  */
 export const CHANNEL_RUNTIMES = [
@@ -121,7 +121,7 @@ export interface ChannelConfig {
 export interface ChannelMemberWorktree {
   branch: string;
   deviceId: string;
-  /** Absolute path under `~/.lobehub/worktrees/`, see `deriveWorktreePath`. */
+  /** Absolute path under `~/.northcx/worktrees/`, see `deriveWorktreePath`. */
   path: string;
   /** The member's configured directory it was cut from. */
   sourceDirectory: string;
@@ -236,7 +236,7 @@ export interface ChannelPublicMessageReceipt extends ChannelMessageReceipt {
 }
 
 /**
- * `metadata.postedFor` of an Agent's post (`lobe-channel.postMessage`) somewhere the person who
+ * `metadata.postedFor` of an Agent's post (`northcx-channel.postMessage`) somewhere the person who
  * asked for it is not: a shared Agent's post for a visitor in one of its owner's Channels, or any
  * Agent's post in another person's direct conversation with it. Who asked, and, when they asked in
  * a public Channel, a link back to it. Shown after the author's name, as "sent at <name>'s
@@ -269,7 +269,7 @@ export interface ChannelSharedAgentAccess {
   workspaceId: string | null;
 }
 
-export interface ChannelExecutionConfig extends LobeAgentConfig, ChannelMemberConfig {
+export interface ChannelExecutionConfig extends NorthCXAgentConfig, ChannelMemberConfig {
   provider: string;
   runtime: ChannelRuntime;
   /** Set when the Agent belongs to someone else and is used through its share. */

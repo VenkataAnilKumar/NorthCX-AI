@@ -4,7 +4,7 @@ import { documents } from '../../../schemas';
 import { messages } from '../../../schemas/message';
 import { topics } from '../../../schemas/topic';
 import { users } from '../../../schemas/user';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import type { FtsSearchRepo } from '../index';
 import type { FtsSearchTimeRange } from '../types';
 
@@ -20,8 +20,8 @@ const window = (field: FtsSearchTimeRange['field']): FtsSearchTimeRange => ({
 });
 
 export interface FtsSearchTimeRangeBehaviorOptions {
-  createRepo: (db: LobeChatDatabase, userId: string) => FtsSearchRepo;
-  db: LobeChatDatabase;
+  createRepo: (db: NorthCXDatabase, userId: string) => FtsSearchRepo;
+  db: NorthCXDatabase;
   /** Whether the provider answers candidate-only requests. */
   supportsCandidates: boolean;
 }

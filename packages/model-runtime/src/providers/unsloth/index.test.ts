@@ -7,7 +7,7 @@ import { params } from './index';
 
 const defaultBaseURL = 'http://127.0.0.1:8888/v1';
 
-describe('LobeUnslothAI - custom features', () => {
+describe('NorthCXUnslothAI - custom features', () => {
   it('discovers loaded model abilities from server props without a catalog ID match', async () => {
     const client = new OpenAI({
       apiKey: 'test-key',
@@ -133,7 +133,7 @@ describe('LobeUnslothAI - custom features', () => {
       expect(fetchMock).toHaveBeenCalledTimes(1);
     });
 
-    it('should fetch and enrich known models from LOBE_DEFAULT_MODEL_LIST', async () => {
+    it('should fetch and enrich known models from NORTHCX_DEFAULT_MODEL_LIST', async () => {
       const mockClient = {
         models: {
           list: vi.fn().mockResolvedValue({

@@ -19,8 +19,8 @@ describe('fetchInteractionDetails', () => {
   it('returns interaction details on success', async () => {
     const details: OidcInteractionDetailsResponse = {
       canSwitchAccount: true,
-      clientId: 'lobehub-desktop',
-      clientMetadata: { clientName: 'LobeHub Desktop', isFirstParty: true },
+      clientId: 'northcx-desktop',
+      clientMetadata: { clientName: 'NorthCX Desktop', isFirstParty: true },
       prompt: 'consent',
       redirectUri: 'https://example.com/callback',
       scopes: ['openid', 'profile'],

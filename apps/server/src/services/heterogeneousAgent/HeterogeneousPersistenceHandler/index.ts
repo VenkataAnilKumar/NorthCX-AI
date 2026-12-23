@@ -40,7 +40,7 @@ import type { HeterogeneousPersistenceHandlerDeps, OperationState } from './type
 export { __resetOperationStatesForTesting, StaleHeteroOperationError } from './operationState';
 export type { HeterogeneousPersistenceHandlerDeps } from './types';
 
-const log = debug('lobe-server:hetero-agent:persistence');
+const log = debug('northcx-server:hetero-agent:persistence');
 
 /** What a batch asks of its producer. */
 export interface HeterogeneousIngestOutcome {

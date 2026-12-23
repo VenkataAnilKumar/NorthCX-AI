@@ -24,7 +24,7 @@ const styles = stylex.create({
   group: {
     display: 'flex',
     flexDirection: 'column',
-    gap: densityTokens['--lobe-density-space-sm'],
+    gap: densityTokens['--northcx-density-space-sm'],
   },
   icon: {
     alignItems: 'center',
@@ -50,11 +50,11 @@ const styles = stylex.create({
     borderRadius: cssVar.borderRadiusLG,
     borderStyle: 'solid',
     borderWidth: 1,
-    columnGap: densityTokens['--lobe-density-space-base'],
+    columnGap: densityTokens['--northcx-density-space-base'],
     cursor: 'pointer',
     display: 'flex',
-    paddingBlock: densityTokens['--lobe-density-space-md'],
-    paddingInline: densityTokens['--lobe-density-space-base'],
+    paddingBlock: densityTokens['--northcx-density-space-md'],
+    paddingInline: densityTokens['--northcx-density-space-base'],
     textAlign: 'start',
     width: '100%',
   },

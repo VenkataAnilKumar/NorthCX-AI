@@ -371,7 +371,7 @@ export async function createKubernetesLifecycle(
   };
 }
 
-const LIFECYCLE_KEY = Symbol.for('lobehub.kubernetesLifecycle');
+const LIFECYCLE_KEY = Symbol.for('northcx.kubernetesLifecycle');
 type LifecycleGlobal = typeof globalThis & {
   [LIFECYCLE_KEY]?: Promise<KubernetesLifecycle>;
 };

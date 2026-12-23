@@ -19,7 +19,7 @@ const otherUserId = 'scm-schema-test-user-2';
 
 const installationRow = {
   accountExternalId: '99',
-  accountLogin: 'lobehub',
+  accountLogin: 'northcx',
   accountType: 'organization' as const,
   installationId: '12345',
   provider: 'github' as const,
@@ -30,9 +30,9 @@ const installationRow = {
 const changeRequestRow = {
   number: 42,
   provider: 'github' as const,
-  repoFullName: 'lobehub/lobehub',
+  repoFullName: 'northcx/northcx',
   state: 'open' as const,
-  url: 'https://github.com/lobehub/lobehub/pull/42',
+  url: 'https://github.com/northcx/northcx/pull/42',
   userId,
 };
 
@@ -70,7 +70,7 @@ describe('scm_installations', () => {
 });
 
 describe('scm_identities', () => {
-  it('binds one provider account to one LobeHub user, both directions', async () => {
+  it('binds one provider account to one NorthCX user, both directions', async () => {
     await serverDB.insert(scmIdentities).values({
       externalLogin: 'arvinxx',
       externalUserId: '1001',
@@ -78,7 +78,7 @@ describe('scm_identities', () => {
       userId,
     });
 
-    // Same GitHub account cannot bind to a second LobeHub user.
+    // Same GitHub account cannot bind to a second NorthCX user.
     await expect(
       serverDB.insert(scmIdentities).values({
         externalLogin: 'arvinxx',
@@ -88,7 +88,7 @@ describe('scm_identities', () => {
       }),
     ).rejects.toThrow();
 
-    // Same LobeHub user cannot hold a second GitHub account.
+    // Same NorthCX user cannot hold a second GitHub account.
     await expect(
       serverDB.insert(scmIdentities).values({
         externalLogin: 'someone-else',

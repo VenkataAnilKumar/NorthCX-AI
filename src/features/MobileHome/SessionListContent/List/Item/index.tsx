@@ -3,7 +3,7 @@ import { agentDisplayName, type SidebarAgentItem } from '@northcx/types';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ModelTag } from '@/components/LobeIcons';
+import { ModelTag } from '@/components/NorthCXIcons';
 import { useAgentStore } from '@/store/agent';
 import { useAgentGroupStore } from '@/store/agentGroup';
 import { useChatStore } from '@/store/chat';

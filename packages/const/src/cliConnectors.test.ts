@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { CLI_CONNECTORS, getCliConnectorById, getFeishuCliConnectionState } from './cliConnectors';
 import { COMPOSIO_APP_TYPES } from './composio';
-import { LOBEHUB_SKILL_PROVIDERS } from './lobehubSkill';
+import { NORTHCX_SKILL_PROVIDERS } from './northcxSkill';
 import { OFFICIAL_MCP_SERVERS } from './officialMcp';
 
 describe('CLI_CONNECTORS', () => {
@@ -19,9 +19,9 @@ describe('CLI_CONNECTORS', () => {
 
   // The connected row is matched by identifier alone, so a CLI connector must
   // not share one with any catalog that connects the same id another way.
-  it('does not collide with the LobeHub, Composio or official MCP catalogs', () => {
+  it('does not collide with the NorthCX, Composio or official MCP catalogs', () => {
     const taken = new Set([
-      ...LOBEHUB_SKILL_PROVIDERS.map((provider) => provider.id),
+      ...NORTHCX_SKILL_PROVIDERS.map((provider) => provider.id),
       ...COMPOSIO_APP_TYPES.map((app) => app.identifier),
       ...OFFICIAL_MCP_SERVERS.map((server) => server.identifier),
     ]);

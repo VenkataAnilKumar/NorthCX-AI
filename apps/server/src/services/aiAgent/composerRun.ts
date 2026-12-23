@@ -2,7 +2,7 @@ import { RequestTrigger } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
 import { TopicModel } from '@/database/models/topic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { createTaskRunHooks } from '@/server/services/task/runHooks';
 import { type TopicRunReopenOutcome, TopicRunService } from '@/server/services/task/topicRun';
 
@@ -66,7 +66,7 @@ export interface ComposerRunContext {
   apiKeyId?: string;
   /** Server-derived request provenance; never client-passable. */
   clientIp?: string;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   oauthClientId?: string;
   /**
    * Whether the start may take the topic over from a run that still owns it,

@@ -3,7 +3,7 @@ import pMap from 'p-map';
 
 import type { SandboxProvider } from './types';
 
-const log = debug('lobe-server:sandbox:creds-env');
+const log = debug('northcx-server:sandbox:creds-env');
 
 /**
  * Market's inject endpoint rewrites `~/.creds/env` with only the keys of the

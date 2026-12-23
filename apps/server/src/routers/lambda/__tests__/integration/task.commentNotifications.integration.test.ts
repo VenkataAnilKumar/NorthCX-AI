@@ -1,12 +1,12 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { getTestDB } from '@northcx/database/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { taskRouter } from '../../task';
 import { cleanupTestUser, createTestContext, createTestUser } from './setup';
 
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
@@ -38,7 +38,7 @@ const flushAfterResponse = async () => {
 };
 
 describe('Task Router comment notifications', () => {
-  let serverDB: LobeChatDatabase;
+  let serverDB: NorthCXDatabase;
   let userId: string;
   let otherUserId: string | undefined;
   let caller: ReturnType<typeof taskRouter.createCaller>;

@@ -7,7 +7,7 @@ import { z } from 'zod';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { agentOperations, workspaceMembers } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { router } from '@/libs/trpc/lambda';
 import { signHeteroOperationJWT } from '@/libs/trpc/utils/internalJwt';
 import {
@@ -22,7 +22,7 @@ import { assertCanUseWorkspaceAgent } from '@/server/routers/lambda/_helpers/wor
 import { resolveHeteroTopicWorkspace } from './guards';
 import { aiAgentBaseProcedure } from './procedures';
 
-const log = debug('lobe-server:ai-agent-router');
+const log = debug('northcx-server:ai-agent-router');
 
 const assertServerDefaultControlAuth = (oidcAuth: Record<string, unknown> | null | undefined) => {
   if (!oidcAuth || oidcAuth.purpose) {
@@ -35,7 +35,7 @@ const assertServerDefaultControlAuth = (oidcAuth: Record<string, unknown> | null
 
 export const resolveServerDefaultHeterogeneousCapability = async () => {
   const base = {
-    model: 'lobehub-default' as const,
+    model: 'northcx-default' as const,
   };
   if (process.env.ENABLE_SERVER_DEFAULT_HETEROGENEOUS_AGENT === '0') {
     return { ...base, agents: [], enabled: false as const, reason: 'disabled' as const };
@@ -68,7 +68,7 @@ export const resolveServerDefaultHeterogeneousCapability = async () => {
 };
 
 const resolveServerDefaultControlOperation = async (params: {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   operationId: string;
   userId: string;
 }) => {
@@ -246,7 +246,7 @@ export const serverDefaultHeteroRouter = router({
       }
 
       return {
-        model: 'lobehub-default' as const,
+        model: 'northcx-default' as const,
         token: await signHeteroOperationJWT({
           capabilities: ['model:invoke'],
           model: selection.model,

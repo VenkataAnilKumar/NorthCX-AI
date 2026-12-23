@@ -14,7 +14,7 @@ import {
   resolveHeteroIntervention,
 } from '@/business/server/agent-run/heteroInterventionReview';
 import { agentOperations } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { router } from '@/libs/trpc/lambda';
 import { markSilentTRPCErrorLog } from '@/libs/trpc/utils/errorLogger';
 import { signHeteroOperationJWT } from '@/libs/trpc/utils/internalJwt';
@@ -56,7 +56,7 @@ import {
 } from './heteroInterventionSubmit';
 import { aiAgentBaseProcedure, aiAgentWriteProcedure, heteroAgentProcedure } from './procedures';
 
-const log = debug('lobe-server:ai-agent-router');
+const log = debug('northcx-server:ai-agent-router');
 
 /**
  * Wire shape of an `AgentStreamEvent` produced by `lh hetero exec`. Mirrors
@@ -298,7 +298,7 @@ const authorizeOperationCallback = async (
     heteroOperation?: NonNullable<
       Parameters<typeof resolveActiveHeteroOperationPrincipal>[0]['claims']
     > | null;
-    serverDB: LobeChatDatabase;
+    serverDB: NorthCXDatabase;
   },
   operationId: string,
   capability: 'hetero:finish' | 'hetero:ingest' | 'hetero:intervention:read',
@@ -329,7 +329,7 @@ const authorizeOperationCallback = async (
 
 /** Only the user who started the run, still allowed to use its agent, controls its live process. */
 const assertControlsHeteroRun = async (
-  ctx: { serverDB: LobeChatDatabase; userId: string; workspaceId?: string | null },
+  ctx: { serverDB: NorthCXDatabase; userId: string; workspaceId?: string | null },
   operationId: string,
 ) => {
   const [operation] = await ctx.serverDB
@@ -352,7 +352,7 @@ const assertControlsHeteroRun = async (
 };
 
 /**
- * The bridge for a call of `lobehub_search` / `lobehub_exec`: the run's own operation token
+ * The bridge for a call of `northcx_search` / `northcx_exec`: the run's own operation token
  * needs `tools:exec`; a desktop's user session may only name its own running operation. The
  * agent and topic always come from the operation row.
  */
@@ -362,7 +362,7 @@ const resolveToolBridge = async (
     heteroOperation?: NonNullable<
       Parameters<typeof resolveActiveHeteroOperationPrincipal>[0]['claims']
     > | null;
-    serverDB: LobeChatDatabase;
+    serverDB: NorthCXDatabase;
     userId: string;
   },
   input: { agentId?: string; operationId: string; topicId?: string },
@@ -414,8 +414,8 @@ const toBridgeTRPCError = (error: unknown) =>
 
 export const heteroRouter = router({
   /**
-   * `lobehub_search` of a heterogeneous run's builtin MCP: without a query, the categories of
-   * LobeHub tools the run's agent may use; with one, the best-matching tools and their
+   * `northcx_search` of a heterogeneous run's builtin MCP: without a query, the categories of
+   * NorthCX tools the run's agent may use; with one, the best-matching tools and their
    * parameter schemas.
    */
   heteroToolSearch: heteroAgentProcedure
@@ -439,7 +439,7 @@ export const heteroRouter = router({
       }
     }),
   /**
-   * `lobehub_exec`: run one LobeHub tool for the run's agent, under the tool policy a native
+   * `northcx_exec`: run one NorthCX tool for the run's agent, under the tool policy a native
    * run of that agent dispatches with.
    */
   heteroToolExec: heteroAgentProcedure

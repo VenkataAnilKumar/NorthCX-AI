@@ -21,7 +21,7 @@ describe('CreateAgentAccountRequestSchema', () => {
     // the provider to issue a brand-new identity the caller never asked for.
     expect(
       CreateAgentAccountRequestSchema.safeParse({
-        identifier: 'agent@lobe.id',
+        identifier: 'agent@mail.example.com',
         provider: 'agent-mail',
       }).success,
     ).toBe(false);
@@ -31,7 +31,7 @@ describe('CreateAgentAccountRequestSchema', () => {
     expect(
       CreateAgentAccountRequestSchema.safeParse({
         capabilities: { receive: 'yes' },
-        identifier: 'agent@lobe.id',
+        identifier: 'agent@mail.example.com',
         kind: 'mail',
         provider: 'agent-mail',
       }).success,

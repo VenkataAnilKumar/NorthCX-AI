@@ -1,6 +1,6 @@
 import type { AgentEvalDatasetListItem } from '@northcx/types';
 
-import { isLobeBenchKind } from '@/store/eval/kinds';
+import { isNorthCXBenchKind } from '@/store/eval/kinds';
 import type { EvalStore } from '@/store/eval/store';
 
 import { ALL_DATASETS_KEY } from './projection';
@@ -20,10 +20,10 @@ const allDatasets = (s: EvalStore) => s.datasetListMap[ALL_DATASETS_KEY] ?? EMPT
 
 /**
  * The Evaluation Lab's datasets: the scope-wide list without the datasets of
- * Lobe Bench benchmarks. Needs the benchmark list loaded to know which those are.
+ * NorthCX Bench benchmarks. Needs the benchmark list loaded to know which those are.
  */
 const agentDatasets = (s: EvalStore) => {
-  const hidden = new Set(s.benchmarkList.filter((b) => isLobeBenchKind(b)).map((b) => b.id));
+  const hidden = new Set(s.benchmarkList.filter((b) => isNorthCXBenchKind(b)).map((b) => b.id));
   const datasets = allDatasets(s);
   return hidden.size === 0
     ? datasets

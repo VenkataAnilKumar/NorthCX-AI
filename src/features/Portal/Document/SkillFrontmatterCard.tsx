@@ -29,7 +29,7 @@ const styles = stylex.create({
   },
   metadataRow: {
     paddingBlock: '10px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderBlockEndWidth: { 'default': null, ':not(:last-child)': '1px' },
     borderBlockEndStyle: { 'default': null, ':not(:last-child)': 'solid' },
     borderBlockEndColor: { 'default': null, ':not(:last-child)': cssVar.colorBorderSecondary },
@@ -39,7 +39,7 @@ const styles = stylex.create({
   sectionHeaderToggle: { cursor: 'pointer', userSelect: 'none' },
   sectionHeader: {
     paddingBlock: '10px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderBlockEndWidth: '1px',
     borderBlockEndStyle: 'solid',
     borderBlockEndColor: cssVar.colorBorderSecondary,

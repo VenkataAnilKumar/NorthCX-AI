@@ -8,7 +8,7 @@ const createContext = (messages: UIChatMessage[]): PipelineContext => ({
   initialState: { messages: [] } as any,
   isAborted: false,
   messages,
-  metadata: { maxTokens: 100000, model: 'muse-wonder-1.0', provider: 'lobehub' },
+  metadata: { maxTokens: 100000, model: 'muse-wonder-1.0', provider: 'northcx' },
 });
 
 const createProcessor = () =>
@@ -16,7 +16,7 @@ const createProcessor = () =>
     fileContext: { enabled: false },
     isCanUseVision: () => true,
     model: 'muse-wonder-1.0',
-    provider: 'lobehub',
+    provider: 'northcx',
   });
 
 const createUserMessage = (imageList: UIChatMessage['imageList']): UIChatMessage => ({

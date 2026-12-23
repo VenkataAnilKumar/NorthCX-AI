@@ -20,7 +20,7 @@ vi.mock('../middleware/hetero-operation-auth', () => {
     async (c, next) => {
       c.set(
         'heteroOperationClaims' as never,
-        { model: relayContext.model, operation_id: 'relay-run', provider_id: 'lobehub' } as never,
+        { model: relayContext.model, operation_id: 'relay-run', provider_id: 'northcx' } as never,
       );
       c.set(
         'heteroAgentType' as never,
@@ -79,7 +79,7 @@ describe('heterogeneous relay route failures', () => {
           body: JSON.stringify({
             input: 'hello',
             messages: [],
-            model: 'lobehub/deepseek-v4-pro',
+            model: 'northcx/deepseek-v4-pro',
             stream: true,
           }),
           headers: { 'content-type': 'application/json' },
@@ -111,7 +111,7 @@ describe('heterogeneous relay route failures', () => {
             body: JSON.stringify({
               input: 'hello',
               messages: [],
-              model: 'lobehub/deepseek-v4-pro',
+              model: 'northcx/deepseek-v4-pro',
               stream: true,
             }),
             headers: { 'content-type': 'application/json' },
@@ -136,7 +136,7 @@ describe('heterogeneous relay route failures', () => {
           body: JSON.stringify({
             input: 'hello',
             messages: [],
-            model: 'lobehub/deepseek-v4-pro',
+            model: 'northcx/deepseek-v4-pro',
             stream: true,
           }),
           headers: { 'content-type': 'application/json' },
@@ -153,7 +153,7 @@ describe('heterogeneous relay route failures', () => {
     const response = await app.request('/anthropic/v1/messages', {
       body: JSON.stringify({
         messages: [{ content: 'hello', role: 'user' }],
-        model: 'lobehub/deepseek-v4-pro',
+        model: 'northcx/deepseek-v4-pro',
         stream: true,
       }),
       headers: { 'content-type': 'application/json' },
@@ -182,7 +182,7 @@ describe('heterogeneous relay route failures', () => {
             role: 'user',
           },
         ],
-        model: 'lobehub/gpt-6-astra',
+        model: 'northcx/gpt-6-astra',
         stream: true,
       }),
       headers: { 'content-type': 'application/json' },
@@ -208,7 +208,7 @@ describe('heterogeneous relay route failures', () => {
     await app.request('/anthropic/v1/messages', {
       body: JSON.stringify({
         messages: [{ content, role: 'user' }],
-        model: 'lobehub/claude-fable-5-1',
+        model: 'northcx/claude-fable-5-1',
         stream: true,
       }),
       headers: { 'content-type': 'application/json' },
@@ -226,7 +226,7 @@ describe('heterogeneous relay route failures', () => {
     const response = await app.request('/openai/v1/responses', {
       body: JSON.stringify({
         input: 'hello',
-        model: 'lobehub/deepseek-v4-pro',
+        model: 'northcx/deepseek-v4-pro',
         stream: true,
       }),
       headers: { 'content-type': 'application/json' },

@@ -9,7 +9,7 @@ import { steerQueueScopeOf } from '../../steerQueueScope';
 import type { AgentRuntimeServiceContext } from '../types';
 import type { StepRunResult } from './runStep';
 
-const log = debug('lobe-server:agent-runtime-service');
+const log = debug('northcx-server:agent-runtime-service');
 
 /** What this module reads off the service. */
 export type StepCompletionDeps = Pick<

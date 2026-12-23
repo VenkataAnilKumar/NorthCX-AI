@@ -9,7 +9,7 @@ import { AgentAccountModel } from '@/database/models/agentAccount';
 import type { AgentInboxEntry } from '@/database/models/agentInbox';
 import { AgentInboxModel } from '@/database/models/agentInbox';
 import { SignalModel } from '@/database/models/signal';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 
 import { AgentInboxService } from './inbox';
@@ -144,10 +144,10 @@ const toSignalPayload = (payload: unknown): Record<string, unknown> =>
  *    retry wakes the still-unread message then.
  */
 export class AgentInboundService {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly options: AgentInboundServiceOptions;
 
-  constructor(db: LobeChatDatabase, options: AgentInboundServiceOptions) {
+  constructor(db: NorthCXDatabase, options: AgentInboundServiceOptions) {
     this.db = db;
     this.options = options;
   }
@@ -436,7 +436,7 @@ export class AgentInboundService {
  * account's stored secret can be verified), and the production waker.
  */
 export const createAgentInboundService = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
 ): Promise<AgentInboundService> => {
   const accountService = new AgentAccountService(db, '', {
     gateKeeper: await KeyVaultsGateKeeper.initWithEnvKey(),

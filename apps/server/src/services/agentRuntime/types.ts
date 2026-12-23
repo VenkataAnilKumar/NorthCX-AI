@@ -7,7 +7,7 @@ import {
 import type {
   AgentGroupConfig,
   BotPlatformContext,
-  LobeToolManifest,
+  NorthCXToolManifest,
   OperationSkillSet,
   ProjectInstructionFile,
   ToolExecutor,
@@ -22,7 +22,7 @@ import type {
   EvalToolForwardingConfig,
   ExpertiseContextSnapshot,
   FrozenCredentialFacts,
-  LobeAgentChatConfig,
+  NorthCXAgentChatConfig,
   RuntimeAdditionalContextFragment,
   UIChatMessage,
   UserInterventionConfig,
@@ -47,12 +47,12 @@ export interface OperationToolSet {
   /** Tool IDs that may be restored from historical explicit activations for this run. */
   activatableToolIds?: string[];
   /** Full manifests of tools this run starts narrowed; see the context-engine `OperationToolSet`. */
-  deferredManifestMap?: Record<string, LobeToolManifest>;
+  deferredManifestMap?: Record<string, NorthCXToolManifest>;
   enabledToolIds?: string[];
   executorMap?: Record<string, ToolExecutor>;
   /** Tools the run granted itself; see the context-engine `OperationToolSet`. */
   grantedToolIds?: string[];
-  manifestMap: Record<string, LobeToolManifest>;
+  manifestMap: Record<string, NorthCXToolManifest>;
   sourceMap?: Record<string, ToolSource>;
   tools?: any[];
 }
@@ -733,7 +733,7 @@ export interface OperationCreationParams {
   /** Search route resolved once before the operation starts. */
   searchDecision?: SearchDecision;
   /** Unnormalized stored `chatConfig` for shared-agent auto-grant resolution. */
-  shareGrantChatConfig?: LobeAgentChatConfig;
+  shareGrantChatConfig?: NorthCXAgentChatConfig;
   /** Abort startup before the first step is scheduled */
   signal?: AbortSignal;
   /**

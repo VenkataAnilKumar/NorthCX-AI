@@ -122,12 +122,12 @@ const STRANGER = 'r5-rag-stranger';
 const WORKSPACE = 'r5-rag-ws';
 
 const KEYS = {
-  fileRead: 'sk-lh-r5ragfileread001',
-  fileWrite: 'sk-lh-r5ragfilewrite01',
-  knowledgeRead: 'sk-lh-r5ragknowread001',
-  stranger: 'sk-lh-r5ragstranger001',
-  userOnly: 'sk-lh-r5raguseronly001',
-  workspace: 'sk-lh-r5ragworkspace01',
+  fileRead: 'sk-ncx-r5ragfileread001',
+  fileWrite: 'sk-ncx-r5ragfilewrite01',
+  knowledgeRead: 'sk-ncx-r5ragknowread001',
+  stranger: 'sk-ncx-r5ragstranger001',
+  userOnly: 'sk-ncx-r5raguseronly001',
+  workspace: 'sk-ncx-r5ragworkspace01',
 } as const;
 
 const FILE_DESIGN = 'file_r5design0001';

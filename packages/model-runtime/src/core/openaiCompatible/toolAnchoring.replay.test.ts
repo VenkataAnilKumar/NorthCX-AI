@@ -1,15 +1,15 @@
 // @vitest-environment node
 import {
   generateToolsFromManifest,
-  type LobeToolManifest,
   MessagesEngine,
+  type NorthCXToolManifest,
   replayToolActivationContext,
 } from '@northcx/context-engine';
 import type { ContextReplaySnapshot, UIChatMessage } from '@northcx/types';
 import { afterEach, expect, it, vi } from 'vitest';
 
-import { LobeAnthropicAI } from '../../providers/anthropic';
-import { LobeOpenAI } from '../../providers/openai';
+import { NorthCXAnthropicAI } from '../../providers/anthropic';
+import { NorthCXOpenAI } from '../../providers/openai';
 
 vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: vi.fn().mockResolvedValue([]),
@@ -17,8 +17,8 @@ vi.mock('@northcx/business-model-bank/model-config', () => ({
 vi.mock('@northcx/agent-templates', () => ({
   DocumentLoadRule: { ALWAYS: 'always', ONCE: 'once', NEVER: 'never' },
 }));
-const activator: LobeToolManifest = {
-  identifier: 'lobe-activator',
+const activator: NorthCXToolManifest = {
+  identifier: 'northcx-activator',
   meta: {},
   type: 'builtin',
   api: [
@@ -30,14 +30,14 @@ const activator: LobeToolManifest = {
   ],
   systemRole: 'Activate before calling.',
 };
-const extra: LobeToolManifest = {
+const extra: NorthCXToolManifest = {
   identifier: 'extra',
   meta: {},
   type: 'builtin',
   systemRole: 'Extra usage.',
   api: [{ name: 'run', description: 'Run', parameters: { type: 'object', properties: {} } }],
 };
-const build = (id: string, messages: UIChatMessage[], manifests: LobeToolManifest[]) =>
+const build = (id: string, messages: UIChatMessage[], manifests: NorthCXToolManifest[]) =>
   new MessagesEngine({
     messages,
     systemRole: 'Persona',
@@ -62,7 +62,7 @@ const history = (snapshot: ContextReplaySnapshot): UIChatMessage[] =>
       tools: [
         {
           id: 'activation',
-          identifier: 'lobe-activator',
+          identifier: 'northcx-activator',
           apiName: 'activateTools',
           arguments: '{}',
           type: 'builtin',
@@ -75,7 +75,7 @@ const history = (snapshot: ContextReplaySnapshot): UIChatMessage[] =>
       content: 'Activated extra.',
       tool_call_id: 'activation',
       plugin: {
-        identifier: 'lobe-activator',
+        identifier: 'northcx-activator',
         apiName: 'activateTools',
         arguments: '{}',
         type: 'builtin',
@@ -97,7 +97,7 @@ it('keeps the final Responses request prefix while replay adds an unchanged tool
     activator,
     extra,
   ]);
-  const runtime = new LobeOpenAI({ apiKey: 'test' });
+  const runtime = new NorthCXOpenAI({ apiKey: 'test' });
   const create = vi.spyOn((runtime as any).client.responses, 'create').mockImplementation(
     async () =>
       new ReadableStream({
@@ -154,7 +154,7 @@ it('keeps changed definitions and missing anchors at the top level', async () =>
   expect(noAnchor.messages.some((message) => message.toolActivationPlan?.results.length)).toBe(
     false,
   );
-  const runtime = new LobeOpenAI({ apiKey: 'test' });
+  const runtime = new NorthCXOpenAI({ apiKey: 'test' });
   const create = vi.spyOn((runtime as any).client.responses, 'create').mockImplementation(
     async () =>
       new ReadableStream({
@@ -191,7 +191,7 @@ it('projects replay declarations through the capability-gated Anthropic request'
     activator,
     extra,
   ]);
-  const runtime = new LobeAnthropicAI({ apiKey: 'test' });
+  const runtime = new NorthCXAnthropicAI({ apiKey: 'test' });
   const create = vi.spyOn((runtime as any).client.messages, 'create').mockImplementation(
     async () =>
       new ReadableStream({

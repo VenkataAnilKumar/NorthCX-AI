@@ -154,7 +154,7 @@ const styles = stylex.create({
     display: 'grid',
     gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
     gap: '8px',
-    paddingBlockStart: densityTokens['--lobe-density-card-padding'],
+    paddingBlockStart: densityTokens['--northcx-density-card-padding'],
   },
 });
 

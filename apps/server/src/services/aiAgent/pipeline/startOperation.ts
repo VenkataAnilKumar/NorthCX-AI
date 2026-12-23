@@ -1,4 +1,4 @@
-import type { ExecAgentResult, LobeAgentChatConfig } from '@northcx/types';
+import type { ExecAgentResult, NorthCXAgentChatConfig } from '@northcx/types';
 import debug from 'debug';
 
 import type { MessageModel } from '@/database/models/message';
@@ -16,7 +16,7 @@ import type { OperationPrepResult } from './operationPrep';
 import { traceStartStage } from './sendTracing';
 import type { ToolDiscoveryResult } from './toolDiscovery';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 export interface StartOperationDeps {
   agentRuntimeService: AgentRuntimeService;
@@ -92,7 +92,7 @@ export interface StartOperationInput {
   /** See {@link InternalExecAgentParams.reservedOperationId}. */
   reservedOperation?: boolean;
   runtimePrompt?: InternalExecAgentParams['runtimePrompt'];
-  shareGrantChatConfig?: LobeAgentChatConfig;
+  shareGrantChatConfig?: NorthCXAgentChatConfig;
   signal?: AbortSignal;
   stream?: boolean;
   timeLimitMs?: InternalExecAgentParams['timeLimitMs'];
@@ -295,7 +295,7 @@ export const startOperation = async (
             // (`agentConfig.knowledgeBases`, already blanked by
             // `applyShareGateToAgentConfig` in `execAgent`), never from visitor
             // input. Lets `isShareBlockedDataToolCall` scope
-            // `lobe-knowledge-base.viewKnowledgeBase`'s `id` argument to
+            // `northcx-knowledge-base.viewKnowledgeBase`'s `id` argument to
             // knowledge bases actually mounted on this agent.
             knowledgeBaseIds: (agentConfig.knowledgeBases ?? [])
               .filter((kb: { enabled?: boolean | null; id?: string | null }) => kb.enabled && kb.id)

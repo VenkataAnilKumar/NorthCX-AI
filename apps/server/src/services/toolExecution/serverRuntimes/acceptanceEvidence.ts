@@ -12,7 +12,7 @@ import { FileModel } from '@/database/models/file';
 import { VerifyCheckResultModel } from '@/database/models/verifyCheckResult';
 import { VerifyEvidenceModel } from '@/database/models/verifyEvidence';
 import { VerifyRunModel } from '@/database/models/verifyRun';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { fileCheckDispute } from '@/server/services/verify/dispute';
 import { evidenceTypeForStoredFile } from '@/server/services/verify/evidenceMedium';
 
@@ -42,7 +42,7 @@ const describeEvidenceFields = (item: SubmitAcceptanceEvidenceParams['evidence']
 
 class AcceptanceEvidenceExecutionRuntime {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly operationId?: string,
     private readonly workspaceId?: string,

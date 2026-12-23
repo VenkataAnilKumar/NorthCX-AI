@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { CreateMessageParams, DBMessageItem } from '@northcx/types';
 import { ChatErrorType } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
@@ -29,7 +29,7 @@ import { agents, agentShares } from '@/database/schemas';
  * visibility, or an id mismatch.
  */
 const assertShareStillAuthorized = async (
-  tx: LobeChatDatabase,
+  tx: NorthCXDatabase,
   agentId: string,
   expectedShareId: string,
   visitorUserId: string,
@@ -68,7 +68,7 @@ const assertShareStillAuthorized = async (
 export const reserveShareVisitorTopicOrThrow = async (params: {
   agentId: string;
   create: (topicModel: TopicModel) => Promise<TopicItem>;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /**
    * The `agentShares.id` the caller resolved this request against
    * (`AgentShareGate.shareId`) — re-checked fresh under this same row lock via
@@ -83,7 +83,7 @@ export const reserveShareVisitorTopicOrThrow = async (params: {
   const { agentId, create, db, expectedShareId, ownerId, visitorUserId, workspaceId } = params;
 
   return db.transaction(async (trx) => {
-    const tx = trx as unknown as LobeChatDatabase;
+    const tx = trx as unknown as NorthCXDatabase;
 
     // Fail closed: a deleted/transferred/no-longer-owned agent never gets a
     // new visitor topic, same as every other share-mutation path locking this
@@ -109,7 +109,7 @@ export const reserveShareVisitorTopicOrThrow = async (params: {
 export const reserveShareVisitorTopic = (
   params: {
     agentId: string;
-    db: LobeChatDatabase;
+    db: NorthCXDatabase;
     expectedShareId: string;
     ownerId: string;
     visitorUserId: string;
@@ -146,7 +146,7 @@ export const reserveShareVisitorTopic = (
 export const reserveShareVisitorTurnOrThrow = async (params: {
   agentId: string;
   create: (messageModel: MessageModel) => Promise<DBMessageItem | undefined>;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /** See {@link reserveShareVisitorTopicOrThrow}'s `expectedShareId` param JSDoc. */
   expectedShareId: string;
   ownerId: string;
@@ -156,7 +156,7 @@ export const reserveShareVisitorTurnOrThrow = async (params: {
   const { agentId, create, db, expectedShareId, ownerId, visitorUserId, workspaceId } = params;
 
   return db.transaction(async (trx) => {
-    const tx = trx as unknown as LobeChatDatabase;
+    const tx = trx as unknown as NorthCXDatabase;
 
     // Fail closed: same ownership/existence check as the topic guard.
     const locked = await AgentShareModel.lockScopedAgentRow(tx, agentId, {
@@ -193,7 +193,7 @@ export const reserveShareVisitorTurnOrThrow = async (params: {
 export const reserveShareVisitorTurn = (
   params: {
     agentId: string;
-    db: LobeChatDatabase;
+    db: NorthCXDatabase;
     expectedShareId: string;
     ownerId: string;
     visitorUserId: string;

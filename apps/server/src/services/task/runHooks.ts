@@ -1,11 +1,11 @@
 import type { TaskRunTrigger } from '@northcx/types';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { AgentHook } from '@/server/services/agentRuntime/hooks/types';
 import { TaskLifecycleService } from '@/server/services/taskLifecycle';
 
 export interface TaskRunHookParams {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   taskId: string;
   taskIdentifier: string;
   /**

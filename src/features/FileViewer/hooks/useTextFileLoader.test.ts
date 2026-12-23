@@ -26,7 +26,7 @@ describe('useTextFileLoader', () => {
   it('fetches a cross-origin file proxy URL from the current origin', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response('# title'));
     vi.stubGlobal('fetch', fetchMock);
-    const { result } = renderHook(() => useTextFileLoader('https://app.lobehub.com/f/file_abc'));
+    const { result } = renderHook(() => useTextFileLoader('https://app.example.com/f/file_abc'));
     await waitFor(() => {
       expect(result.current.fileData).toBe('# title');
     });

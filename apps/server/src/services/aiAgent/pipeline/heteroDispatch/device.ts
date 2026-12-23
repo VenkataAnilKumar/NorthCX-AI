@@ -56,7 +56,7 @@ import { scheduleTimedOutDispatchConfirmation } from './timeoutConfirmation';
 import type { HeteroDispatchDeps, HeteroDispatchInput, HeteroRun } from './types';
 import { failHeteroDispatch, settleInOrder } from './utils';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 /** A plan `dispatchToCliDevice` can act on: a waking device is woken first. */
 type CliDispatchPlan = Exclude<ExecutionPlan, { kind: 'device-wakeable' }>;

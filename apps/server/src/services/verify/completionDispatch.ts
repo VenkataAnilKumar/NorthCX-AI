@@ -1,14 +1,14 @@
 import debug from 'debug';
 
 import { VerifyRunModel } from '@/database/models/verifyRun';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { deliverWebhook } from '@/server/services/agentRuntime/hooks/httpWebhook';
 import { isQueueAgentRuntimeEnabled } from '@/server/services/queue/impls';
 import { after } from '@/server/utils/scheduleAfterResponse';
 
 import { runVerifyOnCompletion, type RunVerifyOnCompletionParams } from './lifecycle';
 
-const log = debug('lobe-server:verify-completion-dispatch');
+const log = debug('northcx-server:verify-completion-dispatch');
 
 export const VERIFY_ON_OPERATION_COMPLETE_PATH = '/api/workflows/verify/on-operation-complete';
 
@@ -35,7 +35,7 @@ export interface VerifyOnOperationCompletePayload extends RunVerifyOnCompletionP
  * nothing — the gate would only read the plan and return. Never throws.
  */
 export const scheduleVerifyOnCompletion = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   params: RunVerifyOnCompletionParams,
   workspaceId?: string,

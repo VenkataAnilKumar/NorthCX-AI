@@ -546,7 +546,7 @@ describe('feedbackActionPlanner', () => {
         },
       ],
       scopeKey: 'topic:thread_1',
-      sourceId: 'tool-outcome:lobe-agent-documents:createDocument:succeeded:call_1',
+      sourceId: 'tool-outcome:northcx-agent-documents:createDocument:succeeded:call_1',
       status: 'handled',
       summary: 'Agent documents created a hinted skill document.',
       updatedAt: 123,

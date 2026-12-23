@@ -1,5 +1,5 @@
 import { TopicModel } from '@/database/models/topic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 interface RunState {
   origin?: { topicId?: string; workspaceId?: string };
@@ -10,7 +10,7 @@ interface RunState {
  * it started, so no further view check applies here.
  */
 export const loadRunTopicTitle = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   state: RunState,
 ): Promise<string | undefined> => {

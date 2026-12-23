@@ -1,7 +1,7 @@
 import type { AnyColumn, SQL } from 'drizzle-orm';
 import { or, sql } from 'drizzle-orm';
 
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 
 export const coerceDate = (input: unknown): Date | null => {
   if (input === null || input === undefined) return null;
@@ -37,7 +37,7 @@ export const buildContainsCondition = (column: unknown, q?: string) => {
   return sql<boolean>`${column} ILIKE ${`%${escapeLikePattern(normalized)}%`} ESCAPE '\\'`;
 };
 
-export const isPGliteDatabase = (db: LobeChatDatabase) => {
+export const isPGliteDatabase = (db: NorthCXDatabase) => {
   const client = (
     db as unknown as {
       $client?: {

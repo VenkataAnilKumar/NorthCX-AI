@@ -13,12 +13,12 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { CHANNEL_TOPIC_TRIGGER } from '../../utils/topicVisibility';
 import { ConnectorIdentifierHeldError, ConnectorModel } from '../connector';
 import { ConnectorToolModel } from '../connectorTool';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const owner = 'cv-owner';
 const mate = 'cv-mate';

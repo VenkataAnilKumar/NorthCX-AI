@@ -65,7 +65,7 @@ const round = (
     verdict: item.verdict,
   })),
   run: {
-    context: { pullRequest: { title: 'Fix', url: 'https://github.com/lobehub/demo/pull/7' } },
+    context: { pullRequest: { title: 'Fix', url: 'https://github.com/northcx/demo/pull/7' } },
     createdAt: `2026-01-0${roundIndex}T00:00:00.000Z`,
     goal: null,
     id: `run-${roundIndex}`,
@@ -127,7 +127,7 @@ describe('assembleLocalAcceptance', () => {
       type: 'standalone',
     });
     expect(bundle.pullRequests).toMatchObject([
-      { number: 7, repoFullName: 'lobehub/demo', source: 'manual' },
+      { number: 7, repoFullName: 'northcx/demo', source: 'manual' },
     ]);
     expect(bundle.canReview).toBe(true);
   });

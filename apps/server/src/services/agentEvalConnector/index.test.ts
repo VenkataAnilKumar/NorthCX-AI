@@ -18,7 +18,7 @@ import { syncConnectorToolsById } from '@/server/services/connector/sync';
 import {
   AgentEvalConnectorService,
   EvalConnectorBindingError,
-  getLobeBenchForwardingEndpoint,
+  getNorthCXBenchForwardingEndpoint,
 } from './index';
 
 const mocked = vi.hoisted(() => ({
@@ -186,7 +186,7 @@ describe('evaluation connector binding', () => {
 
   it('uses the frozen original tool surface, never the connection display name', async () => {
     const connector = await create();
-    await model().update(connector.id, { name: 'LobeBench Mock · private-name' });
+    await model().update(connector.id, { name: 'NorthCXBench Mock · private-name' });
     const bindings = { notion: { connectorId: connector.id } };
     const original = {
       identifier: 'notion',
@@ -198,7 +198,7 @@ describe('evaluation connector binding', () => {
     const { snapshots, manifests } = await service().checkBindings(bindings, { notion: original });
     expect(manifests).toEqual([original]);
     expect(snapshots.notion.manifest).toEqual(original);
-    expect(JSON.stringify({ manifests, snapshots })).not.toContain('LobeBench Mock');
+    expect(JSON.stringify({ manifests, snapshots })).not.toContain('NorthCXBench Mock');
   });
 
   it('bounds batch preflights to four connections and serializes transports of the same connection', async () => {
@@ -211,7 +211,7 @@ describe('evaluation connector binding', () => {
     }));
     groups.push({
       sameMcp: { connectorId: connections[0].id, transport: 'mcp' },
-      bench: { connectorId: connections[0].id, transport: 'lobe-bench' },
+      bench: { connectorId: connections[0].id, transport: 'northcx-bench' },
     });
     let active = 0;
     let maximum = 0;
@@ -244,7 +244,7 @@ describe('evaluation connector binding', () => {
     expect(mocked.fetch).toHaveBeenCalledOnce();
     const { snapshots } = await current.resolveBindings(groups.at(-1)!);
     expect(snapshots.sameMcp.transport).toBe('mcp');
-    expect(snapshots.bench.transport).toBe('lobe-bench');
+    expect(snapshots.bench.transport).toBe('northcx-bench');
     expect(snapshots.sameMcp.fingerprint).not.toBe(snapshots.bench.fingerprint);
 
     mocked.fetch.mockResolvedValueOnce(new Response('', { status: 401 }));
@@ -257,7 +257,7 @@ describe('evaluation connector binding', () => {
     await expect(
       service().checkBindingGroups([
         { notion: { connectorId: connector.id } },
-        { 'lobe-user-memory': { connectorId: connector.id } },
+        { 'northcx-user-memory': { connectorId: connector.id } },
       ]),
     ).rejects.toThrow('cannot be bound');
     expect(mocked.listRawTools).not.toHaveBeenCalled();
@@ -400,14 +400,14 @@ describe('evaluation connector binding', () => {
     expect(await tools.queryByConnector(connector.id)).toEqual([]);
   });
 
-  it('uses only the selected LobeBench connection token and same-origin derived route', async () => {
+  it('uses only the selected NorthCXBench connection token and same-origin derived route', async () => {
     vi.stubEnv('EVAL_TOOL_FORWARDING_TOKEN', 'global-secret-must-not-be-used');
     const connector = await create(
       'connection-secret',
       'https://mock.test/prefix/mcp/dataset/notion',
     );
     const { snapshots } = await check({
-      logicalAlias: { connectorId: connector.id, transport: 'lobe-bench' },
+      logicalAlias: { connectorId: connector.id, transport: 'northcx-bench' },
     });
     mocked.fetch.mockResolvedValueOnce(
       Response.json({ data: { content: 'ok', success: true }, success: true }),
@@ -438,7 +438,7 @@ describe('evaluation connector binding', () => {
         new Response('', { headers: { Location: 'https://other.test/steal' }, status }),
       );
       await expect(
-        check({ notion: { connectorId: connector.id, transport: 'lobe-bench' } }),
+        check({ notion: { connectorId: connector.id, transport: 'northcx-bench' } }),
       ).rejects.toThrow(`HTTP ${status}`);
       expect(mocked.fetch).toHaveBeenCalledOnce();
       expect(mocked.fetch.mock.calls[0][1].redirect).toBe('manual');
@@ -495,14 +495,14 @@ describe('evaluation connector binding', () => {
   });
 });
 
-describe('LobeBench route derivation', () => {
+describe('NorthCXBench route derivation', () => {
   it.each([
     'https://mock.test/exec',
     'https://user:secret@mock.test/mcp/ds/service',
     'https://mock.test/mcp/ds/service?token=secret',
     'file:///mcp/ds/service',
   ])('rejects ambiguous forwarding target %s', (url) => {
-    expect(() => getLobeBenchForwardingEndpoint(url)).toThrow();
+    expect(() => getNorthCXBenchForwardingEndpoint(url)).toThrow();
   });
 });
 
@@ -510,7 +510,7 @@ describe('connections stored in an Environment', () => {
   const environmentId = '00000000-0000-4000-8000-0000000000e1';
   const connectorId = `env:${environmentId}:gmail`;
   const contract = originals({ gmail: { connectorId } });
-  const binding = { gmail: { connectorId, transport: 'lobe-bench' as const } };
+  const binding = { gmail: { connectorId, transport: 'northcx-bench' as const } };
 
   const environmentConfig = async () =>
     (await db.select().from(agentEvalEnvironments))[0].config as Record<string, unknown>;
@@ -541,7 +541,7 @@ describe('connections stored in an Environment', () => {
   it('resolves from the frozen contract without a connector row or tool discovery', async () => {
     const { manifests, snapshots } = await service().resolveBindings(binding, undefined, contract);
     expect(manifests.map((manifest) => manifest.identifier)).toEqual(['gmail']);
-    expect(snapshots.gmail).toMatchObject({ connectorId, datasetId, transport: 'lobe-bench' });
+    expect(snapshots.gmail).toMatchObject({ connectorId, datasetId, transport: 'northcx-bench' });
     expect(JSON.stringify(snapshots)).not.toContain('stored-secret');
     expect(mocked.listRawTools).not.toHaveBeenCalled();
     expect(await db.select().from(userConnectors)).toHaveLength(0);

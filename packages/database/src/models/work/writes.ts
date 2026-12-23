@@ -15,7 +15,7 @@ import { and, eq, inArray, sql } from 'drizzle-orm';
 import { documents } from '../../schemas/file';
 import { tasks } from '../../schemas/task';
 import { works, workVersions } from '../../schemas/work';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { isUniqueViolation } from '../../utils/uniqueViolation';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import {
@@ -169,7 +169,7 @@ export const registerWorkVersion = async (
   for (let attempt = 0; attempt < MAX_VERSION_CREATE_RETRIES; attempt += 1) {
     try {
       return await ctx.db.transaction(async (tx) => {
-        const txCtx: WorkContext = { ...ctx, db: tx as LobeChatDatabase };
+        const txCtx: WorkContext = { ...ctx, db: tx as NorthCXDatabase };
 
         // Bare ON CONFLICT handles either owner-scope partial unique index. A
         // conflict performs no UPDATE, so an idempotent replay cannot bump

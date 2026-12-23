@@ -37,7 +37,7 @@ import type {
   UserMessagePersistedEvent,
 } from './types';
 
-const log = debug('lobe-store:run-lifecycle');
+const log = debug('northcx-store:run-lifecycle');
 
 const MAX_NOTIFIED_SERVER_OPERATIONS = 200;
 const notifiedServerOperationIds = new Set<string>();

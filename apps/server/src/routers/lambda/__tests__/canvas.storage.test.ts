@@ -77,7 +77,7 @@ const createCanvas = async (canvasId: string, title: string) => {
       metadata: await commit(canvasId, `<html><body>${title} ${body}</body></html>`),
       title,
       toolCallId: `${canvasId}-${body}`,
-      toolIdentifier: 'lobe-canvas',
+      toolIdentifier: 'northcx-canvas',
       toolName: 'createCanvas',
     });
     workId = work.id;
@@ -147,7 +147,7 @@ describe('canvasRouter storage', () => {
     await model.recordCanvasPublish('cvs_storage', {
       deploymentId: 'dep_1',
       publishedVersion: 2,
-      url: 'https://climate.lobehub.sites',
+      url: 'https://climate.sites.example.com',
     });
 
     await caller().delete({ canvasId: 'cvs_storage' });
@@ -163,7 +163,7 @@ describe('canvasRouter storage', () => {
     await model.recordCanvasPublish('cvs_storage', {
       deploymentId: 'dep_1',
       publishedVersion: 2,
-      url: 'https://climate.lobehub.sites',
+      url: 'https://climate.sites.example.com',
     });
     const usage = await new FileModel(serverDB, userId).countUsage();
     unpublishCanvasSite.mockRejectedValueOnce(new Error('market down'));

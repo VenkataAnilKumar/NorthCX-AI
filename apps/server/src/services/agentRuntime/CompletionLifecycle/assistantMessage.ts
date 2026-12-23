@@ -8,7 +8,7 @@ import { MessageModel } from '@/database/models/message';
 import { extractTextFromMessage } from './messageContent';
 import type { CompletionLifecycleDeps } from './types';
 
-const log = debug('lobe-server:completion-lifecycle');
+const log = debug('northcx-server:completion-lifecycle');
 
 /**
  * Load the final assistant message row from the DB and return its text

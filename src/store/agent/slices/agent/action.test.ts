@@ -9,7 +9,7 @@ import { setScopedMutate } from '@/libs/swr';
 import * as cacheScopeModule from '@/libs/swr/useCacheScope';
 import { getCacheScope } from '@/libs/swr/useCacheScope';
 import { agentService } from '@/services/agent';
-import { type LobeAgentConfig } from '@/types/agent';
+import { type NorthCXAgentConfig } from '@/types/agent';
 import { withSWR } from '~test-utils';
 
 import { useAgentStore } from '../../store';
@@ -213,7 +213,7 @@ describe('AgentSlice Actions', () => {
 
       vi.mocked(agentService.getAgentConfigById).mockResolvedValue({
         id: 'inbox-agent',
-        title: 'Lobe AI',
+        title: 'NorthCX AI',
       } as any);
 
       const { result } = renderHook(() => useAgentStore(), { wrapper: withSWR });
@@ -730,7 +730,7 @@ describe('AgentSlice Actions', () => {
     });
 
     it.each([
-      { path: '/repos/lobehub', repoType: 'github' as const },
+      { path: '/repos/northcx', repoType: 'github' as const },
       { path: '/plain-folder' },
       { git: { branch: 'main' }, path: '/repos/titu', repoType: 'github' as const },
       '/legacy-folder',
@@ -800,7 +800,7 @@ describe('AgentSlice Actions', () => {
           },
         });
         vi.mocked(agentService.updateAgentConfig).mockResolvedValue({
-          agent: { agencyConfig: confirmedAgencyConfig } as LobeAgentConfig,
+          agent: { agencyConfig: confirmedAgencyConfig } as NorthCXAgentConfig,
           success: true,
         });
 
@@ -920,7 +920,7 @@ describe('AgentSlice Actions', () => {
           env: { CLAUDE_CODE_CRED_KEY: 'cred-key' },
           type: 'claude-code',
         },
-        workingDirByDevice: { 'current-device': '/repos/lobehub' },
+        workingDirByDevice: { 'current-device': '/repos/northcx' },
       } as const;
       const nextAgencyConfig = {
         ...latestAgencyConfig,
@@ -964,20 +964,20 @@ describe('AgentSlice Actions', () => {
       setScopedMutate(scopedMutate as any);
 
       vi.mocked(agentService.updateAgentConfig).mockResolvedValue({
-        agent: { id: 'agent-1', model: 'model-b', provider: 'lobehub' } as any,
+        agent: { id: 'agent-1', model: 'model-b', provider: 'northcx' } as any,
         success: true,
       });
 
       act(() => {
         useAgentStore.setState({
-          agentMap: { 'agent-1': { id: 'agent-1', model: 'model-a', provider: 'lobehub' } },
+          agentMap: { 'agent-1': { id: 'agent-1', model: 'model-a', provider: 'northcx' } },
         });
       });
 
       await act(async () => {
         await result.current.updateAgentConfigById('agent-1', {
           model: 'model-b',
-          provider: 'lobehub',
+          provider: 'northcx',
         });
       });
 
@@ -985,7 +985,7 @@ describe('AgentSlice Actions', () => {
       expect(useAgentStore.getState().agentMap['agent-1']).toEqual({
         id: 'agent-1',
         model: 'model-b',
-        provider: 'lobehub',
+        provider: 'northcx',
       });
       // Confirmed (and persisted) as a server value, not left as a local edit.
       expect(useAgentStore.getState().agentConfigReplica.entries['agent-1'].source).toBe('server');
@@ -1001,14 +1001,14 @@ describe('AgentSlice Actions', () => {
 
       act(() => {
         useAgentStore.setState({
-          agentMap: { 'agent-1': { id: 'agent-1', model: 'model-a', provider: 'lobehub' } },
+          agentMap: { 'agent-1': { id: 'agent-1', model: 'model-a', provider: 'northcx' } },
         });
       });
 
       await act(async () => {
         await result.current.updateAgentConfigById('agent-1', {
           model: 'model-b',
-          provider: 'lobehub',
+          provider: 'northcx',
         });
       });
 
@@ -1059,7 +1059,7 @@ describe('AgentSlice Actions', () => {
           );
         resolveMeta({
           success: true,
-          agent: { title: 'Renamed', agencyConfig: staleAgencyConfig } as LobeAgentConfig,
+          agent: { title: 'Renamed', agencyConfig: staleAgencyConfig } as NorthCXAgentConfig,
         });
         await metadataSave;
         expect(
@@ -1159,7 +1159,7 @@ describe('AgentSlice Actions', () => {
         id: 'agent-1',
         model: 'gpt-4',
         systemRole: 'You are a helpful assistant',
-      } as LobeAgentConfig;
+      } as NorthCXAgentConfig;
 
       vi.mocked(agentService.getAgentConfigById).mockResolvedValueOnce(mockAgentConfig as any);
 
@@ -1199,7 +1199,7 @@ describe('AgentSlice Actions', () => {
     it('should clear a stale fetch error once data arrives', async () => {
       useAgentStore.setState({ agentConfigErrorMap: { 'agent-1': 'boom' } });
 
-      const mockAgentConfig = { id: 'agent-1', model: 'gpt-4' } as LobeAgentConfig;
+      const mockAgentConfig = { id: 'agent-1', model: 'gpt-4' } as NorthCXAgentConfig;
       vi.mocked(agentService.getAgentConfigById).mockResolvedValueOnce(mockAgentConfig as any);
 
       const { result } = renderHook(() => useAgentStore().useFetchAgentConfig(true, 'agent-1'), {
@@ -1251,7 +1251,7 @@ describe('AgentSlice Actions', () => {
     it('should clear agentNotFoundMap once a later fetch succeeds (agent made public again)', async () => {
       useAgentStore.setState({ agentNotFoundMap: { 'agent-1': true } });
 
-      const mockAgentConfig = { id: 'agent-1', model: 'gpt-4' } as LobeAgentConfig;
+      const mockAgentConfig = { id: 'agent-1', model: 'gpt-4' } as NorthCXAgentConfig;
       vi.mocked(agentService.getAgentConfigById).mockResolvedValueOnce(mockAgentConfig as any);
 
       const { result } = renderHook(() => useAgentStore().useFetchAgentConfig(true, 'agent-1'), {
@@ -1401,7 +1401,7 @@ describe('AgentSlice Actions', () => {
         id: 'agent-1',
         model: 'gpt-4',
         systemRole: 'You are a helpful assistant',
-      } as LobeAgentConfig;
+      } as NorthCXAgentConfig;
 
       useAgentStore.setState({ activeAgentId: 'agent-current' });
       vi.mocked(agentService.getAgentConfigById).mockResolvedValueOnce(mockAgentConfig as any);

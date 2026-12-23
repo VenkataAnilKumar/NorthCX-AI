@@ -4,7 +4,7 @@ import {
   type AgentPluginEntry,
   type AgentPluginMode,
   type AgentRankItem,
-  type LobeAgentConfig,
+  type NorthCXAgentConfig,
   type SharedExecutionTarget,
 } from '@northcx/types';
 import { type PartialDeep } from 'type-fest';
@@ -25,7 +25,7 @@ export interface AvailableAgentItem {
   backgroundColor: string | null;
   description: string | null;
   id: string;
-  /** Product-owned inbox (Lobe AI). A builtin can never join a chat group. */
+  /** Product-owned inbox (NorthCX AI). A builtin can never join a chat group. */
   isInbox?: boolean;
   /** Personal name; resolve the label with `agentDisplayName(item, fallback)`. */
   name: string | null;
@@ -36,11 +36,11 @@ export interface AvailableAgentItem {
  * Market agent model can be either a string or an object with model details
  */
 type MarketAgentModel =
-  | LobeAgentConfig['model']
+  | NorthCXAgentConfig['model']
   | {
-      model: LobeAgentConfig['model'];
-      parameters?: Partial<LobeAgentConfig['params']>;
-      provider?: LobeAgentConfig['provider'];
+      model: NorthCXAgentConfig['model'];
+      parameters?: Partial<NorthCXAgentConfig['params']>;
+      provider?: NorthCXAgentConfig['provider'];
     };
 
 type AgentMetaUpdate = Partial<
@@ -190,7 +190,7 @@ class AgentService {
   /**
    * Bidirectional visibility switch. The server only allows the
    * agent's creator or a workspace owner to pull a published agent back to
-   * private, and rejects builtin agents (LobeAI etc.) outright.
+   * private, and rejects builtin agents (NorthCXAI etc.) outright.
    */
   setAgentVisibility = async (id: string, visibility: 'private' | 'public'): Promise<void> => {
     await lambdaClient.agent.setAgentVisibility.mutate({ id, visibility });
@@ -291,7 +291,7 @@ class AgentService {
 
   updateAgentConfig = async (
     agentId: string,
-    config: PartialDeep<LobeAgentConfig>,
+    config: PartialDeep<NorthCXAgentConfig>,
     signal?: AbortSignal,
     replaceWorkingDirDeviceIds: string[] = [],
   ) => {

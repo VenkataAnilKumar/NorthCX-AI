@@ -6,13 +6,13 @@ import { getTestDB } from '@/database/core/getTestDB';
 import { GoalModel } from '@/database/models/goal';
 import { GoalGraphModel } from '@/database/models/goalGraph';
 import { goals } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { GoalCriteriaGeneratorService } from '../../criteriaGenerator';
 import { registerGoalServiceTestCleanup } from '../../testUtils';
 import { GoalService } from '../index';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'goal-service-test-user';
 
 registerGoalServiceTestCleanup(serverDB, userId);

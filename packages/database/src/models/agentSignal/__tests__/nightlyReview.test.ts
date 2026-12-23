@@ -13,10 +13,10 @@ import {
   userSettings,
   workspaces,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { AgentSignalNightlyReviewModel } from '../nightlyReview';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const enabledUserId = 'nightly-review-enabled-user';
 const enabledUserWithoutTimezoneId = 'nightly-review-enabled-user-utc';
@@ -422,14 +422,14 @@ describe('AgentSignalNightlyReviewModel', () => {
     const seedNightlyCapabilityTargets = async (caseName: string, blockedEnabled?: boolean) => {
       await serverDB.insert(users).values(withSelfLearning({ id: enabledUserId }));
 
-      const [lobeAiAgent, blockedAgent, enabledAgent] = await serverDB
+      const [northcxAiAgent, blockedAgent, enabledAgent] = await serverDB
         .insert(agents)
         .values([
           {
             chatConfig: chatConfigForSelfIteration(blockedEnabled),
-            id: `nightly-lobe-ai-${caseName}`,
+            id: `nightly-northcx-ai-${caseName}`,
             slug: INBOX_SESSION_ID,
-            title: 'Lobe AI',
+            title: 'NorthCX AI',
             userId: enabledUserId,
             virtual: true,
           },
@@ -451,7 +451,7 @@ describe('AgentSignalNightlyReviewModel', () => {
         .returning();
 
       await serverDB.insert(topics).values(
-        [lobeAiAgent, blockedAgent, enabledAgent].map((agent) => ({
+        [northcxAiAgent, blockedAgent, enabledAgent].map((agent) => ({
           agentId: agent.id,
           id: `nightly-topic-${agent.id}`,
           title: agent.title ?? agent.id,
@@ -459,7 +459,7 @@ describe('AgentSignalNightlyReviewModel', () => {
         })),
       );
       await serverDB.insert(messages).values(
-        [lobeAiAgent, blockedAgent, enabledAgent].map((agent, index) => ({
+        [northcxAiAgent, blockedAgent, enabledAgent].map((agent, index) => ({
           agentId: agent.id,
           content: `${agent.title} activity`,
           createdAt: new Date(`2026-05-03T1${index + 2}:00:00.000Z`),
@@ -470,7 +470,7 @@ describe('AgentSignalNightlyReviewModel', () => {
         })),
       );
 
-      return { blockedAgent, enabledAgent, lobeAiAgent };
+      return { blockedAgent, enabledAgent, northcxAiAgent };
     };
 
     /**
@@ -478,7 +478,7 @@ describe('AgentSignalNightlyReviewModel', () => {
      * `selfIteration.enabled: false` / `optedOut: true` values left in stored configs are ignored.
      */
     it('targets every active agent regardless of legacy per-agent self-iteration values', async () => {
-      const { blockedAgent, enabledAgent, lobeAiAgent } = await seedNightlyCapabilityTargets(
+      const { blockedAgent, enabledAgent, northcxAiAgent } = await seedNightlyCapabilityTargets(
         'legacy',
         false,
       );
@@ -489,7 +489,7 @@ describe('AgentSignalNightlyReviewModel', () => {
             selfIteration: { enabled: false, optedOut: true } as { enabled?: boolean },
           },
         })
-        .where(eq(agents.id, lobeAiAgent.id));
+        .where(eq(agents.id, northcxAiAgent.id));
 
       const model = new AgentSignalNightlyReviewModel(serverDB);
 
@@ -501,7 +501,7 @@ describe('AgentSignalNightlyReviewModel', () => {
       expect(result.map((item) => item.agentId)).toEqual([
         enabledAgent.id,
         blockedAgent.id,
-        lobeAiAgent.id,
+        northcxAiAgent.id,
       ]);
     });
 

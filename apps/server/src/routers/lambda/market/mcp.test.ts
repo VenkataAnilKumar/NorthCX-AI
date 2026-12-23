@@ -331,7 +331,7 @@ describe('mcpRouter owner management & GitHub procedures', () => {
   it('manages isolated GitHub publisher OAuth lifecycle with narrow default scopes', async () => {
     const authPayload = {
       authorization_id: 'auth-marker-1234567890',
-      authorize_url: 'https://market.lobehub.com/api/connect/github-publisher/start?code=123',
+      authorize_url: 'https://market.example.com/api/connect/github-publisher/start?code=123',
       expires_in: 300,
       provider: 'github-publisher',
       scopes: ['read:org', 'read:user', 'user:email'],
@@ -370,7 +370,7 @@ describe('mcpRouter owner management & GitHub procedures', () => {
     // Explicit includePrivateRepos: false (after new CLI confirmation) is allowed
     mockAuthorizeGithubConnect.mockResolvedValueOnce({
       authorization_id: 'auth-pub-explicit-1234',
-      authorize_url: 'https://market.lobehub.com/api/connect/github-publisher/start?code=pub',
+      authorize_url: 'https://market.example.com/api/connect/github-publisher/start?code=pub',
       provider: 'github-publisher',
       scopes: ['read:org', 'read:user', 'user:email'],
     });
@@ -384,7 +384,7 @@ describe('mcpRouter owner management & GitHub procedures', () => {
 
     mockAuthorizeGithubConnect.mockResolvedValueOnce({
       authorization_id: 'auth-priv-1234567890',
-      authorize_url: 'https://market.lobehub.com/api/connect/github-publisher/start?code=456',
+      authorize_url: 'https://market.example.com/api/connect/github-publisher/start?code=456',
       expires_in: 300,
       provider: 'github-publisher',
       scopes: ['read:org', 'read:user', 'user:email', 'repo'],
@@ -396,7 +396,7 @@ describe('mcpRouter owner management & GitHub procedures', () => {
 
     mockAuthorizeGithubConnect.mockResolvedValueOnce({
       authorization_id: 'auth-pub-1234567890',
-      authorize_url: 'https://market.lobehub.com/api/connect/github-publisher/start?code=789',
+      authorize_url: 'https://market.example.com/api/connect/github-publisher/start?code=789',
       expires_in: 300,
       provider: 'github-publisher',
       scopes: ['read:org', 'read:user', 'user:email'],
@@ -422,16 +422,16 @@ describe('mcpRouter owner management & GitHub procedures', () => {
     await expect(caller.authorizeGithub()).rejects.toMatchObject({ code: 'PRECONDITION_FAILED' });
 
     for (const badAuth of [
-      { authorize_url: 'https://market.lobehub.com/old' },
+      { authorize_url: 'https://market.example.com/old' },
       {
         authorization_id: 'auth-1234567890abcdef',
-        authorize_url: 'https://market.lobehub.com/old',
+        authorize_url: 'https://market.example.com/old',
         provider: 'github',
         scopes: ['read:org', 'read:user', 'user:email'],
       },
       {
         authorization_id: 'auth-1234567890abcdef',
-        authorize_url: 'https://market.lobehub.com/old',
+        authorize_url: 'https://market.example.com/old',
         provider: 'github-publisher',
         scopes: ['repo', 'gist', 'workflow'],
       },

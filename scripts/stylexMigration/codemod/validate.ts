@@ -37,7 +37,7 @@ export const compileStylex = (code: string, filename: string) => {
       [
         compiler.plugin,
         {
-          classNamePrefix: 'lh',
+          classNamePrefix: 'ncx',
           dev: false,
           runtimeInjection: false,
           test: false,

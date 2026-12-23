@@ -32,7 +32,7 @@ const createService = (overrides: Partial<CanvasToolService> = {}): CanvasToolSe
 });
 
 const createParams = {
-  files: [{ content: '<lobe-alert>x</lobe-alert>', path: 'index.html' }],
+  files: [{ content: '<northcx-alert>x</northcx-alert>', path: 'index.html' }],
   title: 'Cost report',
 };
 
@@ -43,7 +43,7 @@ describe('CanvasExecutionRuntime', () => {
     const result = await runtime.readCanvasGuide();
 
     expect(result.success).toBe(true);
-    expect(result.content).toContain('### <lobe-stat>');
+    expect(result.content).toContain('### <northcx-stat>');
     expect(result.content).toContain('There is no fixed template');
     expect(result.content).not.toContain('Conclusion first');
     expect(result.state).toEqual({ guideRead: true });
@@ -91,7 +91,7 @@ describe('CanvasExecutionRuntime', () => {
             {
               file: 'index.html',
               line: 3,
-              message: '<lobe-nope> is not a Canvas component.',
+              message: '<northcx-nope> is not a Canvas component.',
               rule: 'unknown-component',
             },
           ],
@@ -104,7 +104,7 @@ describe('CanvasExecutionRuntime', () => {
 
     expect(result.success).toBe(false);
     expect(result.content).toContain('index.html:3');
-    expect(result.content).toContain('<lobe-nope> is not a Canvas component.');
+    expect(result.content).toContain('<northcx-nope> is not a Canvas component.');
     expect(result.state.issues).toHaveLength(1);
     expect(onWorkRegistration).not.toHaveBeenCalled();
   });

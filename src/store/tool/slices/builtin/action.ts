@@ -27,7 +27,7 @@ import {
 import { type BuiltinToolContext, type BuiltinToolResult } from './types';
 
 const n = setNamespace('builtinTool');
-const log = debug('lobe-store:builtin-tool');
+const log = debug('northcx-store:builtin-tool');
 
 /**
  * The uninstalled-tools list keeps its long-standing flat `uninstalledBuiltinTools`

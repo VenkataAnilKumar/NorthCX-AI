@@ -57,9 +57,9 @@ describe('business resource tokens', () => {
   });
 
   it('leave every other audience as it was', async () => {
-    token('urn:lobehub:chat');
+    token('urn:northcx:chat');
     expect((await validateOIDCJWT('t')).userId).toBe('user-1');
-    expect(isAudienceAllowedOn('urn:lobehub:chat', undefined)).toBe(true);
+    expect(isAudienceAllowedOn('urn:northcx:chat', undefined)).toBe(true);
     expect(isAudienceAllowedOn(undefined, '/api/v1')).toBe(true);
   });
 });

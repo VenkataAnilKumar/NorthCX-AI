@@ -36,7 +36,7 @@ const BlockedConfirmContent = (input: OpenWorkspaceHtmlPublishBlockedConfirmInpu
     });
   const { filePath, plan, workingDirectory } = input;
   const identifier = workspaceHtmlArtifactIdentifierForFile(filePath, workingDirectory);
-  const relativeTargetDirectory = `.lobe-artifacts/${identifier}`;
+  const relativeTargetDirectory = `.northcx-artifacts/${identifier}`;
   const failedPaths = new Set(failed.map((item) => item.absolutePath));
   return (
     <>

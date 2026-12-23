@@ -34,7 +34,7 @@ const { fakeRedis, tryInitializeRedisWithPrefix } = vi.hoisted(() => {
 });
 
 vi.mock('@/envs/redis', () => ({
-  getRedisConfig: () => ({ enabled: true, prefix: 'lobe', tls: false, url: 'redis://test' }),
+  getRedisConfig: () => ({ enabled: true, prefix: 'northcx', tls: false, url: 'redis://test' }),
 }));
 
 vi.mock('@/server/modules/Redis', async (importOriginal) => ({

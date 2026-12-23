@@ -14,14 +14,14 @@ import {
   verifyRuns,
 } from '../../schemas';
 import type { AcceptanceCommentRow } from '../../schemas/acceptanceComment';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import {
   ACCEPTANCE_COMMENT_PARENT_NOT_FOUND,
   AcceptanceCommentModel,
   acceptanceReactionClientId,
 } from '../acceptanceComment';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const owner = 'acceptance-comment-owner';
 const reviewer = 'acceptance-comment-reviewer';

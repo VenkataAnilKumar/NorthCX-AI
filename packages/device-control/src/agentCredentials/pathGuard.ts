@@ -80,7 +80,7 @@ export interface GuardedPath {
   path: string;
   /**
    * The operation moves, copies or deletes the whole tree at `path`, so a
-   * path that contains the store (`~`, `~/.lobehub`) is refused too: copying
+   * path that contains the store (`~`, `~/.northcx`) is refused too: copying
    * it would carry the store out of the guard.
    */
   subtree?: boolean;

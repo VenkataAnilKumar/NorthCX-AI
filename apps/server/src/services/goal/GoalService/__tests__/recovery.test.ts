@@ -9,7 +9,7 @@ import { GoalGraphModel } from '@/database/models/goalGraph';
 import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
 import { agentOperations, goalNodes, tasks } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AgentRuntimeCoordinator } from '@/server/modules/AgentRuntime/AgentRuntimeCoordinator';
 
 import { TaskRunnerService } from '../../../taskRunner';
@@ -17,7 +17,7 @@ import { registerGoalServiceTestCleanup } from '../../testUtils';
 import type { GoalTickObservation } from '../../traceObservation';
 import { GoalService } from '../index';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'goal-service-test-user';
 
 registerGoalServiceTestCleanup(serverDB, userId);

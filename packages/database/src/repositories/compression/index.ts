@@ -3,7 +3,7 @@ import { MessageGroupType } from '@northcx/types';
 import { and, eq, inArray, isNull } from 'drizzle-orm';
 
 import { messageGroups, messages } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { notTrashed } from '../../utils/softDelete';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 
@@ -64,10 +64,10 @@ const newestCreatedAt = (rows: { createdAt: Date }[]): Date | undefined =>
  */
 export class CompressionRepository {
   private userId: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.userId = userId;
     this.db = db;
     this.workspaceId = workspaceId;
@@ -87,7 +87,7 @@ export class CompressionRepository {
    * Returns the newest `createdAt` among the groups' members.
    */
   private async assertGroupScope(
-    tx: Pick<LobeChatDatabase, 'select'>,
+    tx: Pick<NorthCXDatabase, 'select'>,
     ids: string[],
     scope: { threadId?: string | null; topicId?: string },
     requireMembers = false,

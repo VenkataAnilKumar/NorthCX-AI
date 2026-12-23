@@ -25,13 +25,13 @@ export type CanvasAddonName = keyof CanvasAddons;
 
 declare global {
   interface Window {
-    __LOBE_CANVAS_ADDONS__?: Partial<CanvasAddons>;
+    __NORTHCX_CANVAS_ADDONS__?: Partial<CanvasAddons>;
   }
 }
 
 export const registerCanvasAddon = <K extends CanvasAddonName>(name: K, addon: CanvasAddons[K]) => {
-  window.__LOBE_CANVAS_ADDONS__ ??= {};
-  window.__LOBE_CANVAS_ADDONS__[name] = addon;
+  window.__NORTHCX_CANVAS_ADDONS__ ??= {};
+  window.__NORTHCX_CANVAS_ADDONS__[name] = addon;
 };
 
 export const canvasAddonFile = (name: CanvasAddonName) => `canvas-runtime-${name}.js`;

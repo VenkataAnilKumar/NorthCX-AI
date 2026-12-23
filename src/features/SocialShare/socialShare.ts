@@ -4,7 +4,7 @@ import { BRANDING_NAME } from '@northcx/business-const';
  * Social sharing for a public topic link.
  *
  * Every channel is built from the same {@link composeShareCopy} skeleton
- * (title — description · via LobeHub · link), so a post reads the same and
+ * (title — description · via NorthCX · link), so a post reads the same and
  * points at the same `/share/t/<id>` link whichever platform it lands on.
  *
  * - X (Twitter) and Weibo have web share intents: we open them in a new tab.
@@ -18,7 +18,7 @@ export type SocialPlatform = 'x' | 'weibo' | 'instagram' | 'wechat';
 
 export const SOCIAL_PLATFORMS: SocialPlatform[] = ['x', 'weibo', 'instagram', 'wechat'];
 
-/** Identifies LobeHub as the source on every channel. */
+/** Identifies NorthCX as the source on every channel. */
 export const SHARE_SIGNATURE = `via ${BRANDING_NAME}`;
 
 /**
@@ -37,12 +37,12 @@ export const TWITTER_URL_WEIGHT = 23;
 export interface SocialShareInput {
   description?: string;
   title: string;
-  /** Public link of the shared content, e.g. `https://app.lobehub.com/share/t/<id>`. */
+  /** Public link of the shared content, e.g. `https://app.example.com/share/t/<id>`. */
   url: string;
 }
 
 export interface ShareCopy {
-  /** `title — description via LobeHub`, without the link (intents take the link separately). */
+  /** `title — description via NorthCX`, without the link (intents take the link separately). */
   text: string;
   /** {@link text} followed by the link on its own line, for clipboard / QR fallbacks. */
   textWithUrl: string;
@@ -121,7 +121,7 @@ const toQuery = (params: Record<string, string>) =>
 /**
  * The link travels inside `text`, after a line break, rather than in the
  * separate `url` parameter: the composer shows `text` as-is, so the post reads
- * "title — description via LobeHub" with the link under it without depending
+ * "title — description via NorthCX" with the link under it without depending
  * on how X merges `url`. X still weighs the link at 23, which
  * {@link buildTwitterText} reserves.
  */

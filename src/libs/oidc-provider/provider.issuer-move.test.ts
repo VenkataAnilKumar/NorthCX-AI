@@ -108,9 +108,9 @@ const signIn = async ({ beforeMove }: { beforeMove: boolean }) => {
   if (!client) throw new Error(`Missing OIDC test client: ${CLIENT_ID}`);
   const grant = new provider.Grant({ accountId: USER_ID, clientId: CLIENT_ID });
   grant.addOIDCScope('openid profile offline_access');
-  grant.addResourceScope('urn:lobehub:chat', 'openid profile offline_access');
+  grant.addResourceScope('urn:northcx:chat', 'openid profile offline_access');
   const grantId = await grant.save();
-  if (beforeMove) delete store.get(`Grant:${grantId}`).lobeIssuer;
+  if (beforeMove) delete store.get(`Grant:${grantId}`).northcxIssuer;
 
   const verifier = randomBytes(32).toString('base64url');
   const code = await new provider.AuthorizationCode({
@@ -121,7 +121,7 @@ const signIn = async ({ beforeMove }: { beforeMove: boolean }) => {
     grantId,
     gty: 'authorization_code',
     redirectUri: REDIRECT_URI,
-    resource: 'urn:lobehub:chat',
+    resource: 'urn:northcx:chat',
     scope: 'openid profile offline_access',
   }).save();
 

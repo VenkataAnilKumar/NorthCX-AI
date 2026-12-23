@@ -12,7 +12,7 @@ import { GoalSubscriptionService } from '@/server/services/goal/subscriptions';
 
 let subscriptionAfter: string | undefined;
 
-const log = debug('lobe-server:workflows:goal:sweep');
+const log = debug('northcx-server:workflows:goal:sweep');
 
 /**
  * How long a Work may hold its operation lease before the sweep treats the goal

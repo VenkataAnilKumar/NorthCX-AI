@@ -21,7 +21,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ProductLogo } from '@/components/Branding/ProductLogo';
-import { ModelIcon, ProviderIcon } from '@/components/LobeIcons';
+import { ModelIcon, ProviderIcon } from '@/components/NorthCXIcons';
 import { ICON_SIZE } from '@/const/iconSize';
 import { useDensityTokens, useInterfaceDensity } from '@/styles/density';
 import { type AiProviderSourceType } from '@/types/aiProvider';
@@ -30,7 +30,7 @@ import { formatTokenNumber } from '@/utils/format';
 import NewModelBadgeI18n, { NewModelBadge as NewModelBadgeCore } from './NewModelBadge';
 import RoutingBadge from './RoutingBadge';
 
-export const TAG_CLASSNAME = 'lobe-model-info-tags';
+export const TAG_CLASSNAME = 'northcx-model-info-tags';
 
 const styles = stylex.create({
   tag: {

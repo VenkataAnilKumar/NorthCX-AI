@@ -94,7 +94,7 @@ export interface CursorAcpSessionOptions extends AcpAgentSessionOptions {
 const CURSOR_FORCE_FLAGS = new Set(['--force', '-f']);
 
 /**
- * LobeHub runs local coding agents with full access (see `heteroAgent.fullAccess`). Cursor's
+ * NorthCX runs local coding agents with full access (see `heteroAgent.fullAccess`). Cursor's
  * ACP server only reads the root `--force` option to skip `session/request_permission` (it does
  * not resolve the `--yolo` alias there), so `--force` is added before the `acp` subcommand.
  */
@@ -156,8 +156,8 @@ export class CursorAcpSession extends AcpAgentSession<
     return {
       clientCapabilities: { fs: { readTextFile: false, writeTextFile: false }, terminal: false },
       clientInfo: {
-        name: 'lobehub',
-        title: 'LobeHub',
+        name: 'northcx',
+        title: 'NorthCX',
         version: this.options.clientVersion,
       },
       protocolVersion: ACP_PROTOCOL_VERSION,

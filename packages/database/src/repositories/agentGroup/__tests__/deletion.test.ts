@@ -10,14 +10,14 @@ import {
   users,
   workspaces,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { AgentGroupRepository } from '../index';
 
 const userId = 'group-deletion-user';
 const otherUserId = 'group-deletion-other-user';
 const workspaceId = 'group-deletion-workspace';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const repo = new AgentGroupRepository(serverDB, userId);
 
 beforeEach(async () => {

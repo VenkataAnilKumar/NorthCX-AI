@@ -30,8 +30,8 @@ vi.mock('@/store/work', () => ({
 }));
 
 const TOPIC = 'tpc_test';
-const PR = 'LobeHub/lobehub#42';
-const URL = 'https://github.com/LobeHub/lobehub/pull/42';
+const PR = 'NorthCX/northcx#42';
+const URL = 'https://github.com/NorthCX/northcx/pull/42';
 const useTestPullRequest = () => usePullRequestLink(TOPIC, PR, URL);
 
 describe('usePullRequestLink', () => {
@@ -45,7 +45,7 @@ describe('usePullRequestLink', () => {
     const { result, rerender } = renderHook(useTestPullRequest);
     expect(result.current.canLink).toBe(false);
 
-    mocks.items[TOPIC] = [{ identifier: 'lobehub/other#42' }];
+    mocks.items[TOPIC] = [{ identifier: 'northcx/other#42' }];
     rerender();
     expect(result.current.canLink).toBe(true);
 

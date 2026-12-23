@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 
 import type {
   AgentEvalBenchmarkModel,
@@ -24,7 +24,7 @@ export interface EvalRunDeps {
   agentService: AgentService;
   benchmarkModel: AgentEvalBenchmarkModel;
   datasetModel: AgentEvalDatasetModel;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   environmentModel: AgentEvalEnvironmentModel;
   executionRepo: AgentEvalExecutionRepo;
   experimentModel: AgentEvalExperimentModel;

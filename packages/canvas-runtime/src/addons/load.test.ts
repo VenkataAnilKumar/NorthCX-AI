@@ -14,7 +14,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.restoreAllMocks();
-  delete window.__LOBE_CANVAS_ADDONS__;
+  delete window.__NORTHCX_CANVAS_ADDONS__;
 });
 
 describe('canvas add-ons', () => {
@@ -22,9 +22,9 @@ describe('canvas add-ons', () => {
     expect(
       resolveCanvasAddonUrl(
         'mermaid',
-        'https://app.lobehub.com/canvas-runtime/v1/canvas-runtime.js',
+        'https://app.example.com/canvas-runtime/v1/canvas-runtime.js',
       ),
-    ).toBe('https://app.lobehub.com/canvas-runtime/v1/canvas-runtime-mermaid.js');
+    ).toBe('https://app.example.com/canvas-runtime/v1/canvas-runtime-mermaid.js');
   });
 
   it('loads an add-on script once and resolves with what it registers', async () => {

@@ -179,7 +179,7 @@ vi.mock('@/database/models/thread', () => ({
 vi.mock('@/server/services/market', () => ({
   MarketService: vi.fn().mockImplementation(function () {
     return {
-      getLobehubSkillManifests: vi.fn().mockResolvedValue([]),
+      getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
       market: {
         creds: {
           get: vi.fn(),
@@ -438,7 +438,7 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
       heterogeneousProvider,
     });
     heteroAgentConfig.model = 'deepseek-flash';
-    heteroAgentConfig.provider = 'lobehub';
+    heteroAgentConfig.provider = 'northcx';
 
     await service.execAgent({ agentId: 'agent-1', prompt: 'Run it' });
 
@@ -846,7 +846,7 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
 
   it('should pin the runtime type of a remote platform agent on a server-created topic', async () => {
     heteroAgentConfig.agencyConfig = { heterogeneousProvider: { type: 'openclaw' } } as any;
-    heteroAgentConfig.provider = 'lobehub';
+    heteroAgentConfig.provider = 'northcx';
 
     await service.execAgent({ agentId: 'agent-1', prompt: 'Run the build' });
 
@@ -1833,7 +1833,7 @@ describe('AiAgentService.execAgent - hetero early-exit file attachments', () => 
         heterogeneousProvider: { type: 'openclaw' },
       } as any;
       heteroAgentConfig.model = 'openclaw';
-      heteroAgentConfig.provider = 'lobehub';
+      heteroAgentConfig.provider = 'northcx';
       topicMock.findById.mockResolvedValue({
         metadata: {
           runningOperation: {

@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import {
   RUN_ACCOUNT_METADATA_KEY,
   type RunAccountRecord,
@@ -11,7 +11,7 @@ import { AgentOperationModel } from '@/database/models/agentOperation';
 import { AgentProviderAccountModel } from '@/database/models/agentQuota';
 import type { DeviceRunPlan } from '@/server/services/agentQuota';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 export interface RunAccountPlanAccount {
   applied: boolean;
@@ -65,7 +65,7 @@ export const buildRunAccountRecord = (input: RunAccountInput): RunAccountRecord 
 };
 
 export const recordRunAccount = async (
-  scope: { db: LobeChatDatabase; userId: string; workspaceId?: string },
+  scope: { db: NorthCXDatabase; userId: string; workspaceId?: string },
   operationId: string,
   record: RunAccountRecord,
 ): Promise<void> => {
@@ -90,7 +90,7 @@ export const readRunAccount = (metadata: unknown): RunAccountRecord | undefined 
 const REPORT_RETRY_MS = 1000;
 
 export const reportRunAccount = async (
-  scope: { db: LobeChatDatabase; userId: string; workspaceId?: string },
+  scope: { db: NorthCXDatabase; userId: string; workspaceId?: string },
   params: { externalAccountId: string; operationId: string },
   options: { retryMs?: number } = {},
 ): Promise<boolean> => {

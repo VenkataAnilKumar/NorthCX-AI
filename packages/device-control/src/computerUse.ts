@@ -1,5 +1,5 @@
 /**
- * The device side of the `lobe-computer-use/runCommand` tool: which AUV
+ * The device side of the `northcx-computer-use/runCommand` tool: which AUV
  * command lines a device accepts, how one runs, and what the tool returns.
  * Shared by the desktop app and `lh connect` so both devices expose the same
  * contract.
@@ -10,7 +10,7 @@
  * Use. Mirrors `AuvIdentifier` in `@northcx/builtin-tool-auv`, which device
  * runtimes do not import because it carries the React inspector.
  */
-export const COMPUTER_USE_IDENTIFIER = 'lobe-computer-use';
+export const COMPUTER_USE_IDENTIFIER = 'northcx-computer-use';
 
 /** Arguments of one `runCommand` call, after the `auv` executable. */
 export interface AuvRunCommandParams {

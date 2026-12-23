@@ -5,10 +5,10 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { UserModel } from '../user';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'user-favorite-models-test';
 
@@ -31,7 +31,7 @@ describe('UserModel.setFavoriteModel', () => {
       unknown
     >;
 
-  const sonnet = { model: 'claude-sonnet-5-5', provider: 'lobehub' };
+  const sonnet = { model: 'claude-sonnet-5-5', provider: 'northcx' };
   const sonnetByok = { model: 'claude-sonnet-5-5', provider: 'anthropic' };
 
   it('stores starred models newest first and keeps other preference fields', async () => {

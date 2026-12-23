@@ -18,7 +18,7 @@ import { isSingleAccountRebindBlocked, shouldShowSingleAccountSuccess } from './
 
 interface DiscordBodyProps {
   existingLink?: ExistingLink | null;
-  lobeAccount: string;
+  northcxAccount: string;
   platformMeta?: PlatformMeta;
   randomId: string;
   signInUrl: string;
@@ -27,7 +27,7 @@ interface DiscordBodyProps {
 }
 
 const DiscordBody = memo<DiscordBodyProps>(
-  ({ existingLink, lobeAccount, platformMeta, randomId, signInUrl, tokenData, userAvatar }) => {
+  ({ existingLink, northcxAccount, platformMeta, randomId, signInUrl, tokenData, userAvatar }) => {
     const { t } = useTranslation('messenger');
     const [done, setDone] = useState(false);
 
@@ -49,7 +49,7 @@ const DiscordBody = memo<DiscordBodyProps>(
 
     const handle = tokenData.platformUsername ?? `ID ${tokenData.platformUserId}`;
     const infoRows: InfoRow[] = [
-      { label: t('verify.confirm.fields.lobeHubAccount'), value: lobeAccount },
+      { label: t('verify.confirm.fields.northcxHubAccount'), value: northcxAccount },
       {
         label: t('verify.confirm.fields.platformAccount', { platform: platformLabel }),
         value: handle,

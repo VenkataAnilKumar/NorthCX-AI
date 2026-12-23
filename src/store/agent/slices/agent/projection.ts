@@ -3,7 +3,7 @@ import type { PartialDeep } from 'type-fest';
 import { defineReplica } from '@/libs/replica';
 import type { AvailableAgentItem } from '@/services/agent';
 import type { aiAgentService } from '@/services/aiAgent';
-import type { AgentItem, LobeAgentConfig } from '@/types/agent';
+import type { AgentItem, NorthCXAgentConfig } from '@/types/agent';
 
 export interface AgentConfigParams {
   agentId: string;
@@ -16,7 +16,7 @@ export interface AgentConfigParams {
 export const agentConfigResource = defineReplica<
   AgentConfigParams,
   PartialDeep<AgentItem>,
-  LobeAgentConfig | null
+  NorthCXAgentConfig | null
 >({
   key: ({ agentId }) => agentId,
   name: 'agentConfig',

@@ -1,4 +1,4 @@
-const DEVICE_UNLOCK_CRED_PREFIX = 'lobehub-device-unlock-';
+const DEVICE_UNLOCK_CRED_PREFIX = 'northcx-device-unlock-';
 
 // The Vault entry holding a Mac's login password for remote view. It unlocks a physical machine,
 // so every agent-facing path (discovery, injection, managed device commands) refuses keys with this

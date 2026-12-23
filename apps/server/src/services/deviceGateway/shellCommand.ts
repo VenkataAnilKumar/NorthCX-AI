@@ -1,5 +1,5 @@
 import { LocalSystemApiName, LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { DeviceToolCallResult } from '@northcx/device-gateway-client';
 import { observeCommandOutput, type ShellCommandObservation } from '@northcx/tool-runtime';
 
@@ -42,7 +42,7 @@ export const toShellKillReply = (result: DeviceToolCallResult): DeviceShellKillR
 };
 
 const callShellTool = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   { deviceId, userId, workspaceId }: DeviceShellTarget,
   apiName: string,
   args: Record<string, unknown>,
@@ -54,7 +54,7 @@ const callShellTool = (
     SHELL_CONTROL_TIMEOUT_MS,
   );
 
-export const readDeviceShellStatus = async (db: LobeChatDatabase, target: DeviceShellTarget) =>
+export const readDeviceShellStatus = async (db: NorthCXDatabase, target: DeviceShellTarget) =>
   toShellStatusReply(
     await callShellTool(db, target, LocalSystemApiName.getCommandOutput, {
       shell_id: target.shellId,
@@ -62,7 +62,7 @@ export const readDeviceShellStatus = async (db: LobeChatDatabase, target: Device
     }),
   );
 
-export const killDeviceShell = async (db: LobeChatDatabase, target: DeviceShellTarget) =>
+export const killDeviceShell = async (db: NorthCXDatabase, target: DeviceShellTarget) =>
   toShellKillReply(
     await callShellTool(db, target, LocalSystemApiName.killCommand, { shell_id: target.shellId }),
   );

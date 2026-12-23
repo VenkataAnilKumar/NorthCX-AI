@@ -9,7 +9,7 @@ import {
   Text,
 } from '@lobehub/ui';
 import { type FieldPath, Form, type FormInstance, useWatch } from '@lobehub/ui/form';
-import { type LobeToolCustomPlugin, type McpConnectVia } from '@northcx/types';
+import { type McpConnectVia, type NorthCXToolCustomPlugin } from '@northcx/types';
 import { isDeviceOnlyMcpEndpoint } from '@northcx/utils/mcpEndpoint';
 import isEqual from 'fast-deep-equal';
 import { useEffect, useState } from 'react';
@@ -45,7 +45,7 @@ interface MCPManifestFormProps {
    */
   enableDeviceBinding?: boolean;
   enableOAuth?: boolean;
-  form: FormInstance<LobeToolCustomPlugin>;
+  form: FormInstance<NorthCXToolCustomPlugin>;
   isEditMode?: boolean;
   /** What saving the OAuth settings will do to the connected accounts. */
   oauthNotice?: OAuthNotice;
@@ -178,7 +178,7 @@ const MCPManifestForm = ({
     setTestResult(null);
 
     // Manually trigger validation for fields needed for the test
-    const fieldsToValidate: FieldPath<LobeToolCustomPlugin>[] =
+    const fieldsToValidate: FieldPath<NorthCXToolCustomPlugin>[] =
       mcpType === 'http' ? [HTTP_URL_KEY] : [STDIO_COMMAND, STDIO_ARGS];
 
     // For HTTP type, also validate authentication fields
@@ -397,7 +397,7 @@ const MCPManifestForm = ({
                     </Form.Field>
                     <div
                       style={{
-                        color: 'var(--lobe-colors-textDescription)',
+                        color: 'var(--northcx-colors-textDescription)',
                         fontSize: 12,
                         marginBottom: 8,
                       }}

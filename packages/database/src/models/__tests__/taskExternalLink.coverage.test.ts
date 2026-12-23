@@ -4,11 +4,11 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { TaskModel } from '../task';
 import { TaskExternalLinkModel } from '../taskExternalLink';
 
-const db: LobeChatDatabase = await getTestDB();
+const db: NorthCXDatabase = await getTestDB();
 
 const userId = 'task-ext-link-cov-user';
 const otherUserId = 'task-ext-link-cov-other';

@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { MANAGED_CLOUD_DEVICE_IDENTITY_SOURCE } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -30,7 +30,7 @@ vi.mock('./index', () => ({
 
 const { getScopedOnlineDevices } = await import('./scopedDevices');
 
-const serverDB = {} as unknown as LobeChatDatabase;
+const serverDB = {} as unknown as NorthCXDatabase;
 const row = (deviceId: string, userId = 'user-1') => ({
   deviceId,
   userId,

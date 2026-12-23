@@ -395,7 +395,7 @@ describe('workspace settings useCategory automations', () => {
       ?.items.map((item) => item.key);
   };
 
-  // Unreleased: the tab follows the `webhook` flag (LOBE-UX-015).
+  // Unreleased: the tab follows the `webhook` flag (NORTHCX-UX-015).
   it('hides Automations while MCP Events is off, keeping the MCP shortcut', () => {
     expect(connectionKeys(false)).toEqual([WorkspaceSettingsTabs.Mcp]);
   });

@@ -16,7 +16,7 @@ import {
   countFishAudioBilledBytes,
   countTextToSpeechCharacters,
 } from '../../core/usageConverters/tts';
-import type { ILobeAgentRuntimeErrorType } from '../../types/error';
+import type { INorthCXAgentRuntimeErrorType } from '../../types/error';
 import type {
   TextToSpeechOptions,
   TextToSpeechPayload,
@@ -29,7 +29,7 @@ import { getModelPricing } from '../../utils/getModelPricing';
 import type { ModelIdMappingOptions } from '../../utils/modelIdMapping';
 import { resolveMappedModelId } from '../../utils/modelIdMapping';
 
-const log = createDebug('lobe-tts:fishaudio');
+const log = createDebug('northcx-tts:fishaudio');
 
 export const DEFAULT_FISH_AUDIO_BASE_URL = 'https://api.fish.audio';
 
@@ -65,7 +65,7 @@ export interface FishAudioSpeechOptions extends ModelIdMappingOptions, TextToSpe
   provider: string;
 }
 
-const HTTP_ERROR_TYPES: Record<number, ILobeAgentRuntimeErrorType> = {
+const HTTP_ERROR_TYPES: Record<number, INorthCXAgentRuntimeErrorType> = {
   401: AgentRuntimeErrorType.InvalidProviderAPIKey,
   402: AgentRuntimeErrorType.InsufficientQuota,
   403: AgentRuntimeErrorType.PermissionDenied,
@@ -83,7 +83,7 @@ export const FISH_AUDIO_VOICE_HINT =
 class FishAudioSpeechError extends Error {
   constructor(
     message: string,
-    readonly errorType: ILobeAgentRuntimeErrorType,
+    readonly errorType: INorthCXAgentRuntimeErrorType,
     readonly detail?: Record<string, unknown>,
   ) {
     super(message);

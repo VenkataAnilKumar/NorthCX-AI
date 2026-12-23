@@ -15,7 +15,7 @@ import {
 } from './utils';
 import { botWakeKindFor, type BotWakeReason } from './wakeDecision';
 
-const log = debug('lobe-server:bot:message-router');
+const log = debug('northcx-server:bot:message-router');
 
 /** Register the DM / watch-keyword `onNewMessage(/./)` catch-all, when enabled. */
 export const registerCatchAllHandler = (bot: Chat<any>, ctx: BotHandlerContext): void => {

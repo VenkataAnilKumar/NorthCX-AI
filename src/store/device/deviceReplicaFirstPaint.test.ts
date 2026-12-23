@@ -78,10 +78,10 @@ const PORT_ROW = `${DEVICE}\u0000${CWD}`;
 const link = {
   createdAt: 1,
   deviceId: DEVICE,
-  hostname: '3000--abcdefgh.lobe.sh',
+  hostname: '3000--abcdefgh.tunnel.example.com',
   port: 3000,
   slug: 'abcdefgh',
-  url: 'https://3000--abcdefgh.lobe.sh/',
+  url: 'https://3000--abcdefgh.tunnel.example.com/',
 };
 
 const port = (value: number) => ({

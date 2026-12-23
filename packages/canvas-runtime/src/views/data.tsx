@@ -25,8 +25,8 @@ const valueTone = (tone: unknown) => {
 };
 
 export const dataViews: Record<string, CanvasView> = {
-  'lobe-descriptions': ({ props }) => (
-    <div data-lobe-canvas-block="">
+  'northcx-descriptions': ({ props }) => (
+    <div data-northcx-canvas-block="">
       <Descriptions
         column={props.columns ?? 2}
         title={props.title}
@@ -39,8 +39,8 @@ export const dataViews: Record<string, CanvasView> = {
       />
     </div>
   ),
-  'lobe-progress': ({ props }) => (
-    <div data-lobe-canvas-block="">
+  'northcx-progress': ({ props }) => (
+    <div data-northcx-canvas-block="">
       <Progress
         caption={props.caption ?? false}
         label={props.label}
@@ -50,7 +50,7 @@ export const dataViews: Record<string, CanvasView> = {
       />
     </div>
   ),
-  'lobe-stat': ({ props }) => (
+  'northcx-stat': ({ props }) => (
     <StatCard
       delta={props['trend-text']}
       direction={props.trend}
@@ -61,19 +61,19 @@ export const dataViews: Record<string, CanvasView> = {
       valueTone={valueTone(props.tone)}
     />
   ),
-  'lobe-steps': ({ props }) => (
-    <div data-lobe-canvas-block="">
+  'northcx-steps': ({ props }) => (
+    <div data-northcx-canvas-block="">
       <Steps
         items={props.vertical ? stepItems(asArray(props.items)) : asArray(props.items)}
         orientation={props.vertical ? 'vertical' : 'horizontal'}
       />
     </div>
   ),
-  'lobe-table': ({ props }) => {
+  'northcx-table': ({ props }) => {
     const data = asArray(props.data).map((row, index) => ({ __key: String(index), ...row }));
     const columns = toTableColumns(asArray(props.columns), data, pageLocale());
     return (
-      <div data-lobe-canvas-block="">
+      <div data-northcx-canvas-block="">
         <Table
           columns={columns}
           dataSource={data}

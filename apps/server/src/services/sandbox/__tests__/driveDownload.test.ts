@@ -266,7 +266,7 @@ describe('prepareDriveDownload', () => {
 
   it('answers with an attachment link named after the folder', async () => {
     const sandbox = sandboxAnswering(
-      'noise\nLOBE_DRIVE_DOWNLOAD_RESULT {"ok":true,"kind":"directory","size":42,"contentType":"application/zip"}\n',
+      'noise\nNORTHCX_DRIVE_DOWNLOAD_RESULT {"ok":true,"kind":"directory","size":42,"contentType":"application/zip"}\n',
     );
 
     const result = await prepareDriveDownload({
@@ -298,7 +298,7 @@ describe('prepareDriveDownload', () => {
     const [tool, params] = sandbox.callTool.mock.calls[0] as unknown as [string, any];
     expect(tool).toBe('runCommand');
     expect(params.command).not.toContain('https://upload');
-    const payload = /LOBE_DRIVE_DOWNLOAD='([^']+)'/.exec(params.command)![1];
+    const payload = /NORTHCX_DRIVE_DOWNLOAD='([^']+)'/.exec(params.command)![1];
     expect(JSON.parse(Buffer.from(payload, 'base64').toString('utf8'))).toMatchObject({
       headers: { 'x-amz-acl': 'public-read' },
       hidden: ['project/private'],
@@ -309,7 +309,7 @@ describe('prepareDriveDownload', () => {
 
   it('answers a preview with an inline link, and tells the script to refuse a folder', async () => {
     const sandbox = sandboxAnswering(
-      'LOBE_DRIVE_DOWNLOAD_RESULT {"ok":true,"kind":"file","size":9,"contentType":"application/pdf"}\n',
+      'NORTHCX_DRIVE_DOWNLOAD_RESULT {"ok":true,"kind":"file","size":9,"contentType":"application/pdf"}\n',
     );
 
     const result = await prepareDriveDownload({
@@ -335,7 +335,7 @@ describe('prepareDriveDownload', () => {
     });
 
     const [, params] = sandbox.callTool.mock.calls[0] as unknown as [string, any];
-    const payload = /LOBE_DRIVE_DOWNLOAD='([^']+)'/.exec(params.command)![1];
+    const payload = /NORTHCX_DRIVE_DOWNLOAD='([^']+)'/.exec(params.command)![1];
     expect(JSON.parse(Buffer.from(payload, 'base64').toString('utf8'))).toMatchObject({
       fileOnly: true,
       path: 'docs/report.pdf',
@@ -348,7 +348,7 @@ describe('prepareDriveDownload', () => {
     ['TOO_LARGE', 'DOWNLOAD_TOO_LARGE'],
     ['UPLOAD_FAILED', 'DOWNLOAD_FAILED'],
   ])('turns the script refusing with %s into %s', async (code, expected) => {
-    const sandbox = sandboxAnswering(`LOBE_DRIVE_DOWNLOAD_RESULT {"ok":false,"code":"${code}"}`);
+    const sandbox = sandboxAnswering(`NORTHCX_DRIVE_DOWNLOAD_RESULT {"ok":false,"code":"${code}"}`);
 
     await expect(
       prepareDriveDownload({ fileService, hidden: [], path: 'a', sandbox }),
@@ -358,7 +358,7 @@ describe('prepareDriveDownload', () => {
 
   it('deletes the copy a failed download may have left, and keeps the failure', async () => {
     const sandbox = sandboxAnswering(
-      'LOBE_DRIVE_DOWNLOAD_RESULT {"ok":false,"code":"UPLOAD_FAILED"}',
+      'NORTHCX_DRIVE_DOWNLOAD_RESULT {"ok":false,"code":"UPLOAD_FAILED"}',
     );
 
     await expect(
@@ -378,7 +378,7 @@ describe('prepareDriveDownload', () => {
       'sandbox-drive-downloads/2026-11-02/d',
     ]);
     const answer =
-      'LOBE_DRIVE_DOWNLOAD_RESULT {"ok":true,"kind":"file","size":1,"contentType":"text/plain"}';
+      'NORTHCX_DRIVE_DOWNLOAD_RESULT {"ok":true,"kind":"file","size":1,"contentType":"text/plain"}';
 
     await prepareDriveDownload({
       fileService,
@@ -513,7 +513,7 @@ describe('prepareDriveDownload', () => {
         new SandboxStorageFilesError('Method Not Allowed', 405),
       ]) {
         const sandbox = sandboxAnswering(
-          'LOBE_DRIVE_DOWNLOAD_RESULT {"ok":true,"kind":"file","size":1,"contentType":"text/plain"}',
+          'NORTHCX_DRIVE_DOWNLOAD_RESULT {"ok":true,"kind":"file","size":1,"contentType":"text/plain"}',
         );
 
         await expect(

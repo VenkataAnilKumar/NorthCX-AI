@@ -42,7 +42,7 @@ const pack = (): AgentEvalDatasetPackage => ({
       name: 'Shared',
     },
   ],
-  format: 'lobehub-eval-dataset',
+  format: 'northcx-eval-dataset',
   version: 1,
 });
 const importPackage = async () => {
@@ -225,8 +225,8 @@ describe('installed dataset connector bindings', () => {
       notion: { name: 'Notion', url: 'https://mock.test/mcp/a/notion' },
     };
     input.environments[0].connectionBindings = {
-      calendar: { connectionKey: 'calendar', transport: 'lobe-bench' },
-      notion: { connectionKey: 'notion', transport: 'lobe-bench' },
+      calendar: { connectionKey: 'calendar', transport: 'northcx-bench' },
+      notion: { connectionKey: 'notion', transport: 'northcx-bench' },
     };
     const { datasetId } = await packageRepo.importPackage({
       package: input,

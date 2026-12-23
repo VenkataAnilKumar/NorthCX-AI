@@ -1,8 +1,8 @@
 /**
  * @vitest-environment happy-dom
  */
-import type * as LobechatConstModule from '@northcx/const';
-import type { LobeAgentAgencyConfig } from '@northcx/types';
+import type * as NorthCXConstModule from '@northcx/const';
+import type { NorthCXAgentAgencyConfig } from '@northcx/types';
 import { renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -14,12 +14,12 @@ import { resolveWorkspaceSurface, useWorkspaceSurface } from '../useWorkspaceSur
 // as `useEffectiveAgencyConfig` would resolve it. The raw shared row lives in
 // the real agent store so store-derived selectors see what they see in prod.
 const effective = vi.hoisted(() => ({
-  agencyConfig: undefined as LobeAgentAgencyConfig | undefined,
+  agencyConfig: undefined as NorthCXAgentAgencyConfig | undefined,
   workspaceScoped: false,
 }));
 
 vi.mock('@northcx/const', async (importOriginal) => ({
-  ...(await importOriginal<typeof LobechatConstModule>()),
+  ...(await importOriginal<typeof NorthCXConstModule>()),
   isDesktop: true,
 }));
 
@@ -39,7 +39,10 @@ vi.mock('@/hooks/useEffectiveAgencyConfig', () => ({
 
 const AGENT_ID = 'agent-1';
 
-const setSharedAgent = (agent: { agencyConfig?: LobeAgentAgencyConfig; workspaceId?: string }) => {
+const setSharedAgent = (agent: {
+  agencyConfig?: NorthCXAgentAgencyConfig;
+  workspaceId?: string;
+}) => {
   useAgentStore.setState({
     agentMap: { [AGENT_ID]: { id: AGENT_ID, visibility: 'public', ...agent } },
   });
@@ -58,7 +61,7 @@ describe('useWorkspaceSurface (desktop)', () => {
   // for a workspace agent, which hid the directory picker.
   it.each([
     ['no target yet', undefined],
-    ['cloud sandbox', { executionTarget: 'sandbox' } as LobeAgentAgencyConfig],
+    ['cloud sandbox', { executionTarget: 'sandbox' } as NorthCXAgentAgencyConfig],
   ])(
     'shows the working directory picker when a workspace member overrides a shared row (%s) with local',
     (_, sharedAgencyConfig) => {
@@ -77,7 +80,7 @@ describe('useWorkspaceSurface (desktop)', () => {
   );
 
   it('keeps the device-scoped picker for a workspace-scoped shared local target bound to a workspace device', () => {
-    const shared: LobeAgentAgencyConfig = {
+    const shared: NorthCXAgentAgencyConfig = {
       boundDeviceId: 'workspace-device',
       executionTarget: 'local',
     };
@@ -107,7 +110,7 @@ describe('useWorkspaceSurface (desktop)', () => {
   });
 
   it('shows the picker for a personal agent running locally', () => {
-    const shared: LobeAgentAgencyConfig = { executionTarget: 'local' };
+    const shared: NorthCXAgentAgencyConfig = { executionTarget: 'local' };
     setSharedAgent({ agencyConfig: shared });
     effective.agencyConfig = shared;
 
@@ -117,7 +120,7 @@ describe('useWorkspaceSurface (desktop)', () => {
   });
 
   it('always shows the picker for a heterogeneous agent, even on a sandbox target', () => {
-    const shared: LobeAgentAgencyConfig = {
+    const shared: NorthCXAgentAgencyConfig = {
       executionTarget: 'sandbox',
       heterogeneousProvider: { command: 'claude', type: 'claude-code' },
     };

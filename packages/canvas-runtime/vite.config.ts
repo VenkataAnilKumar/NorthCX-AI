@@ -1,7 +1,7 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
-import { lobeUiImports } from '../../plugins/vite/lobeUiImports';
+import { northcxUiImports } from '../../plugins/vite/northcxUiImports';
 
 const ADDONS = new Set(['highlight', 'math', 'mermaid']);
 
@@ -21,7 +21,7 @@ export default defineConfig(({ mode }) => {
         entry: addon ? `src/addons/${addon}.ts` : 'src/index.tsx',
         fileName: () => `${file}.js`,
         formats: ['iife'],
-        name: addon ? `LobeCanvasAddon_${addon}` : 'LobeCanvasRuntime',
+        name: addon ? `NorthCXCanvasAddon_${addon}` : 'NorthCXCanvasRuntime',
       },
       outDir: 'dist',
       rolldownOptions: {
@@ -32,6 +32,6 @@ export default defineConfig(({ mode }) => {
     // The dev server compiles this config inside a NODE_ENV=development process, which
     // makes oxc emit jsxDEV; the production React selected by `define` has no jsxDEV.
     oxc: { jsx: { development: false } },
-    plugins: [react(), ...lobeUiImports()],
+    plugins: [react(), ...northcxUiImports()],
   };
 });

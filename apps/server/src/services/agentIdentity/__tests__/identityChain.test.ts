@@ -10,7 +10,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 
 import { AgentAccountModel } from '@/database/models/agentAccount';
 import { agentAccounts, agents, users } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 
 import { AgentAccountService } from '../index';
@@ -22,13 +22,13 @@ import { AgentAccountProviderRegistry } from '../registry';
  *
  * Unlike the unit tests, nothing here is stubbed in-process: the service talks
  * to the real `@northcx/agent-address-mail` client over a loopback HTTP server
- * (a stand-in for the lobe.id tenant that operations has not provisioned yet),
+ * (a stand-in for the mail.example.com tenant that operations has not provisioned yet),
  * against the real Drizzle model on the PGlite test database, with the real
  * AES-GCM KeyVaults gatekeeper. Only the SaaS on the other side of the wire is
  * a fixture — and that is exactly the prerequisite the task says is missing.
  */
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'agent-identity-chain-user';
 const agentId = 'agent-identity-chain-agent';
@@ -40,7 +40,7 @@ const mailDetail = (overrides: Partial<EmailMessageDetail> = {}): EmailMessageDe
   cc: [],
   codes: [],
   direction: 'inbound',
-  envelope: { from: 'human@example.com', to: 'toby-agent@lobe.id' },
+  envelope: { from: 'human@example.com', to: 'toby-agent@mail.example.com' },
   error: null,
   from: { address: 'human@example.com', name: 'Human' },
   html: null,
@@ -58,11 +58,11 @@ const mailDetail = (overrides: Partial<EmailMessageDetail> = {}): EmailMessageDe
   status: 'received',
   subject: 'Hello agent',
   text: 'the answer\n\nOn Mon, someone wrote:\n> older history',
-  to: [{ address: 'toby-agent@lobe.id' }],
+  to: [{ address: 'toby-agent@mail.example.com' }],
   ...overrides,
 });
 
-/** A loopback stand-in for the lobe.id tenant the Agent Mail client talks to. */
+/** A loopback stand-in for the mail.example.com tenant the Agent Mail client talks to. */
 const startMockAgentMail = async () => {
   const seen: string[] = [];
   const server = createServer((req, res) => {
@@ -80,7 +80,7 @@ const startMockAgentMail = async () => {
 
       if (method === 'POST' && pathname === '/v1/inboxes') {
         return json(200, {
-          address: 'toby-agent@lobe.id',
+          address: 'toby-agent@mail.example.com',
           clientId: 'cli_e2e',
           id: 'inb_e2e',
           metadata: {},
@@ -169,7 +169,7 @@ describe('Agent identity chain — end to end over loopback', () => {
     expect(mail).toMatchObject({
       capabilities: { receive: true, send: true },
       hasCredential: true,
-      identifier: 'toby-agent@lobe.id',
+      identifier: 'toby-agent@mail.example.com',
       kind: 'mail',
     });
 
@@ -225,7 +225,7 @@ describe('Agent identity chain — end to end over loopback', () => {
     const body = JSON.stringify({
       createdAt: '2026-10-02T00:00:00.000Z',
       data: {
-        inbox: { address: 'toby-agent@lobe.id', clientId: 'cli_e2e', id: 'inb_e2e' },
+        inbox: { address: 'toby-agent@mail.example.com', clientId: 'cli_e2e', id: 'inb_e2e' },
         message: { id: 'msg_in_e2e' },
       },
       id: 'evt_e2e',
@@ -250,7 +250,7 @@ describe('Agent identity chain — end to end over loopback', () => {
       from: 'human@example.com',
       providerMessageId: 'msg_in_e2e',
       text: 'the answer',
-      to: 'toby-agent@lobe.id',
+      to: 'toby-agent@mail.example.com',
     });
 
     // 7. A forged delivery produces no message.

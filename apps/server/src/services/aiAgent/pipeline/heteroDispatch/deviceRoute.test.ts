@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { readHeteroDeviceRoute, recordHeteroDeviceRoute } from './deviceRoute';
@@ -11,7 +11,7 @@ vi.mock('@/database/models/agentOperation', () => ({
   },
 }));
 
-const scope = { db: {} as LobeChatDatabase, userId: 'user-1' };
+const scope = { db: {} as NorthCXDatabase, userId: 'user-1' };
 
 describe('recordHeteroDeviceRoute', () => {
   beforeEach(() => {

@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { ConnectorModel } from '@/database/models/connector';
 import { userConnectors, users, workspaces } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { upsertConnectorEntry } from './upsertConnectorEntry';
 
@@ -20,7 +20,7 @@ const gmailAccount = {
   status: 'ACTIVE',
 };
 
-let serverDB: LobeChatDatabase;
+let serverDB: NorthCXDatabase;
 
 /** A detail-panel refresh of the Gmail plugin projection, as `syncPluginTools` sends it. */
 const syncGmail = (userId: string) =>

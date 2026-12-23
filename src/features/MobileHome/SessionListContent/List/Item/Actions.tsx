@@ -184,7 +184,7 @@ const Actions = ({
       },
     },
   ];
-  // Lobe AI (the inbox) is the built-in default Agent: it cannot be deleted,
+  // NorthCX AI (the inbox) is the built-in default Agent: it cannot be deleted,
   // and a copy would come out nameless (its stored title is blank).
   const items =
     item.slug === INBOX_SESSION_ID

@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { TRPCError } from '@trpc/server';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';
@@ -12,7 +12,7 @@ interface StopInstanceOptions {
   client: Pick<SandboxStorageClient, 'prepareStop' | 'readStopTarget' | 'stopInstance'>;
   id: string;
   instanceModel: Pick<EnvironmentInstanceModel, 'findOwnedById'>;
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: string | null;
 }

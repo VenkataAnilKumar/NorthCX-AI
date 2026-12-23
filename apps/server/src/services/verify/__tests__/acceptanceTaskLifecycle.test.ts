@@ -461,7 +461,7 @@ describe('AcceptanceService task lifecycle', () => {
     it('keeps waiting for that run when a merged pull request accepts it', async () => {
       await service().acceptFromScmMerge('acc-1', {
         number: 1,
-        repoFullName: 'lobehub/lobehub',
+        repoFullName: 'northcx/northcx',
       } as any);
 
       expect(mocks.taskServiceUpdateStatus).toHaveBeenCalledWith({

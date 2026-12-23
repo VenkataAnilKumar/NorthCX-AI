@@ -42,7 +42,7 @@ vi.mock('@/server/services/oidc', () => ({
 
 const switchAccount = (headers: Record<string, string> = { 'sec-fetch-site': 'same-origin' }) =>
   POST(
-    createRouteRequest('https://lobehub.com/oidc/app-sign-in/uid-1/switch-account', {
+    createRouteRequest('https://example.com/oidc/app-sign-in/uid-1/switch-account', {
       headers: { cookie: 'better-auth.session_token=abc; _session=s; _session.sig=x', ...headers },
       method: 'POST',
     }),
@@ -89,7 +89,7 @@ describe('POST /oidc/app-sign-in/[uid]/switch-account', () => {
     expect(cookies.some((c) => c.startsWith('better-auth.session_token=;'))).toBe(true);
     expect(cookies.some((c) => c.startsWith('_session=;'))).toBe(true);
 
-    const location = new URL(response.headers.get('location')!, 'https://lobehub.com');
+    const location = new URL(response.headers.get('location')!, 'https://example.com');
     expect(location.pathname).toBe('/oidc/auth');
     expect(location.searchParams.get('state')).toBe('s-1');
     expect(location.searchParams.get('redirect_uri')).toBe('http://127.0.0.1:1234/callback');
@@ -118,23 +118,23 @@ describe('POST /oidc/app-sign-in/[uid]/switch-account', () => {
 
   it('restarts the authorization of a client without app sign-in pages, such as Desktop', async () => {
     mocks.getInteractionDetails.mockResolvedValue({
-      params: { ...appInteraction.params, client_id: 'lobehub-desktop' },
+      params: { ...appInteraction.params, client_id: 'northcx-desktop' },
       uid: 'uid-1',
     });
 
     const response = await switchAccount();
 
     expect(mocks.handler).toHaveBeenCalledTimes(1);
-    const location = new URL(response.headers.get('location')!, 'https://lobehub.com');
+    const location = new URL(response.headers.get('location')!, 'https://example.com');
     expect(location.pathname).toBe('/oidc/auth');
-    expect(location.searchParams.get('client_id')).toBe('lobehub-desktop');
+    expect(location.searchParams.get('client_id')).toBe('northcx-desktop');
     expect(location.searchParams.get('state')).toBe('s-1');
   });
 
   it('keeps a device-flow sign-in on the confirmation page, signed in', async () => {
     mocks.getInteractionDetails.mockResolvedValue({
       deviceCode: 'device-code-jti',
-      params: { client_id: 'lobehub-cli', scope: 'openid' },
+      params: { client_id: 'northcx-cli', scope: 'openid' },
       uid: 'uid-1',
     });
 

@@ -8,7 +8,7 @@ import debug from 'debug';
 import { qstashEndpoint } from './endpoint';
 import { verifyInternalCallback } from './internalSignature';
 
-const log = debug('lobe-server:qstash');
+const log = debug('northcx-server:qstash');
 
 export { toQStashDeduplicationId } from './deduplicationId';
 

@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getTestDB } from '../../core/getTestDB';
 import type { NewAiModelItem } from '../../schemas';
 import { aiModels, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AiModelModel } from '../aiModel';
 
 vi.mock('@northcx/business-model-bank/model-config', () => ({
@@ -18,7 +18,7 @@ vi.mock('@northcx/business-model-bank/model-config', () => ({
   ]),
 }));
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'ai-model-test-user-id';
 const workspaceId = 'ai-model-test-workspace-id';

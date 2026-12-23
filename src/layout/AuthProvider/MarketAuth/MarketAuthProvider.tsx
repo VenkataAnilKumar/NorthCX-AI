@@ -185,7 +185,7 @@ export const MarketAuthProvider = ({ children, isDesktop }: MarketAuthProviderPr
 
       const oidcConfig: OIDCConfig = {
         baseUrl,
-        clientId: isDesktop ? 'lobehub-desktop' : 'lobechat-com',
+        clientId: isDesktop ? 'northcx-desktop' : 'lobechat-com',
         redirectUri,
         scope: 'openid profile email offline_access',
       };
@@ -208,7 +208,7 @@ export const MarketAuthProvider = ({ children, isDesktop }: MarketAuthProviderPr
     (refreshTokenValue: string): Promise<boolean> =>
       refreshSingleFlight(async (): Promise<boolean> => {
         try {
-          const clientId = isDesktop ? 'lobehub-desktop' : 'lobechat-com';
+          const clientId = isDesktop ? 'northcx-desktop' : 'lobechat-com';
 
           const response = await lambdaClient.market.oidc.refreshToken.mutate({
             clientId,

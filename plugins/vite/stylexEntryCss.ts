@@ -11,7 +11,7 @@ type BundleItem = {
 type Bundle = Record<string, BundleItem>;
 
 /** Declared in src/styles/stylex.css, which the SPA bootstrap imports. */
-export const stylexAnchorMarker = '--lh-stylex';
+export const stylexAnchorMarker = '--ncx-stylex';
 
 const readSource = (item: BundleItem) =>
   typeof item.source === 'string' ? item.source : new TextDecoder().decode(item.source);
@@ -67,7 +67,7 @@ export function createStylexEntryCss(classNamePrefix: string) {
       },
       order: 'pre',
     },
-    name: 'lobe-stylex-entry-css',
+    name: 'northcx-stylex-entry-css',
   };
 
   const verify: Plugin = {
@@ -97,7 +97,7 @@ export function createStylexEntryCss(classNamePrefix: string) {
       },
       order: 'post',
     },
-    name: 'lobe-stylex-entry-css-verify',
+    name: 'northcx-stylex-entry-css-verify',
   };
 
   return {

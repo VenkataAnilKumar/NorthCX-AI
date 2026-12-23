@@ -4,7 +4,7 @@ import {
   ActionIcon,
   Button,
   Center,
-  cssVar as lobeCssVar,
+  cssVar as northcxCssVar,
   Empty,
   Flexbox,
   Icon,
@@ -42,8 +42,8 @@ const SEARCH_DEBOUNCE_MS = 250;
 // text color with the fill so matches stay readable whatever color the message
 // text has.
 const HIGHLIGHT_SHEET = `
-::highlight(${TOPIC_SEARCH_HIGHLIGHT.all}) { background-color: ${lobeCssVar.colorWarningBgHover}; color: ${lobeCssVar.colorText}; }
-::highlight(${TOPIC_SEARCH_HIGHLIGHT.active}) { background-color: ${lobeCssVar.colorWarningBorder}; color: ${lobeCssVar.colorText}; }
+::highlight(${TOPIC_SEARCH_HIGHLIGHT.all}) { background-color: ${northcxCssVar.colorWarningBgHover}; color: ${northcxCssVar.colorText}; }
+::highlight(${TOPIC_SEARCH_HIGHLIGHT.active}) { background-color: ${northcxCssVar.colorWarningBorder}; color: ${northcxCssVar.colorText}; }
 `;
 
 const styles = stylex.create({
@@ -265,7 +265,7 @@ export const TopicSearchPane = memo<TopicSearchPaneProps>(({ active, topicId }) 
 
   return (
     <Flexbox flex={1} style={{ minHeight: 0 }}>
-      <style href={'lobe-topic-search-highlight'} precedence={'default'}>
+      <style href={'northcx-topic-search-highlight'} precedence={'default'}>
         {HIGHLIGHT_SHEET}
       </style>
       <div {...stylex.props(styles.header)}>

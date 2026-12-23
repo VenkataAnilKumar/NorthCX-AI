@@ -29,7 +29,7 @@ export const createTaskAssigneeHelpers = (deps: TaskRuntimeDeps) => {
     // An unreadable project fails on write with its own error.
     if (!project || !members) return { success: true };
     // The main agent always takes project work, even when it is a shared agent
-    // (or LobeAI after the main agent was cleared) without a member row.
+    // (or NorthCXAI after the main agent was cleared) without a member row.
     const [{ coordinatorAgentId }] = await projectModel.resolveCoordinatorAgents([project]);
     if (assigneeAgentId === coordinatorAgentId) return { success: true };
     const enabled = members.filter(({ binding }) => binding.enabled);

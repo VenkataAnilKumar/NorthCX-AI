@@ -16,7 +16,7 @@ import {
   messageTTS,
   verifyEvidence,
 } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { NorthCXDatabase, Transaction } from '../type';
 
 interface FileReference {
   column: AnyPgColumn;
@@ -75,7 +75,7 @@ export const findReferencedFileIds = async (
  * document pointing at the file keeps it.
  */
 export const fileUnreferenced = (
-  db: Pick<LobeChatDatabase | Transaction, 'select'>,
+  db: Pick<NorthCXDatabase | Transaction, 'select'>,
   options: { documents?: SQL } = {},
 ) =>
   and(

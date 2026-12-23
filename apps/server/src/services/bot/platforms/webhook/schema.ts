@@ -32,7 +32,7 @@ export const schema: FieldSchema[] = [
         label: 'channel.webhook.callbackUrl',
         pattern: '^https?://\\S+$',
         patternMessage: 'channel.webhook.callbackUrlInvalid',
-        placeholder: 'https://example.com/lobehub/callback',
+        placeholder: 'https://example.com/northcx/callback',
         required: true,
         type: 'string',
       },

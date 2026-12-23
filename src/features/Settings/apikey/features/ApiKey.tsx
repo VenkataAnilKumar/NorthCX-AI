@@ -44,7 +44,7 @@ import { ApiKeyDisplay, createApiKeyModal } from './index';
 const styles = stylex.create({
   container: {
     overflow: 'hidden',
-    paddingBlock: densityTokens['--lobe-density-card-padding'],
+    paddingBlock: densityTokens['--northcx-density-card-padding'],
     borderRadius: cssVar.borderRadius,
     backgroundColor: cssVar.colorBgContainer,
     backgroundImage: 'none',
@@ -54,10 +54,10 @@ const styles = stylex.create({
   },
   header: {
     display: 'flex',
-    gap: densityTokens['--lobe-density-section-gap'],
+    gap: densityTokens['--northcx-density-section-gap'],
     alignItems: 'flex-start',
     justifyContent: 'space-between',
-    paddingBlockEnd: densityTokens['--lobe-density-card-padding'],
+    paddingBlockEnd: densityTokens['--northcx-density-card-padding'],
     paddingInline: '24px',
   },
   // Dates and "never used / never expires" placeholders read as metadata, not
@@ -186,7 +186,7 @@ const ApiKey: FC = () => {
         // rows are masked (owners can manage them but never see the secret).
         <span onClick={(e) => e.stopPropagation()}>
           {apiKey.isMine === false ? (
-            <span style={{ opacity: 0.5 }}>{`sk-lh-${'*'.repeat(12)}`}</span>
+            <span style={{ opacity: 0.5 }}>{`sk-ncx-${'*'.repeat(12)}`}</span>
           ) : apiKey.keyDecryptionFailed ? (
             <span title={t('apikey.display.unavailableDescription')}>
               {t('apikey.display.unavailable')}

@@ -11,10 +11,10 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { KnowledgeBaseModel } from '../knowledgeBase';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'kb-usage-user';
 const otherUserId = 'kb-usage-other';

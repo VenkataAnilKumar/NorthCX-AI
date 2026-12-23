@@ -58,10 +58,10 @@ const STRANGER = 'r12-live-stranger';
 const WORKSPACE = 'r12-live-ws';
 
 const KEYS = {
-  agentOnly: 'sk-lh-r12liveagentonly',
-  owner: 'sk-lh-r12liveownerkey1',
-  stranger: 'sk-lh-r12livestranger1',
-  workspace: 'sk-lh-r12liveworkspace',
+  agentOnly: 'sk-ncx-r12liveagentonly',
+  owner: 'sk-ncx-r12liveownerkey1',
+  stranger: 'sk-ncx-r12livestranger1',
+  workspace: 'sk-ncx-r12liveworkspace',
 } as const;
 
 const body = (operationId: string) => ({

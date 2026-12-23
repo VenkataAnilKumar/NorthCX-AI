@@ -11,7 +11,7 @@ const styles = stylex.create({
   // `Connections` card: filled, rows 10px apart from its 2px inset.
   connections: {
     paddingBlock: '2px',
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
     borderRadius: cssVar.borderRadiusLG,
     backgroundColor: cssVar.colorFillQuaternary,
   },

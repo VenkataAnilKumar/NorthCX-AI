@@ -38,7 +38,7 @@ export type UserMemoryEntityType =
   | 'place'
   | 'other';
 
-/** `former` is an old name (LobeChat → LobeHub); `wrong` must never be used again. */
+/** `former` is an old name (NorthCX → NorthCX); `wrong` must never be used again. */
 export type UserMemoryEntityNameKind = 'alias' | 'former' | 'wrong';
 
 /** Who said it: the holder themself, the user relaying it, or the model inferring it. */

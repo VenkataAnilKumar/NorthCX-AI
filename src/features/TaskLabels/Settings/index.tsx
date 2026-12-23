@@ -36,7 +36,7 @@ import { openTaskLabelFormModal } from './TaskLabelFormModal';
 const styles = stylex.create({
   row: {
     paddingBlock: 10,
-    paddingInlineEnd: densityTokens['--lobe-density-content-gap'],
+    paddingInlineEnd: densityTokens['--northcx-density-content-gap'],
     borderRadius: cssVar.borderRadius,
     backgroundColor: { 'default': 'transparent', ':hover': cssVar.colorFillTertiary },
   },

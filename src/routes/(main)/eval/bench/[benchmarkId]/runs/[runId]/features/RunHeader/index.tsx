@@ -30,8 +30,8 @@ import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import AgentAvatar from '@/components/AgentAvatar';
-import { benchmarkDatasetPath, runBackPath } from '@/features/LobeBench/experimentNavigation';
-import { useIsLobeBenchBenchmark } from '@/features/LobeBench/useIsLobeBenchBenchmark';
+import { benchmarkDatasetPath, runBackPath } from '@/features/NorthCXBench/experimentNavigation';
+import { useIsNorthCXBenchBenchmark } from '@/features/NorthCXBench/useIsNorthCXBenchBenchmark';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
@@ -203,9 +203,9 @@ const RunHeader = memo<RunHeaderProps>(({ run, benchmarkId, hideStart }) => {
   const canStart = run.status === 'idle' || run.status === 'failed' || run.status === 'aborted';
   const [starting, setStarting] = useState(false);
   const [showConfig, setShowConfig] = useState(false);
-  const lobeBench = useIsLobeBenchBenchmark(benchmarkId);
-  const backPath = runBackPath({ benchmarkId, experimentId: run.experimentId, lobeBench });
-  const backToExperiment = lobeBench && backPath.includes('/experiments/');
+  const northcxBench = useIsNorthCXBenchBenchmark(benchmarkId);
+  const backPath = runBackPath({ benchmarkId, experimentId: run.experimentId, northcxBench });
+  const backToExperiment = northcxBench && backPath.includes('/experiments/');
 
   const snapshot = run.config?.agentSnapshot;
   const agentTitle = run.targetAgent?.title || t('run.detail.agent.unnamed');
@@ -283,7 +283,7 @@ const RunHeader = memo<RunHeaderProps>(({ run, benchmarkId, hideStart }) => {
       <WorkspaceLink className={styles.backLink} to={backPath}>
         <ArrowLeft size="1em" />
         {backToExperiment
-          ? t('lobeBench.attempt.backToExperiment')
+          ? t('northcxBench.attempt.backToExperiment')
           : t('run.detail.backToBenchmark')}
       </WorkspaceLink>
 
@@ -308,7 +308,7 @@ const RunHeader = memo<RunHeaderProps>(({ run, benchmarkId, hideStart }) => {
                 <WorkspaceLink
                   className={styles.datasetLink}
                   target="_blank"
-                  to={benchmarkDatasetPath(run.dataset.id, lobeBench)}
+                  to={benchmarkDatasetPath(run.dataset.id, northcxBench)}
                 >
                   <span className={styles.metaItem}>{run.dataset.name}</span>
                 </WorkspaceLink>

@@ -17,7 +17,7 @@ import { resolveMappedModelId } from '../../utils/modelIdMapping';
 import { resolveSafeMaxTokens } from '../../utils/resolveSafeMaxTokens';
 import { sanitizeAnthropicThinkingParts } from '../../utils/sanitizeAnthropicThinkingParts';
 import { createMiniMaxImage } from './createImage';
-import { LobeMinimaxSpeechAI } from './createSpeech';
+import { NorthCXMinimaxSpeechAI } from './createSpeech';
 import { createMiniMaxVideo } from './createVideo';
 
 const DEFAULT_MINIMAX_BASE_URL = 'https://api.minimaxi.com/v1';
@@ -415,12 +415,12 @@ export const openAIParams = {
   provider: ModelProvider.Minimax,
 } satisfies OpenAICompatibleFactoryOptions;
 
-export const LobeMinimaxOpenAI = createOpenAICompatibleRuntime(openAIParams);
+export const NorthCXMinimaxOpenAI = createOpenAICompatibleRuntime(openAIParams);
 
-type MiniMaxOpenAIRuntimeOptions = ConstructorParameters<typeof LobeMinimaxOpenAI>[0];
+type MiniMaxOpenAIRuntimeOptions = ConstructorParameters<typeof NorthCXMinimaxOpenAI>[0];
 
 const fetchMiniMaxModelsWithOpenAI = ({ options }: { options?: MiniMaxOpenAIRuntimeOptions }) => {
-  const runtime = new LobeMinimaxOpenAI({
+  const runtime = new NorthCXMinimaxOpenAI({
     ...options,
     baseURL: normalizeMiniMaxOpenAIModelBaseURL(options?.baseURL),
   });
@@ -440,7 +440,7 @@ export const anthropicParams = createAnthropicCompatibleParams({
   provider: ModelProvider.Minimax,
 });
 
-export const LobeMinimaxAnthropicAI = createAnthropicCompatibleRuntime(anthropicParams);
+export const NorthCXMinimaxAnthropicAI = createAnthropicCompatibleRuntime(anthropicParams);
 
 const createAnthropicRouter = ({
   baseURL,
@@ -456,14 +456,14 @@ const createAnthropicRouter = ({
     ...(baseURL ? { baseURL } : {}),
     remark: 'anthropic-compatible',
   },
-  runtime: LobeMinimaxAnthropicAI,
+  runtime: NorthCXMinimaxAnthropicAI,
 });
 
 const createOpenAIRouter = () => ({
   apiType: 'openai' as const,
   id: 'openai-compatible',
   options: { remark: 'openai-compatible' },
-  runtime: LobeMinimaxOpenAI,
+  runtime: NorthCXMinimaxOpenAI,
 });
 
 // Speech uses the OpenAI-style `/v1` root on the configured host: global (`api.minimax.io`)
@@ -484,7 +484,7 @@ const createSpeechRouter = (baseURL?: string | null) => ({
     baseURL: normalizeMiniMaxSpeechBaseURL(baseURL),
     remark: 'speech',
   },
-  runtime: LobeMinimaxSpeechAI,
+  runtime: NorthCXMinimaxSpeechAI,
 });
 
 export const params: CreateRouterRuntimeOptions = {
@@ -522,4 +522,4 @@ export const params: CreateRouterRuntimeOptions = {
   },
 };
 
-export const LobeMinimaxAI = createRouterRuntime(params);
+export const NorthCXMinimaxAI = createRouterRuntime(params);

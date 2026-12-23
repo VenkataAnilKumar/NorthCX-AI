@@ -2,7 +2,7 @@ import { StructuredOutputError } from '@northcx/model-runtime';
 import OpenAI from 'openai';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { TopicAutoSummaryService } from './index';
 
@@ -73,7 +73,7 @@ const createDb = (
     })),
   };
 
-  return db as typeof db & LobeChatDatabase;
+  return db as typeof db & NorthCXDatabase;
 };
 
 describe('TopicAutoSummaryService', () => {

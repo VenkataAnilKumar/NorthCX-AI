@@ -16,8 +16,8 @@ vi.mock('@/server/services/deviceGateway', () => ({ deviceGateway: {} }));
 
 const db = await getTestDB();
 const userId = 'worktree-cleanup-user';
-const WT = '/Users/me/.lobehub/worktrees/repo-1a2b3c4d/quiet-hill';
-const BRANCH = 'lobehub/quiet-hill';
+const WT = '/Users/me/.northcx/worktrees/repo-1a2b3c4d/quiet-hill';
+const BRANCH = 'northcx/quiet-hill';
 
 type Status = 'active' | 'completed' | 'running' | 'waitingForHuman';
 
@@ -568,9 +568,9 @@ describe('review follow-ups', () => {
 
   it('records the branch the device reports, not a stale one from creation', async () => {
     await insert('t-renamed', autoCreated());
-    answers({ branch: 'lobehub/renamed', outcome: 'removed' });
+    answers({ branch: 'northcx/renamed', outcome: 'removed' });
     await service().retireTopics(['t-renamed'], 'archived');
-    expect((await entryOf('t-renamed'))?.branch).toBe('lobehub/renamed');
+    expect((await entryOf('t-renamed'))?.branch).toBe('northcx/renamed');
   });
 
   it('makes a restore wait while a cleanup is still deleting the folder', async () => {
@@ -617,7 +617,7 @@ describe('review follow-ups', () => {
       autoCreated({
         ownedWorktrees: [
           {
-            branch: 'lobehub/renamed',
+            branch: 'northcx/renamed',
             cleanup: { at: 'x', state: 'removed', trigger: 'trashed' },
             createdAt: 'y',
             deviceId: 'dev-1',
@@ -630,7 +630,7 @@ describe('review follow-ups', () => {
     );
     // The receipt never travels back in the answer.
     await expect(service().restore('t-local', WT, { local: true })).resolves.toEqual({
-      branch: 'lobehub/renamed',
+      branch: 'northcx/renamed',
       outcome: 'needsLocal',
     });
     expect(gateway.restoreOwnedWorktree).not.toHaveBeenCalled();

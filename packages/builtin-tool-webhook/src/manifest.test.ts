@@ -7,8 +7,8 @@ const api = (name: string) => WebhookManifest.api.find((entry) => entry.name ===
 
 describe('webhook tool manifest', () => {
   it('declares every API once, under the stable identifier', () => {
-    expect(WebhookManifest.identifier).toBe('lobe-webhook');
-    expect(WebhookIdentifier).toBe('lobe-webhook');
+    expect(WebhookManifest.identifier).toBe('northcx-webhook');
+    expect(WebhookIdentifier).toBe('northcx-webhook');
     expect(WebhookManifest.api.map((entry) => entry.name).sort()).toEqual(
       Object.values(WebhookApiName).sort(),
     );

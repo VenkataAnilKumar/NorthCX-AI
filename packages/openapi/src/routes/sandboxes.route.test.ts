@@ -69,10 +69,10 @@ const ENV_OWNER = '11111111-1111-4111-8111-111111111111';
 const ENV_STRANGER = '22222222-2222-4222-8222-222222222222';
 
 const KEYS = {
-  full: 'sk-lh-r13sbxfullacc001',
-  operate: 'sk-lh-r13sbxoperate001',
-  read: 'sk-lh-r13sbxread000001',
-  stranger: 'sk-lh-r13sbxstranger01',
+  full: 'sk-ncx-r13sbxfullacc001',
+  operate: 'sk-ncx-r13sbxoperate001',
+  read: 'sk-ncx-r13sbxread000001',
+  stranger: 'sk-ncx-r13sbxstranger01',
 } as const;
 
 const storage = {

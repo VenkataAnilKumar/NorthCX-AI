@@ -5,7 +5,7 @@ import OpenAI from 'openai';
 import type { CreateImageOptions } from '../../core/openaiCompatible';
 import type { CreateImagePayload, CreateImageResponse } from '../../types/image';
 
-const log = createDebug('lobe-image:volcengine');
+const log = createDebug('northcx-image:volcengine');
 
 /**
  * Volcengine image generation implementation

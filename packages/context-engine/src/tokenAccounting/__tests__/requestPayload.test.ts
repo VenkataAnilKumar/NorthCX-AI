@@ -13,7 +13,7 @@ import {
 const tool = {
   function: {
     description: 'Read a file from the workspace',
-    name: 'lobe-local-system____readFile____builtin',
+    name: 'northcx-local-system____readFile____builtin',
     parameters: { properties: { path: { type: 'string' } }, type: 'object' },
   },
   type: 'function',

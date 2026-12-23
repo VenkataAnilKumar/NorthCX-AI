@@ -7,7 +7,7 @@ import type { ToolExecutionContext } from '../types';
 
 const mocks = vi.hoisted(() => ({
   apiHandler: vi.fn(),
-  executeLobehubSkill: vi.fn(),
+  executeNorthCXSkill: vi.fn(),
 }));
 const mockApiHandler = mocks.apiHandler;
 
@@ -29,7 +29,7 @@ vi.mock('@/server/services/composio', () => ({
 vi.mock('@/server/services/market', () => ({
   MarketService: vi.fn().mockImplementation(function () {
     return {
-      executeLobehubSkill: mocks.executeLobehubSkill,
+      executeNorthCXSkill: mocks.executeNorthCXSkill,
     };
   }),
 }));
@@ -40,20 +40,20 @@ vi.mock('@/server/services/market', () => ({
 //
 // The share-gate exports mirror the real module's semantics on this mock's
 // registry: both mocked identifiers are "builtin", neither is share-allowed —
-// except `lobe-user-memory`, granted so the memory-permission dispatch tests
+// except `northcx-user-memory`, granted so the memory-permission dispatch tests
 // below can exercise the per-API data-tool rules.
 vi.mock('@northcx/builtin-tools', () => ({
-  AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS: new Set(['lobe-user-memory']),
+  AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS: new Set(['northcx-user-memory']),
   AGENT_SHARE_IMPLIED_BUILTIN_IDENTIFIERS: new Set<string>(),
   isBuiltinToolIdentifier: (id: string) =>
-    ['lobe-notebook', 'lobe-task', 'lobe-user-memory'].includes(id),
+    ['northcx-notebook', 'northcx-task', 'northcx-user-memory'].includes(id),
   builtinTools: [
     {
-      identifier: 'lobe-notebook',
+      identifier: 'northcx-notebook',
       manifest: { api: [{ name: 'createDocument' }, { name: 'listDocuments' }] },
     },
     {
-      identifier: 'lobe-local-system',
+      identifier: 'northcx-local-system',
       manifest: {
         api: [
           {
@@ -72,7 +72,7 @@ vi.mock('@northcx/builtin-tools', () => ({
       },
     },
     {
-      identifier: 'lobe-user-memory',
+      identifier: 'northcx-user-memory',
       manifest: {
         api: [
           { name: 'searchUserMemory' },
@@ -83,7 +83,7 @@ vi.mock('@northcx/builtin-tools', () => ({
       },
     },
     {
-      identifier: 'lobe-task',
+      identifier: 'northcx-task',
       manifest: {
         api: [
           { name: 'createTask', work: { action: 'create', resourceType: 'task' } },
@@ -100,7 +100,7 @@ const buildPayload = (argsStr: string): ChatToolPayload => ({
   apiName: 'createDocument',
   arguments: argsStr,
   id: 't1',
-  identifier: 'lobe-notebook',
+  identifier: 'northcx-notebook',
   type: 'default' as any,
 });
 
@@ -114,7 +114,7 @@ describe('BuiltinToolsExecutor truncated arguments', () => {
 
   beforeEach(() => {
     mockApiHandler.mockReset();
-    mocks.executeLobehubSkill.mockReset();
+    mocks.executeNorthCXSkill.mockReset();
   });
 
   it('short-circuits with TRUNCATED_ARGUMENTS when JSON is cut mid-object', async () => {
@@ -215,7 +215,7 @@ describe('BuiltinToolsExecutor truncated arguments', () => {
       apiName: 'runCommand',
       arguments: argsStr,
       id: 't-run',
-      identifier: 'lobe-local-system',
+      identifier: 'northcx-local-system',
       type: 'builtin' as any,
     });
 
@@ -243,11 +243,15 @@ describe('BuiltinToolsExecutor truncated arguments', () => {
 
     it('prefers the manifest from the execution context when present', async () => {
       const result = await executor.execute(
-        { ...buildRunCommandPayload(''), apiName: 'createDocument', identifier: 'lobe-notebook' },
+        {
+          ...buildRunCommandPayload(''),
+          apiName: 'createDocument',
+          identifier: 'northcx-notebook',
+        },
         {
           ...context,
           toolManifestMap: {
-            'lobe-notebook': {
+            'northcx-notebook': {
               api: [
                 {
                   description: '',
@@ -259,7 +263,7 @@ describe('BuiltinToolsExecutor truncated arguments', () => {
                   },
                 },
               ],
-              identifier: 'lobe-notebook',
+              identifier: 'northcx-notebook',
               meta: {},
               type: 'builtin',
             } as any,
@@ -316,7 +320,7 @@ describe('BuiltinToolsExecutor truncated arguments', () => {
     vi.mocked(getServerRuntime).mockResolvedValueOnce(new FooRuntime() as any);
 
     const result = await executor.execute(
-      { ...buildPayload('{}'), apiName: 'hallucinated', identifier: 'lobe-unknown-tool' },
+      { ...buildPayload('{}'), apiName: 'hallucinated', identifier: 'northcx-unknown-tool' },
       context,
     );
 
@@ -342,7 +346,7 @@ describe('BuiltinToolsExecutor truncated arguments', () => {
       },
     ],
   ] as const)('keeps %s out of the Market filesystem on a device run', async (command, device) => {
-    mocks.executeLobehubSkill.mockResolvedValue({
+    mocks.executeNorthCXSkill.mockResolvedValue({
       content: 'sandbox checkout complete',
       success: true,
     });
@@ -351,13 +355,13 @@ describe('BuiltinToolsExecutor truncated arguments', () => {
         ...buildPayload(JSON.stringify({ command })),
         apiName: 'runCommand',
         identifier: 'github',
-        source: 'lobehubSkill',
+        source: 'northcxSkill',
       },
       { ...context, ...device },
     );
     expect(result.success).toBe(false);
-    expect(result.content).toContain('lobe-local-system');
-    expect(mocks.executeLobehubSkill).not.toHaveBeenCalled();
+    expect(result.content).toContain('northcx-local-system');
+    expect(mocks.executeNorthCXSkill).not.toHaveBeenCalled();
   });
 
   it.each([
@@ -365,26 +369,26 @@ describe('BuiltinToolsExecutor truncated arguments', () => {
     ['gh issue create --body "gh repo clone org/private"', { activeDeviceId: 'device-1' }],
     ['gh repo clone org/private', {}],
   ] as const)('retains Market execution for %s when it belongs there', async (command, device) => {
-    mocks.executeLobehubSkill.mockResolvedValue({ content: 'Market result', success: true });
+    mocks.executeNorthCXSkill.mockResolvedValue({ content: 'Market result', success: true });
     const result = await executor.execute(
       {
         ...buildPayload(JSON.stringify({ command })),
         apiName: 'run_command',
         identifier: 'github',
-        source: 'lobehubSkill',
+        source: 'northcxSkill',
       },
       { ...context, ...device },
     );
     expect(result).toMatchObject({ content: 'Market result', success: true });
   });
 
-  it('emits a Linear skill Work intent after a successful server-side LobeHub Skill tool call', async () => {
-    mocks.executeLobehubSkill.mockResolvedValueOnce({
+  it('emits a Linear skill Work intent after a successful server-side NorthCX Skill tool call', async () => {
+    mocks.executeNorthCXSkill.mockResolvedValueOnce({
       content: JSON.stringify({
         id: 'LINEAR-10966',
         status: 'In Progress',
         title: 'Linear Work issue',
-        url: 'https://linear.app/lobehub/issue/LINEAR-10966/linear-work-issue',
+        url: 'https://linear.app/northcx/issue/LINEAR-10966/linear-work-issue',
       }),
       success: true,
     });
@@ -395,14 +399,14 @@ describe('BuiltinToolsExecutor truncated arguments', () => {
         arguments: '{"id":"LINEAR-10966","state":"In Progress"}',
         id: 'tool-call-linear',
         identifier: 'linear',
-        source: 'lobehubSkill',
+        source: 'northcxSkill',
         type: 'default' as any,
       },
       { ...context, executionTimeoutMs: 45_000, topicId: 'topic-1' },
     );
 
     expect(result.success).toBe(true);
-    expect(mocks.executeLobehubSkill).toHaveBeenCalledWith({
+    expect(mocks.executeNorthCXSkill).toHaveBeenCalledWith({
       args: { id: 'LINEAR-10966', state: 'In Progress' },
       context: { topicId: 'topic-1' },
       provider: 'linear',
@@ -418,7 +422,7 @@ describe('BuiltinToolsExecutor truncated arguments', () => {
         id: 'LINEAR-10966',
         status: 'In Progress',
         title: 'Linear Work issue',
-        url: 'https://linear.app/lobehub/issue/LINEAR-10966/linear-work-issue',
+        url: 'https://linear.app/northcx/issue/LINEAR-10966/linear-work-issue',
       },
       provider: 'linear',
       toolName: 'save_issue',
@@ -426,10 +430,10 @@ describe('BuiltinToolsExecutor truncated arguments', () => {
     });
   });
 
-  it('emits a GitHub skill Work intent after a successful server-side LobeHub Skill tool call', async () => {
-    mocks.executeLobehubSkill.mockResolvedValueOnce({
+  it('emits a GitHub skill Work intent after a successful server-side NorthCX Skill tool call', async () => {
+    mocks.executeNorthCXSkill.mockResolvedValueOnce({
       content: JSON.stringify({
-        html_url: 'https://github.com/lobehub/lobehub/issues/123',
+        html_url: 'https://github.com/northcx/northcx/issues/123',
         node_id: 'I_kwDOJj1234',
         number: 123,
         state: 'open',
@@ -441,10 +445,10 @@ describe('BuiltinToolsExecutor truncated arguments', () => {
     const result = await executor.execute(
       {
         apiName: 'create_issue',
-        arguments: '{"owner":"lobehub","repo":"lobehub","title":"GitHub Work issue"}',
+        arguments: '{"owner":"northcx","repo":"northcx","title":"GitHub Work issue"}',
         id: 'tool-call-github',
         identifier: 'github',
-        source: 'lobehubSkill',
+        source: 'northcxSkill',
         type: 'default' as any,
       },
       { ...context, topicId: 'topic-1' },
@@ -462,7 +466,7 @@ describe('BuiltinToolsExecutor truncated arguments', () => {
   });
 
   it('emits no Work intent for non-adapted skill providers', async () => {
-    mocks.executeLobehubSkill.mockResolvedValueOnce({
+    mocks.executeNorthCXSkill.mockResolvedValueOnce({
       content: JSON.stringify({ id: 'msg-1' }),
       success: true,
     });
@@ -473,7 +477,7 @@ describe('BuiltinToolsExecutor truncated arguments', () => {
         arguments: '{}',
         id: 'tool-call-ms',
         identifier: 'microsoft',
-        source: 'lobehubSkill',
+        source: 'northcxSkill',
         type: 'default' as any,
       },
       { ...context, topicId: 'topic-1' },
@@ -505,7 +509,7 @@ describe('BuiltinToolsExecutor manifest-driven Work registration', () => {
     apiName,
     arguments: argsStr,
     id: 'tool-call-task',
-    identifier: 'lobe-task',
+    identifier: 'northcx-task',
     type: 'default' as any,
   });
 
@@ -620,7 +624,7 @@ describe('BuiltinToolsExecutor share-visitor gate', () => {
     apiName,
     arguments: '{"query":"hi"}',
     id: 't-share',
-    identifier: 'lobe-user-memory',
+    identifier: 'northcx-user-memory',
     type: 'default' as any,
   });
 
@@ -672,7 +676,7 @@ describe('BuiltinToolsExecutor share-visitor gate', () => {
       agentShareVisitor: {
         ...visitorIds,
         allowReadMemory: true,
-        toolGrants: [{ identifier: 'lobe-user-memory' }],
+        toolGrants: [{ identifier: 'northcx-user-memory' }],
       },
     });
 
@@ -682,7 +686,7 @@ describe('BuiltinToolsExecutor share-visitor gate', () => {
   it('blocks memory reads without allowReadMemory', async () => {
     const result = await executor.execute(memoryPayload('searchUserMemory'), {
       ...context,
-      agentShareVisitor: { ...visitorIds, toolGrants: [{ identifier: 'lobe-user-memory' }] },
+      agentShareVisitor: { ...visitorIds, toolGrants: [{ identifier: 'northcx-user-memory' }] },
     });
 
     expect(result.error?.code).toBe('SHARE_GATE_BLOCKED');
@@ -695,7 +699,7 @@ describe('BuiltinToolsExecutor share-visitor gate', () => {
       agentShareVisitor: {
         ...visitorIds,
         allowReadMemory: true,
-        toolGrants: [{ identifier: 'lobe-user-memory' }],
+        toolGrants: [{ identifier: 'northcx-user-memory' }],
       },
     });
     expect(read.error?.code).not.toBe('SHARE_GATE_BLOCKED');
@@ -706,7 +710,7 @@ describe('BuiltinToolsExecutor share-visitor gate', () => {
       agentShareVisitor: {
         ...visitorIds,
         allowReadMemory: true,
-        toolGrants: [{ identifier: 'lobe-user-memory' }],
+        toolGrants: [{ identifier: 'northcx-user-memory' }],
       },
     });
     expect(write.error?.code).toBe('SHARE_GATE_BLOCKED');
@@ -750,11 +754,11 @@ describe('BuiltinToolsExecutor Composio app without an active connection', () =>
           apiName: 'doThing',
           arguments: '{}',
           id: 'call-x',
-          identifier: 'lobe-missing-tool',
+          identifier: 'northcx-missing-tool',
           type: 'default' as any,
         },
         context,
       ),
-    ).rejects.toThrow('Builtin tool "lobe-missing-tool" is not implemented');
+    ).rejects.toThrow('Builtin tool "northcx-missing-tool" is not implemented');
   });
 });

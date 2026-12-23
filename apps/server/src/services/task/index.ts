@@ -10,7 +10,7 @@ import { isTaskIdentifierUniqueViolation, TaskModel } from '@/database/models/ta
 import { TaskTopicModel } from '@/database/models/taskTopic';
 import { TopicModel } from '@/database/models/topic';
 import { WorkspaceMemberModel } from '@/database/models/workspaceMember';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { takeTaskArtboardsOffline } from '@/server/services/artboard/taskCleanup';
 
 import { AiAgentService } from '../aiAgent';
@@ -98,7 +98,7 @@ export interface RunReadySubtasksResult {
 
 export class TaskService {
   private agentModel: AgentModel;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private taskModel: TaskModel;
   private projectModel: ProjectModel;
   private taskTopicModel: TaskTopicModel;
@@ -107,7 +107,7 @@ export class TaskService {
 
   private workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;
@@ -661,14 +661,14 @@ export class TaskService {
    * many tasks in one transaction.
    */
   async assertAssigneeUserAssignableLocked(
-    tx: LobeChatDatabase,
+    tx: NorthCXDatabase,
     assigneeUserId: string,
   ): Promise<void> {
     await this.assertAssigneeUserAssignableWithDatabase(tx, assigneeUserId, true);
   }
 
   private async assertAssigneeUserAssignableWithDatabase(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     assigneeUserId?: string | null,
     lockMember = false,
   ): Promise<void> {
@@ -709,7 +709,7 @@ export class TaskService {
 
   private async withAssigneeUserLock<T>(
     assigneeUserId: string | null | undefined,
-    write: (db: LobeChatDatabase) => Promise<T>,
+    write: (db: NorthCXDatabase) => Promise<T>,
   ): Promise<T> {
     if (!assigneeUserId || !this.workspaceId) {
       await this.assertAssigneeUserAssignableWithDatabase(this.db, assigneeUserId);

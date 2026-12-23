@@ -367,7 +367,7 @@ describe('AgentDocumentInjector', () => {
       expect(content).toContain('Created in another topic (new since last user message)');
     });
 
-    // https://github.com/lobehub/lobehub/issues/15624 — relative times ("15m ago")
+    // https://github.com/northcx/northcx/issues/15624 — relative times ("15m ago")
     // in the index changed the prompt prefix every minute and broke provider-side
     // prompt caching. The index must stay byte-identical as wall-clock time passes.
     it('should render a time-stable index so the prompt cache prefix survives', async () => {

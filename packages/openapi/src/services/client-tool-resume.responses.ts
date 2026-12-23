@@ -6,7 +6,7 @@ import { AgentOperationModel } from '@/database/models/agentOperation';
 import { MessageModel } from '@/database/models/message';
 import { TopicModel } from '@/database/models/topic';
 import { agentOperations } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { assertCanUseWorkspaceAgent } from '@/server/routers/lambda/_helpers/workspaceAgentGuard';
 import type { AgentRuntimeService } from '@/server/services/agentRuntime';
 import { STOPPED_TOOL_CONTENT } from '@/server/services/aiAgent/helpers/agentFactory';
@@ -59,7 +59,7 @@ interface ResumeParams {
    * the park back like a failed write.
    */
   beforeResume?: () => Promise<void>;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /** Only resume this run; another run parked on the topic is left alone. */
   operationId?: string;
   outputs: Array<FunctionCallOutputItem & { images?: ToolResultImage[] }>;
@@ -73,12 +73,12 @@ interface ResumeParams {
   workspaceId?: string;
 }
 
-/** Function tools the API caller supplied and runs itself (`lobe-client-fn____<name>`). */
-const CALLER_TOOL_IDENTIFIER = 'lobe-client-fn';
+/** Function tools the API caller supplied and runs itself (`northcx-client-fn____<name>`). */
+const CALLER_TOOL_IDENTIFIER = 'northcx-client-fn';
 const isCallerTool = (tool: ChatToolPayload) => tool.identifier === CALLER_TOOL_IDENTIFIER;
 
 /** Hand a claimed park back, so whatever delivers the remaining results can resume it. */
-const releaseClaim = (db: LobeChatDatabase, userId: string, operationId: string) =>
+const releaseClaim = (db: NorthCXDatabase, userId: string, operationId: string) =>
   db
     .update(agentOperations)
     .set({ status: 'waiting_for_async_tool' })
@@ -129,7 +129,7 @@ export interface ParkedCallerRun {
 
 interface ResolveParkedParams {
   agentRuntimeService: AgentRuntimeService;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   topicId: string;
   userId: string;
   workspaceId?: string;
@@ -177,7 +177,7 @@ export const assertCanResumeParkedRun = ({
   userId,
   workspaceId,
 }: {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   run: ParkedCallerRun;
   userId: string;
   workspaceId?: string;

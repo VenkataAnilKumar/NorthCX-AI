@@ -134,13 +134,13 @@ const loggingFetch: typeof fetch = async (input, init) => {
   return response;
 };
 
-/** `sk-lh-` + 16 lowercase alphanumerics — the format the auth middleware checks. */
+/** `sk-ncx-` + 16 lowercase alphanumerics — the format the auth middleware checks. */
 const KEYS = {
-  chatOnly: 'sk-lh-e1mcpchatonly001',
-  full: 'sk-lh-e1mcpfullaccess1',
-  noModel: 'sk-lh-e1mcpnomodelinv1',
-  stranger: 'sk-lh-e1mcpstranger001',
-  workspace: 'sk-lh-e1mcpworkspace01',
+  chatOnly: 'sk-ncx-e1mcpchatonly001',
+  full: 'sk-ncx-e1mcpfullaccess1',
+  noModel: 'sk-ncx-e1mcpnomodelinv1',
+  stranger: 'sk-ncx-e1mcpstranger001',
+  workspace: 'sk-ncx-e1mcpworkspace01',
 } as const;
 
 const ALL_TOOLS = [
@@ -295,7 +295,7 @@ describe('/api/v1/mcp transport and auth', () => {
   });
 
   it('refuses an unknown API key', async () => {
-    await expect(connect('sk-lh-e1mcpunknownkey1')).rejects.toThrow();
+    await expect(connect('sk-ncx-e1mcpunknownkey1')).rejects.toThrow();
   });
 
   it('answers GET with 405: the endpoint is stateless', async () => {
@@ -309,7 +309,7 @@ describe('/api/v1/mcp transport and auth', () => {
 
   it('initializes and lists every tool for a full-access key', async () => {
     const client = await connect(KEYS.full);
-    expect(client.getServerVersion()).toMatchObject({ name: 'lobehub' });
+    expect(client.getServerVersion()).toMatchObject({ name: 'northcx' });
     expect(client.getInstructions()).toContain('run_agent');
     expect(client.getServerCapabilities()).toMatchObject({ prompts: {}, resources: {}, tools: {} });
     expect(client.getNegotiatedProtocolVersion()).toMatch(/^\d{4}-\d{2}-\d{2}$/);
@@ -340,9 +340,9 @@ describe('/api/v1/mcp transport and auth', () => {
 
     const { resourceTemplates } = await client.listResourceTemplates();
     expect(resourceTemplates.map((template) => template.uriTemplate)).toEqual([
-      'lobehub://topics/{topicId}',
+      'northcx://topics/{topicId}',
     ]);
-    await expect(client.readResource({ uri: 'lobehub://agents' })).rejects.toThrow();
+    await expect(client.readResource({ uri: 'northcx://agents' })).rejects.toThrow();
   });
 
   it('needs model:invoke on top of run:write to run an agent', async () => {
@@ -636,21 +636,21 @@ describe('/api/v1/mcp resources and prompts', () => {
     const uris = resources.map((resource) => resource.uri);
     expect(uris).toEqual(
       expect.arrayContaining([
-        'lobehub://agents',
-        `lobehub://agents/${agentId}`,
-        `lobehub://topics/${topicId}`,
+        'northcx://agents',
+        `northcx://agents/${agentId}`,
+        `northcx://topics/${topicId}`,
       ]),
     );
-    expect(uris).not.toContain(`lobehub://topics/${strangerTopicId}`);
+    expect(uris).not.toContain(`northcx://topics/${strangerTopicId}`);
 
-    const agentsResource = await client.readResource({ uri: 'lobehub://agents' });
+    const agentsResource = await client.readResource({ uri: 'northcx://agents' });
     expect(JSON.parse((agentsResource.contents[0] as any).text).agents[0].id).toBe(agentId);
 
-    const topic = await client.readResource({ uri: `lobehub://topics/${topicId}` });
+    const topic = await client.readResource({ uri: `northcx://topics/${topicId}` });
     expect(JSON.parse((topic.contents[0] as any).text).messages).toHaveLength(2);
 
     await expect(
-      client.readResource({ uri: `lobehub://topics/${strangerTopicId}` }),
+      client.readResource({ uri: `northcx://topics/${strangerTopicId}` }),
     ).rejects.toThrow();
   });
 

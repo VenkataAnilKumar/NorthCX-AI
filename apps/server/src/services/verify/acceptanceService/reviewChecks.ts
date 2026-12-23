@@ -16,7 +16,7 @@ import { computeFalseFlags } from '../feedbackService';
 import { type AcceptanceCheckRow, buildAcceptanceCheckUnion } from './checkUnion';
 import type { AcceptanceServiceDeps } from './deps';
 
-const log = debug('lobe-server:verify-acceptance');
+const log = debug('northcx-server:verify-acceptance');
 
 const CHECK_DECISION_WRITE_CONCURRENCY = 10;
 

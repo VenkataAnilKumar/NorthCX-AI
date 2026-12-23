@@ -26,7 +26,7 @@ describe('OpenCodeRuntime', () => {
       ],
       endpoint: 'https://example.test',
       env: {
-        LOBEHUB_OPENCODE_API_KEY: 'stale-token',
+        NORTHCX_OPENCODE_API_KEY: 'stale-token',
         OPENCODE_CONFIG_CONTENT: '{"model":"other/model"}',
         KEEP: 'yes',
       },
@@ -43,26 +43,26 @@ describe('OpenCodeRuntime', () => {
     expect(plan.args).toEqual([
       '--standalone',
       '--model',
-      'lobehub-server-default/lobehub/vendor/model',
+      'northcx-server-default/northcx/vendor/model',
       '--title',
       'Keep title',
     ]);
-    expect(plan.operationTokenEnvKey).toBe('LOBEHUB_OPENCODE_API_KEY');
-    expect(plan.env.LOBEHUB_OPENCODE_API_KEY).toBeUndefined();
+    expect(plan.operationTokenEnvKey).toBe('NORTHCX_OPENCODE_API_KEY');
+    expect(plan.env.NORTHCX_OPENCODE_API_KEY).toBeUndefined();
     expect(plan.env.KEEP).toBe('yes');
     expect(plan.env.OPENCODE_DISABLE_PROJECT_CONFIG).toBe('true');
     const config = JSON.parse(plan.env.OPENCODE_CONFIG_CONTENT);
-    expect(config.model).toBe('lobehub-server-default/lobehub/vendor/model');
+    expect(config.model).toBe('northcx-server-default/northcx/vendor/model');
     expect(config.small_model).toBe(config.model);
-    expect(config.enabled_providers).toEqual(['lobehub-server-default']);
-    expect(config.provider['lobehub-server-default']).toMatchObject({
+    expect(config.enabled_providers).toEqual(['northcx-server-default']);
+    expect(config.provider['northcx-server-default']).toMatchObject({
       npm: '@ai-sdk/openai',
       options: {
-        apiKey: '{env:LOBEHUB_OPENCODE_API_KEY}',
+        apiKey: '{env:NORTHCX_OPENCODE_API_KEY}',
         baseURL: 'https://example.test/api/v1/openai/v1',
       },
       models: {
-        'lobehub/vendor/model': {
+        'northcx/vendor/model': {
           limit: { context: 200_000, output: 16_000 },
           modalities: { input: ['text', 'image'], output: ['text'] },
           reasoning: true,
@@ -80,7 +80,7 @@ describe('OpenCodeRuntime', () => {
       profileDir: '/managed/opencode',
     });
     const config = JSON.parse(plan.env.OPENCODE_CONFIG_CONTENT);
-    expect(config.provider['lobehub-server-default'].models['lobehub/model']).toMatchObject({
+    expect(config.provider['northcx-server-default'].models['northcx/model']).toMatchObject({
       limit: { context: 128_000, output: 16_384 },
       modalities: { input: ['text'], output: ['text'] },
       reasoning: false,

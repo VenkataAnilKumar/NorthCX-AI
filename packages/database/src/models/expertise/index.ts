@@ -12,7 +12,7 @@ import {
   topics,
 } from '../../schemas';
 import type { ExpertiseHitUserDecision } from '../../schemas/expertise';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import { domainScopeWhere, type ExpertiseArgs, type ExpertiseContext } from './context';
 import * as domains from './domains';
@@ -38,12 +38,12 @@ const notMaterialRun = () =>
   sql`coalesce(${expertiseRuns.reflectionKey}, '') not like 'material:%'`;
 
 export class ExpertiseModel {
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private userId: string;
   private workspaceId?: string;
   private ctx: ExpertiseContext;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

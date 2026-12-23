@@ -147,14 +147,14 @@ export const styles = stylex.create({
   bodyCompact: {
     marginInlineStart: 0,
     paddingBlockStart: '6px',
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     lineHeight: 1.6,
   },
   card: {
     marginInline: '-12px',
     paddingBlockStart: '20px',
     paddingBlockEnd: '12px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderRadius: cssVar.borderRadiusLG,
     transition: {
       'default': `background-color 600ms ${cssVar.motionEaseOut}`,
@@ -194,7 +194,7 @@ export const styles = stylex.create({
     paddingBlockEnd: 0,
     paddingInline: 0,
   },
-  commentEditor: { minWidth: 0, paddingInline: densityTokens['--lobe-density-card-padding'] },
+  commentEditor: { minWidth: 0, paddingInline: densityTokens['--northcx-density-card-padding'] },
   commentEditorFlush: { paddingInline: 0 },
   composer: {
     minWidth: 0,
@@ -234,7 +234,7 @@ export const styles = stylex.create({
     cursor: 'default',
     position: 'absolute',
     paddingBlock: '10px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: cssVar.colorBorderSecondary,
@@ -280,14 +280,14 @@ export const styles = stylex.create({
   meta: { color: cssVar.colorTextTertiary },
   replyBody: { marginInlineStart: '36px' },
   replyCard: {
-    paddingBlockStart: densityTokens['--lobe-density-content-gap'],
+    paddingBlockStart: densityTokens['--northcx-density-content-gap'],
     paddingBlockEnd: '8px',
   },
   replyCardActions: { marginInlineStart: '36px' },
   replyList: {
     marginInlineStart: '40px',
     paddingBlock: '4px',
-    paddingInlineStart: densityTokens['--lobe-density-card-padding'],
+    paddingInlineStart: densityTokens['--northcx-density-card-padding'],
   },
   /** Replies in a panel card list flat under the root, separated by rhythm alone. */
   replyListCompact: {

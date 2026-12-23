@@ -4,7 +4,7 @@ import { stableJsonDigest } from '@northcx/utils';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 import type { ChatStreamPayload } from '../../types';
-import { LobeAnthropicAI } from './index';
+import { NorthCXAnthropicAI } from './index';
 
 // Pricing lookup loads the model list; inside the Cloud superproject that resolves to a
 // module needing Redis, so stub it the way the OpenAI anchoring tests do.
@@ -52,7 +52,7 @@ const delta: ToolActivationContext = {
   additions: [{ afterToolCallId: 'act1', instructions: 'docs', names: ['readDocument'] }],
 };
 function capture(baseURL?: string) {
-  const runtime = new LobeAnthropicAI({ apiKey: 'test', baseURL });
+  const runtime = new NorthCXAnthropicAI({ apiKey: 'test', baseURL });
   const create = vi
     .spyOn(runtime['client'].messages, 'create')
     .mockImplementation(() => Promise.resolve(new ReadableStream()) as never);
@@ -129,7 +129,7 @@ it('falls back with original system and callable schemas when the result is miss
 });
 
 it('uses the mapped model to exclude Sonnet 5 even on the official endpoint', async () => {
-  const runtime = new LobeAnthropicAI({
+  const runtime = new NorthCXAnthropicAI({
     apiKey: 'test',
     modelIdMapping: { 'claude-sonnet-5-5': 'claude-sonnet-5' },
   });
@@ -143,7 +143,7 @@ it('uses the mapped model to exclude Sonnet 5 even on the official endpoint', as
 });
 
 it('keeps parallel results together and preserves beta headers on an opted-in route', async () => {
-  const runtime = new LobeAnthropicAI({
+  const runtime = new NorthCXAnthropicAI({
     apiKey: 'test',
     baseURL: 'https://proxy.example',
     defaultHeaders: { 'Anthropic-Beta': 'route-beta,inline-tools-2026-09-15' },

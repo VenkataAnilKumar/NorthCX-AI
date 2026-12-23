@@ -12,13 +12,13 @@ import {
 
 import type { CompletionLifecycleDeps } from './types';
 
-const log = debug('lobe-server:completion-lifecycle');
+const log = debug('northcx-server:completion-lifecycle');
 
 /**
  * Register the operation's Works: entity files edited this round
  * (pptx/xlsx/docx/pdf, …) as `file` Works — one version per operation,
  * exported from the sandbox — plus github issue/PR Works recovered from
- * hetero / device shell records (codex / claude-code / lobe-local-system
+ * hetero / device shell records (codex / claude-code / northcx-local-system
  * `gh` runs), which never pass the skill-tool registration hook.
  *
  * Idempotent per state object: only when EVERY candidate registered (the

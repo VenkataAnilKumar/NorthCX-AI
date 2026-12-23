@@ -8,10 +8,10 @@ import { TaskTopicModel } from '../../../models/taskTopic';
 import { WorkModel } from '../../../models/work';
 import { acceptances, documents, topics, users, works, workspaces } from '../../../schemas';
 import { taskTopics } from '../../../schemas/task';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { TaskSubtreeRepository } from '../index';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'task-subtree-repo-user';
 const userId2 = 'task-subtree-repo-user-2';
@@ -250,7 +250,7 @@ describe('TaskSubtreeRepository', () => {
       const work = await new WorkModel(serverDB, userId, wsId).registerTask({
         changeType: 'created',
         taskId: root.id,
-        toolIdentifier: 'lobe-task',
+        toolIdentifier: 'northcx-task',
         toolName: 'createTask',
       });
       expect(work?.userId).toBe(userId);

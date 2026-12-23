@@ -15,7 +15,7 @@ import FunctionCallingModelSelect from './FunctionCallingModelSelect';
 
 const styles = stylex.create({
   title: {
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     fontWeight: 500,
     color: cssVar.colorText,
   },

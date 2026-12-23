@@ -4,7 +4,7 @@ import debug from 'debug';
 import type { DeviceModel } from '@/database/models/device';
 import { upsertWorkingDir } from '@/server/routers/lambda/deviceWorkingDirs';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 interface RunDevice {
   deviceId: string;

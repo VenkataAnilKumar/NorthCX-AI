@@ -176,7 +176,7 @@ describe('Messenger UserAgentConnection', () => {
     expect(screen.getByTestId('scope-select')).toHaveAttribute('data-value-class', 'scopeValue');
   });
 
-  it('defaults an agent-less personal connection to LobeAI', () => {
+  it('defaults an agent-less personal connection to NorthCXAI', () => {
     render(
       <UserAgentConnection
         link={{

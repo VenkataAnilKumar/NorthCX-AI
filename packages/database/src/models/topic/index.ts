@@ -1,5 +1,5 @@
 import type { FtsSearchCandidateSource } from '../../repositories/ftsSearch';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import type { TopicModelContext } from './context';
 import { createTopicModelContext } from './context';
 import * as create from './create';
@@ -93,7 +93,7 @@ export class TopicModel {
   private ctx: TopicModelContext;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     ftsSearchCandidateSource?: FtsSearchCandidateSource,

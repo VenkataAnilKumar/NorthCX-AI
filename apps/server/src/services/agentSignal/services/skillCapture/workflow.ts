@@ -23,7 +23,7 @@ export const SKILL_CAPTURE_MAX_CANDIDATE_TOPICS = 60;
  * Tools that run in the background of every conversation and say nothing about the workflow
  * the user is doing (self-iteration recorders). Matched by identifier prefix.
  */
-const IGNORED_TOOL_PREFIXES = ['agent-signal', 'lobe-self-feedback-intent'];
+const IGNORED_TOOL_PREFIXES = ['agent-signal', 'northcx-self-feedback-intent'];
 
 export const isWorkflowTool = (identifier: string | null | undefined) =>
   Boolean(identifier) && !IGNORED_TOOL_PREFIXES.some((prefix) => identifier!.startsWith(prefix));

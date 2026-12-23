@@ -2,13 +2,13 @@
 import { ModelProvider } from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { LobeStepfunAI, params } from './index';
+import { NorthCXStepfunAI, params } from './index';
 
-describe('LobeStepfunAI - custom features', () => {
-  let instance: InstanceType<typeof LobeStepfunAI>;
+describe('NorthCXStepfunAI - custom features', () => {
+  let instance: InstanceType<typeof NorthCXStepfunAI>;
 
   beforeEach(() => {
-    instance = new LobeStepfunAI({ apiKey: 'test_api_key' });
+    instance = new NorthCXStepfunAI({ apiKey: 'test_api_key' });
     vi.spyOn(instance['client'].chat.completions, 'create').mockResolvedValue(
       new ReadableStream() as any,
     );

@@ -61,7 +61,7 @@ import { applyTaskLabelDelta, resolveLabelIdsOrThrow } from './labelIds';
 import { settleAll } from './settleAll';
 import { skipTaskRun } from './skipTaskRun';
 
-const log = debug('lobe-task:executor');
+const log = debug('northcx-task:executor');
 
 // In-app (SPA) deep-link base for tasks: a relative path so it resolves against
 // the current origin and stays durable. Workspace-scoped tasks live under

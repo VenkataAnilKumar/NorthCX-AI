@@ -17,7 +17,7 @@ const DEFAULT_TEAMS = 20;
 const DEFAULT_PROJECTS = 20;
 const DEFAULT_ISSUES = 40;
 const MAX_PAGE_SIZE = 50;
-const log = debug('lobe-server:connector-data:linear');
+const log = debug('northcx-server:connector-data:linear');
 
 /** Read-only GraphQL documents sent through the Market OAuth proxy (`https://api.linear.app`). */
 export const LINEAR_QUERIES = {
@@ -118,7 +118,7 @@ const parseCycle = (value: unknown): LinearCycle | undefined => {
 };
 
 /**
- * Creates a bounded, read-only Linear client over the LobeHub Market OAuth proxy.
+ * Creates a bounded, read-only Linear client over the NorthCX Market OAuth proxy.
  *
  * Use when:
  * - Onboarding analysis should read the Linear workspace an admin connected through Market

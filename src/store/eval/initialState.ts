@@ -9,7 +9,10 @@ import {
   experimentInitialState,
   type ExperimentSliceState,
 } from './slices/experiment/initialState';
-import { lobeBenchInitialState, type LobeBenchSliceState } from './slices/lobeBench/initialState';
+import {
+  northcxBenchInitialState,
+  type NorthCXBenchSliceState,
+} from './slices/northcxBench/initialState';
 import { runInitialState, type RunSliceState } from './slices/run/initialState';
 import { testCaseInitialState, type TestCaseSliceState } from './slices/testCase/initialState';
 
@@ -20,7 +23,7 @@ export interface EvalStoreState
     ConversationSliceState,
     DatasetSliceState,
     ExperimentSliceState,
-    LobeBenchSliceState,
+    NorthCXBenchSliceState,
     RunSliceState,
     TestCaseSliceState {}
 
@@ -30,7 +33,7 @@ export const initialState: EvalStoreState = {
   ...conversationInitialState,
   ...datasetInitialState,
   ...experimentInitialState,
-  ...lobeBenchInitialState,
+  ...northcxBenchInitialState,
   ...runInitialState,
   ...testCaseInitialState,
 };

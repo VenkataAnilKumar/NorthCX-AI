@@ -1,5 +1,5 @@
 import { agents, chatGroups, chatGroupsAgents, messages, threads, topics } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 
 /**
@@ -7,11 +7,11 @@ import { buildWorkspaceWhere } from '../../utils/workspace';
  * copy / transfer modules so they apply the same ownership predicates.
  */
 export class AgentGroupScope {
-  readonly db: LobeChatDatabase;
+  readonly db: NorthCXDatabase;
   readonly userId: string;
   readonly workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.userId = userId;
     this.db = db;
     this.workspaceId = workspaceId;

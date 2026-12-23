@@ -70,7 +70,7 @@ describe('buildTaskListPrompt', () => {
     expect(result).not.toContain('ago');
   });
 
-  it('includes default Lobe AI assignee hint when provided', () => {
+  it('includes default NorthCX AI assignee hint when provided', () => {
     const result = buildTaskListPrompt(
       {
         defaultAssigneeAgentId: 'agt_inbox',

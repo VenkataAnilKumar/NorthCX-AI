@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { messagePlugins, messages } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -48,7 +48,7 @@ vi.mock('@/database/models/message', async (importOriginal) => {
   return { ...actual, MessageModel: TrackedMessageModel };
 });
 
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
@@ -79,7 +79,7 @@ const TOOL_COUNT = 12;
 const MAX_PLUGIN_LOOKUPS_IN_FLIGHT = 5;
 
 describe('aiAgentRouter — tool plugin lookups for a large Stop batch', () => {
-  let serverDB: LobeChatDatabase;
+  let serverDB: NorthCXDatabase;
   let userId: string;
 
   beforeEach(async () => {
@@ -111,7 +111,7 @@ describe('aiAgentRouter — tool plugin lookups for a large Stop batch', () => {
         apiName: 'editFile',
         arguments: '{}',
         id,
-        identifier: 'lobe-local-system',
+        identifier: 'northcx-local-system',
         intervention: { batchId, operationId, status: 'pending' as const },
         toolCallId: `call-stop-${index}`,
         type: 'default',

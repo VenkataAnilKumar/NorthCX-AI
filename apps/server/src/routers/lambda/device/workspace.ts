@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { isManagedCloudDevice, workingDirConfigSchema } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
@@ -348,7 +348,7 @@ export const workspaceRouter = router({
       }
       if (isManagedCloudDevice(row)) {
         await ctx.serverDB.transaction(async (tx) => {
-          const db = tx as LobeChatDatabase;
+          const db = tx as NorthCXDatabase;
           const updated = await new DeviceModel(
             db,
             ctx.userId,

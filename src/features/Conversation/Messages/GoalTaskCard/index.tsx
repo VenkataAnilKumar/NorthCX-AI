@@ -28,7 +28,7 @@ const styles = stylex.create({
   card: {
     cursor: 'pointer',
     width: '100%',
-    paddingBlock: densityTokens['--lobe-density-content-gap'],
+    paddingBlock: densityTokens['--northcx-density-content-gap'],
     paddingInline: '14px',
     borderWidth: '1px',
     borderStyle: 'solid',
@@ -44,7 +44,7 @@ const styles = stylex.create({
     color: cssVar.colorTextTertiary,
     whiteSpace: 'nowrap',
   },
-  title: { minWidth: '0', fontSize: densityTokens['--lobe-density-font-size'], fontWeight: 500 },
+  title: { minWidth: '0', fontSize: densityTokens['--northcx-density-font-size'], fontWeight: 500 },
 });
 
 const GoalCard = memo<{ goal: OperationGoal }>(({ goal }) => {

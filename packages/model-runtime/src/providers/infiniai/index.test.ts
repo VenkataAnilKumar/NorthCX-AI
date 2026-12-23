@@ -3,10 +3,10 @@ import { ModelProvider } from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { testProvider } from '../../providerTestUtils';
-import { LobeInfiniAI } from './index';
+import { NorthCXInfiniAI } from './index';
 
 testProvider({
-  Runtime: LobeInfiniAI,
+  Runtime: NorthCXInfiniAI,
   provider: ModelProvider.InfiniAI,
   defaultBaseURL: 'https://cloud.infini-ai.com/maas/v1',
   chatDebugEnv: 'DEBUG_INFINIAI_CHAT_COMPLETION',
@@ -19,11 +19,11 @@ testProvider({
   },
 });
 
-describe('LobeInfiniAI - custom features', () => {
-  let instance: InstanceType<typeof LobeInfiniAI>;
+describe('NorthCXInfiniAI - custom features', () => {
+  let instance: InstanceType<typeof NorthCXInfiniAI>;
 
   beforeEach(() => {
-    instance = new LobeInfiniAI({ apiKey: 'test_api_key' });
+    instance = new NorthCXInfiniAI({ apiKey: 'test_api_key' });
     vi.spyOn(instance['client'].chat.completions, 'create').mockResolvedValue(
       new ReadableStream() as any,
     );

@@ -2,7 +2,7 @@ import {
   type AiModelChatConfig,
   type AiProviderModelListItem,
   type EnabledAiModel,
-  type LobeDefaultAiModelListItem,
+  type NorthCXDefaultAiModelListItem,
 } from 'model-bank';
 
 import { createReplicaState, type ReplicaState } from '@/libs/replica';
@@ -19,7 +19,7 @@ export interface AIModelsState {
   /** Replica bookkeeping of `aiModelListMap`. */
   aiModelListReplica: ReplicaState<AiProviderModelListItem[]>;
   aiModelLoadingIds: string[];
-  builtinAiModelList: LobeDefaultAiModelListItem[];
+  builtinAiModelList: NorthCXDefaultAiModelListItem[];
   /**
    * The user's per-model-instance reasoning defaults, keyed by
    * `${providerId}/${modelId}` (personal scope, cross-workspace).

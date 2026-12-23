@@ -11,7 +11,7 @@ import { assertCanUseAgentRunConversation } from './guards';
 import { aiAgentWriteProcedure } from './procedures';
 import { createUiMessageFileUrlResolver } from './utils';
 
-const log = debug('lobe-server:ai-agent-router');
+const log = debug('northcx-server:ai-agent-router');
 
 /**
  * Schema for createClientTaskThread - create Thread for client-side task execution

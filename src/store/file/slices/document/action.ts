@@ -10,7 +10,7 @@ import isEqual from 'fast-deep-equal';
 import { createReplicaSlice, recordLens } from '@/libs/replica';
 import { documentService } from '@/services/document';
 import { type StoreSetter } from '@/store/types';
-import { type LobeDocument } from '@/types/document';
+import { type NorthCXDocument } from '@/types/document';
 import { DocumentSourceType } from '@/types/document';
 import { type ResourceItem } from '@/types/resource';
 import { setNamespace } from '@/utils/storeDebug';
@@ -33,7 +33,7 @@ type Setter = StoreSetter<FileStore>;
  * server answered "not found".
  */
 export interface UseFetchDocumentDetailResult {
-  data: LobeDocument | null | undefined;
+  data: NorthCXDocument | null | undefined;
   error: unknown;
   /** SWR's `isLoading` semantics: no value yet and no error. */
   isLoading: boolean;
@@ -44,17 +44,17 @@ export interface UseFetchDocumentDetailResult {
 
 /**
  * Shape the resource explorer merges onto its list rows. Kept separate from
- * `LobeDocument`: a list row also needs the library it belongs to, which the
+ * `NorthCXDocument`: a list row also needs the library it belongs to, which the
  * document row itself does not carry.
  */
 interface ResourceDocumentSnapshot {
   content?: string | null;
   createdAt?: Date | string;
-  editorData?: LobeDocument['editorData'] | string;
+  editorData?: NorthCXDocument['editorData'] | string;
   fileType?: string;
   id: string;
   knowledgeBaseId?: string;
-  metadata?: LobeDocument['metadata'] | null;
+  metadata?: NorthCXDocument['metadata'] | null;
   parentId?: string | null;
   slug?: string | null;
   source?: string | null;
@@ -82,7 +82,7 @@ export class DocumentActionImpl {
       fetcher: async (id) => {
         const row = await documentService.getDocumentById(id);
 
-        return { document: row ? this.#toLobeDocument(row) : null };
+        return { document: row ? this.#toNorthCXDocument(row) : null };
       },
       get,
       set,
@@ -106,7 +106,7 @@ export class DocumentActionImpl {
    * Normalize a server row into the store's document shape. Kept in one place so
    * the sync path and the create/duplicate paths produce the same entry.
    */
-  #toLobeDocument = (row: DocumentItem): LobeDocument => ({
+  #toNorthCXDocument = (row: DocumentItem): NorthCXDocument => ({
     content: row.content || null,
     createdAt: row.createdAt ? new Date(row.createdAt) : new Date(),
     editorData:
@@ -148,7 +148,7 @@ export class DocumentActionImpl {
   };
 
   #parseEditorData = (
-    editorData: LobeDocument['editorData'] | string | undefined,
+    editorData: NorthCXDocument['editorData'] | string | undefined,
     fallback: ResourceItem['editorData'],
   ): ResourceItem['editorData'] => {
     if (editorData === undefined) return fallback;
@@ -163,10 +163,10 @@ export class DocumentActionImpl {
    * value built before the request) does it fall back to the local clock.
    */
   #createUpdatedDocument = (
-    existingDocument: LobeDocument,
-    updates: Partial<LobeDocument>,
+    existingDocument: NorthCXDocument,
+    updates: Partial<NorthCXDocument>,
     updatedAt?: Date | string,
-  ): LobeDocument => {
+  ): NorthCXDocument => {
     const mergedMetadata =
       updates.metadata !== undefined
         ? { ...existingDocument.metadata, ...updates.metadata }
@@ -328,7 +328,7 @@ export class DocumentActionImpl {
     // Hold the row in the replica so the page can be opened (and re-opened from
     // a reload) without another round trip; the explorer list is fed from the
     // resource slice.
-    this.#documents.replace(newPage.id, { document: this.#toLobeDocument(newPage) });
+    this.#documents.replace(newPage.id, { document: this.#toNorthCXDocument(newPage) });
     this.#syncResourceItem(
       this.#createResourceItem(this.#toResourceSnapshot(newPage, knowledgeBaseId)),
     );
@@ -360,7 +360,7 @@ export class DocumentActionImpl {
       title: name,
     });
 
-    this.#documents.replace(folder.id, { document: this.#toLobeDocument(folder) });
+    this.#documents.replace(folder.id, { document: this.#toNorthCXDocument(folder) });
     this.#syncResourceItem(
       this.#createResourceItem(this.#toResourceSnapshot(folder, knowledgeBaseId)),
     );
@@ -395,7 +395,7 @@ export class DocumentActionImpl {
 
     // Make the copy openable immediately: the replica entry is what
     // `getDocumentById` resolves, so the editor does not wait on a refetch.
-    this.#documents.replace(newPage.id, { document: this.#toLobeDocument(newPage) });
+    this.#documents.replace(newPage.id, { document: this.#toNorthCXDocument(newPage) });
 
     return newPage;
   };
@@ -404,7 +404,7 @@ export class DocumentActionImpl {
    * Keep the client's document row in step with the server, without a list
    * refetch: the replica entry is the single cache the resource manager reads.
    */
-  updateDocument = async (id: string, updates: Partial<LobeDocument>): Promise<void> => {
+  updateDocument = async (id: string, updates: Partial<NorthCXDocument>): Promise<void> => {
     const result = await documentService.updateDocument({
       content: updates.content ?? undefined,
       editorData: updates.editorData
@@ -463,7 +463,7 @@ export class DocumentActionImpl {
    */
   updateDocumentOptimistically = async (
     documentId: string,
-    updates: Partial<LobeDocument>,
+    updates: Partial<NorthCXDocument>,
   ): Promise<void> => {
     const existingDocument = this.#get().documentMap[documentId]?.document;
 
@@ -548,7 +548,7 @@ export class DocumentActionImpl {
     try {
       const row = await documentService.getDocumentById(documentId);
       this.#documents.replace(documentId, {
-        document: row ? this.#toLobeDocument(row) : null,
+        document: row ? this.#toNorthCXDocument(row) : null,
       });
     } catch (error) {
       console.error('[FileStore] Failed to prefetch document:', error);

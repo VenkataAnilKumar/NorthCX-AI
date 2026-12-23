@@ -37,7 +37,7 @@ describe('scoreTool', () => {
     tool(
       'searchKnowledgeBase',
       'Search documents in a knowledge base',
-      'lobe-kb',
+      'northcx-kb',
       'Knowledge Base',
     ),
   ];
@@ -56,7 +56,7 @@ describe('scoreTool', () => {
   });
 
   it('matches a query written without spaces as a substring', () => {
-    const zh = [tool('send', '在频道里发送消息', 'lobe-message', '消息')];
+    const zh = [tool('send', '在频道里发送消息', 'northcx-message', '消息')];
     expect(rank('发送消息', zh)).toEqual(['send']);
   });
 

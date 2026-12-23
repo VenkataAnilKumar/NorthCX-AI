@@ -87,7 +87,7 @@ const styles = createStaticStyles(({ css }) => ({
   /* Keyboard focus marks the row with the hover fill instead of an outline ring,
      so arrow-key navigation reads like moving the hover. Only inactive rows get
      focusFill: the active row keeps its own fill. A mouse click shows nothing.
-     Rows also carry `data-lobe-focus-ring="self-off"`: lobe-ui draws a global
+     Rows also carry `data-lobe-focus-ring="self-off"`: @lobehub/ui draws a global
      focus ring overlay on any :focus-visible element, which `outline: none`
      does not reach. */
   focusVisible: css`

@@ -1,9 +1,9 @@
 import type { ModelPerformance, ModelUsage, TracePayload } from '@northcx/types';
 import type { ClientOptions } from 'openai';
 
-import type { LobeBedrockAIParams } from '../providers/bedrock';
-import type { LobeCloudflareParams } from '../providers/cloudflare';
-import { LobeOpenAI } from '../providers/openai';
+import type { NorthCXBedrockAIParams } from '../providers/bedrock';
+import type { NorthCXCloudflareParams } from '../providers/cloudflare';
+import { NorthCXOpenAI } from '../providers/openai';
 import { providerRuntimeMap } from '../runtimeMap';
 import type {
   ASROptions,
@@ -52,10 +52,10 @@ import { AgentRuntimeError } from '../utils/createError';
 import { getModelType } from '../utils/getModelPricing';
 import { createTimingHelpers, getDurationMs } from '../utils/timing';
 import { createVideoWithCompletionMode } from '../utils/videoCompletionMode';
-import type { LobeRuntimeAI } from './BaseAI';
+import type { NorthCXRuntimeAI } from './BaseAI';
 import { emulateDecision } from './decision/emulate';
 
-const { logger: timing } = createTimingHelpers('lobe-server:chat:lobehub:timing');
+const { logger: timing } = createTimingHelpers('northcx-server:chat:northcx:timing');
 
 /** Keeps one provider body out of the tracing row's way while staying diagnosable. */
 const MAX_TRACED_ERROR_DETAIL = 4000;
@@ -86,12 +86,12 @@ export const describeGenerateObjectError = (error: {
   }
 };
 
-const getLobeHubTimingMetadata = (options?: {
+const getNorthCXTimingMetadata = (options?: {
   metadata?: Record<string, unknown>;
 }): Record<string, unknown> | undefined =>
-  options?.metadata?.provider === 'lobehub' ? options.metadata : undefined;
+  options?.metadata?.provider === 'northcx' ? options.metadata : undefined;
 
-const getRuntimeProviderId = (runtime: LobeRuntimeAI) =>
+const getRuntimeProviderId = (runtime: NorthCXRuntimeAI) =>
   'id' in runtime && typeof runtime.id === 'string' ? runtime.id : 'unknown';
 
 const buildGenerateObjectSpeed = (startedAt: number, usage: ModelUsage): ModelPerformance => {
@@ -275,9 +275,9 @@ export interface ModelRuntimeHooks {
 
 export class ModelRuntime {
   private _hooks?: ModelRuntimeHooks;
-  private _runtime: LobeRuntimeAI;
+  private _runtime: NorthCXRuntimeAI;
 
-  constructor(runtime: LobeRuntimeAI, hooks?: ModelRuntimeHooks) {
+  constructor(runtime: NorthCXRuntimeAI, hooks?: ModelRuntimeHooks) {
     this._runtime = runtime;
     this._hooks = hooks;
   }
@@ -312,7 +312,7 @@ export class ModelRuntime {
    * ```
    */
   async chat(payload: ChatStreamPayload, options?: ChatMethodOptions) {
-    const metadata = getLobeHubTimingMetadata(options);
+    const metadata = getNorthCXTimingMetadata(options);
     const startedAt = Date.now();
     if (metadata) {
       timing(
@@ -418,7 +418,7 @@ export class ModelRuntime {
     options?: ChatMethodOptions,
   ): Promise<ChatMethodOptions | undefined> {
     const hookOptions = this._hooks?.beforeChat && !options ? {} : options;
-    const metadata = getLobeHubTimingMetadata(options);
+    const metadata = getNorthCXTimingMetadata(options);
     const beforeChatStartedAt = Date.now();
     if (metadata) {
       timing(
@@ -789,7 +789,7 @@ export class ModelRuntime {
   /**
    * Answer typed questions about one state. A model-bank `type: 'decision'` model on a provider
    * with native `decide` answers natively; any other model is emulated through `generateObject`.
-   * `response.providerMetadata.lobehub.decisionMode` says which path served the call.
+   * `response.providerMetadata.northcx.decisionMode` says which path served the call.
    */
   async decide<Q extends DecisionQuestions>(
     payload: DecisionPayload<Q>,
@@ -845,8 +845,8 @@ export class ModelRuntime {
         ...raw,
         providerMetadata: {
           ...raw.providerMetadata,
-          lobehub: {
-            ...raw.providerMetadata?.lobehub,
+          northcx: {
+            ...raw.providerMetadata?.northcx,
             decisionMode: isDecisionModel ? 'native' : 'emulated',
           },
         },
@@ -907,8 +907,8 @@ export class ModelRuntime {
     provider: string,
     params: Partial<
       ClientOptions &
-        LobeBedrockAIParams &
-        LobeCloudflareParams & {
+        NorthCXBedrockAIParams &
+        NorthCXCloudflareParams & {
           apiKey?: string;
           baseURL?: string;
           userId?: string;
@@ -928,11 +928,11 @@ export class ModelRuntime {
   static createProviderRuntime(
     provider: string,
     params: Parameters<typeof ModelRuntime.initializeWithProvider>[1],
-  ): LobeRuntimeAI {
+  ): NorthCXRuntimeAI {
     // runtime map does not include every provider id (e.g. vertex), so index loosely
-    const runtimeMap: Partial<Record<string, new (params: any) => LobeRuntimeAI>> =
+    const runtimeMap: Partial<Record<string, new (params: any) => NorthCXRuntimeAI>> =
       providerRuntimeMap;
-    const providerAI = runtimeMap[provider] ?? LobeOpenAI;
+    const providerAI = runtimeMap[provider] ?? NorthCXOpenAI;
 
     return new providerAI(params);
   }

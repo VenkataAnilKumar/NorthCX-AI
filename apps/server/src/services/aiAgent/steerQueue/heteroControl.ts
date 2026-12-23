@@ -17,7 +17,7 @@ export type {
   HeteroControlState,
 } from '@/server/services/redis/heteroControl';
 
-const log = debug('lobe-server:steer-queue:hetero-control');
+const log = debug('northcx-server:steer-queue:hetero-control');
 
 /**
  * How long a control message waits for the run's poller by default. A live

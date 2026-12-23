@@ -118,7 +118,7 @@ export const skillRouter = router({
     .query(async ({ input, ctx }) => {
       log('getSkillList input: %O', input);
 
-      // Market requires a caller identity for the skill list. With no LobeHub
+      // Market requires a caller identity for the skill list. With no NorthCX
       // session and no Market token we would send an anonymous request, and
       // Market's 401 must stay a 500 in mapMarketError (it usually means our
       // server credentials are broken). The caller is simply not signed in, so

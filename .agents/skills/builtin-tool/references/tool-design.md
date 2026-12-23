@@ -15,7 +15,7 @@ For where files live and how registries work, see [architecture.md](architecture
 | npm name                | `@northcx/builtin-tool-<kebab>`                                | `@northcx/builtin-tool-task`                                 |
 | Tool `identifier`       | `builtin-<kebab-domain>` — **persisted in message history**    | `builtin-skills`, `builtin-goal`, `builtin-dashboard`        |
 | Identifier const        | `<Name>Identifier` exported from `manifest.ts` (or `types.ts`) | `export const SkillsIdentifier = 'builtin-skills'`           |
-| Legacy identifier const | `Legacy<Name>Identifier` — only after a rename                 | `export const LegacySkillsIdentifier = 'lobe-skills'`        |
+| Legacy identifier const | `Legacy<Name>Identifier` — only after a rename                 | `export const LegacySkillsIdentifier = 'northcx-skills'`     |
 | API name const          | `<Name>ApiName` — `as const` object, **camelCase verbs**       | `createTask`, `listTasks`, `runTask`                         |
 | Executor class          | `<Name>Executor extends BaseExecutor<typeof <Name>ApiName>`    | `TaskExecutor`                                               |
 | Executor singleton      | `<name>Executor` (camelCase)                                   | `export const taskExecutor = new TaskExecutor()`             |
@@ -24,9 +24,9 @@ For where files live and how registries work, see [architecture.md](architecture
 
 ### Identifier rules
 
-- **New tools use the `builtin-` prefix** (`builtin-<domain>`). Many older tools still carry `lobe-<domain>` (`lobe-task`, `lobe-calculator`, …); they are migrated to `builtin-<domain>` over time, one rename at a time. Do not add new `lobe-` identifiers.
+- **New tools use the `builtin-` prefix** (`builtin-<domain>`). Many older tools still carry `northcx-<domain>` (`northcx-task`, `northcx-calculator`, …); they are migrated to `builtin-<domain>` over time, one rename at a time. Do not add new `northcx-` identifiers.
 - Pick a **domain noun**, not a verb (`builtin-task`, not `builtin-task-manager`).
-- The identifier is **persisted in message history** (tool calls, pending approvals) and in saved configs (`agents.plugins`, eval cases). Get it right the first time; a rename never migrates stored data. It keeps the old id working instead — follow the skills tool (`lobe-skills` → `builtin-skills`, `packages/builtin-tool-skills/src/types.ts`) as the example:
+- The identifier is **persisted in message history** (tool calls, pending approvals) and in saved configs (`agents.plugins`, eval cases). Get it right the first time; a rename never migrates stored data. It keeps the old id working instead — follow the skills tool (`northcx-skills` → `builtin-skills`, `packages/builtin-tool-skills/src/types.ts`) as the example:
   - Export `Legacy<Name>Identifier` beside `<Name>Identifier`, plus an `is<Name>Identifier(id)` helper that accepts both.
   - Register the tool's renders / inspectors / interventions (`packages/builtin-tools/src/register.ts`), client executor (`src/store/tool/slices/builtin/executors/index.ts`), server runtime (`apps/server/src/services/toolExecution/serverRuntimes/index.ts`, plus `__tests__/legacyIdentifiers.test.ts`) and any feature gate (`featureGates.ts`) under both ids.
   - Add the pair to `RENAMED_BUILTIN_TOOL_IDENTIFIERS` in `packages/types/src/agent/pluginConfig.ts`: saved agent plugin entries then read as the new id (`parsePluginEntry`), the next write stores it, the share gate checks a legacy call under the new id's rules, and history tool calls are sent to the model under the new name (`MessagesEngine`).
@@ -47,7 +47,7 @@ For where files live and how registries work, see [architecture.md](architecture
 Define `<Name>ApiName` as `as const` so it doubles as a runtime enum (used by `BaseExecutor`) and a literal type. Then declare `Params` and `State` per API.
 
 ```ts
-export const TaskIdentifier = 'lobe-task';
+export const TaskIdentifier = 'northcx-task';
 
 export const TaskApiName = {
   createTask: 'createTask',
@@ -146,7 +146,7 @@ export const TaskManifest: BuiltinToolManifest = {
 
 - **Every API in `<Name>ApiName` has exactly one entry in `api[]`.** Easy to drift after a refactor.
 - **`description` on each API is the model's only docs.** Make it long enough for the LLM to pick the right tool. Mention edge cases ("If you provide any filter, omitted filters are not applied implicitly"), defaults, and the relationship to sibling APIs ("To START a task, use runTask — updateTaskStatus only flips a flag").
-- **`parameters` is JSON Schema** (`LobeChatPluginApi`). Use `enum`, `required`, `items`, `oneOf`, `additionalProperties: false` etc. — these survive into the LLM's tool spec.
+- **`parameters` is JSON Schema** (`NorthCXPluginApi`). Use `enum`, `required`, `items`, `oneOf`, `additionalProperties: false` etc. — these survive into the LLM's tool spec.
 - **Use `additionalProperties: false`** on parameter objects so the model can't sneak unknown fields past validation.
 - **Number parameters with semantic values** (`priority: 0=none, 1=urgent, …`) should describe the mapping in the description. Don't rely on `enum` alone for numbers — the model often fills the wrong one.
 - **`enum` arrays for known string sets** (statuses, categories, engines). Spread from a constants module (`enum: [...TASK_STATUSES]`) so the manifest stays in sync.
@@ -314,7 +314,7 @@ import { getTaskStoreState } from '@/store/task';
 import { TaskIdentifier } from '../../manifest';
 import { TaskApiName, type CreateTaskParams } from '../../types';
 
-const log = debug('lobe-task:executor');
+const log = debug('northcx-task:executor');
 
 class TaskExecutor extends BaseExecutor<typeof TaskApiName> {
   readonly identifier = TaskIdentifier;
@@ -364,7 +364,7 @@ export const taskExecutor = new TaskExecutor();
 2. **`identifier` and `apiEnum` are `readonly` instance fields**, not getters — `BaseExecutor.hasApi/getApiNames` reads them synchronously at registration time.
 3. **Default missing params from `ctx`**, but never silently override explicit values. Use `params.foo ?? ctx?.foo`, not `ctx?.foo ?? params.foo`.
 4. **One funnel for all returns.** Either always return through `toResult(runtime.x())` (when delegating) or through `errorResult(…)` for the catch arm. Never inline `{ success: false, content: '' }` — `content: ''` collapses the Debug pane to blank.
-5. **`debug('lobe-<name>:executor')`.** Match the namespace to the tool's domain (`lobe-` is the app-wide debug prefix, independent of the identifier prefix).
+5. **`debug('northcx-<name>:executor')`.** Match the namespace to the tool's domain (`northcx-` is the app-wide debug prefix, independent of the identifier prefix).
 6. **Singleton export.** `export const <name>Executor = new <Name>Executor()` — the registry imports the instance, not the class.
 
 ### When the executor delegates to ExecutionRuntime

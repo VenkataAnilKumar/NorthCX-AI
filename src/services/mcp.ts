@@ -307,7 +307,7 @@ class MCPService {
     // Standalone desktop stdio connectors use local IPC; configured device
     // gateways keep the existing server route for conversation calls, except
     // for marketplace and protocol-link stdio installs, which ran here as plugins.
-    // Only connectors with a real MCP endpoint are routed here — Lobehub/Composio
+    // Only connectors with a real MCP endpoint are routed here — NorthCX/Composio
     // skills synced into the connector store have no mcpServerUrl and keep their
     // original executor path. The route follows the row the server resolves for
     // this conversation: a private stdio row the conversation may not use must
@@ -545,7 +545,7 @@ class MCPService {
         const type = getMCPConnectionErrorType({ data });
         if (!type) throw error;
         // Keep expected upstream connection errors visible in tool cards. An
-        // unrelated connector or LobeHub authentication failure still throws.
+        // unrelated connector or NorthCX authentication failure still throws.
         const message = error instanceof Error ? error.message : String(error);
         return {
           content: message,

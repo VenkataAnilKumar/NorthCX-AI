@@ -12,11 +12,11 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { DocumentModel } from '../document';
 import { UserSkillModel } from '../userSkill';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'user-skill-model-test-user';
 const otherUserId = 'user-skill-model-test-other';

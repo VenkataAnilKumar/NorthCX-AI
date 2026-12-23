@@ -2,7 +2,7 @@ import { type DocumentAccessScope, stripAgentShareDocumentProvenance } from '@no
 import { and, eq, exists } from 'drizzle-orm';
 
 import { agentDocuments, documents } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { documentMatchesAccessScope } from '../../../utils/documentVisibility';
 import { buildWorkspaceWhere } from '../../../utils/workspace';
 
@@ -11,7 +11,7 @@ import { buildWorkspaceWhere } from '../../../utils/workspace';
  * argument instead of `this` so the helper modules never import the class.
  */
 export interface AgentDocumentContext {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   documentAccessScope: DocumentAccessScope;
   userId: string;
   workspaceId?: string;

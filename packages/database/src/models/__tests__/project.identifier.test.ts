@@ -4,11 +4,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getTestDB } from '../../core/getTestDB';
 import { ProjectRepository } from '../../repositories/project';
 import { agents, environments, projectEnvironments, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { ProjectModel } from '../project';
 import { isProjectIdentifierConflict, ProjectIdentifierTakenError } from '../projectIdentifier';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'project-identifier-user';
 const otherUserId = 'project-identifier-other-user';
 
@@ -30,12 +30,12 @@ describe('ProjectModel identifier allocation', () => {
   });
 
   it('normalizes identifiers and enforces uniqueness within their ownership scope', async () => {
-    const first = await repo.create({ identifier: ' lobe ', name: 'First' });
-    expect(first.identifier).toBe('LOBE');
+    const first = await repo.create({ identifier: ' northcx ', name: 'First' });
+    expect(first.identifier).toBe('NORTHCX');
 
-    await expect(repo.create({ identifier: 'LOBE', name: 'Duplicate' })).rejects.toThrow();
-    await expect(otherRepo.create({ identifier: 'LOBE', name: 'Other user' })).resolves.toEqual(
-      expect.objectContaining({ identifier: 'LOBE' }),
+    await expect(repo.create({ identifier: 'NORTHCX', name: 'Duplicate' })).rejects.toThrow();
+    await expect(otherRepo.create({ identifier: 'NORTHCX', name: 'Other user' })).resolves.toEqual(
+      expect.objectContaining({ identifier: 'NORTHCX' }),
     );
 
     await serverDB.insert(workspaces).values({
@@ -53,14 +53,14 @@ describe('ProjectModel identifier allocation', () => {
   });
 
   it('reports a taken identifier as a field error and leaves no orphan coordinator', async () => {
-    await repo.create({ identifier: 'LOBE', name: 'First' });
+    await repo.create({ identifier: 'NORTHCX', name: 'First' });
 
-    expect(await model.isIdentifierTaken('lobe')).toBe(true);
+    expect(await model.isIdentifierTaken('northcx')).toBe(true);
     expect(await model.isIdentifierTaken('MOBILE')).toBe(false);
 
     const agentsBefore = await serverDB.select().from(agents).where(eq(agents.userId, userId));
 
-    await expect(repo.create({ identifier: 'LOBE', name: 'Second' })).rejects.toThrow(
+    await expect(repo.create({ identifier: 'NORTHCX', name: 'Second' })).rejects.toThrow(
       ProjectIdentifierTakenError,
     );
     // The check runs before the coordinator is inserted, so a collision must not

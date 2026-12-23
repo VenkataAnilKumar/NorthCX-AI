@@ -25,7 +25,7 @@ import {
   messagesFiles,
   topics,
 } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { NorthCXDatabase, Transaction } from '../../type';
 import { notShareVisitorTopic } from '../../utils/shareVisitor';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../../utils/workspace';
 import { recomputeTopicUsage } from '../topicUsage';
@@ -636,7 +636,7 @@ export class MessageWriteMutations extends MessageScope {
     const nothingNewer =
       guardedStale.length > 0 ? sql`NOT (${sql.join(guardedStale, sql` AND `)})` : undefined;
 
-    const run = (db: Pick<LobeChatDatabase, 'update'>) =>
+    const run = (db: Pick<NorthCXDatabase, 'update'>) =>
       db
         .update(messages)
         .set(set)

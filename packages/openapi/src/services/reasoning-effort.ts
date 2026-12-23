@@ -1,13 +1,13 @@
 import type { ReasoningEffortLevel } from 'model-bank/aiModel';
 
 import { AiModelModel } from '@/database/models/aiModel';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { resolveModelExtendParamsForUser } from '@/server/modules/AgentRuntime/adapters/serverCallLlmContextHints';
 
 import { ApiException } from '../common/errors';
 
 export interface ReasoningEffortScope {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   userId: string;
   workspaceId?: string;
 }

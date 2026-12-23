@@ -1,5 +1,5 @@
 import { type ModelUsage } from '@northcx/types';
-import { type LobeDefaultAiModelListItem } from 'model-bank';
+import { type NorthCXDefaultAiModelListItem } from 'model-bank';
 
 import { getAudioInputUnitRate, getAudioOutputUnitRate } from '@/utils/pricing';
 
@@ -12,7 +12,7 @@ const calcCost = (token: number, pricing?: number) => {
   return (token * pricing) / 1_000_000;
 };
 
-export const getDetailsToken = (usage: ModelUsage, modelCard?: LobeDefaultAiModelListItem) => {
+export const getDetailsToken = (usage: ModelUsage, modelCard?: NorthCXDefaultAiModelListItem) => {
   const inputTextTokens = usage.inputTextTokens || (usage as any).inputTokens || 0;
   const totalInputTokens = usage.totalInputTokens || (usage as any).inputTokens || 0;
 

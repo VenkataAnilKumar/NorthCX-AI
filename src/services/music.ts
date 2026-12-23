@@ -3,7 +3,7 @@ import debug from 'debug';
 import { lambdaClient } from '@/libs/trpc/client';
 import { type CreateMusicServicePayload } from '@/server/routers/lambda/music';
 
-const log = debug('lobe-music:service');
+const log = debug('northcx-music:service');
 
 export class AiMusicService {
   async createMusic(payload: CreateMusicServicePayload) {

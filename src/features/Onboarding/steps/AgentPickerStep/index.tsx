@@ -19,7 +19,7 @@ import { userProfileSelectors } from '@/store/user/selectors';
 import type { AgentTemplate, MarketplaceCategory } from '@/types/agentTemplate';
 import { resolvePostOnboardingTargetUrl } from '@/utils/onboardingRedirect';
 
-import LobeMessage from '../../components/LobeMessage';
+import NorthCXMessage from '../../components/NorthCXMessage';
 import { interestsToCategoryHints } from '../../interestCategoryMap';
 import AgentCard from './AgentCard';
 import CategoryFilter, { type ActiveCategory } from './CategoryFilter';
@@ -146,7 +146,7 @@ const AgentPickerStep = memo<AgentPickerStepProps>(({ onBack }) => {
 
   return (
     <Flexbox gap={16}>
-      <LobeMessage
+      <NorthCXMessage
         sentences={[t('agentPicker.title'), t('agentPicker.title2'), t('agentPicker.title3')]}
       />
       <Text fontSize={14} type={'secondary'}>

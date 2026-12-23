@@ -21,7 +21,7 @@ import debug from 'debug';
 
 import { GoalGraphModel } from '@/database/models/goalGraph';
 import { GoalRepository } from '@/database/repositories/goal';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { BatchPlanSkillService } from './batchPlanSkill';
 import type { GoalBriefService } from './goalBriefs';
@@ -37,7 +37,7 @@ import {
 } from './rolloutBatch';
 import { describeGateChecks, type RolloutGateResult, withGateVerdict } from './rolloutGate';
 
-const log = debug('lobe-server:goal-rollout');
+const log = debug('northcx-server:goal-rollout');
 
 /** Ends a person reached, or the coordinator's verdict of success: nothing reopens these but `resume`. */
 const GOAL_ENDED_STATUSES = new Set<string>(['achieved', 'canceled']);
@@ -73,7 +73,7 @@ const planVersionOf = (state: GoalRolloutState) =>
  */
 export class GoalReleaseReview {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId: string | undefined,
     private readonly host: ReleaseReviewHost,

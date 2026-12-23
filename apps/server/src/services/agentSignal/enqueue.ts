@@ -20,7 +20,7 @@ import {
 } from './featureGate';
 import { isAgentSignalScenarioEnabled } from './scenarios/meta';
 
-const log = debug('lobe-server:agent-signal:service');
+const log = debug('northcx-server:agent-signal:service');
 
 /** One AgentSignal async handoff result. */
 export interface QueuedAgentSignalEmissionResult {

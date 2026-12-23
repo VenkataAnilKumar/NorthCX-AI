@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { randomUUID } from 'node:crypto';
 
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { acceptances, workspaceMembers, workspaces } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { eq } from 'drizzle-orm';
@@ -12,7 +12,7 @@ import { AcceptanceCommentModel } from '@/database/models/acceptanceComment';
 import { acceptanceCommentRouter } from '../acceptanceComment';
 import { cleanupTestUser, createTestUser } from './integration/setup';
 
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(() => testDB),
 }));
@@ -23,7 +23,7 @@ vi.mock('@/database/core/db-adaptor', () => ({
  * server-owned state the reject path reads.
  */
 describe('acceptanceCommentRouter access requests', () => {
-  let serverDB: LobeChatDatabase;
+  let serverDB: NorthCXDatabase;
   let ownerId: string;
   let visitorId: string;
   let publicAcceptanceId: string;
@@ -199,7 +199,7 @@ describe('acceptanceCommentRouter access requests', () => {
  * answered by somebody else — never by the one who asked.
  */
 describe('acceptanceCommentRouter access requests inside a workspace', () => {
-  let serverDB: LobeChatDatabase;
+  let serverDB: NorthCXDatabase;
   let ownerId: string;
   let memberId: string;
   let otherMemberId: string;

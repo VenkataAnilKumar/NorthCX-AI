@@ -106,7 +106,7 @@ const createHeteroQuestionMessage = (parentId: string) =>
     plugin: {
       apiName: 'askUserQuestion',
       arguments: '{}',
-      identifier: 'lobe-claude-code',
+      identifier: 'northcx-claude-code',
       type: 'default',
     },
     role: 'tool',
@@ -1122,7 +1122,7 @@ describe('ConversationControl actions', () => {
           plugin: {
             apiName: 'editFile',
             arguments: '{"path":"/tmp/a"}',
-            identifier: 'lobe-local-system',
+            identifier: 'northcx-local-system',
             type: 'default',
           },
           pluginIntervention: {
@@ -1702,7 +1702,7 @@ describe('ConversationControl actions', () => {
 
         await act(async () => {
           await result.current.approveToolCalling('tool-msg-share', '', context, {
-            rememberToolKey: 'lobe-cloud-sandbox/runCommand',
+            rememberToolKey: 'northcx-cloud-sandbox/runCommand',
           });
         });
 
@@ -1712,7 +1712,7 @@ describe('ConversationControl actions', () => {
           topicId,
           expect.objectContaining({ action: { scope: 'once', type: 'approve_tool' } }),
         );
-        expect(addToolToAllowList).toHaveBeenCalledWith('lobe-cloud-sandbox/runCommand');
+        expect(addToolToAllowList).toHaveBeenCalledWith('northcx-cloud-sandbox/runCommand');
       },
     );
 
@@ -2029,7 +2029,7 @@ describe('ConversationControl actions', () => {
         plugin: {
           apiName: 'askUserQuestion',
           arguments: '{}',
-          identifier: 'lobe-user-interaction',
+          identifier: 'northcx-user-interaction',
           type: 'default',
         },
         role: 'tool',
@@ -2165,7 +2165,7 @@ describe('ConversationControl actions', () => {
         plugin: {
           apiName: 'selectAgentTemplate',
           arguments: '{}',
-          identifier: 'lobe-agent-marketplace',
+          identifier: 'northcx-agent-marketplace',
           type: 'default',
         },
         role: 'tool',
@@ -2246,7 +2246,7 @@ describe('ConversationControl actions', () => {
         plugin: {
           apiName: 'selectAgentTemplate',
           arguments: '{}',
-          identifier: 'lobe-agent-marketplace',
+          identifier: 'northcx-agent-marketplace',
           type: 'default',
         },
         role: 'tool',
@@ -2333,7 +2333,7 @@ describe('ConversationControl actions', () => {
           plugin: {
             apiName: 'askUserQuestion',
             arguments: '{}',
-            identifier: 'lobe-agent',
+            identifier: 'northcx-agent',
             type: 'default',
           },
           role: 'tool',
@@ -2412,7 +2412,7 @@ describe('ConversationControl actions', () => {
           plugin: {
             apiName: 'askUserQuestion',
             arguments: '{}',
-            identifier: 'lobe-agent',
+            identifier: 'northcx-agent',
             type: 'default',
           },
           role: 'tool',
@@ -2468,7 +2468,7 @@ describe('ConversationControl actions', () => {
           plugin: {
             apiName: 'askUserQuestion',
             arguments: '{}',
-            identifier: 'lobe-agent',
+            identifier: 'northcx-agent',
             type: 'default',
           },
           role: 'tool',
@@ -2588,7 +2588,7 @@ describe('ConversationControl actions', () => {
         plugin: {
           apiName: 'askUserQuestion',
           arguments: '{}',
-          identifier: 'lobe-user-interaction',
+          identifier: 'northcx-user-interaction',
           type: 'default',
         },
         role: 'tool',
@@ -2721,7 +2721,7 @@ describe('ConversationControl actions', () => {
         plugin: {
           apiName: 'askUserQuestion',
           arguments: '{}',
-          identifier: 'lobe-user-interaction',
+          identifier: 'northcx-user-interaction',
           type: 'default',
         },
         role: 'tool',
@@ -3929,7 +3929,7 @@ describe('ConversationControl actions', () => {
           plugin: {
             apiName: 'calculate',
             arguments: `{"expression":"${index}"}`,
-            identifier: 'lobe-calculator',
+            identifier: 'northcx-calculator',
             type: 'default',
           },
           role: 'tool',

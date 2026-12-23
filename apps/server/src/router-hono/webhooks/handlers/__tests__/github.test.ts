@@ -46,7 +46,7 @@ beforeEach(async () => {
   await serverDB.insert(users).values({ id: userId });
   await ScmInstallationModel.bind(serverDB, {
     accountExternalId: '1',
-    accountLogin: 'lobehub',
+    accountLogin: 'northcx',
     accountType: 'organization',
     installationId: String(fx.installation.id),
     provider: 'github',
@@ -89,7 +89,7 @@ describe('githubWebhook', () => {
     const row = await ScmChangeRequestModel.findByIdentity(
       serverDB,
       'github',
-      'lobehub/lobehub',
+      'northcx/northcx',
       19_719,
     );
     expect(row?.state).toBe('open');
@@ -104,7 +104,7 @@ describe('githubWebhook', () => {
     expect(again.status).toBe(200);
     expect(await again.json()).toMatchObject({ duplicate: true });
     expect(
-      (await ScmChangeRequestModel.findByIdentity(serverDB, 'github', 'lobehub/lobehub', 19_719))
+      (await ScmChangeRequestModel.findByIdentity(serverDB, 'github', 'northcx/northcx', 19_719))
         ?.state,
     ).toBe('open');
 

@@ -7,7 +7,7 @@ import ws from 'ws';
 import { serverDBEnv } from '@/config/db';
 
 import * as schema from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { observePoolErrors } from './poolErrors';
 import { MAIN_DB_POOL_NAME, registerPoolForMetrics } from './poolMetrics';
 import { PreparedStatementClient } from './preparedStatements';
@@ -54,9 +54,9 @@ type DBInstanceEnv = Parameters<typeof buildPoolOptions>[0] & {
   KEY_VAULTS_SECRET?: string;
 };
 
-export const getDBInstance = (env: DBInstanceEnv = serverDBEnv): LobeChatDatabase => {
+export const getDBInstance = (env: DBInstanceEnv = serverDBEnv): NorthCXDatabase => {
   // In test environment, return a mock instance to avoid initialization errors
-  if (process.env.NODE_ENV === 'test') return {} as LobeChatDatabase;
+  if (process.env.NODE_ENV === 'test') return {} as NorthCXDatabase;
 
   if (!env.KEY_VAULTS_SECRET) {
     throw new Error(
@@ -103,9 +103,9 @@ If you don't have it, please run \`openssl rand -base64 32\` to create one.
 };
 
 // Keep database accessors importable without constructing the legacy serverDB singleton.
-let cachedDB: LobeChatDatabase | null = null;
+let cachedDB: NorthCXDatabase | null = null;
 
-export const getServerDBInstance = (): LobeChatDatabase => {
+export const getServerDBInstance = (): NorthCXDatabase => {
   try {
     return (cachedDB ??= getDBInstance());
   } catch (error) {
@@ -114,4 +114,4 @@ export const getServerDBInstance = (): LobeChatDatabase => {
   }
 };
 
-export const getServerDB = async (): Promise<LobeChatDatabase> => getServerDBInstance();
+export const getServerDB = async (): Promise<NorthCXDatabase> => getServerDBInstance();

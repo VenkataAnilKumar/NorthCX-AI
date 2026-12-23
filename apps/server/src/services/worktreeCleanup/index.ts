@@ -17,13 +17,13 @@ import {
 import debug from 'debug';
 
 import { TopicModel } from '@/database/models/topic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { deviceGateway as defaultGateway } from '@/server/services/deviceGateway';
 import { afterUnscoped } from '@/server/utils/scheduleAfterResponse';
 
 import { attestedOwnerToken } from './receipt';
 
-const log = debug('lobe-server:worktree-cleanup');
+const log = debug('northcx-server:worktree-cleanup');
 
 /**
  * Automatic cleanup of the worktrees the app created for a conversation
@@ -93,7 +93,7 @@ export class WorktreeCleanupService {
   private readonly now: () => Date;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
     deps: WorktreeCleanupDeps = {},
@@ -557,7 +557,7 @@ export class WorktreeCleanupService {
  */
 export const scheduleWorktreeCleanup = (
   params: {
-    db: LobeChatDatabase;
+    db: NorthCXDatabase;
     previousStatus?: Record<string, string | null | undefined>;
     topicIds: string[];
     trigger: 'archived' | 'trashed';
@@ -590,7 +590,7 @@ const RESTORE_BUSY_POLL_MS = 2000;
  * needed doing.
  */
 export const restoreOwnedWorktreeBeforeServerRun = async (params: {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   metadata: ChatTopicMetadata | null | undefined;
   topicId: string;
   userId: string;

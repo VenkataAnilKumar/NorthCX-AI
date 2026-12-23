@@ -12,7 +12,7 @@ import type { RouteRequest } from '@/server/utils/routeRequest';
 import { setRequestIssuer } from './grantIssuer';
 import { legacyOidcIssuerUrl, oidcIssuerOrigin } from './issuer';
 
-const log = debug('lobe-oidc:http-adapter');
+const log = debug('northcx-oidc:http-adapter');
 
 const methodsWithBody = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 
@@ -30,7 +30,7 @@ export const convertHeadersToNodeHeaders = (nextHeaders: Headers): Record<string
 /**
  * oidc-provider runs with `proxy = true` and builds every endpoint URL (device
  * verification, discovery endpoints, ...) from the forwarded host. Behind a
- * rewrite such as lobehub.com → the Vercel deployment, that host is the
+ * rewrite such as example.com → the Vercel deployment, that host is the
  * deployment's own domain, so the CLI was told to open `*.vercel.app`. Pin the
  * host to the issuer's origin (see `oidcIssuerOrigin`), which the issuer is built from.
  */
@@ -56,7 +56,7 @@ const DISCOVERY_PROVIDER_PATH = '/.well-known/openid-configuration';
 
 /**
  * The host a request was addressed to. The forwarded host wins: a proxy in front of the app
- * (the lobehub.com gateway) records the host the client asked for there.
+ * (the example.com gateway) records the host the client asked for there.
  */
 const requestedHost = (headers: Record<string, string>) =>
   (headers['x-forwarded-host'] || headers['host'])?.split(',')[0]?.trim().toLowerCase();

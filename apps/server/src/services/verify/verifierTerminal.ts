@@ -2,13 +2,13 @@ import debug from 'debug';
 
 import { VerifyCheckResultModel } from '@/database/models/verifyCheckResult';
 import { VerifyRunModel } from '@/database/models/verifyRun';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { finalizeVerifyRun } from './settle';
 import { VerifyStatusService } from './statusService';
 import { withErrorType } from './verifierError';
 
-const log = debug('lobe-server:verify-verifier-terminal');
+const log = debug('northcx-server:verify-verifier-terminal');
 
 const TERMINAL_RESULT_STATUSES = new Set(['passed', 'failed', 'errored', 'skipped']);
 
@@ -28,7 +28,7 @@ export interface SettleVerifierCheckFromTerminalParams {
  * still stuck in pending/running once the verifier child op is terminal.
  */
 export const settleVerifierCheckFromTerminal = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   params: SettleVerifierCheckFromTerminalParams,
   workspaceId?: string,

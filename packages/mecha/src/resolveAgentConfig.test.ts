@@ -68,7 +68,7 @@ describe('resolveAgentConfig without a host', () => {
   it('returns no plugins when the caller disables tools', () => {
     const resolved = resolveAgentConfig(
       { agentId: 'agt_1', disableTools: true },
-      snapshot({ agentConfig: { plugins: ['lobe-web-browsing'] } as never }),
+      snapshot({ agentConfig: { plugins: ['northcx-web-browsing'] } as never }),
     );
 
     expect(resolved.plugins).toEqual([]);
@@ -77,17 +77,17 @@ describe('resolveAgentConfig without a host', () => {
   it('carries the agent config plugins through for a regular agent', () => {
     const resolved = resolveAgentConfig(
       { agentId: 'agt_1' },
-      snapshot({ agentConfig: { plugins: ['lobe-web-browsing'] } as never }),
+      snapshot({ agentConfig: { plugins: ['northcx-web-browsing'] } as never }),
     );
 
-    expect(resolved.plugins).toContain('lobe-web-browsing');
+    expect(resolved.plugins).toContain('northcx-web-browsing');
   });
 
   it('treats auto entries as enabled in Custom mode while normalizing legacy enableAgentMode=false to Agent activator mode', () => {
     const plugins = [
-      { identifier: 'lobe-image-generation', mode: 'auto' },
-      { builtinOverride: true, identifier: 'lobe-task', mode: 'auto' },
-      { identifier: 'lobe-video-generation', mode: 'disabled' },
+      { identifier: 'northcx-image-generation', mode: 'auto' },
+      { builtinOverride: true, identifier: 'northcx-task', mode: 'auto' },
+      { identifier: 'northcx-video-generation', mode: 'disabled' },
     ];
 
     expect(
@@ -108,7 +108,7 @@ describe('resolveAgentConfig without a host', () => {
           chatConfig: { toolMode: 'custom' } as never,
         }),
       ).plugins,
-    ).toEqual(['lobe-image-generation', 'lobe-task']);
+    ).toEqual(['northcx-image-generation', 'northcx-task']);
 
     // Agent mode still defers auto and on-demand builtins to the activator.
     expect(
@@ -124,11 +124,11 @@ describe('resolveAgentConfig without a host', () => {
 
   it('prefers the caller plugins over the stored ones', () => {
     const resolved = resolveAgentConfig(
-      { agentId: 'agt_1', plugins: ['lobe-local-system'] },
-      snapshot({ agentConfig: { plugins: ['lobe-web-browsing'] } as never }),
+      { agentId: 'agt_1', plugins: ['northcx-local-system'] },
+      snapshot({ agentConfig: { plugins: ['northcx-web-browsing'] } as never }),
     );
 
-    expect(resolved.plugins).toEqual(['lobe-local-system']);
+    expect(resolved.plugins).toEqual(['northcx-local-system']);
   });
 
   it('leaves enableAgentMode unset when no chatConfig mode is stored', () => {
@@ -331,7 +331,7 @@ describe('resolveAgentConfig without a host', () => {
 });
 
 describe('resolveAgentConfig page agent injection', () => {
-  const pageAgent = 'lobe-page-agent';
+  const pageAgent = 'northcx-page-agent';
 
   it('injects the page agent in page scope', () => {
     const resolved = resolveAgentConfig({ agentId: 'agt_1', scope: 'page' }, snapshot());
@@ -342,11 +342,11 @@ describe('resolveAgentConfig page agent injection', () => {
   it('leaves the page agent out when it cannot run here', () => {
     const resolved = resolveAgentConfig(
       { agentId: 'agt_1', pageAgentUnavailable: true, scope: 'page' },
-      snapshot({ agentConfig: { plugins: [pageAgent, 'lobe-web-browsing'] } as never }),
+      snapshot({ agentConfig: { plugins: [pageAgent, 'northcx-web-browsing'] } as never }),
     );
 
     expect(resolved.plugins).not.toContain(pageAgent);
-    expect(resolved.plugins).toContain('lobe-web-browsing');
+    expect(resolved.plugins).toContain('northcx-web-browsing');
   });
 
   it('drops the page agent outside page scope', () => {

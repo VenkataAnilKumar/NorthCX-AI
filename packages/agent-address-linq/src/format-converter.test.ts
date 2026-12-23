@@ -14,9 +14,9 @@ describe('markdownToPlainText', () => {
   });
 
   it('keeps link targets reachable as text', () => {
-    const plain = markdownToPlainText('See [the docs](https://lobehub.com/docs).');
+    const plain = markdownToPlainText('See [the docs](https://example.com/docs).');
 
-    expect(plain).toContain('https://lobehub.com/docs');
+    expect(plain).toContain('https://example.com/docs');
     expect(plain).not.toContain('](');
   });
 

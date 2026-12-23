@@ -10,7 +10,7 @@ import type {
   ProviderBindingPlan,
 } from '../runtimeTypes';
 
-const HOST_API_KEY_ENV = 'LOBEHUB_PI_API_KEY';
+const HOST_API_KEY_ENV = 'NORTHCX_PI_API_KEY';
 const MODELS_FILE = 'models.json';
 const DEFAULT_CONTEXT_WINDOW = 128_000;
 const DEFAULT_MAX_TOKENS = 16_384;
@@ -99,7 +99,7 @@ export class PiRuntime implements HarnessRuntime {
     if (!apiKey) throw new Error('Pi provider binding requires an API key.');
 
     const model = resolution.apiConfig.model;
-    const providerId = `lobehub-${path.basename(profileDir)}`;
+    const providerId = `northcx-${path.basename(profileDir)}`;
     const modelsConfig = {
       providers: {
         [providerId]: {
@@ -107,7 +107,7 @@ export class PiRuntime implements HarnessRuntime {
           apiKey: `$${HOST_API_KEY_ENV}`,
           baseUrl: resolution.endpoint,
           models: [buildPiModel(model, model, resolution.modelMetadata)],
-          name: 'LobeHub Provider',
+          name: 'NorthCX Provider',
         },
       },
     };
@@ -133,7 +133,7 @@ export class PiRuntime implements HarnessRuntime {
     modelDescriptor,
     profileDir,
   }: PrepareServerDefaultBindingContext): ProviderBindingPlan {
-    const providerId = 'lobehub-server-default';
+    const providerId = 'northcx-server-default';
     const requestModel = formatServerDefaultHeterogeneousModel(model);
     const modelsConfig = {
       providers: {
@@ -142,7 +142,7 @@ export class PiRuntime implements HarnessRuntime {
           apiKey: `$${HOST_API_KEY_ENV}`,
           baseUrl: `${endpoint}/api/v1/openai/v1`,
           models: [buildPiModel(model, requestModel, modelDescriptor)],
-          name: 'LobeHub Server Default',
+          name: 'NorthCX Server Default',
         },
       },
     };

@@ -28,7 +28,7 @@ type FixtureResource = {
   preferredDisplayMode?: UiModes;
   availableDisplayModes?: UiModes[];
   appAvailableDisplayModes?: UiModes[];
-  hostNamespace?: 'openai/ui' | 'lobehub/ui';
+  hostNamespace?: 'openai/ui' | 'northcx/ui';
 };
 
 const resources: FixtureResource[] = [
@@ -53,7 +53,7 @@ const resources: FixtureResource[] = [
     uri: 'ui://mcp-apps/resource-modes-no-tool-preference',
     title: 'Resource preference without tool preference',
     availableDisplayModes: ['inline', 'fullscreen'],
-    hostNamespace: 'lobehub/ui',
+    hostNamespace: 'northcx/ui',
   },
   {
     name: 'resource-fullscreen-preference',
@@ -61,7 +61,7 @@ const resources: FixtureResource[] = [
     title: 'Resource fullscreen preference without tool preference',
     preferredDisplayMode: 'fullscreen',
     availableDisplayModes: ['inline', 'fullscreen'],
-    hostNamespace: 'lobehub/ui',
+    hostNamespace: 'northcx/ui',
   },
   {
     name: 'resource-inline-only-caps',
@@ -70,7 +70,7 @@ const resources: FixtureResource[] = [
     preferredDisplayMode: 'inline',
     availableDisplayModes: ['inline'],
     appAvailableDisplayModes: ['inline', 'fullscreen'],
-    hostNamespace: 'lobehub/ui',
+    hostNamespace: 'northcx/ui',
   },
   {
     name: 'resource-app-inline-only-caps',
@@ -79,7 +79,7 @@ const resources: FixtureResource[] = [
     preferredDisplayMode: 'inline',
     availableDisplayModes: ['inline', 'fullscreen'],
     appAvailableDisplayModes: ['inline'],
-    hostNamespace: 'lobehub/ui',
+    hostNamespace: 'northcx/ui',
   },
   {
     name: 'thread-entrypoint',
@@ -106,12 +106,12 @@ const resources: FixtureResource[] = [
     hostNamespace: 'openai/ui',
   },
   {
-    name: 'conflict-lobehub-winner',
-    uri: 'ui://mcp-apps/conflict-lobehub-winner',
-    title: 'Conflict winner: lobehub/ui',
+    name: 'conflict-northcx-winner',
+    uri: 'ui://mcp-apps/conflict-northcx-winner',
+    title: 'Conflict winner: northcx/ui',
     preferredDisplayMode: 'fullscreen',
     availableDisplayModes: ['inline', 'fullscreen'],
-    hostNamespace: 'lobehub/ui',
+    hostNamespace: 'northcx/ui',
   },
   {
     name: 'app-only-tool',
@@ -285,15 +285,15 @@ const registerFixtureTools = (server: McpServer) => {
   );
   registerTool(
     'fixture_ui_metadata_conflict',
-    'ui://mcp-apps/conflict-lobehub-winner',
-    'Open the fixture with conflicting openai/ui and lobehub/ui metadata.',
+    'ui://mcp-apps/conflict-northcx-winner',
+    'Open the fixture with conflicting openai/ui and northcx/ui metadata.',
     {
-      'ui': { resourceUri: 'ui://mcp-apps/conflict-lobehub-winner' },
+      'ui': { resourceUri: 'ui://mcp-apps/conflict-northcx-winner' },
       'openai/ui': {
         preferredModelDisplayMode: 'inline',
         entrypoints: [{ type: 'thread' }],
       },
-      'lobehub/ui': {
+      'northcx/ui': {
         preferredModelDisplayMode: 'fullscreen',
       },
     },
@@ -432,7 +432,7 @@ export const createMcpAppsFixtureServer = async (port = DEFAULT_PORT) => {
     { server: McpServer; transport: WebStandardStreamableHTTPServerTransport }
   >();
   const createSession = async (enableJsonResponse: boolean) => {
-    const server = new McpServer({ name: 'lobehub-mcp-apps-acceptance-fixture', version: '1.0.0' });
+    const server = new McpServer({ name: 'northcx-mcp-apps-acceptance-fixture', version: '1.0.0' });
     const transport = new WebStandardStreamableHTTPServerTransport({
       enableJsonResponse,
       sessionIdGenerator: () => randomUUID(),

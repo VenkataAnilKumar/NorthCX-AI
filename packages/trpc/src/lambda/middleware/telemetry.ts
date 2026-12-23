@@ -1,4 +1,4 @@
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { type UserGeneralConfig } from '@northcx/types';
 
 import { UserModel } from '@/database/models/user';
@@ -7,7 +7,7 @@ import { appEnv } from '@/envs/app';
 import { trpc } from '../init';
 
 export interface TelemetryContext {
-  serverDB?: LobeChatDatabase;
+  serverDB?: NorthCXDatabase;
   userId?: string | null;
 }
 

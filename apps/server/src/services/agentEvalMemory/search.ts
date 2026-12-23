@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type {
   AgentEvalMemoryItem,
   EvalMemoryReference,
@@ -54,11 +54,11 @@ const LAYERS: Record<SearchLayerKey, LayerSpec> = {
 
 const HEADLINE_FIELDS = ['title', 'summary', 'details'];
 
-const log = debug('lobe-server:agentEvalMemory:search');
+const log = debug('northcx-server:agentEvalMemory:search');
 const pgSearchByDb = new WeakMap<object, Promise<boolean>>();
 
 /** Whether the database can run the BM25 pass; without pg_search a queried lexical pass is skipped. */
-export const hasPgSearch = (db: LobeChatDatabase): Promise<boolean> => {
+export const hasPgSearch = (db: NorthCXDatabase): Promise<boolean> => {
   let known = pgSearchByDb.get(db);
   if (!known) {
     known = db
@@ -280,7 +280,7 @@ export const toSearchItem = (row: AgentEvalMemoryItem, userId: string): Item => 
 };
 
 export interface SearchEvalMemoryOptions {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /** Normalized parameters with the effort's per-layer `topK` already resolved. */
   params: SearchMemoryParams;
   queryEmbeddings: number[][];

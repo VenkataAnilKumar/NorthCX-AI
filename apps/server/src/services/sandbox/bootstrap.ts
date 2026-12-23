@@ -13,7 +13,7 @@ import {
  */
 export const SANDBOX_FILES_MARKER_DIR = posixPath.join(
   posixPath.dirname(SANDBOX_UPLOADED_FILES_DIR),
-  '.lobe-synced-files',
+  '.northcx-synced-files',
 );
 
 /** Timeout (ms) for the bootstrap download command. */

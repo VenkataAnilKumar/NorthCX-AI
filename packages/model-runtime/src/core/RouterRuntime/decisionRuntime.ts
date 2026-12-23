@@ -7,10 +7,10 @@ import type {
   DecisionResponse,
 } from '../../types';
 import { AgentRuntimeError } from '../../utils/createError';
-import type { LobeRuntimeAI } from '../BaseAI';
+import type { NorthCXRuntimeAI } from '../BaseAI';
 
 export const runDecision = async <Q extends DecisionQuestions>(
-  runtime: LobeRuntimeAI,
+  runtime: NorthCXRuntimeAI,
   payload: DecisionPayload<Q>,
   options: DecisionOptions | undefined,
   provider: string,

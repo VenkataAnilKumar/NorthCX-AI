@@ -30,7 +30,7 @@ interface ItemProps {
 }
 
 /**
- * Agent-scoped Composio connector card — mirrors SkillStore's LobeHub Item but
+ * Agent-scoped Composio connector card — mirrors SkillStore's NorthCX Item but
  * its connected state + connect/disconnect are bound to the agent, not the user.
  */
 const Item = memo<ItemProps>(({ agentId, appSlug, description, icon, identifier, label }) => {
@@ -56,7 +56,7 @@ const Item = memo<ItemProps>(({ agentId, appSlug, description, icon, identifier,
       cancelText: t('cancel', { ns: 'common' }),
       content: t('settingAgent.tools.connection.removeConfirm.desc'),
       okButtonProps: { danger: true },
-      okText: t('tools.lobehubSkill.disconnect'),
+      okText: t('tools.northcxSkill.disconnect'),
       onOk: handleDisconnect,
     });
   };
@@ -79,7 +79,7 @@ const Item = memo<ItemProps>(({ agentId, appSlug, description, icon, identifier,
               disabled: !canEdit,
               icon: <Icon icon={Unplug} />,
               key: 'disconnect',
-              label: t('tools.lobehubSkill.disconnect'),
+              label: t('tools.northcxSkill.disconnect'),
               onClick: confirmDisconnect,
             },
           ]}
@@ -92,7 +92,7 @@ const Item = memo<ItemProps>(({ agentId, appSlug, description, icon, identifier,
       <ActionIcon
         disabled={!canCreate || !canEdit}
         icon={Plus}
-        title={t('tools.lobehubSkill.connect')}
+        title={t('tools.northcxSkill.connect')}
         onClick={() => {
           if (!canCreate || !canEdit) return;
           handleConnect();

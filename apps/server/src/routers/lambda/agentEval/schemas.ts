@@ -47,7 +47,7 @@ export const evalCaseAgentConfigSchema = z
 export const evalConnectorBindingSchema = z
   .object({
     connectorId: z.uuid(),
-    transport: z.enum(['mcp', 'lobe-bench']).optional(),
+    transport: z.enum(['mcp', 'northcx-bench']).optional(),
   })
   .strict();
 

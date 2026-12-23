@@ -5,7 +5,7 @@ import { getPendingTopicRepos, setPendingTopicRepos } from '@/store/chat/pending
 
 import { useTopicRepoSelection } from './useTopicRepoSelection';
 
-const REPO = 'https://github.com/lobehub/lobehub';
+const REPO = 'https://github.com/northcx/northcx';
 
 const state = vi.hoisted(() => ({
   activeTopicId: undefined as string | undefined,

@@ -92,7 +92,7 @@ export const createHarness = (initialSession?: OnboardingUnderstandingSession) =
   }));
   providers.set('github', {
     collect: githubCollect,
-    connectionSource: 'lobehub',
+    connectionSource: 'northcx',
     id: 'github',
   });
   providers.set('gmail', {
@@ -229,7 +229,7 @@ export const createHarness = (initialSession?: OnboardingUnderstandingSession) =
   const writerAgent = vi.fn(async () => ({
     id: 'agent-1',
     model: 'gpt-5.4-mini',
-    provider: 'lobehub',
+    provider: 'northcx',
   }));
   const generateObject = vi.fn(
     async (

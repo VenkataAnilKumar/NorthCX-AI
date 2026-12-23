@@ -66,7 +66,7 @@ export const registerRichListDocument = (
  * headless document editor. Register it after ListPlugin and MarkdownPlugin.
  */
 export class RichListDocumentPlugin {
-  static pluginName = 'LobeRichListDocumentPlugin';
+  static pluginName = 'NorthCXRichListDocumentPlugin';
 
   private cleanup?: () => void;
   private kernel: ServiceKernel;

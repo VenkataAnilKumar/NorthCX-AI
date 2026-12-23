@@ -30,7 +30,7 @@ const resolveTitle = (params: RouteMetaParams) => {
 describe('AgentDynamicMeta', () => {
   beforeEach(() => {
     useAgentStore.setState({
-      agentMap: { agt_inbox: { title: 'Lobe AI', workspaceId: null } },
+      agentMap: { agt_inbox: { title: 'NorthCX AI', workspaceId: null } },
     } as never);
   });
 
@@ -46,12 +46,12 @@ describe('AgentDynamicMeta', () => {
 
     const title = resolveTitle({ aid: 'agt_inbox', topicId: 'tpc_1' });
 
-    expect(title()).toBe('Fix login · Lobe AI');
+    expect(title()).toBe('Fix login · NorthCX AI');
   });
 
   // The desktop tab cache keeps any non-empty title it is handed, so publishing the bare
   // agent name while the topic row is momentarily missing (list bucket replaced on
-  // revalidation or a cache-scope switch) overwrote the tab's topic title with "Lobe AI".
+  // revalidation or a cache-scope switch) overwrote the tab's topic title with "NorthCX AI".
   it('publishes no title while the route topic row is not loaded', () => {
     useChatStore.setState({
       topicDataMap: { agent_agt_inbox: bucket(topic('tpc_1', 'Fix login')) },
@@ -72,7 +72,7 @@ describe('AgentDynamicMeta', () => {
 
     const title = resolveTitle({ aid: 'agt_inbox', topicId: 'tpc_1' });
 
-    expect(title()).toBe('Fix login · Lobe AI');
+    expect(title()).toBe('Fix login · NorthCX AI');
   });
 
   it('finds an archived topic in the detail cache', () => {
@@ -80,7 +80,7 @@ describe('AgentDynamicMeta', () => {
 
     const title = resolveTitle({ aid: 'agt_inbox', topicId: 'tpc_1' });
 
-    expect(title()).toBe('Archived · Lobe AI');
+    expect(title()).toBe('Archived · NorthCX AI');
   });
 
   it('falls back to the agent name for a loaded but untitled topic', () => {
@@ -88,13 +88,13 @@ describe('AgentDynamicMeta', () => {
 
     const title = resolveTitle({ aid: 'agt_inbox', topicId: 'tpc_1' });
 
-    expect(title()).toBe('Lobe AI');
+    expect(title()).toBe('NorthCX AI');
   });
 
   it('titles a route without a topic with the agent name', () => {
     const title = resolveTitle({ aid: 'agt_inbox' });
 
-    expect(title()).toBe('Lobe AI');
+    expect(title()).toBe('NorthCX AI');
   });
 });
 

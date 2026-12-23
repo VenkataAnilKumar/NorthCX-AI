@@ -37,7 +37,7 @@ import {
   AgentQuotaWindowModel,
 } from '@/database/models/agentQuota';
 import { DeviceModel } from '@/database/models/device';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import {
   type QuotaAccountCredentialRef,
   QuotaBindingRole,
@@ -48,7 +48,7 @@ import {
 import { claudeModelPrice, codexModelPrice } from './pricing';
 import { resolveDeviceRowId } from './resolveDeviceRowId';
 
-const log = debug('lobe-server:agent-quota');
+const log = debug('northcx-server:agent-quota');
 
 const readQuotaWindowMetadata = (raw: Record<string, unknown> | null) => ({
   ...(typeof raw?.windowMinutes === 'number' &&
@@ -163,14 +163,14 @@ export class AgentQuotaService {
   private devices: DeviceModel;
   private logins: AgentProviderAccountLoginModel;
   private workspaceId?: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private userId: string;
   private snapshots: AgentQuotaSnapshotModel;
   private ledger: AgentQuotaUsageLedgerModel;
   private windows: AgentQuotaWindowModel;
   private calibrations: AgentQuotaCalibrationModel;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.accounts = new AgentProviderAccountModel(db, userId, workspaceId);
@@ -642,7 +642,7 @@ export class AgentQuotaService {
   ): Promise<void> => {
     try {
       await this.db.transaction(async (tx) => {
-        const scoped = new AgentQuotaService(tx as LobeChatDatabase, this.userId, this.workspaceId);
+        const scoped = new AgentQuotaService(tx as NorthCXDatabase, this.userId, this.workspaceId);
         await scoped.retireAgentPin(agentId);
 
         if (accountId) await scoped.deviceBindings.set(agentId, deviceId, accountId);

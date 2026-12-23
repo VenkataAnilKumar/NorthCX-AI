@@ -11,7 +11,7 @@ import { RouteLoading } from '@/components/Skeleton/RouteSegment';
 import {
   experimentContextSuffix,
   parseExperimentId,
-} from '@/features/LobeBench/experimentNavigation';
+} from '@/features/NorthCXBench/experimentNavigation';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { runSelectors, useEvalStore } from '@/store/eval';
 
@@ -29,7 +29,7 @@ const CaseDetail = memo(() => {
   }>();
   const { t } = useTranslation('eval');
   const navigate = useWorkspaceAwareNavigate();
-  // Opened from a Lobe Bench experiment: "back" returns there and prev/next keep the context.
+  // Opened from a NorthCX Bench experiment: "back" returns there and prev/next keep the context.
   const [searchParams] = useSearchParams();
   const experimentId = parseExperimentId(searchParams.get('experiment'));
   const suffix = experimentContextSuffix(experimentId);
@@ -118,7 +118,7 @@ const CaseDetail = memo(() => {
             evalResult={displayEvalResult}
             runName={
               experimentId
-                ? t('lobeBench.attempt.backToExperiment')
+                ? t('northcxBench.attempt.backToExperiment')
                 : runDetail?.name || runId!.slice(0, 8)
             }
             onNext={nextCaseId ? () => navigate(`${basePath}/${nextCaseId}${suffix}`) : undefined}
@@ -126,7 +126,7 @@ const CaseDetail = memo(() => {
             onBack={() =>
               navigate(
                 experimentId
-                  ? `/eval/lobe-bench/experiments/${experimentId}`
+                  ? `/eval/northcx-bench/experiments/${experimentId}`
                   : `/eval/bench/${benchmarkId}/runs/${runId}`,
               )
             }

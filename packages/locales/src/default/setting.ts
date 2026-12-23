@@ -16,7 +16,7 @@ export default {
   'connectorMarket.refresh': 'Refresh',
   'connectorMarket.search.placeholder': 'Search connectors',
   'connectorMarket.section.installed': 'Installed',
-  'connectorMarket.section.lobehub': 'NorthCX',
+  'connectorMarket.section.northcx': 'NorthCX',
   'connectorMarket.section.showAll': 'Show all',
   'connectorMarket.section.showLess': 'Show less',
   'connectorMarket.source': 'Source',
@@ -81,7 +81,7 @@ export default {
   'completionSound.desc':
     'Play a chime when a chat finishes while NorthCX is in the foreground. The sound, volume and imports stay on this device and are not synced.',
   'completionSound.sound': 'Sound',
-  'completionSound.builtin.lobehub': 'NorthCX chime',
+  'completionSound.builtin.northcx': 'NorthCX chime',
   'completionSound.builtin.glassBell': 'Glass bell',
   'completionSound.builtin.softTone': 'Soft tone',
   'completionSound.builtin.xylophone': 'Xylophone',
@@ -98,7 +98,7 @@ export default {
   'completionSound.banner.desc':
     'Sound the notification banner carries when a chat finishes while NorthCX is in the background. macOS Focus and per-app notification settings still apply.',
   'completionSound.banner.system': 'System default',
-  'completionSound.banner.lobehub': 'NorthCX chime',
+  'completionSound.banner.northcx': 'NorthCX chime',
   'completionSound.banner.previewTitle': 'Notification preview',
   'completionSound.banner.previewBody': 'This is how a finished chat will sound in the background.',
   'completionSound.banner.systemMuted':
@@ -198,7 +198,7 @@ export default {
   'artworkStudio.remove': 'Remove',
   'artworkStudio.style.anime': 'Anime',
   'artworkStudio.style.lineArt': 'Hand-drawn lines',
-  'artworkStudio.style.lobe': 'NorthCX style',
+  'artworkStudio.style.northcx': 'NorthCX style',
   'artworkStudio.style.painterly': 'Hand-painted',
   'artworkStudio.style.pixel': 'Pixel art',
   'artworkStudio.style.title': 'Style',
@@ -1653,7 +1653,7 @@ export default {
   'settingAgent.tools.type.composio': 'Connected app',
   'settingAgent.tools.type.cli-connector': 'Connected app',
   'settingAgent.tools.type.custom-connector': 'Custom connector',
-  'settingAgent.tools.type.lobehub-skill': 'Connected app',
+  'settingAgent.tools.type.northcx-skill': 'Connected app',
   'settingAgent.tools.type.plugin': 'Connector',
   'settingAgent.tools.type.skill': 'Skill',
   'settingAgent.driver.groupCli': 'Heterogeneous assistant · local CLI',
@@ -2300,7 +2300,7 @@ export default {
   'settingSystemTools.tools.grep.desc': 'GNU grep - standard text search tool',
   'settingSystemTools.tools.kimi.desc': 'Kimi Code - Moonshot AI agentic coding CLI',
   'settingSystemTools.tools.mdfind.desc': 'macOS Spotlight search (fast indexed search)',
-  'settingSystemTools.tools.lobehub.desc': 'NorthCX CLI - manage and connect to NorthCX services',
+  'settingSystemTools.tools.northcx.desc': 'NorthCX CLI - manage and connect to NorthCX services',
   'settingSystemTools.tools.bun.desc': 'Bun - fast JavaScript runtime and package manager',
   'settingSystemTools.tools.bunx.desc': 'bunx - Bun package runner for executing npm packages',
   'settingSystemTools.tools.node.desc': 'Node.js - JavaScript runtime for executing JS/TS',
@@ -2352,7 +2352,7 @@ export default {
   'skillStore.search': 'Search skills by name or keyword, press Enter to search…',
   'skillStore.tabs.community': 'Marketplace',
   'skillStore.tabs.custom': 'Custom',
-  'skillStore.tabs.lobehub': 'NorthCX',
+  'skillStore.tabs.northcx': 'NorthCX',
   'skillStore.tabs.mcp': 'MCP',
   'skillStore.tabs.skills': 'Skills',
   'skillStore.title': 'Skill store',
@@ -2405,10 +2405,10 @@ When I am ___, I need ___
   'storage.actions.transferAgentGroups.desc':
     'Move groups, member assistants, and group conversation data to another workspace or your personal account.',
   'storage.actions.transferAgentGroups.title': 'Move groups',
-  'storage.actions.copyLobeAI.button': 'Copy to…',
-  'storage.actions.copyLobeAI.desc':
+  'storage.actions.copyNorthCXAI.button': 'Copy to…',
+  'storage.actions.copyNorthCXAI.desc':
     'Keep the originals and create independent copies in another workspace or your personal account. Topics and messages are optional.',
-  'storage.actions.copyLobeAI.title': 'Copy assistants',
+  'storage.actions.copyNorthCXAI.title': 'Copy assistants',
   'storage.actions.copyAgentGroups.button': 'Copy to…',
   'storage.actions.copyAgentGroups.desc':
     'Copy assistant groups and their member assistants into another workspace or personal account.',
@@ -2678,9 +2678,9 @@ When I am ___, I need ___
   'tab.uploadZip': 'Upload zip',
   'tab.uploadZip.desc': 'Upload a local .zip or .skill file',
   'tab.usage': 'Usage',
-  'tools.builtins.lobe-attachments.description':
+  'tools.builtins.northcx-attachments.description':
     'Page through attached files that were too long to include in full',
-  'tools.builtins.lobe-attachments.title': 'Attachments',
+  'tools.builtins.northcx-attachments.title': 'Attachments',
   'trash.actions.empty': 'Empty trash',
   'trash.actions.emptyFiltered': 'Empty filtered ({{count}})',
   'trash.actions.emptyFilteredPending': 'Empty filtered',
@@ -3864,44 +3864,46 @@ When I am ___, I need ___
   'workspace.general.transferAgentGroups.modal.title': 'Move assistant groups',
   'workspace.general.transferAgentGroups.modal.transfer': 'Move {{count}} assistant group(s)',
   'workspace.general.transferAgentGroups.modal.untitledGroup': 'Untitled assistant group',
-  'workspace.general.copyLobeAI.modal.back': 'Back',
-  'workspace.general.copyLobeAI.modal.continue': 'Continue',
-  'workspace.general.copyLobeAI.modal.copyOptions.config.desc':
+  'workspace.general.copyNorthCXAI.modal.back': 'Back',
+  'workspace.general.copyNorthCXAI.modal.continue': 'Continue',
+  'workspace.general.copyNorthCXAI.modal.copyOptions.config.desc':
     'Required. Copies the model, prompt, tools, and assistant profile into a new assistant.',
-  'workspace.general.copyLobeAI.modal.copyOptions.config.title': 'Assistant configuration',
-  'workspace.general.copyLobeAI.modal.copyOptions.history.desc':
+  'workspace.general.copyNorthCXAI.modal.copyOptions.config.title': 'Assistant configuration',
+  'workspace.general.copyNorthCXAI.modal.copyOptions.history.desc':
     'Optional. Copies selected assistants’ topics and messages into the new assistants.',
-  'workspace.general.copyLobeAI.modal.copyOptions.history.title': 'Topics and messages',
-  'workspace.general.copyLobeAI.modal.copyOptions.knowledgeBase.reason':
+  'workspace.general.copyNorthCXAI.modal.copyOptions.history.title': 'Topics and messages',
+  'workspace.general.copyNorthCXAI.modal.copyOptions.knowledgeBase.reason':
     'Not supported yet. Reconnect them in the target workspace or personal account after copying.',
-  'workspace.general.copyLobeAI.modal.copyOptions.knowledgeBase.title': 'Knowledge bases and files',
-  'workspace.general.copyLobeAI.modal.copyOptions.optional': 'Optional',
-  'workspace.general.copyLobeAI.modal.copyOptions.required': 'Selected by default',
-  'workspace.general.copyLobeAI.modal.copyOptions.title': 'Copy options',
-  'workspace.general.copyLobeAI.modal.copyOptions.unsupported': 'Unavailable',
-  'workspace.general.copyLobeAI.modal.create': 'Copy {{count}} assistant(s)',
-  'workspace.general.copyLobeAI.modal.defaultInboxTitle': 'NorthCX AI',
-  'workspace.general.copyLobeAI.modal.done': 'Done',
-  'workspace.general.copyLobeAI.modal.failed': 'Failed to copy assistants',
-  'workspace.general.copyLobeAI.modal.goToTarget': 'Go to {{target}}',
-  'workspace.general.copyLobeAI.modal.includeHistory': 'Copy topics and messages',
-  'workspace.general.copyLobeAI.modal.includeHistoryDesc':
+  'workspace.general.copyNorthCXAI.modal.copyOptions.knowledgeBase.title':
+    'Knowledge bases and files',
+  'workspace.general.copyNorthCXAI.modal.copyOptions.optional': 'Optional',
+  'workspace.general.copyNorthCXAI.modal.copyOptions.required': 'Selected by default',
+  'workspace.general.copyNorthCXAI.modal.copyOptions.title': 'Copy options',
+  'workspace.general.copyNorthCXAI.modal.copyOptions.unsupported': 'Unavailable',
+  'workspace.general.copyNorthCXAI.modal.create': 'Copy {{count}} assistant(s)',
+  'workspace.general.copyNorthCXAI.modal.defaultInboxTitle': 'NorthCX AI',
+  'workspace.general.copyNorthCXAI.modal.done': 'Done',
+  'workspace.general.copyNorthCXAI.modal.failed': 'Failed to copy assistants',
+  'workspace.general.copyNorthCXAI.modal.goToTarget': 'Go to {{target}}',
+  'workspace.general.copyNorthCXAI.modal.includeHistory': 'Copy topics and messages',
+  'workspace.general.copyNorthCXAI.modal.includeHistoryDesc':
     'Optional. Copies selected assistants’ conversation history into the new assistants.',
-  'workspace.general.copyLobeAI.modal.loadFailed': 'Failed to load assistants',
-  'workspace.general.copyLobeAI.modal.noAgents': 'No assistants available to copy',
-  'workspace.general.copyLobeAI.modal.selected': 'selected',
-  'workspace.general.copyLobeAI.modal.selectedAgent':
+  'workspace.general.copyNorthCXAI.modal.loadFailed': 'Failed to load assistants',
+  'workspace.general.copyNorthCXAI.modal.noAgents': 'No assistants available to copy',
+  'workspace.general.copyNorthCXAI.modal.selected': 'selected',
+  'workspace.general.copyNorthCXAI.modal.selectedAgent':
     'This assistant will be copied. The original stays where it is.',
-  'workspace.general.copyLobeAI.modal.selectAgents':
+  'workspace.general.copyNorthCXAI.modal.selectAgents':
     'Select assistants to copy. Originals stay where they are.',
-  'workspace.general.copyLobeAI.modal.selectPlaceholder': 'Select workspace or personal account...',
-  'workspace.general.copyLobeAI.modal.selectTarget':
+  'workspace.general.copyNorthCXAI.modal.selectPlaceholder':
+    'Select workspace or personal account...',
+  'workspace.general.copyNorthCXAI.modal.selectTarget':
     'You can copy to personal or workspaces that have permission to create an assistant.',
-  'workspace.general.copyLobeAI.modal.success': '{{count}} assistant(s) copied',
-  'workspace.general.copyLobeAI.modal.backgroundCopy':
+  'workspace.general.copyNorthCXAI.modal.success': '{{count}} assistant(s) copied',
+  'workspace.general.copyNorthCXAI.modal.backgroundCopy':
     'Chat history is large, so it keeps copying in the background. The assistants are ready to use now; topics light up one by one as they finish.',
-  'workspace.general.copyLobeAI.modal.title': 'Copy assistants',
-  'workspace.general.copyLobeAI.modal.untitledAgent': 'Untitled assistant',
+  'workspace.general.copyNorthCXAI.modal.title': 'Copy assistants',
+  'workspace.general.copyNorthCXAI.modal.untitledAgent': 'Untitled assistant',
   'workspace.general.copyAgentGroups.modal.back': 'Back',
   'workspace.general.copyAgentGroups.modal.backgroundCopy':
     'Chat history is large, so it keeps copying in the background. The assistant group is ready to use now; topics light up one by one as they finish.',
@@ -4892,136 +4894,137 @@ When I am ___, I need ___
   'tools.builtins.groupName': 'Built-ins',
   'tools.builtins.install': 'Install',
   'tools.builtins.installed': 'Installed',
-  'tools.builtins.lobe-artifacts.description':
+  'tools.builtins.northcx-artifacts.description':
     'Generate and preview interactive UI components and visualizations',
-  'tools.builtins.lobe-artifacts.readme':
+  'tools.builtins.northcx-artifacts.readme':
     'Generate and live-preview interactive UI components, data visualizations, charts, SVG graphics, and web applications. Create rich visual content that users can interact with directly.',
-  'tools.builtins.lobe-artifacts.title': 'Artifacts',
-  'tools.builtins.lobe-canvas.title': 'Canvas',
-  'tools.builtins.lobe-calculator.title': 'Calculator',
-  'tools.builtins.lobe-calculator.description':
+  'tools.builtins.northcx-artifacts.title': 'Artifacts',
+  'tools.builtins.northcx-canvas.title': 'Canvas',
+  'tools.builtins.northcx-calculator.title': 'Calculator',
+  'tools.builtins.northcx-calculator.description':
     'Perform mathematical calculations, solve equations, and work with symbolic expressions',
-  'tools.builtins.lobe-calculator.readme':
+  'tools.builtins.northcx-calculator.readme':
     'Advanced mathematical calculator supporting basic arithmetic, algebraic equations, calculus operations, and symbolic math. Includes base conversion, equation solving, differentiation, integration, and more.',
-  'tools.builtins.lobe-cloud-sandbox.description':
+  'tools.builtins.northcx-cloud-sandbox.description':
     'Execute code, run commands, and manage files in a secure cloud environment',
-  'tools.builtins.lobe-cloud-sandbox.readme':
+  'tools.builtins.northcx-cloud-sandbox.readme':
     'Execute Python, JavaScript, and TypeScript code in an isolated cloud environment. Run shell commands, manage files, search content with regex, and export results securely.',
-  'tools.builtins.lobe-cloud-sandbox.title': 'Cloud sandbox',
-  'tools.builtins.lobe-local-system.description':
+  'tools.builtins.northcx-cloud-sandbox.title': 'Cloud sandbox',
+  'tools.builtins.northcx-local-system.description':
     'Access and manage local files, run shell commands on your desktop',
-  'tools.builtins.lobe-local-system.readme':
+  'tools.builtins.northcx-local-system.readme':
     'Access your local filesystem on desktop. Read, write, search, and organize files. Execute shell commands with background task support and grep content with regex patterns.',
-  'tools.builtins.lobe-local-system.title': 'Local system',
-  'tools.builtins.lobe-notebook.description': 'Create and manage documents in the topic notebook',
-  'tools.builtins.lobe-notebook.readme':
+  'tools.builtins.northcx-local-system.title': 'Local system',
+  'tools.builtins.northcx-notebook.description':
+    'Create and manage documents in the topic notebook',
+  'tools.builtins.northcx-notebook.readme':
     'Create and manage persistent documents within conversation topics. Save notes, reports, articles, and markdown content that stays accessible across sessions.',
-  'tools.builtins.lobe-notebook.title': 'Notebook',
-  'tools.builtins.lobe-user-memory.description':
+  'tools.builtins.northcx-notebook.title': 'Notebook',
+  'tools.builtins.northcx-user-memory.description':
     'Remember user preferences and activities across conversations',
-  'tools.builtins.lobe-user-memory.readme':
+  'tools.builtins.northcx-user-memory.readme':
     'Build a personalized knowledge base about you. Remember preferences, track activities, store identity information, and recall relevant context in future conversations.',
-  'tools.builtins.lobe-user-memory.title': 'Memory',
+  'tools.builtins.northcx-user-memory.title': 'Memory',
   // ===== Additional Builtin Tools =====
-  'tools.builtins.lobe-activator.description': 'Discover and activate tools and skills',
-  'tools.builtins.lobe-activator.title': 'Tools & skills activator',
+  'tools.builtins.northcx-activator.description': 'Discover and activate tools and skills',
+  'tools.builtins.northcx-activator.title': 'Tools & skills activator',
   'tools.cliConnectors.feishu.title': 'Feishu',
   'tools.cliConnectors.feishu.description':
     'Read and edit Feishu Base, Docs, Sheets and Wiki as you, through lark-cli in the cloud sandbox',
   'tools.builtins.lobe-a2ui.title': 'Cards',
   'tools.builtins.lobe-a2ui.description':
     'Answer with visual cards: reports, comparisons, schedules, charts, tables and forms',
-  'tools.builtins.lobe-work.title': 'Works',
-  'tools.builtins.lobe-work.description':
+  'tools.builtins.northcx-work.title': 'Works',
+  'tools.builtins.northcx-work.description':
     'Show what you produced as a Work card under your reply, such as an image collection or a published link',
-  'tools.builtins.lobe-webhook.title': 'Webhooks',
-  'tools.builtins.lobe-webhook.description':
+  'tools.builtins.northcx-webhook.title': 'Webhooks',
+  'tools.builtins.northcx-webhook.description':
     'Manage the custom webhooks of this assistant: create a URL other systems call to run it, then test, pause or delete it',
-  'tools.builtins.lobe-agent-builder.description':
+  'tools.builtins.northcx-agent-builder.description':
     'Configure assistant metadata, model settings, plugins, and the system prompt',
-  'tools.builtins.lobe-agent-builder.title': 'Assistant builder',
-  'tools.builtins.lobe-agent-documents.description':
+  'tools.builtins.northcx-agent-builder.title': 'Assistant builder',
+  'tools.builtins.northcx-agent-documents.description':
     'Manage assistant-scoped documents (list, create, read, edit, remove, rename) and load rules. Not for your uploaded files — see knowledge base for those.',
-  'tools.builtins.lobe-agent-documents.title': 'Documents',
-  'tools.builtins.lobe-agent-management.description':
+  'tools.builtins.northcx-agent-documents.title': 'Documents',
+  'tools.builtins.northcx-agent-management.description':
     'Create, manage, and orchestrate AI assistants',
-  'tools.builtins.lobe-agent-management.title': 'Assistant management',
-  'tools.builtins.lobe-agent.description':
+  'tools.builtins.northcx-agent-management.title': 'Assistant management',
+  'tools.builtins.northcx-agent.description':
     'Built-in NorthCX Assistant capabilities: plan and todo management, sub-agent dispatch, and multimodal media analysis',
-  'tools.builtins.lobe-agent.title': 'NorthCX Assistant',
-  'tools.builtins.lobe-brief.description':
+  'tools.builtins.northcx-agent.title': 'NorthCX Assistant',
+  'tools.builtins.northcx-brief.description':
     'Report progress, deliver results, and request user decisions',
-  'tools.builtins.lobe-brief.title': 'Brief tools',
-  'tools.builtins.lobe-creds.description':
+  'tools.builtins.northcx-brief.title': 'Brief tools',
+  'tools.builtins.northcx-creds.description':
     'Manage user credentials for authentication, environment variable injection, and API verification — handle API keys, OAuth tokens, and secrets for third-party integrations.',
-  'tools.builtins.lobe-creds.title': 'Credentials',
-  'tools.builtins.lobe-group-agent-builder.description':
+  'tools.builtins.northcx-creds.title': 'Credentials',
+  'tools.builtins.northcx-group-agent-builder.description':
     'Configure group metadata, members, and shared content for multi-agent groups',
-  'tools.builtins.lobe-group-agent-builder.title': 'Group assistant builder',
-  'tools.builtins.lobe-group-management.description':
+  'tools.builtins.northcx-group-agent-builder.title': 'Group assistant builder',
+  'tools.builtins.northcx-group-management.description':
     'Orchestrate and manage multi-agent group conversations',
-  'tools.builtins.lobe-group-management.title': 'Group management',
-  'tools.builtins.lobe-knowledge-base.description':
+  'tools.builtins.northcx-group-management.title': 'Group management',
+  'tools.builtins.northcx-knowledge-base.description':
     'Find, browse, and read your uploaded files, and search organized knowledge bases via semantic vector search',
-  'tools.builtins.lobe-knowledge-base.title': 'Knowledge base',
-  'tools.builtins.lobe-message.description':
+  'tools.builtins.northcx-knowledge-base.title': 'Knowledge base',
+  'tools.builtins.northcx-message.description':
     'Send, read, edit, and manage messages across multiple messaging platforms with a unified interface',
-  'tools.builtins.lobe-message.readme':
+  'tools.builtins.northcx-message.readme':
     'Cross-platform messaging tool supporting Discord, Telegram, Slack, Google Chat, and IRC. Provides unified APIs for message operations, reactions, pins, threads, channel management, and platform-specific features like polls.',
-  'tools.builtins.lobe-message.title': 'Message',
-  'tools.builtins.lobe-page-agent.description':
+  'tools.builtins.northcx-message.title': 'Message',
+  'tools.builtins.northcx-page-agent.description':
     'Create, read, update, and delete nodes in XML-structured documents',
-  'tools.builtins.lobe-page-agent.readme':
+  'tools.builtins.northcx-page-agent.readme':
     'Create and edit structured documents with precise node-level control. Initialize from Markdown, perform batch insert/modify/remove operations, and find-and-replace text across documents.',
-  'tools.builtins.lobe-page-agent.title': 'Document',
-  'tools.builtins.lobe-remote-device.description':
+  'tools.builtins.northcx-page-agent.title': 'Document',
+  'tools.builtins.northcx-remote-device.description':
     'Discover and manage remote desktop device connections',
-  'tools.builtins.lobe-remote-device.readme':
+  'tools.builtins.northcx-remote-device.readme':
     'Manage connections to your desktop devices. List online devices, activate a device for remote operations, and check connection status.',
-  'tools.builtins.lobe-remote-device.title': 'Remote device',
-  'tools.builtins.lobe-skill-store.description':
+  'tools.builtins.northcx-remote-device.title': 'Remote device',
+  'tools.builtins.northcx-skill-store.description':
     'Browse and install assistant skills from the NorthCX marketplace. Use this when you need extended capabilities or want to install a specific skill.',
-  'tools.builtins.lobe-skill-store.title': 'Skill store',
+  'tools.builtins.northcx-skill-store.title': 'Skill store',
   'tools.builtins.builtin-skills.description':
     "Activate and use reusable skill packages, and write this assistant's own skills",
   'tools.builtins.builtin-skills.title': 'Skills',
   'tools.builtins.builtin-dashboard.description':
     'Build live monitoring widgets from sandboxed scripts, preview them with real data and put them on dashboards',
   'tools.builtins.builtin-dashboard.title': 'Dashboards',
-  'tools.builtins.lobe-task.description':
+  'tools.builtins.northcx-task.description':
     'Create, schedule, list, edit, and delete tasks with dependencies and review configuration',
-  'tools.builtins.lobe-task.title': 'Task tools',
-  'tools.builtins.lobe-user-interaction.description':
+  'tools.builtins.northcx-task.title': 'Task tools',
+  'tools.builtins.northcx-user-interaction.description':
     'Ask users questions through UI interactions and observe their lifecycle outcomes',
-  'tools.builtins.lobe-user-interaction.title': 'User interaction',
-  'tools.builtins.lobe-web-browsing.description':
+  'tools.builtins.northcx-user-interaction.title': 'User interaction',
+  'tools.builtins.northcx-web-browsing.description':
     'Search the web for current information and crawl web pages to extract content. Supports multiple search engines, categories, and time ranges.',
-  'tools.builtins.lobe-web-browsing.readme':
+  'tools.builtins.northcx-web-browsing.readme':
     'Search the web for current information and crawl web pages to extract content. Supports multiple search engines, categories, and time ranges for comprehensive research.',
-  'tools.builtins.lobe-web-browsing.title': 'Web browsing',
-  'tools.builtins.lobe-image-generation.description':
+  'tools.builtins.northcx-web-browsing.title': 'Web browsing',
+  'tools.builtins.northcx-image-generation.description':
     'Generate images through NorthCX providers when the current chat model has no native image output.',
-  'tools.builtins.lobe-image-generation.readme':
+  'tools.builtins.northcx-image-generation.readme':
     'Opt-in image generation for models without native image output. Enable this tool to use it in chat or assistant mode; disable it to avoid exposing the tool.',
-  'tools.builtins.lobe-image-generation.title': 'Image generation',
-  'tools.builtins.lobe-video-generation.description':
+  'tools.builtins.northcx-image-generation.title': 'Image generation',
+  'tools.builtins.northcx-video-generation.description':
     'Generate videos through NorthCX providers from text or reference images.',
-  'tools.builtins.lobe-video-generation.readme':
+  'tools.builtins.northcx-video-generation.readme':
     'Opt-in video generation. Enable this tool to use it in chat or assistant mode; disable it to avoid exposing the tool.',
-  'tools.builtins.lobe-video-generation.title': 'Video generation',
+  'tools.builtins.northcx-video-generation.title': 'Video generation',
   // ===== Builtin Agent Skills =====
   'tools.builtins.find-skills.description':
     'Helps users discover and install assistant skills when they ask "how do I do X", "find a skill for X", or want to extend capabilities',
   'tools.builtins.find-skills.title': 'Find skills',
-  'tools.builtins.lobe-computer-use.title': 'Computer use',
-  'tools.builtins.lobe-computer-use.description':
+  'tools.builtins.northcx-computer-use.title': 'Computer use',
+  'tools.builtins.northcx-computer-use.description':
     'Use desktop applications, interact with controls, and capture the screen.',
-  'tools.builtins.lobe-agent-browser.description':
+  'tools.builtins.northcx-agent-browser.description':
     'Browser automation CLI for AI assistants. Use when tasks involve website or Electron interaction such as navigation, form filling, clicking, screenshot capture, scraping data, login flows, and end-to-end app testing.',
-  'tools.builtins.lobe-agent-browser.title': 'Assistant Browser',
-  'tools.builtins.lobehub.description':
+  'tools.builtins.northcx-agent-browser.title': 'Assistant Browser',
+  'tools.builtins.northcx.description':
     'Manage the NorthCX platform via CLI — knowledge bases, memory, assistants, files, search, generation, and more.',
-  'tools.builtins.lobehub.title': 'NorthCX',
+  'tools.builtins.northcx.title': 'NorthCX',
   'tools.builtins.task.description':
     'Task management and execution — create, track, review, and complete tasks via CLI.',
   'tools.builtins.task.title': 'Task',
@@ -5216,64 +5219,64 @@ When I am ___, I need ___
   'tools.connectorPolicy.updateFailed':
     "Couldn't update who can manage connectors. Please try again.",
 
-  'tools.lobehubSkill.authorize': 'Authorize',
+  'tools.northcxSkill.authorize': 'Authorize',
 
-  'tools.lobehubSkill.connect': 'Connect',
+  'tools.northcxSkill.connect': 'Connect',
 
-  'tools.lobehubSkill.connected': 'Connected',
+  'tools.northcxSkill.connected': 'Connected',
 
-  'tools.lobehubSkill.disconnect': 'Disconnect',
+  'tools.northcxSkill.disconnect': 'Disconnect',
 
-  'tools.lobehubSkill.disconnectConfirm.desc':
+  'tools.northcxSkill.disconnectConfirm.desc':
     "You can still continue previous chats that reference {{name}} content. However, the assistant won't be able to access new content or perform new tasks.",
 
-  'tools.lobehubSkill.disconnectConfirm.sharedWorkspaces':
+  'tools.northcxSkill.disconnectConfirm.sharedWorkspaces':
     'These workspaces use this authorization too and will lose {{provider}}: {{workspaces}}.',
 
-  'tools.lobehubSkill.disconnectConfirm.title': 'Disconnect {{name}}?',
+  'tools.northcxSkill.disconnectConfirm.title': 'Disconnect {{name}}?',
 
-  'tools.lobehubSkill.disconnected': 'Disconnected',
+  'tools.northcxSkill.disconnected': 'Disconnected',
 
-  'tools.lobehubSkill.error': 'Error',
+  'tools.northcxSkill.error': 'Error',
 
-  'tools.lobehubSkill.reference.disconnectDesc':
+  'tools.northcxSkill.reference.disconnectDesc':
     "This workspace will stop using {{name}}'s personal {{provider}} authorization. Their own connection stays as it is.",
 
-  'tools.lobehubSkill.reference.listSeparator': ', ',
+  'tools.northcxSkill.reference.listSeparator': ', ',
 
-  'tools.lobehubSkill.reference.note': "Using {{name}}'s personal authorization",
+  'tools.northcxSkill.reference.note': "Using {{name}}'s personal authorization",
 
-  'tools.lobehubSkill.reference.replace': 'Authorize for this workspace',
+  'tools.northcxSkill.reference.replace': 'Authorize for this workspace',
 
-  'tools.lobehubSkill.reference.unknownMember': 'a member',
-  // LobeHub Skill Providers i18n
-  'tools.lobehubSkill.providers.github.description':
+  'tools.northcxSkill.reference.unknownMember': 'a member',
+  // NorthCX Skill Providers i18n
+  'tools.northcxSkill.providers.github.description':
     'GitHub is a platform for version control and collaboration, enabling developers to host, review, and manage code repositories.',
-  'tools.lobehubSkill.providers.github.readme':
+  'tools.northcxSkill.providers.github.readme':
     'Connect to GitHub to access your repositories, create and manage issues, review pull requests, and collaborate on code—all through natural conversation with your AI assistant.',
-  'tools.lobehubSkill.providers.linear.description':
+  'tools.northcxSkill.providers.linear.description':
     'Linear is a modern issue tracking and project management tool designed for high-performance teams to build better software faster',
-  'tools.lobehubSkill.providers.linear.readme':
+  'tools.northcxSkill.providers.linear.readme':
     'Bring the power of Linear directly into your AI assistant. Create and update issues, manage sprints, track project progress, and streamline your development workflow—all through natural conversation.',
-  'tools.lobehubSkill.providers.microsoft.description':
+  'tools.northcxSkill.providers.microsoft.description':
     'Outlook Calendar is an integrated scheduling tool within Microsoft Outlook that enables users to create appointments, organize meetings with others, and manage their time and events effectively.',
-  'tools.lobehubSkill.providers.microsoft.readme':
+  'tools.northcxSkill.providers.microsoft.readme':
     'Integrate with Outlook Calendar to view, create, and manage your events seamlessly. Schedule meetings, check availability, set reminders, and coordinate your time—all through natural language commands.',
-  'tools.lobehubSkill.providers.notion.description':
+  'tools.northcxSkill.providers.notion.description':
     'Notion is a collaborative productivity and note-taking application.',
-  'tools.lobehubSkill.providers.notion.readme':
+  'tools.northcxSkill.providers.notion.readme':
     'Connect to Notion to access and manage your workspace. Create pages, search content, update databases, and organize your knowledge base—all through natural conversation with your AI assistant.',
-  'tools.lobehubSkill.providers.posthog.description':
+  'tools.northcxSkill.providers.posthog.description':
     'PostHog is an open-source product analytics platform for analyzing events, funnels, cohorts, feature flags, experiments, and user behavior.',
-  'tools.lobehubSkill.providers.posthog.readme':
+  'tools.northcxSkill.providers.posthog.readme':
     'Connect to PostHog to query product analytics, inspect dashboards, review feature flags and experiments, and understand user behavior through natural conversation with your AI assistant.',
-  'tools.lobehubSkill.providers.twitter.description':
+  'tools.northcxSkill.providers.twitter.description':
     'X (Twitter) is a social media platform for sharing real-time updates, news, and engaging with your audience through posts, replies, and direct messages.',
-  'tools.lobehubSkill.providers.twitter.readme':
+  'tools.northcxSkill.providers.twitter.readme':
     'Connect to X (Twitter) to post tweets, manage your timeline, and engage with your audience. Create content, schedule posts, monitor mentions, and build your social media presence through conversational AI.',
-  'tools.lobehubSkill.providers.vercel.description':
+  'tools.northcxSkill.providers.vercel.description':
     'Vercel is a cloud platform for frontend developers, providing hosting and serverless functions to deploy web applications with ease.',
-  'tools.lobehubSkill.providers.vercel.readme':
+  'tools.northcxSkill.providers.vercel.readme':
     'Connect to Vercel to manage your deployments, monitor project status, and control your infrastructure. Deploy applications, check build logs, manage environment variables, and scale your projects through conversational AI.',
 
   'tools.notInstalled': 'Not installed',

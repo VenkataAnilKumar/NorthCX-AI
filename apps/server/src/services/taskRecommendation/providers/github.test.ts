@@ -13,7 +13,7 @@ describe('createGitHubTaskRecommendationProvider', () => {
         getGitHubClient: vi.fn(async () => ({
           listRecentContributions: vi.fn(async () => [
             {
-              repository: 'lobehub/lobehub',
+              repository: 'northcx/northcx',
               title: 'Reviewed pull request',
               type: 'pull_request_review' as const,
             },
@@ -25,7 +25,7 @@ describe('createGitHubTaskRecommendationProvider', () => {
     } as never);
 
     expect(result.signalCount).toBe(1);
-    expect(result.sources).toEqual([{ type: 'github', url: 'https://github.com/lobehub/lobehub' }]);
+    expect(result.sources).toEqual([{ type: 'github', url: 'https://github.com/northcx/northcx' }]);
   });
 
   /** @example Direct-push developers with active repositories (<120d) still receive grounded repo signals. */

@@ -27,7 +27,7 @@ import { aiModelSelectors, useAiInfraStore } from '@/store/aiInfra';
 import { useUserStore } from '@/store/user';
 import { systemAgentSelectors } from '@/store/user/selectors';
 import { densityTokens } from '@/styles/density.stylex';
-import type { LobeAgentChatConfig, LobeAgentConfig } from '@/types/agent';
+import type { NorthCXAgentChatConfig, NorthCXAgentConfig } from '@/types/agent';
 
 import { useAgentId } from '../../hooks/useAgentId';
 import { useUpdateAgentConfig } from '../../hooks/useUpdateAgentConfig';
@@ -49,7 +49,7 @@ const styles = stylex.create({
     cursor: 'pointer',
     width: 'calc(100% + 16px)',
     marginInline: '-8px',
-    paddingBlock: densityTokens['--lobe-density-content-gap'],
+    paddingBlock: densityTokens['--northcx-density-content-gap'],
     paddingInline: '8px',
     borderStyle: 'none',
     borderRadius: '10px',
@@ -91,7 +91,7 @@ const styles = stylex.create({
     flexDirection: 'column',
     minHeight: '0',
     paddingBlockEnd: '4px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
   },
   commonSection: { display: 'flex', flexDirection: 'column', paddingBlock: '0' },
   divider: { height: '1px', backgroundColor: cssVar.colorSplit, backgroundImage: 'none' },
@@ -100,15 +100,15 @@ const styles = stylex.create({
   formSidebar: { display: 'flex', flex: '1', width: '100%', height: '100%', minHeight: '0' },
   header: {
     display: 'flex',
-    gap: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingBlock: densityTokens['--lobe-density-card-padding'],
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingBlock: densityTokens['--northcx-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderBlockEndWidth: '1px',
     borderBlockEndStyle: 'solid',
     borderBlockEndColor: cssVar.colorSplit,
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     fontWeight: 600,
     lineHeight: 1.4,
     color: cssVar.colorText,
@@ -138,7 +138,7 @@ const styles = stylex.create({
   },
   labelMain: { flexWrap: 'wrap', minWidth: '0' },
   labelMuted: { color: cssVar.colorTextTertiary },
-  modelConfigSection: { paddingBlock: densityTokens['--lobe-density-content-gap'] },
+  modelConfigSection: { paddingBlock: densityTokens['--northcx-density-content-gap'] },
   panel: {
     overflow: 'hidden',
     display: 'flex',
@@ -164,7 +164,7 @@ const styles = stylex.create({
     boxShadow: 'none',
   },
   rowControl: { width: '100%' },
-  rowRoot: { paddingBlock: densityTokens['--lobe-density-content-gap'] },
+  rowRoot: { paddingBlock: densityTokens['--northcx-density-content-gap'] },
   tag: {
     userSelect: 'none',
     alignSelf: 'flex-start',
@@ -184,7 +184,7 @@ const styles = stylex.create({
   slider: { width: '100%' },
 });
 
-const MODEL_CONFIG_OPEN_STORAGE_KEY = 'lobehub-chat-input-params-model-config-open';
+const MODEL_CONFIG_OPEN_STORAGE_KEY = 'northcx-chat-input-params-model-config-open';
 
 const getStoredOpen = (storageKey: string) => {
   if (typeof window === 'undefined') return false;
@@ -430,7 +430,7 @@ const Controls = ({ variant = 'popover' }: ControlsProps) => {
 
   const handleValuesChange = useMemo(
     () =>
-      debounce(async (values: PartialDeep<LobeAgentConfig>) => {
+      debounce(async (values: PartialDeep<NorthCXAgentConfig>) => {
         if (!canCreate) return;
         setUpdating(true);
         try {
@@ -447,7 +447,7 @@ const Controls = ({ variant = 'popover' }: ControlsProps) => {
       if (!canCreate) return;
       form.setValue(namePath, value);
       refreshFormValues((current) => current + 1);
-      handleValuesChange(form.getValues() as PartialDeep<LobeAgentConfig>);
+      handleValuesChange(form.getValues() as PartialDeep<NorthCXAgentConfig>);
     },
     [canCreate, form, handleValuesChange, refreshFormValues],
   );
@@ -481,7 +481,7 @@ const Controls = ({ variant = 'popover' }: ControlsProps) => {
   }, [canCreate, setUpdating, updateAgentConfig]);
 
   const handleSubAgentChatConfigChange = useCallback(
-    async (patch: Partial<LobeAgentChatConfig>) => {
+    async (patch: Partial<NorthCXAgentChatConfig>) => {
       if (!canCreate) return;
       await updateAgentConfig({ agencyConfig: { subagent: { chatConfig: patch } } });
     },

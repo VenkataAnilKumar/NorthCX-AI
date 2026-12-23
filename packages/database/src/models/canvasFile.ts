@@ -2,7 +2,7 @@ import { FileSource } from '@northcx/types';
 import { and, count, desc, eq, inArray, isNotNull, max, sql, sum } from 'drizzle-orm';
 
 import { files } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 
 export interface CanvasBlobRecord {
@@ -16,11 +16,11 @@ export interface CanvasBlobRecord {
 const canvasIdField = sql<string | null>`${files.metadata} ->> 'canvasId'`;
 
 export class CanvasFileModel {
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private userId: string;
   private workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

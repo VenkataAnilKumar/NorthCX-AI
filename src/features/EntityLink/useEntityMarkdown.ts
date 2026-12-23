@@ -6,7 +6,7 @@ import { useMemo } from 'react';
 import EntityLinkElement from './element';
 
 /**
- * Markdown props for surfaces that read LobeHub-authored content outside the
+ * Markdown props for surfaces that read NorthCX-authored content outside the
  * conversation — a goal's delivered document, a deliverable reader, a report
  * chapter.
  *

@@ -4,11 +4,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { agents, chatGroups, messages, topics, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { MessageModel } from '../../message';
 import { buildMessageSnippet, MESSAGE_KEYWORD_SEARCH_CANDIDATE_POOL } from '../../message/search';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'message-keyword-search-test';
 const otherUserId = 'message-keyword-search-test-other';

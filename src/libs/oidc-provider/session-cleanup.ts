@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { oidcSessions } from '@northcx/database/schemas';
 import { eq } from 'drizzle-orm';
 
@@ -47,7 +47,7 @@ const getOIDCSessionCookie = (context: OIDCSessionCookieContext): OIDCSessionCoo
  * Clears the signed OIDC session referenced by the current browser.
  */
 export const clearCurrentOIDCSession = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   context: OIDCSessionCookieContext,
 ) => {
   const cookie = getOIDCSessionCookie(context);
@@ -69,7 +69,7 @@ export const clearCurrentOIDCSession = async (
  * that session a new identifier once an account signs in through it.
  */
 export const clearMismatchedOIDCSession = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   context: OIDCSessionCookieContext | null,
 ) => {

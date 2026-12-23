@@ -1,4 +1,4 @@
-import { getComposioAppByIdentifier, getLobehubSkillProviderById } from '@northcx/const';
+import { getComposioAppByIdentifier, getNorthCXSkillProviderById } from '@northcx/const';
 
 import { SUPPORTED_MESSENGER_PLATFORMS } from '@/features/Messenger/platforms';
 import { usePublishDynamicRouteMeta } from '@/features/RouteMeta/usePublishDynamicRouteMeta';
@@ -13,7 +13,7 @@ export default function AppDynamicMeta({ onResolve, params }: DynamicRouteMetaPr
   const title =
     channelName ??
     SUPPORTED_MESSENGER_PLATFORMS.find((channel) => channel.id === id)?.name ??
-    getLobehubSkillProviderById(id)?.label ??
+    getNorthCXSkillProviderById(id)?.label ??
     getComposioAppByIdentifier(id)?.label;
   usePublishDynamicRouteMeta({ title }, onResolve);
   return null;

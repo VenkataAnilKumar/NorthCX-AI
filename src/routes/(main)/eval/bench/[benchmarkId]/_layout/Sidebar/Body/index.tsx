@@ -6,9 +6,9 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ICON_SIZE } from '@/const/iconSize';
-import { benchmarkHomePath } from '@/features/LobeBench/experimentNavigation';
-import { useIsLobeBenchBenchmark } from '@/features/LobeBench/useIsLobeBenchBenchmark';
 import NavItem from '@/features/NavPanel/components/NavItem';
+import { benchmarkHomePath } from '@/features/NorthCXBench/experimentNavigation';
+import { useIsNorthCXBenchBenchmark } from '@/features/NorthCXBench/useIsNorthCXBenchBenchmark';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
 
@@ -20,9 +20,9 @@ const Body = memo(() => {
   const { t } = useTranslation('eval');
   const { activeKey, benchmarkId } = useActiveBenchmarkSidebarRoute();
   const navigate = useWorkspaceAwareNavigate();
-  // A Lobe Bench run opens here; its dashboard is Lobe Bench's benchmark page.
-  const lobeBench = useIsLobeBenchBenchmark(benchmarkId);
-  const dashboardPath = benchmarkHomePath(benchmarkId || '', lobeBench);
+  // A NorthCX Bench run opens here; its dashboard is NorthCX Bench's benchmark page.
+  const northcxBench = useIsNorthCXBenchBenchmark(benchmarkId);
+  const dashboardPath = benchmarkHomePath(benchmarkId || '', northcxBench);
 
   return (
     <Flexbox gap={8} paddingInline={4}>

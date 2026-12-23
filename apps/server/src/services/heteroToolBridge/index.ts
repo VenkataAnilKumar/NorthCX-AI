@@ -7,7 +7,7 @@ import {
   isOptInMcpConnector,
 } from '@northcx/const';
 import { isSyncedMcpToolVisibleTo } from '@northcx/const/mcpApp';
-import type { LobeToolManifest } from '@northcx/context-engine';
+import type { NorthCXToolManifest } from '@northcx/context-engine';
 import { getOptedInPluginIds, RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 import { eq } from 'drizzle-orm';
@@ -19,7 +19,7 @@ import { ConnectorToolModel } from '@/database/models/connectorTool';
 import { PluginModel } from '@/database/models/plugin';
 import { UserModel } from '@/database/models/user';
 import { agentOperations, ConnectorToolPermission } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { getServerFeatureFlagsStateFromRuntimeConfig } from '@/server/featureFlags';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { withRequestConnectorCallers } from '@/server/routers/lambda/_helpers/connectorCallContext';
@@ -38,28 +38,28 @@ import { hasServerRuntime } from '@/server/services/toolExecution/serverRuntimes
 
 import { scoreTool, tokenizeQuery } from './search';
 
-const log = debug('lobe-server:hetero-tool-bridge');
+const log = debug('northcx-server:hetero-tool-bridge');
 
 /**
  * Builtins a heterogeneous agent already has natively (shell, files, browser, its own
- * sandbox), or that only make sense inside LobeHub's own runtime (tool activation, asking
- * the user, the page editor, or `lobe-agent`, whose plans, sub-agents and media analysis are
+ * sandbox), or that only make sense inside NorthCX's own runtime (tool activation, asking
+ * the user, the page editor, or `northcx-agent`, whose plans, sub-agents and media analysis are
  * anchored to a native run's messages). They stay out of the bridge.
  */
 const EXCLUDED_BUILTIN_IDS = new Set([
   'claude-code',
-  'lobe-activator',
-  'lobe-agent',
-  'lobe-browser',
-  'lobe-canvas',
-  'lobe-cloud-sandbox',
-  'lobe-local-system',
-  'lobe-page-agent',
-  'lobe-remote-device',
+  'northcx-activator',
+  'northcx-agent',
+  'northcx-browser',
+  'northcx-canvas',
+  'northcx-cloud-sandbox',
+  'northcx-local-system',
+  'northcx-page-agent',
+  'northcx-remote-device',
   'builtin-skills',
   // The skills tool before its rename; never registered, kept so a stray id stays excluded.
-  'lobe-skills',
-  'lobe-user-interaction',
+  'northcx-skills',
+  'northcx-user-interaction',
 ]);
 
 const DEFAULT_SEARCH_LIMIT = 8;
@@ -129,7 +129,7 @@ export class HeteroToolBridgeError extends Error {
 }
 
 /** An approval prompt has no surface in a bridged call yet, so such a tool is not offered. */
-const builtinNeedsApproval = (manifest: LobeToolManifest, apiName: string) => {
+const builtinNeedsApproval = (manifest: NorthCXToolManifest, apiName: string) => {
   const api = manifest.api.find((item) => item.name === apiName) as
     { humanIntervention?: unknown } | undefined;
   return humanInterventionMayResolveTo(
@@ -140,31 +140,31 @@ const builtinNeedsApproval = (manifest: LobeToolManifest, apiName: string) => {
 
 /**
  * How a catalog entry executes, as native runs dispatch it: a builtin's server runtime, a
- * connector's MCP endpoint, or — for apps connected without an endpoint — Composio or a LobeHub
+ * connector's MCP endpoint, or — for apps connected without an endpoint — Composio or a NorthCX
  * Skill through the builtin executor's `source` routing.
  */
-type CatalogExecution = 'builtin' | 'composio' | 'lobehubSkill' | 'mcp';
+type CatalogExecution = 'builtin' | 'composio' | 'northcxSkill' | 'mcp';
 
 interface ConnectorCatalogEntry {
   connectorIdentifier: string;
   description: string;
   execution: CatalogExecution;
   identifier: string;
-  /** The manifest a builtin-executor call (builtin, Composio, LobeHub Skill) runs with. */
-  manifest?: LobeToolManifest;
+  /** The manifest a builtin-executor call (builtin, Composio, NorthCX Skill) runs with. */
+  manifest?: NorthCXToolManifest;
   title: string;
   tools: { description: string; name: string; parameters?: unknown }[];
 }
 
 /**
- * Lets a heterogeneous agent (Claude Code, …) use the LobeHub tools a native run of the same
+ * Lets a heterogeneous agent (Claude Code, …) use the NorthCX tools a native run of the same
  * agent gets, through two MCP tools instead of hundreds: `search` finds tools with their
  * schemas, `exec` runs one. Both work only on the conversation of a running operation, and
  * both apply the per-agent tool policy native dispatch applies (`createToolDispatchFilter`).
  */
 export class HeteroToolBridge {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly run: HeteroToolRun,
     private readonly options: { marketAccessToken?: string } = {},
   ) {}
@@ -176,7 +176,7 @@ export class HeteroToolBridge {
    * workspace is the topic's, checked against the user's membership, never the client's claim.
    */
   static resolveRun = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     params: {
       operationId: string;
       unrecordedRun?: { agentId: string; topicId?: string };
@@ -308,19 +308,19 @@ export class HeteroToolBridge {
   }): Promise<HeteroToolExecResult> => {
     const args = input.arguments ?? {};
     const builtin = builtinTools.find((tool) => tool.identifier === input.identifier);
-    if (builtin) return this.execBuiltin(builtin.manifest as LobeToolManifest, input.api, args);
+    if (builtin) return this.execBuiltin(builtin.manifest as NorthCXToolManifest, input.api, args);
 
     const connectors = await this.loadConnectorCatalog();
     const connector = connectors.find((entry) => entry.identifier === input.identifier);
     if (!connector) {
       throw new HeteroToolBridgeError(
-        `Tool "${input.identifier}" is not available in this conversation. Use lobehub_search to find tools.`,
+        `Tool "${input.identifier}" is not available in this conversation. Use northcx_search to find tools.`,
         'NOT_FOUND',
       );
     }
     if (!connector.tools.some((tool) => tool.name === input.api)) {
       throw new HeteroToolBridgeError(
-        `"${input.identifier}" has no callable API "${input.api}". Use lobehub_search with category "${input.identifier}" to list its APIs.`,
+        `"${input.identifier}" has no callable API "${input.api}". Use northcx_search with category "${input.identifier}" to list its APIs.`,
         'NOT_FOUND',
       );
     }
@@ -352,7 +352,7 @@ export class HeteroToolBridge {
   // ── builtin ────────────────────────────────────────────────────────────
 
   private execBuiltin = async (
-    manifest: LobeToolManifest,
+    manifest: NorthCXToolManifest,
     apiName: string,
     args: Record<string, unknown>,
   ): Promise<HeteroToolExecResult> => {
@@ -368,7 +368,7 @@ export class HeteroToolBridge {
       throw new HeteroToolBridgeError(
         builtinNeedsApproval(manifest, apiName)
           ? `"${manifest.identifier}.${apiName}" needs the user's approval, which NorthCX tools called from this agent cannot ask for yet.`
-          : `"${manifest.identifier}" has no callable API "${apiName}". Use lobehub_search with category "${manifest.identifier}" to list its APIs.`,
+          : `"${manifest.identifier}" has no callable API "${apiName}". Use northcx_search with category "${manifest.identifier}" to list its APIs.`,
         builtinNeedsApproval(manifest, apiName) ? 'FORBIDDEN' : 'NOT_FOUND',
       );
     }
@@ -378,12 +378,12 @@ export class HeteroToolBridge {
 
   /**
    * Run a call through `ToolExecutionService`, as native dispatch does: the builtin executor
-   * routes by `source` (server runtime, Composio, LobeHub Skill), and the call carries the
+   * routes by `source` (server runtime, Composio, NorthCX Skill), and the call carries the
    * agent's visibility, which keeps a public agent's run out of the caller's private
    * knowledge and documents.
    */
   private runThroughExecutor = async (
-    manifest: LobeToolManifest,
+    manifest: NorthCXToolManifest,
     apiName: string,
     args: Record<string, unknown>,
     source: Exclude<CatalogExecution, 'mcp'>,
@@ -454,8 +454,8 @@ export class HeteroToolBridge {
       disabledIds: new Set([
         ...getFeatureDisabledToolIds(featureFlags),
         ...getUnavailableBuiltinToolIds(optedInIds, chatConfig, uninstalledBuiltinIds, optedInIds),
-        ...(globalMemoryEnabled ? [] : ['lobe-user-memory']),
-        ...(chatConfig?.searchMode === 'off' ? ['lobe-web-browsing'] : []),
+        ...(globalMemoryEnabled ? [] : ['northcx-user-memory']),
+        ...(chatConfig?.searchMode === 'off' ? ['northcx-web-browsing'] : []),
       ]),
       /** What the agent turned on: a user-defined MCP is listed only from here. */
       optedInIds: new Set(optedInIds),
@@ -534,7 +534,7 @@ export class HeteroToolBridge {
       return builtinTools
         .filter(
           (tool) =>
-            // Undiscoverable builtins belong to LobeHub's own runs (self-review, goal supervisor,
+            // Undiscoverable builtins belong to NorthCX's own runs (self-review, goal supervisor,
             // verifier, …), which inject them explicitly; no agent picks them up by itself.
             tool.discoverable !== false &&
             !EXCLUDED_BUILTIN_IDS.has(tool.identifier) &&
@@ -542,7 +542,7 @@ export class HeteroToolBridge {
             hasServerRuntime(tool.identifier),
         )
         .map((tool) => {
-          const manifest = tool.manifest as LobeToolManifest;
+          const manifest = tool.manifest as NorthCXToolManifest;
           return {
             connectorIdentifier: tool.identifier,
             description: tool.description ?? manifest.meta?.description ?? '',
@@ -584,7 +584,7 @@ export class HeteroToolBridge {
         this.getToolSettings(),
       ]);
       // Only a connector with a real MCP endpoint runs over MCP; an app connected without one
-      // (Composio, LobeHub Skills) is listed from its own source below, as native discovery does.
+      // (Composio, NorthCX Skills) is listed from its own source below, as native discovery does.
       const connectors = rows.filter(
         (row) =>
           row.isEnabled &&
@@ -623,11 +623,11 @@ export class HeteroToolBridge {
 
       const [composio, skills] = await Promise.all([
         this.readComposioManifests(),
-        this.readLobehubSkillManifests(),
+        this.readNorthCXSkillManifests(),
       ]);
       const manifests = [
         ...composio.map((manifest) => ({ execution: 'composio' as const, manifest })),
-        ...skills.map((manifest) => ({ execution: 'lobehubSkill' as const, manifest })),
+        ...skills.map((manifest) => ({ execution: 'northcxSkill' as const, manifest })),
       ].filter(({ manifest }) => !mcpEntries.some((e) => e.identifier === manifest.identifier));
       const permitted = await this.readStoredToolPermissions(
         ctx,
@@ -660,7 +660,7 @@ export class HeteroToolBridge {
   };
 
   /**
-   * The user's stored per-tool permissions for apps listed from a manifest (Composio, LobeHub
+   * The user's stored per-tool permissions for apps listed from a manifest (Composio, NorthCX
    * Skills). Those manifests do not carry them; native discovery patches them in
    * (`patchConnectorPermissions`), turning `needs_approval` into an approval. The bridge cannot
    * ask for approval yet, so only `auto` tools without a mandatory approval pass. A tool with no
@@ -704,20 +704,20 @@ export class HeteroToolBridge {
       .getComposioManifests({ agentId: this.run.agentId, topicId: this.run.topicId })
       .catch((error) => {
         log('composio manifests failed: %O', error);
-        return [] as LobeToolManifest[];
+        return [] as NorthCXToolManifest[];
       });
 
-  /** The user's connected LobeHub Skills (GitHub, …), as native discovery reads them. */
-  private readLobehubSkillManifests = async (): Promise<LobeToolManifest[]> => {
+  /** The user's connected NorthCX Skills (GitHub, …), as native discovery reads them. */
+  private readNorthCXSkillManifests = async (): Promise<NorthCXToolManifest[]> => {
     try {
       const settings = await new UserModel(this.db, this.run.userId).getUserSettings();
       const market = new MarketService({
         accessToken: (settings?.market as { accessToken?: string } | undefined)?.accessToken,
         userInfo: { userId: this.run.userId },
       });
-      return await market.getLobehubSkillManifests();
+      return await market.getNorthCXSkillManifests();
     } catch (error) {
-      log('lobehub skill manifests failed: %O', error);
+      log('northcx skill manifests failed: %O', error);
       return [];
     }
   };
@@ -740,7 +740,7 @@ export class HeteroToolBridge {
  * a cycle or a tree deeper than `MAX_RUN_TREE_DEPTH` leaves the root unknown rather than guessed.
  */
 const resolveRootAgentId = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   child: { parentOperationId: string; topicId: string | null; userId: string },
 ): Promise<string | undefined> => {
   const seen = new Set<string>();
@@ -769,7 +769,7 @@ const resolveRootAgentId = async (
 
 /** What a connector call of the run resolves with, as the `connector` routes build it. */
 const buildConnectorContext = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   { userId, workspaceId }: HeteroToolRun,
   gateKeeper: Awaited<ReturnType<typeof KeyVaultsGateKeeper.initWithEnvKey>>,
   marketAccessToken?: string,

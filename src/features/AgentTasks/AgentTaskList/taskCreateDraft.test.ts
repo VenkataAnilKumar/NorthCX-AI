@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { persistTaskCreateDraft, readTaskCreateDraft } from './taskCreateDraft';
 
-const KEY = 'lobehub:task-create-draft:workspace-1:all';
+const KEY = 'northcx:task-create-draft:workspace-1:all';
 
 describe('taskCreateDraft', () => {
   beforeEach(() => {

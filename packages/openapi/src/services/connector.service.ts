@@ -4,7 +4,7 @@ import { AgentModel } from '@/database/models/agent';
 import { ConnectorModel, type PublicConnectorRecord } from '@/database/models/connector';
 import { ConnectorToolModel } from '@/database/models/connectorTool';
 import { ConnectorToolPermission } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { connectorRouter } from '@/server/routers/lambda/connector';
 
 import { BaseService } from '../common/base.service';
@@ -53,7 +53,7 @@ export class ConnectorRestService extends BaseService {
   private readonly connectorToolModel: ConnectorToolModel;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string | null,
     workspaceId?: string,
     workspaceRole?: string,

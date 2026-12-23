@@ -1,7 +1,7 @@
 import { and, eq, exists, sql } from 'drizzle-orm';
 
 import { goalNodes, goals, topics } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { buildWorkspaceWhere } from '../utils/workspace';
 
 /**
@@ -15,7 +15,7 @@ import { buildWorkspaceWhere } from '../utils/workspace';
  * inner FROM resolves to `goals.id` and never matches.
  */
 export const topicHasGoal = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: { userId: string; workspaceId?: string },
 ) => {
   const linkedGoal = db

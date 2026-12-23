@@ -16,7 +16,7 @@ import { type GoalSubscriptionRow, goalSubscriptions } from '@/database/schemas/
 import { metricPoints, metrics } from '@/database/schemas/metric';
 import { widgetRuns, widgets, widgetVersions } from '@/database/schemas/widget';
 import { workspaceMembers } from '@/database/schemas/workspace';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { widgetRunLeaseMs } from '../widget/lease';
 import { WIDGET_SANDBOX_MAX_TIMEOUT_MS } from '../widget/sandbox/types';
@@ -57,12 +57,12 @@ const unavailable = () =>
 /** Existing runs and points are the only observation storage. */
 export class GoalSubscriptionService {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}
 
-  private async goal(db: LobeChatDatabase, id: string, manage = false) {
+  private async goal(db: NorthCXDatabase, id: string, manage = false) {
     const goal = await new GoalModel(db, this.userId, this.workspaceId).lockById(id);
     if (!goal) throw unavailable();
     if (
@@ -108,7 +108,7 @@ export class GoalSubscriptionService {
   }
 
   private async source(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     sub: Pick<GoalSubscriptionRow, 'widgetId' | 'metricId' | 'confirmedVersionId' | 'binding'>,
     owner: string,
   ) {
@@ -154,7 +154,7 @@ export class GoalSubscriptionService {
     return { widget, version, metric };
   }
 
-  private async baseline(db: LobeChatDatabase, widgetId: string): Promise<GoalSubscriptionCursor> {
+  private async baseline(db: NorthCXDatabase, widgetId: string): Promise<GoalSubscriptionCursor> {
     await db.select({ id: widgets.id }).from(widgets).where(eq(widgets.id, widgetId)).for('update');
     const [last] = await db
       .select({ createdAt: instant(widgetRuns.createdAt), runId: widgetRuns.id })
@@ -171,7 +171,7 @@ export class GoalSubscriptionService {
   ) => {
     const input = bindSubscriptionSchema.parse(raw);
     return this.db.transaction(async (tx) => {
-      const db = tx as unknown as LobeChatDatabase;
+      const db = tx as unknown as NorthCXDatabase;
       const goal = await this.goal(db, input.goalId, true);
       const widget = await new WidgetModel(db, goal.userId, this.workspaceId).findById(
         input.widgetId,
@@ -244,7 +244,7 @@ export class GoalSubscriptionService {
   update = async (raw: z.infer<typeof updateSubscriptionSchema>) => {
     const input = updateSubscriptionSchema.parse(raw);
     return this.db.transaction(async (tx) => {
-      const db = tx as unknown as LobeChatDatabase;
+      const db = tx as unknown as NorthCXDatabase;
       const [sub] = await db
         .select()
         .from(goalSubscriptions)
@@ -303,7 +303,7 @@ export class GoalSubscriptionService {
   /** Stable Dashboard handoff: no projections or copied Goal points. */
   list = async (goalId: string) =>
     this.db.transaction(async (tx) => {
-      const db = tx as unknown as LobeChatDatabase;
+      const db = tx as unknown as NorthCXDatabase;
       const goal = await this.goal(db, goalId);
       const rows = await db
         .select()
@@ -417,7 +417,7 @@ export class GoalSubscriptionService {
       );
     });
 
-  private async acceptedPoint(db: LobeChatDatabase, sub: GoalSubscriptionRow) {
+  private async acceptedPoint(db: NorthCXDatabase, sub: GoalSubscriptionRow) {
     if (!sub.metricId || !sub.cursor.observation) return undefined;
     const [point] = await db
       .select()
@@ -444,7 +444,7 @@ export class GoalSubscriptionService {
   /** Numeric acceptance reads only the committed, still fresh authoritative point. */
   criterion = async (goalId: string, key: string) =>
     this.db.transaction(async (tx) => {
-      const db = tx as unknown as LobeChatDatabase;
+      const db = tx as unknown as NorthCXDatabase;
       const goal = await this.goal(db, goalId);
       const rows = await db
         .select()
@@ -493,7 +493,7 @@ export class GoalSubscriptionService {
     // access checks and locks below.
     if (!(await this.hasBindings(goalId))) return empty();
     return this.db.transaction(async (tx) => {
-      const db = tx as unknown as LobeChatDatabase;
+      const db = tx as unknown as NorthCXDatabase;
       await this.goal(db, goalId);
       const rows = await db
         .select()
@@ -527,7 +527,7 @@ export class GoalSubscriptionService {
     // Runs on every unmanaged tick; nothing to acknowledge without an enabled binding.
     if (!(await this.hasBindings(goalId, { enabledOnly: true }))) return;
     return this.db.transaction(async (tx) => {
-      const db = tx as unknown as LobeChatDatabase;
+      const db = tx as unknown as NorthCXDatabase;
       const goal = await this.goal(db, goalId);
       if (goal.config?.manager || !['planning', 'running'].includes(goal.status)) return;
       const rows = await db
@@ -571,7 +571,7 @@ export class GoalSubscriptionService {
 
   consume = async (id: string, revision?: number) => {
     const wake = await this.db.transaction(async (tx) => {
-      const db = tx as unknown as LobeChatDatabase;
+      const db = tx as unknown as NorthCXDatabase;
       const [hint] = await db.select().from(goalSubscriptions).where(eq(goalSubscriptions.id, id));
       if (!hint) return;
       const goal = await this.goal(db, hint.goalId);
@@ -764,7 +764,7 @@ export class GoalSubscriptionService {
       });
   };
 
-  static async forWidget(db: LobeChatDatabase, widgetId: string) {
+  static async forWidget(db: NorthCXDatabase, widgetId: string) {
     const subs = await db
       .select()
       .from(goalSubscriptions)
@@ -778,7 +778,7 @@ export class GoalSubscriptionService {
         );
   }
 
-  static async forGoal(db: LobeChatDatabase, goalId: string) {
+  static async forGoal(db: NorthCXDatabase, goalId: string) {
     const subs = await db
       .select()
       .from(goalSubscriptions)
@@ -790,7 +790,7 @@ export class GoalSubscriptionService {
   }
 
   /** Bounded cyclic pass. Stable UUID ordering; scheduling never depends on notification delivery. */
-  static async reconcile(db: LobeChatDatabase, after?: string, limit = 100) {
+  static async reconcile(db: NorthCXDatabase, after?: string, limit = 100) {
     const rows = await db
       .select()
       .from(goalSubscriptions)

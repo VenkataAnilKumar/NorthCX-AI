@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import type { LobeAgentSettings } from '../../session';
+import type { NorthCXAgentSettings } from '../../session';
 import type { UserGeneralConfig } from './general';
 import type { UserHotkeyConfig } from './hotkey';
 import type { UserImageConfig } from './image';
@@ -13,7 +13,7 @@ import type { ServiceModelTierConfig, UserServiceModelConfig } from './systemAge
 import type { UserToolConfig } from './tool';
 import type { UserTTSConfig } from './tts';
 
-export type UserDefaultAgent = LobeAgentSettings;
+export type UserDefaultAgent = NorthCXAgentSettings;
 
 export * from './filesConfig';
 export * from './general';

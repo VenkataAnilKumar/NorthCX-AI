@@ -5,7 +5,7 @@ import debug from 'debug';
 
 import type { DeviceClientGetter } from './types';
 
-const log = debug('lobe-server:device-gateway');
+const log = debug('northcx-server:device-gateway');
 
 /**
  * Generic helper for granular device read RPCs (git branch / PR /

@@ -52,7 +52,7 @@ vi.mock('./procedures', async () => {
 });
 const caller = createCallerFactory(datasetRouter)({} as any);
 const manifest = {
-  format: 'lobehub-eval-dataset',
+  format: 'northcx-eval-dataset',
   version: 1,
   dataset: {
     name: 'Synthetic only',

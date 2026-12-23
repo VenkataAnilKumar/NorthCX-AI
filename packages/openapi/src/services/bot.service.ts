@@ -3,7 +3,7 @@ import {
   AgentBotProviderModel,
   type DecryptedBotProvider,
 } from '@/database/models/agentBotProvider';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { agentBotProviderRouter } from '@/server/routers/lambda/agentBotProvider';
 import { botMessageRouter } from '@/server/routers/lambda/botMessage';
@@ -38,7 +38,7 @@ const BOT_NOT_FOUND = 'Bot not found';
 export class BotRestService extends BaseService {
   private readonly ctx: { userId: string; workspaceId?: string };
 
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
     this.ctx = { userId: this.userId, workspaceId };
   }

@@ -9,7 +9,7 @@ import {
 } from './index';
 
 const HEADER = `The following skills are installed and provide specialized instructions for specific tasks.
-Use the activateSkill tool to load a skill when the user's task matches its description. activateSkill loads installed skills only: a skill the user links by URL is not installed, even when a listed skill has the same name, so install it with the Skill Store (lobe-skill-store) first and activate it by the name the install returns.`;
+Use the activateSkill tool to load a skill when the user's task matches its description. activateSkill loads installed skills only: a skill the user links by URL is not installed, even when a listed skill has the same name, so install it with the Skill Store (northcx-skill-store) first and activate it by the name the install returns.`;
 
 describe('skillPrompt', () => {
   it('should generate skill tag with location', () => {
@@ -133,7 +133,7 @@ For a skill with source="project" or source="device", load it with activateSkill
 
     const prompt = skillsPrompts(skills, { canInstallSkill: false });
 
-    expect(prompt).not.toContain('lobe-skill-store');
+    expect(prompt).not.toContain('northcx-skill-store');
     expect(prompt).toContain('cannot be installed in this run');
   });
 
@@ -156,7 +156,7 @@ describe('resourcesTreePrompt', () => {
 
 describe('skillsPrompts list budget', () => {
   /**
-   * Mirrors issue lobehub#22284: a device with 483 skills whose descriptions
+   * Mirrors issue northcx#22284: a device with 483 skills whose descriptions
    * follow real SKILL.md lengths (median ~225 chars, long tail to ~1000).
    */
   const manyDeviceSkills = (count: number): SkillItem[] =>

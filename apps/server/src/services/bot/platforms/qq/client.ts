@@ -183,7 +183,7 @@ class QQGatewayClient implements PlatformClient {
 
       const chatConfig: any = {
         adapters: { qq: adapter },
-        userName: `lobehub-gateway-${this.applicationId}`,
+        userName: `northcx-gateway-${this.applicationId}`,
       };
 
       if (this.context.redisClient) {

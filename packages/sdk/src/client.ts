@@ -1,9 +1,9 @@
 import { DEFAULT_BASE_URL } from './constants';
-import { toLobeHubError } from './errors';
+import { toNorthCXError } from './errors';
 import type { Client, Config, RequestResult } from './generated/client';
 import { createClient, createConfig } from './generated/client';
 import type { Generations, Options, Runs } from './generated/sdk.gen';
-import { Files, LobeHub, Responses } from './generated/sdk.gen';
+import { Files, NorthCX, Responses } from './generated/sdk.gen';
 import type {
   PostApiV1FilesErrors,
   PostApiV1FilesResponses,
@@ -26,7 +26,7 @@ import { toUploadFile } from './uploads';
 
 export const WORKSPACE_HEADER = 'X-Workspace-Id';
 
-export interface LobeHubOptions<ThrowOnError extends boolean = false> extends Omit<
+export interface NorthCXOptions<ThrowOnError extends boolean = false> extends Omit<
   Config,
   'auth' | 'baseUrl' | 'throwOnError'
 > {
@@ -36,12 +36,12 @@ export interface LobeHubOptions<ThrowOnError extends boolean = false> extends Om
    * one. Takes precedence over `apiKey`.
    */
   accessToken?: () => Promise<string> | string;
-  /** LobeHub API Key (`sk-lh-...`) or an OIDC JWT */
+  /** NorthCX API Key (`sk-ncx-...`) or an OIDC JWT */
   apiKey?: string;
   /** API origin, defaults to a local app (`http://localhost:3210`) */
   baseURL?: string;
   /**
-   * Throw `LobeHubAPIError` instead of returning `{ error }`. Every method's
+   * Throw `NorthCXAPIError` instead of returning `{ error }`. Every method's
    * return type follows: `{ data, request, response }` with `data` always set.
    */
   throwOnError?: ThrowOnError;
@@ -57,13 +57,13 @@ export type ResponseStreamOptions = Omit<
   'body' | 'parseAs' | 'throwOnError'
 >;
 
-/** `lobehub.responses`, plus `stream()` for typed server-sent events. */
+/** `northcx.responses`, plus `stream()` for typed server-sent events. */
 export class ResponsesResource extends Responses {
   /**
    * Start a response with `stream: true` and iterate its typed events:
    *
    * ```ts
-   * for await (const event of lobehub.responses.stream({ input, model })) {
+   * for await (const event of northcx.responses.stream({ input, model })) {
    *   if (event.type === 'response.output_text.delta') process.stdout.write(event.delta);
    * }
    * ```
@@ -93,14 +93,14 @@ export type UploadRequestOptions<ThrowOnError extends boolean> = Omit<
   'body' | 'path' | 'query'
 >;
 
-/** `lobehub.files`, plus `upload()` for any file source. */
+/** `northcx.files`, plus `upload()` for any file source. */
 export class FilesResource extends Files {
   /**
    * Upload a `File` / `Blob`, raw bytes (`Buffer`, `Uint8Array`,
    * `ArrayBuffer`) or a local file path:
    *
    * ```ts
-   * const { data } = await lobehub.files.upload('./report.pdf', { knowledgeBaseId });
+   * const { data } = await northcx.files.upload('./report.pdf', { knowledgeBaseId });
    * ```
    */
   upload<ThrowOnError extends boolean = false>(
@@ -160,11 +160,11 @@ const anySignal = (signals: AbortSignal[]) => {
 };
 
 /**
- * The resource-style client returned by `createLobeHub`: every generated
- * resource (`lobehub.agents`, `lobehub.topics`, …) plus `paginate`,
+ * The resource-style client returned by `createNorthCX`: every generated
+ * resource (`northcx.agents`, `northcx.topics`, …) plus `paginate`,
  * `responses.stream`, `runs.stream` / `runs.wait`, `files.upload` and `generations.wait`.
  */
-export class LobeHubClient extends LobeHub {
+export class NorthCXClient extends NorthCX {
   readonly #client: Client;
   #files?: FilesResource;
   #generations?: GenerationsResource;
@@ -196,7 +196,7 @@ export class LobeHubClient extends LobeHub {
    * Iterate every item of a cursor-paginated list across pages:
    *
    * ```ts
-   * for await (const agent of lobehub.paginate(lobehub.agents.list, { query: { limit: 50 } })) {
+   * for await (const agent of northcx.paginate(northcx.agents.list, { query: { limit: 50 } })) {
    *   console.log(agent.id);
    * }
    * ```
@@ -222,10 +222,10 @@ type ThrowingMethod<F> = F extends (...args: infer Args) => Promise<infer Result
 
 type ThrowingResource<R> = { [K in keyof R]: ThrowingMethod<R[K]> };
 
-/** `LobeHubClient` whose methods all reject with `LobeHubAPIError` and always return `data`. */
-export type ThrowingLobeHubClient = {
-  [K in keyof LobeHubClient]: K extends 'paginate'
-    ? LobeHubClient[K]
+/** `NorthCXClient` whose methods all reject with `NorthCXAPIError` and always return `data`. */
+export type ThrowingNorthCXClient = {
+  [K in keyof NorthCXClient]: K extends 'paginate'
+    ? NorthCXClient[K]
     : K extends 'responses'
       ? ThrowingResource<ResponsesResource> & Pick<ResponsesResource, 'stream'>
       : K extends 'runs'
@@ -239,21 +239,21 @@ export type ThrowingLobeHubClient = {
             }
           : K extends 'generations'
             ? ThrowingResource<Generations> & Pick<GenerationsResource, 'wait'>
-            : ThrowingResource<LobeHubClient[K]>;
+            : ThrowingResource<NorthCXClient[K]>;
 };
 
 /**
- * Create a resource-style LobeHub API client: `lobehub.agents.list()`,
- * `lobehub.files.upload()`, `lobehub.users.me()`, …
+ * Create a resource-style NorthCX API client: `northcx.agents.list()`,
+ * `northcx.files.upload()`, `northcx.users.me()`, …
  *
  * Resources, methods, and schemas are generated from
  * `packages/openapi/openapi.yml` — run `bun generate` after the spec changes.
  */
-export function createLobeHub(options: LobeHubOptions<false>): LobeHubClient;
-export function createLobeHub(options: LobeHubOptions<true>): ThrowingLobeHubClient;
-export function createLobeHub(
-  options: LobeHubOptions<boolean>,
-): LobeHubClient | ThrowingLobeHubClient {
+export function createNorthCX(options: NorthCXOptions<false>): NorthCXClient;
+export function createNorthCX(options: NorthCXOptions<true>): ThrowingNorthCXClient;
+export function createNorthCX(
+  options: NorthCXOptions<boolean>,
+): NorthCXClient | ThrowingNorthCXClient {
   const {
     accessToken,
     apiKey,
@@ -265,7 +265,7 @@ export function createLobeHub(
     ...clientConfig
   } = options;
   if (!accessToken && !apiKey)
-    throw new Error('createLobeHub needs an apiKey or an accessToken provider');
+    throw new Error('createNorthCX needs an apiKey or an accessToken provider');
 
   const client = createClient(
     createConfig({
@@ -293,7 +293,7 @@ export function createLobeHub(
     });
     return request;
   });
-  client.interceptors.error.use((error, response) => toLobeHubError(error, response));
+  client.interceptors.error.use((error, response) => toNorthCXError(error, response));
 
-  return new LobeHubClient({ client });
+  return new NorthCXClient({ client });
 }

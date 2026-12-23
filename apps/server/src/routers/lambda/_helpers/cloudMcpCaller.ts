@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 
 import { UserModel } from '@/database/models/user';
 import { resolveMarketUserContext } from '@/libs/trpc/lambda/middleware';
@@ -16,7 +16,7 @@ import { resolveRequestFileService } from './requestFileService';
  */
 export const resolveRequestCloudMcpCaller = async (ctx: {
   marketAccessToken?: string;
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: string | null;
 }): Promise<CloudMcpCaller | undefined> => {

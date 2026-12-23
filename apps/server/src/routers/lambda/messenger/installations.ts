@@ -5,7 +5,7 @@ import { z } from 'zod';
 import type { SafeMessengerAccountLink } from '@/database/models/messengerAccountLink';
 import type { DecryptedMessengerInstallation } from '@/database/models/messengerInstallation';
 import { MessengerInstallationModel } from '@/database/models/messengerInstallation';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { router } from '@/libs/trpc/lambda';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { SlackApi } from '@/server/services/bot/platforms/slack/api';
@@ -34,7 +34,7 @@ const extractSlackAuthErrorCode = (error: unknown): string | null => {
 };
 
 const reconcileSlackInstallation = async (
-  serverDB: LobeChatDatabase,
+  serverDB: NorthCXDatabase,
   row: DecryptedMessengerInstallation,
 ): Promise<DecryptedMessengerInstallation | null> => {
   if (row.platform !== 'slack') return row;
@@ -160,7 +160,7 @@ export const installationsRouter = router({
         });
       }
       // Authorization: only the user who initiated the install can disconnect
-      // it. Workspace admins who installed via a different LobeHub account
+      // it. Workspace admins who installed via a different NorthCX account
       // can disconnect through their own settings page.
       if (row.installedByUserId !== ctx.userId) {
         throw new TRPCError({

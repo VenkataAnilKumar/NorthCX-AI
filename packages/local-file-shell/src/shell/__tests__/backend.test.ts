@@ -59,7 +59,7 @@ describe('ShellBackend injection', () => {
   let tmpDir: string;
 
   beforeEach(() => {
-    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lobehub-shell-backend-'));
+    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'northcx-shell-backend-'));
   });
 
   afterEach(() => {

@@ -5,10 +5,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getTestDB } from '../../core/getTestDB';
 import type { NewDocument } from '../../schemas';
 import { documents, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { DocumentModel } from '../document';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'doccov-user';
 const targetUserId = 'doccov-target-user';
@@ -183,10 +183,10 @@ describe('DocumentModel coverage edges', () => {
       // has been read.
       const transaction = serverDB.transaction.bind(serverDB);
       vi.spyOn(serverDB, 'transaction').mockImplementationOnce(((
-        callback: (trx: LobeChatDatabase) => Promise<unknown>,
+        callback: (trx: NorthCXDatabase) => Promise<unknown>,
       ) =>
         transaction(async (trx) => {
-          const tx = trx as unknown as LobeChatDatabase;
+          const tx = trx as unknown as NorthCXDatabase;
           const findMany = tx.query.documents.findMany.bind(tx.query.documents);
           vi.spyOn(tx.query.documents, 'findMany')
             .mockImplementationOnce(findMany)
@@ -199,7 +199,7 @@ describe('DocumentModel coverage edges', () => {
                 return rows;
               })) as typeof findMany);
           return callback(tx);
-        })) as unknown as LobeChatDatabase['transaction']);
+        })) as unknown as NorthCXDatabase['transaction']);
 
       const { rootId } = await documentModel.copyToWorkspace('doccov-root', null, targetUserId);
 

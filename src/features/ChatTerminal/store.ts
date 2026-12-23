@@ -6,7 +6,7 @@ import { electronTerminalService } from '@/services/electron/terminal';
 import { DeviceTerminalSession } from './deviceTerminal';
 import { xtermManager } from './xtermManager';
 
-const log = debug('lobe-desktop:chat-terminal');
+const log = debug('northcx-desktop:chat-terminal');
 
 /** What a freshly spawned session reports back, from either transport. */
 interface SpawnedSession {

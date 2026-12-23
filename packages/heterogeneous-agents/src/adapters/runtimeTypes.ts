@@ -40,7 +40,7 @@ export interface HarnessLaunchArgsParams {
   resumeSessionId?: string;
 }
 
-/** The `lh` guide and prompt a run answering a LobeHub conversation starts with. */
+/** The `lh` guide and prompt a run answering a NorthCX conversation starts with. */
 export interface HarnessConversationInput {
   args: string[];
   prompt: AgentPromptInput;
@@ -119,16 +119,16 @@ export interface PrepareServerDefaultBindingContext {
 export interface HarnessRuntime {
   /** One-shot CLI argv; absent for harnesses that run only over a session transport (ACP, RPC). */
   buildArgs?: (params: HarnessLaunchArgsParams) => string[];
-  /** Folds the `lh` guide into a run that answers a LobeHub conversation. */
+  /** Folds the `lh` guide into a run that answers a NorthCX conversation. */
   prepareConversationInput?: (
     prompt: AgentPromptInput,
     params: HarnessConversationInputParams,
   ) => Promise<HarnessConversationInput>;
-  /** Runs the CLI on a LobeHub provider the user selected. */
+  /** Runs the CLI on a NorthCX provider the user selected. */
   prepareProviderBinding?: (
     context: PrepareProviderBindingContext,
   ) => Promise<ProviderBindingPlan> | ProviderBindingPlan;
-  /** Runs the CLI on LobeHub's server-default models through the gateway ingress. */
+  /** Runs the CLI on NorthCX's server-default models through the gateway ingress. */
   prepareServerDefaultBinding?: (
     context: PrepareServerDefaultBindingContext,
   ) => Promise<ProviderBindingPlan> | ProviderBindingPlan;

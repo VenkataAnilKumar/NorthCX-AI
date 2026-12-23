@@ -1,4 +1,4 @@
-export const AgentDocumentsIdentifier = 'lobe-agent-documents';
+export const AgentDocumentsIdentifier = 'northcx-agent-documents';
 
 /**
  * Upper bound on the characters a single readDocument result feeds back into the

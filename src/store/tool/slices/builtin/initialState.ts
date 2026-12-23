@@ -1,6 +1,6 @@
 import { builtinSkillManifests } from '@northcx/builtin-skills/manifests';
 import { builtinTools, defaultUninstalledBuiltinTools } from '@northcx/builtin-tools';
-import { type BuiltinSkillManifest, type LobeBuiltinTool } from '@northcx/types';
+import { type BuiltinSkillManifest, type NorthCXBuiltinTool } from '@northcx/types';
 
 import { filterBuiltinSkills } from '@/helpers/skillFilters';
 import { createReplicaState, type ReplicaState } from '@/libs/replica';
@@ -8,7 +8,7 @@ import { createReplicaState, type ReplicaState } from '@/libs/replica';
 export interface BuiltinToolState {
   builtinSkills: BuiltinSkillManifest[];
   builtinToolLoading: Record<string, boolean>;
-  builtinTools: LobeBuiltinTool[];
+  builtinTools: NorthCXBuiltinTool[];
   /**
    * Whether the uninstalled-tools view has been filled (from storage or the
    * server). Gates the replica lens: before the first hydrate / replace the

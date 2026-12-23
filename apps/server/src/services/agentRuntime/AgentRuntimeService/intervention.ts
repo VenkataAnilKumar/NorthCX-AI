@@ -10,7 +10,7 @@ import { type PendingInterventionsResult } from '../types';
 import { INTERVENTION_LIFECYCLE_CHECKPOINT_KEY } from './constants';
 import type { AgentRuntimeServiceContext, InterventionLifecycleCheckpoint } from './types';
 
-const log = debug('lobe-server:agent-runtime-service');
+const log = debug('northcx-server:agent-runtime-service');
 
 /** What this module reads off the service. */
 export type InterventionDeps = Pick<

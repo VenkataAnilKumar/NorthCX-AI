@@ -10,7 +10,7 @@ import * as businessConst from '@northcx/business-const';
  */
 const configuredApiKeyPrefix = (businessConst as Record<string, unknown>).API_KEY_PREFIX;
 export const API_KEY_PREFIX =
-  typeof configuredApiKeyPrefix === 'string' ? configuredApiKeyPrefix : 'sk-lh-';
+  typeof configuredApiKeyPrefix === 'string' ? configuredApiKeyPrefix : 'sk-ncx-';
 
 /**
  * Target length of a newly issued key in characters, prefix included. A long or

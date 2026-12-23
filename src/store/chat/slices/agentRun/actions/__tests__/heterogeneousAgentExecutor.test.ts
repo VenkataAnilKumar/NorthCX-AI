@@ -1,6 +1,6 @@
 /** CLI stream → tool persistence, turn chaining and final snapshot regression tests. */
 
-import type * as LobeChatConst from '@northcx/const';
+import type * as NorthCXConst from '@northcx/const';
 import { HeterogeneousAgentSessionErrorCode } from '@northcx/electron-client-ipc';
 import type { ChatTopicMetadata, HeterogeneousProviderConfig } from '@northcx/types';
 import { ThreadStatus } from '@northcx/types';
@@ -128,7 +128,7 @@ vi.mock('../transports/gateway/gatewayEventHandler', () => ({
 // module-evaluation time (which happens during collection, before any test).
 const desktopFlag = vi.hoisted(() => ({ value: false }));
 vi.mock('@northcx/const', async (importOriginal) => {
-  const actual = await importOriginal<typeof LobeChatConst>();
+  const actual = await importOriginal<typeof NorthCXConst>();
   return {
     ...actual,
     get isDesktop() {
@@ -307,7 +307,7 @@ describe('heterogeneousAgentExecutor DB persistence', () => {
     },
     { provider: { command: 'claude', type: 'claude-code' }, expectedOperations: ['op-1', 'op-2'] },
     {
-      provider: { command: 'pi', env: { LOBEHUB_OPERATION_ID: 'user-override' }, type: 'pi' },
+      provider: { command: 'pi', env: { NORTHCX_OPERATION_ID: 'user-override' }, type: 'pi' },
       expectedOperations: ['user-override', 'user-override'],
     },
   ] satisfies {
@@ -340,10 +340,10 @@ describe('heterogeneousAgentExecutor DB persistence', () => {
             agentType: provider.type,
             command: provider.command,
             env: {
-              LOBEHUB_AGENT_ID: 'agent-1',
-              ...(operationId ? { LOBEHUB_OPERATION_ID: operationId } : {}),
-              LOBEHUB_TOPIC_ID: 'topic-1',
-              LOBEHUB_WORKSPACE_ID: 'ws-1',
+              NORTHCX_AGENT_ID: 'agent-1',
+              ...(operationId ? { NORTHCX_OPERATION_ID: operationId } : {}),
+              NORTHCX_TOPIC_ID: 'topic-1',
+              NORTHCX_WORKSPACE_ID: 'ws-1',
             }, // captured workspace, not live navigation
           }),
         ),
@@ -556,7 +556,7 @@ describe('heterogeneousAgentExecutor DB persistence', () => {
       );
     });
 
-    it.each(['lobehub/claude-server', 'lobehub-default'])(
+    it.each(['northcx/claude-server', 'northcx-default'])(
       'persists the catalog model instead of the CLI report %s',
       async (reportedModel) => {
         await runWithEvents(
@@ -572,13 +572,13 @@ describe('heterogeneousAgentExecutor DB persistence', () => {
 
         expect(mockUpdateMessage).toHaveBeenCalledWith(
           'ast-initial',
-          expect.objectContaining({ model: 'claude-server', provider: 'lobehub' }),
+          expect.objectContaining({ model: 'claude-server', provider: 'northcx' }),
           expect.anything(),
         );
         expect(
           mockUpdateMessage.mock.calls.every(
             ([, val]: any) =>
-              val.model !== 'lobehub/claude-server' && val.model !== 'lobehub-default',
+              val.model !== 'northcx/claude-server' && val.model !== 'northcx-default',
           ),
         ).toBe(true);
       },

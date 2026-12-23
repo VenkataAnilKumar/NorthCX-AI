@@ -15,7 +15,7 @@ const parse = (url: string) => {
   return parsed;
 };
 
-const pr = parse('https://github.com/lobehub/lobehub/pull/20171');
+const pr = parse('https://github.com/northcx/northcx/pull/20171');
 const now = new Date('2026-10-06T00:00:00Z');
 
 describe('acceptance pull request links', () => {
@@ -23,7 +23,7 @@ describe('acceptance pull request links', () => {
     const first = addPullRequestLink(undefined, pr, 'Durable waits', now);
     const again = addPullRequestLink(
       first,
-      parse('https://github.com/LobeHub/LobeHub/pull/20171/files'),
+      parse('https://github.com/NorthCX/NorthCX/pull/20171/files'),
       undefined,
       new Date('2026-10-07T00:00:00Z'),
     );
@@ -33,15 +33,15 @@ describe('acceptance pull request links', () => {
         linkedAt: now.toISOString(),
         number: 20171,
         provider: 'github',
-        repoFullName: 'LobeHub/LobeHub',
+        repoFullName: 'NorthCX/NorthCX',
         title: 'Durable waits',
-        url: 'https://github.com/LobeHub/LobeHub/pull/20171',
+        url: 'https://github.com/NorthCX/NorthCX/pull/20171',
       },
     ]);
   });
 
   it('keeps stacked PRs side by side and unlinks one without touching the other', () => {
-    const stacked = parse('https://github.com/lobehub/lobehub/pull/20172');
+    const stacked = parse('https://github.com/northcx/northcx/pull/20172');
     const links = addPullRequestLink(
       addPullRequestLink(undefined, pr, undefined, now),
       stacked,
@@ -51,7 +51,7 @@ describe('acceptance pull request links', () => {
 
     expect(removePullRequestLink(links, pr)).toEqual([links[1]]);
     expect(
-      removePullRequestLink(links, parse('https://github.com/lobehub/lobehub/pull/2017')),
+      removePullRequestLink(links, parse('https://github.com/northcx/northcx/pull/2017')),
     ).toBeNull();
   });
 
@@ -62,7 +62,7 @@ describe('acceptance pull request links', () => {
       mergedAt: null,
       number: 20171,
       provider: 'github',
-      repoFullName: 'lobehub/lobehub',
+      repoFullName: 'northcx/northcx',
       reviewDecision: 'approved',
       state: 'open',
       title: 'From provider',
@@ -72,11 +72,11 @@ describe('acceptance pull request links', () => {
     const links = addPullRequestLink(
       addPullRequestLink(
         undefined,
-        parse('https://github.com/LOBEHUB/lobehub/pull/20171'),
+        parse('https://github.com/NORTHCX/northcx/pull/20171'),
         undefined,
         now,
       ),
-      parse('https://github.com/lobehub/lobehub/pull/20172'),
+      parse('https://github.com/northcx/northcx/pull/20172'),
       'Stacked CLI',
       now,
     );

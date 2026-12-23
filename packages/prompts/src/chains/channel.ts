@@ -57,7 +57,7 @@ Do not restart tasks that were already completed in this conversation. A new req
 };
 
 /**
- * Appended to a native run's system role. Its `lobe-channel` tools describe themselves in the
+ * Appended to a native run's system role. Its `northcx-channel` tools describe themselves in the
  * tool's own system role, so only the shared context is added here.
  */
 export const CHANNEL_INSTRUCTIONS = channelContextInstructions('native');
@@ -66,7 +66,7 @@ export const CHANNEL_INSTRUCTIONS = channelContextInstructions('native');
 export const CHANNEL_CLI_INSTRUCTIONS = `${channelContextInstructions('cli')}\n${buildChannelToolGuide('cli')}`;
 
 /**
- * The builtin `lobe-channel` tool's system role: the same capabilities as the CLI guide, named by
+ * The builtin `northcx-channel` tool's system role: the same capabilities as the CLI guide, named by
  * their tools. Generated here so the two never drift; see `./channelCapabilities`.
  */
 export const CHANNEL_NATIVE_TOOL_GUIDE = buildChannelToolGuide('native');
@@ -147,7 +147,7 @@ const credentialsHint = ({ env, keys, usable }: ChannelPromptCredentials) =>
     usable && env
       ? 'On a cloud computer each one is in your environment as a variable (git and gh use GITHUB_TOKEN on their own), so use it and do not ask again. If it is not set, say this computer cannot receive it. Never print, encode or write out their values.'
       : usable
-        ? 'This allows you to use them for this request, so do not ask again. In the cloud sandbox, pass the keys to lobe-creds.injectCredsToSandbox. On a cloud computer, use lobe-creds.checkDeviceCredential, then authorizeDeviceCredential, then runCommand with credentialKey. If this run has neither, say it needs one of them. Never print, encode or write out their values.'
+        ? 'This allows you to use them for this request, so do not ask again. In the cloud sandbox, pass the keys to northcx-creds.injectCredsToSandbox. On a cloud computer, use northcx-creds.checkDeviceCredential, then authorizeDeviceCredential, then runCommand with credentialKey. If this run has neither, say it needs one of them. Never print, encode or write out their values.'
         : 'This runtime cannot use saved credentials. Say so, and never ask the person to paste the value in the chat.'
   }`;
 

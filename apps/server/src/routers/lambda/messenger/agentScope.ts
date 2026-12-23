@@ -5,7 +5,7 @@ import { and, eq } from 'drizzle-orm';
 import { RbacModel } from '@/database/models/rbac';
 import { WorkspaceModel } from '@/database/models/workspace';
 import { agents } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { notTrashed } from '@/database/utils/softDelete';
 
 const WORKSPACE_FEATURE_DISABLED_MESSAGE = 'Workspace feature is not enabled on this deployment';
@@ -25,7 +25,7 @@ export const assertWorkspaceFeatureEnabled = (): void => {
 /**
  * Resolve the workspace scope of an agent the user wants to route the System
  * Bot to, authorizing access along the way. Because the bot is shared and
- * which LobeHub context a conversation runs in is derived from the *active
+ * which NorthCX context a conversation runs in is derived from the *active
  * agent*, every place that sets the active agent must re-authorize against
  * that agent's own workspace:
  *
@@ -37,7 +37,7 @@ export const assertWorkspaceFeatureEnabled = (): void => {
  * Throws `NOT_FOUND` / `FORBIDDEN`.
  */
 export const resolveAuthorizedAgentScope = async (
-  serverDB: LobeChatDatabase,
+  serverDB: NorthCXDatabase,
   userId: string,
   agentId: string,
 ): Promise<{ title: string | null; workspaceId: string | null }> => {

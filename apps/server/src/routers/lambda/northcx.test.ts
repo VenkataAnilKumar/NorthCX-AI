@@ -449,7 +449,7 @@ describe('northcxRouter with a key', () => {
 
   it.each([
     ['an API key', { apiKeyScopes: ['*'] }],
-    ['a command-line login', { oidcAuth: { sub: 'ana' }, oidcClientId: 'lobehub-cli' }],
+    ['a command-line login', { oidcAuth: { sub: 'ana' }, oidcClientId: 'northcx-cli' }],
   ])('lets %s read but not act for the person', async (_, ctx) => {
     const agent = caller('ana', ctx);
     answers.set('/v1/approvals', () => Response.json({ approvals: [] }));

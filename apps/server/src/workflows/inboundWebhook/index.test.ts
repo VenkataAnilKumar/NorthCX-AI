@@ -5,7 +5,7 @@ import type { InboundWebhookWorkflow } from './index';
 
 const mocks = vi.hoisted(() => ({
   appEnv: {
-    APP_URL: 'https://lobehub.example.com',
+    APP_URL: 'https://northcx.example.com',
     INTERNAL_APP_URL: undefined as string | undefined,
     enableQueueAgentRuntime: false,
   },
@@ -46,7 +46,7 @@ describe('inbound webhook wake scheduler', () => {
       delay: 10,
       flowControl: { key: 'inbound-webhook.wake.webhook', parallelism: 1 },
       retries: 3,
-      url: 'https://lobehub.example.com/api/workflows/inbound-webhook/wake',
+      url: 'https://northcx.example.com/api/workflows/inbound-webhook/wake',
     });
     expect(mocks.wake).not.toHaveBeenCalled();
     expect(vi.getTimerCount()).toBe(0);
@@ -54,11 +54,11 @@ describe('inbound webhook wake scheduler', () => {
 
   it('uses the internal callback origin and clamps negative queue delays', async () => {
     mocks.appEnv.enableQueueAgentRuntime = true;
-    mocks.appEnv.INTERNAL_APP_URL = 'http://internal-lobehub:3010';
+    mocks.appEnv.INTERNAL_APP_URL = 'http://internal-northcx:3010';
     await workflow.triggerWake({ id: 'webhook' }, -2);
     expect(mocks.publish.mock.calls[0][0]).toMatchObject({
       delay: 0,
-      url: 'http://internal-lobehub:3010/api/workflows/inbound-webhook/wake',
+      url: 'http://internal-northcx:3010/api/workflows/inbound-webhook/wake',
     });
   });
 

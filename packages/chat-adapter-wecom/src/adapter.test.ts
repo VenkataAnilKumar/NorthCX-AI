@@ -49,7 +49,7 @@ const initAdapter = async (outbound?: WeComOutbound) => {
   const processMessage = vi.fn();
   await adapter.initialize({
     getLogger: () => ({ debug: vi.fn(), error: vi.fn(), info: vi.fn(), warn: vi.fn() }),
-    getUserName: () => 'lobe-bot',
+    getUserName: () => 'northcx-bot',
     processMessage,
   } as any);
   return { adapter, processMessage };

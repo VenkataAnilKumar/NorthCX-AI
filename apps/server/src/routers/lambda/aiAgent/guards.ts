@@ -2,7 +2,7 @@ import { TRPCError } from '@trpc/server';
 import { and, eq, isNull } from 'drizzle-orm';
 
 import { agentOperations, topics, workspaceMembers } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { notTrashed } from '@/database/utils/softDelete';
 import { createAgentStateManager } from '@/server/modules/AgentRuntime/factory';
 import {
@@ -12,7 +12,7 @@ import {
 import { assertCanUseWorkspaceAgent } from '@/server/routers/lambda/_helpers/workspaceAgentGuard';
 
 export const resolveHeteroTopicWorkspace = async (params: {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   requestedWorkspaceId?: string | null;
   topicId: string;
   userId: string;
@@ -61,7 +61,7 @@ export const resolveHeteroTopicWorkspace = async (params: {
  * No-op in personal mode (no workspaceId).
  */
 export const assertCanUseOperationAgent = async (params: {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   operationId: string;
   userId: string;
   workspaceId?: string | null;
@@ -100,7 +100,7 @@ const operationNotFound = () =>
  * either, so it is let through to the same `success: false`.
  */
 const assertCanStopThroughTopic = async (params: {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   topicId?: string | null;
   userId: string;
   workspaceId?: string | null;
@@ -154,7 +154,7 @@ const assertCanStopThroughTopic = async (params: {
  * here — the same exclusion the operation read guard applies.
  */
 export const assertCanControlOperation = async (params: {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   operationId: string;
   /** Reject an id found neither in the database nor in runtime metadata. */
   requireKnownOperation?: boolean;
@@ -209,7 +209,7 @@ export const assertCanControlOperation = async (params: {
  * workspace resource.
  */
 export const assertCanUseAgentRunConversation = async (params: {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   messageIds?: Array<string | null | undefined>;
   /**
    * The topic a new topic is opened from (`openedByTopicId`): it receives the

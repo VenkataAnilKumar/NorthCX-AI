@@ -23,7 +23,7 @@ export const RATING_COLUMN_WIDTH = 24;
 export const PRICE_COLUMN_WIDTH = 36;
 
 /**
- * The relative price multiplier a row shows. It reads as LobeHub credits
+ * The relative price multiplier a row shows. It reads as NorthCX credits
  * (1x = 1M credits per 1M input tokens), so only the official provider has one;
  * a model on the user's own key is billed by that provider, not in credits.
  */

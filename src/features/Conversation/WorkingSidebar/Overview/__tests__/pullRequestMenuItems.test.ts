@@ -134,7 +134,7 @@ describe('buildPullRequestMenuItems', () => {
   });
 
   it('puts the Auto-fix mark in the leading slot: alone in its group, with no icon beside it', () => {
-    // lobe-ui moves a checkbox's mark to the right edge when its list also
+    // @lobehub/ui moves a checkbox's mark to the right edge when its list also
     // holds items with icons; the Auto-fix group must hold only checkboxes.
     const ownerTopic = { agentId: 'agt-2', id: 'tpc-other', title: 'Other' };
     for (const availability of [

@@ -1,4 +1,4 @@
-import type { LobeAgentChatConfig } from '@northcx/types';
+import type { NorthCXAgentChatConfig } from '@northcx/types';
 import type { AiModelReasoningEffortSettings } from 'model-bank';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -39,7 +39,7 @@ const cards: ModelCardFacts[] = [
     extendParams: ['urlContext'],
     id: 'gpt-4',
     knowledgeCutoff: '2024-01',
-    providerId: 'lobehub',
+    providerId: 'northcx',
     reasoningEffort: GPT_EFFORT,
   },
 ];
@@ -81,7 +81,7 @@ describe('resolveModelParams', () => {
 
     it('falls back to the canonical card for an aggregation provider', async () => {
       const facts = await resolveModelParams(
-        request({ provider: 'lobehub' }),
+        request({ provider: 'northcx' }),
         providers({
           listModelCards: () => [
             { ...cards[3], extendParams: undefined, reasoningEffort: undefined },
@@ -168,7 +168,7 @@ describe('resolveModelParams', () => {
 
     it('takes an undeclared default from the same model under another provider', async () => {
       const facts = await resolveModelParams(
-        request({ provider: 'lobehub' }),
+        request({ provider: 'northcx' }),
         providers({
           listModelCards: () => [
             { ...cards[3], reasoningEffort: { levels: ['low', 'medium', 'high'] } },
@@ -237,9 +237,9 @@ describe('resolveModelParams', () => {
     });
 
     it('takes the list with the extend params when those come from the canonical card', async () => {
-      const facts = await run('lobehub', [
+      const facts = await run('northcx', [
         nb3('google', { extendParams: ['imageResolution'], imageResolutions: NB3_LEVELS }),
-        nb3('lobehub'),
+        nb3('northcx'),
       ]);
       expect(facts.resolvedExtendParams?.imageResolution).toBe('8K');
     });
@@ -370,7 +370,7 @@ describe('resolveModelParams', () => {
 
       it('ignores a value left over in the agent config', async () => {
         // The agent field no longer exists, but stored configs may still carry it.
-        const chatConfig = { preserveThinking: true } as LobeAgentChatConfig;
+        const chatConfig = { preserveThinking: true } as NorthCXAgentChatConfig;
         const facts = await resolveModelParams(
           request({ agent: { chatConfig, id: 'agt_1', subAgentChatConfigOverride: chatConfig } }),
           saved(undefined),
@@ -488,7 +488,7 @@ describe('resolveModelParams', () => {
       );
       expect(snapshot.capabilities.isCanUseVision('gpt-4', 'openai')).toBe(false);
       // The snapshot never applies to another model.
-      expect(snapshot.capabilities.isCanUseVision('gpt-4', 'lobehub')).toBe(true);
+      expect(snapshot.capabilities.isCanUseVision('gpt-4', 'northcx')).toBe(true);
 
       const row = await resolveModelParams(
         request(),
@@ -605,7 +605,7 @@ describe('frozen model facts', () => {
     // Only the two cards the rules can match, never the whole bank.
     expect(facts.cards.map((card) => `${card.providerId}/${card.id}`)).toEqual([
       'openai/gpt-4',
-      'lobehub/gpt-4',
+      'northcx/gpt-4',
     ]);
   });
 

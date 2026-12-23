@@ -1,4 +1,4 @@
-import { isCallSubAgentCall, stripSubAgentReference } from '@northcx/builtin-tool-lobe-agent';
+import { isCallSubAgentCall, stripSubAgentReference } from '@northcx/builtin-tool-northcx-agent';
 import { type UIChatMessage } from '@northcx/types';
 
 import { normalizeThinkTags, processWithArtifact } from '@/features/Conversation/utils/markdown';

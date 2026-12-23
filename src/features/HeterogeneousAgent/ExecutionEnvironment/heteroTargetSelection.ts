@@ -36,7 +36,7 @@ export const getPrivateDeviceBlock = ({
 };
 
 /**
- * The picker value for a resolved target; undefined leaves the placeholder. A LobeHub agent
+ * The picker value for a resolved target; undefined leaves the placeholder. A NorthCX agent
  * lists "Auto" as a choice of its own; "No device" is never a choice, so a `none` still held by
  * an old `fixed` contract shows the placeholder until the author picks a target. For a
  * heterogeneous agent `none` is the pending state that asks for a device.

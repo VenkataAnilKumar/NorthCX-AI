@@ -16,7 +16,7 @@ import {
   agentEvalTestCases,
   userConnectors,
 } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { NorthCXDatabase, Transaction } from '../../type';
 import { buildWorkspaceWhere, normalizeWorkspaceId } from '../../utils/workspace';
 import { AgentEvalEnvironmentConnectionRepo } from '../agentEvalEnvironmentConnection';
 import { assertCompleteConnectorBindings, environmentMockServices } from './bindings';
@@ -27,7 +27,7 @@ export class AgentEvalDatasetConnectorRepo {
   private readonly scope: { userId: string; workspaceId?: string };
 
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
   ) {
@@ -35,7 +35,7 @@ export class AgentEvalDatasetConnectorRepo {
   }
 
   private read = async (
-    db: LobeChatDatabase | Transaction,
+    db: NorthCXDatabase | Transaction,
     datasetId: string,
     includeSystem = false,
     lockEnvironments = false,
@@ -176,7 +176,7 @@ export class AgentEvalDatasetConnectorRepo {
         this.scope.workspaceId,
       );
       for (const id of storedIds)
-        if (!(await stored.find(datasetId, id, tx as unknown as LobeChatDatabase)))
+        if (!(await stored.find(datasetId, id, tx as unknown as NorthCXDatabase)))
           throw new AgentEvalDatasetPackageImportError(
             'A connection is unavailable or belongs to another Dataset',
           );

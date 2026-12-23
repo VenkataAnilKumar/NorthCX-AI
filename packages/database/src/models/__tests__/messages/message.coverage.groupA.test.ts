@@ -4,13 +4,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { messagePlugins, messages, messageTTS, topics, users } from '../../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../../type';
+import type { NorthCXDatabase, Transaction } from '../../../type';
 import { MessageModel } from '../../message';
 import { materializeChatAudioItem } from '../../message/attachments';
 import { MessageBranchSnapshots } from '../../message/branchSnapshots';
 import { resolveCursorPageWindow } from '../../message/cursorWindow';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'message-coverage-group-a';
 const messageModel = new MessageModel(serverDB, userId);
@@ -167,7 +167,7 @@ describe('MessageModel coverage — group A', () => {
       await serverDB.insert(messagePlugins).values({
         apiName: 'callSubAgent',
         id: 'ga-bg',
-        identifier: 'lobe-agent',
+        identifier: 'northcx-agent',
         state: { background: true, deliveredAt: 'before', status: 'completed' },
         toolCallId: 'tc-ga-bg',
         userId,

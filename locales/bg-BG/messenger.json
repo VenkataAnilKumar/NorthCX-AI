@@ -203,7 +203,7 @@
   "verify.confirm.defaultAgent": "Агент по подразбиране",
   "verify.confirm.defaultAgentMarketplaceHint": "Съобщенията ви ще бъдат насочвани първо тук. Можете да превключите по всяко време чрез /agents в бота или от Marketplace → Apps.",
   "verify.confirm.defaultAgentPlaceholder": "Изберете агент",
-  "verify.confirm.fields.lobeHubAccount": "Акаунт в NorthCX",
+  "verify.confirm.fields.northcxHubAccount": "Акаунт в NorthCX",
   "verify.confirm.fields.platformAccount": "Акаунт в {{platform}}",
   "verify.confirm.fields.workspace": "Работно пространство",
   "verify.confirm.noAgents": "Все още нямате агенти. Създайте такъв в NorthCX, след това се върнете, за да завършите свързването.",
@@ -222,7 +222,7 @@
   "verify.error.unlinkBeforeRelink": "Този акаунт в NorthCX вече е свързан с друг акаунт на тази платформа. Прекъснете връзката с него в Marketplace → Apps, преди да свържете нов.",
   "verify.signInCta": "Влезте, за да продължите",
   "verify.signInRequired": "Моля, влезте в NorthCX, за да потвърдите връзката.",
-  "verify.success.backToLobeHub": "Обратно към NorthCX",
+  "verify.success.backToNorthCX": "Обратно към NorthCX",
   "verify.success.description": "Вашият акаунт вече е свързан с {{platform}}. Отворете {{platform}} и изпратете първото си съобщение.",
   "verify.success.openBot": "Отворете в {{platform}}",
   "verify.success.title": "Успешно свързване!"

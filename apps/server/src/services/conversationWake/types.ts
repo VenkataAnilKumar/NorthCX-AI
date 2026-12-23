@@ -99,7 +99,7 @@ export interface WakeConversation {
   /** The bot owner's id on the platform, to mark their lines in the transcript. */
   ownerId?: string;
   /**
-   * What the owner is called: their LobeHub name and the names they go by on the platform. Their
+   * What the owner is called: their NorthCX name and the names they go by on the platform. Their
    * name is a person's, so a message that only says it is not addressed to the bot.
    */
   ownerNames?: string[];

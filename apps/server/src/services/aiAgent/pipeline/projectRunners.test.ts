@@ -53,14 +53,14 @@ describe('describeProjectEnvironment', () => {
       bootstrapCommand: 'pnpm install',
       env: { API_TOKEN: 'secret-value' },
       notes: 'dev needs 8 GB of memory',
-      sources: [{ kind: 'git', ref: 'main', url: 'https://github.com/lobehub/lobe-pet' }],
+      sources: [{ kind: 'git', ref: 'main', url: 'https://github.com/northcx/northcx-pet' }],
     });
 
     expect(environment).toEqual({
       bootstrapCommand: 'pnpm install',
       envNames: ['API_TOKEN'],
       notes: 'dev needs 8 GB of memory',
-      repositories: [{ ref: 'main', url: 'https://github.com/lobehub/lobe-pet' }],
+      repositories: [{ ref: 'main', url: 'https://github.com/northcx/northcx-pet' }],
     });
     expect(JSON.stringify(environment)).not.toContain('secret-value');
   });

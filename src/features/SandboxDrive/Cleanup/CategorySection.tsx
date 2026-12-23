@@ -34,7 +34,7 @@ const styles = stylex.create({
     borderTopColor: cssVar.colorBorderSecondary,
     borderTopStyle: 'solid',
     borderTopWidth: 1,
-    paddingBlock: densityTokens['--lobe-density-content-gap'],
+    paddingBlock: densityTokens['--northcx-density-content-gap'],
   },
   size: {
     flex: 'none',

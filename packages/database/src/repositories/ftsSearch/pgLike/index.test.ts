@@ -15,7 +15,7 @@ import {
   userMemoriesContexts,
 } from '../../../schemas/userMemories';
 import { workspaces } from '../../../schemas/workspace';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { describeFtsSearchFileContentBehavior } from '../__tests__/fileContentBehavior';
 import {
   describeFtsSearchProductBehavior,
@@ -26,10 +26,10 @@ import { describeFtsSearchTimeRangeBehavior } from '../__tests__/timeRangeBehavi
 import { FtsSearchRepo } from '../index';
 import { PgLikeFtsSearchBackend } from './index';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const createRepo = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scopedUserId: string,
   workspaceId?: string,
   callerAgentVisibility?: 'private' | 'public' | null,

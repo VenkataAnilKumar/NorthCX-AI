@@ -10,7 +10,7 @@ import {
 import { createInitialSystemStatus, INITIAL_STATUS } from './initialState';
 import { systemStatusSelectors } from './selectors';
 
-const STORAGE_KEY = 'LOBE_SYSTEM_STATUS';
+const STORAGE_KEY = 'NORTHCX_SYSTEM_STATUS';
 
 const seed = (value: unknown) => localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
 

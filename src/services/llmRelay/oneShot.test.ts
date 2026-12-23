@@ -124,7 +124,7 @@ describe('OneShotRelay', () => {
     expect(channel).toMatch(/^llmcall:user-1:[\w-]{8,64}$/);
     expect(request.mock.calls[0][0]).toEqual({
       channel,
-      headers: { 'x-lobe-client-id': 'tab-1', 'x-lobe-llm-relay-channel': channel },
+      headers: { 'x-northcx-client-id': 'tab-1', 'x-northcx-llm-relay-channel': channel },
     });
     expect(deps.onExecute).toHaveBeenCalledWith({ callId: `${channel}:1` });
     expect(deps.onCancel).toHaveBeenCalledWith({ callId: `${channel}:1`, reason: 'timeout' });

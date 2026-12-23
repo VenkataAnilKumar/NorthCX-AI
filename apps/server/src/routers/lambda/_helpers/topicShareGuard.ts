@@ -7,7 +7,7 @@ import type { ChatGroupModel } from '@/database/models/chatGroup';
 import { RbacModel } from '@/database/models/rbac';
 import type { TopicModel } from '@/database/models/topic';
 import { WorkspaceAuditLogModel } from '@/database/models/workspaceAuditLog';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { assertCanUseTopicTargets } from './conversationResourceGuard';
 import { resolveAgentIdFromSession } from './resolveContext';
@@ -22,7 +22,7 @@ const guardCtx = (ctx: TopicShareCtx) => ({
 export interface TopicShareCtx {
   agentModel: AgentModel;
   chatGroupModel: ChatGroupModel;
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   topicModel: TopicModel;
   userId: string;
   workspaceId?: string | null;

@@ -109,7 +109,7 @@ const nextRun = (options: NextRunOptions = {}) =>
       connectorToolModel: new ConnectorToolModel(db, userId),
       db,
       getMarketService: vi.fn().mockResolvedValue({
-        getLobehubSkillManifests: vi.fn().mockResolvedValue([]),
+        getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
       }),
       messageModel: { update: vi.fn() },
       pluginModel,

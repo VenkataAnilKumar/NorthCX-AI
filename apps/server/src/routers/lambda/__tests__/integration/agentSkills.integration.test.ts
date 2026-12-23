@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { agentSkills } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -17,7 +17,7 @@ import { agentSkillsRouter } from '../../agentSkills';
 import { cleanupTestUser, createTestAgent, createTestContext, createTestUser } from './setup';
 
 // Mock getServerDB to return our test database instance
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
@@ -123,7 +123,7 @@ const researchSkillInput = (agentId: string) => ({
 });
 
 describe('Skill Router Integration Tests', () => {
-  let serverDB: LobeChatDatabase;
+  let serverDB: NorthCXDatabase;
   let agentDocumentModel: AgentDocumentModel;
   let userId: string;
 
@@ -519,11 +519,11 @@ describe('Skill Router Integration Tests', () => {
       }
 
       expect(result.mount?.namespace).toBe('agent');
-      expect(result.path).toBe('./lobe/skills/agent/skills/research-helper/SKILL.md');
+      expect(result.path).toBe('./northcx/skills/agent/skills/research-helper/SKILL.md');
 
       const fileNode = await caller.readDocumentByPath({
         agentId,
-        path: './lobe/skills/agent/skills/research-helper/SKILL.md',
+        path: './northcx/skills/agent/skills/research-helper/SKILL.md',
       });
 
       if (!fileNode) {
@@ -584,7 +584,7 @@ describe('Skill Router Integration Tests', () => {
       await expect(
         caller.deleteSkillByPath({
           agentId,
-          path: './lobe/skills/agent/skills/missing-skill/SKILL.md',
+          path: './northcx/skills/agent/skills/missing-skill/SKILL.md',
         }),
       ).rejects.toMatchObject({ code: 'NOT_FOUND' });
     });
@@ -611,7 +611,7 @@ describe('Skill Router Integration Tests', () => {
         caller.updateSkillByPath({
           agentId,
           content: '# Updated',
-          path: './lobe/skills/agent/skills/research-helper/notes.md',
+          path: './northcx/skills/agent/skills/research-helper/notes.md',
         }),
       ).rejects.toMatchObject({ code: 'BAD_REQUEST' });
     });
@@ -759,7 +759,7 @@ describe('Skill Router Integration Tests', () => {
     it('should update existing skill when re-importing from same GitHub path', async () => {
       mockGitHubInstance.parseRepoUrl.mockReturnValue({
         branch: 'main',
-        owner: 'lobehub',
+        owner: 'northcx',
         path: 'skills/demo',
         repo: 'skills',
       });
@@ -784,14 +784,14 @@ describe('Skill Router Integration Tests', () => {
 
       // First import
       const first = await caller.importFromGitHub({
-        gitUrl: 'https://github.com/lobehub/skills/tree/main/skills/demo',
+        gitUrl: 'https://github.com/northcx/skills/tree/main/skills/demo',
       });
       expect(first!.skill.name).toBe('Original Name');
       expect(first!.skill.content).toBe('# Original');
 
       // Re-import (should update)
       const second = await caller.importFromGitHub({
-        gitUrl: 'https://github.com/lobehub/skills/tree/main/skills/demo',
+        gitUrl: 'https://github.com/northcx/skills/tree/main/skills/demo',
       });
       expect(second!.skill.id).toBe(first!.skill.id); // Same skill updated
       expect(second!.skill.name).toBe('Updated Name');
@@ -884,9 +884,9 @@ description: A skill from URL
 
     it('should keep the market identifier stable when re-importing from market', async () => {
       mockMarketServiceInstance.getSkillDownloadUrl
-        .mockReturnValueOnce('https://market.lobehub.com/api/v1/skills/github.owner.repo/download')
+        .mockReturnValueOnce('https://market.example.com/api/v1/skills/github.owner.repo/download')
         .mockReturnValueOnce(
-          'https://market.lobehub.com/api/v1/skills/github.owner.repo/download?version=1.0.0',
+          'https://market.example.com/api/v1/skills/github.owner.repo/download?version=1.0.0',
         );
 
       mockSsrfSafeFetch.mockResolvedValue({

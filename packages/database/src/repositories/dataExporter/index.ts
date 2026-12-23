@@ -3,7 +3,7 @@ import pMap from 'p-map';
 
 import * as EXPORT_TABLES from '../../schemas';
 import { messages } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import {
   notShareVisitorMessage,
   notShareVisitorTopic,
@@ -143,10 +143,10 @@ export interface DataExportBatch {
 
 export class DataExporterRepos {
   private userId: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

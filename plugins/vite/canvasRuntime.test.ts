@@ -93,7 +93,7 @@ it('serves an in-memory development runtime without writing a publication build'
     await server.listen();
     const address = server.httpServer!.address();
     if (!address || typeof address === 'string') throw new Error('Dev server has no port');
-    const response = await fetch(`http://127.0.0.1:${address.port}/@lobe-canvas/runtime.json`);
+    const response = await fetch(`http://127.0.0.1:${address.port}/@northcx-canvas/runtime.json`);
     expect(response.status).toBe(200);
     const { bundle } = await response.json();
     expect(bundle.modules).toHaveLength(4);

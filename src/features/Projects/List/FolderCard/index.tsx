@@ -90,7 +90,7 @@ const styles = stylex.create({
   },
   name: {
     color: cssVar.colorText,
-    fontSize: densityTokens['--lobe-density-page-title-font-size'],
+    fontSize: densityTokens['--northcx-density-page-title-font-size'],
     fontWeight: 600,
     letterSpacing: '-0.01em',
     minWidth: 0,
@@ -165,7 +165,7 @@ const styles = stylex.create({
     insetInline: 0,
     justifyContent: 'space-between',
     paddingBlockEnd: 14,
-    paddingBlockStart: densityTokens['--lobe-density-card-padding'],
+    paddingBlockStart: densityTokens['--northcx-density-card-padding'],
     paddingInline: 18,
     position: 'absolute',
   },
@@ -180,7 +180,7 @@ const styles = stylex.create({
     alignSelf: 'center',
     display: 'inline-flex',
     flexShrink: 0,
-    fontSize: densityTokens['--lobe-density-page-title-font-size'],
+    fontSize: densityTokens['--northcx-density-page-title-font-size'],
     marginInlineEnd: -4,
   },
   tab: {

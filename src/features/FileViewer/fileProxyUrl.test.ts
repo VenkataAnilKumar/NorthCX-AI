@@ -6,7 +6,7 @@ describe('toSameOriginFileProxyUrl', () => {
   const origin = window.location.origin;
 
   it('rewrites a cross-origin file proxy URL to the current origin', () => {
-    expect(toSameOriginFileProxyUrl('https://app.lobehub.com/f/file_k9D0pniGzVIW')).toBe(
+    expect(toSameOriginFileProxyUrl('https://app.example.com/f/file_k9D0pniGzVIW')).toBe(
       `${origin}/f/file_k9D0pniGzVIW`,
     );
   });
@@ -37,7 +37,7 @@ describe('toSameOriginFileProxyUrl', () => {
     });
 
     try {
-      const remote = 'https://app.lobehub.com/f/file_k9D0pniGzVIW';
+      const remote = 'https://app.example.com/f/file_k9D0pniGzVIW';
       expect(toSameOriginFileProxyUrl(remote)).toBe(remote);
     } finally {
       vi.unstubAllGlobals();

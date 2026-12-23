@@ -14,7 +14,7 @@ export * from './verify/evidence';
  * `@northcx/const/verify`. The duplication is deliberate: this package is
  * replaced by a hand-written stub inside the isolated desktop workspace, so a
  * runtime value exported from here is unreachable for members of that workspace
- * (`@lobehub/cli`), while `@northcx/types` must stay dependency-free of
+ * (`@example/cli`), while `@northcx/types` must stay dependency-free of
  * `@northcx/const`. `packages/const/src/verify.test.ts` fails the type-check the
  * moment the two sides drift apart.
  */
@@ -487,14 +487,14 @@ export interface VerifyRunDecisionDetail {
   groupFeedback?: VerifyRunGroupFeedbackEntry[];
   /**
    * What made the decision. Absent means a human clicked accept / reject;
-   * `scm_merge` means the linked pull request was merged, which LobeHub
+   * `scm_merge` means the linked pull request was merged, which NorthCX
    * treats as the strongest possible acceptance signal.
    */
   source?: 'scm_merge';
 }
 
 /**
- * The LobeHub conversation an ingested report was authored in. Lets the report
+ * The NorthCX conversation an ingested report was authored in. Lets the report
  * link back to (and later resume) the agent session that produced it.
  */
 export interface VerifyRunOrigin {
@@ -693,8 +693,8 @@ export interface VerifyRunMetadata {
    */
   maxRepairRounds?: number;
   /**
-   * Where this report came from — the LobeHub conversation whose agent produced
-   * it. Set when the harness runs inside a LobeHub-spawned agent (the runtime
+   * Where this report came from — the NorthCX conversation whose agent produced
+   * it. Set when the harness runs inside a NorthCX-spawned agent (the runtime
    * echoes the ids into the child env; see {@link VerifyRunOrigin}).
    *
    * Deliberately *not* `verify_runs.operation_id`: that column means "this

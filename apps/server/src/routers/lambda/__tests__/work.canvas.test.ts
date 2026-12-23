@@ -74,7 +74,7 @@ const createCanvas = async () => {
       metadata: result.metadata,
       title: 'Cleanup',
       toolCallId: `cleanup-${content}`,
-      toolIdentifier: 'lobe-canvas',
+      toolIdentifier: 'northcx-canvas',
       toolName: 'createCanvas',
     });
     workId = work.id;
@@ -99,7 +99,7 @@ describe('workRouter.deleteWork · Canvas storage', () => {
     await model.recordCanvasPublish('cvs_cleanup', {
       deploymentId: 'dep_cleanup',
       publishedVersion: 2,
-      url: 'https://cleanup.lobehub.sites',
+      url: 'https://cleanup.sites.example.com',
     });
 
     await caller().deleteWork({ id: workId });
@@ -148,7 +148,7 @@ describe('workRouter.deleteWork · Canvas storage', () => {
           metadata: result.metadata,
           title: 'Shared Canvas',
           toolCallId: `shared-${workspaceId ?? 'personal'}`,
-          toolIdentifier: 'lobe-canvas',
+          toolIdentifier: 'northcx-canvas',
           toolName: 'createCanvas',
         });
         registrations.push({ manifestKey: result.metadata.manifestKey, storage, work });

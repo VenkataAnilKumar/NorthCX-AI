@@ -73,7 +73,7 @@ const TextGenerationInputSchema = z
       .min(1)
       .optional()
       .describe(
-        'Provider id (for example `lobehub`, `openai`). Omit with `model` for the default.',
+        'Provider id (for example `northcx`, `openai`). Omit with `model` for the default.',
       ),
     stream: z
       .boolean()

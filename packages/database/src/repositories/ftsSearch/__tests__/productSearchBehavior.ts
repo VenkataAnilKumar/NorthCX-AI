@@ -15,7 +15,7 @@ import { messages } from '../../../schemas/message';
 import type { NewTopic } from '../../../schemas/topic';
 import { topics } from '../../../schemas/topic';
 import { users } from '../../../schemas/user';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import type { FtsSearchRepo, FtsSearchResult } from '../index';
 
 export const userId = 'search-test-user';
@@ -40,12 +40,12 @@ const REWRITTEN_RESULT_TYPES = [
 export interface FtsSearchProductBehaviorOptions {
   /** Builds the repo under test for a given scope. */
   createRepo: (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     callerAgentVisibility?: 'private' | 'public' | null,
   ) => FtsSearchRepo;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
 }
 
 /**

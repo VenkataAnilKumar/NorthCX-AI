@@ -82,7 +82,7 @@ describe('AgentDocumentVfsService', () => {
     expect(FileService).not.toHaveBeenCalled();
   });
 
-  it('lists ordinary root nodes plus the synthetic lobe directory', async () => {
+  it('lists ordinary root nodes plus the synthetic northcx directory', async () => {
     mockAgentDocumentModel.listByParent.mockResolvedValue([
       {
         accessSelf: AgentAccess.READ | AgentAccess.WRITE | AgentAccess.LIST,
@@ -122,9 +122,9 @@ describe('AgentDocumentVfsService', () => {
         type: 'file',
       }),
       expect.objectContaining({
-        id: 'synthetic:./lobe',
-        name: 'lobe',
-        path: './lobe',
+        id: 'synthetic:./northcx',
+        name: 'northcx',
+        path: './northcx',
         type: 'directory',
       }),
     ]);
@@ -149,18 +149,18 @@ describe('AgentDocumentVfsService', () => {
       {
         name: 'writer',
         namespace: 'builtin',
-        path: './lobe/skills/builtin/skills/writer',
+        path: './northcx/skills/builtin/skills/writer',
         readOnly: true,
         type: 'directory',
       },
     ]);
 
     const service = new AgentDocumentVfsService(db, userId);
-    const nodes = await service.list('./lobe/skills/builtin/skills', { agentId: 'agent-1' });
+    const nodes = await service.list('./northcx/skills/builtin/skills', { agentId: 'agent-1' });
 
     expect(mockSkillMount.list).toHaveBeenCalledWith({
       agentId: 'agent-1',
-      path: './lobe/skills/builtin/skills',
+      path: './northcx/skills/builtin/skills',
       topicId: undefined,
     });
     expect(nodes).toEqual([
@@ -171,7 +171,7 @@ describe('AgentDocumentVfsService', () => {
           source: 'builtin',
         }),
         name: 'writer',
-        path: './lobe/skills/builtin/skills/writer',
+        path: './northcx/skills/builtin/skills/writer',
         type: 'directory',
       }),
     ]);
@@ -243,14 +243,14 @@ describe('AgentDocumentVfsService', () => {
       contentType: 'text/markdown',
       name: 'SKILL.md',
       namespace: 'agent',
-      path: './lobe/skills/agent/skills/writer/SKILL.md',
+      path: './northcx/skills/agent/skills/writer/SKILL.md',
       readOnly: false,
       type: 'file',
     });
 
     const service = new AgentDocumentVfsService(db, userId);
     const result = await service.read(
-      './lobe/skills/agent/skills/writer/SKILL.md',
+      './northcx/skills/agent/skills/writer/SKILL.md',
       {
         agentId: 'agent-1',
       },
@@ -263,7 +263,7 @@ describe('AgentDocumentVfsService', () => {
         contentType: 'text/markdown',
         lineCount: 2,
         loc: [2, 4],
-        path: './lobe/skills/agent/skills/writer/SKILL.md',
+        path: './northcx/skills/agent/skills/writer/SKILL.md',
         totalLineCount: 4,
       }),
     );
@@ -342,7 +342,7 @@ describe('AgentDocumentVfsService', () => {
     const nodes = await service.list('./', { agentId: 'agent-1' }, { limit });
 
     expect(nodes).toHaveLength(expected + 1);
-    expect(nodes.at(-1)).toEqual(expect.objectContaining({ path: './lobe' }));
+    expect(nodes.at(-1)).toEqual(expect.objectContaining({ path: './northcx' }));
   });
 
   it.each(['./a/../b', './a/./b', './a/..'])('rejects the traversal path %s', async (path) => {
@@ -370,24 +370,25 @@ describe('AgentDocumentVfsService', () => {
     const service = new AgentDocumentVfsService(db, userId);
     const ctx = { agentId: 'agent-1' };
 
-    expect((await service.list('./lobe', ctx)).map((node) => node.path)).toEqual(['./lobe/skills']);
-    expect((await service.list('./lobe/skills', ctx)).map((node) => node.path)).toEqual([
-      './lobe/skills/builtin',
-      './lobe/skills/installed',
-      './lobe/skills/agent',
+    expect((await service.list('./northcx', ctx)).map((node) => node.path)).toEqual([
+      './northcx/skills',
     ]);
-    expect((await service.list('./lobe/skills/installed', ctx)).map((node) => node.path)).toEqual([
-      './lobe/skills/installed/all',
-      './lobe/skills/installed/active',
+    expect((await service.list('./northcx/skills', ctx)).map((node) => node.path)).toEqual([
+      './northcx/skills/builtin',
+      './northcx/skills/installed',
+      './northcx/skills/agent',
     ]);
-    expect(await service.list('./lobe/skills/installed/active', ctx)).toEqual([
+    expect(
+      (await service.list('./northcx/skills/installed', ctx)).map((node) => node.path),
+    ).toEqual(['./northcx/skills/installed/all', './northcx/skills/installed/active']);
+    expect(await service.list('./northcx/skills/installed/active', ctx)).toEqual([
       expect.objectContaining({
         mount: { driver: 'skills', namespace: 'installed-active', source: 'installed' },
-        path: './lobe/skills/installed/active/skills',
+        path: './northcx/skills/installed/active/skills',
         type: 'directory',
       }),
     ]);
-    expect(await service.stat('./lobe/skills/builtin/skills', ctx)).toEqual(
+    expect(await service.stat('./northcx/skills/builtin/skills', ctx)).toEqual(
       expect.objectContaining({
         mount: { driver: 'skills', namespace: 'builtin', source: 'builtin' },
         name: 'skills',
@@ -427,11 +428,11 @@ describe('AgentDocumentVfsService', () => {
     mockSkillMount.get.mockResolvedValue({
       name: 'writer',
       namespace: 'agent',
-      path: './lobe/skills/agent/skills/writer',
+      path: './northcx/skills/agent/skills/writer',
       type: 'directory',
     });
     await expect(
-      service.read('./lobe/skills/agent/skills/writer', { agentId: 'agent-1' }),
+      service.read('./northcx/skills/agent/skills/writer', { agentId: 'agent-1' }),
     ).rejects.toMatchObject({ code: 'BAD_REQUEST' });
   });
 
@@ -445,28 +446,28 @@ describe('AgentDocumentVfsService', () => {
       contentType: 'text/markdown',
       name: 'SKILL.md',
       namespace,
-      path: `./lobe/skills/${namespace}/skills/x/SKILL.md`,
+      path: `./northcx/skills/${namespace}/skills/x/SKILL.md`,
       type: 'file',
     });
 
     const service = new AgentDocumentVfsService(db, userId);
-    const node = await service.stat(`./lobe/skills/${namespace}/skills/x/SKILL.md`, {
+    const node = await service.stat(`./northcx/skills/${namespace}/skills/x/SKILL.md`, {
       agentId: 'agent-1',
       topicId: 'topic-1',
     });
 
     expect(mockSkillMount.get).toHaveBeenCalledWith({
       agentId: 'agent-1',
-      path: `./lobe/skills/${namespace}/skills/x/SKILL.md`,
+      path: `./northcx/skills/${namespace}/skills/x/SKILL.md`,
       topicId: 'topic-1',
     });
     expect(node).toEqual({
       contentType: 'text/markdown',
-      id: `skills:${namespace}:./lobe/skills/${namespace}/skills/x/SKILL.md`,
+      id: `skills:${namespace}:./northcx/skills/${namespace}/skills/x/SKILL.md`,
       mode,
       mount: { driver: 'skills', namespace, source },
       name: 'SKILL.md',
-      path: `./lobe/skills/${namespace}/skills/x/SKILL.md`,
+      path: `./northcx/skills/${namespace}/skills/x/SKILL.md`,
       size: 4,
       type: 'file',
     });

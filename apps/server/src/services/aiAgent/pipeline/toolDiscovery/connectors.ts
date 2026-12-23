@@ -1,4 +1,4 @@
-import type { LobeToolManifest } from '@northcx/context-engine';
+import type { NorthCXToolManifest } from '@northcx/context-engine';
 import debug from 'debug';
 import pMap from 'p-map';
 
@@ -28,7 +28,7 @@ import type { ToolDiscoveryDeps } from './types';
 /** Caps concurrent per-connector permission reads against the database. */
 const CONNECTOR_TOOLS_QUERY_CONCURRENCY = 5;
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 /**
  * Model awareness: when the caller runs a shared agent whose tools were
@@ -143,17 +143,17 @@ export const scheduleConnectorRefresh = (
 };
 
 interface PermissionPatchTargets<P> {
-  composioManifests: LobeToolManifest[];
-  lobehubSkillManifests: LobeToolManifest[];
+  composioManifests: NorthCXToolManifest[];
+  northcxSkillManifests: NorthCXToolManifest[];
   pluginsWithoutConnectors: P[];
 }
 
 /**
- * Patch Lobehub/Composio manifests AND community-MCP plugin manifests with
+ * Patch NorthCX/Composio manifests AND community-MCP plugin manifests with
  * connector tool permissions. This enables needs_approval (→
  * humanIntervention: 'required') and disabled (→ blocking description) for any
  * tool managed via the connector system but executed through a non-connector
- * path (Lobehub/Composio skills, community MCP plugins). The 'disabled'
+ * path (NorthCX/Composio skills, community MCP plugins). The 'disabled'
  * hard-block is already enforced universally in ToolExecutionService; this
  * surfaces the permission to the model too.
  *
@@ -164,9 +164,9 @@ export const patchConnectorPermissions = async <P extends { identifier: string }
   runTarget: ConnectorRunTarget,
   targets: PermissionPatchTargets<P>,
 ): Promise<PermissionPatchTargets<P>> => {
-  let { composioManifests, lobehubSkillManifests, pluginsWithoutConnectors } = targets;
+  let { composioManifests, northcxSkillManifests, pluginsWithoutConnectors } = targets;
   if (
-    lobehubSkillManifests.length === 0 &&
+    northcxSkillManifests.length === 0 &&
     composioManifests.length === 0 &&
     pluginsWithoutConnectors.length === 0
   ) {
@@ -175,7 +175,7 @@ export const patchConnectorPermissions = async <P extends { identifier: string }
 
   try {
     const allIdentifiers = [
-      ...lobehubSkillManifests.map((m) => m.identifier),
+      ...northcxSkillManifests.map((m) => m.identifier),
       ...composioManifests.map((m) => m.identifier),
       ...pluginsWithoutConnectors.map((p) => p.identifier),
     ];
@@ -199,7 +199,7 @@ export const patchConnectorPermissions = async <P extends { identifier: string }
         { concurrency: CONNECTOR_TOOLS_QUERY_CONCURRENCY },
       );
 
-      lobehubSkillManifests = lobehubSkillManifests.map((m) => {
+      northcxSkillManifests = northcxSkillManifests.map((m) => {
         const perms = connectorToolsMap.get(m.identifier);
         return perms && perms.size > 0
           ? (patchManifestWithPermissions(m as any, perms as any) as any)
@@ -230,5 +230,5 @@ export const patchConnectorPermissions = async <P extends { identifier: string }
     log('execAgent: failed to patch manifests with connector permissions: %O', err);
   }
 
-  return { composioManifests, lobehubSkillManifests, pluginsWithoutConnectors };
+  return { composioManifests, northcxSkillManifests, pluginsWithoutConnectors };
 };

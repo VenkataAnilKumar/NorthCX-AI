@@ -3,14 +3,14 @@ import {
   selectUserInterventionConfig,
   type ToolRunResult,
 } from '@northcx/agent-runtime';
-import { LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
+import { NorthCXActivatorIdentifier } from '@northcx/builtin-tool-activator';
 import { dispatchWorkRegistrationIntent } from '@northcx/builtin-tools/workRegistration';
 import { getSubAgentChatConfigOverride, resolveSubAgentModel } from '@northcx/const';
 import { type OperationToolSet } from '@northcx/context-engine';
 import { type ToolType } from '@northcx/observability-otel/modules/agent-runtime';
 import {
   type ChatToolPayload,
-  type LobeAgentConfig,
+  type NorthCXAgentConfig,
   RequestTrigger,
   type WorkAccessScope,
   type WorkRegistrationIntent,
@@ -19,7 +19,7 @@ import debug from 'debug';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { WorkModel } from '@/database/models/work';
-import { type LobeChatDatabase } from '@/database/type';
+import { type NorthCXDatabase } from '@/database/type';
 import {
   controlDeferredToolResult,
   loadDurableToolResultHooks,
@@ -36,13 +36,13 @@ import { buildWorkVersionCumulativeUsage } from '@/utils/workCumulativeUsage';
 import { type RuntimeExecutorContext } from './context';
 import { resolveRunActiveDeviceId } from './executors/resolveRunActiveDeviceId';
 
-export const log = debug('lobe-server:agent-runtime:streaming-executors');
-export const timing = debug('lobe-server:agent-runtime:timing');
+export const log = debug('northcx-server:agent-runtime:streaming-executors');
+export const timing = debug('northcx-server:agent-runtime:timing');
 
 // Tool pricing configuration (USD per call)
 export const TOOL_PRICING: Record<string, number> = {
-  'lobe-web-browsing/craw': 0,
-  'lobe-web-browsing/search': 0,
+  'northcx-web-browsing/craw': 0,
+  'northcx-web-browsing/search': 0,
 };
 
 export const TOOL_MAX_RETRIES = 2;
@@ -83,7 +83,7 @@ export const archiveRuntimeToolResult = async (
     canReadArchive?: boolean;
     identifier?: string;
     limit?: number;
-    serverDB: LobeChatDatabase;
+    serverDB: NorthCXDatabase;
     toolCallId?: string;
     topicId?: string | null;
     userId?: string;
@@ -148,7 +148,7 @@ export const registerWorkFromIntent = async ({
   agentId?: string | null;
   intent: WorkRegistrationIntent;
   rootOperationId?: string;
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   sourceMessageId?: string;
   sourceToolCallId?: string;
   /** Tool/plugin identifier supplied by the runtime event that produced this version. */
@@ -257,7 +257,7 @@ export const buildServerVirtualSubAgentRunner = (
   const topicId = ctx.topicId ?? state.origin?.topicId;
   if (!agentId || !topicId) return undefined;
 
-  const parentAgentConfig = state.world?.agent as LobeAgentConfig | undefined;
+  const parentAgentConfig = state.world?.agent as NorthCXAgentConfig | undefined;
   // The model the parent run ACTUALLY uses. `world.agent` alone is not
   // enough: when a run continues a topic whose model was switched, execAgent
   // keeps the topic-pinned model only in `modelRuntimeConfig` while the
@@ -477,7 +477,7 @@ export const buildServerVirtualSubAgentRunner = (
 
 /**
  * Build the per-tool "call agent member" runner for the group orchestration
- * server tool (`lobe-group-management`). Mirrors {@link buildServerVirtualSubAgentRunner}
+ * server tool (`northcx-group-management`). Mirrors {@link buildServerVirtualSubAgentRunner}
  * but for group members: it owns the group tool message (the parked tool call)
  * and the per-member anchors that drive the K=N member barrier.
  *
@@ -763,7 +763,7 @@ export const buildToolDiscoveryConfig = (
 ) => {
   const enabledToolSet = new Set(enabledToolIds);
 
-  if (!enabledToolSet.has(LobeActivatorIdentifier)) return undefined;
+  if (!enabledToolSet.has(NorthCXActivatorIdentifier)) return undefined;
 
   const availableTools = Object.entries(operationToolSet.manifestMap)
     .filter(([identifier]) => !enabledToolSet.has(identifier))

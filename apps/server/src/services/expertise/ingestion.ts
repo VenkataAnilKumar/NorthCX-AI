@@ -33,7 +33,7 @@ import { AgentSignalReviewContextModel } from '@/database/models/agentSignal/rev
 import { ExpertiseModel } from '@/database/models/expertise';
 import { FileModel } from '@/database/models/file';
 import { VerifyEvidenceModel } from '@/database/models/verifyEvidence';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { notShareVisitorMessage } from '@/database/utils/shareVisitor';
 import { notTrashed } from '@/database/utils/softDelete';
 import { buildWorkspaceWhere } from '@/database/utils/workspace';
@@ -64,7 +64,7 @@ import {
 } from './rejectionObservation';
 import { routeObservations } from './routeObservations';
 
-const log = debug('lobe-server:expertise-ingestion');
+const log = debug('northcx-server:expertise-ingestion');
 
 const MAX_CONTEXT_MESSAGES = 24;
 const MAX_CONTEXT_CHARS = 24_000;
@@ -263,7 +263,7 @@ export interface PersistableObservation {
  */
 export class ExpertiseIngestionService {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}

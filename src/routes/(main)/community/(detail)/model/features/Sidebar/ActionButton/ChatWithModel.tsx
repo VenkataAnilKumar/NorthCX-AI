@@ -5,7 +5,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
 
-import { ProviderIcon } from '@/components/LobeIcons';
+import { ProviderIcon } from '@/components/NorthCXIcons';
 import { ICON_SIZE } from '@/const/iconSize';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
@@ -15,9 +15,9 @@ import { useDetailContext } from '../../DetailProvider';
 const ChatWithModel = memo(() => {
   const { t } = useTranslation('discover');
   const { providers = [] } = useDetailContext();
-  const includeLobeHub = providers.some((item) => item.id === 'lobehub');
+  const includeNorthCX = providers.some((item) => item.id === 'northcx');
   const navigate = useWorkspaceAwareNavigate();
-  const list = providers.filter((provider) => provider.id !== 'lobehub');
+  const list = providers.filter((provider) => provider.id !== 'northcx');
 
   const items = list.map((item) => ({
     icon: <ProviderIcon provider={item.id} size={ICON_SIZE.xl} type={'avatar'} />,
@@ -29,14 +29,14 @@ const ChatWithModel = memo(() => {
     ),
   }));
 
-  const handleLobeHubChat = () => {
+  const handleNorthCXChat = () => {
     navigate('/agent');
   };
 
-  if (includeLobeHub)
+  if (includeNorthCX)
     return (
       <SplitButton size={'large'} style={{ flex: 1, width: 'unset' }} variant={'primary'}>
-        <SplitButton.Main style={{ flex: 1 }} onClick={handleLobeHubChat}>
+        <SplitButton.Main style={{ flex: 1 }} onClick={handleNorthCXChat}>
           {t('models.chat')}
         </SplitButton.Main>
         <SplitButton.Menu items={items} popupProps={{ style: { minWidth: 267 } }} />

@@ -36,7 +36,7 @@ describe('chainCompressContext', () => {
             apiName: 'search',
             arguments: '{"query":"weather in Paris"}',
             id: 'call_1',
-            identifier: 'lobe-web-browsing',
+            identifier: 'northcx-web-browsing',
             type: 'builtin',
           },
         ],
@@ -46,7 +46,7 @@ describe('chainCompressContext', () => {
         plugin: {
           apiName: 'search',
           arguments: '{"query":"weather in Paris"}',
-          identifier: 'lobe-web-browsing',
+          identifier: 'northcx-web-browsing',
           type: 'builtin',
         },
         role: 'tool',
@@ -56,10 +56,10 @@ describe('chainCompressContext', () => {
 
     expect(content).toContain('<user>find the weather</user>');
     expect(content).toContain(
-      '<tool_call name="lobe-web-browsing.search">{"query":"weather in Paris"}</tool_call>',
+      '<tool_call name="northcx-web-browsing.search">{"query":"weather in Paris"}</tool_call>',
     );
     expect(content).toContain(
-      '<tool_result name="lobe-web-browsing.search">Sunny, 21°C</tool_result>',
+      '<tool_result name="northcx-web-browsing.search">Sunny, 21°C</tool_result>',
     );
     // An assistant turn with only tool calls does not leave an empty tag.
     expect(content).not.toContain('<assistant></assistant>');

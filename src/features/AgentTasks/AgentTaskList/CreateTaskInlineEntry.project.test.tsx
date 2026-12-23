@@ -126,8 +126,8 @@ vi.mock('../shared/useDefaultMemberAssignee', () => ({
 vi.mock('../shared/useUserDisplayMeta', () => ({ useUserDisplayMeta: () => undefined }));
 vi.mock('./TaskIntentReview', () => ({ default: () => null }));
 
-const ALL_KEY = 'lobehub:task-create-draft:personal:all';
-const PROJECT_KEY = 'lobehub:task-create-draft:personal:p1';
+const ALL_KEY = 'northcx:task-create-draft:personal:all';
+const PROJECT_KEY = 'northcx:task-create-draft:personal:p1';
 
 const createDirectly = async () => {
   state.createTask.mockClear();

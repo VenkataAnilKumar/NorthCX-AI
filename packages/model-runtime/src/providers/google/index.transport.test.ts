@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { LobeGoogleAI } from './index';
+import { NorthCXGoogleAI } from './index';
 
 describe('Google request transport', () => {
   afterEach(() => vi.unstubAllGlobals());
@@ -11,7 +11,7 @@ describe('Google request transport', () => {
     });
     vi.stubGlobal('fetch', fallback);
     const transport = vi.fn().mockResolvedValue(Response.json({ models: [] }));
-    const runtime = new LobeGoogleAI({
+    const runtime = new NorthCXGoogleAI({
       apiKey: 'test-key',
       baseURL: 'https://gateway.example',
       defaultHeaders: { 'x-test': 'forwarded' },
@@ -42,7 +42,7 @@ describe('Google request transport', () => {
           headers: { 'content-type': 'text/event-stream' },
         }),
       );
-    const runtime = new LobeGoogleAI({
+    const runtime = new NorthCXGoogleAI({
       apiKey: 'test-key',
       baseURL: 'https://gateway.example',
       defaultHeaders: { 'x-test': 'forwarded' },

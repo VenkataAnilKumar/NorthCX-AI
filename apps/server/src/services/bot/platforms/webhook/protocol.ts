@@ -2,8 +2,8 @@ import { z } from 'zod';
 
 /**
  * Wire protocol of the custom webhook channel — see `protocol-spec.md`. Both directions are JSON, signed with the
- * HMAC scheme (`X-LobeHub-Signature: v1=<hex HMAC-SHA256(secret,
- * "<timestamp>.<raw body>")>` + `X-LobeHub-Timestamp`), using the bot's signing secret.
+ * HMAC scheme (`X-NorthCX-Signature: v1=<hex HMAC-SHA256(secret,
+ * "<timestamp>.<raw body>")>` + `X-NorthCX-Timestamp`), using the bot's signing secret.
  */
 
 export const WEBHOOK_PLATFORM_ID = 'webhook';
@@ -14,13 +14,13 @@ export const BOT_ID_PATTERN =
 export const MIN_SIGNING_SECRET_LENGTH = 32;
 
 export const BOT_WEBHOOK_HEADERS = {
-  deliveryId: 'X-LobeHub-Delivery-Id',
-  eventId: 'X-LobeHub-Event-Id',
-  eventType: 'X-LobeHub-Event-Type',
+  deliveryId: 'X-NorthCX-Delivery-Id',
+  eventId: 'X-NorthCX-Event-Id',
+  eventType: 'X-NorthCX-Event-Type',
   /** `v1=<hex HMAC-SHA256(secret, "<timestamp>.<raw body>")>` */
-  signature: 'X-LobeHub-Signature',
+  signature: 'X-NorthCX-Signature',
   /** Unix seconds the signature was computed at; stale ones are refused to stop replays. */
-  timestamp: 'X-LobeHub-Timestamp',
+  timestamp: 'X-NorthCX-Timestamp',
 } as const;
 
 export const BOT_WEBHOOK_SIGNATURE_VERSION = 'v1';
@@ -40,7 +40,7 @@ export const BOT_WEBHOOK_MAX_BODY_BYTES = 256 * 1024;
 export const BOT_WEBHOOK_ATTACHMENT_TYPES = ['image', 'file', 'video', 'audio'] as const;
 
 // ---------------------------------------------------------------------------
-// Inbound: the developer's platform → LobeHub
+// Inbound: the developer's platform → NorthCX
 // ---------------------------------------------------------------------------
 
 export const BotWebhookInboundAttachmentSchema = z.object({
@@ -48,7 +48,7 @@ export const BotWebhookInboundAttachmentSchema = z.object({
   name: z.string().max(255).optional(),
   size: z.number().int().nonnegative().optional(),
   type: z.enum(BOT_WEBHOOK_ATTACHMENT_TYPES),
-  /** A public `https`/`http` URL LobeHub downloads (private addresses are refused). */
+  /** A public `https`/`http` URL NorthCX downloads (private addresses are refused). */
   url: z.string().url().max(2048),
 });
 
@@ -84,7 +84,7 @@ export type BotWebhookInboundMessage = z.infer<typeof BotWebhookInboundMessageSc
 export type BotWebhookInboundAttachment = z.infer<typeof BotWebhookInboundAttachmentSchema>;
 
 // ---------------------------------------------------------------------------
-// Outbound: LobeHub → the developer's callback URL
+// Outbound: NorthCX → the developer's callback URL
 // ---------------------------------------------------------------------------
 
 export const BOT_WEBHOOK_OUTBOUND_EVENTS = {
@@ -114,7 +114,7 @@ export interface BotWebhookOutboundMessage {
   attachments: BotWebhookOutboundAttachment[];
   conversationId: string;
   isDirect: boolean;
-  /** LobeHub's id for this message (`out_…`); an update carries the same id. */
+  /** NorthCX's id for this message (`out_…`); an update carries the same id. */
   messageId: string;
   /** The message id a `POST /api/v1/bots/{id}/messages` call replied to; `null` otherwise. */
   replyTo: string | null;

@@ -11,7 +11,7 @@ import {
 } from '@northcx/types';
 import { z } from 'zod';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import type { ArtboardFileChanges } from './files';
 import { type ArtboardContext, ArtboardService, ArtboardServiceError } from './index';
@@ -66,7 +66,7 @@ const guard = async <T>(action: () => Promise<T>): Promise<T | ArtboardToolFailu
 };
 
 export const createArtboardToolService = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: ArtboardToolScope,
 ): ArtboardToolService => {
   const { userId, workspaceId, ...context } = scope;

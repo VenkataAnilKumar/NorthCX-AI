@@ -1,5 +1,5 @@
-export const groupedRepo = '/Users/fixture/lobehub';
-export const flatRepo = '/Users/fixture/lobe-chat';
+export const groupedRepo = '/Users/fixture/northcx';
+export const flatRepo = '/Users/fixture/northcx';
 
 type Status = 'added' | 'deleted' | 'modified';
 
@@ -26,14 +26,14 @@ const reviewData: Record<string, unknown> = {
     patches: parentPatches,
     submodules: [
       {
-        absolutePath: `${groupedRepo}/packages/lobe-ui`,
+        absolutePath: `${groupedRepo}/packages/northcx-ui`,
         branch: 'feat/stylex-review',
-        name: 'lobe-ui',
+        name: 'northcx-ui',
         patches: [
           file('src/PatchDiff/PatchDiff.tsx', 'modified', 6, 3),
           file('src/PatchDiff/style.ts', 'deleted', 0, 41),
         ],
-        relativePath: 'packages/lobe-ui',
+        relativePath: 'packages/northcx-ui',
       },
       {
         absolutePath: `${groupedRepo}/packages/business`,

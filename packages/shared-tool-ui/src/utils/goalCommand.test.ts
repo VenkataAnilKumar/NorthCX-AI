@@ -6,13 +6,13 @@ describe('getGoalCommand', () => {
   it('reads a conversation goal create with its title and criteria', () => {
     expect(
       getGoalCommand(
-        'lh goal create "整理 LobeHub 目标页区块清单" --conversation -r "需求" --criterion "至少 4 个区块" --criterion "保存为文稿" --json',
+        'lh goal create "整理 NorthCX 目标页区块清单" --conversation -r "需求" --criterion "至少 4 个区块" --criterion "保存为文稿" --json',
       ),
     ).toEqual({
       conversation: true,
       criteriaCount: 2,
       kind: 'create',
-      title: '整理 LobeHub 目标页区块清单',
+      title: '整理 NorthCX 目标页区块清单',
     });
   });
 
@@ -76,7 +76,7 @@ describe('getGoalCommand', () => {
   });
 
   it('keeps an unfinished title undefined while arguments stream', () => {
-    expect(getGoalCommand('lh goal create "整理 LobeHub')).toMatchObject({
+    expect(getGoalCommand('lh goal create "整理 NorthCX')).toMatchObject({
       kind: 'create',
       title: undefined,
     });
@@ -93,7 +93,7 @@ describe('getGoalCommand', () => {
   it('still reads lh behind separators, env assignments and a path', () => {
     expect(getGoalCommand('cd /tmp && lh goal create "A"')).toMatchObject({ title: 'A' });
     expect(getGoalCommand('true; lh goal plan goal_1')).toMatchObject({ goalId: 'goal_1' });
-    expect(getGoalCommand('LOBEHUB_X=1 lh goal create "B"')).toMatchObject({ title: 'B' });
+    expect(getGoalCommand('NORTHCX_X=1 lh goal create "B"')).toMatchObject({ title: 'B' });
     expect(getGoalCommand('~/.local/bin/lh goal create "C"')).toMatchObject({ title: 'C' });
     expect(getGoalCommand('')).toBeUndefined();
     expect(getGoalCommand()).toBeUndefined();
@@ -106,11 +106,11 @@ describe('getCreatedGoal', () => {
       getCreatedGoal(
         JSON.stringify({
           edges: [],
-          goal: { id: 'goal_P0NhivSBktCf', title: '整理 LobeHub 目标页区块清单' },
+          goal: { id: 'goal_P0NhivSBktCf', title: '整理 NorthCX 目标页区块清单' },
           turnToken: 'token',
         }),
       ),
-    ).toEqual({ goalId: 'goal_P0NhivSBktCf', title: '整理 LobeHub 目标页区块清单' });
+    ).toEqual({ goalId: 'goal_P0NhivSBktCf', title: '整理 NorthCX 目标页区块清单' });
   });
 
   it('falls back to the printed URL or event ids when the output is not JSON', () => {

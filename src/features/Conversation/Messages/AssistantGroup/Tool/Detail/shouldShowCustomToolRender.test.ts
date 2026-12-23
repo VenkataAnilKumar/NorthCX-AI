@@ -2,7 +2,7 @@ import {
   ImageGenerationApiName,
   ImageGenerationIdentifier,
 } from '@northcx/builtin-tool-image-generation';
-import { LobeAgentApiName, LobeAgentIdentifier } from '@northcx/builtin-tool-lobe-agent';
+import { NorthCXAgentApiName, NorthCXAgentIdentifier } from '@northcx/builtin-tool-northcx-agent';
 import { WebBrowsingApiName, WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
 import { describe, expect, it } from 'vitest';
 
@@ -10,8 +10,8 @@ import { shouldShowCustomToolRender } from './shouldShowCustomToolRender';
 
 describe('shouldShowCustomToolRender', () => {
   const subAgent = {
-    apiName: LobeAgentApiName.callSubAgent,
-    identifier: LobeAgentIdentifier,
+    apiName: NorthCXAgentApiName.callSubAgent,
+    identifier: NorthCXAgentIdentifier,
     showCustomToolRender: true,
   };
 
@@ -75,7 +75,7 @@ describe('shouldShowCustomToolRender', () => {
     expect(
       shouldShowCustomToolRender({
         ...subAgent,
-        apiName: LobeAgentApiName.createTodos,
+        apiName: NorthCXAgentApiName.createTodos,
         result: { error: 'Todo update failed', state: { threadId: 'thd_saved' } },
       }),
     ).toBe(false);

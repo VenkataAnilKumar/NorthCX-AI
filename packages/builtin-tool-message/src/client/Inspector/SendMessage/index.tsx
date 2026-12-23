@@ -16,9 +16,9 @@ interface SendArgs {
 type Props = BuiltinInspectorProps<SendArgs, SendAttachmentsOutcome>;
 
 const TITLE_KEY = {
-  replyToThread: 'builtins.lobe-message.apiName.replyToThread',
-  sendDirectMessage: 'builtins.lobe-message.apiName.sendDirectMessage',
-  sendMessage: 'builtins.lobe-message.apiName.sendMessage',
+  replyToThread: 'builtins.northcx-message.apiName.replyToThread',
+  sendDirectMessage: 'builtins.northcx-message.apiName.sendDirectMessage',
+  sendMessage: 'builtins.northcx-message.apiName.sendMessage',
 } as const;
 
 export type SendApiName = keyof typeof TITLE_KEY;
@@ -48,7 +48,7 @@ const createSendInspector = (apiName: SendApiName) => {
               fontSize={12}
               style={{ marginInlineStart: 6 }}
             >
-              {t('builtins.lobe-message.send.attachmentFailures', { count: failed })}
+              {t('builtins.northcx-message.send.attachmentFailures', { count: failed })}
             </Text>
           )}
         </div>

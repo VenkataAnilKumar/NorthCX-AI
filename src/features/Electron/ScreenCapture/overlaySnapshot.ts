@@ -4,7 +4,7 @@ import { agentDisplayName } from '@northcx/types';
 
 import { isGeneratedAgentAvatar } from '@/components/AgentAvatar/resolve';
 
-const LOBE_AI_TITLE = DEFAULT_INBOX_TITLE;
+const NORTHCX_AI_TITLE = DEFAULT_INBOX_TITLE;
 const UNTITLED_AGENT_TITLE = 'Untitled Agent';
 
 interface OverlayAgentSource {
@@ -60,7 +60,7 @@ const createInboxOverlayAgentOption = (
       : DEFAULT_INBOX_AVATAR,
   backgroundColor: inboxMeta?.backgroundColor ?? undefined,
   id: inboxAgentId,
-  title: agentDisplayName(inboxMeta, LOBE_AI_TITLE),
+  title: agentDisplayName(inboxMeta, NORTHCX_AI_TITLE),
 });
 
 export const resolveOverlayAgentOptions = ({

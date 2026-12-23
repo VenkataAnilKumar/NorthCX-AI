@@ -32,9 +32,9 @@ import ComposioServerItem from '@/features/ChatInput/ActionBar/Tools/ComposioSer
 import ComposioSkillIcon, {
   SKILL_ICON_SIZE,
 } from '@/features/ChatInput/ActionBar/Tools/ComposioSkillIcon';
-import LobehubSkillIcon from '@/features/ChatInput/ActionBar/Tools/LobehubSkillIcon';
-import LobehubSkillServerItem from '@/features/ChatInput/ActionBar/Tools/LobehubSkillServerItem';
 import MarketAgentSkillPopoverContent from '@/features/ChatInput/ActionBar/Tools/MarketAgentSkillPopoverContent';
+import NorthCXSkillIcon from '@/features/ChatInput/ActionBar/Tools/NorthCXSkillIcon';
+import NorthCXSkillServerItem from '@/features/ChatInput/ActionBar/Tools/NorthCXSkillServerItem';
 import ToolItem from '@/features/ChatInput/ActionBar/Tools/ToolItem';
 import ToolItemDetailPopover from '@/features/ChatInput/ActionBar/Tools/ToolItemDetailPopover';
 import { useConnectedCliConnectors } from '@/features/ChatInput/ActionBar/Tools/useCliConnectorItems';
@@ -61,7 +61,7 @@ import {
   legacyDisabledBuiltinSkillsForRun,
   runtimeUninstalledBuiltinTools,
 } from '@/store/tool/slices/builtin/projection';
-import type { LobeToolMetaWithAvailability } from '@/store/tool/slices/builtin/selectors';
+import type { NorthCXToolMetaWithAvailability } from '@/store/tool/slices/builtin/selectors';
 import { connectorSelectors } from '@/store/tool/slices/connector';
 
 import { type ItemDetail } from './ItemDetailPanel';
@@ -245,8 +245,8 @@ const AgentTool = memo<AgentToolProps>(
     const allComposioServers = useToolStore(composioStoreSelectors.getServers, isEqual);
     const isComposioEnabledInEnv = useServerConfigStore(serverConfigSelectors.enableComposio);
 
-    // LobeHub Skill-related state
-    const isLobehubSkillEnabled = useServerConfigStore(serverConfigSelectors.enableLobehubSkill);
+    // NorthCX Skill-related state
+    const isNorthCXSkillEnabled = useServerConfigStore(serverConfigSelectors.enableNorthCXSkill);
 
     // Agent Skills-related state
     const marketAgentSkills = useToolStore(agentSkillsSelectors.getMarketAgentSkills, isEqual);
@@ -258,12 +258,12 @@ const AgentTool = memo<AgentToolProps>(
     // Fetch plugins
     const [
       useFetchUserComposioConnections,
-      useFetchLobehubSkillConnections,
+      useFetchNorthCXSkillConnections,
       useFetchUninstalledBuiltinTools,
       useFetchAgentSkills,
     ] = useToolStore((s) => [
       s.useFetchUserComposioConnections,
-      s.useFetchLobehubSkillConnections,
+      s.useFetchNorthCXSkillConnections,
       s.useFetchUninstalledBuiltinTools,
       s.useFetchAgentSkills,
     ]);
@@ -274,8 +274,8 @@ const AgentTool = memo<AgentToolProps>(
     // Load user's Composio integrations via SWR (from database)
     useFetchUserComposioConnections(isComposioEnabledInEnv);
 
-    // Load user's LobeHub Skill connections via SWR
-    useFetchLobehubSkillConnections(isLobehubSkillEnabled);
+    // Load user's NorthCX Skill connections via SWR
+    useFetchNorthCXSkillConnections(isNorthCXSkillEnabled);
 
     // MCP connectors the user added: custom ones and marketplace installs
     const customConnectors = useToolStore(connectorSelectors.userMcpConnectors, isEqual);
@@ -298,7 +298,7 @@ const AgentTool = memo<AgentToolProps>(
     const isConnectorsInit = useToolStore((s) => s.isConnectorsInit);
     const isToolStoreCatalogSynced = useToolStore(selectProfileToolCatalogsSynced);
     // Not `serverConfigInit`: it is also set by the error fallback, whose default
-    // config hides the Composio and LobeHub Skill catalogs.
+    // config hides the Composio and NorthCX Skill catalogs.
     const isServerConfigLoaded = useServerConfigStore((s) => s.serverConfigLoaded);
     const isToolCatalogSynced = isToolStoreCatalogSynced && isServerConfigLoaded;
     const fetchConnectors = useToolStore((s) => s.fetchConnectors);
@@ -375,15 +375,15 @@ const AgentTool = memo<AgentToolProps>(
       () =>
         getConnectorCatalog({
           composio: isComposioEnabledInEnv,
-          lobehub: isLobehubSkillEnabled,
+          northcx: isNorthCXSkillEnabled,
         }),
-      [isComposioEnabledInEnv, isLobehubSkillEnabled],
+      [isComposioEnabledInEnv, isNorthCXSkillEnabled],
     );
     const connectorIdentifiers = useMemo(
       () =>
         new Set(
           connectorCatalog.map((item) =>
-            item.type === 'lobehub' ? item.provider.id : item.serverType.identifier,
+            item.type === 'northcx' ? item.provider.id : item.serverType.identifier,
           ),
         ),
       [connectorCatalog],
@@ -395,22 +395,22 @@ const AgentTool = memo<AgentToolProps>(
           .map(({ serverType }) => serverType),
       [connectorCatalog],
     );
-    const lobehubConnectorProviders = useMemo(
+    const northcxConnectorProviders = useMemo(
       () =>
-        connectorCatalog.filter((item) => item.type === 'lobehub').map(({ provider }) => provider),
+        connectorCatalog.filter((item) => item.type === 'northcx').map(({ provider }) => provider),
       [connectorCatalog],
     );
 
     // Filter out Composio tools and skills from profileBuiltinList (they are displayed separately)
     // Optionally filter out tools with availableInWeb: false based on config (e.g., LocalSystem is desktop-only)
     const filteredBuiltinList = useMemo(() => {
-      // Cast to LobeToolMetaWithAvailability for type safety when filterAvailableInWeb is used
+      // Cast to NorthCXToolMetaWithAvailability for type safety when filterAvailableInWeb is used
       type ListType = typeof profileBuiltinList;
       let list: ListType = profileBuiltinList;
 
       // Filter by availableInWeb if requested (only makes sense when using allMetaList)
       if (filterAvailableInWeb && useAllMetaList) {
-        list = (list as LobeToolMetaWithAvailability[]).filter(
+        list = (list as NorthCXToolMetaWithAvailability[]).filter(
           (item) => item.availableInWeb,
         ) as ListType;
       }
@@ -472,13 +472,13 @@ const AgentTool = memo<AgentToolProps>(
       [isComposioEnabledInEnv, composioConnectorTypes, allComposioServers, effectiveAgentId, t],
     );
 
-    // LobeHub Skill Provider list items
-    const lobehubSkillItems = useMemo(
+    // NorthCX Skill Provider list items
+    const northcxSkillItems = useMemo(
       () =>
-        isLobehubSkillEnabled
-          ? lobehubConnectorProviders.map((provider) => ({
+        isNorthCXSkillEnabled
+          ? northcxConnectorProviders.map((provider) => ({
               icon: (
-                <LobehubSkillIcon
+                <NorthCXSkillIcon
                   icon={provider.icon}
                   label={provider.label}
                   size={SKILL_ICON_SIZE}
@@ -486,7 +486,7 @@ const AgentTool = memo<AgentToolProps>(
               ),
               key: provider.id, // Use provider.id as key, consistent with pluginId
               label: (
-                <LobehubSkillServerItem
+                <NorthCXSkillServerItem
                   agentId={effectiveAgentId}
                   label={provider.label}
                   provider={provider.id}
@@ -497,11 +497,11 @@ const AgentTool = memo<AgentToolProps>(
                   identifier={provider.id}
                   sourceLabel={provider.author}
                   title={provider.label}
-                  description={t(`tools.lobehubSkill.providers.${provider.id}.description` as any, {
+                  description={t(`tools.northcxSkill.providers.${provider.id}.description` as any, {
                     defaultValue: provider.description,
                   })}
                   icon={
-                    <LobehubSkillIcon
+                    <NorthCXSkillIcon
                       icon={provider.icon}
                       label={provider.label}
                       size={ICON_DISPLAY_SIZE.sm}
@@ -511,7 +511,7 @@ const AgentTool = memo<AgentToolProps>(
               ),
             }))
           : [],
-      [isLobehubSkillEnabled, lobehubConnectorProviders, effectiveAgentId, t],
+      [isNorthCXSkillEnabled, northcxConnectorProviders, effectiveAgentId, t],
     );
 
     // Handle plugin remove via Tag close - use byId actions
@@ -538,7 +538,7 @@ const AgentTool = memo<AgentToolProps>(
         }
       };
 
-    // Builtin Agent Skills list items (grouped under LobeHub)
+    // Builtin Agent Skills list items (grouped under NorthCX)
     const builtinAgentSkillItems = useMemo(
       () =>
         installedBuiltinSkills.map((skill) => ({
@@ -563,7 +563,7 @@ const AgentTool = memo<AgentToolProps>(
           popoverContent: (
             <ToolItemDetailPopover
               identifier={skill.identifier}
-              sourceLabel={t('skillStore.tabs.lobehub')}
+              sourceLabel={t('skillStore.tabs.northcx')}
               description={t(`tools.builtins.${skill.identifier}.description` as any, {
                 defaultValue: skill.description,
               })}
@@ -666,7 +666,7 @@ const AgentTool = memo<AgentToolProps>(
       return { customAgentSkillItems: customItems, githubAgentSkillItems: githubItems };
     }, [userAgentSkills, isToolEnabled, handleToggleTool, t]);
 
-    // Merge Builtin Agent Skills, builtin tools, LobeHub Skill Providers, and Composio servers
+    // Merge Builtin Agent Skills, builtin tools, NorthCX Skill Providers, and Composio servers
     const builtinItems = useMemo(
       () => [
         // 1. Builtin Agent Skills
@@ -701,7 +701,7 @@ const AgentTool = memo<AgentToolProps>(
           popoverContent: (
             <ToolItemDetailPopover
               identifier={item.identifier}
-              sourceLabel={t('skillStore.tabs.lobehub')}
+              sourceLabel={t('skillStore.tabs.northcx')}
               description={t(`tools.builtins.${item.identifier}.description` as any, {
                 defaultValue: item.meta?.description || '',
               })}
@@ -718,8 +718,8 @@ const AgentTool = memo<AgentToolProps>(
             />
           ),
         })),
-        // 3. LobeHub Skill Providers
-        ...lobehubSkillItems,
+        // 3. NorthCX Skill Providers
+        ...northcxSkillItems,
         // 4. Composio servers
         ...composioServerItems,
       ],
@@ -727,7 +727,7 @@ const AgentTool = memo<AgentToolProps>(
         builtinAgentSkillItems,
         filteredBuiltinList,
         composioServerItems,
-        lobehubSkillItems,
+        northcxSkillItems,
         isToolEnabled,
         handleToggleTool,
         t,
@@ -850,13 +850,13 @@ const AgentTool = memo<AgentToolProps>(
     // All tab items (marketplace tab)
     const allTabItems: ItemType[] = useMemo(
       () => [
-        // LobeHub group
+        // NorthCX group
         ...(builtinItems.length > 0
           ? [
               {
                 children: builtinItems,
-                key: 'lobehub',
-                label: t('skillStore.tabs.lobehub'),
+                key: 'northcx',
+                label: t('skillStore.tabs.northcx'),
                 type: 'group' as const,
               },
             ]
@@ -930,7 +930,7 @@ const AgentTool = memo<AgentToolProps>(
       // 3. Canonical connector identifiers
       for (const connector of connectorCatalog) {
         all.add(
-          connector.type === 'lobehub' ? connector.provider.id : connector.serverType.identifier,
+          connector.type === 'northcx' ? connector.provider.id : connector.serverType.identifier,
         );
       }
 

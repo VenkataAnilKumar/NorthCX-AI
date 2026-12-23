@@ -3,7 +3,7 @@ import { and, eq } from 'drizzle-orm';
 import { releaseProjectEnvironments } from '../../models/utils/projectEnvironmentCleanup';
 import { WorkspaceModel } from '../../models/workspace';
 import { workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 /**
  * Deleting a workspace, across the aggregates it takes with it.
@@ -18,13 +18,13 @@ import type { LobeChatDatabase } from '../../type';
  */
 export class WorkspaceDeletionRepository {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
   ) {}
 
   delete = async (id: string) =>
     this.db.transaction(async (tx) => {
-      const db = tx as unknown as LobeChatDatabase;
+      const db = tx as unknown as NorthCXDatabase;
       const [owned] = await db
         .select({ id: workspaces.id })
         .from(workspaces)

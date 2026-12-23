@@ -81,7 +81,7 @@ export type AgentStreamEventType =
   | 'agent_intervention_response'
   /**
    * A heterogeneous agent called a caller tool (`POST /runs` `tools`) through
-   * `lobe_cc`; the producer's MCP handler stays pending until the paired
+   * `northcx_cc`; the producer's MCP handler stays pending until the paired
    * `caller_tool_response` (the caller's `POST /runs/{id}/tool-results`).
    */
   | 'caller_tool_request'
@@ -561,7 +561,7 @@ export interface ToolResultMessage {
   /**
    * In-memory relay of the client-side Work registration intent (a
    * `WorkRegistrationIntent`, kept opaque here to preserve this package's
-   * zero-`@lobechat` dependency surface — mirrors how `state` is typed). The
+   * zero-`@northcx` dependency surface — mirrors how `state` is typed). The
    * server registers the Work version from it and NEVER persists it with the
    * tool message.
    */
@@ -697,7 +697,7 @@ export interface AgentStreamClientOptions {
    * client-targeted events (`llm_execute`) to it. Absent ⇒ not sent.
    */
   clientId?: string;
-  /** Gateway WebSocket URL base (e.g. https://gateway.lobehub.com) */
+  /** Gateway WebSocket URL base (e.g. https://gateway.example.com) */
   gatewayUrl: string;
   /**
    * Last event id this operation has already applied, when the stream is being

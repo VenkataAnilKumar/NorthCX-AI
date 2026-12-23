@@ -27,7 +27,7 @@ vi.mock('@/database/models/acceptance', () => ({
 
 /**
  * An agent publishing its own report inside a Task run only knows its topic
- * (`LOBEHUB_TOPIC_ID`). Ingest must land on the Task, or the Task page — which
+ * (`NORTHCX_TOPIC_ID`). Ingest must land on the Task, or the Task page — which
  * reads the task-subject acceptance — shows no acceptance at all (T-631).
  */
 describe('AcceptanceService.ensureForIngest', () => {

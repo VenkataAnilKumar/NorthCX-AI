@@ -9,7 +9,7 @@ import {
 
 import { getTestDB } from '../../core/getTestDB';
 import { agents, agentShares, messages, topics, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AgentShareModel } from '../agentShare';
 
 // Real-Postgres reproduction of the agent-share visitor message-cap race.
@@ -37,7 +37,7 @@ const ownerId = 'share-abuse-guard-race-owner';
 const visitorUserId = 'share-abuse-guard-race-visitor';
 const workspaceId = 'share-abuse-guard-race-workspace';
 const otherWorkspaceId = 'share-abuse-guard-race-other-workspace';
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const cleanup = async () => {
   await serverDB.delete(messages).where(eq(messages.userId, ownerId));

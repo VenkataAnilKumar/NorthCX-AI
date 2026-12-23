@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getAddressBook } from '@/business/server/contact/addressBook';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { resolveShareVisitorDeviceAccess, type ShareDeviceAccessSubject } from './deviceAccess';
 
@@ -17,7 +17,7 @@ vi.mock('@/business/server/contact/addressBook', async (importOriginal) => ({
   getAddressBook: vi.fn(() => ({ filterAddressBookPeople })),
 }));
 
-const db = {} as LobeChatDatabase;
+const db = {} as NorthCXDatabase;
 
 const share = (
   shareConfig: ShareDeviceAccessSubject['shareConfig'],

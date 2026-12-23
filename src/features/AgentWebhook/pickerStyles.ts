@@ -42,7 +42,7 @@ export const pickerStyles = stylex.create({
     gap: '8px',
     inlineSize: '100%',
     paddingBlock: '6px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: cssVar.colorBorder,

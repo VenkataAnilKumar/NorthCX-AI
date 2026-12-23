@@ -9,7 +9,7 @@ import { App, Octokit } from 'octokit';
 
 import { scmEnv } from '@/envs/scm';
 
-const log = debug('lobe-server:scm:github-app');
+const log = debug('northcx-server:scm:github-app');
 
 let cachedApp: App | undefined;
 
@@ -481,7 +481,7 @@ export const postGitHubPullRequestComment = async (params: {
   }
 };
 
-/** Rewrite a comment LobeHub posted earlier. `false` when the App cannot write there any more. */
+/** Rewrite a comment NorthCX posted earlier. `false` when the App cannot write there any more. */
 export const updateGitHubPullRequestComment = async (params: {
   body: string;
   commentId: string;

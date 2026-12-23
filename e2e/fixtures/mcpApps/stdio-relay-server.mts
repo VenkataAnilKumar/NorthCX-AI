@@ -135,7 +135,7 @@ const server = new McpServer({ name: 'mcp-relay-fixture', version: '1.0.0' });
 for (const mode of ['inline', 'fullscreen'] as const) {
   const uri = `ui://relay/${mode}`;
   const meta = {
-    'lobehub/ui': { availableDisplayModes: ['inline', 'fullscreen'] },
+    'northcx/ui': { availableDisplayModes: ['inline', 'fullscreen'] },
     'ui': { prefersBorder: true },
   };
   server.registerResource(`relay-${mode}`, uri, { _meta: meta, mimeType: MIME }, async () => ({
@@ -147,7 +147,7 @@ server.registerTool(
   'fixture_relay_show_inline',
   {
     _meta: {
-      'lobehub/ui': { preferredModelDisplayMode: 'inline' },
+      'northcx/ui': { preferredModelDisplayMode: 'inline' },
       'ui': { resourceUri: 'ui://relay/inline' },
     },
     description: 'Show the relay fixture inline view.',
@@ -163,7 +163,7 @@ server.registerTool(
   'fixture_relay_show_panel',
   {
     _meta: {
-      'lobehub/ui': { entrypoints: [{ type: 'thread' }], preferredModelDisplayMode: 'fullscreen' },
+      'northcx/ui': { entrypoints: [{ type: 'thread' }], preferredModelDisplayMode: 'fullscreen' },
       'ui': { resourceUri: 'ui://relay/fullscreen' },
     },
     description: 'Show the relay fixture panel view in the side panel.',

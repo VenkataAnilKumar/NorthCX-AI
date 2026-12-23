@@ -1,7 +1,7 @@
 import { TRPCError } from '@trpc/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { exportEditorDataSnapshot } from '@/server/services/agentDocuments/headlessEditor';
 import {
   createDocumentFromInput,
@@ -63,7 +63,7 @@ const storedDocument = {
   updatedAt: new Date('2026-11-19T02:00:00Z'),
 };
 
-const service = () => new DocumentRestService({} as LobeChatDatabase, 'user-1');
+const service = () => new DocumentRestService({} as NorthCXDatabase, 'user-1');
 
 describe('DocumentRestService', () => {
   beforeEach(() => {

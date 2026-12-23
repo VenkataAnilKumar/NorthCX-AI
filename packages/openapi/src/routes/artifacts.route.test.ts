@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 /**
  * `POST /api/v1/artifacts` over real HTTP: real route behind the `app.ts` auth
  * and workspace middlewares, real scope gate, controller and REST service, on
- * PGlite. The deployment router is LobeHub Cloud's; here it is replaced by the
+ * PGlite. The deployment router is NorthCX Cloud's; here it is replaced by the
  * OSS stub (no procedures) or by a stand-in for the cloud one that records the
  * call the service makes.
  */
@@ -65,9 +65,9 @@ const STRANGER = 'r11-artifact-stranger';
 const WORKSPACE = 'ws_r11_artifacts';
 
 const KEYS = {
-  fileOnly: 'sk-lh-r11afileonly0001',
-  owner: 'sk-lh-r11aowner0000001',
-  workspace: 'sk-lh-r11aworkspace001',
+  fileOnly: 'sk-ncx-r11afileonly0001',
+  owner: 'sk-ncx-r11aowner0000001',
+  workspace: 'sk-ncx-r11aworkspace001',
 } as const;
 
 const DEPLOYMENT = {
@@ -75,7 +75,7 @@ const DEPLOYMENT = {
   id: 'dep_r11',
   kind: 'site',
   latestRevisionNumber: 1,
-  publicUrl: 'https://r11-report.lobehub.app',
+  publicUrl: 'https://r11-report.northcx.app',
   status: 'active',
   subdomainLabel: 'r11-report',
   title: 'Report',
@@ -186,7 +186,7 @@ describe('publishing', () => {
     expect(ArtifactDeploymentSchema.parse((await json(res)).data)).toEqual({
       id: 'dep_r11',
       latestRevisionNumber: 1,
-      publicUrl: 'https://r11-report.lobehub.app',
+      publicUrl: 'https://r11-report.northcx.app',
       status: 'active',
       subdomainLabel: 'r11-report',
       title: 'Report',

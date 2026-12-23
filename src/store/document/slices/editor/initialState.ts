@@ -1,7 +1,7 @@
 'use client';
 
 import type { IEditor } from '@lobehub/editor';
-import type { EditorState as LobehubEditorState } from '@lobehub/editor/react';
+import type { EditorState as NorthCXEditorState } from '@lobehub/editor/react';
 
 import type { SaveStatus } from '@/types/saveState';
 
@@ -131,7 +131,7 @@ export interface EditorState {
   /**
    * Editor state from useEditorState hook
    */
-  editorState: LobehubEditorState | undefined;
+  editorState: NorthCXEditorState | undefined;
   /**
    * Last notebook document opened from each topic.
    */

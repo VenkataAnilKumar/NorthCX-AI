@@ -4,9 +4,9 @@ import { isPublicHttpsUrl } from './publicHttpsUrl';
 
 describe('public HTTPS callback URL', () => {
   it.each([
-    'https://lobehub.example.com',
-    'https://lobehub.example.com/',
-    'https://lobehub.example.com/path',
+    'https://northcx.example.com',
+    'https://northcx.example.com/',
+    'https://northcx.example.com/path',
   ])('accepts public URL %s', (url) => expect(isPublicHttpsUrl(url)).toBe(true));
   it.each([
     'bad',

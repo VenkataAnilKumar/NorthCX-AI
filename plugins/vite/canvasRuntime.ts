@@ -57,7 +57,7 @@ export function canvasRuntime(): Plugin {
   let references: Record<keyof typeof canvasRuntimeEntries, string> | undefined;
   let development: Promise<CanvasRuntimeBundle> | undefined;
   return {
-    name: 'lobe-canvas-runtime',
+    name: 'northcx-canvas-runtime',
     enforce: 'post',
     configResolved(resolved) {
       config = resolved;
@@ -100,7 +100,7 @@ export function canvasRuntime(): Plugin {
         }
         return { entries, modules, styles };
       };
-      server.middlewares.use('/@lobe-canvas/runtime.json', async (_request, response) => {
+      server.middlewares.use('/@northcx-canvas/runtime.json', async (_request, response) => {
         try {
           development ??= compile().catch((error) => {
             development = undefined;
@@ -128,7 +128,7 @@ export function canvasRuntime(): Plugin {
     load(id) {
       if (id !== resolvedId) return;
       if (config.command === 'serve')
-        return 'const endpoint = "/@lobe-canvas/runtime.json"; export default new URL(endpoint, import.meta.url).href';
+        return 'const endpoint = "/@northcx-canvas/runtime.json"; export default new URL(endpoint, import.meta.url).href';
       references ??= Object.fromEntries(
         Object.entries(canvasRuntimeEntries).map(([name, entry]) => [
           name,

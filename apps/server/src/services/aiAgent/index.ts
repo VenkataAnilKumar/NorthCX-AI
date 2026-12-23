@@ -2,7 +2,7 @@ import type { AgentState } from '@northcx/agent-runtime';
 import { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
 import type { SandboxStorageClaim } from '@northcx/builtin-tool-cloud-sandbox';
 import { LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type {
   AgentRunInitRequest,
   AgentSenderMetadata,
@@ -105,7 +105,7 @@ import {
 } from './subAgentRuns';
 import type { InternalExecAgentParams } from './types';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 /**
  * AI Agent Service
@@ -117,7 +117,7 @@ const log = debug('lobe-server:ai-agent-service');
  */
 export class AiAgentService {
   private readonly userId: string;
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly agentDocumentsService: AgentDocumentsService;
   private readonly agentModel: AgentModel;
   private readonly agentOperationModel: AgentOperationModel;
@@ -147,7 +147,7 @@ export class AiAgentService {
   private readonly withholdGatewayToken: boolean;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     options?: {
       /**
@@ -363,7 +363,7 @@ export class AiAgentService {
    *
    * Delegates to the internal AgentRuntimeService, which is already wired with
    * the agent-invocation fork callbacks. The QStash step worker drives stepping
-   * through here so `lobe-agent.callSubAgent` can fork virtual sub-agents —
+   * through here so `northcx-agent.callSubAgent` can fork virtual sub-agents —
    * building a bare runtime there would lose the callback and fail with
    * SUB_AGENT_UNAVAILABLE.
    */
@@ -878,7 +878,7 @@ export class AiAgentService {
   });
 
   /**
-   * Execute a virtual sub-agent created by `lobe-agent.callSubAgent`.
+   * Execute a virtual sub-agent created by `northcx-agent.callSubAgent`.
    *
    * This path is a child operation of the current agent run. It is marked as a
    * sub-agent so it cannot recursively spawn more sub-agents, and it registers
@@ -905,7 +905,7 @@ export class AiAgentService {
   };
 
   /**
-   * Stop a running `lobe-agent.callSubAgent` child for the agent that
+   * Stop a running `northcx-agent.callSubAgent` child for the agent that
    * dispatched it — see `cancelSubAgentThreadRun`. Runtime delegate entry.
    */
   cancelVirtualSubAgent = (
@@ -991,7 +991,7 @@ export class AiAgentService {
   };
 
   /**
-   * Fork a single group member ("call agent member") under a `lobe-group-management`
+   * Fork a single group member ("call agent member") under a `northcx-group-management`
    * tool call. Dispatches to the in-group (non-isolated, shared group session)
    * or isolated (own thread) path, installing the group-action member completion
    * bridge. Invoked once per member by the runtime's `agentMember` runner.

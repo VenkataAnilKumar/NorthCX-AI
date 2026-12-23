@@ -109,7 +109,7 @@ describe('resolveStalePluginCleanup', () => {
     ).toBeNull();
   });
 
-  // https://github.com/lobehub/lobehub/issues/18856 — on a cold start the
+  // https://github.com/northcx/northcx/issues/18856 — on a cold start the
   // installed-plugin list is still empty when the connectors load, so a bound
   // custom tool looked stale and the profile saved `plugins: []`.
   it('returns null while the tool catalogs are still loading', () => {

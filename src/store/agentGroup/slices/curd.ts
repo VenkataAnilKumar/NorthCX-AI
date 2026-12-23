@@ -1,4 +1,4 @@
-import { type LobeChatGroupConfig } from '@northcx/types';
+import { type NorthCXGroupConfig } from '@northcx/types';
 
 import { DEFAULT_CHAT_GROUP_CHAT_CONFIG } from '@/const/settings';
 import { type ChatGroupItem } from '@/database/schemas/chatGroup';
@@ -84,7 +84,7 @@ export class ChatGroupCurdAction {
     await this.#get().refreshGroupDetail(id);
   };
 
-  updateGroupConfig = async (config: Partial<LobeChatGroupConfig>) => {
+  updateGroupConfig = async (config: Partial<NorthCXGroupConfig>) => {
     const s = this.#get();
     const group = s.activeGroupId
       ? agentGroupSelectors.getGroupById(s.activeGroupId)(s)

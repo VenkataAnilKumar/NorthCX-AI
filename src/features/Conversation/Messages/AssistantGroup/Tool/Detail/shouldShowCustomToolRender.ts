@@ -2,7 +2,7 @@ import {
   ImageGenerationApiName,
   ImageGenerationIdentifier,
 } from '@northcx/builtin-tool-image-generation';
-import { isCallSubAgentCall } from '@northcx/builtin-tool-lobe-agent';
+import { isCallSubAgentCall } from '@northcx/builtin-tool-northcx-agent';
 import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
 import type { ChatToolResult } from '@northcx/types';
 

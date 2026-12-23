@@ -1,7 +1,7 @@
 import { AgentRuntimeErrorType } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
-import type { LobeRuntimeAI } from '../core/BaseAI';
+import type { NorthCXRuntimeAI } from '../core/BaseAI';
 import { createRouterRuntime } from '../core/RouterRuntime/createRuntime';
 import type { ChatMethodOptions } from '../types';
 import { awaitFirstResponseChunk } from './awaitFirstResponseChunk';
@@ -85,7 +85,7 @@ describe('awaitFirstResponseChunk', () => {
   });
 
   it('rejects with the empty-completion error when every route returns an empty completion', async () => {
-    class EmptyRuntime implements LobeRuntimeAI {
+    class EmptyRuntime implements NorthCXRuntimeAI {
       chat = async (_payload: unknown, options?: ChatMethodOptions) =>
         new Response(
           new ReadableStream<Uint8Array>({

@@ -33,7 +33,7 @@ const QR_SIZE = 112;
  * Scanners need dark modules on a light ground, so the code ignores the theme.
  * The light ground comes from `theme.colorWhite`; there is no black token.
  */
-// lobe-design-ignore LOBE-RAW-COLOR: QR modules must stay black in dark mode or WeChat can't scan them
+// northcx-design-ignore NORTHCX-RAW-COLOR: QR modules must stay black in dark mode or WeChat can't scan them
 const QR_MODULE_COLOR = '#000';
 
 const PLATFORM_ICONS: Record<SocialPlatform, ComponentType<{ size?: number }>> = {

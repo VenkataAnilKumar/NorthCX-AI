@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { localeOptions } from '@/locales/resources';
 import { useUserStore } from '@/store/user';
 
-import LobeMessage from '../components/LobeMessage';
+import NorthCXMessage from '../components/NorthCXMessage';
 
 interface ResponseLanguageStepProps {
   onBack: () => void;
@@ -61,7 +61,7 @@ const ResponseLanguageStep = memo<ResponseLanguageStepProps>(({ onBack, onNext }
 
   return (
     <Flexbox gap={16}>
-      <LobeMessage sentences={sentences} />
+      <NorthCXMessage sentences={sentences} />
       <Flexbox horizontal align={'center'} gap={12}>
         <Select
           showSearch

@@ -13,7 +13,7 @@ import { describeReviewTarget } from '@/server/services/acceptanceReview/reviewT
 import { OIDCService } from '@/server/services/oidc';
 import { appendSetCookie, type RouteRequest } from '@/server/utils/routeRequest';
 
-const log = debug('lobe-oidc:consent');
+const log = debug('northcx-oidc:consent');
 
 const reviewTargetOf = async (resource: unknown) => {
   const { userId } = await getUserAuth();
@@ -31,7 +31,7 @@ const WRONG_ORIGIN = {
 };
 
 /**
- * The provider session still belongs to another account than the one signed in to LobeHub, e.g.
+ * The provider session still belongs to another account than the one signed in to NorthCX, e.g.
  * after an account switch the sign-in hook missed. Finishing the interaction would issue a grant
  * for the signed-in account while the provider resumes the old one, which it rejects with
  * `accountId mismatch`; submitting a login for the new account instead makes the provider sign

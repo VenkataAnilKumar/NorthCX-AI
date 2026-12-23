@@ -222,7 +222,7 @@ describe('tools marketRouter', () => {
     } as any);
     mockPreprocessLhCommand.mockResolvedValue({
       command:
-        'lh() { LOBEHUB_WORKSPACE_ID=\'workspace-1\' npx -y @lobehub/cli "$@"; }\nlh agent view agt_1',
+        'lh() { NORTHCX_WORKSPACE_ID=\'workspace-1\' npx -y @example/cli "$@"; }\nlh agent view agt_1',
       isLhCommand: true,
       skipSkillLookup: true,
     });
@@ -241,7 +241,7 @@ describe('tools marketRouter', () => {
     );
     expect(mockSandboxCallTool).toHaveBeenCalledWith('runCommand', {
       command:
-        'lh() { LOBEHUB_WORKSPACE_ID=\'workspace-1\' npx -y @lobehub/cli "$@"; }\nlh agent view agt_1',
+        'lh() { NORTHCX_WORKSPACE_ID=\'workspace-1\' npx -y @example/cli "$@"; }\nlh agent view agt_1',
     });
   });
 
@@ -259,7 +259,7 @@ describe('tools marketRouter', () => {
     } as any);
     mockResolveSandboxSessionConfig.mockResolvedValueOnce({
       claim: { key: 'ws-org-ws-1', quotaBytes: 1024 },
-      cwd: 'lobehub-dev',
+      cwd: 'northcx-dev',
       environment: 'env-1',
       mode: 'persistent',
     } as never);
@@ -276,7 +276,7 @@ describe('tools marketRouter', () => {
     );
     expect(mockCreateSandboxService).toHaveBeenCalledWith(
       expect.objectContaining({
-        sandboxCwd: 'lobehub-dev',
+        sandboxCwd: 'northcx-dev',
         sandboxInstanceId: 'env-1',
         sandboxMode: 'persistent',
       }),
@@ -300,7 +300,7 @@ describe('tools marketRouter', () => {
     };
     mockResolveSandboxSessionConfig.mockResolvedValueOnce({
       claim: { key: 'ws-org-ws-1', quotaBytes: 1024 },
-      cwd: 'lobehub-dev',
+      cwd: 'northcx-dev',
       environment: 'env-1',
       mode: 'persistent',
       specification,
@@ -397,10 +397,10 @@ describe('tools marketRouter', () => {
     } as any);
     const sessionConfig = {
       claim: { key: 'ws-org-ws-1', quotaBytes: 1024 },
-      cwd: 'lobehub-dev',
+      cwd: 'northcx-dev',
       environment: 'env-1',
       mode: 'persistent',
-      workingDir: '/home/user/lobehub-dev',
+      workingDir: '/home/user/northcx-dev',
     };
     mockResolveSandboxSessionConfig
       .mockResolvedValueOnce(sessionConfig as never)
@@ -567,7 +567,7 @@ describe('tools marketRouter', () => {
     ).rejects.toMatchObject({ code: 'INTERNAL_SERVER_ERROR' });
   });
 
-  describe('LobeHub Skill connections', () => {
+  describe('NorthCX Skill connections', () => {
     const viewer = () =>
       marketRouter.createCaller({
         serverDB: {},
@@ -741,7 +741,7 @@ describe('tools marketRouter', () => {
     it("lists the topic's own session as a viewer", async () => {
       mockEphemeralActivity.read.mockResolvedValue({ activeAt: Date.now() });
       mockSandboxCallTool.mockResolvedValue({
-        result: { stdout: '__LOBE_SANDBOX_ROOT__\t/workspace\nf\tnotes.md\n' },
+        result: { stdout: '__NORTHCX_SANDBOX_ROOT__\t/workspace\nf\tnotes.md\n' },
         success: true,
       });
 

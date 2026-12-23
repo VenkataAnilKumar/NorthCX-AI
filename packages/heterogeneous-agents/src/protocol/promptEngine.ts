@@ -1,6 +1,6 @@
 import { BRANDING_CLI_PACKAGE } from '@northcx/business-const';
 
-import { LOBEHUB_CLI_GUIDE_CONTEXT, lobeHubCliGuide } from './lobeHubCliGuide';
+import { NORTHCX_CLI_GUIDE_CONTEXT, northcxHubCliGuide } from './northcxHubCliGuide';
 import type { AgentContentBlock, AgentImageBlock } from './types';
 
 export interface HeterogeneousPromptEngineInput {
@@ -15,7 +15,7 @@ export interface HeterogeneousPromptEngineInput {
    * earlier turn's copy is still in the CLI's transcript. Re-sending it each
    * turn would stack duplicates for the whole life of the conversation. An
    * executor that loads the guide as a native skill instead (Claude Code, see
-   * `spawn/lobeHubCliPlugin`) drops this copy and delivers it every turn, so
+   * `spawn/northcxHubCliPlugin`) drops this copy and delivers it every turn, so
    * the gaps below do not apply there.
    *
    * Rollout consequence, accepted deliberately: a conversation that already had
@@ -29,7 +29,7 @@ export interface HeterogeneousPromptEngineInput {
    */
   isNewSession?: boolean;
   /** False for an agent with no shell to run `lh` with: the guide would promise a tool it lacks. */
-  lobeHubCli?: boolean;
+  northcxHubCli?: boolean;
   prompt: string;
   systemContext?: string;
 }
@@ -47,8 +47,8 @@ export interface HeterogeneousPromptContextProvider {
 }
 
 const topicReferenceGuidanceProvider: HeterogeneousPromptContextProvider = {
-  getContext: ({ lobeHubCli, prompt }) => {
-    if (lobeHubCli === false) return;
+  getContext: ({ northcxHubCli, prompt }) => {
+    if (northcxHubCli === false) return;
     if (!prompt.includes('<refer_topic') && !prompt.includes('\\<refer\\_topic')) return;
 
     return [
@@ -60,21 +60,23 @@ const topicReferenceGuidanceProvider: HeterogeneousPromptContextProvider = {
 };
 
 /**
- * Teach the agent that the LobeHub platform is reachable from its own shell.
+ * Teach the agent that the NorthCX platform is reachable from its own shell.
  * Session-scoped: see `isNewSession`.
  */
-const lobeHubCliProvider: HeterogeneousPromptContextProvider = {
-  context: LOBEHUB_CLI_GUIDE_CONTEXT,
-  getContext: ({ isNewSession, lobeHubCli }) =>
-    BRANDING_CLI_PACKAGE && isNewSession && lobeHubCli !== false ? lobeHubCliGuide : undefined,
-  name: 'LobeHubCliProvider',
+const northcxHubCliProvider: HeterogeneousPromptContextProvider = {
+  context: NORTHCX_CLI_GUIDE_CONTEXT,
+  getContext: ({ isNewSession, northcxHubCli }) =>
+    BRANDING_CLI_PACKAGE && isNewSession && northcxHubCli !== false
+      ? northcxHubCliGuide
+      : undefined,
+  name: 'NorthCXCliProvider',
 };
 
-const defaultContextProviders = [lobeHubCliProvider, topicReferenceGuidanceProvider];
+const defaultContextProviders = [northcxHubCliProvider, topicReferenceGuidanceProvider];
 
 /**
  * Builds the semantic prompt shared by every heterogeneous-agent transport.
- * Providers add LobeHub context before the user message; CLI-specific wire
+ * Providers add NorthCX context before the user message; CLI-specific wire
  * serialization remains the responsibility of `buildAgentInput`.
  */
 export class HeterogeneousPromptEngine {

@@ -1,5 +1,5 @@
 import { DEFAULT_USER_MEMORY_EMBEDDING_MODEL_ITEM } from '@northcx/const';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 
 import { getServerDefaultFilesConfig } from '@/server/globalConfig';
 import {
@@ -20,7 +20,7 @@ export type EvalMemoryEmbedder = (
  * when the tool execution context carries one.
  */
 export const createEvalMemoryEmbedder = (options: {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   memoryEmbeddingRuntime?: ToolExecutionMemoryEmbeddingRuntime;
   source: string;
   userId: string;

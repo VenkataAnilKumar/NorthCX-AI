@@ -268,11 +268,11 @@ describe('resolveConnectorClient', () => {
   });
 
   it('re-derives a stored CIMD client_id from the current APP_URL', async () => {
-    env.appEnv.APP_URL = 'https://lobe.example.org';
+    env.appEnv.APP_URL = 'https://northcx.example.org';
     await expect(
       resolve({ clientId: METADATA_URL, scheme: 'client_id_metadata_document' }),
     ).resolves.toMatchObject({
-      clientId: 'https://lobe.example.org/oauth/connector/client-metadata.json',
+      clientId: 'https://northcx.example.org/oauth/connector/client-metadata.json',
     });
   });
 
@@ -282,16 +282,18 @@ describe('resolveConnectorClient', () => {
     ).resolves.toMatchObject({ clientId: 'issued', scheme: 'dcr' });
   });
 
-  it.each(['http://localhost:3010', 'https://localhost', 'https://10.0.0.8', 'https://lobe.local'])(
-    'falls back to DCR when the server cannot reach %s',
-    async (appUrl) => {
-      env.appEnv.APP_URL = appUrl;
-      await expect(resolve({ scheme: 'dcr' })).resolves.toMatchObject({
-        clientId: 'issued',
-        scheme: 'dcr',
-      });
-    },
-  );
+  it.each([
+    'http://localhost:3010',
+    'https://localhost',
+    'https://10.0.0.8',
+    'https://northcx.local',
+  ])('falls back to DCR when the server cannot reach %s', async (appUrl) => {
+    env.appEnv.APP_URL = appUrl;
+    await expect(resolve({ scheme: 'dcr' })).resolves.toMatchObject({
+      clientId: 'issued',
+      scheme: 'dcr',
+    });
+  });
 
   it('explains a server that supports neither CIMD nor DCR', async () => {
     const metadata = { ...metadataWith(), registration_endpoint: undefined };
@@ -302,7 +304,7 @@ describe('resolveConnectorClient', () => {
 
   it('blames the private APP_URL when the server only supports CIMD', async () => {
     // Regression: a CIMD-only server was reported as supporting "neither"
-    // when LobeHub itself could not offer a reachable metadata document.
+    // when NorthCX itself could not offer a reachable metadata document.
     env.appEnv.APP_URL = 'http://localhost:3010';
     const metadata = { ...cimdMetadata, registration_endpoint: undefined };
     await expect(resolve({ scheme: 'dcr' }, metadata)).rejects.toThrow(

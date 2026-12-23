@@ -7,7 +7,7 @@ import { taskActivityActor, TaskModel } from '@/database/models/task';
 import { withStaleReposCleared } from '@/database/models/task/utils';
 import { TaskArchiveModel } from '@/database/models/taskArchive';
 import { TaskTopicModel } from '@/database/models/taskTopic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { takeTaskArtboardsOffline } from '@/server/services/artboard/taskCleanup';
 import { EditLockService } from '@/server/services/editLock';
 
@@ -103,12 +103,12 @@ const errorMessage = (error: unknown) => (error instanceof Error ? error.message
  * hundreds still lands everything it legitimately can.
  */
 export class TaskBatchService {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
   private readonly workspaceId?: string;
   private readonly taskModel: TaskModel;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

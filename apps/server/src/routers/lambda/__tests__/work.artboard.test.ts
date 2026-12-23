@@ -53,7 +53,7 @@ const publishedArtboardWork = async (publisherUserId = userId) => {
     publishedRevision: 1,
     publisherUserId,
     snapshotHash: 'hash',
-    url: 'https://onboarding.lobe.page',
+    url: 'https://onboarding.pages.example.com',
   });
   return { artboardId: board.id, model, workId: work.id };
 };
@@ -83,7 +83,9 @@ describe('workRouter.deleteWork · published artboard', () => {
 
     await expect(caller().deleteWork({ id: workId })).rejects.toThrow();
 
-    expect((await model.findArtboardWork(artboardId))?.url).toBe('https://onboarding.lobe.page');
+    expect((await model.findArtboardWork(artboardId))?.url).toBe(
+      'https://onboarding.pages.example.com',
+    );
   });
 
   it('takes the share offline as the person who published it', async () => {

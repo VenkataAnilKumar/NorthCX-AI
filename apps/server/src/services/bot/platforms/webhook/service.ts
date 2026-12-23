@@ -49,7 +49,7 @@ import { BOT_WEBHOOK_OUTBOUND_EVENTS, WEBHOOK_PLATFORM_ID } from './protocol';
 const PLATFORM_NAME = 'Custom Webhook';
 
 /**
- * `lobe-message` runtime for a custom webhook bot. The protocol only carries messages
+ * `northcx-message` runtime for a custom webhook bot. The protocol only carries messages
  * out, so `sendMessage` is the one operation: it POSTs a signed `bot.message.created`
  * event to the callback URL. `channelId` is a conversation id, or a full
  * `webhook:<direct|group>:…` thread id to target a sub-thread.

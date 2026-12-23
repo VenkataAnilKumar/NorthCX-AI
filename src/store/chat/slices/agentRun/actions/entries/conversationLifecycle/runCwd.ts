@@ -5,8 +5,8 @@ import type {
   ChatTopic,
   ConversationContext,
   HeterogeneousProviderConfig,
-  LobeAgentAgencyConfig,
-  LobeAgentChatConfig,
+  NorthCXAgentAgencyConfig,
+  NorthCXAgentChatConfig,
   WorkingDirConfig,
 } from '@northcx/types';
 import { getWorkingDirEffectivePath, getWorkingDirSessionPath } from '@northcx/types';
@@ -222,8 +222,8 @@ export const resolveSendRunCwd = async ({
   stagedDirectoryPath,
   workspaceScoped,
 }: {
-  agencyConfig: LobeAgentAgencyConfig | undefined;
-  chatConfig: LobeAgentChatConfig | undefined;
+  agencyConfig: NorthCXAgentAgencyConfig | undefined;
+  chatConfig: NorthCXAgentChatConfig | undefined;
   currentDeviceId: string | undefined;
   draftWorkingDirectory?: WorkingDirConfig;
   existingTopic: Pick<ChatTopic, 'metadata'> | undefined;

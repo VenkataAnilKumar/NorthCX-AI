@@ -9,7 +9,7 @@ import { activeWebhookRoutes, isInboundWebhookOfKind, RequestTrigger } from '@no
 import { deliverWebhookRouteToChannel } from '@/business/server/channel/runDelivery';
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { InboundWebhookModel } from '@/database/models/inboundWebhook';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import {
   webhookOperationGrantSchema,
   webhookRouteDigest,
@@ -19,7 +19,7 @@ import type { ServerRuntimeRegistration } from './types';
 
 interface WebhookDeliveryContext {
   agentId: string;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   operationId: string;
   toolCallId?: string;
   userId: string;
@@ -33,7 +33,7 @@ const errorResult = (code: string, message: string): BuiltinServerRuntimeOutput 
 });
 
 /**
- * Runtime-injected delivery tool for Layer 2 routed webhook runs (`lobe-webhook-delivery`).
+ * Runtime-injected delivery tool for Layer 2 routed webhook runs (`northcx-webhook-delivery`).
  *
  * Security invariants enforced on every call:
  * 1. The waker granted this running operation its routes, not a message or trigger label.

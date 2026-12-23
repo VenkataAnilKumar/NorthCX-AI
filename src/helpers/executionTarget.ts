@@ -3,8 +3,8 @@ import type {
   AgentDeviceOverride,
   DeviceExecutionTarget,
   ExecutionPlan,
-  LobeAgentAgencyConfig,
-  LobeAgentChatConfig,
+  NorthCXAgentAgencyConfig,
+  NorthCXAgentChatConfig,
   RuntimeEnvMode,
 } from '@northcx/types';
 import {
@@ -111,7 +111,7 @@ export interface ResolveExecutionTargetOptions {
   workspaceScoped?: boolean;
 }
 
-/** Whether a heterogeneous provider can run in LobeHub's cloud sandbox. */
+/** Whether a heterogeneous provider can run in NorthCX's cloud sandbox. */
 export const isHeterogeneousSandboxExecutionAvailable = (type: string | undefined): boolean =>
   type !== 'amp' &&
   type !== 'codebuddy' &&
@@ -134,7 +134,7 @@ export const isHeterogeneousSandboxExecutionAvailable = (type: string | undefine
  * routing to that device.
  */
 export const takesPlatformDefaultTarget = (
-  agencyConfig: LobeAgentAgencyConfig | undefined,
+  agencyConfig: NorthCXAgentAgencyConfig | undefined,
   isHetero: boolean | undefined,
 ): boolean =>
   agencyConfig?.executionTarget === undefined &&
@@ -184,13 +184,13 @@ export const isSandboxDefaultAvailable = (
  * a stored target, including a stored `none`, is not.
  */
 export const applyWebDefaultTarget = (
-  agencyConfig: LobeAgentAgencyConfig | undefined,
+  agencyConfig: NorthCXAgentAgencyConfig | undefined,
   {
     isHetero,
     sandboxAvailable,
     soleOwnDeviceId,
   }: { isHetero: boolean | undefined; sandboxAvailable: boolean; soleOwnDeviceId?: string },
-): LobeAgentAgencyConfig | undefined => {
+): NorthCXAgentAgencyConfig | undefined => {
   if (!takesPlatformDefaultTarget(agencyConfig, isHetero)) return agencyConfig;
   if (soleOwnDeviceId)
     return { ...agencyConfig, boundDeviceId: soleOwnDeviceId, executionTarget: 'device' };
@@ -218,7 +218,7 @@ export const applyWebDefaultTarget = (
  * and still resolve to `none` there.
  */
 export const keepsNoneTarget = (
-  agencyConfig: LobeAgentAgencyConfig | undefined,
+  agencyConfig: NorthCXAgentAgencyConfig | undefined,
   isHetero: boolean | undefined,
 ): boolean =>
   !!isHetero ||
@@ -276,7 +276,7 @@ export const keepsNoneTarget = (
  * explicit opt-out and stays; `none` only stays where `keepsNoneTarget` says.
  */
 export const resolveExecutionTarget = (
-  agencyConfig: LobeAgentAgencyConfig | undefined,
+  agencyConfig: NorthCXAgentAgencyConfig | undefined,
   {
     clientExecutionAvailable,
     deviceRoutingAvailable,
@@ -344,7 +344,7 @@ export const resolveExecutionTarget = (
  * instead of writing this machine in as their selection.
  */
 export const isExecutionTargetUnselected = (
-  agencyConfig: LobeAgentAgencyConfig | undefined,
+  agencyConfig: NorthCXAgentAgencyConfig | undefined,
   resolvedTarget: DeviceExecutionTarget,
 ): boolean =>
   resolvedTarget === 'local' &&
@@ -366,7 +366,7 @@ export const isExecutionTargetUnselected = (
  * rejected rather than re-routed, so the directory cannot decide it.
  */
 export const isProjectDirectoryTargetDecided = (
-  agencyConfig: LobeAgentAgencyConfig | undefined,
+  agencyConfig: NorthCXAgentAgencyConfig | undefined,
   directoryDeviceId: string | undefined,
 ): boolean =>
   !!directoryDeviceId &&
@@ -390,7 +390,7 @@ export const isProjectDirectoryTargetDecided = (
  * fenced.
  */
 export const isLocalSandboxEnabled = (
-  agencyConfig: LobeAgentAgencyConfig | undefined,
+  agencyConfig: NorthCXAgentAgencyConfig | undefined,
   effectiveTarget: DeviceExecutionTarget,
 ): boolean => effectiveTarget === 'local' && agencyConfig?.localSandbox === true;
 
@@ -406,7 +406,7 @@ export const isLocalSandboxEnabled = (
  */
 export const canExecutionTargetReadLocalPaths = (
   target: DeviceExecutionTarget,
-  agencyConfig: LobeAgentAgencyConfig | undefined,
+  agencyConfig: NorthCXAgentAgencyConfig | undefined,
   currentDeviceId: string | undefined,
 ): boolean =>
   target === 'local' ||
@@ -449,7 +449,7 @@ export const getTopicBoundDeviceId = (
 export const isTopicDeviceUnknown = (
   topic: TopicDeviceBindingSource | null | undefined,
   agentId: string | undefined,
-  agencyConfig: LobeAgentAgencyConfig | undefined,
+  agencyConfig: NorthCXAgentAgencyConfig | undefined,
 ): boolean => {
   if (!topic || !agentId || topic.projectWorkingDirectoryId) return false;
   if (topic.metadata?.boundDeviceId) return false;
@@ -459,7 +459,7 @@ export const isTopicDeviceUnknown = (
 };
 
 export interface TopicDeviceBindingResult {
-  agencyConfig: LobeAgentAgencyConfig | undefined;
+  agencyConfig: NorthCXAgentAgencyConfig | undefined;
   workspaceScoped: boolean;
 }
 
@@ -485,7 +485,7 @@ export const applyTopicDeviceBinding = (
   {
     agencyConfig,
     workspaceScoped,
-  }: { agencyConfig: LobeAgentAgencyConfig | undefined; workspaceScoped: boolean },
+  }: { agencyConfig: NorthCXAgentAgencyConfig | undefined; workspaceScoped: boolean },
   topicDeviceId: string | undefined,
   currentDeviceId: string | undefined,
 ): TopicDeviceBindingResult => {
@@ -522,7 +522,7 @@ export const applyTopicDeviceBinding = (
  * target.
  */
 export const resolveRuntimeMode = (
-  agencyConfig: LobeAgentAgencyConfig | undefined,
+  agencyConfig: NorthCXAgentAgencyConfig | undefined,
   clientExecutionAvailable: boolean,
   deviceRoutingAvailable?: boolean,
   workspaceScoped?: boolean,
@@ -567,7 +567,7 @@ export const executionPlanToManifestExecutionEnv = (
 };
 
 export interface ResolveExecutionPlanParams {
-  agencyConfig: LobeAgentAgencyConfig | undefined;
+  agencyConfig: NorthCXAgentAgencyConfig | undefined;
   /**
    * Verdict of `resolveDeviceAccessPolicy` — `false` (e.g. an external bot
    * sender) kills device routing entirely but does NOT block the sandbox.
@@ -583,7 +583,7 @@ export interface ResolveExecutionPlanParams {
    * mode at the source (degraded to `none`) — except for hetero agents, which
    * always need a runtime.
    */
-  chatConfig?: LobeAgentChatConfig;
+  chatConfig?: NorthCXAgentChatConfig;
   /** See {@link ResolveExecutionTargetOptions.clientExecutionAvailable}. */
   clientExecutionAvailable: boolean;
   /**
@@ -614,7 +614,7 @@ export interface ResolveExecutionPlanParams {
    * Resolve to the cloud sandbox instead of `none` whenever the run cannot
    * route to a device (a device-capable target denied by `canUseDevice`, or a
    * stored `none` target). Set by the aiAgent caller for Agent Share visitor
-   * runs the creator granted `lobe-cloud-sandbox`: a visitor can never reach
+   * runs the creator granted `northcx-cloud-sandbox`: a visitor can never reach
    * the creator's device, so the sandbox is the only surface that grant can
    * mean, and it only materializes when the plan resolves to `sandbox`. Chat
    * mode still wins — it means "no tools", not "no device".
@@ -732,7 +732,7 @@ export const resolveExecutionPlan = (params: ResolveExecutionPlanParams): Execut
   // Nothing applied (no own device, no sandbox): pin `auto` explicitly so the
   // gateway's `clientExecutionAvailable` does not resolve the unset target as
   // an unrouted `local` run.
-  const planAgencyConfig: LobeAgentAgencyConfig | undefined =
+  const planAgencyConfig: NorthCXAgentAgencyConfig | undefined =
     takesWebDefault && webDefaultConfig === agencyConfig
       ? { ...agencyConfig, executionTarget: 'auto' }
       : webDefaultConfig;

@@ -105,7 +105,7 @@ describe('collectBackgroundTasks with shell commands', () => {
           plugin: {
             apiName: 'getCommandOutput',
             arguments: JSON.stringify({ commandId: 'cmd-1' }),
-            identifier: 'lobe-cloud-sandbox',
+            identifier: 'northcx-cloud-sandbox',
           },
           pluginState: { exitCode: 0, running: false },
           role: 'tool',

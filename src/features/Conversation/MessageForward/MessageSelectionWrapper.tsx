@@ -31,7 +31,7 @@ const styles = stylex.create({
   bandSelected: { backgroundColor: cssVar.colorFillQuaternary },
   // Pinned to the band's leading edge; vertical centering is handled by the
   // band's cross-axis alignment.
-  checkbox: { flex: 'none', paddingInlineStart: densityTokens['--lobe-density-card-padding'] },
+  checkbox: { flex: 'none', paddingInlineStart: densityTokens['--northcx-density-card-padding'] },
   content: {
     // Content is non-interactive while selecting — the whole row is the toggle.
     pointerEvents: 'none',
@@ -48,7 +48,7 @@ const styles = stylex.create({
   disabledBand: { cursor: 'not-allowed', inlineSize: '100%', opacity: 0.4 },
   // Centered reading column inside the full-bleed band — the width preference the
   // rest of the conversation follows.
-  lane: { paddingInline: densityTokens['--lobe-density-card-padding'] },
+  lane: { paddingInline: densityTokens['--northcx-density-card-padding'] },
 });
 
 interface MessageSelectionWrapperProps {

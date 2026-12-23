@@ -2,7 +2,7 @@
 import { randomUUID } from 'node:crypto';
 
 import { acceptanceReviewResource, siteReviewResource } from '@northcx/const';
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { acceptances, verifyRuns } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -17,7 +17,7 @@ import { ProjectReviewService } from '@/server/services/projectReview';
 import { describeReviewTarget } from './reviewTarget';
 
 describe('describeReviewTarget for sites', () => {
-  let db: LobeChatDatabase;
+  let db: NorthCXDatabase;
   let ownerId: string;
   let strangerId: string;
   let siteId: string;
@@ -88,7 +88,7 @@ describe('describeReviewTarget for sites', () => {
 });
 
 describe('describeReviewTarget for acceptances bound to a preview origin', () => {
-  let db: LobeChatDatabase;
+  let db: NorthCXDatabase;
   let ownerId: string;
   let acceptanceId: string;
 
@@ -144,7 +144,7 @@ describe('describeReviewTarget for acceptances bound to a preview origin', () =>
 
   it('keeps allowing the legacy resource that carries no origin', async () => {
     expect(
-      await describeReviewTarget(db, ownerId, `urn:lobehub:acceptance:${acceptanceId}`),
+      await describeReviewTarget(db, ownerId, `urn:northcx:acceptance:${acceptanceId}`),
     ).toMatchObject({ allowed: true, kind: 'acceptance' });
   });
 });

@@ -510,19 +510,19 @@ describe('WorktreeSwitcher', () => {
         agentId="agent-1"
         currentBranch="feat/current"
         deviceId="device-1"
-        path="/Users/me/.lobehub/worktrees/lobehub-0000beef/feat-current"
-        sourcePath="/code/lobehub"
+        path="/Users/me/.northcx/worktrees/northcx-0000beef/feat-current"
+        sourcePath="/code/northcx"
         worktrees={[
           {
             branch: 'main',
             current: false,
-            path: '/code/lobehub',
+            path: '/code/northcx',
             status: { added: 0, clean: true, deleted: 0, modified: 0, total: 0 },
           },
           {
             branch: 'feat/current',
             current: true,
-            path: '/Users/me/.lobehub/worktrees/lobehub-0000beef/feat-current',
+            path: '/Users/me/.northcx/worktrees/northcx-0000beef/feat-current',
             status: { added: 0, clean: true, deleted: 0, modified: 0, total: 0 },
           },
         ]}
@@ -534,15 +534,15 @@ describe('WorktreeSwitcher', () => {
     await waitFor(() => expect(openCreateWorktreeModalMock).toHaveBeenCalledTimes(1));
     const options = openCreateWorktreeModalMock.mock.calls[0][0];
     const preview = options.resolvePath('feat/x');
-    expect(preview).toBe(deriveWorktreePath('/code/lobehub', 'feat/x', { homeDir: '/Users/me' }));
+    expect(preview).toBe(deriveWorktreePath('/code/northcx', 'feat/x', { homeDir: '/Users/me' }));
 
     // A failed create is reported back to the modal instead of switching.
     await expect(options.onSubmit('feat/x')).resolves.toBe('boom');
     expect(addGitWorktreeMock).toHaveBeenCalledWith({
       branch: 'feat/x',
       deviceId: 'device-1',
-      path: '/Users/me/.lobehub/worktrees/lobehub-0000beef/feat-current',
-      sourcePath: '/code/lobehub',
+      path: '/Users/me/.northcx/worktrees/northcx-0000beef/feat-current',
+      sourcePath: '/code/northcx',
       worktreePath: preview,
     });
     expect(commitMock).not.toHaveBeenCalled();

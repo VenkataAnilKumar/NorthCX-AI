@@ -9,7 +9,7 @@ const provider = ModelProvider.Jina;
 const defaultBaseURL = 'https://deepsearch.jina.ai/v1';
 
 // Custom feature tests
-describe('LobeJinaAI - custom features', () => {
+describe('NorthCXJinaAI - custom features', () => {
   describe('params export', () => {
     it('should export params object', () => {
       expect(params).toBeDefined();
@@ -86,7 +86,7 @@ describe('LobeJinaAI - custom features', () => {
       expect(result[0].reasoning).toBe(true);
     });
 
-    it('should handle models not in LOBE_DEFAULT_MODEL_LIST', async () => {
+    it('should handle models not in NORTHCX_DEFAULT_MODEL_LIST', async () => {
       const mockModels: JinaModelCard[] = [{ id: 'unknown-custom-model' }];
 
       mockClient.models.list.mockResolvedValue({ data: mockModels });
@@ -112,7 +112,7 @@ describe('LobeJinaAI - custom features', () => {
       expect(result).toEqual([]);
     });
 
-    it('should get abilities from knownModel in LOBE_DEFAULT_MODEL_LIST', async () => {
+    it('should get abilities from knownModel in NORTHCX_DEFAULT_MODEL_LIST', async () => {
       const mockModels: JinaModelCard[] = [{ id: 'jina-embeddings-v3' }];
 
       mockClient.models.list.mockResolvedValue({ data: mockModels });

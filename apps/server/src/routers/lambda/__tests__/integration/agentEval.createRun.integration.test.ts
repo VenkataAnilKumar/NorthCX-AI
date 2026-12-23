@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import {
   agentEvalBenchmarks,
   agentEvalDatasets,
@@ -24,7 +24,7 @@ vi.mock('@/server/services/file', () => ({
   }),
 }));
 
-let serverDB: LobeChatDatabase;
+let serverDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(() => serverDB),
 }));

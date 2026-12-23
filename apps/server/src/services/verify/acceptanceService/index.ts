@@ -22,7 +22,7 @@ import type {
   VerifyCheckResultItem,
   VerifyRunItem,
 } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { notifyAcceptance } from '@/server/services/acceptanceReview/events';
 import { ExpertiseRejectionWorkflow } from '@/server/workflows/expertiseRejection';
 
@@ -79,10 +79,10 @@ export type {
 } from '@northcx/utils/verify/acceptanceReviewOverlay';
 export { buildCheckReviewOverlay } from '@northcx/utils/verify/acceptanceReviewOverlay';
 
-const log = debug('lobe-server:verify-acceptance');
+const log = debug('northcx-server:verify-acceptance');
 
 export class AcceptanceService {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
   private readonly workspaceId?: string;
 
@@ -105,7 +105,7 @@ export class AcceptanceService {
   private readonly actorUserId: string;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     options?: { actorUserId?: string },

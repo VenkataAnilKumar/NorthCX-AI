@@ -8,7 +8,7 @@ import { AgentRuntimeError } from '../../utils/createError';
 import { referenceImageUrlToBase64 } from '../../utils/referenceImageCache';
 import { parseDataUri } from '../../utils/uriParser';
 
-const log = createDebug('lobe-image:siliconcloud');
+const log = createDebug('northcx-image:siliconcloud');
 
 interface SiliconCloudImageResponse {
   images: { url: string }[];

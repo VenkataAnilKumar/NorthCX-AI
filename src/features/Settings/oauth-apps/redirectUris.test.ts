@@ -8,16 +8,16 @@ import {
 
 describe('redirectUriMessageKey', () => {
   it('accepts a valid URI and a blank row', () => {
-    expect(redirectUriMessageKey('https://dc.lobehub.com/callback')).toBeUndefined();
+    expect(redirectUriMessageKey('https://dc.example.com/callback')).toBeUndefined();
     expect(redirectUriMessageKey('   ')).toBeUndefined();
     expect(redirectUriMessageKey(undefined)).toBeUndefined();
   });
 
   it('maps each rejected URI to its message', () => {
-    expect(redirectUriMessageKey('https://*.lobehub.com/cb')).toBe(
+    expect(redirectUriMessageKey('https://*.example.com/cb')).toBe(
       'oauthApp.validation.redirectUri.wildcard',
     );
-    expect(redirectUriMessageKey('http://dc.lobehub.com/cb')).toBe(
+    expect(redirectUriMessageKey('http://dc.example.com/cb')).toBe(
       'oauthApp.validation.redirectUri.insecure',
     );
   });

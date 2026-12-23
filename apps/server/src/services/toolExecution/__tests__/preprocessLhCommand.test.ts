@@ -23,27 +23,27 @@ vi.mock('@/libs/trpc/utils/internalJwt', () => ({
 }));
 
 vi.mock('@/envs/app', () => ({
-  appEnv: { APP_URL: 'https://app.lobehub.com' },
+  appEnv: { APP_URL: 'https://app.example.com' },
 }));
 
 vi.mock('@/utils/env', () => ({
   isDev: false,
 }));
 
-const CREDS = "LOBEHUB_JWT='mock-jwt-token' LOBEHUB_SERVER='https://app.lobehub.com'";
+const CREDS = "NORTHCX_JWT='mock-jwt-token' NORTHCX_SERVER='https://app.example.com'";
 /**
  * The shim: an `lh` executable written to a fresh `PATH` directory, with
  * credentials scoped to the `npx` process it execs rather than exported.
  */
 const wrap = (command: string, extraEnv = '') =>
   [
-    `__lobehub_lh_bin=$(mktemp -d) && trap '[ -s "$__lobehub_lh_bin"/.jobs ] || rm -rf "$__lobehub_lh_bin"' EXIT && trap 'exit 129' HUP && trap 'exit 130' INT && trap 'exit 143' TERM && cat > "$__lobehub_lh_bin"/lh <<'__LOBEHUB_LH_SHIM__' && chmod 700 "$__lobehub_lh_bin"/lh && export PATH="$__lobehub_lh_bin":"$PATH" || { echo 'lh: could not set up NorthCX CLI credentials' >&2; exit 1; }`,
+    `__northcx_lh_bin=$(mktemp -d) && trap '[ -s "$__northcx_lh_bin"/.jobs ] || rm -rf "$__northcx_lh_bin"' EXIT && trap 'exit 129' HUP && trap 'exit 130' INT && trap 'exit 143' TERM && cat > "$__northcx_lh_bin"/lh <<'__NORTHCX_LH_SHIM__' && chmod 700 "$__northcx_lh_bin"/lh && export PATH="$__northcx_lh_bin":"$PATH" || { echo 'lh: could not set up NorthCX CLI credentials' >&2; exit 1; }`,
     '#!/bin/sh',
     `${CREDS}${extraEnv} exec npx -y @example/cli "$@"`,
-    '__LOBEHUB_LH_SHIM__',
+    '__NORTHCX_LH_SHIM__',
     '(',
-    `trap 'jobs -l > "$__lobehub_lh_bin"/.jobs; sed -n "s/^[[][0-9]*[]][ +-]*//; s/^ *\\([0-9][0-9]*\\).*/\\1/p" "$__lobehub_lh_bin"/.jobs > "$__lobehub_lh_bin"/.pids; mv "$__lobehub_lh_bin"/.pids "$__lobehub_lh_bin"/.jobs; if [ -s "$__lobehub_lh_bin"/.jobs ]; then (n=0; while read -r p; do while [ "$n" -lt 300 ] && kill -0 "$p" 2>/dev/null; do case "$(cat /proc/"$p"/stat 2>/dev/null)" in *") Z "*) break ;; esac; sleep 1; n=$((n + 1)); done; done < "$__lobehub_lh_bin"/.jobs; rm -rf "$__lobehub_lh_bin") >/dev/null 2>&1 </dev/null & fi' EXIT`,
-    'lh() { "$__lobehub_lh_bin"/lh "$@"; }',
+    `trap 'jobs -l > "$__northcx_lh_bin"/.jobs; sed -n "s/^[[][0-9]*[]][ +-]*//; s/^ *\\([0-9][0-9]*\\).*/\\1/p" "$__northcx_lh_bin"/.jobs > "$__northcx_lh_bin"/.pids; mv "$__northcx_lh_bin"/.pids "$__northcx_lh_bin"/.jobs; if [ -s "$__northcx_lh_bin"/.jobs ]; then (n=0; while read -r p; do while [ "$n" -lt 300 ] && kill -0 "$p" 2>/dev/null; do case "$(cat /proc/"$p"/stat 2>/dev/null)" in *") Z "*) break ;; esac; sleep 1; n=$((n + 1)); done; done < "$__northcx_lh_bin"/.jobs; rm -rf "$__northcx_lh_bin") >/dev/null 2>&1 </dev/null & fi' EXIT`,
+    'lh() { "$__northcx_lh_bin"/lh "$@"; }',
     command,
     ')',
   ].join('\n');
@@ -74,7 +74,7 @@ describe('preprocessLhCommand', () => {
     const result = await preprocessLhCommand('lh agent view agt_123', 'user-1', 'workspace-1');
 
     expect(result.command).toBe(
-      wrap('lh agent view agt_123', " LOBEHUB_WORKSPACE_ID='workspace-1'"),
+      wrap('lh agent view agt_123', " NORTHCX_WORKSPACE_ID='workspace-1'"),
     );
   });
 
@@ -90,7 +90,7 @@ describe('preprocessLhCommand', () => {
     expect(result.command).toBe(
       wrap(
         'lh agent run -a agt_123 -p hi',
-        " LOBEHUB_WORKSPACE_ID='workspace-1' LOBEHUB_OPERATION_ID='op-1'",
+        " NORTHCX_WORKSPACE_ID='workspace-1' NORTHCX_OPERATION_ID='op-1'",
       ),
     );
   });
@@ -98,7 +98,7 @@ describe('preprocessLhCommand', () => {
   it('should omit the operation id when the caller has no run context', async () => {
     const result = await preprocessLhCommand('lh topic list', 'user-1');
 
-    expect(result.command).not.toContain('LOBEHUB_OPERATION_ID');
+    expect(result.command).not.toContain('NORTHCX_OPERATION_ID');
   });
 
   it('should emit the JWT once regardless of how many lh calls the script makes', async () => {
@@ -111,12 +111,12 @@ describe('preprocessLhCommand', () => {
 
   // Regression: the shim briefly used `export`, which put a full user auth
   // token in the environment of every command the model wrote — one
-  // `echo $LOBEHUB_JWT` or `curl` away from exfiltration, and handed out even
+  // `echo $NORTHCX_JWT` or `curl` away from exfiltration, and handed out even
   // to a script that merely mentions `lh` in quoted text, since detection is
   // deliberately permissive. Credentials must stay assignment-prefixed to the
   // `npx` process inside the `lh` wrapper.
   it('should keep credentials out of the parent shell environment', async () => {
-    const result = await preprocessLhCommand('lh topic list && echo "$LOBEHUB_JWT"', 'user-1');
+    const result = await preprocessLhCommand('lh topic list && echo "$NORTHCX_JWT"', 'user-1');
 
     // Only `PATH` is exported, never a credential.
     expect(result.command.match(/export /g)).toHaveLength(1);
@@ -127,7 +127,7 @@ describe('preprocessLhCommand', () => {
     // `npx` — so it scopes to that one process and nothing else inherits it.
     const tokenLines = lines.filter((line) => line.includes('mock-jwt-token'));
     expect(tokenLines).toHaveLength(1);
-    expect(tokenLines[0]).toMatch(/^LOBEHUB_JWT='mock-jwt-token'.* exec npx -y @example\/cli/);
+    expect(tokenLines[0]).toMatch(/^NORTHCX_JWT='mock-jwt-token'.* exec npx -y @example\/cli/);
   });
 
   it('should shell-escape values containing quotes', async () => {
@@ -135,7 +135,7 @@ describe('preprocessLhCommand', () => {
 
     const result = await preprocessLhCommand('lh topic list', 'user-1');
 
-    expect(result.command).toContain(String.raw`LOBEHUB_JWT='jwt-with-'\''quote'`);
+    expect(result.command).toContain(String.raw`NORTHCX_JWT='jwt-with-'\''quote'`);
   });
 
   it('should return error when JWT signing fails', async () => {
@@ -203,7 +203,7 @@ describe('preprocessLhCommand in a real shell', () => {
       chmodSync(file, 0o755);
     };
     writeBin('lh', `echo "No authentication found. Run 'lh login' first."`);
-    writeBin('npx', 'echo "cli jwt=${LOBEHUB_JWT:-none}"');
+    writeBin('npx', 'echo "cli jwt=${NORTHCX_JWT:-none}"');
   });
 
   afterAll(() => {
@@ -215,7 +215,7 @@ describe('preprocessLhCommand in a real shell', () => {
     return execFileSync(shell, ['-c', prepared], {
       encoding: 'utf8',
       // An inherited token would mask a shim that failed to reach the CLI.
-      env: { ...process.env, LOBEHUB_JWT: undefined, PATH: `${fakeBin}:${process.env.PATH}` },
+      env: { ...process.env, NORTHCX_JWT: undefined, PATH: `${fakeBin}:${process.env.PATH}` },
     });
   };
 
@@ -248,7 +248,7 @@ describe('preprocessLhCommand in a real shell', () => {
   // Regression: the sandbox session outlives the command, so a wrapper left on
   // disk kept a live user token readable by every later command in the topic.
   it('removes the credentialed wrapper once the command ends', async () => {
-    const dir = await run('lh whoami >/dev/null; printf %s "$__lobehub_lh_bin"');
+    const dir = await run('lh whoami >/dev/null; printf %s "$__northcx_lh_bin"');
 
     expect(dir).not.toBe('');
     expect(existsSync(dir)).toBe(false);
@@ -256,7 +256,7 @@ describe('preprocessLhCommand in a real shell', () => {
 
   it('removes it even when the command traps EXIT itself and exits non-zero', async () => {
     const error = await run(
-      `lh whoami >/dev/null; trap 'echo bye' EXIT; printf '%s\\n' "$__lobehub_lh_bin"; exit 3`,
+      `lh whoami >/dev/null; trap 'echo bye' EXIT; printf '%s\\n' "$__northcx_lh_bin"; exit 3`,
     ).catch((error_: { status: number; stdout: string }) => error_);
 
     expect(error).toMatchObject({ status: 3 });
@@ -304,7 +304,7 @@ describe('preprocessLhCommand in a real shell', () => {
   it('returns without waiting for a long-running background job, then removes the wrapper', async () => {
     const startedAt = Date.now();
     const dir = await run(
-      `lh whoami >/dev/null; sleep 3 >/dev/null 2>&1 & printf %s "$__lobehub_lh_bin"`,
+      `lh whoami >/dev/null; sleep 3 >/dev/null 2>&1 & printf %s "$__northcx_lh_bin"`,
     );
 
     expect(Date.now() - startedAt).toBeLessThan(2000);
@@ -327,7 +327,7 @@ describe('preprocessLhCommand in a real shell', () => {
         encoding: 'utf8',
         env: {
           ...process.env,
-          LOBEHUB_JWT: undefined,
+          NORTHCX_JWT: undefined,
           PATH: `${failBin}:${fakeBin}:${process.env.PATH}`,
         },
         stdio: 'pipe',
@@ -346,7 +346,7 @@ describe('preprocessLhCommand in a real shell', () => {
   it('keeps the token out of the script environment', async () => {
     expect(
       await run(
-        'lh whoami >/dev/null; echo "shell jwt=${LOBEHUB_JWT:-none}"; env | grep -c LOBEHUB_JWT || true',
+        'lh whoami >/dev/null; echo "shell jwt=${NORTHCX_JWT:-none}"; env | grep -c NORTHCX_JWT || true',
       ),
     ).toBe('shell jwt=none\n0\n');
   });
@@ -373,7 +373,7 @@ describe('isLhCommand', () => {
     ['if condition', 'if lh agent view agt_1; then echo ok; fi'],
     ['same-line case arm', 'case "$scope" in workspace) lh whoami ;; esac'],
     ['multiple case arms', 'case $x in a) lh agent list ;; b) lh topic list ;; esac'],
-    ['inline env assignment', 'LOBEHUB_WORKSPACE_ID=ws lh agent list'],
+    ['inline env assignment', 'NORTHCX_WORKSPACE_ID=ws lh agent list'],
     ['quoted inline assignment', 'FOO="a b" lh agent list'],
     // `!` and `time` are reserved words, so the shell still resolves `lh`
     // through the injected function — missing them left the command running as
@@ -439,18 +439,18 @@ describe('isDirectLhInvocation', () => {
 
 describe('buildDeviceLhEnv', () => {
   it('scopes the run to its workspace', () => {
-    expect(buildDeviceLhEnv({ workspaceId: 'ws-1' })).toEqual({ LOBEHUB_WORKSPACE_ID: 'ws-1' });
+    expect(buildDeviceLhEnv({ workspaceId: 'ws-1' })).toEqual({ NORTHCX_WORKSPACE_ID: 'ws-1' });
   });
 
   it('sends no sign-in unless the run has its own', () => {
-    expect(buildDeviceLhEnv({ workspaceId: 'ws-1' })).not.toHaveProperty('LOBEHUB_JWT');
+    expect(buildDeviceLhEnv({ workspaceId: 'ws-1' })).not.toHaveProperty('NORTHCX_JWT');
   });
 
   it("sends the run's own sign-in with the server that signed it", () => {
     expect(buildDeviceLhEnv({ operationId: 'op-1', runToken: 'run-token' })).toEqual({
-      LOBEHUB_JWT: 'run-token',
-      LOBEHUB_OPERATION_ID: 'op-1',
-      LOBEHUB_SERVER: 'https://app.lobehub.com',
+      NORTHCX_JWT: 'run-token',
+      NORTHCX_OPERATION_ID: 'op-1',
+      NORTHCX_SERVER: 'https://app.example.com',
     });
   });
 });
@@ -500,10 +500,10 @@ describe('signDeviceRunToken', () => {
   // plan` there failed with "Current manager operation ID required" and a goal
   // whose manager ran on a device never left planning.
   it('passes the run id, in personal runs too', () => {
-    expect(buildDeviceLhEnv({ operationId: 'op-1' })).toEqual({ LOBEHUB_OPERATION_ID: 'op-1' });
+    expect(buildDeviceLhEnv({ operationId: 'op-1' })).toEqual({ NORTHCX_OPERATION_ID: 'op-1' });
     expect(buildDeviceLhEnv({ operationId: 'op-1', workspaceId: 'ws-1' })).toEqual({
-      LOBEHUB_OPERATION_ID: 'op-1',
-      LOBEHUB_WORKSPACE_ID: 'ws-1',
+      NORTHCX_OPERATION_ID: 'op-1',
+      NORTHCX_WORKSPACE_ID: 'ws-1',
     });
   });
 
@@ -519,20 +519,20 @@ describe('signDeviceRunToken', () => {
         workspaceId: 'ws-1',
       }),
     ).toEqual({
-      LOBEHUB_AGENT_ID: 'agt-1',
-      LOBEHUB_DEVICE_ID: 'dev-1',
-      LOBEHUB_MODEL: 'claude-sonnet-5-5',
-      LOBEHUB_OPERATION_ID: 'op-1',
-      LOBEHUB_PROVIDER: 'anthropic',
-      LOBEHUB_TOPIC_ID: 'tpc-1',
-      LOBEHUB_WORKSPACE_ID: 'ws-1',
+      NORTHCX_AGENT_ID: 'agt-1',
+      NORTHCX_DEVICE_ID: 'dev-1',
+      NORTHCX_MODEL: 'claude-sonnet-5-5',
+      NORTHCX_OPERATION_ID: 'op-1',
+      NORTHCX_PROVIDER: 'anthropic',
+      NORTHCX_TOPIC_ID: 'tpc-1',
+      NORTHCX_WORKSPACE_ID: 'ws-1',
     });
   });
 
   it('omits each run identity the run does not have', () => {
     expect(buildDeviceLhEnv({ deviceId: 'dev-1', topicId: 'tpc-1' })).toEqual({
-      LOBEHUB_DEVICE_ID: 'dev-1',
-      LOBEHUB_TOPIC_ID: 'tpc-1',
+      NORTHCX_DEVICE_ID: 'dev-1',
+      NORTHCX_TOPIC_ID: 'tpc-1',
     });
   });
 
@@ -543,7 +543,7 @@ describe('signDeviceRunToken', () => {
   it('scopes commands that reach lh indirectly, which no detector could match', () => {
     for (const command of ['make deploy', './sync.sh', 'npm run sync']) {
       expect(isLhCommand(command)).toBe(false);
-      expect(buildDeviceLhEnv({ workspaceId: 'ws-1' })).toEqual({ LOBEHUB_WORKSPACE_ID: 'ws-1' });
+      expect(buildDeviceLhEnv({ workspaceId: 'ws-1' })).toEqual({ NORTHCX_WORKSPACE_ID: 'ws-1' });
     }
   });
 });

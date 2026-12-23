@@ -151,7 +151,7 @@ describe('MessengerRouter /agents private vs workspace grouping', () => {
   it('splits the text list into workspace/private sections with continuous numbering', async () => {
     vi.spyOn(MessengerRouter.prototype as any, 'fetchUserAgents').mockResolvedValue([
       { id: 'agt_shared', isPrivate: false, title: 'Lobo' },
-      { id: 'agt_shared2', isPrivate: false, title: 'LobeBuilder' },
+      { id: 'agt_shared2', isPrivate: false, title: 'NorthCXBuilder' },
       { id: 'agt_private', isPrivate: true, title: '私人助理' },
     ]);
     await loadWechatBot();
@@ -165,7 +165,7 @@ describe('MessengerRouter /agents private vs workspace grouping', () => {
 
     const text = mockWechatBinder.sendDmText.mock.calls[0][1];
     expect(text).toMatch(
-      /工作区 Agent：\n1\. Lobo \(当前\)\n2\. LobeBuilder\n\n私人 Agent：\n3\. 私人助理/,
+      /工作区 Agent：\n1\. Lobo \(当前\)\n2\. NorthCXBuilder\n\n私人 Agent：\n3\. 私人助理/,
     );
     expect(text).not.toContain('你的 Agent：');
   });
@@ -355,9 +355,9 @@ describe('MessengerRouter /switch', () => {
     mockListUserWorkspaces.mockResolvedValue([
       { id: 'workspace-1', name: 'Workspace 1', role: 'owner' },
     ]);
-    // `fetchUserAgents` pins the inbox/LobeAI first; the switch lands on it.
+    // `fetchUserAgents` pins the inbox/NorthCXAI first; the switch lands on it.
     vi.spyOn(MessengerRouter.prototype as any, 'fetchUserAgents').mockResolvedValue([
-      { id: 'agt_inbox', isPrivate: false, title: 'LobeAI' },
+      { id: 'agt_inbox', isPrivate: false, title: 'NorthCXAI' },
     ]);
 
     const router = new MessengerRouter();

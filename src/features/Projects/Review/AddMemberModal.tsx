@@ -26,7 +26,7 @@ import { useMemberBatch } from './useMemberBatch';
 
 export const memberPickerStyles = stylex.create({
   footer: {
-    paddingBlock: densityTokens['--lobe-density-content-gap'],
+    paddingBlock: densityTokens['--northcx-density-content-gap'],
     paddingInline: 20,
     borderBlockStartWidth: 1,
     borderBlockStartStyle: 'solid',
@@ -34,7 +34,7 @@ export const memberPickerStyles = stylex.create({
   },
   header: {
     paddingBlockStart: '4px',
-    paddingBlockEnd: densityTokens['--lobe-density-content-gap'],
+    paddingBlockEnd: densityTokens['--northcx-density-content-gap'],
     paddingInline: 20,
   },
   indicator: { display: 'inline-flex', color: cssVar.colorPrimary },
@@ -43,14 +43,14 @@ export const memberPickerStyles = stylex.create({
     height: 'clamp(240px, calc(100dvh - 320px), 360px)',
     paddingBlockStart: '0',
     paddingBlockEnd: '8px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     userSelect: 'none',
   },
   row: {
     cursor: 'pointer',
     marginBlock: 2,
     paddingBlock: 10,
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderRadius: cssVar.borderRadius,
     backgroundColor: { 'default': 'transparent', ':hover': cssVar.colorFillTertiary },
   },

@@ -78,7 +78,7 @@ describe('ExpertiseRuleDraftService', () => {
       groupId: 'g-invented',
       how: null,
       limits: null,
-      newGroup: { gate: '这条只对 lobehub 成立吗？', title: 'OSS 工程规范' },
+      newGroup: { gate: '这条只对 northcx 成立吗？', title: 'OSS 工程规范' },
       title: '交付分支必须先 rebase 到 canary',
       why: null,
     });
@@ -89,7 +89,7 @@ describe('ExpertiseRuleDraftService', () => {
     });
 
     expect(draft.groupId).toBeNull();
-    expect(draft.newGroup).toEqual({ gate: '这条只对 lobehub 成立吗？', title: 'OSS 工程规范' });
+    expect(draft.newGroup).toEqual({ gate: '这条只对 northcx 成立吗？', title: 'OSS 工程规范' });
   });
 
   it('never hands back a draft that claims to be compiled already', async () => {
@@ -116,7 +116,7 @@ describe('ExpertiseRuleDraftService', () => {
 
   it('drafts a group as a name and a gate question', async () => {
     generateObject.mockResolvedValue({
-      gate: '这条只对 lobehub 这个仓库成立，还是对任何仓库都成立？',
+      gate: '这条只对 northcx 这个仓库成立，还是对任何仓库都成立？',
       outOfScope: null,
       title: 'OSS 工程规范',
     });

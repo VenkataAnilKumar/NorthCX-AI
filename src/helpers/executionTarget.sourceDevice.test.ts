@@ -1,9 +1,11 @@
-import type { LobeAgentAgencyConfig } from '@northcx/types';
+import type { NorthCXAgentAgencyConfig } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { resolveExecutionPlan } from './executionTarget';
 
-const cfg = (over: Partial<LobeAgentAgencyConfig> = {}): LobeAgentAgencyConfig => ({ ...over });
+const cfg = (over: Partial<NorthCXAgentAgencyConfig> = {}): NorthCXAgentAgencyConfig => ({
+  ...over,
+});
 const ONLINE_A = ['device-a'];
 const ONLINE_AB = ['device-a', 'device-b'];
 const auto = cfg({ executionTarget: 'auto' });

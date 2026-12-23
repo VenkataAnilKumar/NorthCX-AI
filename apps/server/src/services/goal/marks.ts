@@ -4,7 +4,7 @@ import { isMarkKind } from '@northcx/utils/goalGraph';
 
 import { GoalGraphModel } from '@/database/models/goalGraph';
 import { GoalMarkModel, type GoalMarkRunNode } from '@/database/models/goalMark';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 /** A mark as its readers see it: the node plus the runs that judged it. */
 export interface GoalMarkView {
@@ -138,7 +138,7 @@ export class GoalMarkService {
   private readonly markModel: GoalMarkModel;
 
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {

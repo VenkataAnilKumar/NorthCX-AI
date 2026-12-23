@@ -1,10 +1,10 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { CanvasPublishBundle } from '@northcx/types';
 
 export interface PublishCanvasSiteParams {
   bundle: CanvasPublishBundle;
   canvasId: string;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   deploymentId?: string;
   requestedSlug?: string;
   title: string;
@@ -21,7 +21,7 @@ export interface PublishCanvasSiteResult {
 export interface PublishArtboardSiteParams {
   artboardId: string;
   bundle: CanvasPublishBundle;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   deploymentId?: string;
   title: string;
   userId: string;
@@ -29,7 +29,7 @@ export interface PublishArtboardSiteParams {
 }
 
 export interface UnpublishCanvasSiteParams {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   deploymentId: string;
   userId: string;
   workspaceId?: string;

@@ -35,7 +35,7 @@ describe('buildCanvasPublishBundle', () => {
     const bundle = await buildCanvasPublishBundle(storage, manifest, 'https://cdn.test/v1/r.js');
 
     expect(bundle.html).toContain('<script defer src="https://cdn.test/v1/r.js"></script>');
-    expect(bundle.html).not.toContain('data-lobe-canvas-bridge');
+    expect(bundle.html).not.toContain('data-northcx-canvas-bridge');
     expect(bundle.files.map((file) => file.path)).toEqual([
       '/about/index.html',
       '/logo.png',

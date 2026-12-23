@@ -1,5 +1,5 @@
 import { DEFAULT_FILE_EMBEDDING_MODEL_ITEM } from '@northcx/const';
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import type { FilesConfigItem, UserSystemAgentConfig } from '@northcx/types';
 import debug from 'debug';
 
@@ -7,11 +7,11 @@ import { UserModel } from '@/database/models/user';
 import { normalizeWorkspaceId } from '@/database/utils/workspace';
 import { getServerDefaultFilesConfig } from '@/server/globalConfig';
 
-const log = debug('lobe-server:file-embedding-model');
+const log = debug('northcx-server:file-embedding-model');
 
 /** Team members share a vector index, so use the deployment default for its reads and writes. */
 export const resolveFileEmbeddingModel = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId?: string,
 ): Promise<FilesConfigItem> => {

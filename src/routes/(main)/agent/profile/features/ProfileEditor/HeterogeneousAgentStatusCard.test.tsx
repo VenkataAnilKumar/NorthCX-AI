@@ -198,7 +198,7 @@ vi.mock('react-i18next', () => ({
       (
         ({
           'heterogeneousStatus.account.label': 'Account',
-          'heterogeneousStatus.apiMode.defaultProvider': 'LobeHub',
+          'heterogeneousStatus.apiMode.defaultProvider': 'NorthCX',
           'heterogeneousStatus.apiMode.provider': 'Provider',
           'heterogeneousStatus.apiMode.providerPlaceholder': 'Select a provider',
           'heterogeneousStatus.auth.api': 'API',
@@ -250,7 +250,7 @@ vi.mock('@/components/ModelSelect', () => ({
     <span>{displayName || id}</span>
   ),
   ProviderItemRender: ({ name }: { name: string }) => <span>{name}</span>,
-  TAG_CLASSNAME: 'lobe-model-info-tags',
+  TAG_CLASSNAME: 'northcx-model-info-tags',
 }));
 
 vi.mock('@/store/aiInfra', () => ({
@@ -615,7 +615,7 @@ describe('HeterogeneousAgentStatusCard', () => {
     });
     expect(screen.getByText('Auth Method')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'API' })).toBeEnabled();
-    expect(screen.queryByRole('button', { name: 'LobeHub Server' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'NorthCX Server' })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'API' }));
     expect(onAuthModeChange).toHaveBeenCalledWith('api', {
       model: 'claude-sonnet-4-6',
@@ -640,7 +640,7 @@ describe('HeterogeneousAgentStatusCard', () => {
     );
 
     expect(await screen.findByText('Auth Method')).toBeInTheDocument();
-    expect(screen.getByRole('option', { name: 'LobeHub' })).toBeEnabled();
+    expect(screen.getByRole('option', { name: 'NorthCX' })).toBeEnabled();
   });
 
   it('lists the deployment default alongside configured providers in API mode', async () => {
@@ -666,10 +666,10 @@ describe('HeterogeneousAgentStatusCard', () => {
       </MemoryRouter>,
     );
 
-    expect(await screen.findByRole('option', { name: 'LobeHub' })).toBeInTheDocument();
+    expect(await screen.findByRole('option', { name: 'NorthCX' })).toBeInTheDocument();
     expect(screen.getByRole('option', { name: 'Anthropic' })).toBeInTheDocument();
 
-    fireEvent.change(screen.getByRole('option', { name: 'LobeHub' }).closest('select')!, {
+    fireEvent.change(screen.getByRole('option', { name: 'NorthCX' }).closest('select')!, {
       target: { value: 'provider:anthropic' },
     });
     expect(onApiConfigChange).toHaveBeenCalledWith({

@@ -9,7 +9,7 @@ import { promisify } from 'node:util';
 
 import debug from 'debug';
 
-const log = debug('lobe-desktop:processes');
+const log = debug('northcx-desktop:processes');
 const exec = promisify(execFile);
 
 export interface ProcessOwner {
@@ -159,9 +159,9 @@ export class ManagedProcessRegistry {
     this.browserScopes.set(namespace, owner);
     this.browserActivity.set(namespace, Date.now());
     return {
-      LOBEHUB_PROCESS_TOPIC: owner.topicId ?? '',
-      LOBEHUB_PROCESS_AGENT: owner.agentId ?? '',
-      LOBEHUB_PROCESS_LABEL: owner.label ?? '',
+      NORTHCX_PROCESS_TOPIC: owner.topicId ?? '',
+      NORTHCX_PROCESS_AGENT: owner.agentId ?? '',
+      NORTHCX_PROCESS_LABEL: owner.label ?? '',
       AGENT_BROWSER_SOCKET_DIR: this.browserBase,
       AGENT_BROWSER_NAMESPACE: namespace,
       AGENT_BROWSER_SESSION: browserSession,
@@ -479,7 +479,7 @@ export class ManagedProcessRegistry {
 
 // Electron's eager and deferred CJS graphs can evaluate this module separately.
 // The owner must belong to the host process, not to a particular module instance.
-const registryKey = Symbol.for('lobehub.managedProcesses');
+const registryKey = Symbol.for('northcx.managedProcesses');
 const host = globalThis as typeof globalThis & { [registryKey]?: ManagedProcessRegistry };
 
 export const enableManagedProcesses = () => (host[registryKey] ??= new ManagedProcessRegistry());
@@ -516,9 +516,9 @@ export const spawnManaged: typeof spawn = ((...args: Parameters<typeof spawn>) =
       : spawn(command, options ?? {})
   ) as ReturnType<typeof spawn>;
   registry?.register(child, options?.detached ?? false, {
-    topicId: options?.env?.LOBEHUB_PROCESS_TOPIC || undefined,
-    agentId: options?.env?.LOBEHUB_PROCESS_AGENT || undefined,
-    label: options?.env?.LOBEHUB_PROCESS_LABEL || path.basename(args[0]),
+    topicId: options?.env?.NORTHCX_PROCESS_TOPIC || undefined,
+    agentId: options?.env?.NORTHCX_PROCESS_AGENT || undefined,
+    label: options?.env?.NORTHCX_PROCESS_LABEL || path.basename(args[0]),
   });
   return child;
 }) as typeof spawn;

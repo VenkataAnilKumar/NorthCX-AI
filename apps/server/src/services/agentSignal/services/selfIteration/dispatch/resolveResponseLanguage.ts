@@ -1,5 +1,5 @@
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 /**
  * Resolves the locale a self-iteration run must write user-visible output in.
@@ -14,7 +14,7 @@ import type { LobeChatDatabase } from '@/database/type';
  *   settings read error never blocks the run
  */
 export const resolveSelfIterationResponseLanguage = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
 ): Promise<string | undefined> => {
   try {

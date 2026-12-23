@@ -46,24 +46,24 @@ export const RunTaskRender = memo<BuiltinRenderProps<RunTaskParams, RunTaskState
         iconColor={cssVar.colorWarning}
         identifier={identifier}
         taskId={resolveTaskOpenTarget(pluginState, params)}
-        title={t('builtins.lobe-task.apiName.runTask')}
+        title={t('builtins.northcx-task.apiName.runTask')}
       >
         {hasBody ? (
           <>
             {continueTopic && (
               <span {...stylex.props(styles.topicChip)}>
-                {t('builtins.lobe-task.run.continueTopic')}
+                {t('builtins.northcx-task.run.continueTopic')}
               </span>
             )}
             {prompt && (
-              <SectionField label={t('builtins.lobe-task.run.prompt')}>
+              <SectionField label={t('builtins.northcx-task.run.prompt')}>
                 <Markdown fontSize={12} variant={'chat'}>
                   {prompt}
                 </Markdown>
               </SectionField>
             )}
             {topicId && (
-              <InlineField label={t('builtins.lobe-task.run.topic')}>
+              <InlineField label={t('builtins.northcx-task.run.topic')}>
                 <span className={monoChipClassName}>{topicId}</span>
               </InlineField>
             )}

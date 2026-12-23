@@ -102,7 +102,7 @@ const isCodexProfileProviderKey = (dottedPath: string) =>
  * copy's mtime, so a later seed refreshes an untouched copy but never one the
  * agent edited.
  */
-const COPIED_ENTRIES_FILE = '.lobehub-copied-entries.json';
+const COPIED_ENTRIES_FILE = '.northcx-copied-entries.json';
 
 const CODEX_CREDENTIAL_STORE_PIN = 'cli_auth_credentials_store = "file"';
 
@@ -284,13 +284,13 @@ export const buildManagedCodexConfig = (userConfig: string | undefined) => {
 };
 
 /** The provider id a Codex relay run is pointed at in its managed config. */
-export const CODEX_RELAY_PROVIDER_ID = 'lobehub_relay';
+export const CODEX_RELAY_PROVIDER_ID = 'northcx_relay';
 
 // Codex offers its built-in image tool on a custom provider only when the provider carries a
 // non-empty `x-openai-actor-authorization` header (openai/codex#29513). The value is a marker,
 // not a credential: the relay authenticates with `env_key` and drops this header before upstream.
 const CODEX_RELAY_ACTOR_HEADER = 'x-openai-actor-authorization';
-const CODEX_RELAY_ACTOR_MARKER = 'lobehub-relay';
+const CODEX_RELAY_ACTOR_MARKER = 'northcx-relay';
 
 /** A model relay a Codex run uses instead of a login (see `AgentRunOpenAIRelaySecret`). */
 export interface CodexRelayProvider {
@@ -311,7 +311,7 @@ export const buildCodexRelayConfig = (userConfig: string | undefined, relay: Cod
     buildManagedCodexConfig(userConfig).trimEnd(),
     '',
     `[model_providers.${CODEX_RELAY_PROVIDER_ID}]`,
-    'name = "LobeHub"',
+    'name = "NorthCX"',
     `base_url = ${JSON.stringify(relay.baseUrl)}`,
     `env_key = ${JSON.stringify(relay.envKey)}`,
     'wire_api = "responses"',

@@ -3,7 +3,7 @@ import type { NotificationSettings } from '@northcx/types';
 import { NotificationModel } from '@/database/models/notification';
 import { UserModel } from '@/database/models/user';
 import { WorkspaceUserSettingsModel } from '@/database/models/workspaceUserSettings';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import {
   type InboxCountContext,
   type NotificationNavigationCount,
@@ -28,7 +28,7 @@ import type { NotificationListQuery, NotificationSettingsScope } from '../types/
 export class NotificationRestService extends BaseService {
   private readonly notificationModel: NotificationModel;
 
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
     this.notificationModel = new NotificationModel(db, userId ?? '', {
       workspaceId: workspaceId ?? null,

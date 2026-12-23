@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { ModelRuntime } from '@northcx/model-runtime';
 import { LayersEnum, MemorySourceType } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -17,7 +17,7 @@ const createService = () =>
         [LayersEnum.Preference]: 'glm-5',
       },
     },
-    db: {} as LobeChatDatabase,
+    db: {} as NorthCXDatabase,
     runtimes: {
       gatekeeper: ModelRuntime.initializeWithProvider('opencodecodingplan', { apiKey: 'test' }),
       layerExtractor: ModelRuntime.initializeWithProvider('opencodecodingplan', { apiKey: 'test' }),

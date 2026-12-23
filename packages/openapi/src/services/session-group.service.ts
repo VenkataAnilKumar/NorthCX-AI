@@ -1,7 +1,7 @@
 import { AgentModel } from '@/database/models/agent';
 import { SessionGroupModel } from '@/database/models/sessionGroup';
 import type { SessionGroupItem } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { homeRouter } from '@/server/routers/lambda/home';
 import { sessionGroupRouter } from '@/server/routers/lambda/sessionGroup';
 
@@ -44,7 +44,7 @@ export class SessionGroupRestService extends BaseService {
   private readonly ctx: { userId: string; workspaceId?: string };
   private readonly model: SessionGroupModel;
 
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
     this.ctx = { userId: this.userId, workspaceId };
     this.model = new SessionGroupModel(db, this.userId, workspaceId);

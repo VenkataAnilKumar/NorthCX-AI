@@ -171,7 +171,7 @@ describe('PushChannel', () => {
           agentAvatar: '🤖',
           agentAvatarBackgroundColor: '#ff0000',
           agentId: 'agt_1',
-          lobePushStyle: 'agent_message',
+          northcxPushStyle: 'agent_message',
           notificationId: 'spoofed-notification',
           type: 'spoofed_type',
           url: '/malicious-target',
@@ -187,7 +187,7 @@ describe('PushChannel', () => {
         agentAvatar: '🤖',
         agentAvatarBackgroundColor: '#ff0000',
         agentId: 'agt_1',
-        lobePushStyle: 'agent_message',
+        northcxPushStyle: 'agent_message',
         notificationId: 'notif-1',
         type: 'agent_run_completed',
         url: '/image?topic=t1',
@@ -199,7 +199,7 @@ describe('PushChannel', () => {
 
   it('preserves an absolute review URL without logging its credential', async () => {
     const reviewToken = 'A'.repeat(43);
-    const reviewUrl = `https://app.lobehub.com/agent-approval?reviewToken=${reviewToken}`;
+    const reviewUrl = `https://app.example.com/agent-approval?reviewToken=${reviewToken}`;
     mockListByUserId.mockResolvedValueOnce([
       { deviceId: 'iphone', expoToken: 'ExponentPushToken[A]' },
     ]);
@@ -298,7 +298,7 @@ describe('PushChannel', () => {
       await channel.deliver(ctx);
       await channel.deliver(lobotCtx);
 
-      expect(mockListByUserId.mock.calls).toEqual([['lobehub'], ['lobot']]);
+      expect(mockListByUserId.mock.calls).toEqual([['northcx'], ['lobot']]);
     });
 
     it('sends through APNs, not Expo, and forgets dead tokens', async () => {
@@ -331,7 +331,7 @@ describe('PushChannel', () => {
             url: '/image?topic=t1',
           },
           token: 'aa',
-          topic: 'com.lobehub.lobot',
+          topic: 'com.northcx.lobot',
         },
       );
       expect(mockDeleteTokens).toHaveBeenCalledWith({}, ['bb']);

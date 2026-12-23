@@ -1,11 +1,11 @@
 import { PageAgentIdentifier } from '@northcx/builtin-tool-page-agent';
-import type { LobeToolManifest, ToolsGenerationResult } from '@northcx/context-engine';
+import type { NorthCXToolManifest, ToolsGenerationResult } from '@northcx/context-engine';
 import { generateToolsFromManifest } from '@northcx/context-engine';
 import { describe, expect, it } from 'vitest';
 
 import { composeEnabledTools } from './toolSetComposer';
 
-const makeManifest = (identifier: string, apiName: string): LobeToolManifest => ({
+const makeManifest = (identifier: string, apiName: string): NorthCXToolManifest => ({
   api: [
     {
       description: `${identifier}.${apiName}`,
@@ -19,7 +19,7 @@ const makeManifest = (identifier: string, apiName: string): LobeToolManifest => 
   type: 'builtin',
 });
 
-const makeToolsDetailed = (manifests: LobeToolManifest[]): ToolsGenerationResult => ({
+const makeToolsDetailed = (manifests: NorthCXToolManifest[]): ToolsGenerationResult => ({
   enabledManifests: manifests,
   enabledToolIds: manifests.map((m) => m.identifier),
   filteredTools: [],
@@ -27,7 +27,7 @@ const makeToolsDetailed = (manifests: LobeToolManifest[]): ToolsGenerationResult
 });
 
 const PAGE_AGENT_MANIFEST = makeManifest(PageAgentIdentifier, 'initPage');
-const OTHER_MANIFEST = makeManifest('lobe-agent-documents', 'readDocument');
+const OTHER_MANIFEST = makeManifest('northcx-agent-documents', 'readDocument');
 
 describe('composeEnabledTools', () => {
   describe('mergeInjectedManifests', () => {
@@ -39,13 +39,13 @@ describe('composeEnabledTools', () => {
         toolsDetailed,
       });
 
-      expect(result.enabledToolIds).toEqual(['lobe-agent-documents']);
+      expect(result.enabledToolIds).toEqual(['northcx-agent-documents']);
       expect(result.enabledManifests).toEqual([OTHER_MANIFEST]);
       expect(result.tools).toEqual(toolsDetailed.tools);
     });
 
     it('dedupes injected manifests by identifier', () => {
-      const duplicate = makeManifest('lobe-agent-documents', 'replaceDocumentContent');
+      const duplicate = makeManifest('northcx-agent-documents', 'replaceDocumentContent');
 
       const result = composeEnabledTools({
         context: {},
@@ -53,7 +53,7 @@ describe('composeEnabledTools', () => {
         toolsDetailed: makeToolsDetailed([OTHER_MANIFEST]),
       });
 
-      expect(result.enabledToolIds).toEqual(['lobe-agent-documents']);
+      expect(result.enabledToolIds).toEqual(['northcx-agent-documents']);
       expect(result.enabledManifests).toEqual([OTHER_MANIFEST]);
       expect(result.tools?.some((t) => t.function?.name?.includes('replaceDocumentContent'))).toBe(
         false,
@@ -61,7 +61,7 @@ describe('composeEnabledTools', () => {
     });
 
     it('appends new injected manifest and adds its tools', () => {
-      const extra = makeManifest('lobe-calculator', 'calc');
+      const extra = makeManifest('northcx-calculator', 'calc');
 
       const result = composeEnabledTools({
         context: {},
@@ -69,15 +69,15 @@ describe('composeEnabledTools', () => {
         toolsDetailed: makeToolsDetailed([OTHER_MANIFEST]),
       });
 
-      expect(result.enabledToolIds).toEqual(['lobe-agent-documents', 'lobe-calculator']);
+      expect(result.enabledToolIds).toEqual(['northcx-agent-documents', 'northcx-calculator']);
       expect(result.enabledManifests).toEqual([OTHER_MANIFEST, extra]);
-      expect(result.tools?.some((t) => t.function?.name?.startsWith('lobe-calculator____'))).toBe(
-        true,
-      );
+      expect(
+        result.tools?.some((t) => t.function?.name?.startsWith('northcx-calculator____')),
+      ).toBe(true);
     });
 
     it('produces a tools array when base has none but injection brings some', () => {
-      const extra = makeManifest('lobe-calculator', 'calc');
+      const extra = makeManifest('northcx-calculator', 'calc');
 
       const result = composeEnabledTools({
         context: {},
@@ -85,7 +85,7 @@ describe('composeEnabledTools', () => {
         toolsDetailed: makeToolsDetailed([]),
       });
 
-      expect(result.enabledToolIds).toEqual(['lobe-calculator']);
+      expect(result.enabledToolIds).toEqual(['northcx-calculator']);
       expect(result.tools).toBeDefined();
       expect(result.tools).toHaveLength(1);
     });
@@ -107,7 +107,7 @@ describe('composeEnabledTools', () => {
         toolsDetailed: makeToolsDetailed([PAGE_AGENT_MANIFEST, OTHER_MANIFEST]),
       });
 
-      expect(result.enabledToolIds).toEqual(['lobe-agent-documents']);
+      expect(result.enabledToolIds).toEqual(['northcx-agent-documents']);
       expect(result.enabledManifests).toEqual([OTHER_MANIFEST]);
       expect(
         result.tools?.every((t) => !t.function?.name?.startsWith(`${PageAgentIdentifier}____`)),
@@ -134,7 +134,7 @@ describe('composeEnabledTools', () => {
         toolsDetailed,
       });
 
-      expect(result.enabledToolIds).toEqual(['lobe-agent-documents']);
+      expect(result.enabledToolIds).toEqual(['northcx-agent-documents']);
       expect(result.tools).toEqual(toolsDetailed.tools);
     });
   });

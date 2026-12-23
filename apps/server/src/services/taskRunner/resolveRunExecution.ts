@@ -1,6 +1,6 @@
 import type {
   ChatTopicMetadata,
-  LobeAgentAgencyConfig,
+  NorthCXAgentAgencyConfig,
   TaskExecutionConfig,
   WorkingDirConfig,
 } from '@northcx/types';
@@ -40,7 +40,7 @@ export interface TaskRunExecution {
  */
 export const resolveRunDeviceId = (
   execution: TaskExecutionConfig | undefined,
-  agencyConfig: LobeAgentAgencyConfig | null | undefined,
+  agencyConfig: NorthCXAgentAgencyConfig | null | undefined,
   workspaceId?: string,
   /** A device the caller named for this run only (`lh task run --device`). */
   requestedDeviceId?: string,

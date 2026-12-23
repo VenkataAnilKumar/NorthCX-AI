@@ -123,7 +123,7 @@ vi.mock('@/server/services/agentRuntime', () => ({
 vi.mock('@/server/services/market', () => ({
   MarketService: vi.fn().mockImplementation(function () {
     return {
-      getLobehubSkillManifests: vi.fn().mockResolvedValue([]),
+      getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
     };
   }),
 }));
@@ -271,7 +271,7 @@ describe('AiAgentService.execSubAgent', () => {
       });
     });
 
-    it('should run deferred lobe-agent children through execVirtualSubAgent', async () => {
+    it('should run deferred northcx-agent children through execVirtualSubAgent', async () => {
       const execAgentSpy = vi
         .spyOn(service, 'execAgent')
         .mockResolvedValue(createSuccessfulExecAgentResult());
@@ -374,7 +374,7 @@ describe('AiAgentService.execSubAgent', () => {
       );
     });
 
-    // lobehub#17284: an unbounded child ran thousands of steps while its parent
+    // northcx#17284: an unbounded child ran thousands of steps while its parent
     // waited, so a sub-agent always carries a step budget.
     it('caps a sub-agent run at the default step budget', async () => {
       const execAgentSpy = vi
@@ -553,7 +553,7 @@ describe('AiAgentService.execSubAgent', () => {
       mockThreadModel.claimForRun.mockResolvedValue(true);
       mockFindMessagePlugin.mockResolvedValue({
         apiName: 'callSubAgent',
-        identifier: 'lobe-agent',
+        identifier: 'northcx-agent',
       });
       mockOperationFindById.mockImplementation(async (id: string) =>
         id === 'op-old' ? { status: 'error' } : { trigger: 'cli' },
@@ -813,7 +813,7 @@ describe('AiAgentService.execSubAgent', () => {
         () =>
           mockFindMessagePlugin.mockResolvedValue({
             apiName: 'callAgent',
-            identifier: 'lobe-agent-management',
+            identifier: 'northcx-agent-management',
           }),
         'not a sub-agent',
       ],
@@ -1104,7 +1104,7 @@ describe('AiAgentService.execSubAgent', () => {
       });
       mockFindMessagePlugin.mockResolvedValue({
         apiName: 'callSubAgent',
-        identifier: 'lobe-agent',
+        identifier: 'northcx-agent',
       });
       mockOperationFindById.mockImplementation(async (id: string) =>
         id === 'op-old' ? { status: 'running' } : { trigger: 'cli' },

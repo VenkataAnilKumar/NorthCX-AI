@@ -24,7 +24,7 @@ import * as terminal from './terminal';
 import type { DeviceClientGetter, DeviceRpcArgs } from './types';
 import * as workspace from './workspace';
 
-const log = debug('lobe-server:device-gateway');
+const log = debug('northcx-server:device-gateway');
 
 export type { AgentCredentialRpcAddress, AgentCredentialRpcResult } from './agentCredentials';
 export { isPathWithinRoot, joinDevicePath } from './paths';

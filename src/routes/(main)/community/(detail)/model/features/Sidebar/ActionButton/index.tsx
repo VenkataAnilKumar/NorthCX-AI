@@ -4,7 +4,7 @@ import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 import urlJoin from 'url-join';
 
-import { ModelIcon } from '@/components/LobeIcons';
+import { ModelIcon } from '@/components/NorthCXIcons';
 import { ICON_DISPLAY_SIZE } from '@/const/iconSize';
 
 import ShareButton from '../../../../features/ShareButton';

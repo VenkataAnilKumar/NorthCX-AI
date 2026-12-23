@@ -14,10 +14,10 @@ const log = debug('context-engine:processor:AgentSenderMessageProcessor');
 
 /**
  * Tools that can run the `lh` CLI: a shell on the user's device, or the cloud
- * sandbox (which routes `lh` commands to LobeHub). Without one of them enabled
+ * sandbox (which routes `lh` commands to NorthCX). Without one of them enabled
  * or activatable, the receiving agent cannot run `lh message reply`.
  */
-export const LH_COMMAND_TOOL_IDENTIFIERS = ['lobe-local-system', 'lobe-cloud-sandbox'];
+export const LH_COMMAND_TOOL_IDENTIFIERS = ['northcx-local-system', 'northcx-cloud-sandbox'];
 
 export interface AgentSenderMessageConfig {
   /**

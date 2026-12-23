@@ -5,10 +5,10 @@ import { getTestDB } from '../../core/getTestDB';
 import { deleteTestUsers } from '../../core/testCleanup';
 import { ProjectRepository } from '../../repositories/project';
 import { topics, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AcceptanceModel } from '../acceptance';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'acceptance-cov-user';
 const topicIds = ['acceptance-cov-topic-1', 'acceptance-cov-topic-2'];

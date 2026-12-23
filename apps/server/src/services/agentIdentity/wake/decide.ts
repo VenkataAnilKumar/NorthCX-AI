@@ -5,7 +5,7 @@ import type { AgentAccountView } from '@/database/models/agentAccount';
 import type { AgentInboxEntry } from '@/database/models/agentInbox';
 import { AgentMailModel } from '@/database/models/agentMail';
 import { SignalDecisionModel } from '@/database/models/signalDecision';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { aggregateWakeVerdicts } from '@/server/services/conversationWake/aggregator';
 import { toWakeVerdicts } from '@/server/services/conversationWake/initiation';
 import type { WakeDecision, WakeStateSnapshot } from '@/server/services/conversationWake/types';
@@ -14,7 +14,7 @@ import type { ResolvedWakeConfig } from './config';
 import { resolveWakeConfig } from './config';
 import { createMailRulesPolicy, MAIL_WAKE_PIPELINE_VERSION, toMailWakeSignal } from './policies';
 
-const log = debug('lobe-server:agent-identity:mail-wake');
+const log = debug('northcx-server:agent-identity:mail-wake');
 
 /**
  * What to do with one delivery.
@@ -40,7 +40,7 @@ export interface MailWakePlan {
  * thread to jump the queue.
  */
 const isReplyToAgent = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   account: AgentAccountView,
   entry: AgentInboxEntry,
 ): Promise<boolean> =>
@@ -60,7 +60,7 @@ const isReplyToAgent = (
  * to the digest.
  */
 export const planMailWake = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   account: AgentAccountView,
   entry: AgentInboxEntry,
 ): Promise<MailWakePlan> => {
@@ -107,7 +107,7 @@ export interface RecordMailWakeDecisionParams {
  * path) can fail the delivery, while the others carry on without the record.
  */
 export const recordMailWakeDecision = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   { account, action, plan, reason, signalId, topicId }: RecordMailWakeDecisionParams,
 ): Promise<boolean> => {
   try {

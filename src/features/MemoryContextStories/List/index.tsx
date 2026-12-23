@@ -25,14 +25,14 @@ const styles = stylex.create({
   head: {
     display: 'flex',
     flexDirection: 'column',
-    gap: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
     paddingBlockEnd: '8px',
     paddingBlockStart: '20px',
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
   heading: { alignItems: 'baseline', display: 'flex', gap: '8px' },
   title: {
-    fontSize: densityTokens['--lobe-density-page-title-font-size'],
+    fontSize: densityTokens['--northcx-density-page-title-font-size'],
     fontWeight: 600,
     margin: 0,
   },
@@ -74,8 +74,8 @@ const styles = stylex.create({
     flexShrink: 0,
     fontSize: '12px',
     gap: '8px',
-    paddingBlock: densityTokens['--lobe-density-content-gap'],
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingBlock: densityTokens['--northcx-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
   legacyText: { flex: '1', minWidth: 0 },
 });

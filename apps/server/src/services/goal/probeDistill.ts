@@ -4,14 +4,14 @@ import debug from 'debug';
 
 import { GoalGraphModel } from '@/database/models/goalGraph';
 import { GoalRepository } from '@/database/repositories/goal';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { BatchPlanSkillService } from './batchPlanSkill';
 import { GoalManagerService } from './manager';
 import { activeStatuses } from './manager/turnState';
 import { deliveredUnits, pickRerunUnits, reopenRoundUnits, rerunUnitNote } from './rolloutBatch';
 
-const log = debug('lobe-server:goal-rollout');
+const log = debug('northcx-server:goal-rollout');
 
 /** Node states that mean a probe will never produce again. */
 const SETTLED_NODE_STATUSES = new Set(['resolved', 'rejected', 'retired']);
@@ -67,7 +67,7 @@ const planVersionOf = (state: GoalRolloutState) =>
  */
 export class GoalProbeDistill {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId: string | undefined,
   ) {}
@@ -182,7 +182,7 @@ export class GoalProbeDistill {
         ? await tx
             .transaction((savepoint) =>
               new BatchPlanSkillService(
-                savepoint as unknown as LobeChatDatabase,
+                savepoint as unknown as NorthCXDatabase,
                 this.userId,
                 this.workspaceId,
               ).revise(skill, {

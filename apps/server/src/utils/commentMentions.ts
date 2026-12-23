@@ -5,7 +5,7 @@ import { unified } from 'unified';
 import { visit } from 'unist-util-visit';
 
 import { workspaceMembers } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 /**
  * Collect the Workspace member ids referenced by `mention` nodes inside a
@@ -89,7 +89,7 @@ export const extractCommentMentionedUserIds = (comment: {
  * or assignee) that can outlive membership.
  */
 export const filterActiveWorkspaceMemberIds = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   workspaceId: string,
   userIds: string[],
 ): Promise<string[]> => {
@@ -116,7 +116,7 @@ export const filterActiveWorkspaceMemberIds = async (
  * arbitrary ids pasted into the editor never produce a notification.
  */
 export const validateMentionedUserIds = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: { actorUserId: string; workspaceId: string },
   editorData: unknown,
 ): Promise<string[]> =>
@@ -133,7 +133,7 @@ export const validateMentionedUserIds = async (
  * may @mention that member.
  */
 export const validateTaskCommentMentionedUserIds = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: { excludeUserId?: string; workspaceId: string },
   comment: { content?: unknown; editorData?: unknown },
 ): Promise<string[]> =>

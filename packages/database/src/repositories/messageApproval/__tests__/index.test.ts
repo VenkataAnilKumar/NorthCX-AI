@@ -5,10 +5,10 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { getTestDB } from '../../../core/getTestDB';
 import { HumanApprovalAlreadyResolvedError } from '../../../models/message';
 import { messagePlugins, messages, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { MessageApprovalRepo } from '../index';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'message-approval-repo-user';
 const otherUserId = 'message-approval-repo-other';
@@ -26,7 +26,7 @@ const seedPendingTool = async (id: string, owner = userId) => {
   await serverDB.insert(messagePlugins).values({
     apiName: 'editFile',
     id,
-    identifier: 'lobe-local-system',
+    identifier: 'northcx-local-system',
     intervention: pending,
     state: { kept: true },
     toolCallId: `call-${id}`,

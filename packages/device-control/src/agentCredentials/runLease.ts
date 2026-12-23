@@ -28,7 +28,7 @@ import path from 'node:path';
  */
 
 /** Spawn env naming the lease directory of the credential a run uses. */
-export const AGENT_CREDENTIAL_RUN_DIR_ENV = 'LOBEHUB_AGENT_CREDENTIAL_RUN_DIR';
+export const AGENT_CREDENTIAL_RUN_DIR_ENV = 'NORTHCX_AGENT_CREDENTIAL_RUN_DIR';
 
 export const agentCredentialRunDir = (providerDir: string) => path.join(providerDir, 'runs');
 

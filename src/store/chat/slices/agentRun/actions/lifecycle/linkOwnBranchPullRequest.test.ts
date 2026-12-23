@@ -43,29 +43,29 @@ const topicOn = (git: Record<string, unknown>) => ({
 
 const lookup = (overrides: Record<string, unknown> = {}) => ({
   pullRequest: {
-    headRefName: 'lobehub/feat-x',
-    headRepoFullName: 'lobehub/lobehub',
+    headRefName: 'northcx/feat-x',
+    headRepoFullName: 'northcx/northcx',
     number: 7,
     state: 'OPEN',
     title: 'Opened on GitHub',
-    url: 'https://github.com/lobehub/lobehub/pull/7',
+    url: 'https://github.com/northcx/northcx/pull/7',
     ...overrides,
   },
   pullRequestStatus: 'ok',
-  remoteRepoFullName: 'lobehub/lobehub',
-  upstream: { branch: 'lobehub/feat-x', remote: 'origin' },
+  remoteRepoFullName: 'northcx/northcx',
+  upstream: { branch: 'northcx/feat-x', remote: 'origin' },
 });
 
 const OWN = {
-  branch: 'lobehub/feat-x',
-  ownBranch: 'lobehub/feat-x',
-  upstream: { branch: 'lobehub/feat-x', remote: 'origin' },
+  branch: 'northcx/feat-x',
+  ownBranch: 'northcx/feat-x',
+  upstream: { branch: 'northcx/feat-x', remote: 'origin' },
 };
 
 describe('linkOwnBranchPullRequest', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mocks.linkTopicPullRequest.mockResolvedValue({ identifier: 'lobehub/lobehub#7', linked: true });
+    mocks.linkTopicPullRequest.mockResolvedValue({ identifier: 'northcx/northcx#7', linked: true });
   });
 
   it("links the open PR of the topic's own pushed branch, vouched by its head repo", async () => {
@@ -76,17 +76,17 @@ describe('linkOwnBranchPullRequest', () => {
 
     // Open PRs only: an all-state list may put a newer closed PR first.
     expect(mocks.getLinkedPullRequest).toHaveBeenCalledWith({
-      branch: 'lobehub/feat-x',
+      branch: 'northcx/feat-x',
       deviceId: 'dev-1',
       path: '/wt',
       state: 'open',
     });
     expect(mocks.linkTopicPullRequest).toHaveBeenCalledWith({
-      headRefName: 'lobehub/feat-x',
+      headRefName: 'northcx/feat-x',
       source: 'branch',
       title: 'Opened on GitHub',
       topicId: 't1',
-      url: 'https://github.com/lobehub/lobehub/pull/7',
+      url: 'https://github.com/northcx/northcx/pull/7',
       vouched: true,
     });
     expect(mocks.refreshTopicPullRequests).toHaveBeenCalledWith('t1');
@@ -94,7 +94,7 @@ describe('linkOwnBranchPullRequest', () => {
 
   it('leaves a same-named branch in another fork unvouched', async () => {
     mocks.topic = topicOn(OWN);
-    mocks.getLinkedPullRequest.mockResolvedValue(lookup({ headRepoFullName: 'stranger/lobehub' }));
+    mocks.getLinkedPullRequest.mockResolvedValue(lookup({ headRepoFullName: 'stranger/northcx' }));
 
     await run();
 

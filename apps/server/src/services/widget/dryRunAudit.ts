@@ -3,7 +3,7 @@ import type { DynamicInterventionResolver, UserToolConfig } from '@northcx/types
 
 import { UserModel } from '@/database/models/user';
 import { WidgetModel } from '@/database/models/widget';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 /**
  * The `dryRunWidget` approval audit for a server agent run: reads the exact
@@ -12,7 +12,7 @@ import type { LobeChatDatabase } from '@/database/type';
  * standing grants covers. Unreadable → approval.
  */
 export const createWidgetDryRunAudit = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId?: string,
 ): DynamicInterventionResolver => {

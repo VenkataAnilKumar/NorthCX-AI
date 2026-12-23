@@ -7,7 +7,7 @@ import type { ConnectorCategory } from '../connectorCategory';
  * `url`, and OAuth entries go through discovery + DCR/CIMD on the server, so no
  * vendor-specific code is needed. Every URL was probed to answer MCP `initialize`
  * (public servers) or to advertise DCR / CIMD (OAuth servers).
- * Identifiers already owned by the LobeHub or Composio catalogs are left out.
+ * Identifiers already owned by the NorthCX or Composio catalogs are left out.
  */
 export interface OfficialMcpServerType {
   /** `oauth`: standard MCP authorization (discovery + DCR/CIMD). `none`: public server. */

@@ -8,7 +8,7 @@ import type { GatewayInitMeta } from './GatewayStreamNotifier';
 import { type IAgentStateManager, type IStreamEventManager } from './types';
 import { hasVisibleOutputEndPublished } from './visibleOutputEnd';
 
-const log = debug('lobe-server:agent-runtime:coordinator');
+const log = debug('northcx-server:agent-runtime:coordinator');
 
 /**
  * Statuses that end the event stream for the current operationId.

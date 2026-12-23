@@ -14,14 +14,14 @@ const createProxy = () =>
     }
     if (input.endpoint === '/user/orgs') {
       return {
-        data: [{ description: 'Making AI accessible.', login: 'lobehub' }],
+        data: [{ description: 'Making AI accessible.', login: 'northcx' }],
         status: 200,
       };
     }
-    if (input.endpoint === '/repos/lobehub/lobehub/contributors') {
+    if (input.endpoint === '/repos/northcx/northcx/contributors') {
       return { data: [{ contributions: 12, login: 'octocat' }], status: 200 };
     }
-    if (input.endpoint === '/repos/lobehub/lobehub/branches') {
+    if (input.endpoint === '/repos/northcx/northcx/branches') {
       return { data: [{ name: 'canary', protected: true }, { name: 'main' }, {}], status: 200 };
     }
     if (input.endpoint === '/graphql') {
@@ -32,12 +32,12 @@ const createProxy = () =>
             data: {
               viewer: {
                 bio: 'Building tools.',
-                company: '@lobehub',
+                company: '@northcx',
                 location: 'Shanghai',
                 login: 'octocat',
                 name: 'Octocat',
                 pronouns: 'they/them',
-                websiteUrl: 'https://lobehub.com',
+                websiteUrl: 'https://example.com',
               },
             },
           },
@@ -66,14 +66,14 @@ describe('createGitHubMarketTransport', () => {
     });
     /** @example `/user/orgs` retains the organization fields consumed by the loader. */
     await expect(transport.listUserOrganizations({ perPage: 20 })).resolves.toEqual([
-      { description: 'Making AI accessible.', login: 'lobehub' },
+      { description: 'Making AI accessible.', login: 'northcx' },
     ]);
     /** @example Repository path segments and pagination are proxied without credentials. */
     await expect(
       transport.listRepositoryContributors({
-        owner: 'lobehub',
+        owner: 'northcx',
         perPage: 5,
-        repository: 'lobehub',
+        repository: 'northcx',
       }),
     ).resolves.toEqual([{ contributions: 12, login: 'octocat' }]);
     /** @example GraphQL unwraps the GitHub response envelope for existing Zod schemas. */
@@ -98,13 +98,13 @@ describe('createGitHubMarketConnectorClient', () => {
     /** @example The normalized profile contract is independent of the auth provider. */
     await expect(client.getUserProfile()).resolves.toEqual({
       bio: 'Building tools.',
-      company: '@lobehub',
+      company: '@northcx',
       externalAccountId: '98765',
       location: 'Shanghai',
       login: 'octocat',
       name: 'Octocat',
       pronouns: 'they/them',
-      websiteUrl: 'https://lobehub.com',
+      websiteUrl: 'https://example.com',
     });
   });
 
@@ -113,12 +113,12 @@ describe('createGitHubMarketConnectorClient', () => {
     const transport = createGitHubMarketTransport({ market: { proxyOAuthRequest } });
 
     await expect(
-      transport.listRepositoryBranches({ owner: 'lobehub', perPage: 100, repository: 'lobehub' }),
+      transport.listRepositoryBranches({ owner: 'northcx', perPage: 100, repository: 'northcx' }),
     ).resolves.toEqual([{ name: 'canary' }, { name: 'main' }, { name: null }]);
 
     expect(proxyOAuthRequest).toHaveBeenCalledWith(
       expect.objectContaining({
-        endpoint: '/repos/lobehub/lobehub/branches',
+        endpoint: '/repos/northcx/northcx/branches',
         method: 'GET',
         parameters: [{ in: 'query', name: 'per_page', value: 100 }],
       }),

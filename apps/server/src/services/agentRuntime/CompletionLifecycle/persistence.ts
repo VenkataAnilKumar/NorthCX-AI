@@ -16,7 +16,7 @@ import { formatErrorForMetadata } from '../AgentRuntimeService/utils';
 import { isCappedCompletionReason } from '../completionReason';
 import type { CompletionLifecycleDeps } from './types';
 
-const log = debug('lobe-server:completion-lifecycle');
+const log = debug('northcx-server:completion-lifecycle');
 
 /**
  * The topic status a finished run leaves behind, mirroring what the client

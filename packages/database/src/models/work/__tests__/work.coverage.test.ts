@@ -5,10 +5,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { agentDocuments, agents, documents, topics, users, workVersions } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { WorkModel } from '..';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'work-cov-user';
 const otherUserId = 'work-cov-other';
@@ -40,7 +40,7 @@ const canvasParams = (
   },
   title: 'Coverage canvas',
   toolCallId: 'call-canvas-cov',
-  toolIdentifier: 'lobe-canvas',
+  toolIdentifier: 'northcx-canvas',
   toolName: 'createCanvas',
   ...overrides,
 });
@@ -122,7 +122,7 @@ describe('WorkModel coverage · document', () => {
       await model().registerDocument({
         changeType: 'created',
         documentId: 'docs_missing',
-        toolIdentifier: 'lobe-agent-documents',
+        toolIdentifier: 'northcx-agent-documents',
         toolName: 'createDocument',
       }),
     ).toBeNull();
@@ -134,7 +134,7 @@ describe('WorkModel coverage · document', () => {
     const work = await model().registerDocument({
       changeType: 'created',
       documentId: doc.id,
-      toolIdentifier: 'lobe-agent-documents',
+      toolIdentifier: 'northcx-agent-documents',
       toolName: 'createDocument',
     });
 
@@ -157,7 +157,7 @@ describe('WorkModel coverage · document', () => {
       agentDocumentId: binding.id,
       changeType: 'created',
       documentId: doc.id,
-      toolIdentifier: 'lobe-agent-documents',
+      toolIdentifier: 'northcx-agent-documents',
       toolName: 'createDocument',
     });
     expect(bound).toMatchObject({ resourceId: doc.id, resourceType: 'document' });
@@ -167,7 +167,7 @@ describe('WorkModel coverage · document', () => {
         agentDocumentId: binding.id,
         changeType: 'created',
         documentId: otherDoc.id,
-        toolIdentifier: 'lobe-agent-documents',
+        toolIdentifier: 'northcx-agent-documents',
         toolName: 'createDocument',
       }),
     ).toBeNull();
@@ -188,7 +188,7 @@ describe('WorkModel coverage · file and task', () => {
       },
       title: 'root',
       toolCallId: 'op:file-cov',
-      toolIdentifier: 'lobe-cloud-sandbox',
+      toolIdentifier: 'northcx-cloud-sandbox',
       toolName: 'writeFile',
       topicId,
       userId,
@@ -201,7 +201,7 @@ describe('WorkModel coverage · file and task', () => {
     expect(
       await model().registerTask({
         changeType: 'created',
-        toolIdentifier: 'lobe-task',
+        toolIdentifier: 'northcx-task',
         toolName: 'createTask',
       }),
     ).toBeNull();
@@ -222,16 +222,16 @@ describe('WorkModel coverage · facade', () => {
   it('registers a shell gh result under the producing tool identifier', async () => {
     const work = await model().registerShellGithubResult({
       data: {
-        command: `gh issue create --repo lobehub/lobehub --title 'Shell issue'`,
+        command: `gh issue create --repo northcx/northcx --title 'Shell issue'`,
         exitCode: 0,
-        output: 'https://github.com/lobehub/lobehub/issues/4242',
+        output: 'https://github.com/northcx/northcx/issues/4242',
       },
       toolIdentifier: 'codex',
       toolName: 'command_execution',
     });
 
     expect(work).toMatchObject({
-      resourceId: 'lobehub/lobehub#4242',
+      resourceId: 'northcx/northcx#4242',
       resourceType: 'github_issue',
       title: 'Shell issue',
       toolIdentifier: 'codex',

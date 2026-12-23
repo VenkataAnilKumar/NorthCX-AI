@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 
 import { checkTelemetryEnabled } from '@/libs/trpc/lambda/middleware';
 import { scheduleToolCallReport } from '@/server/routers/tools/_helpers/scheduleToolCallReport';
@@ -9,7 +9,7 @@ import { resolveRequestFileService } from './requestFileService';
 
 interface RequestContext {
   marketAccessToken?: string;
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: string | null;
 }

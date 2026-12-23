@@ -259,14 +259,14 @@ export const validateHtmlFile = (
         );
       }
     }
-    if (frame.spec.tag === 'lobe-mermaid' && options.checkMermaid) {
+    if (frame.spec.tag === 'northcx-mermaid' && options.checkMermaid) {
       const problem = options.checkMermaid(frame.text);
       if (problem) {
         const line = problem.line ? frame.line + problem.line - 1 : frame.line;
         const message = problem.line
           ? problem.message.replace(`line ${problem.line}`, `line ${line}`)
           : problem.message;
-        report(line, 'invalid-diagram', `<lobe-mermaid> is not valid Mermaid. ${message}`);
+        report(line, 'invalid-diagram', `<northcx-mermaid> is not valid Mermaid. ${message}`);
       }
     }
   };

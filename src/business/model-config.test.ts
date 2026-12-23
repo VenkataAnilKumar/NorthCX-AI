@@ -6,20 +6,20 @@ const mockLoadModelBankModels = vi.fn();
 vi.mock('model-bank', () => ({
   isProviderModelAvailable: mockIsProviderModelAvailable,
   loadModels: mockLoadModelBankModels,
-  ModelProvider: { LobeHub: 'lobehub' },
+  ModelProvider: { NorthCX: 'northcx' },
 }));
 
-const { isLobeHubModelAvailable } = await import('@northcx/business-model-bank/model-config');
+const { isNorthCXModelAvailable } = await import('@northcx/business-model-bank/model-config');
 
 describe('business model config', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
-  it('should disable LobeHub model availability by default', () => {
+  it('should disable NorthCX model availability by default', () => {
     const getUserEmail = vi.fn();
 
-    expect(isLobeHubModelAvailable('image-model', 'image', { getUserEmail })).toBe(false);
+    expect(isNorthCXModelAvailable('image-model', 'image', { getUserEmail })).toBe(false);
 
     expect(mockLoadModelBankModels).not.toHaveBeenCalled();
     expect(mockIsProviderModelAvailable).not.toHaveBeenCalled();

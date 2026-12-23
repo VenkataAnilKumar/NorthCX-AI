@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { generateKeyPairSync, randomUUID } from 'node:crypto';
 
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import {
   agentOperations,
   devices,
@@ -66,7 +66,7 @@ const post = (token: string | null, body: unknown, path = 'credential-command') 
     method: 'POST',
   });
 
-let db: LobeChatDatabase;
+let db: NorthCXDatabase;
 let realRedis: IoRedisRedisProvider | undefined;
 const deviceId = 'fixture-managed-device';
 const fixtureEnv = { FIXTURE_VALUE: 'synthetic-market-value' };
@@ -259,7 +259,7 @@ describe('managed credential command exchange', () => {
   it('keeps lookup read-only and requires an exact human-approved reference before shell dispatch', async () => {
     const ctx: ToolExecutionContext = {
       activeDeviceId: deviceId,
-      enabledToolIds: ['lobe-creds', 'lobe-local-system'],
+      enabledToolIds: ['northcx-creds', 'northcx-local-system'],
       executionPlan: { deviceId, kind: 'device', target: 'device' },
       operationId: input.operationId,
       serverDB: db,
@@ -299,7 +299,7 @@ describe('managed credential command exchange', () => {
       apiName: 'authorizeDeviceCredential',
       arguments: JSON.stringify(lookup.state),
       id: 'tool-fixture',
-      identifier: 'lobe-creds',
+      identifier: 'northcx-creds',
       intervention: { operationId: 'parked', status: 'pending' as const },
       type: 'builtin',
       userId,
@@ -340,7 +340,7 @@ describe('managed credential command exchange', () => {
   it('says why a run cannot use a credential instead of calling every computer self-connected', async () => {
     const ctx: ToolExecutionContext = {
       activeDeviceId: deviceId,
-      enabledToolIds: ['lobe-creds', 'lobe-local-system'],
+      enabledToolIds: ['northcx-creds', 'northcx-local-system'],
       executionPlan: { deviceId, kind: 'device', target: 'device' },
       operationId: input.operationId,
       serverDB: db,
@@ -370,7 +370,7 @@ describe('managed credential command exchange', () => {
     expect(unapproved.content).toMatch(/request authorization/i);
     expect(unapproved.content).not.toMatch(selfConnected);
 
-    expect(await check({ enabledToolIds: ['lobe-local-system'] })).toMatch(
+    expect(await check({ enabledToolIds: ['northcx-local-system'] })).toMatch(
       /credentials tool is not enabled/i,
     );
     expect(await check({ executionPlan: { kind: 'sandbox', target: 'sandbox' } })).toMatch(
@@ -378,7 +378,7 @@ describe('managed credential command exchange', () => {
     );
     expect(await check({ activeDeviceScope: 'personal' })).toMatch(/different space/i);
     const notManagedRelated: Partial<ToolExecutionContext>[] = [
-      { enabledToolIds: ['lobe-local-system'] },
+      { enabledToolIds: ['northcx-local-system'] },
       { executionPlan: { kind: 'sandbox', target: 'sandbox' } },
       { activeDeviceScope: 'personal' },
     ];
@@ -409,7 +409,7 @@ describe('managed credential command exchange', () => {
   it('lets the run approval policy grant only the reference the lookup resolves for the selected computer', async () => {
     const ctx: ToolExecutionContext = {
       activeDeviceId: deviceId,
-      enabledToolIds: ['lobe-creds', 'lobe-local-system'],
+      enabledToolIds: ['northcx-creds', 'northcx-local-system'],
       executionPlan: { deviceId, kind: 'device', target: 'device' },
       operationId: input.operationId,
       serverDB: db,
@@ -442,7 +442,7 @@ describe('managed credential command exchange', () => {
     const blockedConfigs: ToolExecutionContext['userInterventionConfig'][] = [
       undefined,
       { approvalMode: 'manual' },
-      { allowList: ['lobe-local-system/runCommand'], approvalMode: 'allow-list' },
+      { allowList: ['northcx-local-system/runCommand'], approvalMode: 'allow-list' },
       // Nobody watching is not the owner agreeing: see policy.test.ts.
       { approvalMode: 'headless' },
     ];
@@ -475,8 +475,8 @@ describe('managed credential command exchange', () => {
     ).toMatchObject({ success: true });
 
     const allowedConfigs: ToolExecutionContext['userInterventionConfig'][] = [
-      { allowList: ['lobe-creds/authorizeDeviceCredential'], approvalMode: 'allow-list' },
-      { allowList: ['lobe-creds/authorizeDeviceCredential'], approvalMode: 'manual' },
+      { allowList: ['northcx-creds/authorizeDeviceCredential'], approvalMode: 'allow-list' },
+      { allowList: ['northcx-creds/authorizeDeviceCredential'], approvalMode: 'manual' },
     ];
     for (const config of allowedConfigs) {
       await reset();
@@ -729,7 +729,7 @@ describe('managed credential command exchange', () => {
     };
     const ctx = (): ToolExecutionContext => ({
       activeDeviceId: deviceId,
-      enabledToolIds: ['lobe-creds', 'lobe-local-system'],
+      enabledToolIds: ['northcx-creds', 'northcx-local-system'],
       executionPlan: { deviceId, kind: 'device', target: 'device' },
       operationId: input.operationId,
       serverDB: db,

@@ -2,7 +2,7 @@
 import type { Mock } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { LobeDeepSeekAnthropicAI } from '../index';
+import { NorthCXDeepSeekAnthropicAI } from '../index';
 import {
   expectNoLoneSurrogateEscapes,
   loneHighSurrogate,
@@ -10,8 +10,8 @@ import {
   validEmoji,
 } from './testUtils';
 
-describe('LobeDeepSeekAnthropicAI handlePayload', () => {
-  let instance: InstanceType<typeof LobeDeepSeekAnthropicAI>;
+describe('NorthCXDeepSeekAnthropicAI handlePayload', () => {
+  let instance: InstanceType<typeof NorthCXDeepSeekAnthropicAI>;
 
   const getLastRequestPayload = () => {
     const calls = ((instance as any).client.messages.create as Mock).mock.calls;
@@ -19,7 +19,7 @@ describe('LobeDeepSeekAnthropicAI handlePayload', () => {
   };
 
   beforeEach(() => {
-    instance = new LobeDeepSeekAnthropicAI({ apiKey: 'test' });
+    instance = new NorthCXDeepSeekAnthropicAI({ apiKey: 'test' });
 
     vi.spyOn((instance as any).client.messages, 'create').mockResolvedValue(
       new ReadableStream() as any,

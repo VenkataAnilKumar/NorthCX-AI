@@ -8,7 +8,7 @@ import {
 } from '../operationInit';
 
 const fullInput = (): Parameters<typeof buildOperationInitRequest>[0] => ({
-  additionalPluginIds: ['lobe-task'],
+  additionalPluginIds: ['northcx-task'],
   agentSlug: 'my-agent',
   approvalOwnerAssistantId: 'msg-assistant',
   // A batch approval resume: the claim pairs each decision with its plugin row
@@ -19,7 +19,7 @@ const fullInput = (): Parameters<typeof buildOperationInitRequest>[0] => ({
       plugin: {
         apiName: 'runCommand',
         arguments: '{"command":"ls"}',
-        identifier: 'lobe-local-system',
+        identifier: 'northcx-local-system',
         toolCallId: 'call-1',
         type: 'default',
       },
@@ -31,7 +31,7 @@ const fullInput = (): Parameters<typeof buildOperationInitRequest>[0] => ({
   disableSelfFeedbackIntentTool: false,
   disableTools: false,
   ephemeralUserMessage: 'ephemeral',
-  evalAllowedTools: ['lobe-memory____search'],
+  evalAllowedTools: ['northcx-memory____search'],
   evalMemory: { fixtureHash: 'fixture-hash', runId: 'eval-run', topicId: 'eval-topic' },
   exclusivePluginIds: undefined,
   files: [
@@ -58,7 +58,7 @@ const fullInput = (): Parameters<typeof buildOperationInitRequest>[0] => ({
     imageList: [{ alt: 'image', id: 'file-1', url: 'https://example.com/a.png' }],
     warnings: [],
   },
-  selectedToolIds: ['lobe-web-browsing'],
+  selectedToolIds: ['northcx-web-browsing'],
   topicBoundDeviceId: null,
 });
 
@@ -78,7 +78,7 @@ describe('buildOperationInitRequest', () => {
         plugin: {
           apiName: 'runCommand',
           arguments: '{"command":"ls"}',
-          identifier: 'lobe-local-system',
+          identifier: 'northcx-local-system',
           toolCallId: 'call-1',
           type: 'default',
         },

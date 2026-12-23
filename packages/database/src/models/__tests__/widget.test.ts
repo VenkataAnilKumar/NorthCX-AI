@@ -14,12 +14,12 @@ import {
   widgetVersions,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { ScopeLevelError } from '../../utils/scopeLevel';
 import type { CreateWidgetVersionInput } from '../widget';
 import { computeWidgetContentHash, WidgetModel } from '../widget';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'widget-user';
 const otherUserId = 'widget-other-user';

@@ -1,6 +1,6 @@
 import {
   computerUsePrompt,
-  lobeHubIdentityPrompt,
+  northcxHubIdentityPrompt,
   persistentTerminalPrompt,
   remoteViewerFilePrompt,
   shareVisitorContextPrompt,
@@ -218,7 +218,7 @@ describe('dispatchHeteroAgent — share visitor run', () => {
     const [visitorRun] = mocks.dispatchAgentRun.mock.calls.at(-1)!;
     expect(visitorRun.systemContext.startsWith(shareVisitorContextPrompt)).toBe(true);
     expect(visitorRun.systemPrompt).toBe(
-      `${lobeHubIdentityPrompt}\n\n${remoteViewerFilePrompt}\n\n${computerUsePrompt}\n\n${persistentTerminalPrompt}`,
+      `${northcxHubIdentityPrompt}\n\n${remoteViewerFilePrompt}\n\n${computerUsePrompt}\n\n${persistentTerminalPrompt}`,
     );
     // Nobody may approve actions on the owner's machine for the visitor.
     expect(visitorRun.denyToolPermissions).toBe(true);

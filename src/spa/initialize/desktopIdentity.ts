@@ -2,7 +2,7 @@ import type { DesktopBootstrapIdentity } from '@northcx/electron-client-ipc';
 
 import { useUserStore } from '@/store/user';
 import { readUserDisplaySnapshot, userFromDisplaySnapshot } from '@/store/user/displaySnapshot';
-import type { LobeUser } from '@/types/user';
+import type { NorthCXUser } from '@/types/user';
 
 export const applyDesktopBootstrapIdentity = (
   identity:
@@ -18,7 +18,7 @@ export const applyDesktopBootstrapIdentity = (
   const nextUser = identity.userId
     ? isKnownUser
       ? state.user
-      : userFromDisplaySnapshot(snapshot, { id: identity.userId } as LobeUser)
+      : userFromDisplaySnapshot(snapshot, { id: identity.userId } as NorthCXUser)
     : identity.isIdentityResolved
       ? undefined
       : state.user;

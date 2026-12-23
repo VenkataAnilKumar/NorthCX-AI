@@ -9,7 +9,7 @@ import {
 } from '@/business/server/canvasPublish';
 import { WorkModel } from '@/database/models/work';
 import type { ArtboardWork } from '@/database/models/work/artboard';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { FileService } from '@/server/services/file';
 
 import { ARTBOARD_TOOL_IDENTIFIER, ArtboardService, describeArtboard } from '..';
@@ -72,7 +72,7 @@ export class ArtboardPublishService {
   private deps: ArtboardPublishDeps;
 
   constructor(
-    private db: LobeChatDatabase,
+    private db: NorthCXDatabase,
     private userId: string,
     private workspaceId?: string,
     deps: Partial<ArtboardPublishDeps> = {},

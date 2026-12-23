@@ -1,5 +1,5 @@
 /**
- * The device side of the `lobe-browser` tool on a device without the desktop
+ * The device side of the `northcx-browser` tool on a device without the desktop
  * app's browser panel: each api call becomes one `agent-browser batch` run
  * against a headless browser session keyed by the run's topic.
  *
@@ -28,7 +28,7 @@ import {
   parseBrowserViewport,
 } from './browserInput';
 
-export const BROWSER_IDENTIFIER = 'lobe-browser';
+export const BROWSER_IDENTIFIER = 'northcx-browser';
 
 /** Matches the desktop `readPage` cap so both devices hand the model the same budget. */
 export const READ_PAGE_MAX_CHARS = 12_000;
@@ -78,7 +78,7 @@ interface BatchStep {
  */
 export const agentBrowserSessionName = (topicId: unknown): string => {
   const id = typeof topicId === 'string' ? topicId.replaceAll(/[^\w-]/g, '_') : '';
-  return id ? `lobehub-topic-${id}` : 'lobehub-default';
+  return id ? `northcx-topic-${id}` : 'northcx-default';
 };
 
 /** Model refs come as `e12` (or `@e12`, or `[ref=e12]`); agent-browser wants `@e12`. */
@@ -288,7 +288,7 @@ const fillAgentBrowserCodeEditor = async (
 const pageLabel = (title?: string, url?: string) => `Page: ${title ?? ''} (${url ?? ''})`;
 
 /**
- * Runs one `lobe-browser` api call through agent-browser and returns the same
+ * Runs one `northcx-browser` api call through agent-browser and returns the same
  * `content` / `state` shape as the desktop client executor, so the server
  * runtime (screenshot upload included) and the chat renders need no branch.
  */

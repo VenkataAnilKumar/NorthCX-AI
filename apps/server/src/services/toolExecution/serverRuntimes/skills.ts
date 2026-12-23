@@ -22,7 +22,7 @@ import debug from 'debug';
 import { AgentSkillModel } from '@/database/models/agentSkill';
 import { FileModel } from '@/database/models/file';
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { resolveFeishuCliAuth } from '@/server/services/connector/feishuCli';
 import { deviceGateway } from '@/server/services/deviceGateway';
 import { executeAuthorizedDeviceToolCall } from '@/server/services/deviceGateway/authorizedToolCall';
@@ -56,7 +56,7 @@ import { createSandboxMarketService } from './sandboxMarket';
 import { resolveSkillActivationResources } from './skillActivation';
 import { type ServerRuntimeRegistration } from './types';
 
-const log = debug('lobe-server:skills-runtime');
+const log = debug('northcx-server:skills-runtime');
 
 /**
  * Shell runs and file exports have side effects, so a failure must never be
@@ -77,7 +77,7 @@ const withoutReplay = <T extends { error?: unknown; success: boolean }>(result: 
  * whose archive download itself failed (e.g. `504 Gateway Timeout` from the
  * CDN) has finished, and must not be told the work is still continuing.
  */
-/** The longest a sandbox command is waited on, as `lobe-local-system.runCommand` caps it. */
+/** The longest a sandbox command is waited on, as `northcx-local-system.runCommand` caps it. */
 const MAX_SANDBOX_COMMAND_WAIT_MS = 600_000;
 
 /** A model-chosen wait, kept to a positive whole number of milliseconds within the cap. */
@@ -108,7 +108,7 @@ interface SkillDeviceExecution {
   localSandbox?: boolean;
   /** `context.localSandboxNetwork`; only meaningful with {@link localSandbox}. */
   localSandboxNetwork?: boolean;
-  /** The run's model and provider, exported to the command as `LOBEHUB_MODEL` / `LOBEHUB_PROVIDER`. */
+  /** The run's model and provider, exported to the command as `NORTHCX_MODEL` / `NORTHCX_PROVIDER`. */
   model?: string;
   operationId?: string;
   /**
@@ -153,11 +153,11 @@ class SkillServerRuntimeService implements SkillRuntimeService {
   private marketService: MarketService;
   private fileService: FileService;
   private fileModel: FileModel;
-  private serverDB: LobeChatDatabase;
+  private serverDB: NorthCXDatabase;
   private topicId?: string;
   /**
    * The run this runtime belongs to. Handed to `preprocessLhCommand` so a
-   * sandbox `lh agent run` carries `LOBEHUB_OPERATION_ID`, exactly as the device
+   * sandbox `lh agent run` carries `NORTHCX_OPERATION_ID`, exactly as the device
    * and heterogeneous runtimes do.
    */
   private operationId?: string;
@@ -221,7 +221,7 @@ class SkillServerRuntimeService implements SkillRuntimeService {
     sandboxMode?: SandboxMode;
     sandboxSpecification?: SandboxSessionSpecification;
     sandboxWorkingDir?: string;
-    serverDB: LobeChatDatabase;
+    serverDB: NorthCXDatabase;
     /** Agent Share only: `lh` must not mint a creator-scoped token for a visitor. */
     shareVisitorBlocked?: boolean;
     skillModel: AgentSkillModel;
@@ -319,7 +319,7 @@ class SkillServerRuntimeService implements SkillRuntimeService {
    * either one is a hole in the whole `lh` surface.
    *
    * `lark-cli` gets the user's Feishu credentials first, exactly as in the
-   * `lobe-cloud-sandbox` runtime: the `lark-cli` skill's commands run through
+   * `northcx-cloud-sandbox` runtime: the `lark-cli` skill's commands run through
    * either tool.
    */
   private preprocessSandboxCommand = async (
@@ -382,7 +382,7 @@ class SkillServerRuntimeService implements SkillRuntimeService {
       return {
         output: '',
         stderr:
-          'getCommandOutput reads cloud sandbox commands and is unavailable while a local device is routed. Use lobe-local-system getCommandOutput for commands running on the device.',
+          'getCommandOutput reads cloud sandbox commands and is unavailable while a local device is routed. Use northcx-local-system getCommandOutput for commands running on the device.',
         success: false,
       };
     }
@@ -445,7 +445,7 @@ class SkillServerRuntimeService implements SkillRuntimeService {
         exitCode: 1,
         output: '',
         stderr:
-          'runCommand targets the cloud sandbox and is unavailable while a local device is routed. Use execScript for skill scripts, or lobe-local-system runCommand for other shell commands on the device.',
+          'runCommand targets the cloud sandbox and is unavailable while a local device is routed. Use execScript for skill scripts, or northcx-local-system runCommand for other shell commands on the device.',
         success: false,
       };
     }
@@ -1065,7 +1065,7 @@ export const skillsRuntime: ServerRuntimeRegistration = {
     /**
      * `workspaceId` decides which sandbox session this runtime reaches: the
      * session is keyed by the acting account, so a token without it acts as the
-     * personal account while `lobe-creds` and `lobe-cloud-sandbox` — which do
+     * personal account while `northcx-creds` and `northcx-cloud-sandbox` — which do
      * pass it — act as the workspace. Omitting it split one workspace topic
      * across two sandboxes, leaving injected credentials invisible here.
      */

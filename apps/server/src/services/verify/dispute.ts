@@ -25,14 +25,14 @@ import { VerifyCheckResultModel } from '@/database/models/verifyCheckResult';
 import { VerifyEvidenceModel } from '@/database/models/verifyEvidence';
 import { VerifyRunModel } from '@/database/models/verifyRun';
 import type { VerifyCheckResultItem } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AiGenerationService } from '@/server/services/aiGeneration';
 
 import { resolveCheckInstruction } from './checkInstruction';
 import { DISPUTE_PANEL_SIZE, resolveDisputePanelModelConfigs } from './goalReviewModelConfig';
 import type { VerifyModelConfig } from './modelConfig';
 
-const log = debug('lobe-server:verify-dispute');
+const log = debug('northcx-server:verify-dispute');
 
 /** Long enough for a real argument, short enough to stay a claim and not a document. */
 export const MAX_DISPUTE_REASON_CHARS = 2000;
@@ -109,7 +109,7 @@ const readDispute = (metadata: unknown): VerifyCheckDispute | undefined =>
  * replace a ruling that already landed.
  */
 const runArbitrationPanel = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId: string | undefined,
   panel: VerifyModelConfig[],
@@ -194,7 +194,7 @@ const describeArbitration = (title: string, arbitration: VerifyDisputeArbitratio
  *   a later round's check for free.
  */
 export const fileCheckDispute = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   params: FileCheckDisputeParams,
   workspaceId?: string,

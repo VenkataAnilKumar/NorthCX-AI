@@ -20,7 +20,7 @@ import {
 
 import { acceptanceComments } from '../schemas/acceptanceComment';
 import { acceptanceReviewMarks, acceptanceReviews } from '../schemas/acceptanceReview';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 
 export interface CreateAcceptanceReviewDraftParams {
   projectId?: string | null;
@@ -37,7 +37,7 @@ const isDraft = (reviewId: string) =>
   and(eq(acceptanceReviews.id, reviewId), eq(acceptanceReviews.status, 'draft'));
 
 export class AcceptanceReviewModel {
-  constructor(private readonly db: LobeChatDatabase) {}
+  constructor(private readonly db: NorthCXDatabase) {}
 
   createDraft = async (params: CreateAcceptanceReviewDraftParams) => {
     const [row] = await this.db

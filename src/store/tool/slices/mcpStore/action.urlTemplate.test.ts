@@ -42,7 +42,7 @@ const manifestData = {
           required: ['API_KEY'],
           type: 'object',
         },
-        headers: { 'X-Client': 'lobehub' },
+        headers: { 'X-Client': 'northcx' },
         type: 'http',
         url: TEMPLATE_URL,
       },
@@ -91,7 +91,7 @@ describe('marketplace HTTP MCP with config placeholders in the URL', () => {
 
     expect(mcpService.getStreamableMcpServerManifest).toHaveBeenCalledWith(
       expect.objectContaining({
-        headers: { 'X-Client': 'lobehub', 'X_REGION': 'eu' },
+        headers: { 'X-Client': 'northcx', 'X_REGION': 'eu' },
         url: 'https://quotes.example.com/mcp?apikey=k%261',
       }),
       expect.any(AbortSignal),
@@ -108,7 +108,7 @@ describe('marketplace HTTP MCP with config placeholders in the URL', () => {
     expect(installMarketplaceConnector).toHaveBeenCalledWith(
       expect.objectContaining({
         connection: expect.objectContaining({
-          headers: { 'X-Client': 'lobehub', 'X_REGION': 'eu' },
+          headers: { 'X-Client': 'northcx', 'X_REGION': 'eu' },
           type: 'http',
           url: 'https://quotes.example.com/mcp?apikey=k%261',
         }),

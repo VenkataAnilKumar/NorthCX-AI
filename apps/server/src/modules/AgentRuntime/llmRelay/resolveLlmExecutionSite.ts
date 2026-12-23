@@ -5,7 +5,7 @@ import { ModelProvider } from 'model-bank';
 import { isProviderFetchOnClient } from 'model-bank/modelProviders';
 
 import { AiProviderModel } from '@/database/models/aiProvider';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { getServerFeatureFlagsStateFromRuntimeConfig } from '@/server/featureFlags';
 import { getServerFetchOnClientOverride } from '@/server/globalConfig/serverFetchOnClient';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
@@ -14,7 +14,7 @@ import { resolveRuntimeProvider } from '@/server/modules/ModelRuntime';
 import type { ClientLlmUnavailableReason } from './errors';
 import { LLM_RELAY_CAPABILITY } from './protocol';
 
-const log = debug('lobe-server:agent-runtime:llm-relay:site');
+const log = debug('northcx-server:agent-runtime:llm-relay:site');
 
 export type LlmExecutionSite =
   | { site: 'server' }
@@ -28,7 +28,7 @@ export type LlmExecutionSite =
   | { reason: ClientLlmUnavailableReason; site: 'unavailable' };
 
 export interface ResolveLlmExecutionSiteParams {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   provider: string;
   state?: Pick<AgentState, 'host' | 'principal'>;
   userId: string;
@@ -38,7 +38,7 @@ export interface ResolveLlmExecutionSiteParams {
 const SERVER: LlmExecutionSite = { site: 'server' };
 
 export interface ResolveProviderRelayParams {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   provider: string;
   userId: string;
   workspaceId?: string;
@@ -58,7 +58,7 @@ export const resolveProviderRelay = async ({
   userId,
   workspaceId,
 }: ResolveProviderRelayParams): Promise<{ runtimeProvider: string } | undefined> => {
-  if (provider === BRANDING_PROVIDER || provider === ModelProvider.LobeHub) return;
+  if (provider === BRANDING_PROVIDER || provider === ModelProvider.NorthCX) return;
 
   const featureFlags = await getServerFeatureFlagsStateFromRuntimeConfig(userId);
   if (!featureFlags.enableLlmRelay) return;

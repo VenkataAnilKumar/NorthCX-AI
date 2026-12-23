@@ -44,7 +44,7 @@ const SkillImportContent = () => {
         />
       </div>
       {source === 'github' && <GithubImport state={github} />}
-      {/* lobe-design-ignore DETAIL-NO-EMPTY: fixed two-method pair ('url' / 'file') kept mounted via Activity, not a data collection */}
+      {/* northcx-design-ignore DETAIL-NO-EMPTY: fixed two-method pair ('url' / 'file') kept mounted via Activity, not a data collection */}
       {(['url', 'file'] as const).map((method) => (
         <Activity key={method} mode={source === method ? 'visible' : 'hidden'}>
           <SingleSkillImport

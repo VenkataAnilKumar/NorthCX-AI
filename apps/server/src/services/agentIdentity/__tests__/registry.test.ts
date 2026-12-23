@@ -9,7 +9,7 @@ const stubProvider = (overrides: Partial<AgentAccountProvider> = {}): AgentAccou
   kind: 'mail',
   normalizeInbound: async () => null,
   provider: 'stub',
-  provision: async () => ({ identifier: 'stub@lobe.id' }),
+  provision: async () => ({ identifier: 'stub@mail.example.com' }),
   release: async () => {},
   resolveInboundIdentifier: () => undefined,
   send: async () => ({ providerMessageId: 'm1' }),

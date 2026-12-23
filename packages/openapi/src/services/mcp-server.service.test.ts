@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { DeletedResourceSchema } from '../types/common.type';
 import { McpServerSchema, McpServerSyncResultSchema } from '../types/mcp-server.type';
@@ -96,7 +96,7 @@ describe('McpServerService row-level manage checks', () => {
     hasAnyPermissionMock.mockResolvedValue(false);
   });
 
-  const service = () => new McpServerService({} as LobeChatDatabase, OWNER, WORKSPACE);
+  const service = () => new McpServerService({} as NorthCXDatabase, OWNER, WORKSPACE);
 
   it.each(['updateServer', 'deleteServer', 'syncServer'] as const)(
     'refuses %s on a row created by another workspace member',
@@ -201,14 +201,14 @@ describe('McpServerService.createServer', () => {
 
   it('claims the identifier under the identifier lock and creates the server', async () => {
     await expect(
-      new McpServerService({} as LobeChatDatabase, OWNER, WORKSPACE).createServer(request),
+      new McpServerService({} as NorthCXDatabase, OWNER, WORKSPACE).createServer(request),
     ).resolves.toMatchObject({ id: 'mcp-1', serverUrl: 'https://example.com/mcp' });
 
     expect(claimMock.mock.calls).toEqual([[expect.objectContaining({ identifier: 'fetch-mcp' })]]);
   });
 
   it('reports an identifier another writer holds as a conflict instead of adding a row', async () => {
-    const service = new McpServerService({} as LobeChatDatabase, OWNER, WORKSPACE);
+    const service = new McpServerService({} as NorthCXDatabase, OWNER, WORKSPACE);
     // An Agent Builder install claimed the identifier after any earlier lookup
     claimMock.mockResolvedValue({ holder: { id: 'installed' } });
 
@@ -222,7 +222,7 @@ describe('McpServerService.createServer', () => {
 
 describe('McpServerService response projection', () => {
   it('projects a server into the documented McpServer shape without credentials', async () => {
-    const svc = new McpServerService({} as LobeChatDatabase, OWNER, WORKSPACE);
+    const svc = new McpServerService({} as NorthCXDatabase, OWNER, WORKSPACE);
     const now = new Date('2026-01-01T00:00:00.000Z');
     connectorInstances.forEach((it) =>
       it.findPublicById.mockResolvedValue({

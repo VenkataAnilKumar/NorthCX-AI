@@ -1,11 +1,13 @@
-import type { LobeTool, LobeToolCustomPlugin } from '@northcx/types';
+import type { NorthCXTool, NorthCXToolCustomPlugin } from '@northcx/types';
 
 export type LegacyMigrationPlugin =
-  | (Omit<LobeToolCustomPlugin, 'type'> & { type: 'customPlugin' })
-  | (Omit<LobeToolCustomPlugin, 'type'> & { type: 'plugin' });
+  | (Omit<NorthCXToolCustomPlugin, 'type'> & { type: 'customPlugin' })
+  | (Omit<NorthCXToolCustomPlugin, 'type'> & { type: 'plugin' });
 
 /** Narrow a confirmed installed-plugin row to the legacy MCP shapes the migration modal accepts. */
-export const asLegacyMigrationPlugin = (plugin?: LobeTool): LegacyMigrationPlugin | undefined => {
+export const asLegacyMigrationPlugin = (
+  plugin?: NorthCXTool,
+): LegacyMigrationPlugin | undefined => {
   if (
     !plugin ||
     (plugin.type !== 'customPlugin' && plugin.type !== 'plugin') ||

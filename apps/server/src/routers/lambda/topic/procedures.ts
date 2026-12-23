@@ -10,14 +10,14 @@ import { AgentMigrationRepo } from '@/database/repositories/agentMigration';
 import { HeteroSessionImporterRepo } from '@/database/repositories/heteroSessionImporter';
 import { TopicRepository } from '@/database/repositories/topic';
 import { TopicImporterRepo } from '@/database/repositories/topicImporter';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { createFtsSearchRepo } from '@/server/services/ftsSearch';
 import { TrashService } from '@/server/services/trash';
 
 /** Ctx slice consumed by the conversation General-access guards. */
 export const guardCtx = (ctx: {
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: string | null;
 }) => ({ db: ctx.serverDB, userId: ctx.userId, workspaceId: ctx.workspaceId });

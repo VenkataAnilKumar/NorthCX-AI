@@ -25,7 +25,7 @@ interface MockGlobalConfigOptions {
   enablePageCollab?: boolean;
   enableWorkspacePageCollab?: boolean;
   filesConfigEnv?: string;
-  lobehubUrl?: string;
+  northcxUrl?: string;
   toolNameMaxLengthEnv?: string;
 }
 
@@ -54,7 +54,7 @@ const mockGlobalConfigDependencies = (
       ...(options.agentGatewayUrl ? { AGENT_GATEWAY_URL: options.agentGatewayUrl } : {}),
       ...(options.appUrl ? { APP_URL: options.appUrl } : {}),
       ...(options.edgeUrl ? { EDGE_URL: options.edgeUrl } : {}),
-      ...(options.lobehubUrl ? { LOBEHUB_URL: options.lobehubUrl } : {}),
+      ...(options.northcxUrl ? { NORTHCX_URL: options.northcxUrl } : {}),
       ...(options.enableAgentGateway === undefined
         ? {}
         : { ENABLE_AGENT_GATEWAY: options.enableAgentGateway }),
@@ -166,14 +166,14 @@ describe('getServerGlobalConfig', () => {
     vi.unstubAllEnvs();
   });
 
-  it('should only enable LobeHub by default in business feature mode', async () => {
+  it('should only enable NorthCX by default in business feature mode', async () => {
     const providerConfig = await loadCapturedProviderConfig(true);
 
-    expect(providerConfig[ModelProvider.LobeHub].enabled).toBe(true);
+    expect(providerConfig[ModelProvider.NorthCX].enabled).toBe(true);
     expect(providerConfig[ModelProvider.Ollama].fetchOnClient).toBe(true);
 
     for (const provider of Object.values(ModelProvider)) {
-      if (provider === ModelProvider.LobeHub) continue;
+      if (provider === ModelProvider.NorthCX) continue;
 
       expect(providerConfig[provider].enabled).toBe(false);
     }
@@ -182,7 +182,7 @@ describe('getServerGlobalConfig', () => {
   it('should keep upstream defaults outside business feature mode', async () => {
     const providerConfig = await loadCapturedProviderConfig(false);
 
-    expect(providerConfig[ModelProvider.LobeHub]).toBeUndefined();
+    expect(providerConfig[ModelProvider.NorthCX]).toBeUndefined();
     expect(providerConfig[ModelProvider.OpenAI]).toBeUndefined();
     expect(providerConfig[ModelProvider.DeepSeek]).toEqual({
       enabledKey: 'ENABLED_DEEPSEEK',
@@ -233,7 +233,7 @@ describe('getServerGlobalConfig', () => {
   });
 
   it('should declare gateway protocol 2 only where the v2 socket exists', async () => {
-    // The business gateway serves `/v2/ws`; `lobehub/lobehub-gateway`, which is
+    // The business gateway serves `/v2/ws`; `northcx/northcx-gateway`, which is
     // what a self-hosted deployment runs, serves only `/ws`.
     await expect(loadServerConfig(true)).resolves.toMatchObject({ agentGatewayProtocol: 2 });
     await expect(
@@ -341,25 +341,25 @@ describe('getServerGlobalConfig', () => {
     expect(config.systemAgent?.fileEmbedding).toBeUndefined();
   });
 
-  it('should expose the LOBEHUB_URL origin that file links are built on', async () => {
+  it('should expose the NORTHCX_URL origin that file links are built on', async () => {
     await expect(
-      loadServerConfig(false, { lobehubUrl: 'https://files.example.com/' }),
+      loadServerConfig(false, { northcxUrl: 'https://files.example.com/' }),
     ).resolves.toHaveProperty('fileLinkOrigin', 'https://files.example.com');
     await expect(loadServerConfig(false)).resolves.not.toHaveProperty('fileLinkOrigin');
   });
 
-  it('should expose the EDGE_URL origin ahead of LOBEHUB_URL', async () => {
+  it('should expose the EDGE_URL origin ahead of NORTHCX_URL', async () => {
     await expect(
       loadServerConfig(false, {
         edgeUrl: 'https://edge.example.com',
-        lobehubUrl: 'https://files.example.com',
+        northcxUrl: 'https://files.example.com',
       }),
     ).resolves.toHaveProperty('fileLinkOrigin', 'https://edge.example.com');
   });
 
-  it('should not expose an origin when LOBEHUB_URL carries a path, which an origin cannot express', async () => {
+  it('should not expose an origin when NORTHCX_URL carries a path, which an origin cannot express', async () => {
     await expect(
-      loadServerConfig(false, { lobehubUrl: 'https://cdn.example.com/lobehub' }),
+      loadServerConfig(false, { northcxUrl: 'https://cdn.example.com/northcx' }),
     ).resolves.not.toHaveProperty('fileLinkOrigin');
   });
 

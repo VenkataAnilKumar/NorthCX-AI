@@ -9,7 +9,7 @@ import {
 } from '@/database/models/agentOperation';
 import { MessageModel } from '@/database/models/message';
 import { VerifyRunModel } from '@/database/models/verifyRun';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { formatErrorForState } from '@/server/modules/AgentRuntime/formatErrorForState';
 import { recordShareRunResult } from '@/server/services/aiAgent/shareGate/runMetrics';
 import {
@@ -61,7 +61,7 @@ export type {
   TopicRunSettledHandler,
 } from './types';
 
-const log = debug('lobe-server:completion-lifecycle');
+const log = debug('northcx-server:completion-lifecycle');
 
 /** Terminal reasons after which the topic's agent may be woken again. */
 const isTopicRunSettledReason = (reason: string) =>
@@ -154,7 +154,7 @@ export class CompletionLifecycle {
   private readonly onTopicRunSettled?: TopicRunSettledHandler;
 
   constructor(
-    private readonly serverDB: LobeChatDatabase,
+    private readonly serverDB: NorthCXDatabase,
     private readonly userId: string,
     workspaceId?: string,
     options?: {

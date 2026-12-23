@@ -16,25 +16,25 @@ describe('getActiveTabKey', () => {
   });
 
   it.each([
-    ['/lobehub', SidebarTabKey.Home],
-    ['/lobehub/', SidebarTabKey.Home],
-    ['/lobehub/tasks', SidebarTabKey.Tasks],
-    ['/lobehub/goals', SidebarTabKey.Goals],
-    ['/lobehub/projects', 'projects'],
-    ['/lobehub/resource', SidebarTabKey.Resource],
-    ['/lobehub/image', SidebarTabKey.Image],
-    ['/lobehub/community/agent', SidebarTabKey.Community],
+    ['/northcx', SidebarTabKey.Home],
+    ['/northcx/', SidebarTabKey.Home],
+    ['/northcx/tasks', SidebarTabKey.Tasks],
+    ['/northcx/goals', SidebarTabKey.Goals],
+    ['/northcx/projects', 'projects'],
+    ['/northcx/resource', SidebarTabKey.Resource],
+    ['/northcx/image', SidebarTabKey.Image],
+    ['/northcx/community/agent', SidebarTabKey.Community],
   ])('skips the workspace slug in %s', (pathname, expected) => {
     expect(getActiveTabKey(pathname)).toBe(expected);
   });
 
   it.each([
     ['/task/T-1', SidebarTabKey.Tasks],
-    ['/lobehub/task/T-1', SidebarTabKey.Tasks],
+    ['/northcx/task/T-1', SidebarTabKey.Tasks],
     ['/goal/goal_1', SidebarTabKey.Goals],
-    ['/lobehub/project/proj_1/tasks', 'projects'],
+    ['/northcx/project/proj_1/tasks', 'projects'],
     ['/video', SidebarTabKey.Image],
-    ['/lobehub/music', SidebarTabKey.Image],
+    ['/northcx/music', SidebarTabKey.Image],
   ])('maps detail and sibling route %s to its sidebar tab', (pathname, expected) => {
     expect(getActiveTabKey(pathname)).toBe(expected);
   });

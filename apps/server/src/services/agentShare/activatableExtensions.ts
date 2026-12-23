@@ -3,19 +3,19 @@ import { isOptInCustomPlugin, isOptInMcpConnector } from '@northcx/const';
 
 import { ConnectorModel } from '@/database/models/connector';
 import { PluginModel } from '@/database/models/plugin';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 /**
  * The creator's connected extensions an Agent's model could activate on
  * demand: enabled, connected MCP and Composio connectors the Agent loads,
- * installed plugins, and LobeHub connections. In agent mode the Agent's
+ * installed plugins, and NorthCX connections. In agent mode the Agent's
  * 工具与连接 page shows each as on unless turned off, so `autoGrantAgentTools`
  * reads this list to open the same set to visitors. A user-defined MCP is on
  * only where the Agent turned it on (or inherited it before the opt-in rollout),
  * so an opt-in MCP is left to the caller's opted-in identifiers instead of
  * being listed here.
  *
- * Reads identifiers only, never credentials. `listLobehubSkillProviderIds`
+ * Reads identifiers only, never credentials. `listNorthCXSkillProviderIds`
  * asks the Market for the creator's connections; a failure there drops those
  * connections instead of failing the run.
  */
@@ -23,21 +23,21 @@ export const listShareActivatableExtensionIds = async ({
   agentCreatedAt,
   agentId,
   db,
-  listLobehubSkillProviderIds,
+  listNorthCXSkillProviderIds,
   userId,
   workspaceId,
 }: {
   agentCreatedAt?: Date | string | null;
   agentId: string;
-  db: LobeChatDatabase;
-  listLobehubSkillProviderIds?: () => Promise<string[]>;
+  db: NorthCXDatabase;
+  listNorthCXSkillProviderIds?: () => Promise<string[]>;
   userId: string;
   workspaceId?: string;
 }): Promise<string[]> => {
-  const [connectors, plugins, lobehubSkillIds] = await Promise.all([
+  const [connectors, plugins, northcxSkillIds] = await Promise.all([
     new ConnectorModel(db, userId, workspaceId).queryAvailableForAgent(agentId),
     new PluginModel(db, userId, workspaceId).query(),
-    listLobehubSkillProviderIds?.().catch(() => []) ?? [],
+    listNorthCXSkillProviderIds?.().catch(() => []) ?? [],
   ]);
 
   return [
@@ -53,7 +53,7 @@ export const listShareActivatableExtensionIds = async ({
       ...plugins
         .filter((plugin) => !isOptInCustomPlugin(plugin, agentCreatedAt))
         .map((plugin) => plugin.identifier),
-      ...lobehubSkillIds,
+      ...northcxSkillIds,
     ]),
   ].filter((identifier) => !isBuiltinToolIdentifier(identifier));
 };

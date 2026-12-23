@@ -1,5 +1,5 @@
 import type * as BusinessConst from '@northcx/business-const';
-import { type LobeDefaultAiModelListItem, ModelProvider } from 'model-bank';
+import { ModelProvider, type NorthCXDefaultAiModelListItem } from 'model-bank';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { loadModels } from '@/business/client/model-bank/loadModels';
@@ -43,7 +43,7 @@ vi.mock('./parseFilesConfig', () => ({
 }));
 
 describe('getServerAiProviderConfig', () => {
-  const catalog: LobeDefaultAiModelListItem[] = [
+  const catalog: NorthCXDefaultAiModelListItem[] = [
     {
       abilities: {},
       enabled: true,
@@ -57,14 +57,14 @@ describe('getServerAiProviderConfig', () => {
       enabled: true,
       id: 'claude-sonnet-4-6',
       maxOutput: 4096,
-      providerId: 'lobehub',
+      providerId: 'northcx',
       settings: { extendParams: ['enableAdaptiveThinking'] },
       type: 'chat',
     },
   ];
 
   beforeEach(() => {
-    vi.stubEnv('LOBEHUB_MODEL_LIST', '');
+    vi.stubEnv('NORTHCX_MODEL_LIST', '');
     vi.mocked(loadModels).mockResolvedValue(catalog);
   });
 
@@ -74,32 +74,32 @@ describe('getServerAiProviderConfig', () => {
   });
 
   it('uses only the requested provider catalog and observes updates on the next read', async () => {
-    expect(await getServerAiProviderConfig(ModelProvider.LobeHub)).toEqual({
+    expect(await getServerAiProviderConfig(ModelProvider.NorthCX)).toEqual({
       enabled: true,
       enabledModels: undefined,
       serverModelLists: [catalog[1]],
     });
 
     vi.mocked(loadModels).mockResolvedValue([catalog[0]]);
-    expect((await getServerAiProviderConfig(ModelProvider.LobeHub)).serverModelLists).toEqual([]);
+    expect((await getServerAiProviderConfig(ModelProvider.NorthCX)).serverModelLists).toEqual([]);
     expect((await getServerAiProviderConfig(ModelProvider.Anthropic)).enabled).toBe(false);
   });
 
   it('applies model-list overrides using the same provider metadata and preserves an empty list', async () => {
-    vi.stubEnv('LOBEHUB_MODEL_LIST', '-all,+claude-sonnet-4-6=Relay Claude');
-    expect((await getServerAiProviderConfig(ModelProvider.LobeHub)).serverModelLists).toEqual([
+    vi.stubEnv('NORTHCX_MODEL_LIST', '-all,+claude-sonnet-4-6=Relay Claude');
+    expect((await getServerAiProviderConfig(ModelProvider.NorthCX)).serverModelLists).toEqual([
       { ...catalog[1], abilities: {}, displayName: 'Relay Claude' },
     ]);
 
-    vi.stubEnv('LOBEHUB_MODEL_LIST', '-all');
-    expect((await getServerAiProviderConfig(ModelProvider.LobeHub)).serverModelLists).toEqual([]);
+    vi.stubEnv('NORTHCX_MODEL_LIST', '-all');
+    expect((await getServerAiProviderConfig(ModelProvider.NorthCX)).serverModelLists).toEqual([]);
   });
 
   it('loads one catalog snapshot for all model-list type and metadata lookups', async () => {
-    vi.stubEnv('LOBEHUB_MODEL_LIST', '-all,+claude-sonnet-4-6,+bge-custom');
+    vi.stubEnv('NORTHCX_MODEL_LIST', '-all,+claude-sonnet-4-6,+bge-custom');
     vi.mocked(loadModels).mockResolvedValue([{ ...catalog[0], type: 'image' }, catalog[1]]);
 
-    const result = await getServerAiProviderConfig(ModelProvider.LobeHub);
+    const result = await getServerAiProviderConfig(ModelProvider.NorthCX);
 
     expect(result.enabledModels).toEqual(['claude-sonnet-4-6', 'bge-custom']);
     expect(result.serverModelLists).toMatchObject([
@@ -117,7 +117,7 @@ describe('getServerAiProviderConfig', () => {
     ).resolves.toEqual({
       maxOutput: 4096,
       model: 'claude-sonnet-4-6',
-      provider: 'lobehub',
+      provider: 'northcx',
       supportsAdaptiveThinking: true,
     });
   });

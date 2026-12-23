@@ -2,7 +2,7 @@ import debug from 'debug';
 import { toMarkdown } from 'mdast-util-to-markdown';
 import { type Parent } from 'unist';
 
-const log = debug('lobe-markdown:remark-plugin:node-content');
+const log = debug('northcx-markdown:remark-plugin:node-content');
 
 // The tag parser keeps attribute values literally (no entity decoding), so quote instead of escaping
 const quoteAttribute = (value: string) => (value.includes('"') ? `'${value}'` : `"${value}"`);

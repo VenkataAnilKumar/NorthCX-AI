@@ -17,8 +17,8 @@ import {
 
 describe('createProjectForm', () => {
   it('derives only the slug from the project name, leaving the identifier to the user', () => {
-    expect(getProjectFieldSuggestions('LobeHub')).toEqual({ slug: 'lobe-hub' });
-    expect(getProjectFieldSuggestions('LobeHub Mobile')).toEqual({ slug: 'lobe-hub-mobile' });
+    expect(getProjectFieldSuggestions('NorthCX')).toEqual({ slug: 'north-cx' });
+    expect(getProjectFieldSuggestions('NorthCX Mobile')).toEqual({ slug: 'north-cx-mobile' });
     expect(getProjectFieldSuggestions('用户记忆')).toEqual({ slug: 'yong-hu-ji-yi' });
   });
 
@@ -32,47 +32,47 @@ describe('createProjectForm', () => {
 
     expect(slug).toBe('a'.repeat(PROJECT_SLUG_MAX_LENGTH));
     expect(isProjectSlugValid(slug)).toBe(true);
-    expect(getCreateProjectInput({ identifier: 'LOBE', name: longName, slug })).toEqual({
-      identifier: 'LOBE',
+    expect(getCreateProjectInput({ identifier: 'NCX', name: longName, slug })).toEqual({
+      identifier: 'NCX',
       name: longName,
       slug: 'a'.repeat(PROJECT_SLUG_MAX_LENGTH),
     });
   });
 
   it('omits an empty identifier so tasks keep the default prefix', () => {
-    expect(getCreateProjectInput({ identifier: '  ', name: 'LobeHub', slug: '' })).toEqual({
-      name: 'LobeHub',
+    expect(getCreateProjectInput({ identifier: '  ', name: 'NorthCX', slug: '' })).toEqual({
+      name: 'NorthCX',
     });
   });
 
   it('rejects a filled identifier that is malformed', () => {
-    expect(getCreateProjectInput({ identifier: 'AC', name: 'LobeHub', slug: '' })).toBeNull();
+    expect(getCreateProjectInput({ identifier: 'AC', name: 'NorthCX', slug: '' })).toBeNull();
   });
 
   it('validates the identifier format shown by the form', () => {
-    expect(isProjectIdentifierValid('LOBE')).toBe(true);
+    expect(isProjectIdentifierValid('NCX')).toBe(true);
     expect(isProjectIdentifierValid('LH')).toBe(false);
-    expect(isProjectIdentifierValid('1LOBE')).toBe(false);
+    expect(isProjectIdentifierValid('1NCX')).toBe(false);
   });
 
   it('flags an identifier that another project in the scope already uses', () => {
-    const projects = [{ identifier: 'LOBE' }, { identifier: 'MOBILE' }];
+    const projects = [{ identifier: 'NCX' }, { identifier: 'MOBILE' }];
 
-    expect(isProjectIdentifierTaken('LOBE', projects)).toBe(true);
-    expect(isProjectIdentifierTaken(' lobe ', projects)).toBe(true);
+    expect(isProjectIdentifierTaken('NCX', projects)).toBe(true);
+    expect(isProjectIdentifierTaken(' ncx ', projects)).toBe(true);
     expect(isProjectIdentifierTaken('LOB', projects)).toBe(false);
     // An empty field is "not yet filled in", not "taken".
     expect(isProjectIdentifierTaken('  ', projects)).toBe(false);
-    expect(isProjectIdentifierTaken('LOBE', [])).toBe(false);
+    expect(isProjectIdentifierTaken('NCX', [])).toBe(false);
   });
 
   it('attributes a server conflict only to the identifier that was submitted', () => {
     // Unchanged field: the conflict the server reported still describes it.
-    expect(doesConflictApplyTo('LOBE', 'LOBE')).toBe(true);
-    expect(doesConflictApplyTo('LOBE', ' lobe ')).toBe(true);
+    expect(doesConflictApplyTo('NCX', 'NCX')).toBe(true);
+    expect(doesConflictApplyTo('NCX', ' ncx ')).toBe(true);
 
     // Typed a new value while the request was in flight: the verdict is stale.
-    expect(doesConflictApplyTo('LOBE', 'MOBILE')).toBe(false);
+    expect(doesConflictApplyTo('NCX', 'MOBILE')).toBe(false);
 
     // Nothing was submitted, so there is no identifier to blame.
     expect(doesConflictApplyTo('', '')).toBe(false);
@@ -100,28 +100,28 @@ describe('createProjectForm', () => {
   it('normalizes and includes a user-provided slug', () => {
     expect(
       getCreateProjectInput({
-        identifier: ' lobe ',
-        name: '  LobeHub Project  ',
-        slug: '  LobeHub-Project  ',
+        identifier: ' ncx ',
+        name: '  NorthCX Project  ',
+        slug: '  NorthCX-Project  ',
       }),
     ).toEqual({
-      identifier: 'LOBE',
-      name: 'LobeHub Project',
-      slug: 'lobehub-project',
+      identifier: 'NCX',
+      name: 'NorthCX Project',
+      slug: 'northcx-project',
     });
   });
 
   it('omits an empty slug so the backend can generate one', () => {
     expect(
-      getCreateProjectInput({ identifier: 'LOBE', name: 'LobeHub Project', slug: '  ' }),
-    ).toEqual({ identifier: 'LOBE', name: 'LobeHub Project' });
+      getCreateProjectInput({ identifier: 'NCX', name: 'NorthCX Project', slug: '  ' }),
+    ).toEqual({ identifier: 'NCX', name: 'NorthCX Project' });
   });
 
   it('rejects malformed slugs', () => {
     expect(isProjectSlugValid('two--hyphens')).toBe(false);
     expect(isProjectSlugValid('contains spaces')).toBe(false);
     expect(
-      getCreateProjectInput({ identifier: 'LOBE', name: 'LobeHub Project', slug: '-invalid' }),
+      getCreateProjectInput({ identifier: 'NCX', name: 'NorthCX Project', slug: '-invalid' }),
     ).toBeNull();
   });
 
@@ -130,7 +130,7 @@ describe('createProjectForm', () => {
 
     expect(isProjectSlugValid(overLongSlug)).toBe(false);
     expect(
-      getCreateProjectInput({ identifier: 'LOBE', name: 'LobeHub Project', slug: overLongSlug }),
+      getCreateProjectInput({ identifier: 'NCX', name: 'NorthCX Project', slug: overLongSlug }),
     ).toBeNull();
   });
 
@@ -150,7 +150,7 @@ describe('createProjectForm', () => {
     });
   });
 
-  it('leads the project with the default agent (LobeAI) instead of creating one', () => {
+  it('leads the project with the default agent (NorthCXAI) instead of creating one', () => {
     expect(
       buildCreateProjectRequest(
         { name: 'Launch' },

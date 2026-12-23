@@ -4,7 +4,7 @@ description: 'Use for client APIs, SWR hooks, cache invalidation, async errors, 
 user-invocable: false
 ---
 
-# LobeHub Data Fetching Architecture
+# NorthCX Data Fetching Architecture
 
 ```text
 Component → Store useFetchXxx hook → replica slice → Service → lambdaClient

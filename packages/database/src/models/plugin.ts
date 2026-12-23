@@ -1,17 +1,17 @@
-import type { LobeTool } from '@northcx/types';
+import type { NorthCXTool } from '@northcx/types';
 import { and, desc, eq, inArray, sql } from 'drizzle-orm';
 
 import type { InstalledPluginItem, NewInstalledPlugin } from '../schemas';
 import { userConnectors, userInstalledPlugins } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { buildWorkspaceWhere } from '../utils/workspace';
 
 export class PluginModel {
   private userId: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.userId = userId;
     this.db = db;
     this.workspaceId = workspaceId;
@@ -170,7 +170,7 @@ export class PluginModel {
       )
       .orderBy(desc(userInstalledPlugins.createdAt));
 
-    return data.map<LobeTool>((item) => ({
+    return data.map<NorthCXTool>((item) => ({
       ...item,
       runtimeType: item.manifest?.type || 'default',
     }));

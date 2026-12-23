@@ -4,7 +4,7 @@ import { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
 import { createAgentSignalSelfIterationPrompt } from '@northcx/prompts';
 import { isNonEmptyString } from '@northcx/utils';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { defineSourceHandler } from '../../../runtime/middleware';
 import { enqueueSelfIterationRun } from '../dispatch/enqueueSelfIterationRun';
@@ -123,7 +123,7 @@ export interface CreateSelfReflectionSourceHandlerDependencies {
     input: CollectSelfReflectionContextInput,
   ) => Promise<SelfReflectionReviewContext>;
   /** Postgres handle used by the dispatch helper to enqueue the execAgent run. */
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /** Enqueues the async self-iteration run. Overridable for tests. */
   dispatch?: typeof enqueueSelfIterationRun;
   /**

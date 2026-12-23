@@ -8,7 +8,7 @@ import {
 import { type GoalConfig, RequestTrigger } from '@northcx/types';
 import { z } from 'zod';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AiGenerationService } from '@/server/services/aiGeneration';
 
 import { resolveGoalModelConfig } from './modelConfig';
@@ -45,7 +45,7 @@ export type GoalExplorationPlan = z.infer<typeof planSchema>;
 
 export class GoalExplorationPlanner {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}

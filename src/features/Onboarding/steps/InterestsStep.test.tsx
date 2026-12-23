@@ -41,8 +41,8 @@ vi.mock('@/store/user/selectors', () => ({
   },
 }));
 
-vi.mock('../components/LobeMessage', () => ({
-  default: () => <div>Lobe Message</div>,
+vi.mock('../components/NorthCXMessage', () => ({
+  default: () => <div>NorthCX Message</div>,
 }));
 
 beforeEach(() => {

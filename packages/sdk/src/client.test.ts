@@ -1,7 +1,7 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
 
 import type { Agent, ResponseStreamEvent } from './index';
-import { createLobeHub, LobeHubAPIError, LobeHubConnectionError } from './index';
+import { createNorthCX, NorthCXAPIError, NorthCXConnectionError } from './index';
 
 type Handler = (request: Request) => Response | Promise<Response>;
 
@@ -45,10 +45,10 @@ const apiError = (
 describe('workspace', () => {
   it('sends X-Workspace-Id on every request', async () => {
     const { fetch, requests } = mockFetch(() => json(envelope({ id: 'u' })));
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch, workspaceId: 'ws_1' });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch, workspaceId: 'ws_1' });
 
-    await lobehub.users.me();
-    await lobehub.agents.create({ body: { title: 't' } });
+    await northcx.users.me();
+    await northcx.agents.create({ body: { title: 't' } });
 
     expect(requests.map((request) => request.headers.get('x-workspace-id'))).toEqual([
       'ws_1',
@@ -58,16 +58,16 @@ describe('workspace', () => {
 
   it('lets a call override the workspace with its own header', async () => {
     const { fetch, requests } = mockFetch(() => json(envelope({})));
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch, workspaceId: 'ws_1' });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch, workspaceId: 'ws_1' });
 
-    await lobehub.agents.list({ headers: { 'X-Workspace-Id': 'ws_2' } });
+    await northcx.agents.list({ headers: { 'X-Workspace-Id': 'ws_2' } });
 
     expect(requests[0].headers.get('x-workspace-id')).toBe('ws_2');
   });
 
   it('sends no workspace header by default', async () => {
     const { fetch, requests } = mockFetch(() => json(envelope({})));
-    await createLobeHub({ apiKey: 'sk-lh-test', fetch }).agents.list();
+    await createNorthCX({ apiKey: 'sk-ncx-test', fetch }).agents.list();
     expect(requests[0].headers.has('x-workspace-id')).toBe(false);
   });
 });
@@ -75,9 +75,9 @@ describe('workspace', () => {
 describe('idempotencyKey', () => {
   it('is sent as the Idempotency-Key header', async () => {
     const { fetch, requests } = mockFetch(() => json(envelope({})));
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
-    await lobehub.agents.create({ body: { title: 't' }, idempotencyKey: 'create-agent-1' });
+    await northcx.agents.create({ body: { title: 't' }, idempotencyKey: 'create-agent-1' });
 
     expect(requests[0].headers.get('idempotency-key')).toBe('create-agent-1');
   });
@@ -89,9 +89,9 @@ describe('idempotencyKey', () => {
         ? apiError(503, 'service_unavailable', {}, { 'Retry-After': '0' })
         : json(envelope({ id: 'agt_1' })),
     );
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
-    const keyed = await lobehub.agents.create({ body: { title: 't' }, idempotencyKey: 'k1' });
+    const keyed = await northcx.agents.create({ body: { title: 't' }, idempotencyKey: 'k1' });
 
     expect(keyed.error).toBeUndefined();
     expect(requests).toHaveLength(2);
@@ -105,9 +105,9 @@ describe('idempotencyKey', () => {
         ? apiError(409, 'idempotency_conflict', {}, { 'Retry-After': '0' })
         : json(envelope({ id: 'agt_1' }), { headers: { 'Idempotent-Replayed': 'true' } }),
     );
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
-    const { data, error } = await lobehub.agents.create({
+    const { data, error } = await northcx.agents.create({
       body: { title: 't' },
       idempotencyKey: 'k1',
     });
@@ -123,9 +123,9 @@ describe('idempotencyKey', () => {
       [422, 'idempotency_conflict'],
     ] as const) {
       const { fetch, requests } = mockFetch(() => apiError(status, code));
-      const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+      const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
-      const { error } = await lobehub.agents.create({ body: { title: 't' }, idempotencyKey: 'k' });
+      const { error } = await northcx.agents.create({ body: { title: 't' }, idempotencyKey: 'k' });
 
       expect(error).toMatchObject({ code, status });
       expect(requests).toHaveLength(1);
@@ -134,9 +134,9 @@ describe('idempotencyKey', () => {
 
   it('does not make a keyed PATCH retryable: the server only deduplicates POST', async () => {
     const { fetch, requests } = mockFetch(() => apiError(503, 'service_unavailable'));
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
-    await lobehub.agents.update({
+    await northcx.agents.update({
       body: { title: 't' },
       idempotencyKey: 'k',
       path: { id: 'agt_1' },
@@ -147,25 +147,25 @@ describe('idempotencyKey', () => {
 
   it('never retries a POST without one', async () => {
     const { fetch, requests } = mockFetch(() => apiError(503, 'service_unavailable'));
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
-    const { error } = await lobehub.agents.create({ body: { title: 't' } });
+    const { error } = await northcx.agents.create({ body: { title: 't' } });
 
     expect(requests).toHaveLength(1);
-    expect(error).toBeInstanceOf(LobeHubAPIError);
+    expect(error).toBeInstanceOf(NorthCXAPIError);
   });
 });
 
 describe('typed errors', () => {
-  it('returns LobeHubAPIError with status, code, requestId and details', async () => {
+  it('returns NorthCXAPIError with status, code, requestId and details', async () => {
     const details = [{ message: 'Required', path: 'json.title' }];
     const { fetch } = mockFetch(() => apiError(400, 'validation_error', { details }));
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
-    const { error } = await lobehub.agents.create({ body: { title: '' } });
+    const { error } = await northcx.agents.create({ body: { title: '' } });
 
-    expect(error).toBeInstanceOf(LobeHubAPIError);
-    const apiErr = error as unknown as LobeHubAPIError;
+    expect(error).toBeInstanceOf(NorthCXAPIError);
+    const apiErr = error as unknown as NorthCXAPIError;
     expect(apiErr).toMatchObject({
       code: 'validation_error',
       details,
@@ -181,9 +181,9 @@ describe('typed errors', () => {
     const { fetch } = mockFetch(
       () => new Response('Bad gateway', { headers: { 'X-Request-Id': 'req_hdr' }, status: 502 }),
     );
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch, maxRetries: 0 });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch, maxRetries: 0 });
 
-    const { error } = await lobehub.agents.list();
+    const { error } = await northcx.agents.list();
 
     expect(error).toMatchObject({ code: 'http_502', requestId: 'req_hdr', status: 502 });
     expect((error as unknown as Error).message).toBe('Bad gateway');
@@ -196,9 +196,9 @@ describe('typed errors', () => {
         { status: 400 },
       ),
     );
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
-    const { error } = await lobehub.responses.create({ body: { input: 'hi', model: '' } });
+    const { error } = await northcx.responses.create({ body: { input: 'hi', model: '' } });
 
     expect(error).toMatchObject({
       code: 'invalid_request_error',
@@ -213,35 +213,35 @@ describe('typed errors', () => {
         ? json(envelope({ agents: [{ id: 'agt_1' }], hasMore: false, nextCursor: null, total: 1 }))
         : apiError(404, 'not_found'),
     );
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch, throwOnError: true });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch, throwOnError: true });
 
-    const { data } = await lobehub.agents.list();
+    const { data } = await northcx.agents.list();
     expectTypeOf(data.data.agents).toEqualTypeOf<Agent[]>();
     expect(data.data.agents[0].id).toBe('agt_1');
 
-    await expect(lobehub.agents.get({ path: { id: 'missing' } })).rejects.toMatchObject({
+    await expect(northcx.agents.get({ path: { id: 'missing' } })).rejects.toMatchObject({
       code: 'not_found',
-      name: 'LobeHubAPIError',
+      name: 'NorthCXAPIError',
       status: 404,
     });
   });
 
   it('throws per call with throwOnError: true', async () => {
     const { fetch } = mockFetch(() => apiError(403, 'workspace_mismatch'));
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
-    await expect(lobehub.users.me({ throwOnError: true })).rejects.toBeInstanceOf(LobeHubAPIError);
+    await expect(northcx.users.me({ throwOnError: true })).rejects.toBeInstanceOf(NorthCXAPIError);
   });
 
-  it('reports a network failure as LobeHubConnectionError', async () => {
+  it('reports a network failure as NorthCXConnectionError', async () => {
     const fetch = (async () => {
       throw new TypeError('fetch failed');
     }) as typeof globalThis.fetch;
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch, maxRetries: 0 });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch, maxRetries: 0 });
 
-    const { error } = await lobehub.agents.list();
+    const { error } = await northcx.agents.list();
 
-    expect(error).toBeInstanceOf(LobeHubConnectionError);
+    expect(error).toBeInstanceOf(NorthCXConnectionError);
     expect((error as unknown as Error).message).toBe('fetch failed');
   });
 });
@@ -255,11 +255,11 @@ describe('paginate', () => {
     const { fetch, requests } = mockFetch((request) =>
       json(envelope(pages[new URL(request.url).searchParams.get('cursor') ?? ''])),
     );
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
     const ids: string[] = [];
     // Passed unbound on purpose: paginate carries the client itself.
-    for await (const agent of lobehub.paginate(lobehub.agents.list, { query: { limit: 2 } })) {
+    for await (const agent of northcx.paginate(northcx.agents.list, { query: { limit: 2 } })) {
       expectTypeOf(agent).toEqualTypeOf<Agent>();
       ids.push(agent.id);
     }
@@ -275,10 +275,10 @@ describe('paginate', () => {
     const { fetch } = mockFetch(() =>
       json(envelope({ hasMore: false, items: [{ id: 'g1' }], nextCursor: null })),
     );
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
     const items: unknown[] = [];
-    for await (const goal of lobehub.paginate(lobehub.goals.list)) items.push(goal);
+    for await (const goal of northcx.paginate(northcx.goals.list)) items.push(goal);
 
     expect(items).toEqual([{ id: 'g1' }]);
   });
@@ -287,10 +287,10 @@ describe('paginate', () => {
     const { fetch } = mockFetch(() =>
       json(envelope({ agents: [{ id: 'a1' }], hasMore: false, nextCursor: null, total: 1 })),
     );
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch, responseStyle: 'data' });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch, responseStyle: 'data' });
 
     const ids: string[] = [];
-    for await (const agent of lobehub.paginate(lobehub.agents.list)) ids.push(agent.id);
+    for await (const agent of northcx.paginate(northcx.agents.list)) ids.push(agent.id);
 
     expect(ids).toEqual(['a1']);
   });
@@ -299,21 +299,21 @@ describe('paginate', () => {
     const { fetch, requests } = mockFetch(() =>
       json(envelope({ hasMore: true, nextCursor: null, topics: [{ id: 't1' }], total: 9 })),
     );
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
     const items: unknown[] = [];
-    for await (const topic of lobehub.paginate(lobehub.topics.list)) items.push(topic);
+    for await (const topic of northcx.paginate(northcx.topics.list)) items.push(topic);
 
     expect(items).toHaveLength(1);
     expect(requests).toHaveLength(1);
   });
 
-  it('rejects with LobeHubAPIError when a page fails', async () => {
+  it('rejects with NorthCXAPIError when a page fails', async () => {
     const { fetch } = mockFetch(() => apiError(403, 'forbidden'));
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
     const iterate = async () => {
-      for await (const _ of lobehub.paginate(lobehub.agents.list)) {
+      for await (const _ of northcx.paginate(northcx.agents.list)) {
         // never reached
       }
     };
@@ -369,11 +369,11 @@ describe('responses.stream', () => {
 
   it('yields typed events and sends stream: true', async () => {
     const { fetch, requests } = streamFetch();
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
     let text = '';
     const types: string[] = [];
-    for await (const event of lobehub.responses.stream({ input: 'hi', model: 'agt_1' })) {
+    for await (const event of northcx.responses.stream({ input: 'hi', model: 'agt_1' })) {
       expectTypeOf(event).toEqualTypeOf<ResponseStreamEvent>();
       types.push(event.type);
       if (event.type === 'response.output_text.delta') text += event.delta;
@@ -391,10 +391,10 @@ describe('responses.stream', () => {
 
   it('streams when the client is configured for data-only results', async () => {
     const { fetch } = streamFetch();
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch, responseStyle: 'data' });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch, responseStyle: 'data' });
 
     let text = '';
-    for await (const event of lobehub.responses.stream({ input: 'hi', model: 'agt_1' })) {
+    for await (const event of northcx.responses.stream({ input: 'hi', model: 'agt_1' })) {
       if (event.type === 'response.output_text.delta') text += event.delta;
     }
 
@@ -403,22 +403,22 @@ describe('responses.stream', () => {
 
   it('resolves finalResponse() with the terminal event response', async () => {
     const { fetch } = streamFetch();
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
-    const final = await lobehub.responses.stream({ input: 'hi', model: 'agt_1' }).finalResponse();
+    const final = await northcx.responses.stream({ input: 'hi', model: 'agt_1' }).finalResponse();
 
     expect(final).toMatchObject({ output_text: 'Hello', status: 'completed' });
   });
 
-  it('rejects with LobeHubAPIError before the stream starts', async () => {
+  it('rejects with NorthCXAPIError before the stream starts', async () => {
     const { fetch } = mockFetch(() =>
       json({ error: { message: 'no access', type: 'invalid_request_error' } }, { status: 403 }),
     );
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
     await expect(
-      lobehub.responses.stream({ input: 'hi', model: 'agt_1' }).finalResponse(),
-    ).rejects.toMatchObject({ name: 'LobeHubAPIError', status: 403 });
+      northcx.responses.stream({ input: 'hi', model: 'agt_1' }).finalResponse(),
+    ).rejects.toMatchObject({ name: 'NorthCXAPIError', status: 403 });
   });
 });
 
@@ -429,9 +429,9 @@ describe('files.upload', () => {
 
   it('uploads raw bytes (Buffer / Uint8Array) with a name and the other fields', async () => {
     const { fetch, requests } = uploaded();
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
-    const { data } = await lobehub.files.upload(Buffer.from('hello'), {
+    const { data } = await northcx.files.upload(Buffer.from('hello'), {
       knowledgeBaseId: 'kb_1',
       name: 'hello.txt',
       type: 'text/plain',
@@ -448,10 +448,10 @@ describe('files.upload', () => {
 
   it('uploads a File as-is and a Blob under a default name', async () => {
     const { fetch, requests } = uploaded();
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
-    await lobehub.files.upload(new File(['a'], 'a.md', { type: 'text/markdown' }));
-    await lobehub.files.upload(new Blob(['b'], { type: 'text/plain' }));
+    await northcx.files.upload(new File(['a'], 'a.md', { type: 'text/markdown' }));
+    await northcx.files.upload(new Blob(['b'], { type: 'text/plain' }));
 
     expect((await sentFile(requests[0])).name).toBe('a.md');
     expect((await sentFile(requests[1])).name).toBe('file');
@@ -459,9 +459,9 @@ describe('files.upload', () => {
 
   it('reads a local path and names the file after it', async () => {
     const { fetch, requests } = uploaded();
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
-    await lobehub.files.upload(new URL('../package.json', import.meta.url).pathname);
+    await northcx.files.upload(new URL('../package.json', import.meta.url).pathname);
 
     const file = await sentFile(requests[0]);
     expect(file.name).toBe('package.json');
@@ -470,9 +470,9 @@ describe('files.upload', () => {
 
   it('throws with throwOnError like any other method', async () => {
     const { fetch } = mockFetch(() => apiError(413, 'payload_too_large'));
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch, throwOnError: true });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch, throwOnError: true });
 
-    await expect(lobehub.files.upload(new Uint8Array([1]))).rejects.toMatchObject({
+    await expect(northcx.files.upload(new Uint8Array([1]))).rejects.toMatchObject({
       status: 413,
     });
   });

@@ -10,7 +10,7 @@ import { redisService } from '@/server/services/redis';
 import { TaskLifecycleService } from '@/server/services/taskLifecycle';
 import { isRunAlreadySettled } from '@/server/services/taskLifecycle/reconcile';
 
-const log = debug('lobe-server:workflows:task:on-topic-complete');
+const log = debug('northcx-server:workflows:task:on-topic-complete');
 
 export interface OnTopicCompletePayload {
   /** Normalized error category (e.g. `quota`), spread from the lifecycle event like `errorType`. */

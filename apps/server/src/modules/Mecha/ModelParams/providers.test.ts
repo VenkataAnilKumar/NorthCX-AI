@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { LobeDefaultAiModelListItem } from 'model-bank';
+import type { NorthCXDefaultAiModelListItem } from 'model-bank';
 import { describe, expect, it, vi } from 'vitest';
 
 import { createServerModelParamsProviders } from './providers';
@@ -28,7 +28,7 @@ describe('createServerModelParamsProviders', () => {
           source: 'builtin',
           type: 'embedding',
         },
-      ] as unknown as LobeDefaultAiModelListItem[],
+      ] as unknown as NorthCXDefaultAiModelListItem[],
     });
 
     expect(providers.listModelCards()).toEqual([

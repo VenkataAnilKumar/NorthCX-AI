@@ -34,7 +34,7 @@ describe('ZenMux Runtime', () => {
     delete process.env.DEBUG_ZENMUX_CHAT_COMPLETION;
   });
 
-  describe('LobeZenMuxAI - custom features', () => {
+  describe('NorthCXZenMuxAI - custom features', () => {
     describe('Params Export', () => {
       it('should have correct provider ID', () => {
         expect(params.id).toBe(ModelProvider.ZenMux);

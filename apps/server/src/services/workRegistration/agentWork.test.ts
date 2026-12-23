@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type * as WorkModels from '@/database/models/work';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { HeteroOperationJwtClaims } from '@/libs/trpc/utils/internalJwt';
 import { HeteroOperationPrincipalError } from '@/server/services/heterogeneousAgent/operationPrincipal';
 
@@ -71,7 +71,7 @@ const dbWith = (row: unknown) => {
     limit: vi.fn(async () => (row ? [row] : [])),
     where: vi.fn(() => query),
   };
-  return { select: vi.fn(() => query) } as unknown as LobeChatDatabase;
+  return { select: vi.fn(() => query) } as unknown as NorthCXDatabase;
 };
 
 const resolve = (row: unknown, auth: Record<string, unknown> = operationAuth) =>
@@ -133,7 +133,7 @@ describe('resolveAgentWorkRun', () => {
 
     const { run } = await resolveAgentWorkRun({
       auth: operationAuth as any,
-      db: { select: vi.fn(() => query) } as unknown as LobeChatDatabase,
+      db: { select: vi.fn(() => query) } as unknown as NorthCXDatabase,
       operationId: 'op_run',
       userId: 'user_1',
     });
@@ -234,7 +234,7 @@ describe('resolveAgentWorkFile', () => {
 describe('parseCollectionImageRef', () => {
   it('reads a bare file id and the /f/ link image generation returns', () => {
     expect(parseCollectionImageRef('file_LkKoI7OfyZ0c')).toBe('file_LkKoI7OfyZ0c');
-    expect(parseCollectionImageRef('https://app.lobehub.com/f/file_LkKoI7OfyZ0c')).toBe(
+    expect(parseCollectionImageRef('https://app.example.com/f/file_LkKoI7OfyZ0c')).toBe(
       'file_LkKoI7OfyZ0c',
     );
     // The relative link a chat message renders for a stored file.
@@ -283,7 +283,7 @@ describe('resolveAgentWorkCollectionItems', () => {
       resolveAgentWorkCollectionItems({
         db: dbWith(undefined),
         items: [
-          { caption: ' Apple ', image: 'https://app.lobehub.com/f/file_a' },
+          { caption: ' Apple ', image: 'https://app.example.com/f/file_a' },
           { image: 'file_b' },
         ],
         userId: 'user_1',
@@ -352,7 +352,7 @@ describe('resolveAgentWorkCollectionItems', () => {
       where: vi.fn(async () => shown),
     };
     return resolveAgentWorkCollectionItems({
-      db: { select: vi.fn(() => query) } as unknown as LobeChatDatabase,
+      db: { select: vi.fn(() => query) } as unknown as NorthCXDatabase,
       items: [{ image: options.image ?? 'file_img' }],
       shareVisitor: options.shareVisitor,
       topicId: 'topicId' in options ? options.topicId : 'tpc_run',
@@ -380,7 +380,9 @@ describe('resolveAgentWorkCollectionItems', () => {
     );
     // This tool's own refusal names the id too, and must not prove it on a retry.
     await expectStatus(
-      visitorRun([{ content: 'Image file_img not found', identifier: 'lobe-work', role: 'tool' }]),
+      visitorRun([
+        { content: 'Image file_img not found', identifier: 'northcx-work', role: 'tool' },
+      ]),
       404,
     );
     // The creator's other images never appeared to this visitor.

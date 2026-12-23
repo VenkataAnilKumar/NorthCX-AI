@@ -1,5 +1,5 @@
-// Regression (T-14752): the default inbox agent (LobeAI) is a `virtual` row, and
-// the sidebar list used to drop every virtual row — so once a user hid Lobe AI
+// Regression (T-14752): the default inbox agent (NorthCXAI) is a `virtual` row, and
+// the sidebar list used to drop every virtual row — so once a user hid NorthCX AI
 // from the sidebar, nothing listed it again. The scope's inbox is now an
 // ordinary list item; other virtual rows and other scopes' inboxes stay out.
 import { DEFAULT_INBOX_TITLE, INBOX_SESSION_ID } from '@northcx/const';

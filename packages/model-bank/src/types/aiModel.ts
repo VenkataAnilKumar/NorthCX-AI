@@ -277,10 +277,10 @@ export interface Pricing {
 }
 
 /**
- * Where a benchmark dimension's raw value comes from. `lobehub` marks values
+ * Where a benchmark dimension's raw value comes from. `northcx` marks values
  * derived from our own data (e.g. the price axis) rather than an external board.
  */
-export type ModelRatingSource = 'artificial-analysis' | 'design-arena' | 'lmarena' | 'lobehub';
+export type ModelRatingSource = 'artificial-analysis' | 'design-arena' | 'lmarena' | 'northcx';
 
 export interface ModelBenchmarkScore {
   /**
@@ -379,7 +379,7 @@ export const isAiModelVisible = (model: { visible?: boolean }) => model.visible 
  * stored under `ai_models.config.chatConfig` on the personal-scope row (workspaceId IS NULL).
  * Topic pins and sub-agent overrides use the same shape.
  *
- * Field names mirror the same-named `LobeAgentChatConfig` fields so
+ * Field names mirror the same-named `NorthCXAgentChatConfig` fields so
  * `applyModelExtendParams` can consume this object unchanged. The levels a model
  * accepts and its default come from its card (`settings.reasoningEffort`).
  */
@@ -699,7 +699,7 @@ export interface AiFullModelCard extends AIBaseModelCard {
   voices?: TTSVoice[];
 }
 
-export interface LobeDefaultAiModelListItem extends AiFullModelCard {
+export interface NorthCXDefaultAiModelListItem extends AiFullModelCard {
   abilities: ModelAbilities;
   providerId: string;
 }

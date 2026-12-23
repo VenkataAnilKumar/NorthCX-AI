@@ -90,12 +90,12 @@ describe('uninstalled builtin tools replica', () => {
     const read = useToolStore.getState().getUninstalledBuiltinToolsForRun;
     const first = read();
     const second = read();
-    settings.resolve(userState({ uninstalledBuiltinTools: ['lobe-calculator'] }));
+    settings.resolve(userState({ uninstalledBuiltinTools: ['northcx-calculator'] }));
     await expect(Promise.all([first, second])).resolves.toEqual([
-      ['lobe-calculator'],
-      ['lobe-calculator'],
+      ['northcx-calculator'],
+      ['northcx-calculator'],
     ]);
-    await expect(read()).resolves.toEqual(['lobe-calculator']);
+    await expect(read()).resolves.toEqual(['northcx-calculator']);
     expect(userService.getUserState).toHaveBeenCalledTimes(1);
   });
 
@@ -105,18 +105,18 @@ describe('uninstalled builtin tools replica', () => {
     const oldAgent = '2026-11-01T00:00:00Z';
     expect(skills(oldAgent)).toEqual([]);
     vi.mocked(userService.getUserState).mockResolvedValue(
-      userState({ uninstalledBuiltinTools: ['lobe-agent-browser'] }),
+      userState({ uninstalledBuiltinTools: ['northcx-agent-browser'] }),
     );
     await useToolStore.getState().getUninstalledBuiltinToolsForRun();
-    expect(skills(oldAgent)).toContain('lobe-artifacts');
-    expect(skills(oldAgent)).not.toContain('lobe-agent-browser');
+    expect(skills(oldAgent)).toContain('northcx-artifacts');
+    expect(skills(oldAgent)).not.toContain('northcx-agent-browser');
     expect(skills('2026-11-18T15:53:51Z')).toEqual([]);
     useScope(`other-${randomUUID()}:personal`);
     expect(skills(oldAgent)).toEqual([]);
   });
 
   it('applies the stored uninstall to old agent entries and honors only the new choice on this agent', async () => {
-    const id = 'lobe-artifacts';
+    const id = 'northcx-artifacts';
     vi.mocked(userService.getUserState).mockResolvedValue(
       userState({ uninstalledBuiltinTools: [id] }),
     );
@@ -152,7 +152,7 @@ describe('uninstalled builtin tools replica', () => {
   it('paints the persisted list before the network answers', async () => {
     await uninstalledBuiltinToolsResource.storage!.set(
       { queryKey: STORAGE_KEY, scope },
-      { data: ['lobe-gone'], updatedAt: 1 },
+      { data: ['northcx-gone'], updatedAt: 1 },
     );
     vi.mocked(userService.getUserState).mockImplementation(pending);
 
@@ -161,7 +161,7 @@ describe('uninstalled builtin tools replica', () => {
     });
 
     await waitFor(() =>
-      expect(useToolStore.getState().uninstalledBuiltinTools).toEqual(['lobe-gone']),
+      expect(useToolStore.getState().uninstalledBuiltinTools).toEqual(['northcx-gone']),
     );
     expect(useToolStore.getState().isUninstalledBuiltinToolsInit).toBe(true);
     expect(sync.result.current.isHydrated).toBe(true);
@@ -214,14 +214,14 @@ describe('uninstalled builtin tools replica', () => {
 
   it('drops the previous identity’s list before the next one paints', async () => {
     vi.mocked(userService.getUserState).mockResolvedValue(
-      userState({ uninstalledBuiltinTools: ['lobe-gone'] }),
+      userState({ uninstalledBuiltinTools: ['northcx-gone'] }),
     );
 
     const sync = renderHook(() => useToolStore((s) => s.useFetchUninstalledBuiltinTools)(true), {
       wrapper,
     });
     await waitFor(() =>
-      expect(useToolStore.getState().uninstalledBuiltinTools).toEqual(['lobe-gone']),
+      expect(useToolStore.getState().uninstalledBuiltinTools).toEqual(['northcx-gone']),
     );
 
     vi.mocked(userService.getUserState).mockImplementation(pending);

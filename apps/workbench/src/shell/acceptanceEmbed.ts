@@ -12,7 +12,7 @@ export interface AcceptanceEmbedConfig {
 export interface AcceptanceConfigureMessage {
   locale: Locales;
   theme: AcceptanceEmbedTheme;
-  type: 'lobehub:acceptance:configure';
+  type: 'northcx:acceptance:configure';
 }
 
 const acceptanceDetailPattern = /^\/acceptance\/[^/]+\/?$/;
@@ -50,7 +50,7 @@ export const parseAcceptanceConfigureMessage = (
 
   const { locale, theme, type } = event.data as Record<string, unknown>;
   if (
-    type !== 'lobehub:acceptance:configure' ||
+    type !== 'northcx:acceptance:configure' ||
     (theme !== 'dark' && theme !== 'light') ||
     typeof locale !== 'string'
   )

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { agentOperations, threads, topics } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -30,7 +30,7 @@ vi.mock('@/libs/trpc/lambda/middleware', () => ({
   serverDatabase: async (opts: any) => opts.next({ ctx: opts.ctx }),
 }));
 
-let db: LobeChatDatabase;
+let db: NorthCXDatabase;
 let userId: string;
 let topicId: string;
 let threadId: string;

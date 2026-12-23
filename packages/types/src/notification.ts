@@ -2,7 +2,7 @@
 export type ApnsEnvironment = 'production' | 'sandbox';
 
 /** Mobile apps that register for push. Each push reaches the devices of one app only. */
-export const PUSH_APPS = ['lobehub', 'lobot'] as const;
+export const PUSH_APPS = ['northcx', 'lobot'] as const;
 
 export type PushApp = (typeof PUSH_APPS)[number];
 

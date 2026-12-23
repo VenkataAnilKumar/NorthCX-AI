@@ -1,12 +1,12 @@
-/** Legacy Claude Code request alias. Current CLIs send `lobehub/${catalogId}`. */
-export const SERVER_DEFAULT_HETEROGENEOUS_MODEL_ALIAS = 'lobehub-default';
+/** Legacy Claude Code request alias. Current CLIs send `northcx/${catalogId}`. */
+export const SERVER_DEFAULT_HETEROGENEOUS_MODEL_ALIAS = 'northcx-default';
 
-const SERVER_DEFAULT_HETEROGENEOUS_MODEL_NAMESPACE = 'lobehub/';
+const SERVER_DEFAULT_HETEROGENEOUS_MODEL_NAMESPACE = 'northcx/';
 
-/** Legacy ids a CLI reported for server-default runs, before the `lobehub/` namespace. */
+/** Legacy ids a CLI reported for server-default runs, before the `northcx/` namespace. */
 const LEGACY_SERVER_DEFAULT_HETEROGENEOUS_MODELS = new Set([
   SERVER_DEFAULT_HETEROGENEOUS_MODEL_ALIAS,
-  'custom:LobeHub-Server-Default-0',
+  'custom:NorthCX-Server-Default-0',
 ]);
 
 export const formatServerDefaultHeterogeneousModel = (model: string): string =>
@@ -65,8 +65,8 @@ export const isServerDefaultHeterogeneousReportedModel = (reportedModel: string 
   (LEGACY_SERVER_DEFAULT_HETEROGENEOUS_MODELS.has(reportedModel) ||
     reportedModel.startsWith(SERVER_DEFAULT_HETEROGENEOUS_MODEL_NAMESPACE));
 
-/** Provider that serves server-default runs; the `lobehub/` model namespace names it. */
-export const SERVER_DEFAULT_HETEROGENEOUS_PROVIDER = 'lobehub';
+/** Provider that serves server-default runs; the `northcx/` model namespace names it. */
+export const SERVER_DEFAULT_HETEROGENEOUS_PROVIDER = 'northcx';
 
 /**
  * Rewrite a server-default run's CLI report into what its message stores: the catalog model
@@ -95,7 +95,7 @@ export const stampServerDefaultHeterogeneousReport = <
 /**
  * Map a CLI-reported server-default model back to the catalog id.
  *
- * Supported CLIs request `lobehub/${catalogId}`. Older Claude Code sessions used
+ * Supported CLIs request `northcx/${catalogId}`. Older Claude Code sessions used
  * {@link SERVER_DEFAULT_HETEROGENEOUS_MODEL_ALIAS}. Neither is the catalog id
  * the user picked.
  */

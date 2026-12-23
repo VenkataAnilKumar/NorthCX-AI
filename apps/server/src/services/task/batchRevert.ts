@@ -2,7 +2,7 @@ import type { TaskItem } from '@northcx/types';
 
 import { TaskModel } from '@/database/models/task';
 import { TrashModel } from '@/database/models/trash';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { TrashService } from '../trash';
 import {
@@ -64,11 +64,11 @@ const merge = (into: TaskBatchResult, from: TaskBatchResult) => {
  * later edit.
  */
 export class TaskBatchRevertService {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
   private readonly workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

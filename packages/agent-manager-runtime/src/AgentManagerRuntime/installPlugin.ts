@@ -1,4 +1,4 @@
-import type { ComposioAppType, LobehubSkillProviderType } from '@northcx/const';
+import type { ComposioAppType, NorthCXSkillProviderType } from '@northcx/const';
 import { resolveConnectorCatalogItem } from '@northcx/const';
 import {
   type BuiltinToolResult,
@@ -13,19 +13,19 @@ import { getToolStoreState } from '@/store/tool';
 import {
   builtinToolSelectors,
   composioStoreSelectors,
-  lobehubSkillStoreSelectors,
+  northcxSkillStoreSelectors,
   pluginSelectors,
 } from '@/store/tool/selectors';
 import type { ComposioServer } from '@/store/tool/slices/composioStore/types';
 import { ComposioServerStatus } from '@/store/tool/slices/composioStore/types';
-import type { LobehubSkillServer } from '@/store/tool/slices/lobehubSkillStore/types';
-import { LobehubSkillStatus } from '@/store/tool/slices/lobehubSkillStore/types';
+import type { NorthCXSkillServer } from '@/store/tool/slices/northcxSkillStore/types';
+import { NorthCXSkillStatus } from '@/store/tool/slices/northcxSkillStore/types';
 import { getUserStoreState } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 
 import type { IAgentService, InstallPluginParams, InstallPluginState } from '../types';
 import { handleErrorWithState } from './errors';
-import { openComposioOAuthWindowAndWait, openLobehubSkillOAuthWindowAndWait } from './oauthWindow';
+import { openComposioOAuthWindowAndWait, openNorthCXSkillOAuthWindowAndWait } from './oauthWindow';
 
 /**
  * Install a plugin
@@ -47,12 +47,12 @@ export const installPlugin = async (
       const isComposioEnabled =
         typeof window !== 'undefined' &&
         window.global_serverConfigStore?.getState()?.serverConfig?.enableComposio;
-      const isLobehubSkillEnabled =
+      const isNorthCXSkillEnabled =
         typeof window !== 'undefined' &&
-        window.global_serverConfigStore?.getState()?.serverConfig?.enableLobehubSkill;
+        window.global_serverConfigStore?.getState()?.serverConfig?.enableNorthCXSkill;
       const connector = resolveConnectorCatalogItem(identifier, {
         composio: Boolean(isComposioEnabled),
-        lobehub: Boolean(isLobehubSkillEnabled),
+        northcx: Boolean(isNorthCXSkillEnabled),
       });
 
       if (connector?.type === 'composio') {
@@ -68,16 +68,16 @@ export const installPlugin = async (
         );
       }
 
-      if (connector?.type === 'lobehub') {
-        const lobehubSkillServer = lobehubSkillStoreSelectors
+      if (connector?.type === 'northcx') {
+        const northcxSkillServer = northcxSkillStoreSelectors
           .getServers(toolState)
           .find((s) => s.identifier === identifier);
-        return await handleLobehubSkillInstall(
+        return await handleNorthCXSkillInstall(
           agentService,
           agentId,
           identifier,
           connector.provider,
-          lobehubSkillServer,
+          northcxSkillServer,
         );
       }
 
@@ -274,20 +274,20 @@ const handleComposioInstall = async (
   };
 };
 
-const handleLobehubSkillInstall = async (
+const handleNorthCXSkillInstall = async (
   agentService: IAgentService,
   agentId: string,
   identifier: string,
-  providerInfo: LobehubSkillProviderType,
-  server?: LobehubSkillServer,
+  providerInfo: NorthCXSkillProviderType,
+  server?: NorthCXSkillServer,
 ): Promise<BuiltinToolResult> => {
-  if (server?.status === LobehubSkillStatus.CONNECTED) {
+  if (server?.status === NorthCXSkillStatus.CONNECTED) {
     await enablePluginForAgent(agentService, agentId, identifier);
     return {
-      content: `Successfully enabled LobehubSkill provider: ${providerInfo.label}`,
+      content: `Successfully enabled NorthCXSkill provider: ${providerInfo.label}`,
       state: {
         installed: true,
-        isLobehubSkill: true,
+        isNorthCXSkill: true,
         pluginId: identifier,
         pluginName: providerInfo.label,
         serverStatus: 'connected',
@@ -303,16 +303,16 @@ const handleLobehubSkillInstall = async (
     typeof window !== 'undefined' && window.location.protocol.startsWith('http')
       ? `${window.location.origin}/oauth/callback/success?provider=${encodeURIComponent(identifier)}`
       : undefined;
-  const authInfo = await getToolStoreState().getLobehubSkillAuthorizeUrl(identifier, {
+  const authInfo = await getToolStoreState().getNorthCXSkillAuthorizeUrl(identifier, {
     redirectUri,
   });
 
   if (!authInfo.authorizeUrl) {
     return {
-      content: `LobehubSkill provider "${providerInfo.label}" requires OAuth authorization but no authorization URL is available.`,
+      content: `NorthCXSkill provider "${providerInfo.label}" requires OAuth authorization but no authorization URL is available.`,
       state: {
         installed: false,
-        isLobehubSkill: true,
+        isNorthCXSkill: true,
         pluginId: identifier,
         pluginName: providerInfo.label,
         serverStatus: 'not_connected',
@@ -322,15 +322,15 @@ const handleLobehubSkillInstall = async (
     };
   }
 
-  const authResult = await openLobehubSkillOAuthWindowAndWait(authInfo.authorizeUrl, identifier);
+  const authResult = await openNorthCXSkillOAuthWindowAndWait(authInfo.authorizeUrl, identifier);
 
   if (authResult.success) {
     await enablePluginForAgent(agentService, agentId, identifier);
     return {
-      content: `Successfully connected and enabled LobehubSkill provider: ${providerInfo.label}`,
+      content: `Successfully connected and enabled NorthCXSkill provider: ${providerInfo.label}`,
       state: {
         installed: true,
-        isLobehubSkill: true,
+        isNorthCXSkill: true,
         pluginId: identifier,
         pluginName: providerInfo.label,
         serverStatus: 'connected',
@@ -341,10 +341,10 @@ const handleLobehubSkillInstall = async (
   }
 
   return {
-    content: `OAuth authorization was cancelled or failed for LobehubSkill provider: ${providerInfo.label}. Please try again.`,
+    content: `OAuth authorization was cancelled or failed for NorthCXSkill provider: ${providerInfo.label}. Please try again.`,
     state: {
       installed: false,
-      isLobehubSkill: true,
+      isNorthCXSkill: true,
       pluginId: identifier,
       pluginName: providerInfo.label,
       serverStatus: 'not_connected',

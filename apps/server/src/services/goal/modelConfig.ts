@@ -3,7 +3,7 @@ import { TRPCError } from '@trpc/server';
 
 import { UserModel } from '@/database/models/user';
 import { AiInfraRepos } from '@/database/repositories/aiInfra';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { getServerGlobalConfig } from '@/server/globalConfig';
 import { resolveProviderRelay } from '@/server/modules/AgentRuntime/llmRelay/resolveLlmExecutionSite';
 import { getUserScopedAiProviderRuntimeState } from '@/server/services/aiProviderAccess';
@@ -15,7 +15,7 @@ import { resolveSystemAgentModelConfig } from '@/server/services/systemAgent/mod
  * for no particular goal (or diagnose rather than plan) omit `goalConfig`.
  */
 export const resolveGoalModelConfig = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   goalConfig?: GoalConfig | null,
 ) => {
@@ -56,7 +56,7 @@ export const goalTaskModelOverride = (config?: GoalConfig | null) => ({
  * attached, so it cannot use a provider only the owner's device reaches.
  */
 export const assertGoalModelRunnable = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   owner: { userId: string; workspaceId?: string | null },
   slot: 'planning' | 'task',
   { model, provider }: { model: string; provider: string },

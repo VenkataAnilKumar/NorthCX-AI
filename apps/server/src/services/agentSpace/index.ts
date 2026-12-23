@@ -1,17 +1,17 @@
 import debug from 'debug';
 
 import { AgentSpaceRepository } from '@/database/repositories/agentSpace';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { afterUnscoped } from '@/server/utils/scheduleAfterResponse';
 
-const log = debug('lobe-server:agent-space');
+const log = debug('northcx-server:agent-space');
 
 /** Bounds the work one access can trigger; the next access continues. */
 const MAX_BATCHES_PER_ACCESS = 5;
 
 interface AgentSpaceMigrationParams {
   agentId: string;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   userId: string;
   workspaceId?: string;
 }

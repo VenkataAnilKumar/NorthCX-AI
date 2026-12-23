@@ -2,10 +2,10 @@
 import { and, eq } from 'drizzle-orm';
 
 import { devices, directories, links, topics } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 export class DirectoryModel {
-  constructor(private readonly db: LobeChatDatabase) {}
+  constructor(private readonly db: NorthCXDatabase) {}
 
   async bind(deviceId: string, path: string) {
     // alint-expect

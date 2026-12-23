@@ -1,8 +1,8 @@
 import { ArtboardIdentifier } from '@northcx/builtin-tool-artboard';
 import { CredsIdentifier } from '@northcx/builtin-tool-creds';
 import { GoalIdentifier, hasUnfinishedGoalProposal } from '@northcx/builtin-tool-goal';
-import { LobeAgentManifest } from '@northcx/builtin-tool-lobe-agent';
 import { MessageToolIdentifier } from '@northcx/builtin-tool-message';
+import { NorthCXAgentManifest } from '@northcx/builtin-tool-northcx-agent';
 import { ProjectIdentifier } from '@northcx/builtin-tool-project';
 import { TaskIdentifier } from '@northcx/builtin-tool-task';
 import type { AgentGroupConfig } from '@northcx/context-engine';
@@ -25,9 +25,9 @@ import {
 import type { ExecRunContext } from '../../types';
 import type { ToolDiscoveryDeps, ToolDiscoveryInput } from './types';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
-const AGENT_MANAGEMENT_IDENTIFIER = 'lobe-agent-management';
+const AGENT_MANAGEMENT_IDENTIFIER = 'northcx-agent-management';
 const SERIALIZED_AGENT_MENTION_RE =
   /<mention\b[^>]*\bid=["']?(?:agt_|market:)[^"'\s/>]+["']?[^>]*\/>/;
 
@@ -233,7 +233,7 @@ export const resolveTurnScopedPluginIds = async (params: {
     ...(continuesGoalProposal ? [GoalIdentifier] : []),
     ...(isProjectCoordinator ? [TaskIdentifier] : []),
     ...(isProjectConversation ? [ArtboardIdentifier, ProjectIdentifier] : []),
-    ...(shouldEnableMultimodalUnderstanding ? [LobeAgentManifest.identifier] : []),
+    ...(shouldEnableMultimodalUnderstanding ? [NorthCXAgentManifest.identifier] : []),
   ];
 };
 

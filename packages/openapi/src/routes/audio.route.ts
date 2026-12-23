@@ -64,9 +64,9 @@ app.post(
   describeRoute({
     description:
       'OpenAI-compatible text-to-speech. Point an OpenAI SDK at `/api/v1` and call `audio.speech.create`. ' +
-      '`model` takes `provider/model` (for example `lobehub/speech-2.8-hd`) or a bare model id; ' +
+      '`model` takes `provider/model` (for example `northcx/speech-2.8-hd`) or a bare model id; ' +
       'the optional `provider` and `params` (emotion, pitch, volume, sampleRate) are NorthCX extensions. ' +
-      'Returns the audio bytes; usage is reported in `X-LobeHub-*` headers. ' +
+      'Returns the audio bytes; usage is reported in `X-NorthCX-*` headers. ' +
       'API keys need the `generation:write` scope (keys issued with `model:invoke` are also accepted). ' +
       "Synthesis errors use OpenAI's `{ error: { message, type, code, param } }` body; " +
       'authentication and permission errors use the platform `ApiError` envelope.',

@@ -1,12 +1,12 @@
 import type { MigrationTableItem } from '@northcx/types';
 import { sql } from 'drizzle-orm';
 
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 
 export class DrizzleMigrationModel {
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
 
-  constructor(db: LobeChatDatabase) {
+  constructor(db: NorthCXDatabase) {
     this.db = db;
   }
 

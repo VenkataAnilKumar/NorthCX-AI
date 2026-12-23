@@ -60,7 +60,7 @@ export const meetings = pgTable(
     audioFileId: text('audio_file_id').references(() => files.id, { onDelete: 'set null' }),
     /**
      * Desktop local mode only: absolute path of the recording on the device
-     * that captured it, e.g. `~/Library/Application Support/LobeHub/meetings/<meetingId>.wav`.
+     * that captured it, e.g. `~/Library/Application Support/NorthCX/meetings/<meetingId>.wav`.
      */
     localAudioPath: text('local_audio_path'),
     /** Why the meeting is `failed`, so the UI can name the fix; NULL otherwise. */

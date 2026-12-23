@@ -4,7 +4,7 @@ import { AgentDeletionRepository } from '../../repositories/agentDeletion';
 import { AgentTransferRepository } from '../../repositories/agentTransfer';
 import type { AgentItem } from '../../schemas';
 import { agents, agentsToSessions, documents } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { notFileBackedPlaceholder } from '../../utils/fileBackedPlaceholder';
 import { normalizeInboxAgentMeta } from '../../utils/inboxAgent';
 import { readOriginalCharCount } from '../../utils/parsedDocument';
@@ -34,7 +34,7 @@ export type { AgentGroupMembershipRef, DeviceBindingCandidate } from './types';
 export class AgentModel {
   private ctx: AgentModelContext;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.ctx = createAgentModelContext({ db, userId, workspaceId });
   }
 

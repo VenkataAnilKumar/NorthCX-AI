@@ -1,5 +1,5 @@
 import { generateWorktreeBranchName } from '@northcx/const';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { ExecAgentResult, WorktreeStartRun } from '@northcx/types';
 import { RequestTrigger, toComposerUserMessage } from '@northcx/types';
 
@@ -24,7 +24,7 @@ export const dispatchWorktreeTurn = async (
     topic,
     workspaceId,
   }: {
-    db: LobeChatDatabase;
+    db: NorthCXDatabase;
     topic: { agentId: string | null; id: string; userId: string };
     workspaceId?: string;
   },

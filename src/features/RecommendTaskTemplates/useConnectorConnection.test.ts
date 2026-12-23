@@ -19,11 +19,11 @@ const mocks = vi.hoisted(() => ({
     signIn: vi.fn(),
   },
   toolState: {
-    checkLobehubSkillStatus: vi.fn(),
+    checkNorthCXSkillStatus: vi.fn(),
     composioServers: [],
     createComposioConnection: vi.fn(),
-    getLobehubSkillAuthorizeUrl: vi.fn(),
-    lobehubSkillServers: [] as { identifier: string; status: string }[],
+    getNorthCXSkillAuthorizeUrl: vi.fn(),
+    northcxSkillServers: [] as { identifier: string; status: string }[],
     refreshComposioConnectionStatus: vi.fn(),
   },
 }));
@@ -52,7 +52,7 @@ vi.mock('@/store/user', () => ({
   },
 }));
 
-const lobehubSpec: TaskTemplateConnectorReference = { identifier: 'linear', source: 'lobehub' };
+const northcxSpec: TaskTemplateConnectorReference = { identifier: 'linear', source: 'northcx' };
 
 describe('useConnectorConnection', () => {
   beforeEach(() => {
@@ -61,8 +61,8 @@ describe('useConnectorConnection', () => {
     mocks.marketAuth.isAuthenticated = false;
     mocks.marketAuth.signIn.mockResolvedValue(null);
     mocks.toolState.composioServers = [];
-    mocks.toolState.lobehubSkillServers = [];
-    mocks.toolState.getLobehubSkillAuthorizeUrl.mockResolvedValue({
+    mocks.toolState.northcxSkillServers = [];
+    mocks.toolState.getNorthCXSkillAuthorizeUrl.mockResolvedValue({
       authorizeUrl: 'https://market.example.com/oauth/authorize',
       code: 'code',
       expiresIn: 600,
@@ -78,8 +78,8 @@ describe('useConnectorConnection', () => {
     vi.useRealTimers();
   });
 
-  it('asks the user to sign in to Market before requesting LobeHub connector OAuth', async () => {
-    const { result } = renderHook(() => useConnectorConnection([lobehubSpec]));
+  it('asks the user to sign in to Market before requesting NorthCX connector OAuth', async () => {
+    const { result } = renderHook(() => useConnectorConnection([northcxSpec]));
 
     let error: unknown;
     await act(async () => {
@@ -92,20 +92,20 @@ describe('useConnectorConnection', () => {
 
     expect(error).toBeInstanceOf(ConnectorConnectionMarketAuthRequiredError);
     expect(mocks.marketAuth.signIn).toHaveBeenCalledWith('connector');
-    expect(mocks.toolState.getLobehubSkillAuthorizeUrl).not.toHaveBeenCalled();
+    expect(mocks.toolState.getNorthCXSkillAuthorizeUrl).not.toHaveBeenCalled();
     expect(window.open).not.toHaveBeenCalled();
   });
 
   it('opens provider OAuth directly when Market is authenticated', async () => {
     mocks.marketAuth.isAuthenticated = true;
-    const { result, unmount } = renderHook(() => useConnectorConnection([lobehubSpec]));
+    const { result, unmount } = renderHook(() => useConnectorConnection([northcxSpec]));
 
     await act(async () => {
       await result.current.connect();
     });
 
     expect(mocks.marketAuth.signIn).not.toHaveBeenCalled();
-    expect(mocks.toolState.getLobehubSkillAuthorizeUrl).toHaveBeenCalledWith('linear', {
+    expect(mocks.toolState.getNorthCXSkillAuthorizeUrl).toHaveBeenCalledWith('linear', {
       redirectUri: expect.stringContaining('/oauth/callback/success?provider=linear'),
     });
     expect(window.open).toHaveBeenCalledWith(
@@ -122,7 +122,7 @@ describe('useConnectorConnection', () => {
     mocks.desktop = true;
     mocks.marketAuth.isAuthenticated = true;
     vi.mocked(window.open).mockReturnValue(null);
-    const github: TaskTemplateConnectorReference = { identifier: 'github', source: 'lobehub' };
+    const github: TaskTemplateConnectorReference = { identifier: 'github', source: 'northcx' };
     const { result, rerender } = renderHook(() => useConnectorConnection([github]));
 
     await act(() => result.current.connect());
@@ -130,7 +130,7 @@ describe('useConnectorConnection', () => {
     expect(mocks.openExternalLink).toHaveBeenCalledWith(
       'https://market.example.com/oauth/authorize',
     );
-    expect(mocks.toolState.getLobehubSkillAuthorizeUrl).toHaveBeenCalledWith('github', {
+    expect(mocks.toolState.getNorthCXSkillAuthorizeUrl).toHaveBeenCalledWith('github', {
       redirectUri: undefined,
     });
     expect(result.current.isConnecting).toBe(true);
@@ -139,8 +139,8 @@ describe('useConnectorConnection', () => {
       await vi.advanceTimersByTimeAsync(20_000);
     });
     expect(result.current.isConnecting).toBe(true);
-    mocks.toolState.checkLobehubSkillStatus.mockImplementationOnce(async () => {
-      mocks.toolState.lobehubSkillServers = [{ identifier: 'github', status: 'connected' }];
+    mocks.toolState.checkNorthCXSkillStatus.mockImplementationOnce(async () => {
+      mocks.toolState.northcxSkillServers = [{ identifier: 'github', status: 'connected' }];
     });
     await act(async () => {
       window.dispatchEvent(new Event('focus'));
@@ -149,18 +149,18 @@ describe('useConnectorConnection', () => {
     expect(result.current.isAllConnected).toBe(true);
     expect(result.current.isConnecting).toBe(false);
 
-    mocks.toolState.checkLobehubSkillStatus.mockClear();
+    mocks.toolState.checkNorthCXSkillStatus.mockClear();
     await act(async () => {
       await vi.advanceTimersByTimeAsync(10_000);
     });
-    expect(mocks.toolState.checkLobehubSkillStatus).not.toHaveBeenCalled();
+    expect(mocks.toolState.checkNorthCXSkillStatus).not.toHaveBeenCalled();
   });
 
   it('releases an abandoned desktop authorization for retry and stops checking on unmount', async () => {
     vi.useFakeTimers();
     mocks.desktop = true;
     mocks.marketAuth.isAuthenticated = true;
-    const { result, unmount } = renderHook(() => useConnectorConnection([lobehubSpec]));
+    const { result, unmount } = renderHook(() => useConnectorConnection([northcxSpec]));
 
     await act(() => result.current.connect());
     await act(async () => {
@@ -171,16 +171,16 @@ describe('useConnectorConnection', () => {
     expect(mocks.openExternalLink).toHaveBeenCalledTimes(2);
 
     unmount();
-    mocks.toolState.checkLobehubSkillStatus.mockClear();
+    mocks.toolState.checkNorthCXSkillStatus.mockClear();
     window.dispatchEvent(new Event('focus'));
     await vi.advanceTimersByTimeAsync(10_000);
-    expect(mocks.toolState.checkLobehubSkillStatus).not.toHaveBeenCalled();
+    expect(mocks.toolState.checkNorthCXSkillStatus).not.toHaveBeenCalled();
   });
 
   it('reports a blocked popup on web', async () => {
     mocks.marketAuth.isAuthenticated = true;
     vi.mocked(window.open).mockReturnValue(null);
-    const { result } = renderHook(() => useConnectorConnection([lobehubSpec]));
+    const { result } = renderHook(() => useConnectorConnection([northcxSpec]));
 
     await act(async () => {
       await expect(result.current.connect()).rejects.toBeInstanceOf(
@@ -193,10 +193,10 @@ describe('useConnectorConnection', () => {
 
   it('turns Market 401 from the authorize URL request into a silent auth interruption', async () => {
     mocks.marketAuth.isAuthenticated = true;
-    mocks.toolState.getLobehubSkillAuthorizeUrl.mockRejectedValue({
+    mocks.toolState.getNorthCXSkillAuthorizeUrl.mockRejectedValue({
       data: { code: 'UNAUTHORIZED', httpStatus: 401 },
     });
-    const { result } = renderHook(() => useConnectorConnection([lobehubSpec]));
+    const { result } = renderHook(() => useConnectorConnection([northcxSpec]));
 
     let error: unknown;
     await act(async () => {

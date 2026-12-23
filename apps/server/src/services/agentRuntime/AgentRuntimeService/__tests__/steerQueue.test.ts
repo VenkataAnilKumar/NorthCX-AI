@@ -437,7 +437,7 @@ describe('server-side steer queue in the step loop', () => {
           messages: toolMessages,
           status: 'running',
           toolCallRepeatGuard: {
-            apiCalls: { '["lobe-web-browsing","search"]': 7 },
+            apiCalls: { '["northcx-web-browsing","search"]': 7 },
             counts: {},
             overBudgetRounds: 1,
           },

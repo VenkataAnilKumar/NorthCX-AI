@@ -17,7 +17,7 @@ const initialStore = useGlobalStore.getState();
 let persistedStatus: string | null;
 
 beforeEach(() => {
-  persistedStatus = localStorage.getItem('LOBE_SYSTEM_STATUS');
+  persistedStatus = localStorage.getItem('NORTHCX_SYSTEM_STATUS');
   useGlobalStore.setState({
     isStatusInit: true,
     status: {
@@ -31,8 +31,8 @@ beforeEach(() => {
 
 afterEach(() => {
   useGlobalStore.setState(initialStore, true);
-  if (persistedStatus === null) localStorage.removeItem('LOBE_SYSTEM_STATUS');
-  else localStorage.setItem('LOBE_SYSTEM_STATUS', persistedStatus);
+  if (persistedStatus === null) localStorage.removeItem('NORTHCX_SYSTEM_STATUS');
+  else localStorage.setItem('NORTHCX_SYSTEM_STATUS', persistedStatus);
   vi.restoreAllMocks();
 });
 

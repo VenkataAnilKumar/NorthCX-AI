@@ -44,12 +44,12 @@ describe('useHomeDashboardFeature', () => {
   });
 
   it('is off inside a workspace even while the flag is on', async () => {
-    mocks.activeWorkspaceSlug = 'lobe-team';
+    mocks.activeWorkspaceSlug = 'northcx-team';
     expect(await homeDashboard()).toEqual({ enabled: false, ready: true });
   });
 
   it('keeps project dashboards on inside a workspace', async () => {
-    mocks.activeWorkspaceSlug = 'lobe-team';
+    mocks.activeWorkspaceSlug = 'northcx-team';
     const { useDashboardFeature } = await import('./useDashboardFeature');
     expect(renderHook(() => useDashboardFeature()).result.current.enabled).toBe(true);
   });

@@ -247,7 +247,7 @@ describe('ResponsesService function call outputs', () => {
           apiName: 'get_weather',
           arguments: '{"city":"Hangzhou"}',
           id: 'call_9',
-          identifier: 'lobe-client-fn',
+          identifier: 'northcx-client-fn',
         },
       ],
       status: 'waiting_for_async_tool',
@@ -321,7 +321,7 @@ describe('ResponsesService function call outputs', () => {
       input: 'Read the document',
       model: 'agt_1',
       tools: [
-        { type: 'lobe-agent-documents' },
+        { type: 'northcx-agent-documents' },
         { type: 'function', name: 'read_page', parameters: { type: 'object' } },
       ],
       tools_mode: 'exclusive',
@@ -330,7 +330,7 @@ describe('ResponsesService function call outputs', () => {
     expect(() => ResponseObjectSchema.parse(response)).not.toThrow();
     expect(execAgentMock).toHaveBeenCalledWith(
       expect.objectContaining({
-        exclusivePluginIds: ['lobe-agent-documents'],
+        exclusivePluginIds: ['northcx-agent-documents'],
         functionTools: [{ name: 'read_page', parameters: { type: 'object' } }],
       }),
     );

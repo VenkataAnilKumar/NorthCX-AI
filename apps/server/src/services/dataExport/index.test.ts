@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { asyncTasks, users } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { AsyncTaskStatus, AsyncTaskType } from '@northcx/types';
@@ -52,7 +52,7 @@ vi.mock('@/business/server/data-export/notifyDataExportResult', () => ({
   notifyDataExportResult: mocks.notify,
 }));
 
-const db: LobeChatDatabase = await getTestDB();
+const db: NorthCXDatabase = await getTestDB();
 const userId = 'data-export-service-user';
 
 /** Stand-in for a stored object: the text the export wrote, keyed by storage key. */

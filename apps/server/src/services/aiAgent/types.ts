@@ -8,9 +8,9 @@ import type {
   ExecAgentParams,
   ExternalOriginMetadata,
   HeteroBuiltinTools,
-  LobeAgentChatConfig,
-  LobeAgentConfig,
   MessageMetadata,
+  NorthCXAgentChatConfig,
+  NorthCXAgentConfig,
   RuntimeAdditionalContextFragment,
   RuntimeMentionedAgent,
   UserInterventionConfig,
@@ -133,7 +133,7 @@ export interface InternalExecAgentParams extends ExecAgentParams {
   /** Additional plugin IDs to inject (e.g., task tool during task execution) */
   additionalPluginIds?: string[];
   /** Trusted settings frozen by a durable dispatcher, never accepted from a client. */
-  agentConfigSnapshot?: LobeAgentConfig;
+  agentConfigSnapshot?: NorthCXAgentConfig;
   /**
    * The sending agent of an agent → agent turn, already resolved from its
    * `sourceOperationId` by the server. Set by a queued follow-up, whose sender
@@ -175,7 +175,7 @@ export interface InternalExecAgentParams extends ExecAgentParams {
    * the executing agent's own chatConfig, skipping nulled keys. Internal-only:
    * set by the callSubAgent thread-run path, never client-passable.
    */
-  chatConfigOverride?: Partial<LobeAgentChatConfig> | null;
+  chatConfigOverride?: Partial<NorthCXAgentChatConfig> | null;
   /**
    * The composer's view of this conversation's runs at send time. Diagnostic
    * only: persisted when this start supersedes a live run, never used to decide.
@@ -345,7 +345,7 @@ export interface InternalExecAgentParams extends ExecAgentParams {
   }[];
   /**
    * When present, this execAgent call resumes a previous op that paused on a
-   * `humanIntervention: 'always'` tool (e.g. lobe-agent `askUserQuestion`). The
+   * `humanIntervention: 'always'` tool (e.g. northcx-agent `askUserQuestion`). The
    * service writes the human-provided `content` as the target tool message's
    * result and resumes from `phase: 'tool_result'` — the tool is NOT
    * re-executed. `parentMessageId` must point at the pending `role='tool'`

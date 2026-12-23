@@ -7,7 +7,7 @@ import {
 } from '@northcx/builtin-tool-project';
 import { applyEnvironmentEdit } from '@northcx/builtin-tool-project/executionRuntime';
 import { RBAC_PERMISSIONS } from '@northcx/const/rbac';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 
 import { ProjectWorkingDirectoryModel } from '@/database/models/projectWorkingDirectory';
 import { RbacModel } from '@/database/models/rbac';
@@ -53,7 +53,7 @@ const isOnPersonalDevice = (topic: TopicRow) =>
  * through the repositories' own manage-permission checks.
  */
 export const createProjectToolService = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   { projectId, topicId, userId, workspaceId }: ProjectToolScope,
 ): ProjectToolService => {
   const directoryModel = new ProjectWorkingDirectoryModel(db, userId, workspaceId);

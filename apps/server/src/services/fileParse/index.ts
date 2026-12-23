@@ -16,12 +16,12 @@ import { createFileParseRunner } from './runner';
 
 export { FileParseError } from './errors';
 
-const log = debug('lobe-chat:service:file-parse');
+const log = debug('northcx:service:file-parse');
 
 /** A parse slower than this is worth a log line; faster ones stay at debug level. */
 const SLOW_PARSE_LOG_MS = 5000;
 
-const SHARED_RUNNER_KEY = Symbol.for('lobehub.fileParse.sharedRunner');
+const SHARED_RUNNER_KEY = Symbol.for('northcx.fileParse.sharedRunner');
 
 /**
  * One runner per OS process, kept on `globalThis`: Next bundles each route separately and dev HMR

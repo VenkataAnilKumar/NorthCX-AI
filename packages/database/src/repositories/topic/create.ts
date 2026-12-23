@@ -4,13 +4,13 @@ import pMap from 'p-map';
 
 import { type CreateTopicParams, type ModelTimingContext, TopicModel } from '../../models/topic';
 import { messages, type TopicItem } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { messageOwnership, type TopicRepositoryScope } from './scope';
 
 /** Bounds the per-topic message re-parenting fan-out inside one transaction. */
 const BATCH_CREATE_MESSAGE_UPDATE_CONCURRENCY = 5;
 
-const topicModelFor = (scope: TopicRepositoryScope, db: LobeChatDatabase = scope.db) =>
+const topicModelFor = (scope: TopicRepositoryScope, db: NorthCXDatabase = scope.db) =>
   new TopicModel(db, scope.userId, scope.workspaceId);
 
 /**
@@ -21,7 +21,7 @@ const topicModelFor = (scope: TopicRepositoryScope, db: LobeChatDatabase = scope
  * decided here, not by the caller.
  */
 const adoptUntopicedMessages = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: TopicRepositoryScope,
   topicId: string,
   messageIds: string[],
@@ -55,7 +55,7 @@ export const createTopic = async (
     'db.topic.create.transaction',
     () =>
       scope.db.transaction(async (tx) => {
-        const trx = tx as unknown as LobeChatDatabase;
+        const trx = tx as unknown as NorthCXDatabase;
         const topic = await topicModelFor(scope, trx).create(params, id, timing);
 
         await runTimedStage(
@@ -85,7 +85,7 @@ export const batchCreateTopics = async (
   topicParams: (CreateTopicParams & { id?: string })[],
 ) =>
   scope.db.transaction(async (tx) => {
-    const trx = tx as unknown as LobeChatDatabase;
+    const trx = tx as unknown as NorthCXDatabase;
     const createdTopics = await topicModelFor(scope, trx).batchInsert(
       topicParams.map(({ messages: _messages, ...params }) => params),
     );

@@ -2,7 +2,7 @@ import { RedisKeys } from '@/server/modules/Redis';
 
 import { getRedisServiceClient } from './client';
 
-const getClient = () => getRedisServiceClient('lobechat');
+const getClient = () => getRedisServiceClient('northcx');
 
 /** Long enough that reopening an old conversation still finds its record. */
 const TTL_SECONDS = 30 * 24 * 60 * 60;
@@ -11,7 +11,7 @@ const FIELDS = ['activeAt', 'aliveAt', 'keepAliveUntil', 'recycledAt'] as const;
 type Field = (typeof FIELDS)[number];
 
 /**
- * What LobeHub has seen of one conversation's temporary sandbox. The execution
+ * What NorthCX has seen of one conversation's temporary sandbox. The execution
  * plane offers no way to ask whether a session is still alive without starting
  * a new one, so this is the only record that can answer "was it recycled?"
  * without spending a sandbox on the question.
@@ -31,7 +31,7 @@ export interface EphemeralSandboxActivity {
 }
 
 const keyOf = (userId: string, topicId: string) =>
-  RedisKeys.lobechat.ephemeralSandbox(userId, topicId);
+  RedisKeys.northcx.ephemeralSandbox(userId, topicId);
 
 const stamp = async (userId: string, topicId: string, values: Partial<Record<Field, number>>) => {
   const redis = await getClient();

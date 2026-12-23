@@ -29,14 +29,16 @@ const CreateFolderRender = memo<
           <Text className={cardStyles.status} type={'secondary'}>
             {t(
               pluginState.created
-                ? 'builtins.lobe-agent-documents.createFolder.created'
-                : 'builtins.lobe-agent-documents.createFolder.reused',
+                ? 'builtins.northcx-agent-documents.createFolder.created'
+                : 'builtins.northcx-agent-documents.createFolder.reused',
             )}
           </Text>
         )}
       </Flexbox>
       <Flexbox horizontal align={'center'} gap={8}>
-        <Text className={cardStyles.label}>{t('builtins.lobe-agent-documents.ref.location')}</Text>
+        <Text className={cardStyles.label}>
+          {t('builtins.northcx-agent-documents.ref.location')}
+        </Text>
         <DocumentRef lookup={lookup} refId={args?.parentId} />
       </Flexbox>
     </Flexbox>

@@ -1,8 +1,8 @@
 import type { Plugin, ViteDevServer } from 'vite';
 
-const EVENT = 'lobe:dev-loading-progress';
+const EVENT = 'northcx:dev-loading-progress';
 const BROADCAST_INTERVAL_MS = 80;
-const ESTIMATE_STORAGE_KEY = 'lobe-dev-loading-progress:total';
+const ESTIMATE_STORAGE_KEY = 'northcx-dev-loading-progress:total';
 
 const resolveHmrUrl = (server: ViteDevServer) => {
   const { hmr, host, port } = server.config.server;

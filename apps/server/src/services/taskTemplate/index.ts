@@ -3,14 +3,14 @@ import { createHash } from 'node:crypto';
 import type { TaskTemplate, TaskTemplateConnector } from '@northcx/const';
 import {
   getComposioAppByIdentifier,
-  getLobehubConnectorProviderById,
+  getNorthCXConnectorProviderById,
   INTEREST_AREA_KEYS,
   TASK_TEMPLATE_CATEGORIES,
   TASK_TEMPLATE_ICONS,
   TASK_TEMPLATE_RECOMMEND_COUNT,
   TASK_TEMPLATE_RECOMMEND_MAX_COUNT,
 } from '@northcx/const';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { z } from 'zod';
 
 import { UserModel } from '@/database/models/user';
@@ -68,12 +68,12 @@ const taskTemplateConnectorSchema: z.ZodType<TaskTemplateConnector> = z
   .object({
     identifier: z.string(),
     required: z.boolean(),
-    source: z.enum(['composio', 'lobehub']),
+    source: z.enum(['composio', 'northcx']),
   })
   .refine(
     (connector) =>
-      connector.source === 'lobehub'
-        ? !!getLobehubConnectorProviderById(connector.identifier)
+      connector.source === 'northcx'
+        ? !!getNorthCXConnectorProviderById(connector.identifier)
         : !!getComposioAppByIdentifier(connector.identifier),
     { message: 'Unknown task template connector' },
   );
@@ -116,7 +116,7 @@ export class TaskTemplateService {
 
   constructor(
     private userId: string,
-    private db?: LobeChatDatabase,
+    private db?: NorthCXDatabase,
   ) {}
 
   private async getMarketService(): Promise<MarketService> {

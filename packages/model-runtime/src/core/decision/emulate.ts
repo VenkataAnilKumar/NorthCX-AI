@@ -118,7 +118,7 @@ const parseOutput = (raw: unknown) => {
  * Answers decision questions with a chat model through one strict `generateObject` call.
  * Output that fails validation is retried once with the error fed back; refusals are valid
  * answers. Choice and score answers carry no `probabilities` (a chat model has no calibrated
- * distribution); the evidence goes to `providerMetadata.lobehub.evidence`.
+ * distribution); the evidence goes to `providerMetadata.northcx.evidence`.
  */
 export const emulateDecision = async (
   payload: DecisionPayload,
@@ -215,7 +215,7 @@ export const emulateDecision = async (
         ),
         model: payload.model,
         providerMetadata: {
-          lobehub: {
+          northcx: {
             decisionMode: 'emulated',
             evidence: Object.fromEntries(questions.map((q) => [q.name, output[q.key].evidence])),
           },

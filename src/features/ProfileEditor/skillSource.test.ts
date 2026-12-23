@@ -11,7 +11,7 @@ describe('resolveUserSkillSource', () => {
         identifier: 'user.gh1',
         manifest,
         source: 'user',
-        upstream: { owner: 'lobehub', path: 'skills/guest-post', ref: 'main', repo: 'skills' },
+        upstream: { owner: 'northcx', path: 'skills/guest-post', ref: 'main', repo: 'skills' },
       }),
     ).toBe('github');
   });
@@ -22,7 +22,7 @@ describe('resolveUserSkillSource', () => {
         identifier: 'user.gh2',
         manifest: {
           ...manifest,
-          sourceUrl: 'https://github.com/lobehub/skills/tree/main/guest-post',
+          sourceUrl: 'https://github.com/northcx/skills/tree/main/guest-post',
         },
         source: 'user',
       }),
@@ -51,14 +51,14 @@ describe('resolveUserSkillSource', () => {
 describe('buildSkillSourceMap', () => {
   it('maps builtin, community, github, and custom skills to their source keys', () => {
     const map = buildSkillSourceMap({
-      builtinSkills: [{ identifier: 'lobe-agent-browser' }],
+      builtinSkills: [{ identifier: 'northcx-agent-browser' }],
       marketSkills: [{ identifier: 'market.excalidraw' }],
       userSkills: [
         {
           identifier: 'user.githubSkill',
           manifest,
           source: 'user',
-          upstream: { owner: 'lobehub', path: '', ref: 'HEAD', repo: 'guest-post' },
+          upstream: { owner: 'northcx', path: '', ref: 'HEAD', repo: 'guest-post' },
         },
         {
           identifier: 'user.zipSkill',
@@ -69,7 +69,7 @@ describe('buildSkillSourceMap', () => {
     });
 
     expect(Object.fromEntries(map)).toEqual({
-      'lobe-agent-browser': 'builtin',
+      'northcx-agent-browser': 'builtin',
       'market.excalidraw': 'community',
       'user.githubSkill': 'github',
       'user.zipSkill': 'custom',

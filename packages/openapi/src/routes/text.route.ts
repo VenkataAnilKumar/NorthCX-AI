@@ -36,13 +36,13 @@ TextRoutes.post(
     requestExample: example(TextGenerationRequestSchema, {
       model: 'deepseek-flash',
       prompt: 'Name three uses for a pegboard in a home workshop.',
-      provider: 'lobehub',
+      provider: 'northcx',
       system: 'Answer in one short sentence.',
     }),
     responseExample: {
       finishReason: 'stop',
       model: 'deepseek-flash',
-      provider: 'lobehub',
+      provider: 'northcx',
       reasoning: null,
       text: 'Hanging hand tools, organising cables and storing small parts bins.',
       usage: {

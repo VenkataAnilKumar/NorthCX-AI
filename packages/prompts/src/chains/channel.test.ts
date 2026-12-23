@@ -431,12 +431,12 @@ describe('Channel request prompt', () => {
             fileType: 'application/pdf',
             name: 'brief\n"draft".pdf',
             size: 1_300_000,
-            url: 'https://app.lobehub.com/f/file_a',
+            url: 'https://app.example.com/f/file_a',
           },
-          { name: 'notes.txt', url: 'https://app.lobehub.com/f/file_b' },
+          { name: 'notes.txt', url: 'https://app.example.com/f/file_b' },
         ],
         // A message the prompt does not show as context renders no link.
-        current: [{ name: 'stray.txt', url: 'https://app.lobehub.com/f/stray' }],
+        current: [{ name: 'stray.txt', url: 'https://app.example.com/f/stray' }],
       },
       boundary: 'b0',
       context: [message('files', 'See attached', caller, { fileIds: ['f1', 'f2', 'f3'] })],
@@ -446,8 +446,8 @@ describe('Channel request prompt', () => {
       [
         '<channel_message from="Mia" type="user" id="files" attachments="3" boundary="b0">',
         'See attached',
-        '<channel_attachment name="brief &quot;draft&quot;.pdf" type="application/pdf" size="1.2 MB" url="https://app.lobehub.com/f/file_a" boundary="b0" />',
-        '<channel_attachment name="notes.txt" url="https://app.lobehub.com/f/file_b" boundary="b0" />',
+        '<channel_attachment name="brief &quot;draft&quot;.pdf" type="application/pdf" size="1.2 MB" url="https://app.example.com/f/file_a" boundary="b0" />',
+        '<channel_attachment name="notes.txt" url="https://app.example.com/f/file_b" boundary="b0" />',
         '</channel_message boundary="b0">',
       ].join('\n'),
     );
@@ -603,7 +603,7 @@ describe('channel instructions per runtime', () => {
       'lh vault request',
     ])
       expect(CHANNEL_CLI_INSTRUCTIONS).toContain(command);
-    expect(CHANNEL_CLI_INSTRUCTIONS).toContain('LOBEHUB_CLI');
+    expect(CHANNEL_CLI_INSTRUCTIONS).toContain('NORTHCX_CLI');
     expect(CHANNEL_CLI_INSTRUCTIONS).not.toContain('postMessage');
   });
 
@@ -619,7 +619,7 @@ describe('channel instructions per runtime', () => {
 
   it('leaves the CLI and builtin tool lists out of a native run, whose tools describe themselves', () => {
     expect(CHANNEL_INSTRUCTIONS).not.toContain('lh channel');
-    expect(CHANNEL_INSTRUCTIONS).not.toContain('lobe-channel.');
+    expect(CHANNEL_INSTRUCTIONS).not.toContain('northcx-channel.');
     expect(CHANNEL_INSTRUCTIONS).toContain('postMessage with that userId');
   });
 

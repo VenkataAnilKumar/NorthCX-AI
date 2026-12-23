@@ -16,7 +16,7 @@ const styles = stylex.create({
     minHeight: '40px',
     paddingBlockStart: '2px',
     paddingBlockEnd: '4px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderBlockStartWidth: '1px',
     borderBlockStartStyle: 'solid',
     borderBlockStartColor: cssVar.colorBorderSecondary,

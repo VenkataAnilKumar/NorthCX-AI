@@ -4,10 +4,10 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { users, workspaceMembers, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { WorkspaceMemberModel } from '../workspaceMember';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const ownerId = 'wm-coverage-owner';
 const memberId = 'wm-coverage-member';
@@ -38,7 +38,7 @@ describe('WorkspaceMemberModel coverage', () => {
     const model = new WorkspaceMemberModel(serverDB, ownerId);
 
     const locked = await serverDB.transaction(async (tx) => {
-      const txModel = new WorkspaceMemberModel(tx as unknown as LobeChatDatabase, ownerId);
+      const txModel = new WorkspaceMemberModel(tx as unknown as NorthCXDatabase, ownerId);
       return {
         active: await txModel.getMemberForUpdate(workspaceId, memberId),
         removed: await txModel.getMemberForUpdate(workspaceId, leftId),

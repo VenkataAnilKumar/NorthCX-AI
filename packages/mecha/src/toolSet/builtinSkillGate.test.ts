@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { getLegacyDisabledBuiltinSkillIds } from './builtinSkillGate';
 
 describe('agent-scoped builtin skill choices', () => {
-  const id = 'lobe-artifacts';
+  const id = 'northcx-artifacts';
   const oldUninstalls = [id, 'some-tool'];
 
   it('keeps previous installs and implicit defaults off until this agent chooses again', () => {

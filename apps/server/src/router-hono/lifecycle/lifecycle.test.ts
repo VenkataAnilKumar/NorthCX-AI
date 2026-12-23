@@ -150,7 +150,7 @@ describe('Kubernetes lifecycle probes', () => {
     const { lifecycle, probe } = await start();
     lifecycle.markStarted();
     const gauge = async () =>
-      /^lobehub_http_requests_in_flight (\S+)$/m.exec((await probe('/metrics')).body)?.[1];
+      /^northcx_http_requests_in_flight (\S+)$/m.exec((await probe('/metrics')).body)?.[1];
 
     expect(await gauge()).toBe('0');
     const stream = await get(app.port, '/stream');

@@ -1,7 +1,7 @@
 import type { ApiErrorCode } from './generated/types.gen';
 
 /** One failing field of a `validation_error`, or route-specific detail. */
-export type LobeHubErrorDetails = unknown;
+export type NorthCXErrorDetails = unknown;
 
 const REQUEST_ID_HEADER = 'X-Request-Id';
 
@@ -18,11 +18,11 @@ const isRecord = (value: unknown): value is ErrorBody =>
  * working. The OpenResponses route (`POST /responses`) answers
  * `{ error: { type, message, code } }`; its `type` / `code` land in `code`.
  */
-export class LobeHubAPIError extends Error {
+export class NorthCXAPIError extends Error {
   /** Stable machine-readable code (see `ApiErrorCode`); branch on this, not on `message`. */
   readonly code: ApiErrorCode | (string & {});
   /** Validation failures list `{ path, message }` per field. */
-  readonly details?: LobeHubErrorDetails;
+  readonly details?: NorthCXErrorDetails;
   /** Response headers, e.g. `Retry-After` on a 429. */
   readonly headers?: Headers;
   /** The parsed (or raw text) response body. */
@@ -46,7 +46,7 @@ export class LobeHubAPIError extends Error {
       `Request failed with status ${status}`;
 
     super(message);
-    this.name = 'LobeHubAPIError';
+    this.name = 'NorthCXAPIError';
     this.status = status;
     this.body = body;
     this.headers = headers;
@@ -66,31 +66,31 @@ export class LobeHubAPIError extends Error {
 }
 
 /** The request never got an HTTP answer: DNS, TLS, connection reset, … */
-export class LobeHubConnectionError extends Error {
+export class NorthCXConnectionError extends Error {
   constructor(message = 'Connection error', options?: { cause?: unknown }) {
     super(message, options);
-    this.name = 'LobeHubConnectionError';
+    this.name = 'NorthCXConnectionError';
   }
 }
 
 /** No response headers arrived within `timeout` milliseconds. */
-export class LobeHubTimeoutError extends LobeHubConnectionError {
+export class NorthCXTimeoutError extends NorthCXConnectionError {
   readonly timeout: number;
 
   constructor(timeout: number) {
     super(`Request timed out after ${timeout}ms`);
-    this.name = 'LobeHubTimeoutError';
+    this.name = 'NorthCXTimeoutError';
     this.timeout = timeout;
   }
 }
 
 /**
  * Turn an error body the generated client rejected with into a
- * `LobeHubAPIError`. Transport failures are already `LobeHubConnectionError`s
+ * `NorthCXAPIError`. Transport failures are already `NorthCXConnectionError`s
  * (see `transport.ts`), and anything else — a caller abort, a request that
  * could not be built — passes through untouched.
  */
-export const toLobeHubError = (error: unknown, response?: Response): unknown =>
+export const toNorthCXError = (error: unknown, response?: Response): unknown =>
   response && !response.ok && !(error instanceof Error)
-    ? new LobeHubAPIError(response.status, error, response.headers)
+    ? new NorthCXAPIError(response.status, error, response.headers)
     : error;

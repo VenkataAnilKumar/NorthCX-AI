@@ -13,7 +13,7 @@ import { GoalGraphModel } from '@/database/models/goalGraph';
 import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
 import { GoalRepository } from '@/database/repositories/goal';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { TaskService } from '../task';
 import { TaskRunnerService } from '../taskRunner';
@@ -29,7 +29,7 @@ export class GoalReportService {
   private readonly taskTopicModel: TaskTopicModel;
 
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {

@@ -25,7 +25,7 @@ const uploadArchive = async (file: File) => {
     });
     return record.id;
   } catch (error) {
-    // lobe-design-ignore DETAIL-DANGER-NO-CONFIRM: internal S3 orphan cleanup when DB metadata creation fails, not a user action
+    // northcx-design-ignore DETAIL-DANGER-NO-CONFIRM: internal S3 orphan cleanup when DB metadata creation fails, not a user action
     await uploadService.releaseUpload(data.path);
     throw error;
   }

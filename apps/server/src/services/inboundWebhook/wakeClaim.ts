@@ -8,7 +8,7 @@ import type { InboundWebhookView } from '@/database/models/inboundWebhook';
 import { InboundWebhookModel } from '@/database/models/inboundWebhook';
 import { SignalDecisionModel } from '@/database/models/signalDecision';
 import { inboundWebhooks, signals } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { getInboundWebhookKind } from './kinds';
 
@@ -41,7 +41,7 @@ export interface ClaimWebhookSignalsOptions {
 
 /** Commit a durable claim before doing any network I/O. Expired claims are recoverable by sweep. */
 export async function claimWebhookSignals(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   row: InboundWebhookView,
   options: ClaimWebhookSignalsOptions = {},
 ): Promise<WebhookSignalClaim | undefined> {
@@ -90,7 +90,7 @@ export async function claimWebhookSignals(
     // Consume the gap flag under the row lock taken above. New gaps after commit set it again;
     // settlement never clears a newer receipt's flag. The claim retains it across crashes.
     const model = new InboundWebhookModel(
-      tx as unknown as LobeChatDatabase,
+      tx as unknown as NorthCXDatabase,
       row.userId,
       row.workspaceId ?? undefined,
     );
@@ -125,7 +125,7 @@ export async function claimWebhookSignals(
 
 /** Token fencing prevents a dead worker from renewing or settling a later worker's batch. */
 export async function renewWebhookSignalClaim(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   claim: WebhookSignalClaim,
 ): Promise<boolean> {
   const rows = await db
@@ -154,7 +154,7 @@ export async function renewWebhookSignalClaim(
 
 /** Short, database-only settlement; an obsolete worker cannot change a reclaimed signal. */
 export async function settleWebhookSignals(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   claim: WebhookSignalClaim,
   batch: SignalItem[],
   status: SignalItem['status'],
@@ -191,7 +191,7 @@ export async function settleWebhookSignals(
       .returning({ id: signals.id });
     const changed = new Set(rows.map((signal) => signal.id));
     const model = new SignalDecisionModel(
-      tx as unknown as LobeChatDatabase,
+      tx as unknown as NorthCXDatabase,
       claim.row.userId,
       claim.row.workspaceId ?? undefined,
     );
@@ -218,7 +218,7 @@ export async function settleWebhookSignals(
 
 /** Release only our own remaining signals; preserve a consumed gap when no agent handled it. */
 export async function releaseWebhookSignalClaim(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   claim: WebhookSignalClaim,
   restoreGap: boolean,
 ) {

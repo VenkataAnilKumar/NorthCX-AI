@@ -1,9 +1,9 @@
 import debug from 'debug';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AgentDocumentsService } from '@/server/services/agentDocuments';
 
-const log = debug('lobe-server:agent-signal:reference-knowledge');
+const log = debug('northcx-server:agent-signal:reference-knowledge');
 
 /**
  * The agent document that holds business reference data learned from conversations: prices,
@@ -78,7 +78,7 @@ export const mergeReferenceKnowledge = (
  */
 export class ReferenceKnowledgeService {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}

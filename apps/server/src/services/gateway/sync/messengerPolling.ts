@@ -23,7 +23,7 @@ import { GATEWAY_SYNC_CONCURRENCY, GATEWAY_SYNC_STALE_DISCONNECT_LIMIT } from '.
 import { hostRefusesPlatform } from './state';
 import type { ActualConnectionsSnapshot } from './types';
 
-const log = debug('lobe-server:service:gateway');
+const log = debug('northcx-server:service:gateway');
 
 /**
  * Reconcile per-user polling messenger connections (WeChat today) onto the

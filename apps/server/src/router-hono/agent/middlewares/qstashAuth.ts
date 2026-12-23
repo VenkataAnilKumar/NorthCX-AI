@@ -5,7 +5,7 @@ import type { MiddlewareHandler } from 'hono';
 
 import { verifyQStashSignature } from '@/libs/qstash';
 
-const log = debug('lobe-server:agent:qstash-auth');
+const log = debug('northcx-server:agent:qstash-auth');
 
 /**
  * Hono middleware that requires a valid QStash signature on the request.

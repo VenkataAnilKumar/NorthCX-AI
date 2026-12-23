@@ -5,7 +5,7 @@ import { isSafeMarketPathParam, marketPathParam } from './pathParam';
 describe('isSafeMarketPathParam', () => {
   it.each([
     'github.acme.skill-a',
-    'lobehub/web-search',
+    'northcx/web-search',
     '@modelcontextprotocol/server-github',
     'deepseek-ai/DeepSeek-V3.1',
     'qwen3:8b',
@@ -43,7 +43,7 @@ describe('isSafeMarketPathParam', () => {
 
 describe('marketPathParam', () => {
   it('trims before validating', () => {
-    expect(marketPathParam.parse('  lobehub/web-search ')).toBe('lobehub/web-search');
+    expect(marketPathParam.parse('  northcx/web-search ')).toBe('northcx/web-search');
   });
 
   it('fails parsing for a traversal probe', () => {

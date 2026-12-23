@@ -57,7 +57,7 @@ const styles = stylex.create({
   },
   header: {
     paddingBlock: '8px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
   },
   headerIcon: {
     flexShrink: 0,
@@ -71,7 +71,7 @@ const styles = stylex.create({
   singleHeader: {
     position: 'relative',
     paddingBlock: '8px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
   },
   singleHeaderClickable: {
     cursor: 'pointer',
@@ -80,7 +80,7 @@ const styles = stylex.create({
   },
   singleTitle: {
     minWidth: '0',
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     fontWeight: 500,
   },
   /**
@@ -98,7 +98,7 @@ const styles = stylex.create({
     alignItems: 'center',
     justifyContent: 'flex-end',
     paddingInlineStart: '56px',
-    paddingInlineEnd: densityTokens['--lobe-density-content-gap'],
+    paddingInlineEnd: densityTokens['--northcx-density-content-gap'],
     pointerEvents: {
       'default': 'none',
       [stylex.when.ancestor(':hover')]: 'auto',
@@ -134,7 +134,7 @@ const styles = stylex.create({
   },
   title: {
     minWidth: '0',
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     fontWeight: 500,
   },
   stats: {
@@ -148,7 +148,7 @@ const styles = stylex.create({
   showMore: {
     cursor: 'pointer',
     paddingBlock: '7px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     fontSize: '13px',
     color: cssVar.colorTextSecondary,
     backgroundColor: { 'default': null, ':hover': cssVar.colorFillQuaternary },
@@ -157,7 +157,7 @@ const styles = stylex.create({
   row: {
     position: 'relative',
     paddingBlock: '6px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
   },
   rowMain: {
     minHeight: '24px',

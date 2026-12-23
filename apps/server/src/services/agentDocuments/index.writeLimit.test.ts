@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { checkDocumentCharLimit } from '@/business/server/document/writeLimit';
 import { AgentDocumentModel } from '@/database/models/agentDocuments';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { DocumentService } from '../document';
 import { AgentDocumentsService } from './index';
@@ -63,7 +63,7 @@ describe('AgentDocumentsService per-document character limit', () => {
     upsert: vi.fn(),
   };
   const documentService = { trySaveCurrentDocumentHistory: vi.fn() };
-  const service = () => new AgentDocumentsService({} as LobeChatDatabase, 'user-1');
+  const service = () => new AgentDocumentsService({} as NorthCXDatabase, 'user-1');
 
   beforeEach(() => {
     vi.clearAllMocks();

@@ -4,14 +4,14 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { userPersonaDocuments, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { UserPersonaModel } from '../persona';
 
 const userId = 'persona-guards-user';
 const otherUserId = 'persona-guards-other-user';
 const missingUserId = 'persona-guards-missing-user';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const cleanup = () =>
   serverDB.delete(users).where(inArray(users.id, [userId, otherUserId, missingUserId]));

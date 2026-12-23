@@ -10,7 +10,7 @@ const owner = 'topic-creator-owner';
 const model = new TopicModel(db, owner);
 const creator = {
   avatar: 'https://example.com/bot.png',
-  fullName: 'LobehubBot',
+  fullName: 'NorthCXBot',
   id: '123',
   platform: 'discord',
 };

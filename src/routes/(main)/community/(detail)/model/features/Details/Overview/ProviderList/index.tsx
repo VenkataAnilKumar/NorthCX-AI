@@ -7,8 +7,8 @@ import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
 
 import InlineTable from '@/components/InlineTable';
-import { ProviderIcon } from '@/components/LobeIcons';
 import { ModelInfoTags } from '@/components/ModelSelect';
+import { ProviderIcon } from '@/components/NorthCXIcons';
 import { ICON_SIZE } from '@/const/iconSize';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
 import { formatPriceByCurrency, formatTokenNumber } from '@/utils/format';
@@ -132,10 +132,10 @@ const ProviderList = memo(() => {
               align: 'right',
               key: 'action',
               render: (_, record) => {
-                const isLobeHub = record.id === 'lobehub';
+                const isNorthCX = record.id === 'northcx';
                 return (
                   <Flexbox horizontal align="center" gap={4} justify={'flex-end'}>
-                    {isLobeHub && (
+                    {isNorthCX && (
                       <Tooltip title={t('models.providerInfo.officialTooltip')}>
                         <ActionIcon
                           color={cssVar.colorSuccess}
@@ -145,7 +145,7 @@ const ProviderList = memo(() => {
                         />
                       </Tooltip>
                     )}
-                    {!isLobeHub && (
+                    {!isNorthCX && (
                       <Tooltip title={t('models.providerInfo.apiTooltip')}>
                         <ActionIcon
                           icon={<Icon icon={KeyIcon} />}

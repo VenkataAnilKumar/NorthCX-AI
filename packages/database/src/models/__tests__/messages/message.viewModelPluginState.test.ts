@@ -7,11 +7,11 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { messageGroups, messagePlugins, messages, topics, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { MessageModel } from '../../message';
 import { VIEW_MODEL_REDUCED_TOOLS } from '../../message/viewModelPluginState';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'view-model-plugin-state-user';
 const topicId = 'vmps-topic';
@@ -34,7 +34,7 @@ const toolRows: ToolRow[] = [
     apiName: 'runCommand',
     content: big('run body'),
     id: 'run',
-    identifier: 'lobe-local-system',
+    identifier: 'northcx-local-system',
     state: { exitCode: 0, output: big('out'), stdout: big('stdout'), success: true },
   },
   {
@@ -49,7 +49,7 @@ const toolRows: ToolRow[] = [
     apiName: 'runCommand',
     content: '',
     id: 'run-empty-body',
-    identifier: 'lobe-local-system',
+    identifier: 'northcx-local-system',
     state: { exitCode: 0, stdout: big('stdout only') },
   },
   // Still running: never projected, so never reduced.
@@ -57,21 +57,21 @@ const toolRows: ToolRow[] = [
     apiName: 'runCommand',
     content: LOADING_FLAT,
     id: 'run-loading',
-    identifier: 'lobe-local-system',
+    identifier: 'northcx-local-system',
     state: { stdout: big('partial') },
   },
   {
     apiName: 'readDocument',
     content: big('doc body'),
     id: 'doc',
-    identifier: 'lobe-agent-documents',
+    identifier: 'northcx-agent-documents',
     state: { content: big('doc'), id: 'docs_1', title: 'Spec', xml: big('<doc>') },
   },
   {
     apiName: 'readFile',
     content: big('file body'),
     id: 'file',
-    identifier: 'lobe-local-system',
+    identifier: 'northcx-local-system',
     state: {
       charCount: 5000,
       content: big('file'),
@@ -84,21 +84,21 @@ const toolRows: ToolRow[] = [
     apiName: 'readFile',
     content: big('file body'),
     id: 'file-no-count',
-    identifier: 'lobe-local-system',
+    identifier: 'northcx-local-system',
     state: { content: astralPage, path: '/b.ts' },
   },
   {
     apiName: 'grepContent',
     content: big('grep body'),
     id: 'grep',
-    identifier: 'lobe-cloud-sandbox',
+    identifier: 'northcx-cloud-sandbox',
     state: { matches: Array.from({ length: 50 }, (_, i) => `src/file-${i}.ts`), totalMatches: 50 },
   },
   {
     apiName: 'crawlMultiPages',
     content: big('crawl body'),
     id: 'crawl',
-    identifier: 'lobe-web-browsing',
+    identifier: 'northcx-web-browsing',
     state: {
       results: [
         { crawler: 'naive', data: { content: big('page'), length: 5000, title: 'A' } },
@@ -116,14 +116,14 @@ const toolRows: ToolRow[] = [
     apiName: 'search',
     content: big('search body'),
     id: 'search',
-    identifier: 'lobe-web-browsing',
+    identifier: 'northcx-web-browsing',
     state: { results: [{ title: 'r', url: 'https://example.com' }] },
   },
   {
     apiName: 'runCommand',
     content: big('array state'),
     id: 'run-array-state',
-    identifier: 'lobe-local-system',
+    identifier: 'northcx-local-system',
     state: ['not', 'an', 'object'],
   },
   // One row for EVERY tool the SQL reduces, carrying every key any reduction

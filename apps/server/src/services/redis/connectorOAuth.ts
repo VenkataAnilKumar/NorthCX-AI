@@ -10,7 +10,7 @@ const COMPLETION_TTL_SECONDS = 600;
 export interface ConnectorOAuthCompletion {
   connectorId: string;
   linkId: string;
-  lobeUserId: string;
+  northcxUserId: string;
   outcome: 'created' | 'reauthorized' | 'matchedExisting';
   workspaceId?: string;
 }

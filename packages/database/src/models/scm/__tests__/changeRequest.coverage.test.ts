@@ -15,9 +15,9 @@ const snapshot = {
   headSha: sha1,
   number: 7,
   provider: 'github' as const,
-  repoFullName: 'lobehub-cov/change-request',
+  repoFullName: 'northcx-cov/change-request',
   state: 'open' as const,
-  url: 'https://github.com/lobehub-cov/change-request/pull/7',
+  url: 'https://github.com/northcx-cov/change-request/pull/7',
   userId,
 };
 
@@ -34,23 +34,23 @@ describe('ScmChangeRequestModel coverage', () => {
   it('finds a row by a pasted repository name whatever its casing', async () => {
     const row = await ScmChangeRequestModel.upsert(serverDB, {
       ...snapshot,
-      repoFullName: 'LobeHub-Cov/Change-Request',
+      repoFullName: 'NorthCX-Cov/Change-Request',
     });
 
     const found = await ScmChangeRequestModel.findByIdentityIgnoringCase(
       serverDB,
       'github',
-      'lobehub-cov/CHANGE-REQUEST',
+      'northcx-cov/CHANGE-REQUEST',
       7,
     );
     expect(found?.id).toBe(row.id);
-    expect(found?.repoFullName).toBe('LobeHub-Cov/Change-Request');
+    expect(found?.repoFullName).toBe('NorthCX-Cov/Change-Request');
 
     expect(
       await ScmChangeRequestModel.findByIdentityIgnoringCase(
         serverDB,
         'github',
-        'lobehub-cov/change-request',
+        'northcx-cov/change-request',
         8,
       ),
     ).toBeNull();

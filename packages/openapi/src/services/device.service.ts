@@ -4,7 +4,7 @@ import { z } from 'zod';
 
 import { DeviceModel } from '@/database/models/device';
 import { DeviceExecGrantModel } from '@/database/models/deviceExecGrant';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { deviceRouter } from '@/server/routers/lambda/device';
 import { deviceMetricRouter } from '@/server/routers/lambda/deviceMetric';
 import {
@@ -158,7 +158,7 @@ export class DeviceRestService extends BaseService {
   private readonly deviceModel: DeviceModel;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string | null,
     workspaceId: string | undefined,
     private readonly actor: Omit<DeviceAuditActor, 'userId' | 'workspaceId'> & {

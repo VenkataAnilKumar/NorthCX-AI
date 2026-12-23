@@ -1,6 +1,6 @@
 import { Avatar, Flexbox, Tag, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
-import { getComposioAppByIdentifier, getLobehubSkillProviderById } from '@northcx/const';
+import { getComposioAppByIdentifier, getNorthCXSkillProviderById } from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
 import type { ReactNode } from 'react';
 import { memo } from 'react';
@@ -8,10 +8,10 @@ import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { ConnectorSourceType, ConnectorStatus } from '@/database/schemas';
-import { useLobehubSkillScope } from '@/features/Settings/skill/features/useLobehubSkillScope';
+import { useNorthCXSkillScope } from '@/features/Settings/skill/features/useNorthCXSkillScope';
 import { useToolStore } from '@/store/tool';
 import type { ConnectorWithTools } from '@/store/tool/slices/connector/types';
-import { lobehubSkillStoreSelectors } from '@/store/tool/slices/lobehubSkillStore/selectors';
+import { northcxSkillStoreSelectors } from '@/store/tool/slices/northcxSkillStore/selectors';
 import { densityTokens } from '@/styles/density.stylex';
 
 import { isCliConnectorRow } from '../FeishuCliConnect/flow';
@@ -21,7 +21,7 @@ const styles = stylex.create({
   label: {
     color: cssVar.colorTextTertiary,
     flexShrink: 0,
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     width: 160,
   },
   list: {
@@ -41,11 +41,11 @@ export const getConnectorKind = (
   if (connector.agentId) return 'agent';
   if (connector.sourceType === ConnectorSourceType.builtin) return 'builtin';
   if (connector.sourceType === ConnectorSourceType.custom) return 'custom';
-  // Marketplace rows also back plain community plugins; only Composio / LobeHub
+  // Marketplace rows also back plain community plugins; only Composio / NorthCX
   // providers authorize through OAuth.
   const isOAuth =
     !!getComposioAppByIdentifier(connector.identifier) ||
-    !!getLobehubSkillProviderById(connector.identifier);
+    !!getNorthCXSkillProviderById(connector.identifier);
   return isOAuth ? 'oauth' : 'community';
 };
 
@@ -59,7 +59,7 @@ const Row = ({ children, label }: { children: ReactNode; label: string }) => (
 );
 
 /**
- * Who authorized the connector, as the overview names it. A LobeHub Skill
+ * Who authorized the connector, as the overview names it. A NorthCX Skill
  * connection is held on Market, not by the connector row: inside a workspace it
  * is the workspace's own grant or a member's personal authorization it
  * borrows, so the row's creator (often the viewer) would be wrong. Name the
@@ -68,17 +68,17 @@ const Row = ({ children, label }: { children: ReactNode; label: string }) => (
 const useConnectorAuthorizer = (
   connector: ConnectorWithTools,
 ): { avatar?: string | null; name?: string | null } => {
-  const isLobehubSkill = !!getLobehubSkillProviderById(connector.identifier);
+  const isNorthCXSkill = !!getNorthCXSkillProviderById(connector.identifier);
   const server = useToolStore(
-    lobehubSkillStoreSelectors.getServerByIdentifier(connector.identifier),
+    northcxSkillStoreSelectors.getServerByIdentifier(connector.identifier),
   );
   const workspaceId = useActiveWorkspaceId();
-  const scope = useLobehubSkillScope(
-    isLobehubSkill ? server : undefined,
+  const scope = useNorthCXSkillScope(
+    isNorthCXSkill ? server : undefined,
     connector.name || connector.identifier,
   );
 
-  if (!isLobehubSkill) {
+  if (!isNorthCXSkill) {
     return { avatar: connector.authorizedByAvatar, name: connector.authorizedByName };
   }
   if (scope.sourceName) return { name: scope.sourceName };

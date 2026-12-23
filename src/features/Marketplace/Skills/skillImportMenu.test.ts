@@ -1,4 +1,4 @@
-import * as lobeUi from '@lobehub/ui';
+import * as northcxUi from '@lobehub/ui';
 import i18next from 'i18next';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -37,7 +37,7 @@ describe('selectMarketSkillImport', () => {
 
 describe('openSingleSkillImportModal', () => {
   it('opens a focused modal per source with its own title and no source switcher', () => {
-    const spy = vi.spyOn(lobeUi, 'createModal').mockImplementation(() => ({}) as never);
+    const spy = vi.spyOn(northcxUi, 'createModal').mockImplementation(() => ({}) as never);
     vi.spyOn(i18next, 't').mockImplementation(((key: string) => key) as never);
 
     openSingleSkillImportModal('file');

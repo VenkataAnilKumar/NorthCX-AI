@@ -40,7 +40,7 @@ import { AsyncTaskStatus, AsyncTaskType } from '@/types/asyncTask';
 
 import { createMusicTaskError } from './error';
 
-const log = debug('lobe-music:lambda');
+const log = debug('northcx-music:lambda');
 
 const musicProcedure = wsCompatProcedure.use(serverDatabase).use(async (opts) => {
   const { ctx } = opts;

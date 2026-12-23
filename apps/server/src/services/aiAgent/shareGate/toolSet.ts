@@ -1,6 +1,6 @@
 import {
   getSystemPromptForShareVisitor as getActivatorSystemPromptForShareVisitor,
-  LobeActivatorIdentifier,
+  NorthCXActivatorIdentifier,
 } from '@northcx/builtin-tool-activator';
 import {
   CloudSandboxIdentifier,
@@ -200,7 +200,7 @@ const applyShareGateToCloudSandbox = (toolSet: ShareGateToolSet): void => {
 };
 
 /**
- * Fit `lobe-activator` to the gated set, or drop it when that set leaves it
+ * Fit `northcx-activator` to the gated set, or drop it when that set leaves it
  * nothing to activate.
  *
  * Its grant is implied by any tool grant or the device grant
@@ -214,25 +214,25 @@ const applyShareGateToCloudSandbox = (toolSet: ShareGateToolSet): void => {
  * after every other pass so a tool those passes removed never keeps it alive.
  *
  * A kept activator gets the share-visitor `systemRole`: the default one sends
- * the model to activate `lobe-skill-store` / `lobe-creds` first, which are
+ * the model to activate `northcx-skill-store` / `northcx-creds` first, which are
  * never in a visitor's set, and its `activateSkill` lines stay only while
  * `builtin-skills` itself survived the gate (a share with `skillGrants`).
  */
 export const applyShareGateToActivator = (toolSet: ShareGateToolSet): void => {
-  const manifest = toolSet.manifestMap[LobeActivatorIdentifier];
+  const manifest = toolSet.manifestMap[NorthCXActivatorIdentifier];
   if (!manifest) return;
 
   const enabled = new Set([...toolSet.enabledToolIds, ...toolSet.activatableToolIds]);
   const hasActivatableTool = Object.keys(toolSet.manifestMap).some(
-    (id) => id !== LobeActivatorIdentifier && !enabled.has(id),
+    (id) => id !== NorthCXActivatorIdentifier && !enabled.has(id),
   );
 
   if (!hasActivatableTool) {
-    dropToolFromSet(toolSet, LobeActivatorIdentifier);
+    dropToolFromSet(toolSet, NorthCXActivatorIdentifier);
     return;
   }
 
-  toolSet.manifestMap[LobeActivatorIdentifier] = {
+  toolSet.manifestMap[NorthCXActivatorIdentifier] = {
     ...manifest,
     systemRole: getActivatorSystemPromptForShareVisitor({
       withSkills: !!toolSet.manifestMap[SkillsIdentifier],

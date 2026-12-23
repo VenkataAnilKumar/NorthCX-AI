@@ -307,7 +307,7 @@ class DingTalkGatewayClient extends DingTalkClientBase {
 
       const chatConfig: any = {
         adapters: { dingtalk: this.buildAdapter() },
-        userName: `lobehub-gateway-${this.applicationId}`,
+        userName: `northcx-gateway-${this.applicationId}`,
       };
 
       if (this.context.redisClient) {

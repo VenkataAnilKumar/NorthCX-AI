@@ -34,7 +34,7 @@ import { getInstallationStore } from '@/server/services/messenger/installations'
 import { TELEGRAM_INSTALLATION_KEY } from '@/server/services/messenger/installations/telegram';
 
 /**
- * A concrete outbound connection for the `lobe-message` send APIs: the
+ * A concrete outbound connection for the `northcx-message` send APIs: the
  * platform service built from one bot's credentials, plus which bot it is.
  */
 export interface ResolvedMessageTarget {

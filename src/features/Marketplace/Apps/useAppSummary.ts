@@ -21,7 +21,7 @@ export const useAppSummary = () => {
           })
         : t(`apps.summary.tool.${id}`, {
             defaultValue:
-              (tool?.type === 'lobehub'
+              (tool?.type === 'northcx'
                 ? tool.provider.description
                 : (tool?.serverType.description ??
                   officialMcp?.description ??

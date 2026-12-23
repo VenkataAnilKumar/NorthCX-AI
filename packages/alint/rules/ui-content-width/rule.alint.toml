@@ -1,7 +1,7 @@
 name = "ui-content-width"
 builtInAgent = "basic-structured"
 instruction = """
-You are reviewing one React page, panel or section component from LobeHub's web client.
+You are reviewing one React page, panel or section component from NorthCX's web client.
 
 Team rule, distilled from the product owner's review rejections ("这个全宽不好看，你得限制下宽度", "还是那一条说的，需要加个限宽，全宽不好看", "顶上的选择器这个区域宽度应该是限宽而不是全宽", "底下这个验收条需要限制下宽度", "步骤图的模式下，宽度应该也要限定下，不能是全宽的", "840 有点宽了，应该改成默认六百多的"): reading content — settings forms, detail pages, lists of cards, integration pages, reports, step lists, bottom action bars — is centered in a column with a max width, not stretched across the whole main area. Comfortable widths are roughly 600–1024px depending on density.
 

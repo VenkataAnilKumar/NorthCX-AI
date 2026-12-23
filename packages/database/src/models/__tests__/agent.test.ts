@@ -21,11 +21,11 @@ import {
   workspaces,
 } from '../../schemas';
 import { agentHistoryJobAgents, agentHistoryJobs } from '../../schemas/agentHistoryJob';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AgentModel } from '../agent';
 import { AGENT_TRANSFER_IN_PROGRESS } from '../agentTransferJob';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'agent-model-test-user-id';
 const userId2 = 'agent-model-test-user-id-2';
@@ -467,13 +467,13 @@ describe('AgentModel', () => {
       await expect(agentModel.countAgents()).resolves.toBe(1);
     });
 
-    it('includes the inbox (Lobe AI) and flags it with isInbox when the caller opts in', async () => {
+    it('includes the inbox (NorthCX AI) and flags it with isInbox when the caller opts in', async () => {
       await serverDB.insert(agents).values([
         {
           id: 'inbox-agent',
           name: 'Sienna',
           slug: INBOX_SESSION_ID,
-          title: 'Lobe',
+          title: 'NorthCX',
           userId,
           virtual: true,
         },
@@ -487,7 +487,7 @@ describe('AgentModel', () => {
       // The inbox is a real assistant the user talks to; the caller opted in.
       expect(byId.get('inbox-agent')?.isInbox).toBe(true);
       expect(byId.get('inbox-agent')?.name).toBe('Sienna');
-      expect(byId.get('inbox-agent')?.title).toBe('Lobe');
+      expect(byId.get('inbox-agent')?.title).toBe('NorthCX');
       expect(byId.get('normal-agent')?.isInbox).toBe(false);
       // Other virtual rows are infrastructure, not user content.
       expect(byId.has('group-built-agent')).toBe(false);
@@ -495,7 +495,7 @@ describe('AgentModel', () => {
 
     it('matches the user-facing display name in a keyword search', async () => {
       await serverDB.insert(agents).values([
-        { id: 'sienna-agent', name: 'Sienna', title: 'Lobe', userId },
+        { id: 'sienna-agent', name: 'Sienna', title: 'NorthCX', userId },
         { id: 'coco-agent', name: 'Coco', title: 'Codex', userId },
       ]);
 
@@ -1143,7 +1143,7 @@ describe('AgentModel', () => {
     });
 
     it('should reject systemRole when an updatePrompt tool writes it via update()', async () => {
-      // Mirrors lobe-agent-management.updatePrompt({ agentId: <the builder> }), which calls
+      // Mirrors northcx-agent-management.updatePrompt({ agentId: <the builder> }), which calls
       // agentModel.update(agentId, { editorData: null, systemRole }) and then reports
       // "Successfully updated system prompt" — the write must fail instead of being dropped.
       const agent = await serverDB
@@ -1236,7 +1236,7 @@ describe('AgentModel', () => {
       // able to take it down.
       const [inbox] = await serverDB
         .insert(agents)
-        .values({ id: 'reserved-inbox', slug: INBOX_SESSION_ID, title: 'Lobe AI', userId })
+        .values({ id: 'reserved-inbox', slug: INBOX_SESSION_ID, title: 'NorthCX AI', userId })
         .returning();
       const [session] = await serverDB
         .insert(sessions)
@@ -3556,7 +3556,7 @@ describe('AgentModel', () => {
       await agentModel.updateConfig(
         agent.id,
         {
-          agencyConfig: { workingDirByDevice: { 'device-a': { path: '/repos/lobehub' } } },
+          agencyConfig: { workingDirByDevice: { 'device-a': { path: '/repos/northcx' } } },
         },
         ['device-a'],
       );
@@ -3565,7 +3565,7 @@ describe('AgentModel', () => {
       expect(result?.agencyConfig).toEqual({
         executionTarget: 'local',
         workingDirByDevice: {
-          'device-a': { path: '/repos/lobehub' },
+          'device-a': { path: '/repos/northcx' },
           'device-b': '/remote/repo',
         },
       });

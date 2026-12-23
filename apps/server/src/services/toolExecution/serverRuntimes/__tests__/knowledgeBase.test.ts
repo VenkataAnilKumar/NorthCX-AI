@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { TRPCError } from '@trpc/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -91,7 +91,7 @@ vi.mock('@/server/services/knowledgeBase', () => ({
 const createRuntime = (context: Partial<ToolExecutionContext> = {}) =>
   knowledgeBaseRuntime.factory({
     agentId: 'agt_research',
-    serverDB: {} as LobeChatDatabase,
+    serverDB: {} as NorthCXDatabase,
     toolManifestMap: {},
     userId: 'user_alice',
     ...context,

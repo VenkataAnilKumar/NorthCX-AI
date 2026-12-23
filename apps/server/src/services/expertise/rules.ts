@@ -14,7 +14,7 @@ import { EXPERTISE_RULE_DIRECTIONS, RequestTrigger } from '@northcx/types';
 import { z } from 'zod';
 
 import { ExpertiseModel } from '@/database/models/expertise';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AiGenerationService } from '@/server/services/aiGeneration';
 
 import { resolveExpertiseModelConfig } from './modelConfig';
@@ -78,11 +78,11 @@ export type DraftRuleInput = z.infer<typeof DraftRuleInputSchema>;
  * reviewer does not have is a model slip, not a request, so it is dropped to "no group".
  */
 export class ExpertiseRuleDraftService {
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private userId: string;
   private workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

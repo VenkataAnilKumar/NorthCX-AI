@@ -21,9 +21,9 @@ describe('useOpenForeignTaskPage', () => {
   it('closes the read-only panel before entering the task page in its workspace', () => {
     const { result } = renderHook(() => useOpenForeignTaskPage());
 
-    result.current('/lobe-team/task/T-198/ship-it');
+    result.current('/northcx-team/task/T-198/ship-it');
 
-    expect(navigate).toHaveBeenCalledWith('/lobe-team/task/T-198/ship-it', { escape: true });
+    expect(navigate).toHaveBeenCalledWith('/northcx-team/task/T-198/ship-it', { escape: true });
     expect(calls).toEqual(['clearPortalStack', 'navigate']);
   });
 });

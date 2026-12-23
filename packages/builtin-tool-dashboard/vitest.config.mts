@@ -13,11 +13,11 @@ export default defineConfig({
     stylexPluginForVitest(),
     {
       enforce: 'pre',
-      name: 'stub-lobehub-ui-motion-provider',
+      name: 'stub-northcx-ui-motion-provider',
       resolveId(id, importer) {
         if (!importer || !importer.includes('/@lobehub/ui/')) return null;
         if (/MotionProvider(?:\/index(?:\.(?:mjs|js|tsx))?)?$/.test(id))
-          return path.resolve(repoRoot, 'tests/mocks/lobehubUiMotionProvider.tsx');
+          return path.resolve(repoRoot, 'tests/mocks/northcxUiMotionProvider.tsx');
         return null;
       },
     },

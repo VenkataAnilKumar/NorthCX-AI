@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { userConnectors, users, workspaces } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { inArray } from 'drizzle-orm';
@@ -14,7 +14,7 @@ const mocks = vi.hoisted(() => ({
   toolsExecute: vi.fn(),
 }));
 
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(async () => testDB),
 }));

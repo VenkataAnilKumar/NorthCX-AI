@@ -27,7 +27,7 @@ const MoveDocumentsRender = memo<
     <Flexbox gap={8}>
       <Flexbox horizontal align={'center'} className={cardStyles.card} gap={8}>
         <Text className={cardStyles.label}>
-          {t('builtins.lobe-agent-documents.moveDocuments.destination')}
+          {t('builtins.northcx-agent-documents.moveDocuments.destination')}
         </Text>
         <DocumentRef strong lookup={lookup} refId={pluginState?.parentId ?? args?.parentId} />
       </Flexbox>
@@ -44,7 +44,7 @@ const MoveDocumentsRender = memo<
               </Flexbox>
               {item.status && (
                 <Text className={cardStyles.status} type={STATUS_TYPE[item.status]}>
-                  {t(`builtins.lobe-agent-documents.moveDocuments.status.${item.status}`)}
+                  {t(`builtins.northcx-agent-documents.moveDocuments.status.${item.status}`)}
                 </Text>
               )}
             </Flexbox>

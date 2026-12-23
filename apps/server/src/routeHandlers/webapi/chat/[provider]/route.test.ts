@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { REQUEST_TOPIC_ID_HEADER } from '@northcx/const';
-import { type LobeRuntimeAI } from '@northcx/model-runtime';
+import { type NorthCXRuntimeAI } from '@northcx/model-runtime';
 import { AgentRuntimeErrorType, ModelEmptyError, ModelRuntime } from '@northcx/model-runtime';
 import { ChatErrorType } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -87,7 +87,7 @@ describe('POST handler', () => {
       const mockChatResponse = new Response(JSON.stringify({ success: true }), {
         headers: { 'Content-Type': 'application/json' },
       });
-      const mockRuntime: LobeRuntimeAI = {
+      const mockRuntime: NorthCXRuntimeAI = {
         baseURL: 'abc',
         chat: vi.fn().mockResolvedValue(mockChatResponse),
       };
@@ -128,7 +128,7 @@ describe('POST handler', () => {
         });
 
         const mockChatResponse: any = { success: true, message: 'Reply from agent' };
-        const mockRuntime: LobeRuntimeAI = {
+        const mockRuntime: NorthCXRuntimeAI = {
           baseURL: 'abc',
           chat: vi.fn().mockResolvedValue(mockChatResponse),
         };
@@ -160,7 +160,7 @@ describe('POST handler', () => {
         errorMessage: 'Something went wrong',
       };
 
-      const mockRuntime: LobeRuntimeAI = {
+      const mockRuntime: NorthCXRuntimeAI = {
         baseURL: 'abc',
         chat: vi.fn().mockRejectedValue(mockErrorResponse),
       };
@@ -190,7 +190,7 @@ describe('POST handler', () => {
           controller.error(new ModelEmptyError(undefined, { finishReason: 'MAX_TOKENS' }));
         },
       });
-      const mockRuntime: LobeRuntimeAI = {
+      const mockRuntime: NorthCXRuntimeAI = {
         baseURL: 'abc',
         chat: vi.fn().mockResolvedValue(new Response(body)),
       };
@@ -208,7 +208,7 @@ describe('POST handler', () => {
     });
 
     it('streams a response whose body yields bytes', async () => {
-      const mockRuntime: LobeRuntimeAI = {
+      const mockRuntime: NorthCXRuntimeAI = {
         baseURL: 'abc',
         chat: vi.fn().mockResolvedValue(new Response('event: text\ndata: "OK"\n\n')),
       };

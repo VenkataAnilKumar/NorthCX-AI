@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { DeviceUnavailableErrorData } from '@northcx/types';
 
 import { DeviceModel } from '@/database/models/device';
@@ -18,7 +18,7 @@ import { DeviceModel } from '@/database/models/device';
  * - Structured `DEVICE_NOT_FOUND` context when the visible registry row no longer exists
  */
 export const resolveDeviceDispatchAuthorizationFailure = async (
-  serverDB: LobeChatDatabase | undefined,
+  serverDB: NorthCXDatabase | undefined,
   userId: string,
   deviceId: string,
   workspaceId?: string,

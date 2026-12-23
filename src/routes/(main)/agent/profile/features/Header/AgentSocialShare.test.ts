@@ -4,7 +4,9 @@ import { getAgentPublicUrl } from './AgentSocialShare';
 
 describe('getAgentPublicUrl', () => {
   it('points a published listing at its Community page', () => {
-    expect(getAgentPublicUrl('my-agent', 'published')).toBe('https://lobehub.com/agent/my-agent');
+    expect(getAgentPublicUrl('my-agent', 'published')).toBe(
+      `${window.location.origin}/community/agent/my-agent`,
+    );
   });
 
   it.each(['unpublished', 'archived', 'deprecated', null])(

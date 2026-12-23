@@ -59,7 +59,7 @@ beforeEach(() => {
 
 describe('openDirectoryInApp', () => {
   describe('an unbound directory', () => {
-    it('should create a project named after the folder led by LobeAI', async () => {
+    it('should create a project named after the folder led by NorthCXAI', async () => {
       await launch().result;
 
       expect(mocks.createProject).toHaveBeenCalledWith({
@@ -87,7 +87,7 @@ describe('openDirectoryInApp', () => {
       expect(navigate).toHaveBeenCalledWith('/project/prj_new/topic?agent=agt_inbox&dir=dir_new');
     });
 
-    it('should let the server pick the main agent when LobeAI is not loaded yet', async () => {
+    it('should let the server pick the main agent when NorthCXAI is not loaded yet', async () => {
       mocks.inboxAgentId = undefined;
       mocks.createProject.mockResolvedValue({ coordinatorAgentId: 'agt_server', id: 'prj_new' });
 

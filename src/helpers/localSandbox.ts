@@ -1,5 +1,5 @@
 import { isDesktop } from '@northcx/const';
-import type { LobeAgentAgencyConfig } from '@northcx/types';
+import type { NorthCXAgentAgencyConfig } from '@northcx/types';
 import { resolveAgentAgencyConfig } from '@northcx/types';
 
 import { getRuntimeCanManageAgent } from '@/helpers/agentManagementAccess';
@@ -18,7 +18,7 @@ export interface ClientLocalSandboxDecision {
 
 const unfenced: ClientLocalSandboxDecision = { localSandbox: false, localSandboxNetwork: false };
 
-const isFenced = (agencyConfig: LobeAgentAgencyConfig | undefined): boolean =>
+const isFenced = (agencyConfig: NorthCXAgentAgencyConfig | undefined): boolean =>
   isLocalSandboxEnabled(
     agencyConfig,
     resolveExecutionTarget(agencyConfig, {

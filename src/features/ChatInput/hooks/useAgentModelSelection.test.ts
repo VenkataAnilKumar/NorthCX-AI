@@ -416,7 +416,7 @@ describe('useAgentModelSelection', () => {
   });
 
   it('shows a collaborative builtin model without waiting for the manager re-check', () => {
-    // The Workspace Lobe AI on Home: every caller picks their own model, so the
+    // The Workspace NorthCX AI on Home: every caller picks their own model, so the
     // session re-check of the manager grant must not hide the trigger.
     testState.access.isAccessLoading = true;
     testState.agent.agentMap['agent-1'] = {

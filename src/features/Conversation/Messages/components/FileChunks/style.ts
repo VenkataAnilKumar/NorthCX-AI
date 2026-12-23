@@ -19,7 +19,7 @@ export const styles = stylex.create({
     width: 'fit-content',
     paddingBlock: '6px',
     paddingInlineStart: '8px',
-    paddingInlineEnd: densityTokens['--lobe-density-content-gap'],
+    paddingInlineEnd: densityTokens['--northcx-density-content-gap'],
     borderRadius: '8px',
     color: cssVar.colorText,
     backgroundImage: 'none',

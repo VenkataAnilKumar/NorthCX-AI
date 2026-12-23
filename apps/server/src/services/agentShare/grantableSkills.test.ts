@@ -10,7 +10,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@northcx/builtin-skills', () => ({
-  builtinSkills: [{ description: 'LobeHub', identifier: 'lobehub', name: 'LobeHub' }],
+  builtinSkills: [{ description: 'NorthCX', identifier: 'northcx', name: 'NorthCX' }],
 }));
 // Constructor mocks must be `function`s: `new` on an arrow-function mock throws.
 vi.mock('@/database/models/agentSkill', () => ({
@@ -97,7 +97,7 @@ describe('listShareGrantableSkills', () => {
         userId: 'owner',
       });
 
-      expect(skills.map((skill) => skill.identifier)).toContain('lobehub');
+      expect(skills.map((skill) => skill.identifier)).toContain('northcx');
     });
 
     it('keeps implicit builtin skills for an owner with no settings row', async () => {
@@ -111,7 +111,7 @@ describe('listShareGrantableSkills', () => {
         userId: 'owner',
       });
 
-      expect(skills.map((skill) => skill.identifier)).toContain('lobehub');
+      expect(skills.map((skill) => skill.identifier)).toContain('northcx');
     });
 
     it('does not offer legacy builtin skills when the settings read fails', async () => {
@@ -125,7 +125,7 @@ describe('listShareGrantableSkills', () => {
         userId: 'owner',
       });
 
-      expect(skills.map((skill) => skill.identifier)).not.toContain('lobehub');
+      expect(skills.map((skill) => skill.identifier)).not.toContain('northcx');
     });
 
     it('does not auto-grant implicit builtin skills to a visitor run', async () => {
@@ -136,7 +136,7 @@ describe('listShareGrantableSkills', () => {
         userId: 'owner',
       });
 
-      expect(skills.map((skill) => skill.identifier)).not.toContain('lobehub');
+      expect(skills.map((skill) => skill.identifier)).not.toContain('northcx');
       expect(mocks.getUserSettings).not.toHaveBeenCalled();
     });
   });

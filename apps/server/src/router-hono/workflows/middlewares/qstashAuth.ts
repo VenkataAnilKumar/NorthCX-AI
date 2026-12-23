@@ -5,7 +5,7 @@ import type { MiddlewareHandler } from 'hono';
 
 import { verifyQStashSignature } from '@/libs/qstash';
 
-const log = debug('lobe-server:workflows:qstash-auth');
+const log = debug('northcx-server:workflows:qstash-auth');
 
 /**
  * Hono middleware that verifies the `Upstash-Signature` header on incoming

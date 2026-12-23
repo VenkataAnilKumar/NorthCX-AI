@@ -31,7 +31,7 @@ describe('todo calls within one batch', () => {
         {
           content: 'todo tool result',
           id: 'tool-msg-0',
-          plugin: { apiName: 'createTodos', identifier: 'lobe-agent', type: 'builtin' },
+          plugin: { apiName: 'createTodos', identifier: 'northcx-agent', type: 'builtin' },
           pluginState: { todos: { items: oldItems, updatedAt: '2026-11-05T23:15:00.000Z' } },
           role: 'tool',
         },
@@ -42,7 +42,7 @@ describe('todo calls within one batch', () => {
     apiName,
     arguments: JSON.stringify(args),
     id,
-    identifier: 'lobe-agent',
+    identifier: 'northcx-agent',
     type: 'builtin' as const,
   });
 
@@ -129,7 +129,7 @@ describe('todo calls within one batch', () => {
 
   it('mirrors the threaded list into stepContext.todos for the client executor', async () => {
     // The client transport hands `stepContext` (not `currentTodos`) to the
-    // lobe-agent client executor, so the threaded list must reach it there too.
+    // northcx-agent client executor, so the threaded list must reach it there too.
     await runBatch([
       todoCall('call-clear', 'clearTodos', { mode: 'all' }),
       todoCall('call-create', 'createTodos', { adds: ['new 1'] }),

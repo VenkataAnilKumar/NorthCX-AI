@@ -1,6 +1,6 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { ModelCardFacts, ModelParamsProviders, UserModelRowFacts } from '@northcx/mecha';
-import type { AiModelConfig, AiModelSettings, LobeDefaultAiModelListItem } from 'model-bank';
+import type { AiModelConfig, AiModelSettings, NorthCXDefaultAiModelListItem } from 'model-bank';
 import { getChatCardImageResolutions } from 'model-bank/aiModel';
 
 import { AiModelModel } from '@/database/models/aiModel';
@@ -8,13 +8,13 @@ import { TopicModel } from '@/database/models/topic';
 
 export interface ServerModelParamsSource {
   /** Already-loaded model bank; callers on a hot path pass it to avoid a second load. */
-  builtinModels: LobeDefaultAiModelListItem[];
-  serverDB?: LobeChatDatabase;
+  builtinModels: NorthCXDefaultAiModelListItem[];
+  serverDB?: NorthCXDatabase;
   userId?: string;
   workspaceId?: string;
 }
 
-const toModelCard = (item: LobeDefaultAiModelListItem): ModelCardFacts => {
+const toModelCard = (item: NorthCXDefaultAiModelListItem): ModelCardFacts => {
   const settings =
     'settings' in item && item.settings && typeof item.settings === 'object'
       ? (item.settings as AiModelSettings)

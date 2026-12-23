@@ -13,7 +13,7 @@ import type {
   NewChatGroupAgent,
 } from '../../schemas';
 import { agents, chatGroups, chatGroupsAgents, sessionGroups } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { NorthCXDatabase, Transaction } from '../../type';
 import { GROUP_SUPERVISOR_ROLE, resolveGroupMembershipType } from '../../utils/groupMembership';
 import { normalizeInboxAgentMeta } from '../../utils/inboxAgent';
 import { buildWorkspaceWhere } from '../../utils/workspace';
@@ -90,12 +90,12 @@ export interface CreateGroupWithSupervisorResult {
  */
 export class AgentGroupRepository {
   private userId: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private workspaceId?: string;
   /** Caller scope shared with the copy / transfer modules (ownership predicates). */
   private scope: AgentGroupScope;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.userId = userId;
     this.db = db;
     this.workspaceId = workspaceId;
@@ -511,7 +511,7 @@ export class AgentGroupRepository {
           ? await trx.select({ id: agents.id }).from(agents).where(deletable)
           : [];
       const { releasedFiles } = await new AgentStorageReleaseRepository(
-        trx as unknown as LobeChatDatabase,
+        trx as unknown as NorthCXDatabase,
         this.scope.userId,
         this.scope.workspaceId,
       ).deleteAgents(

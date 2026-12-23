@@ -5,7 +5,7 @@ import { interactionPolicy } from 'oidc-provider';
 import { needsWebSessionLogin } from './acceptanceReview';
 
 const { base, Check } = interactionPolicy;
-const log = debug('lobe-oidc:interaction-policy');
+const log = debug('northcx-oidc:interaction-policy');
 
 /**
  * Whether a desktop app's authorization still needs the user to confirm it in the browser.

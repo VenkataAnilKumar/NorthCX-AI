@@ -126,7 +126,7 @@ describe('callLlmFinalizer', () => {
       host: createHost(messages, stream),
       model: 'glm',
       output,
-      provider: 'lobehub',
+      provider: 'northcx',
       shouldReplayAssistantReasoning: false,
       state,
     });
@@ -176,7 +176,7 @@ describe('callLlmFinalizer', () => {
       host: createHost(),
       model: 'glm',
       output: createOutput({ content: 'done' }),
-      provider: 'lobehub',
+      provider: 'northcx',
       shouldReplayAssistantReasoning: false,
       state,
     });
@@ -327,7 +327,7 @@ describe('callLlmFinalizer', () => {
         ],
         toolsCalling: [toolCalling],
       }),
-      provider: 'lobehub',
+      provider: 'northcx',
       shouldReplayAssistantReasoning: false,
       state,
     });

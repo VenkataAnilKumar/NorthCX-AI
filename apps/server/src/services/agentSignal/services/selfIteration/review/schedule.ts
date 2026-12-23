@@ -6,7 +6,7 @@ import timezonePlugin from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
 
 import { AgentSignalNightlyReviewModel } from '@/database/models/agentSignal/nightlyReview';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { AgentSignalSourceEventInput } from '@/server/services/agentSignal/emitter';
 import { enqueueAgentSignalSourceEvent } from '@/server/services/agentSignal/emitter';
 
@@ -466,13 +466,13 @@ export const createSelfReviewScheduleService = (
  * - Server should enqueue AgentSignal source events without running review handlers inline
  *
  * Expects:
- * - `db` points at the main LobeChat database
+ * - `db` points at the main NorthCX database
  *
  * Returns:
  * - A scheduler service wired to {@link AgentSignalNightlyReviewModel} and AgentSignal enqueueing
  */
 export const createServerNightlyReviewScheduleService = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
 ): NightlyReviewScheduleService => {
   const model = new AgentSignalNightlyReviewModel(db);
 

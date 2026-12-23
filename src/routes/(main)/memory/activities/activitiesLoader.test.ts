@@ -17,7 +17,7 @@ describe('activityListLoader', () => {
       .mockResolvedValue(true);
 
     await expect(
-      activityListLoader(argsOf('https://app.lobehub.com/memory/activities?q=foo')),
+      activityListLoader(argsOf('https://app.example.com/memory/activities?q=foo')),
     ).resolves.toBeNull();
 
     expect(preHydrate).toHaveBeenCalledWith({ q: 'foo' });
@@ -28,7 +28,7 @@ describe('activityListLoader', () => {
       .spyOn(useUserMemoryStore.getState(), 'preHydrateActivities')
       .mockResolvedValue(true);
 
-    await activityListLoader(argsOf('https://app.lobehub.com/memory/activities'));
+    await activityListLoader(argsOf('https://app.example.com/memory/activities'));
 
     expect(preHydrate).toHaveBeenCalledWith({ q: undefined });
   });

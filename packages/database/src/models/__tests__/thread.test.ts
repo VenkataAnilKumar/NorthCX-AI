@@ -12,7 +12,7 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { ThreadModel } from '../thread';
 
 const activeStandaloneThread = (): typeof threads.$inferInsert => ({
@@ -34,7 +34,7 @@ const otherUserId = 'other-user-test';
 const sessionId = 'thread-session';
 const topicId = 'thread-topic';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const threadModel = new ThreadModel(serverDB, userId);
 
 describe('ThreadModel', () => {

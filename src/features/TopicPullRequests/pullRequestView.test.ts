@@ -4,15 +4,15 @@ import { pickPrimaryPullRequest, resolvePullRequestView, rollupChecks } from './
 
 const item = (number: number, overrides: Record<string, unknown> = {}) =>
   ({
-    identifier: `lobehub/lobehub#${number}`,
+    identifier: `northcx/northcx#${number}`,
     linkedAt: new Date(),
     number,
-    repoFullName: 'lobehub/lobehub',
+    repoFullName: 'northcx/northcx',
     scm: null,
     source: 'created',
     status: 'open',
     title: `PR ${number}`,
-    url: `https://github.com/lobehub/lobehub/pull/${number}`,
+    url: `https://github.com/northcx/northcx/pull/${number}`,
     workId: `wk-${number}`,
     ...overrides,
   }) as any;
@@ -21,10 +21,10 @@ const detail = (overrides: Record<string, unknown> = {}) =>
   ({
     checks: [{ name: 'ci', required: true, status: 'pending' }],
     isDraft: false,
-    repo: { name: 'lobehub', owner: 'lobehub' },
+    repo: { name: 'northcx', owner: 'northcx' },
     state: 'merged',
     title: 'From device',
-    url: 'https://github.com/lobehub/lobehub/pull/1',
+    url: 'https://github.com/northcx/northcx/pull/1',
     ...overrides,
   }) as any;
 
@@ -137,6 +137,6 @@ describe('resolvePullRequestView · trust', () => {
 
 describe('resolvePullRequestView · untitled', () => {
   it('names the repository when no title is known yet, not the number again', () => {
-    expect(resolvePullRequestView(item(12, { title: null })).title).toBe('lobehub/lobehub');
+    expect(resolvePullRequestView(item(12, { title: null })).title).toBe('northcx/northcx');
   });
 });

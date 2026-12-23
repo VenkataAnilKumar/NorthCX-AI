@@ -78,7 +78,7 @@ describe('oidcSignInGate', () => {
     expect(response.headers.get('set-cookie')).toContain('oidc_app_sign_in_started=');
   });
 
-  it('sends any other signed-out authorization to the LobeHub sign-in without a marker', async () => {
+  it('sends any other signed-out authorization to the NorthCX sign-in without a marker', async () => {
     vi.mocked(auth.api.getSession).mockResolvedValue(null);
 
     const response = await app.request('/oidc/auth?client_id=lca_1&response_type=code');

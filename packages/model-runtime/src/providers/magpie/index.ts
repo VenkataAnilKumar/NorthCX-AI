@@ -137,7 +137,7 @@ const fromMagpie = (model: MagpieModelCard): Partial<ChatModelCard> => {
   };
 };
 
-/** What magpie appends to a routing group's label, which LobeHub says by its tag. */
+/** What magpie appends to a routing group's label, which NorthCX says by its tag. */
 const ROUTING_GROUP_SUFFIX = ' · routing group';
 
 /**
@@ -277,4 +277,4 @@ export const params = {
   provider: ModelProvider.Magpie,
 } satisfies OpenAICompatibleFactoryOptions;
 
-export const LobeMagpieAI = createOpenAICompatibleRuntime(params);
+export const NorthCXMagpieAI = createOpenAICompatibleRuntime(params);

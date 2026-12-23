@@ -1,7 +1,7 @@
 name = "pmap-over-promise-all"
 builtInAgent = "basic-structured"
 instruction = """
-You are reviewing one TypeScript file from the LobeHub backend (server services, routers, database models, agent runtime).
+You are reviewing one TypeScript file from the NorthCX backend (server services, routers, database models, agent runtime).
 
 Team rule: a fan-out over a runtime-sized list must go through `pMap` from `p-map` with an explicit `concurrency` cap. "Runtime-sized" means the length is only known when the code runs: rows returned by a query, ids taken from a request, entries of a directory, items of a batch, a `k` read from configuration. `Promise.all` / `Promise.allSettled` stay acceptable for a literal tuple of two or three independent calls whose count is fixed at authoring time.
 

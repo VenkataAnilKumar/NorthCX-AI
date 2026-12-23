@@ -29,10 +29,10 @@ const styles = stylex.create({
   head: {
     display: 'flex',
     flexDirection: 'column',
-    gap: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
     paddingBlockEnd: '8px',
     paddingBlockStart: '20px',
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
   heading: { alignItems: 'baseline', display: 'flex', gap: '8px' },
   title: { fontSize: '17px', fontWeight: 600, margin: 0 },

@@ -3,7 +3,7 @@ import { and, eq, sql } from 'drizzle-orm';
 
 import type { ConnectorMetadata } from '../schemas';
 import { userConnectors } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { withoutEvalConnectorMarker } from './connectorEval';
 
 /** The {@link ConnectorModel}'s row filter: its user, workspace and access scope. */
@@ -18,7 +18,7 @@ const metadataContains = (match: Record<string, unknown>) =>
  * rewritten it since (a re-add replaces the metadata). Returns whether it did.
  */
 export const deleteIfMetadataContains = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   ownership: ConnectorOwnership,
   id: string,
   match: Record<string, unknown>,
@@ -40,7 +40,7 @@ export const deleteIfMetadataContains = async (
  * with it, before any {@link ConnectorModel.update}. Returns whether it did.
  */
 export const updateMetadataIfContains = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   ownership: ConnectorOwnership,
   id: string,
   match: Record<string, unknown>,

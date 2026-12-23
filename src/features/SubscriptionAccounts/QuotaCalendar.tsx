@@ -61,9 +61,9 @@ const styles = stylex.create({
   card: {
     display: 'flex',
     flexDirection: 'column',
-    gap: densityTokens['--lobe-density-content-gap'],
-    paddingBlock: densityTokens['--lobe-density-card-padding'],
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    gap: densityTokens['--northcx-density-content-gap'],
+    paddingBlock: densityTokens['--northcx-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
     backgroundColor: cssVar.colorBgContainer,
     borderWidth: '1px',
     borderStyle: 'solid',

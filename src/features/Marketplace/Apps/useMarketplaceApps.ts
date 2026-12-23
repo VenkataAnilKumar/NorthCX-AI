@@ -9,17 +9,17 @@ import { integrationActions, integrationSelectors, useIntegrationStore } from '@
 import { messengerActions, messengerSelectors, useMessengerStore } from '@/store/messenger';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useToolStore } from '@/store/tool';
-import { composioStoreSelectors, lobehubSkillStoreSelectors } from '@/store/tool/selectors';
+import { composioStoreSelectors, northcxSkillStoreSelectors } from '@/store/tool/selectors';
 import { ComposioServerStatus } from '@/store/tool/slices/composioStore';
 import { connectorSelectors } from '@/store/tool/slices/connector/selectors';
-import { LobehubSkillStatus } from '@/store/tool/slices/lobehubSkillStore/types';
+import { NorthCXSkillStatus } from '@/store/tool/slices/northcxSkillStore/types';
 
 import { buildMarketplaceApps } from './catalog';
 
 export const useMarketplaceApps = () => {
   const configReady = useServerConfigStore((s) => s.serverConfigInit);
   const messenger = useServerConfigStore(serverConfigSelectors.enableBusinessFeatures);
-  const lobehub = useServerConfigStore(serverConfigSelectors.enableLobehubSkill);
+  const northcx = useServerConfigStore(serverConfigSelectors.enableNorthCXSkill);
   const composio = useServerConfigStore(serverConfigSelectors.enableComposio);
   const channelsSync = messengerActions.useFetchPlatforms({ enabled: messenger });
   const linksSync = messengerActions.useFetchLinks({ enabled: messenger });
@@ -33,19 +33,19 @@ export const useMarketplaceApps = () => {
   const platformsSettled = useMessengerStore(messengerSelectors.isPlatformsSettled);
 
   const useComposio = useToolStore((s) => s.useFetchUserComposioConnections);
-  const useLobehub = useToolStore((s) => s.useFetchLobehubSkillConnections);
+  const useNorthCX = useToolStore((s) => s.useFetchNorthCXSkillConnections);
   const composioSync = useComposio(composio);
-  const lobehubSync = useLobehub(lobehub);
+  const northcxSync = useNorthCX(northcx);
   const composioServers = useToolStore(composioStoreSelectors.getServers, isEqual);
-  const lobehubServers = useToolStore(lobehubSkillStoreSelectors.getServers, isEqual);
+  const northcxServers = useToolStore(northcxSkillStoreSelectors.getServers, isEqual);
   const activeComposioIds = new Set(
     composioServers
       .filter((s) => s.status === ComposioServerStatus.ACTIVE)
       .map((s) => s.identifier),
   );
-  const activeLobehubIds = new Set(
-    lobehubServers
-      .filter((s) => s.status === LobehubSkillStatus.CONNECTED)
+  const activeNorthCXIds = new Set(
+    northcxServers
+      .filter((s) => s.status === NorthCXSkillStatus.CONNECTED)
       .map((s) => s.identifier),
   );
   const connectors = useToolStore(connectorSelectors.connectorList, isEqual);
@@ -58,17 +58,17 @@ export const useMarketplaceApps = () => {
   const feishu = useFeishuCliConnection(configReady);
   const tools = buildIntegrationItems({
     pageOnlyProviderIds: CONNECTOR_PAGE_IDS,
-    connectorAvailability: { composio, lobehub },
+    connectorAvailability: { composio, northcx },
     isComposioActive: (id) => activeComposioIds.has(id),
-    isLobehubConnected: (id) => activeLobehubIds.has(id),
+    isNorthCXConnected: (id) => activeNorthCXIds.has(id),
   });
   const apps = buildMarketplaceApps({
     channels: messenger ? (channels ?? []) : [],
     cliConnectors: CLI_CONNECTORS,
     isCliConnectorConnected: (id) => id === 'feishu' && feishu.state === 'connected',
     isToolConnected: (tool) =>
-      tool.type === 'lobehub'
-        ? activeLobehubIds.has(tool.provider.id)
+      tool.type === 'northcx'
+        ? activeNorthCXIds.has(tool.provider.id)
         : activeComposioIds.has(tool.serverType.identifier),
     integrationConnected: (id) =>
       (id === 'github' && Boolean(github?.length)) ||
@@ -82,7 +82,7 @@ export const useMarketplaceApps = () => {
   const syncs = [
     ...(messenger ? [channelsSync, linksSync, installsSync] : []),
     githubSync,
-    ...(lobehub ? [lobehubSync] : []),
+    ...(northcx ? [northcxSync] : []),
     ...(composio ? [composioSync] : []),
   ];
   const error = syncs.find((s) => s.error)?.error ?? linear.error;
@@ -94,11 +94,11 @@ export const useMarketplaceApps = () => {
     apps,
     composioServers,
     error,
-    lobehubServers,
-    lobehubEnabled: lobehub,
+    northcxServers,
+    northcxEnabled: northcx,
     retry,
     loading: !configReady || (messenger && !platformsSettled && !channelsSync.error),
     refreshing: linear.isValidating || syncs.some((s) => s.isValidating),
-    toolSync: { composio: composioSync, lobehub: lobehubSync },
+    toolSync: { composio: composioSync, northcx: northcxSync },
   };
 };

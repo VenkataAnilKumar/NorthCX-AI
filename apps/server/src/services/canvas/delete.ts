@@ -4,7 +4,7 @@ import { unpublishCanvasSite } from '@/business/server/canvasPublish';
 import { CanvasFileModel } from '@/database/models/canvasFile';
 import type { WorkModel } from '@/database/models/work';
 import { CanvasFileRepository } from '@/database/repositories/canvasFile';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import type { CanvasStorageService } from './storage';
 
@@ -27,7 +27,7 @@ export interface DeleteCanvasOptions {
 export const deleteCanvas = async (
   canvasId: string,
   deps: {
-    db: LobeChatDatabase;
+    db: NorthCXDatabase;
     storage: CanvasStorageService;
     userId: string;
     workModel: WorkModel;

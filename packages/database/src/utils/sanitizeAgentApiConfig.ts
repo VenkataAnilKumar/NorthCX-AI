@@ -1,10 +1,10 @@
-import type { HeterogeneousApiConfig, LobeAgentAgencyConfig } from '@northcx/types';
+import type { HeterogeneousApiConfig, NorthCXAgentAgencyConfig } from '@northcx/types';
 import { isRecord } from '@northcx/utils/object';
 
 /** Keep provider credentials and arbitrary client fields out of persisted Agent API bindings. */
 export const sanitizeAgentApiConfig = (
-  agencyConfig: LobeAgentAgencyConfig | null | undefined,
-): LobeAgentAgencyConfig | null | undefined => {
+  agencyConfig: NorthCXAgentAgencyConfig | null | undefined,
+): NorthCXAgentAgencyConfig | null | undefined => {
   const heterogeneousProvider = agencyConfig?.heterogeneousProvider;
   if (!heterogeneousProvider || !Object.hasOwn(heterogeneousProvider, 'apiConfig')) {
     return agencyConfig;

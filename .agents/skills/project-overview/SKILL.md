@@ -4,7 +4,7 @@ description: 'Use for the OSS repository map, code-layer lookup, apps/packages/s
 user-invocable: false
 ---
 
-# LobeHub Project Overview
+# NorthCX Project Overview
 
 > The directory listings below are a **curated map of key locations**, not an
 > exhaustive tree. `packages/`, `src/store/`, route groups etc. grow over time —
@@ -12,8 +12,8 @@ user-invocable: false
 
 ## Project Description
 
-Open-source, modern-design AI Agent Workspace: **LobeHub** (previously LobeChat).
-This repo is the **open-source root** (`github.com/lobehub/lobehub`, package `@lobehub/lobehub`).
+Open-source, modern-design AI Agent Workspace: **NorthCX** (previously NorthCX).
+This repo is the **open-source root** (`github.com/northcx/northcx`, package `@example/northcx`).
 
 **Supported platforms:**
 
@@ -31,7 +31,7 @@ This repo is the **open-source root** (`github.com/lobehub/lobehub`, package `@l
 | Routing       | SPA inside Next.js with `react-router-dom` |
 | Language      | TypeScript                                 |
 | UI Components | `@lobehub/ui`                              |
-| SPA styles    | StyleX + lobe-ui tokens (see `react`)      |
+| SPA styles    | StyleX + @lobehub/ui tokens (see `react`)  |
 | Icons         | lucide-react, `@ant-design/icons`          |
 | i18n          | react-i18next                              |
 | State         | zustand                                    |
@@ -54,7 +54,7 @@ git submodules.
 ```
 (repo root)
 ├── apps/
-│   ├── cli/                  # LobeHub CLI
+│   ├── cli/                  # NorthCX CLI
 │   ├── desktop/              # Electron desktop app
 │   └── server/               # Next.js-backed server (`@/server/*` alias)
 │       └── src/

@@ -14,7 +14,7 @@ import { densityTokens } from '@/styles/density.stylex';
 const styles = stylex.create({
   container: {
     cursor: 'pointer',
-    padding: densityTokens['--lobe-density-content-gap'],
+    padding: densityTokens['--northcx-density-content-gap'],
     borderRadius: '8px',
     backgroundColor: { 'default': cssVar.colorFillTertiary, ':hover': cssVar.colorFillSecondary },
     backgroundImage: { 'default': 'none', ':hover': 'none' },

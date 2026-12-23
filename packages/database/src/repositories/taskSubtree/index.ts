@@ -3,7 +3,7 @@ import type { TaskItem } from '@northcx/types';
 import { AcceptanceModel } from '../../models/acceptance';
 import { TaskModel } from '../../models/task';
 import { WorkModel } from '../../models/work';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 /** Why a takeover was refused; checked under the subtree lock. */
 export class TaskTakeOverError extends Error {
@@ -26,12 +26,12 @@ export class TaskTakeOverError extends Error {
  */
 export class TaskSubtreeRepository {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}
 
-  private taskModel = (db: LobeChatDatabase = this.db) =>
+  private taskModel = (db: NorthCXDatabase = this.db) =>
     new TaskModel(db, this.userId, this.workspaceId);
 
   /**
@@ -80,7 +80,7 @@ export class TaskSubtreeRepository {
       !!options.takeOwnership && visibility === 'private' && root.createdByUserId !== this.userId;
 
     return this.db.transaction(async (tx) => {
-      const db = tx as LobeChatDatabase;
+      const db = tx as NorthCXDatabase;
       // Ownership moves first, so the visibility write below already treats
       // the caller as the creator (and unassigns the previous one).
       if (takeOver) {
@@ -122,7 +122,7 @@ export class TaskSubtreeRepository {
     const taskIds = [rootTaskId, ...descendants.map(({ id }) => id)];
 
     return this.db.transaction(async (tx) => {
-      const db = tx as LobeChatDatabase;
+      const db = tx as NorthCXDatabase;
       await new AcceptanceModel(db, this.userId, this.workspaceId).deleteBySubjects(
         'task',
         taskIds,

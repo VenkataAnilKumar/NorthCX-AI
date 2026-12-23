@@ -1,13 +1,13 @@
 import { DEFAULT_BASE_URL } from './constants';
 
 /** The audience every `/api/v1` access token is issued for. */
-export const LOBEHUB_API_RESOURCE = 'urn:lobehub:chat';
+export const NORTHCX_API_RESOURCE = 'urn:northcx:chat';
 
 /** Scopes a native app needs to call `/api/v1` and keep a refresh token. */
 export const DEFAULT_OAUTH_SCOPE = 'profile email offline_access';
 
 export interface OAuthClientOptions {
-  /** Origin of the LobeHub deployment, defaults to LobeHub Cloud */
+  /** Origin of the NorthCX deployment, defaults to NorthCX Cloud */
   baseURL?: string;
   /** A registered public client, e.g. `example-mobile` */
   clientId: string;
@@ -29,13 +29,13 @@ export interface PkcePair {
   verifier: string;
 }
 
-export class LobeHubOAuthError extends Error {
+export class NorthCXOAuthError extends Error {
   readonly code: string;
   readonly status?: number;
 
   constructor(code: string, message?: string, status?: number) {
     super(message ?? code);
-    this.name = 'LobeHubOAuthError';
+    this.name = 'NorthCXOAuthError';
     this.code = code;
     this.status = status;
   }
@@ -70,7 +70,7 @@ const base64Url = (bytes: Uint8Array) => {
 export const createPkcePair = async (): Promise<PkcePair> => {
   const crypto = globalThis.crypto;
   if (!crypto?.subtle)
-    throw new LobeHubOAuthError('pkce_unavailable', 'crypto.subtle is not available');
+    throw new NorthCXOAuthError('pkce_unavailable', 'crypto.subtle is not available');
 
   const verifier = base64Url(crypto.getRandomValues(new Uint8Array(32)));
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
@@ -93,7 +93,7 @@ export const createAuthorizationUrl = (
     // oidc-provider only issues a refresh token for offline_access after an explicit consent prompt.
     prompt: 'consent',
     redirect_uri: options.redirectUri,
-    resource: LOBEHUB_API_RESOURCE,
+    resource: NORTHCX_API_RESOURCE,
     response_type: 'code',
     scope: options.scope ?? DEFAULT_OAUTH_SCOPE,
     state: options.state,
@@ -105,12 +105,12 @@ export const createAuthorizationUrl = (
  */
 export const parseAuthorizationCallback = (callbackUrl: string, expectedState: string): string => {
   const error = queryParam(callbackUrl, 'error');
-  if (error) throw new LobeHubOAuthError(error, queryParam(callbackUrl, 'error_description'));
+  if (error) throw new NorthCXOAuthError(error, queryParam(callbackUrl, 'error_description'));
   if (queryParam(callbackUrl, 'state') !== expectedState)
-    throw new LobeHubOAuthError('state_mismatch');
+    throw new NorthCXOAuthError('state_mismatch');
 
   const code = queryParam(callbackUrl, 'code');
-  if (!code) throw new LobeHubOAuthError('missing_code');
+  if (!code) throw new NorthCXOAuthError('missing_code');
   return code;
 };
 
@@ -128,13 +128,13 @@ const requestTokens = async (
   const body = (await response.json().catch(() => ({}))) as Record<string, unknown>;
 
   if (!response.ok) {
-    throw new LobeHubOAuthError(
+    throw new NorthCXOAuthError(
       typeof body.error === 'string' ? body.error : `http_${response.status}`,
       typeof body.error_description === 'string' ? body.error_description : undefined,
       response.status,
     );
   }
-  if (typeof body.access_token !== 'string') throw new LobeHubOAuthError('missing_access_token');
+  if (typeof body.access_token !== 'string') throw new NorthCXOAuthError('missing_access_token');
 
   return {
     accessToken: body.access_token,

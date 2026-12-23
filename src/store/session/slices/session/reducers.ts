@@ -1,21 +1,24 @@
 import { produce } from 'immer';
 
-import { type LobeSession, type LobeSessions } from '@/types/session';
+import { type NorthCXSession, type NorthCXSessions } from '@/types/session';
 
 interface AddSession {
-  session: LobeSession;
+  session: NorthCXSession;
   type: 'addSession';
 }
 
 interface UpdateSession {
   id: string;
   type: 'updateSession';
-  value: Partial<LobeSession>;
+  value: Partial<NorthCXSession>;
 }
 
 export type SessionDispatch = AddSession | UpdateSession;
 
-export const sessionsReducer = (state: LobeSessions, payload: SessionDispatch): LobeSessions => {
+export const sessionsReducer = (
+  state: NorthCXSessions,
+  payload: SessionDispatch,
+): NorthCXSessions => {
   switch (payload.type) {
     case 'addSession': {
       return produce(state, (draft) => {

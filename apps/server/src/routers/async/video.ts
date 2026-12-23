@@ -26,7 +26,7 @@ import { buildVideoGenerationFilePayload } from '@/server/services/generation/vi
 import { measureVideoOutputUsage } from '@/server/services/generation/videoOutputUsage';
 import { FileSource } from '@/types/files';
 
-const log = debug('lobe-video:async');
+const log = debug('northcx-video:async');
 
 const videoProcedure = asyncAuthedProcedure.use(async (opts) => {
   const { ctx } = opts;

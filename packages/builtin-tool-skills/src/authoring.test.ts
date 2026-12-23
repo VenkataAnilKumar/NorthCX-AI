@@ -29,9 +29,9 @@ const offersAuthoring = (manifest: { api: { name: string }[] } | null | undefine
   authoringApis.filter((name) => apiNames(manifest).includes(name)).sort();
 
 describe('skills tool identifier', () => {
-  it('is builtin-skills, with lobe-skills kept as the legacy alias', () => {
+  it('is builtin-skills, with northcx-skills kept as the legacy alias', () => {
     expect(SkillsIdentifier).toBe('builtin-skills');
-    expect(LegacySkillsIdentifier).toBe('lobe-skills');
+    expect(LegacySkillsIdentifier).toBe('northcx-skills');
     expect(SkillsManifest.identifier).toBe(SkillsIdentifier);
     expect(DesktopSkillsManifest.identifier).toBe(SkillsIdentifier);
   });
@@ -39,9 +39,9 @@ describe('skills tool identifier', () => {
   it('matches both ids and normalizes only the legacy one', () => {
     expect(isSkillsIdentifier(SkillsIdentifier)).toBe(true);
     expect(isSkillsIdentifier(LegacySkillsIdentifier)).toBe(true);
-    expect(isSkillsIdentifier('lobe-skill-store')).toBe(false);
+    expect(isSkillsIdentifier('northcx-skill-store')).toBe(false);
     expect(normalizeSkillsIdentifier(LegacySkillsIdentifier)).toBe(SkillsIdentifier);
-    expect(normalizeSkillsIdentifier('lobe-task')).toBe('lobe-task');
+    expect(normalizeSkillsIdentifier('northcx-task')).toBe('northcx-task');
   });
 });
 
@@ -154,7 +154,7 @@ describe('SkillsExecutionRuntime authoring', () => {
       files: [],
       id: 'skl_1',
       name: 'weekly-report',
-      url: 'https://app.lobehub.com/skills/skl_1',
+      url: 'https://app.example.com/skills/skl_1',
       version: 1,
     } as never);
     const runtime = new SkillsExecutionRuntime({
@@ -169,8 +169,8 @@ describe('SkillsExecutionRuntime authoring', () => {
       note: 'first version',
     });
 
-    expect(result.content).toContain('https://app.lobehub.com/skills/skl_1');
-    expect(result.state).toMatchObject({ url: 'https://app.lobehub.com/skills/skl_1' });
+    expect(result.content).toContain('https://app.example.com/skills/skl_1');
+    expect(result.state).toMatchObject({ url: 'https://app.example.com/skills/skl_1' });
   });
 
   it.each([...SKILL_AUTHORING_API_NAMES])(

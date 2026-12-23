@@ -1,6 +1,6 @@
-import { type LobeAgentConfig } from '@/types/agent';
+import { type NorthCXAgentConfig } from '@/types/agent';
 
 export interface UpdateAgentResult {
-  agent?: LobeAgentConfig;
+  agent?: NorthCXAgentConfig;
   success: boolean;
 }

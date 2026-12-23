@@ -1,4 +1,4 @@
-import { ActivatorApiName, LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
+import { ActivatorApiName, NorthCXActivatorIdentifier } from '@northcx/builtin-tool-activator';
 import {
   AgentDocumentsApiName,
   AgentDocumentsIdentifier,
@@ -10,9 +10,9 @@ import {
   KnowledgeBaseApiName,
   KnowledgeBaseIdentifier,
 } from '@northcx/builtin-tool-knowledge-base';
-import { LobeAgentApiName, LobeAgentIdentifier } from '@northcx/builtin-tool-lobe-agent';
 import { LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
 import { MemoryApiName, MemoryIdentifier } from '@northcx/builtin-tool-memory';
+import { NorthCXAgentApiName, NorthCXAgentIdentifier } from '@northcx/builtin-tool-northcx-agent';
 import { RemoteDeviceIdentifier } from '@northcx/builtin-tool-remote-device';
 import {
   LegacySkillsIdentifier,
@@ -40,29 +40,31 @@ describe('AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS', () => {
   it('does not allowlist the confirmed creator-data leak tools', () => {
     for (const identifier of [
       AgentManagementIdentifier,
-      'lobe-local-system',
-      'lobe-creds',
-      'lobe-task',
+      'northcx-local-system',
+      'northcx-creds',
+      'northcx-task',
     ]) {
       expect(AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS.has(identifier)).toBe(false);
     }
   });
 
-  // `lobe-cloud-sandbox` is allowlisted despite its general-purpose reach: a
+  // `northcx-cloud-sandbox` is allowlisted despite its general-purpose reach: a
   // share visitor's run gets an isolated per-topic sandbox session with no
   // `lh` CLI JWT shim, so it cannot mint or exfiltrate the creator's
   // credentials — see the allowed-builtins section of `README.md`.
-  it('allowlists lobe-cloud-sandbox now that visitor runs get a credential-free sandbox session', () => {
-    expect(AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS.has('lobe-cloud-sandbox')).toBe(true);
+  it('allowlists northcx-cloud-sandbox now that visitor runs get a credential-free sandbox session', () => {
+    expect(AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS.has('northcx-cloud-sandbox')).toBe(true);
   });
 
   it('allowlists video generation but still requires the owner grant to dispatch it', () => {
-    expect(AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS.has('lobe-video-generation')).toBe(true);
-    expect(isShareBlockedBuiltinDispatch({}, 'lobe-video-generation', 'generateVideo')).toBe(true);
+    expect(AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS.has('northcx-video-generation')).toBe(true);
+    expect(isShareBlockedBuiltinDispatch({}, 'northcx-video-generation', 'generateVideo')).toBe(
+      true,
+    );
     expect(
       isShareBlockedBuiltinDispatch(
-        { toolGrants: [{ identifier: 'lobe-video-generation' }] },
-        'lobe-video-generation',
+        { toolGrants: [{ identifier: 'northcx-video-generation' }] },
+        'northcx-video-generation',
         'generateVideo',
       ),
     ).toBe(false);
@@ -221,19 +223,19 @@ describe('isShareBlockedBuiltinDispatch', () => {
   it('passes an enabled builtin with no intervention semantics', () => {
     expect(
       isShareBlockedBuiltinDispatch(
-        { toolGrants: [{ identifier: LobeAgentIdentifier }] },
-        LobeAgentIdentifier,
-        LobeAgentApiName.analyzeMedia,
+        { toolGrants: [{ identifier: NorthCXAgentIdentifier }] },
+        NorthCXAgentIdentifier,
+        NorthCXAgentApiName.analyzeMedia,
       ),
     ).toBe(false);
   });
 
   it('passes an approved intervention-gated API on an enabled tool', () => {
-    for (const apiName of [LobeAgentApiName.createPlan, LobeAgentApiName.askUserQuestion]) {
+    for (const apiName of [NorthCXAgentApiName.createPlan, NorthCXAgentApiName.askUserQuestion]) {
       expect(
         isShareBlockedBuiltinDispatch(
-          { toolGrants: [{ identifier: LobeAgentIdentifier }] },
-          LobeAgentIdentifier,
+          { toolGrants: [{ identifier: NorthCXAgentIdentifier }] },
+          NorthCXAgentIdentifier,
           apiName,
         ),
       ).toBe(false);
@@ -247,16 +249,16 @@ describe('isShareBlockedBuiltinDispatch', () => {
     // dedicated dispatch rule.
     expect(
       isShareBlockedBuiltinDispatch(
-        { toolGrants: [{ identifier: LobeAgentIdentifier }] },
-        LobeAgentIdentifier,
-        LobeAgentApiName.callSubAgent,
+        { toolGrants: [{ identifier: NorthCXAgentIdentifier }] },
+        NorthCXAgentIdentifier,
+        NorthCXAgentApiName.callSubAgent,
       ),
     ).toBe(true);
     expect(
       isShareBlockedBuiltinDispatch(
-        { toolGrants: [{ identifier: LobeAgentIdentifier }] },
-        LobeAgentIdentifier,
-        LobeAgentApiName.cancelSubAgent,
+        { toolGrants: [{ identifier: NorthCXAgentIdentifier }] },
+        NorthCXAgentIdentifier,
+        NorthCXAgentApiName.cancelSubAgent,
       ),
     ).toBe(true);
   });
@@ -414,26 +416,36 @@ describe('isShareBlockedBuiltinDispatch', () => {
 
   it('a per-API grant grants only the named API, not the whole identifier', () => {
     const enabled = {
-      toolGrants: [{ apis: [LobeAgentApiName.analyzeMedia], identifier: LobeAgentIdentifier }],
+      toolGrants: [
+        { apis: [NorthCXAgentApiName.analyzeMedia], identifier: NorthCXAgentIdentifier },
+      ],
     };
 
     expect(
-      isShareBlockedBuiltinDispatch(enabled, LobeAgentIdentifier, LobeAgentApiName.analyzeMedia),
+      isShareBlockedBuiltinDispatch(
+        enabled,
+        NorthCXAgentIdentifier,
+        NorthCXAgentApiName.analyzeMedia,
+      ),
     ).toBe(false);
     // updatePlan carries no intervention config either, so only the picker's
     // per-API scoping is what blocks it here.
     expect(
-      isShareBlockedBuiltinDispatch(enabled, LobeAgentIdentifier, LobeAgentApiName.updatePlan),
+      isShareBlockedBuiltinDispatch(
+        enabled,
+        NorthCXAgentIdentifier,
+        NorthCXAgentApiName.updatePlan,
+      ),
     ).toBe(true);
   });
 });
 
-describe('isShareBlockedBuiltinDispatch — lobe-activator', () => {
+describe('isShareBlockedBuiltinDispatch — northcx-activator', () => {
   it('allows activateTools once the share grants any tool', () => {
     expect(
       isShareBlockedBuiltinDispatch(
         { toolGrants: [{ identifier: CalculatorIdentifier }] },
-        LobeActivatorIdentifier,
+        NorthCXActivatorIdentifier,
         ActivatorApiName.activateTools,
       ),
     ).toBe(false);
@@ -441,12 +453,12 @@ describe('isShareBlockedBuiltinDispatch — lobe-activator', () => {
 
   it('blocks the activator on a share that grants no tool', () => {
     expect(
-      isShareBlockedBuiltinDispatch({}, LobeActivatorIdentifier, ActivatorApiName.activateTools),
+      isShareBlockedBuiltinDispatch({}, NorthCXActivatorIdentifier, ActivatorApiName.activateTools),
     ).toBe(true);
     expect(
       isShareBlockedBuiltinDispatch(
         { skillGrants: ['pdf-report'] },
-        LobeActivatorIdentifier,
+        NorthCXActivatorIdentifier,
         ActivatorApiName.activateTools,
       ),
     ).toBe(true);
@@ -455,8 +467,8 @@ describe('isShareBlockedBuiltinDispatch — lobe-activator', () => {
   it('blocks the runtime-only activateSkill method even under a stored toolset-level entry', () => {
     expect(
       isShareBlockedBuiltinDispatch(
-        { toolGrants: [{ identifier: LobeActivatorIdentifier }, { identifier: 'mcp-github' }] },
-        LobeActivatorIdentifier,
+        { toolGrants: [{ identifier: NorthCXActivatorIdentifier }, { identifier: 'mcp-github' }] },
+        NorthCXActivatorIdentifier,
         ActivatorApiName.activateSkill,
       ),
     ).toBe(true);
@@ -470,15 +482,15 @@ describe('isShareBlockedBuiltinDispatch — lobe-activator', () => {
     expect(
       isShareBlockedBuiltinDispatch(
         permissions,
-        LobeActivatorIdentifier,
+        NorthCXActivatorIdentifier,
         ActivatorApiName.activateTools,
       ),
     ).toBe(false);
     expect(
       isShareBlockedBuiltinDispatch(
         permissions,
-        LobeAgentIdentifier,
-        LobeAgentApiName.analyzeMedia,
+        NorthCXAgentIdentifier,
+        NorthCXAgentApiName.analyzeMedia,
       ),
     ).toBe(true);
     expect(

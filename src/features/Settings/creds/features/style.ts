@@ -15,7 +15,7 @@ export const styles = stylex.create({
     backgroundColor: { 'default': null, ':hover': cssVar.colorFillQuaternary },
   },
   container: {
-    paddingBlock: densityTokens['--lobe-density-content-gap'],
+    paddingBlock: densityTokens['--northcx-density-content-gap'],
     paddingInline: 0,
   },
   // Compact density: 6px block padding, 36px tile, 14px title → ~55px two-line rows.

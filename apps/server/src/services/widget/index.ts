@@ -4,7 +4,7 @@ import { validateCronPattern } from '@northcx/utils/cronEval';
 
 import { UserModel } from '@/database/models/user';
 import { type CreateWidgetVersionInput, WidgetModel } from '@/database/models/widget';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { executeWidgetRun, type ResolveWidgetEnv } from './executeRun';
 import { createWidgetSandboxRunner } from './sandbox';
@@ -61,7 +61,7 @@ export class WidgetService {
   private readonly resolveEnv?: ResolveWidgetEnv;
 
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     workspaceId?: string,
     deps: WidgetServiceDeps = {},

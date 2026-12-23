@@ -39,12 +39,12 @@ const pr = (
 });
 
 describe('WorkModel.listTopicsByPullRequest', () => {
-  const identifier = 'lobeHub/lobehub#42';
+  const identifier = 'northcxHub/northcx#42';
   const link = (source: 'branch' | 'manual') => ({
     identifier,
     linkedAt: '2026-11-01T00:00:00Z',
     source,
-    url: 'https://github.com/lobeHub/lobehub/pull/42',
+    url: 'https://github.com/northcxHub/northcx/pull/42',
     vouched: true,
   });
 
@@ -77,7 +77,7 @@ describe('WorkModel.listTopicsByPullRequest', () => {
     expect(matches.map((topic) => topic.topicId).sort()).toEqual(
       ['branch', 'manual', 'work-other', topicId].sort(),
     );
-    expect(await model.listTopicsByPullRequest('lobehub/lobehub#43')).toEqual([]);
+    expect(await model.listTopicsByPullRequest('northcx/northcx#43')).toEqual([]);
   });
 
   it('keeps personal, workspace, trashed and Agent Share topics fenced', async () => {
@@ -165,14 +165,14 @@ describe('WorkModel.listTopicPullRequests', () => {
   it('lists every pull request linked to the topic once, latest link first', async () => {
     const model = new WorkModel(serverDB, userId);
     await model.registerExternal(
-      pr('lobehub/lobehub#1', 'call-1', {
+      pr('northcx/northcx#1', 'call-1', {
         metadata: { baseBranch: 'canary', headBranch: 'feat/a' },
       }),
     );
-    await model.registerExternal(pr('lobehub/lobehub#2', 'call-2', { threadId }));
+    await model.registerExternal(pr('northcx/northcx#2', 'call-2', { threadId }));
     // A later command on #1 (merge) links it again — still one row, now newest.
     await model.registerExternal(
-      pr('lobehub/lobehub#1', 'call-3', {
+      pr('northcx/northcx#1', 'call-3', {
         changeType: 'updated',
         patchFields: ['identifier', 'status'],
         status: 'merged',
@@ -182,17 +182,17 @@ describe('WorkModel.listTopicPullRequests', () => {
     const items = await model.listTopicPullRequests(topicId);
 
     expect(items.map((item) => item.identifier)).toEqual([
-      'lobehub/lobehub#1',
-      'lobehub/lobehub#2',
+      'northcx/northcx#1',
+      'northcx/northcx#2',
     ]);
     expect(items[0]).toMatchObject({
       baseBranch: 'canary',
       headBranch: 'feat/a',
       number: 1,
-      repoFullName: 'lobehub/lobehub',
+      repoFullName: 'northcx/northcx',
       status: 'merged',
-      title: 'PR lobehub/lobehub#1',
-      url: 'https://github.com/lobehub/lobehub/pull/1',
+      title: 'PR northcx/northcx#1',
+      url: 'https://github.com/northcx/northcx/pull/1',
     });
     expect(items[0].linkedAt).toBeInstanceOf(Date);
   });
@@ -202,10 +202,10 @@ describe('WorkModel.listTopicPullRequests', () => {
     await serverDB.insert(topics).values({ id: otherTopicId, userId });
     const model = new WorkModel(serverDB, userId);
     await model.registerExternal(
-      pr('lobehub/lobehub#3', 'call-issue', { resourceType: 'github_issue' }),
+      pr('northcx/northcx#3', 'call-issue', { resourceType: 'github_issue' }),
     );
-    await model.registerExternal(pr('lobehub/lobehub#4', 'call-other', { topicId: otherTopicId }));
-    await new WorkModel(serverDB, userId2).registerExternal(pr('lobehub/lobehub#5', 'call-user2'));
+    await model.registerExternal(pr('northcx/northcx#4', 'call-other', { topicId: otherTopicId }));
+    await new WorkModel(serverDB, userId2).registerExternal(pr('northcx/northcx#5', 'call-user2'));
 
     expect(await model.listTopicPullRequests(topicId)).toEqual([]);
     expect((await model.listTopicPullRequests(otherTopicId)).map((i) => i.number)).toEqual([4]);
@@ -215,9 +215,9 @@ describe('WorkModel.listTopicPullRequests', () => {
     const otherTopicId = 'work-test-origin-topic';
     await serverDB.insert(topics).values({ id: otherTopicId, userId });
     const model = new WorkModel(serverDB, userId);
-    await model.registerExternal(pr('lobehub/lobehub#6', 'call-origin', { topicId: otherTopicId }));
+    await model.registerExternal(pr('northcx/northcx#6', 'call-origin', { topicId: otherTopicId }));
     await model.registerExternal(
-      pr('lobehub/lobehub#6', 'call-here', { changeType: 'updated', patchFields: ['identifier'] }),
+      pr('northcx/northcx#6', 'call-here', { changeType: 'updated', patchFields: ['identifier'] }),
     );
 
     expect((await model.listTopicPullRequests(topicId)).map((i) => i.number)).toEqual([6]);
@@ -225,29 +225,29 @@ describe('WorkModel.listTopicPullRequests', () => {
 
   it('skips a pull request Work whose identity is not owner/repo#number', async () => {
     const model = new WorkModel(serverDB, userId);
-    await model.registerExternal(pr('lobehub/lobehub#7', 'call-ok'));
+    await model.registerExternal(pr('northcx/northcx#7', 'call-ok'));
     await model.registerExternal({
-      ...pr('lobehub/lobehub#7', 'call-bad'),
+      ...pr('northcx/northcx#7', 'call-bad'),
       identifier: 'not-a-pr',
       resourceId: 'not-a-pr',
     });
 
     expect((await model.listTopicPullRequests(topicId)).map((i) => i.identifier)).toEqual([
-      'lobehub/lobehub#7',
+      'northcx/northcx#7',
     ]);
   });
 
   it('reports how the topic linked each PR', async () => {
     const model = new WorkModel(serverDB, userId);
-    await model.registerExternal(pr('lobehub/lobehub#10', 'call-create'));
+    await model.registerExternal(pr('northcx/northcx#10', 'call-create'));
     await model.registerExternal(
-      pr('lobehub/lobehub#11', 'call-merge', {
+      pr('northcx/northcx#11', 'call-merge', {
         changeType: 'updated',
         patchFields: ['identifier'],
       }),
     );
     await model.registerExternal(
-      pr('lobehub/lobehub#12', 'call-push', {
+      pr('northcx/northcx#12', 'call-push', {
         changeType: 'updated',
         metadata: { headBranch: 'feat/p', pullRequestLink: 'push' },
         patchFields: ['identifier'],
@@ -263,7 +263,7 @@ describe('WorkModel.listTopicPullRequests', () => {
   it('reports a PR first linked by a push as command once a command names it', async () => {
     const model = new WorkModel(serverDB, userId);
     await model.registerExternal(
-      pr('lobehub/lobehub#20', 'call-push', {
+      pr('northcx/northcx#20', 'call-push', {
         changeType: 'updated',
         metadata: { headBranch: 'feat/p', pullRequestLink: 'push' },
         patchFields: ['identifier'],
@@ -271,7 +271,7 @@ describe('WorkModel.listTopicPullRequests', () => {
     );
     // gh pr edit 20: the normalizer stamps its own marker over the merged metadata.
     await model.registerExternal(
-      pr('lobehub/lobehub#20', 'call-edit', {
+      pr('northcx/northcx#20', 'call-edit', {
         changeType: 'updated',
         metadata: { pullRequestLink: 'command' },
         patchFields: ['identifier', 'title'],
@@ -295,11 +295,11 @@ describe('WorkModel.listTopicsPullRequests', () => {
       { id: emptyTopicId, userId },
     ]);
     const model = new WorkModel(serverDB, userId);
-    await model.registerExternal(pr('lobehub/lobehub#30', 'call-30'));
-    await model.registerExternal(pr('lobehub/lobehub#31', 'call-31'));
+    await model.registerExternal(pr('northcx/northcx#30', 'call-30'));
+    await model.registerExternal(pr('northcx/northcx#31', 'call-31'));
     // The same PR touched by both topics is listed for each.
     await model.registerExternal(
-      pr('lobehub/lobehub#30', 'call-30-second', {
+      pr('northcx/northcx#30', 'call-30-second', {
         changeType: 'updated',
         patchFields: ['identifier', 'status'],
         status: 'merged',
@@ -307,7 +307,7 @@ describe('WorkModel.listTopicsPullRequests', () => {
       }),
     );
     await new WorkModel(serverDB, userId2).registerExternal(
-      pr('lobehub/lobehub#32', 'call-user2', { topicId: secondTopicId }),
+      pr('northcx/northcx#32', 'call-user2', { topicId: secondTopicId }),
     );
 
     const byTopic = await model.listTopicsPullRequests([topicId, secondTopicId, emptyTopicId]);

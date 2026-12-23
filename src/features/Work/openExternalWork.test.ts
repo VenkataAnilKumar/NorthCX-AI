@@ -14,12 +14,12 @@ vi.mock('@/store/global', () => ({
 const openAppLink = vi.hoisted(() => vi.fn(() => false));
 vi.mock('@/features/MCPApp/openAppLink', () => ({ openAppLink }));
 
-const PR_URL = 'https://github.com/lobehub/lobehub/pull/22293';
+const PR_URL = 'https://github.com/northcx/northcx/pull/22293';
 
 describe('isSamePullRequestUrl', () => {
   it('matches the same PR across case, sub-pages, query and fragment', () => {
     expect(isSamePullRequestUrl(PR_URL, PR_URL)).toBe(true);
-    expect(isSamePullRequestUrl(PR_URL, 'https://github.com/LobeHub/LobeHub/pull/22293')).toBe(
+    expect(isSamePullRequestUrl(PR_URL, 'https://github.com/NorthCX/NorthCX/pull/22293')).toBe(
       true,
     );
     expect(isSamePullRequestUrl(PR_URL, `${PR_URL}/files`)).toBe(true);
@@ -27,13 +27,13 @@ describe('isSamePullRequestUrl', () => {
   });
 
   it('rejects another PR, repo, issue, or a missing URL', () => {
-    expect(isSamePullRequestUrl(PR_URL, 'https://github.com/lobehub/lobehub/pull/2229')).toBe(
+    expect(isSamePullRequestUrl(PR_URL, 'https://github.com/northcx/northcx/pull/2229')).toBe(
       false,
     );
-    expect(isSamePullRequestUrl(PR_URL, 'https://github.com/lobehub/lobe-ui/pull/22293')).toBe(
+    expect(isSamePullRequestUrl(PR_URL, 'https://github.com/northcx/northcx-ui/pull/22293')).toBe(
       false,
     );
-    expect(isSamePullRequestUrl(PR_URL, 'https://github.com/lobehub/lobehub/issues/22293')).toBe(
+    expect(isSamePullRequestUrl(PR_URL, 'https://github.com/northcx/northcx/issues/22293')).toBe(
       false,
     );
     expect(isSamePullRequestUrl(PR_URL, undefined)).toBe(false);
@@ -64,7 +64,7 @@ describe('openExternalWork', () => {
   });
 
   it('falls back to the URL when the sidebar shows another PR or none', () => {
-    globalState.workingSidebarPullRequestUrl = 'https://github.com/lobehub/lobehub/pull/1';
+    globalState.workingSidebarPullRequestUrl = 'https://github.com/northcx/northcx/pull/1';
     openExternalWork(PR_URL);
     globalState.workingSidebarPullRequestUrl = undefined;
     openExternalWork(PR_URL);

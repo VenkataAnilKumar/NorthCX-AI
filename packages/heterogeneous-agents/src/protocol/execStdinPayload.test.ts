@@ -2,7 +2,7 @@ import type * as BusinessConst from '@northcx/business-const';
 import { describe, expect, it, vi } from 'vitest';
 
 import { buildHeteroExecStdinPayload } from './execStdinPayload';
-import { lobeHubCliGuideBlock } from './lobeHubCliGuide';
+import { northcxHubCliGuideBlock } from './northcxHubCliGuide';
 
 vi.mock('@northcx/business-const', async (importOriginal) => ({
   ...(await importOriginal<typeof BusinessConst>()),
@@ -53,7 +53,7 @@ describe('buildHeteroExecStdinPayload', () => {
         },
         // The fallback exists because native resume failed: the CLI is about to
         // start a brand-new session that has never been told about `lh`.
-        lobeHubCliGuideBlock,
+        northcxHubCliGuideBlock,
         { text: 'continue', type: 'text' },
         { source: { id: 'file-1', type: 'url', url: 'https://x/a.png' }, type: 'image' },
       ],
@@ -63,10 +63,10 @@ describe('buildHeteroExecStdinPayload', () => {
     expect(parsed.content[0].text).not.toContain('<previous_conversation>');
   });
 
-  it('introduces the LobeHub CLI when the run opens a new session', () => {
+  it('introduces the NorthCX CLI when the run opens a new session', () => {
     const payload = buildHeteroExecStdinPayload({ isNewSession: true, prompt: 'hello' });
 
-    expect(JSON.parse(payload)).toEqual([lobeHubCliGuideBlock, { text: 'hello', type: 'text' }]);
+    expect(JSON.parse(payload)).toEqual([northcxHubCliGuideBlock, { text: 'hello', type: 'text' }]);
   });
 
   it('leaves the CLI introduction out of a resumed session', () => {
@@ -197,8 +197,8 @@ describe('buildHeteroExecStdinPayload', () => {
       }),
     );
 
-    expect(JSON.stringify(payload.content)).not.toContain('LobeHub CLI');
-    expect(JSON.stringify(payload.resumeFallback)).not.toContain('LobeHub CLI');
+    expect(JSON.stringify(payload.content)).not.toContain('NorthCX CLI');
+    expect(JSON.stringify(payload.resumeFallback)).not.toContain('NorthCX CLI');
   });
 
   it('leaves out every lh guide for a runtimePrompt none run that keeps its own tools', () => {
@@ -214,13 +214,13 @@ describe('buildHeteroExecStdinPayload', () => {
     expect(payload.runtimePrompt).toBe('none');
     expect(payload.builtinTools).toBeUndefined();
     expect(payload.content).toEqual([{ text: 'see <refer_topic id="t1" />', type: 'text' }]);
-    expect(JSON.stringify(payload.resumeFallback)).not.toContain('LobeHub CLI');
+    expect(JSON.stringify(payload.resumeFallback)).not.toContain('NorthCX CLI');
     expect(JSON.stringify(payload.resumeFallback)).not.toContain('lh topic view');
   });
 
   it('keeps the lh guide and the historical shape without runtimePrompt none', () => {
     const payload = JSON.parse(buildHeteroExecStdinPayload({ isNewSession: true, prompt: 'hi' }));
 
-    expect(payload).toEqual([lobeHubCliGuideBlock, { text: 'hi', type: 'text' }]);
+    expect(payload).toEqual([northcxHubCliGuideBlock, { text: 'hi', type: 'text' }]);
   });
 });

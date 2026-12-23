@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { ChatGroupModel } from '@/database/models/chatGroup';
 import { MessageModel } from '@/database/models/message';
 import { TopicModel } from '@/database/models/topic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { assertAgentUsableBy } from '@/database/utils/agent-access';
 
 /**
@@ -43,7 +43,7 @@ const originNotFound = () =>
  * - an optional `messageId` must be a message in that topic.
  */
 export async function assertTaskOriginAccessible(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   ctx: OriginAccessCtx,
   origin: TaskOriginContext,
 ): Promise<void> {
@@ -109,7 +109,7 @@ const isDeliverable = (origin: unknown): boolean => {
  * one that was sent.
  */
 export async function assertTaskOriginPatchAllowed(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   ctx: OriginAccessCtx,
   current: TaskOriginContext | undefined,
   next: unknown,

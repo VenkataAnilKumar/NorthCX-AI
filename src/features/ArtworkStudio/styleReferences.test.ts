@@ -34,7 +34,7 @@ describe('styleReferencesForArtworkStyle', () => {
   });
 
   it('does not offer the style that draws the upstream mascot', () => {
-    expect(ARTWORK_STYLE_OPTIONS).not.toContain('lobe');
+    expect(ARTWORK_STYLE_OPTIONS).not.toContain('northcx');
   });
 
   it.each(ARTWORK_STYLE_OPTIONS)(

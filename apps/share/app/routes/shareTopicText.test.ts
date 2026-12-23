@@ -13,7 +13,7 @@ vi.mock('../lib/serverTrpc', () => ({
 const args = {
   context: { get: () => ({ env: {} }) },
   params: { id: 'share-id' },
-  request: new Request('https://lobehub.com/share/t/share-id/llm.txt'),
+  request: new Request('https://example.com/share/t/share-id/llm.txt'),
 } as unknown as LoaderFunctionArgs;
 
 beforeEach(() => vi.resetAllMocks());

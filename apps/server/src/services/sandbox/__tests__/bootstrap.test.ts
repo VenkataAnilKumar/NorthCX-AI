@@ -40,7 +40,7 @@ describe('buildSandboxFilesInitCommand', () => {
     ]);
 
     // No session-wide guard: every file is checked against its own marker.
-    expect(command).not.toContain('.lobe-files-initialized');
+    expect(command).not.toContain('.northcx-files-initialized');
     expect(command).toContain(`if [ ! -f '${SANDBOX_FILES_MARKER_DIR}/file_a' ]`);
     expect(command).toContain(`if [ ! -f '${SANDBOX_FILES_MARKER_DIR}/file_b' ]`);
     expect(command).toContain(`-o '${SANDBOX_UPLOADED_FILES_DIR}/template v2.pptx'`);

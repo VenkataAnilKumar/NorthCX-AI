@@ -5,7 +5,7 @@ description: 'Use for product search: FtsSearchRepo, pg_search/pg_like/Elasticse
 
 # Product Full-Text Search
 
-This skill covers search over LobeHub-owned product data such as agents, topics, messages, files,
+This skill covers search over NorthCX-owned product data such as agents, topics, messages, files,
 knowledge bases, documents, chat groups, and memories. It does not cover the agent's external web
 search providers under `apps/server/src/services/search/` or builtin web-browsing tools.
 

@@ -1,11 +1,11 @@
 import { expertiseDomains } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import type { ExpertiseModel } from './index';
 
 /** The caller identity every `ExpertiseModel` query is scoped by. */
 export interface ExpertiseContext {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /**
    * The model instance itself. A query that builds on another public method calls it through
    * here, so the call still dispatches through the instance as `this.<method>` did.

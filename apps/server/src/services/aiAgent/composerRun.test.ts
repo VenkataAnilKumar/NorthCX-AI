@@ -47,7 +47,7 @@ describe('startComposerRun', () => {
         appContext: { topicId: 'tpc-new' },
         model: 'gemini-4-argon',
         prompt: 'hi',
-        provider: 'lobehub',
+        provider: 'northcx',
       },
     );
     return execAgent.mock.calls[0][0];
@@ -56,7 +56,7 @@ describe('startComposerRun', () => {
   it('runs on the model the composer sends for a new topic', async () => {
     expect(await runWithModel(false)).toMatchObject({
       model: 'gemini-4-argon',
-      provider: 'lobehub',
+      provider: 'northcx',
     });
   });
 

@@ -6,7 +6,7 @@ import { parseClientMetadata } from '../clientMetadata';
 describe('parseClientMetadata', () => {
   it('should parse the current iOS mobile user agent', () => {
     const headers = new Headers({
-      'user-agent': 'LobeHub-Mobile/ios-v1.2.0',
+      'user-agent': 'NorthCX-Mobile/ios-v1.2.0',
     });
 
     expect(parseClientMetadata(headers)).toEqual({
@@ -18,7 +18,7 @@ describe('parseClientMetadata', () => {
 
   it('should parse the current Android mobile user agent', () => {
     const headers = new Headers({
-      'user-agent': 'LobeHub-Mobile/android-v2.0.0-beta.1',
+      'user-agent': 'NorthCX-Mobile/android-v2.0.0-beta.1',
     });
 
     expect(parseClientMetadata(headers)).toEqual({
@@ -30,7 +30,7 @@ describe('parseClientMetadata', () => {
 
   it('should parse the CLI user agent', () => {
     const headers = new Headers({
-      'user-agent': '@lobehub/cli/0.0.512',
+      'user-agent': '@example/cli/0.0.512',
     });
 
     expect(parseClientMetadata(headers)).toEqual({
@@ -41,11 +41,11 @@ describe('parseClientMetadata', () => {
 
   it('should parse the desktop user agent', () => {
     const headers = new Headers({
-      'user-agent': 'LobeHub Desktop/1.2.3',
+      'user-agent': 'NorthCX Desktop/1.2.3',
     });
 
     expect(parseClientMetadata(headers)).toEqual({
-      app: 'lobehub',
+      app: 'northcx',
       type: 'desktop',
       version: '1.2.3',
     });
@@ -64,8 +64,8 @@ describe('parseClientMetadata', () => {
   });
 
   it.each([
-    ['LobeHub-iOS/2.0', '2.0'],
-    ['LobeHub/1 CFNetwork/3860.300.31 Darwin/25.3.0', '1'],
+    ['NorthCX-iOS/2.0', '2.0'],
+    ['NorthCX/1 CFNetwork/3860.300.31 Darwin/25.3.0', '1'],
   ])('should parse a legacy iOS user agent', (userAgent, version) => {
     expect(parseClientMetadata(new Headers({ 'user-agent': userAgent }))).toEqual({
       platform: 'ios',
@@ -98,11 +98,11 @@ describe('parseClientMetadata', () => {
   it('should prefer a native user agent over the web version header', () => {
     const headers = new Headers({
       [CLIENT_VERSION_HEADER]: '2.2.10',
-      'user-agent': 'LobeHub Desktop/1.2.3',
+      'user-agent': 'NorthCX Desktop/1.2.3',
     });
 
     expect(parseClientMetadata(headers)).toEqual({
-      app: 'lobehub',
+      app: 'northcx',
       type: 'desktop',
       version: '1.2.3',
     });

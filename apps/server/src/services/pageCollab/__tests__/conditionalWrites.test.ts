@@ -4,14 +4,14 @@ import { TRPCError } from '@trpc/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as Y from 'yjs';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { DocumentService } from '@/server/services/document';
 
 import { updateDocumentThroughRoom, writePageBodyThroughRoom } from '../bodyWriter';
 import { openPageFork, projectPageState } from '../fork';
 
 // Nothing on these paths reaches the database: the document service, persist and Redis are mocked.
-const db = {} as unknown as LobeChatDatabase;
+const db = {} as unknown as NorthCXDatabase;
 
 const env = vi.hoisted(() => ({
   AGENT_GATEWAY_SERVICE_TOKEN: 'token',

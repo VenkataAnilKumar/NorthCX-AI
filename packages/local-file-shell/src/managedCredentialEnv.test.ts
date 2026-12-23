@@ -6,7 +6,7 @@ it('accepts multiple database URLs in one credential', () => {
   const names = [
     'CLOUD_DATABASE_URL',
     'DATABASE_URL',
-    'LOBEHUB_DATABASE_URL',
+    'NORTHCX_DATABASE_URL',
     'MARKET_DATABASE_URL',
   ];
   expect(isManagedCredentialEnv(Object.fromEntries(names.map((name) => [name, 'fixture'])))).toBe(
@@ -30,7 +30,7 @@ it('enforces field, count and size limits without dropping unsafe keys', () => {
     { EXAMPLE_TOKEN: 'x'.repeat(8193) },
     { EXAMPLE_TOKEN: 1 },
     { EXAMPLE_TOKEN: 'x\0y' },
-    { LOBEHUB_CLI_API_KEY: 'x' },
+    { NORTHCX_CLI_API_KEY: 'x' },
     JSON.parse('{"EXAMPLE_TOKEN":"x","__proto__":"x"}'),
   ]) {
     expect(isManagedCredentialEnv(value)).toBe(false);

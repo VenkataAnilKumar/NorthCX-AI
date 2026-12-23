@@ -65,7 +65,7 @@ export const useAgentList = (limitDefault = true) => {
   return useMemo(() => {
     // Filter BEFORE the page-size cut so an unpin doesn't shrink the page.
     const filteredUngrouped = keep(ungroupedAgents);
-    // Lobe AI is an ordinary row that leads its bucket by default (the server
+    // NorthCX AI is an ordinary row that leads its bucket by default (the server
     // sorts it first), so it stays inside the page and can be pinned, filed or
     // outranked by pinning other Agents like any Agent.
     const pageUngrouped = limitDefault

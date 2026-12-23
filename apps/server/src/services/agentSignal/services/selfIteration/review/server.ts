@@ -11,7 +11,7 @@ import { AgentSignalNightlyReviewModel } from '@/database/models/agentSignal/nig
 import { AgentSignalReviewContextModel } from '@/database/models/agentSignal/reviewContext';
 import { BriefModel } from '@/database/models/brief';
 import type { BriefItem } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AGENT_SIGNAL_DEFAULTS } from '@/server/services/agentSignal/constants';
 import {
   isAgentSignalEnabledForUser,
@@ -430,7 +430,7 @@ const updateSelfReviewProposalBrief = async ({
 export interface ReviewRuntimePrimitiveDeps {
   agentId: string;
   briefModel: BriefModel;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   localDate: string;
   /** Agent runtime operation id, recorded as the origin of registry skill versions. */
   operationId?: string;

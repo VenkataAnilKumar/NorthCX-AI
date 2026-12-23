@@ -12,10 +12,10 @@ import {
   USER_SKILL_SOURCE,
   users,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { UserSkillModel } from '../userSkill';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'user-skill-coverage-user';
 const model = new UserSkillModel(serverDB, userId);

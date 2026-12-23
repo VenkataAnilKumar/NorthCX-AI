@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { BotWakeConfig } from '@/server/services/conversationWake/types';
 
 import type { CreateDefaultAgentSignalPoliciesOptions } from '../policies';
@@ -23,7 +23,7 @@ export type AgentSignalScenarioExecution = 'async' | 'sync';
 export interface AgentSignalScenarioGateInput {
   /** Bot configuration; the bot-wake gate reads this. */
   botWake?: BotWakeConfig | null;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /** User preference owner; the self-iteration gate reads their Labs switch. */
   userId: string;
 }

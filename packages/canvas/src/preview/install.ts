@@ -20,7 +20,7 @@ export function installCanvasProjectGlobals(
     (resolve, onError) => {
       reject = onError;
       window.addEventListener(
-        'lobe-canvas-project-import',
+        'northcx-canvas-project-import',
         (event) => {
           load = (event as CustomEvent).detail;
           resolve(load!);
@@ -33,7 +33,7 @@ export function installCanvasProjectGlobals(
   void ready.catch(() => {});
   Reflect.set(
     window,
-    '__LOBE_CANVAS_IMPORT__',
+    '__NORTHCX_CANVAS_IMPORT__',
     async (from: string, target: string, options?: unknown) => {
       const url = resolve(from, String(target));
       const importModule = load ?? (await ready);
@@ -43,7 +43,7 @@ export function installCanvasProjectGlobals(
   );
   Reflect.set(
     window,
-    '__LOBE_CANVAS_URL__',
+    '__NORTHCX_CANVAS_URL__',
     (from: string, target: string) => new URL(resolve(from, String(target))),
   );
   const navigate = (event: MouseEvent) => {
@@ -54,12 +54,12 @@ export function installCanvasProjectGlobals(
       document.getElementById(decodeURIComponent(href.slice(1)))?.scrollIntoView();
       return;
     }
-    if (!href?.startsWith('lobe-canvas-page/')) return;
+    if (!href?.startsWith('northcx-canvas-page/')) return;
     event.preventDefault();
-    const target = href.slice('lobe-canvas-page/'.length);
+    const target = href.slice('northcx-canvas-page/'.length);
     window.parent.postMessage(
       {
-        source: 'lobe-canvas',
+        source: 'northcx-canvas',
         type: 'navigate',
         path: decodeURIComponent(target.split('#')[0]),
         hash: target.includes('#') ? target.slice(target.indexOf('#')) : '',
@@ -74,12 +74,12 @@ export function installCanvasProjectGlobals(
     document.removeEventListener('click', navigate);
     for (const url of owned) URL.revokeObjectURL(url);
     owned.length = 0;
-    for (const name of ['__LOBE_CANVAS_IMPORT__', '__LOBE_CANVAS_URL__'])
+    for (const name of ['__NORTHCX_CANVAS_IMPORT__', '__NORTHCX_CANVAS_URL__'])
       Reflect.deleteProperty(window, name);
     reject?.(new Error('Canvas project disposed'));
-    window.removeEventListener('lobe-canvas-dispose', dispose);
+    window.removeEventListener('northcx-canvas-dispose', dispose);
   };
-  window.addEventListener('lobe-canvas-dispose', dispose);
+  window.addEventListener('northcx-canvas-dispose', dispose);
   // Expose the original page only as a base for project-owned resource resolution.
   document.documentElement.dataset.canvasPage = page;
 }
@@ -116,7 +116,7 @@ export function installCanvasProject(
     return url;
   };
   const replace = (source: string) =>
-    source.replaceAll(/lobe-canvas-file\/([\w%.@-]+)/g, (_match, path: string) =>
+    source.replaceAll(/northcx-canvas-file\/([\w%.@-]+)/g, (_match, path: string) =>
       fileUrl(decodeURIComponent(path)),
     );
   try {
@@ -126,13 +126,13 @@ export function installCanvasProject(
     if (!entry || !page.toLowerCase().endsWith('.html'))
       throw new Error(`Missing Canvas page: ${page}`);
     const imports = Object.fromEntries(
-      Object.entries(urls).map(([path, url]) => [`lobe-canvas-project/${path}`, url]),
+      Object.entries(urls).map(([path, url]) => [`northcx-canvas-project/${path}`, url]),
     );
     const injection =
       `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline' blob:; img-src data: blob:; font-src data: blob:; media-src data: blob:; connect-src blob:; form-action 'none'; base-uri 'none'">` +
       `<script>(${bridgeSource})();(${globalsSource})(${serialize(urls)},${serialize(page)},${serialize(owned)});</script>` +
       `<script type="importmap">${serialize({ imports })}</script>` +
-      `<script type="module">window.dispatchEvent(new CustomEvent('lobe-canvas-project-import',{detail:(url,options)=>import(url,options)}));</script>` +
+      `<script type="module">window.dispatchEvent(new CustomEvent('northcx-canvas-project-import',{detail:(url,options)=>import(url,options)}));</script>` +
       (hash
         ? `<script>window.addEventListener('load',()=>document.getElementById(${serialize(decodeURIComponent(hash.slice(1)))})?.scrollIntoView(),{once:true});</script>`
         : '');
@@ -149,7 +149,7 @@ export function installCanvasProject(
   } catch (cause) {
     for (const url of owned) URL.revokeObjectURL(url);
     window.parent.postMessage(
-      { source: 'lobe-canvas', type: 'error', message: String(cause) },
+      { source: 'northcx-canvas', type: 'error', message: String(cause) },
       '*',
     );
   }

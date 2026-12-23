@@ -1,7 +1,7 @@
 /**
  * @vitest-environment happy-dom
  */
-import type * as LobeConst from '@northcx/const';
+import type * as NorthCXConst from '@northcx/const';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -66,10 +66,10 @@ vi.mock('react-i18next', () => ({
 }));
 
 vi.mock('@northcx/const', async (importOriginal) => ({
-  getCliConnectorById: (await importOriginal<typeof LobeConst>()).getCliConnectorById,
-  hasCallableMcpEndpoint: (await importOriginal<typeof LobeConst>()).hasCallableMcpEndpoint,
+  getCliConnectorById: (await importOriginal<typeof NorthCXConst>()).getCliConnectorById,
+  hasCallableMcpEndpoint: (await importOriginal<typeof NorthCXConst>()).hasCallableMcpEndpoint,
   getComposioAppByIdentifier: () => undefined,
-  getLobehubSkillProviderById: () => undefined,
+  getNorthCXSkillProviderById: () => undefined,
 }));
 
 vi.mock('@/hooks/useConnectorManagePolicy', () => ({
@@ -88,10 +88,10 @@ vi.mock('@/store/tool', () => ({
   },
 }));
 
-// The overview reads a LobeHub Skill row; the real selectors drag in the
-// replica / user store chain, and these connectors are not LobeHub Skills.
-vi.mock('@/store/tool/slices/lobehubSkillStore/selectors', () => ({
-  lobehubSkillStoreSelectors: { getServerByIdentifier: () => () => undefined },
+// The overview reads a NorthCX Skill row; the real selectors drag in the
+// replica / user store chain, and these connectors are not NorthCX Skills.
+vi.mock('@/store/tool/slices/northcxSkillStore/selectors', () => ({
+  northcxSkillStoreSelectors: { getServerByIdentifier: () => () => undefined },
 }));
 
 vi.mock('@/store/tool/selectors', () => ({
@@ -328,11 +328,11 @@ describe('ConnectorDetail', () => {
       mocks.toolState.connectors[0] = {
         authorizedByName: 'Avery',
         id: 'connector-1',
-        identifier: 'lobe-calculator',
+        identifier: 'northcx-calculator',
         name: 'Calculator',
         sourceType: ConnectorSourceType.builtin,
       };
-      mocks.toolState.uninstalledBuiltinTools = installed ? [] : ['lobe-calculator'];
+      mocks.toolState.uninstalledBuiltinTools = installed ? [] : ['northcx-calculator'];
       render(<ConnectorDetail connectorId="connector-1" />);
       expect(screen.queryByRole('button', { name: 'Uninstall' })).not.toBeInTheDocument();
       expect(
@@ -404,7 +404,7 @@ describe('ConnectorDetail', () => {
       expect(mocks.toolState.syncBuiltinTool).not.toHaveBeenCalled();
       expect(screen.getByText('connector.connected')).toBeInTheDocument();
       expect(
-        screen.getByRole('button', { name: 'tools.lobehubSkill.disconnect' }),
+        screen.getByRole('button', { name: 'tools.northcxSkill.disconnect' }),
       ).toBeInTheDocument();
     });
 

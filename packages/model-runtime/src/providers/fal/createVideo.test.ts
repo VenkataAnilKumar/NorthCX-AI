@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { clearFalInputSchemaCache } from './catalog';
 import { buildFalVideoRequest, parseFalVideoInferenceId } from './createVideo';
-import { LobeFalAI } from './index';
+import { NorthCXFalAI } from './index';
 import { buildFalCatalogResponse } from './testUtils';
 
 const { queue } = vi.hoisted(() => ({
@@ -150,12 +150,12 @@ describe('buildFalVideoRequest', () => {
   });
 });
 
-describe('LobeFalAI video', () => {
-  let runtime: LobeFalAI;
+describe('NorthCXFalAI video', () => {
+  let runtime: NorthCXFalAI;
 
   beforeEach(() => {
     vi.clearAllMocks();
-    runtime = new LobeFalAI({ apiKey: 'test-key' });
+    runtime = new NorthCXFalAI({ apiKey: 'test-key' });
   });
 
   it('submits to the task endpoint and returns the fal request path as inference id', async () => {
@@ -178,7 +178,7 @@ describe('LobeFalAI video', () => {
 
   it('resolves mapped model ids before routing', async () => {
     queue.submit.mockResolvedValue({ request_id: 'req-2' });
-    const mapped = new LobeFalAI({ apiKey: 'k', modelIdMapping: { 'h3-max': MODEL } });
+    const mapped = new NorthCXFalAI({ apiKey: 'k', modelIdMapping: { 'h3-max': MODEL } });
 
     await mapped.createVideo({ model: 'h3-max', params: { prompt: 'p' } });
 

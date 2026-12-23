@@ -29,7 +29,7 @@ export const eventCardStyles = stylex.create({
     marginBlockEnd: '0',
     marginInline: 0,
     paddingBlock: '8px',
-    // lobe-design-ignore LOBE-SPACING-OFFGRID: same inset as the SCM card's log box, which this card mirrors
+    // northcx-design-ignore NORTHCX-SPACING-OFFGRID: same inset as the SCM card's log box, which this card mirrors
     paddingInline: '10px',
     borderRadius: cssVar.borderRadiusSM,
     fontFamily: cssVar.fontFamilyCode,

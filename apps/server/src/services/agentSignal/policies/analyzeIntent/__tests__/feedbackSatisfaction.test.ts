@@ -3,7 +3,7 @@ import type { SourceAgentUserMessage } from '@northcx/agent-signal/source';
 import { RequestTrigger } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 
 import { createRuntimeProcessorContext } from '../../../runtime/context';
@@ -117,7 +117,7 @@ describe('feedbackSatisfactionJudge', () => {
     const ctx = createFeedbackTestContext();
 
     const processor = createFeedbackSatisfactionJudgeProcessor({
-      db: {} as LobeChatDatabase,
+      db: {} as NorthCXDatabase,
       model: 'gpt-test',
       provider: 'openai',
       userId: 'user_1',
@@ -128,7 +128,7 @@ describe('feedbackSatisfactionJudge', () => {
     );
 
     expect(initModelRuntimeFromDB).toHaveBeenCalledWith(
-      {} as LobeChatDatabase,
+      {} as NorthCXDatabase,
       'user_1',
       'openai',
       undefined,

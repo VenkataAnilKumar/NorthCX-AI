@@ -41,7 +41,7 @@ describe('Antigravity quota sampler', () => {
   });
 
   it('uses the same local authentication environment when probing service quota', async () => {
-    vi.stubEnv('LOBEHUB_CONNECT_SERVICE', '1');
+    vi.stubEnv('NORTHCX_CONNECT_SERVICE', '1');
     vi.stubEnv('SSH_TTY', '/dev/pts/1');
     vi.stubEnv('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus');
     respond(JSON.stringify(envelope()));

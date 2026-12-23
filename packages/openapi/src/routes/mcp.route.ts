@@ -4,14 +4,14 @@ import { Hono } from 'hono';
 import { getServerDB } from '@/database/core/db-adaptor';
 
 import { mcpContextFromHono } from '../mcp/context';
-import { createLobeHubMcpServer } from '../mcp/server';
+import { createNorthCXMcpServer } from '../mcp/server';
 import { requireAuth } from '../middleware/auth';
 
 /** Reported to MCP clients as the server version in `initialize`. */
-export const LOBEHUB_MCP_SERVER_VERSION = '1.0.0';
+export const NORTHCX_MCP_SERVER_VERSION = '1.0.0';
 
 /**
- * `/api/v1/mcp` — LobeHub as an MCP server over Streamable HTTP, for Claude
+ * `/api/v1/mcp` — NorthCX as an MCP server over Streamable HTTP, for Claude
  * Code, Codex, Cursor and other MCP clients.
  *
  * Authenticated like every other route (API key or OIDC token as a Bearer
@@ -44,7 +44,7 @@ McpRoutes.on(['GET', 'DELETE'], '/', (c) =>
 
 McpRoutes.post('/', requireAuth, async (c) => {
   const db = await getServerDB();
-  const server = createLobeHubMcpServer(mcpContextFromHono(c, db), LOBEHUB_MCP_SERVER_VERSION);
+  const server = createNorthCXMcpServer(mcpContextFromHono(c, db), NORTHCX_MCP_SERVER_VERSION);
   const transport = new WebStandardStreamableHTTPServerTransport({
     enableJsonResponse: true,
     sessionIdGenerator: undefined,

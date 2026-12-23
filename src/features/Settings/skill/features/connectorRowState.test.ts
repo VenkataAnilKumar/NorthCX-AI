@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { LobehubSkillStatus } from '@/store/tool/slices/lobehubSkillStore/types';
+import { NorthCXSkillStatus } from '@/store/tool/slices/northcxSkillStore/types';
 
 import {
   canReplaceBorrowedAuthorization,
@@ -78,7 +78,7 @@ describe('isAuthorizedForScope', () => {
   const server = { identifier: 'github', isConnected: true, name: 'GitHub' };
 
   it('should count a row connected by its own authorization', () => {
-    expect(isAuthorizedForScope({ ...server, status: LobehubSkillStatus.CONNECTED })).toBe(true);
+    expect(isAuthorizedForScope({ ...server, status: NorthCXSkillStatus.CONNECTED })).toBe(true);
   });
 
   it('should keep waiting while the workspace still borrows a personal authorization', () => {
@@ -86,14 +86,14 @@ describe('isAuthorizedForScope', () => {
       isAuthorizedForScope({
         ...server,
         reference: { sourceUserId: 'user_owner' },
-        status: LobehubSkillStatus.CONNECTED,
+        status: NorthCXSkillStatus.CONNECTED,
       }),
     ).toBe(false);
   });
 
   it('should not count a missing or unconnected row', () => {
     expect(isAuthorizedForScope(undefined)).toBe(false);
-    expect(isAuthorizedForScope({ ...server, status: LobehubSkillStatus.NOT_CONNECTED })).toBe(
+    expect(isAuthorizedForScope({ ...server, status: NorthCXSkillStatus.NOT_CONNECTED })).toBe(
       false,
     );
   });
@@ -105,7 +105,7 @@ describe('canReplaceBorrowedAuthorization', () => {
     isConnected: true,
     name: 'GitHub',
     reference: { sourceUserId: 'user_owner' },
-    status: LobehubSkillStatus.CONNECTED,
+    status: NorthCXSkillStatus.CONNECTED,
   };
 
   it('should let an admin replace a borrowed personal authorization', () => {

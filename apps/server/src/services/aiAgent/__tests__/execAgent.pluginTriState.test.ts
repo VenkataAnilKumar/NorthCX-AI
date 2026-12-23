@@ -12,7 +12,7 @@ const {
   mockCreateServerAgentToolsEngine,
   mockGetAgentConfig,
   mockGetComposioManifests,
-  mockGetLobehubSkillManifests,
+  mockGetNorthCXSkillManifests,
   mockMessageCreate,
   mockPluginQuery,
 } = vi.hoisted(() => ({
@@ -25,7 +25,7 @@ const {
   }),
   mockGetAgentConfig: vi.fn(),
   mockGetComposioManifests: vi.fn().mockResolvedValue([]),
-  mockGetLobehubSkillManifests: vi.fn().mockResolvedValue([]),
+  mockGetNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
   mockMessageCreate: vi.fn(),
   mockPluginQuery: vi.fn().mockResolvedValue([]),
 }));
@@ -137,7 +137,7 @@ vi.mock('@/server/services/agentRuntime', () => ({
 vi.mock('@/server/services/market', () => ({
   MarketService: vi.fn().mockImplementation(function () {
     return {
-      getLobehubSkillManifests: mockGetLobehubSkillManifests,
+      getNorthCXSkillManifests: mockGetNorthCXSkillManifests,
     };
   }),
 }));
@@ -171,7 +171,7 @@ vi.mock('model-bank', async (importOriginal) => {
   const actual = await importOriginal<typeof ModelBankModule>();
   return {
     ...actual,
-    LOBE_DEFAULT_MODEL_LIST: [
+    NORTHCX_DEFAULT_MODEL_LIST: [
       { abilities: { functionCall: true }, id: 'gpt-4', providerId: 'openai' },
     ],
   };
@@ -281,7 +281,7 @@ describe('AiAgentService.execAgent - agent plugin entries (on / off / disabled)'
       plugins: [
         { identifier: 'plugin-a', mode: 'pinned' },
         { identifier: 'plugin-b', mode: 'disabled' },
-        { identifier: 'lobe-image-generation', mode: 'pinned' },
+        { identifier: 'northcx-image-generation', mode: 'pinned' },
       ],
       provider: 'openai',
       systemRole: 'You are a helper',
@@ -299,8 +299,8 @@ describe('AiAgentService.execAgent - agent plugin entries (on / off / disabled)'
     expect(toolManifestMapArg()).toHaveProperty('plugin-a');
     expect(disabledPluginIdsArg()).toContain('plugin-b');
     // Both the legacy pin and the implicit default remain discoverable.
-    expect(disabledPluginIdsArg()).not.toContain('lobe-image-generation');
-    expect(disabledPluginIdsArg()).not.toContain('lobe-video-generation');
+    expect(disabledPluginIdsArg()).not.toContain('northcx-image-generation');
+    expect(disabledPluginIdsArg()).not.toContain('northcx-video-generation');
   });
 
   it('normalizes legacy enableAgentMode=false to Agent mode activator while keeping custom mode up front', async () => {
@@ -308,7 +308,7 @@ describe('AiAgentService.execAgent - agent plugin entries (on / off / disabled)'
       chatConfig: { enableAgentMode: false },
       id: 'agent-1',
       model: 'gpt-4',
-      plugins: [{ identifier: 'lobe-image-generation', mode: 'pinned' }],
+      plugins: [{ identifier: 'northcx-image-generation', mode: 'pinned' }],
       provider: 'openai',
       systemRole: 'You are a helper',
     });
@@ -316,7 +316,7 @@ describe('AiAgentService.execAgent - agent plugin entries (on / off / disabled)'
     await service.execAgent({ agentId: 'agent-1', prompt: 'Hello' } as any);
 
     expect(agentConfigPluginsArg()).toEqual([]);
-    expect(disabledPluginIdsArg()).not.toContain('lobe-image-generation');
+    expect(disabledPluginIdsArg()).not.toContain('northcx-image-generation');
   });
 
   it('treats a legacy manual preference like Agent mode: plugins that are on stay discoverable, disabled ones stay out', async () => {
@@ -405,7 +405,7 @@ describe('AiAgentService.execAgent - agent plugin entries (on / off / disabled)'
     expect(agentConfigPluginsArg()).toEqual([]);
 
     expect(disabledPluginIdsArg()).not.toContain('plugin-a');
-    expect(disabledPluginIdsArg()).not.toContain('lobe-creds');
+    expect(disabledPluginIdsArg()).not.toContain('northcx-creds');
   });
 
   it('injects the mentioned plugin while other inherited plugins stay discoverable', async () => {
@@ -456,7 +456,7 @@ describe('AiAgentService.execAgent - agent plugin entries (on / off / disabled)'
     });
   });
 
-  it('excludes a disabled composio/lobehub-skill manifest from the activator-discovery toolManifestMap', async () => {
+  it('excludes a disabled composio/northcx-skill manifest from the activator-discovery toolManifestMap', async () => {
     mockGetAgentConfig.mockResolvedValue({
       chatConfig: {},
       id: 'agent-1',
@@ -475,7 +475,7 @@ describe('AiAgentService.execAgent - agent plugin entries (on / off / disabled)'
       toolManifest('composio-on'),
       toolManifest('composio-inherited'),
     ]);
-    mockGetLobehubSkillManifests.mockResolvedValue([
+    mockGetNorthCXSkillManifests.mockResolvedValue([
       toolManifest('skill-disabled'),
       toolManifest('skill-on'),
       toolManifest('skill-inherited'),
@@ -504,13 +504,13 @@ describe('AiAgentService.execAgent - agent plugin entries (on / off / disabled)'
       chatConfig: {},
       id: 'agent-1',
       model: 'gpt-4',
-      plugins: [{ identifier: 'lobe-agent', mode: 'disabled' }],
+      plugins: [{ identifier: 'northcx-agent', mode: 'disabled' }],
       provider: 'openai',
       systemRole: 'You are a helper',
     });
 
     await service.execAgent({ agentId: 'agent-1', prompt: 'Hello' } as any);
 
-    expect(toolManifestMapArg()).not.toHaveProperty('lobe-agent');
+    expect(toolManifestMapArg()).not.toHaveProperty('northcx-agent');
   });
 });

@@ -8,7 +8,7 @@ import type { InstallationCredentials } from '../installations/types';
 import type { MessengerPlatformBinder } from '../types';
 import type { MessengerRouterDeps, RegisteredMessengerBot } from './types';
 
-const log = debug('lobe-server:messenger:router');
+const log = debug('northcx-server:messenger:router');
 
 /**
  * Slack-only welcome on first Messages-tab open. Slack's marketplace
@@ -73,7 +73,7 @@ export async function handleAppHomeOpened(
 
 /**
  * Slack `member_joined_channel` welcome. Fires the first time the bot
- * itself joins a channel (via `/invite @LobeHub` or being added through the
+ * itself joins a channel (via `/invite @NorthCX` or being added through the
  * channel settings). Slack retries `member_joined_channel` aggressively on
  * 5xx, and re-adding-then-removing-then-re-adding a bot would fire it again,
  * so `setIfNotExists` keys on the channel id to keep the greeting one-shot.

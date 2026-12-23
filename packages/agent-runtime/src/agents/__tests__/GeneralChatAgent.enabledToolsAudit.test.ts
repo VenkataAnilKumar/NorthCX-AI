@@ -62,14 +62,14 @@ describe('GeneralChatAgent — audits see the tools the run already offers', () 
         name: 'activateTools',
       },
     ],
-    identifier: 'lobe-activator',
+    identifier: 'northcx-activator',
   };
 
   const activate = (identifier: string): ChatToolPayload => ({
     apiName: 'activateTools',
     arguments: JSON.stringify({ identifier }),
     id: `call-${identifier}`,
-    identifier: 'lobe-activator',
+    identifier: 'northcx-activator',
     type: 'builtin',
   });
 
@@ -77,7 +77,7 @@ describe('GeneralChatAgent — audits see the tools the run already offers', () 
     createState({
       operationToolSet: {
         enabledToolIds: ['builtin-artboard'],
-        manifestMap: { 'lobe-activator': activator },
+        manifestMap: { 'northcx-activator': activator },
         tools: [],
       },
       userInterventionConfig: { allowList: [], approvalMode: 'manual' },
@@ -94,10 +94,10 @@ describe('GeneralChatAgent — audits see the tools the run already offers', () 
   });
 
   it('counts tools activated at step level as enabled', async () => {
-    const call = activate('lobe-web-browsing');
+    const call = activate('northcx-web-browsing');
     const result = await createAgent().runner(
       createContext([call]),
-      stateWith({ activatedStepTools: [{ id: 'lobe-web-browsing' }] } as Partial<AgentState>),
+      stateWith({ activatedStepTools: [{ id: 'northcx-web-browsing' }] } as Partial<AgentState>),
     );
 
     expect(result).toEqual([
@@ -106,7 +106,7 @@ describe('GeneralChatAgent — audits see the tools the run already offers', () 
   });
 
   it('asks for a call whose target the run does not offer', async () => {
-    const call = activate('lobe-notebook');
+    const call = activate('northcx-notebook');
     const result = await createAgent().runner(createContext([call]), stateWith());
 
     expect(result).toEqual([

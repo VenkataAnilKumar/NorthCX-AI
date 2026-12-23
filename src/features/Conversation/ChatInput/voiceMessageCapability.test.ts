@@ -30,7 +30,7 @@ const multimodalServerConfig = {
   enableMultimodalUnderstanding: true,
   multimodalUnderstanding: {
     model: 'fallback-audio-model',
-    provider: ModelProvider.LobeHub,
+    provider: ModelProvider.NorthCX,
   },
   telemetry: {},
 };
@@ -141,14 +141,14 @@ describe('canSendVoiceMessage', () => {
       abilities: { functionCall: true },
       enabled: true,
       id: 'deepseek-v4-pro',
-      providerId: ModelProvider.LobeHub,
+      providerId: ModelProvider.NorthCX,
       type: 'chat',
     } as const;
     const fallbackModel = {
       abilities: { audio: true },
       enabled: true,
       id: 'fallback-audio-model',
-      providerId: ModelProvider.LobeHub,
+      providerId: ModelProvider.NorthCX,
       type: 'chat',
     } as const;
     useAgentStore.setState({
@@ -156,7 +156,7 @@ describe('canSendVoiceMessage', () => {
         [agentId]: {
           chatConfig: { enableAgentMode: true },
           model: primaryModel.id,
-          provider: ModelProvider.LobeHub,
+          provider: ModelProvider.NorthCX,
           userId: 'user-author',
           visibility: 'public',
           workspaceId: 'workspace-1',
@@ -277,14 +277,14 @@ describe('useCanSendVoiceMessage', () => {
       abilities: { functionCall: true },
       enabled: true,
       id: 'deepseek-v4-pro',
-      providerId: ModelProvider.LobeHub,
+      providerId: ModelProvider.NorthCX,
       type: 'chat',
     } as const;
     const fallbackModel = {
       abilities: { audio: true },
       enabled: true,
       id: 'fallback-audio-model',
-      providerId: ModelProvider.LobeHub,
+      providerId: ModelProvider.NorthCX,
       type: 'chat',
     } as const;
     act(() => {
@@ -293,7 +293,7 @@ describe('useCanSendVoiceMessage', () => {
           [agentId]: {
             chatConfig: { enableAgentMode: false },
             model: primaryModel.id,
-            provider: ModelProvider.LobeHub,
+            provider: ModelProvider.NorthCX,
             userId: 'user-author',
             visibility: 'public',
             workspaceId: 'workspace-1',
@@ -320,7 +320,7 @@ describe('useCanSendVoiceMessage', () => {
           [agentId]: {
             chatConfig: { enableAgentMode: false, toolMode: 'custom' },
             model: primaryModel.id,
-            provider: ModelProvider.LobeHub,
+            provider: ModelProvider.NorthCX,
           },
         },
       } as any);

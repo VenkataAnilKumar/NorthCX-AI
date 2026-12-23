@@ -4,7 +4,7 @@ import { and, eq, inArray, isNotNull, isNull, ne, or, sql } from 'drizzle-orm';
 import { agents } from '../schemas/agent';
 import { projectAgents, projects } from '../schemas/project';
 import { topics } from '../schemas/topic';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { NorthCXDatabase, Transaction } from '../type';
 
 /**
  * An agent that works on a project topic is a member of that project: add the
@@ -15,7 +15,7 @@ import type { LobeChatDatabase, Transaction } from '../type';
  *
  * The coordinator is managed by the project, and a shared workspace project only
  * takes shared agents, so neither ever joins this way. A project whose main
- * agent was cleared is led by LobeAI (see `resolveCoordinatorAgents`), so LobeAI
+ * agent was cleared is led by NorthCXAI (see `resolveCoordinatorAgents`), so NorthCXAI
  * counts as its coordinator here.
  *
  * Best effort: membership is a side effect of the topic write, so a failure is
@@ -23,7 +23,7 @@ import type { LobeChatDatabase, Transaction } from '../type';
  * statement does not abort the caller's transaction either.
  */
 export const joinTopicAgentsToProjects = async (
-  db: LobeChatDatabase | Transaction,
+  db: NorthCXDatabase | Transaction,
   { topicIds }: { topicIds: string[] },
 ) => {
   if (topicIds.length === 0) return;

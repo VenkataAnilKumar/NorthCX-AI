@@ -21,7 +21,7 @@ import { machinePayment, type MachinePaymentConfig, requirePaymentOr } from './m
 // ---------------------------------------------------------------------------
 
 const WALLET_SECRET = 'machine-payment-test-wallet-secret';
-const METHOD_NAME = 'lobehub-test';
+const METHOD_NAME = 'northcx-test';
 const METHOD_KEY = `${METHOD_NAME}/charge`;
 
 const testCharge = Method.from({
@@ -96,8 +96,8 @@ const createTestMethod = (settlements: Settlement[]) => {
  * carries no `Authorization` header at all.
  */
 const fakeUserAuth: MiddlewareHandler = async (c, next) => {
-  const isApiKey = c.req.header('Authorization')?.startsWith('Bearer sk-lh-');
-  const isDevBypass = c.req.header('lobe-auth-dev-backend-api') === '1';
+  const isApiKey = c.req.header('Authorization')?.startsWith('Bearer sk-ncx-');
+  const isDevBypass = c.req.header('northcx-auth-dev-backend-api') === '1';
   if (isApiKey || isDevBypass) (c as any).set('userId', isDevBypass ? 'DEV_USER' : 'user-1');
   return next();
 };
@@ -138,7 +138,7 @@ const createApp = (options: AppOptions = {}) => {
 
   const mppx = Mppx.create({
     methods: [createTestMethod(settlements)],
-    realm: 'lobehub.test',
+    realm: 'northcx.test',
     secretKey: 'machine-payment-test-secret-key-at-least-32-bytes',
   });
 
@@ -207,7 +207,7 @@ describe('machinePayment', () => {
     });
 
     it('serves the route to an authenticated caller', async () => {
-      const res = await app.request('/ping', { headers: { Authorization: 'Bearer sk-lh-test' } });
+      const res = await app.request('/ping', { headers: { Authorization: 'Bearer sk-ncx-test' } });
 
       expect(res.status).toBe(200);
       // Reported as `authenticated`, not `unpriced`: a non-Payment credential
@@ -216,7 +216,7 @@ describe('machinePayment', () => {
     });
 
     it('settles nothing', async () => {
-      await app.request('/ping', { headers: { Authorization: 'Bearer sk-lh-test' } });
+      await app.request('/ping', { headers: { Authorization: 'Bearer sk-ncx-test' } });
 
       expect(settlements).toHaveLength(0);
     });
@@ -328,14 +328,18 @@ describe('machinePayment', () => {
     it('serves an API-key caller without demanding payment', async () => {
       // Pricing an existing route must not replace authentication: its current
       // authenticated clients would all start getting 402.
-      const res = await app.request('/search', { headers: { Authorization: 'Bearer sk-lh-test' } });
+      const res = await app.request('/search', {
+        headers: { Authorization: 'Bearer sk-ncx-test' },
+      });
 
       expect(res.status).toBe(200);
       expect(settlements).toHaveLength(0);
     });
 
     it('reports the request as authenticated rather than paid', async () => {
-      const res = await app.request('/search', { headers: { Authorization: 'Bearer sk-lh-test' } });
+      const res = await app.request('/search', {
+        headers: { Authorization: 'Bearer sk-ncx-test' },
+      });
 
       expect(await res.json()).toEqual({ ok: true, tier: 'authenticated' });
     });
@@ -350,7 +354,9 @@ describe('machinePayment', () => {
     it('serves a caller authenticated without an Authorization header', async () => {
       // The development bypass resolves a user from a debug header alone, so a
       // header-only check would treat this authenticated caller as anonymous.
-      const res = await app.request('/search', { headers: { 'lobe-auth-dev-backend-api': '1' } });
+      const res = await app.request('/search', {
+        headers: { 'northcx-auth-dev-backend-api': '1' },
+      });
 
       expect(res.status).toBe(200);
       expect(await res.json()).toEqual({ ok: true, tier: 'authenticated' });
@@ -390,7 +396,7 @@ describe('machinePayment', () => {
     });
 
     it('records nothing when no payment settled', async () => {
-      await app.request('/ping', { headers: { Authorization: 'Bearer sk-lh-test' } });
+      await app.request('/ping', { headers: { Authorization: 'Bearer sk-ncx-test' } });
 
       expect(recorded).toHaveLength(0);
     });
@@ -463,7 +469,7 @@ describe('machinePayment', () => {
       // Pricing a route must not make its existing authenticated clients
       // depend on the availability of a service they never pay.
       const res = await brokenPricing().request('/search', {
-        headers: { Authorization: 'Bearer sk-lh-test' },
+        headers: { Authorization: 'Bearer sk-ncx-test' },
       });
 
       expect(res.status).toBe(200);

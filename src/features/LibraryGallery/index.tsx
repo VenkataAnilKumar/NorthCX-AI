@@ -33,9 +33,9 @@ const styles = stylex.create({
     width: '100%',
     maxWidth: '1200px',
     marginInline: 'auto',
-    paddingBlockStart: densityTokens['--lobe-density-page-padding-block-start'],
+    paddingBlockStart: densityTokens['--northcx-density-page-padding-block-start'],
     paddingBlockEnd: '64px',
-    paddingInline: densityTokens['--lobe-density-space4xl'],
+    paddingInline: densityTokens['--northcx-density-space4xl'],
   },
   scroll: {
     overflowX: 'hidden',

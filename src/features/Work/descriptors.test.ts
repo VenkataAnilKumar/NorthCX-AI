@@ -258,8 +258,8 @@ describe('getWorkTypeDescriptor', () => {
       ({
         description: null,
         id: 'work-gh-1',
-        identifier: 'lobehub/lobehub#1',
-        resourceId: 'lobehub/lobehub#1',
+        identifier: 'northcx/northcx#1',
+        resourceId: 'northcx/northcx#1',
         resourceType: 'github_pull_request',
         status: 'open',
         title: 'A PR',

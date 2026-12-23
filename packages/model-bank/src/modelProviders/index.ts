@@ -40,7 +40,6 @@ import InternLMProvider from './internlm';
 import JinaProvider from './jina';
 import KimiCodingPlanProvider from './kimiCodingPlan';
 import LMStudioProvider from './lmstudio';
-import LobeHubProvider from './lobehub';
 import LongCatProvider from './longcat';
 import MagpieProvider from './magpie';
 import MetaProvider from './meta';
@@ -51,6 +50,7 @@ import ModelScopeProvider from './modelscope';
 import MoonshotProvider from './moonshot';
 import NebiusProvider from './nebius';
 import NewAPIProvider from './newapi';
+import NorthCXProvider from './northcx';
 import NovitaProvider from './novita';
 import NvidiaProvider from './nvidia';
 import OllamaProvider from './ollama';
@@ -96,7 +96,7 @@ import ZhiPuProvider from './zhipu';
 /**
  * @deprecated
  */
-export const LOBE_DEFAULT_MODEL_LIST: ChatModelCard[] = [
+export const NORTHCX_DEFAULT_MODEL_LIST: ChatModelCard[] = [
   OpenAIProvider.chatModels,
   QwenProvider.chatModels,
   ZhiPuProvider.chatModels,
@@ -242,7 +242,7 @@ const SHARED_MODEL_PROVIDER_LIST: ModelProviderCard[] = [
   AntGroupProvider,
 ];
 
-const BUSINESS_MODEL_PROVIDER_LIST = [LobeHubProvider, ...SHARED_MODEL_PROVIDER_LIST];
+const BUSINESS_MODEL_PROVIDER_LIST = [NorthCXProvider, ...SHARED_MODEL_PROVIDER_LIST];
 const SELF_HOSTED_MODEL_PROVIDER_LIST = SHARED_MODEL_PROVIDER_LIST;
 
 /**
@@ -364,7 +364,6 @@ export { default as InternLMProviderCard } from './internlm';
 export { default as JinaProviderCard } from './jina';
 export { default as KimiCodingPlanProviderCard } from './kimiCodingPlan';
 export { default as LMStudioProviderCard } from './lmstudio';
-export { default as LobeHubProviderCard } from './lobehub';
 export { default as LongCatProviderCard } from './longcat';
 export { default as MagpieProviderCard } from './magpie';
 export { default as MetaProviderCard } from './meta';
@@ -375,6 +374,7 @@ export { default as ModelScopeProviderCard } from './modelscope';
 export { default as MoonshotProviderCard } from './moonshot';
 export { default as NebiusProviderCard } from './nebius';
 export { default as NewAPIProviderCard } from './newapi';
+export { default as NorthCXProviderCard } from './northcx';
 export { default as NovitaProviderCard } from './novita';
 export { default as NvidiaProviderCard } from './nvidia';
 export { default as OllamaProviderCard } from './ollama';

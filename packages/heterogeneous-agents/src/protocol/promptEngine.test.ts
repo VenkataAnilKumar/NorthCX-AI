@@ -1,7 +1,7 @@
 import type * as BusinessConst from '@northcx/business-const';
 import { describe, expect, it, vi } from 'vitest';
 
-import { lobeHubCliGuide, lobeHubCliGuideBlock } from './lobeHubCliGuide';
+import { northcxHubCliGuide, northcxHubCliGuideBlock } from './northcxHubCliGuide';
 import { buildHeterogeneousPrompt, HeterogeneousPromptEngine } from './promptEngine';
 
 vi.mock('@northcx/business-const', async (importOriginal) => ({
@@ -40,7 +40,7 @@ describe('HeterogeneousPromptEngine', () => {
     ]);
   });
 
-  it('introduces the LobeHub CLI once, when the session is new', () => {
+  it('introduces the NorthCX CLI once, when the session is new', () => {
     const blocks = buildHeterogeneousPrompt({
       isNewSession: true,
       prompt: 'Draft a doc',
@@ -49,12 +49,12 @@ describe('HeterogeneousPromptEngine', () => {
 
     expect(blocks).toEqual([
       { text: 'Workspace context', type: 'text' },
-      lobeHubCliGuideBlock,
+      northcxHubCliGuideBlock,
       { text: 'Draft a doc', type: 'text' },
     ]);
   });
 
-  it('omits the LobeHub CLI introduction on a resumed session', () => {
+  it('omits the NorthCX CLI introduction on a resumed session', () => {
     expect(buildHeterogeneousPrompt({ isNewSession: false, prompt: 'Draft a doc' })).toEqual([
       { text: 'Draft a doc', type: 'text' },
     ]);
@@ -67,7 +67,7 @@ describe('HeterogeneousPromptEngine', () => {
     });
 
     expect(blocks.map((block) => block.type === 'text' && block.text)).toEqual([
-      lobeHubCliGuide,
+      northcxHubCliGuide,
       expect.stringContaining('`lh topic view <topic-id>`'),
       '<refer_topic name="Previous" id="topic-ref" />\nSummarize it',
     ]);

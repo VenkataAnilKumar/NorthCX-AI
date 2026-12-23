@@ -19,7 +19,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock('@lobehub/ui', () => ({ confirmModal: mocks.confirmModal }));
 vi.mock('@/components/RenameModal', () => ({ openRenameModal: mocks.openRenameModal }));
 vi.mock('@/hooks/usePermission', () => ({ usePermission: () => ({ allowed: true }) }));
-vi.mock('@/hooks/useAppOrigin', () => ({ useAppOrigin: () => 'https://app.lobehub.com' }));
+vi.mock('@/hooks/useAppOrigin', () => ({ useAppOrigin: () => 'https://app.example.com' }));
 vi.mock('@/business/client/hooks/useActiveWorkspaceSlug', () => ({
   useActiveWorkspaceSlug: () => null,
 }));
@@ -51,7 +51,7 @@ describe('useThreadMoreMenu', () => {
 
     expect(result.current).toMatchObject({
       copyId: 'thd_1',
-      copyLink: 'https://app.lobehub.com/agent/agt_1/tpc_1?portalThread=thd_1',
+      copyLink: 'https://app.example.com/agent/agt_1/tpc_1?portalThread=thd_1',
     });
   });
 

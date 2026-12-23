@@ -58,11 +58,11 @@ describe('GatewayHttpClient clientKinds', () => {
 
       await kindsClient.executeToolCall(
         { deviceId: 'device-1', userId: 'user-1' },
-        { apiName: 'runCommand', arguments: '{}', identifier: 'lobe-computer-use' },
+        { apiName: 'runCommand', arguments: '{}', identifier: 'northcx-computer-use' },
       );
 
       expect(resolveClientKinds).toHaveBeenCalledWith({
-        identifier: 'lobe-computer-use',
+        identifier: 'northcx-computer-use',
         kind: 'tool',
         type: 'tool',
       });
@@ -100,7 +100,7 @@ describe('GatewayHttpClient clientKinds', () => {
 
       await kindsClient.executeToolCall(
         { clientKinds: ['cli'], deviceId: 'device-1', userId: 'user-1' },
-        { apiName: 'runCommand', arguments: '{}', identifier: 'lobe-computer-use' },
+        { apiName: 'runCommand', arguments: '{}', identifier: 'northcx-computer-use' },
       );
 
       expect(bodyOf()).toMatchObject({ clientKinds: ['cli'] });

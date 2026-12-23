@@ -59,7 +59,7 @@ describe('failures that are not ours are typed apart', () => {
       error: {},
       errorType: 'InsufficientBudgetForModel',
       message: 'Budget exceeded',
-      provider: 'lobehub',
+      provider: 'northcx',
     }) as { name: string };
 
     expect(task.name).toBe(AsyncTaskErrorType.SubscriptionPlanLimit);
@@ -76,7 +76,7 @@ describe('failures that are not ours are typed apart', () => {
   it('classifies layer errors by their messages', () => {
     const task = buildAsyncTaskErrorFrom(
       new MemoryExtractionAggregateError(
-        'Memory extraction encountered layer errors: [extract] activities: lobehub InsufficientBudgetForModel: Budget exceeded',
+        'Memory extraction encountered layer errors: [extract] activities: northcx InsufficientBudgetForModel: Budget exceeded',
         [],
       ),
     ) as { name: string };
@@ -88,7 +88,7 @@ describe('failures that are not ours are typed apart', () => {
     expect((buildAsyncTaskErrorFrom(new Error('boom')) as { name: string }).name).toBe(
       AsyncTaskErrorType.ServerError,
     );
-    expect(classifyExtractionError('lobehub ExceededContextWindow: 400')).toBeUndefined();
+    expect(classifyExtractionError('northcx ExceededContextWindow: 400')).toBeUndefined();
   });
 });
 

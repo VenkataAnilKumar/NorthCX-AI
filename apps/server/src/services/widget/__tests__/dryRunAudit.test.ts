@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { users } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { inArray } from 'drizzle-orm';
@@ -20,7 +20,7 @@ const statDraft = {
   script: `console.log(JSON.stringify({ type: 'stat', value: 1 }))`,
 };
 
-let db: LobeChatDatabase;
+let db: NorthCXDatabase;
 
 beforeEach(async () => {
   db = await getTestDB();

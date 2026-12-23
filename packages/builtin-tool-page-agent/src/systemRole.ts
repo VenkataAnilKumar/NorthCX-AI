@@ -1,6 +1,6 @@
 import { documentBlocksPrompt } from '@northcx/prompts';
 
-export const systemPrompt = `The current page is a file in this conversation's cloud sandbox. Read and edit it by running shell commands with the Cloud Sandbox \`runCommand\` tool (lobe-cloud-sandbox). The page files exist only in that sandbox: never activate or use local-system, device or other shells for the page. Other people may be editing the same page at the same time, and your edits merge with theirs.
+export const systemPrompt = `The current page is a file in this conversation's cloud sandbox. Read and edit it by running shell commands with the Cloud Sandbox \`runCommand\` tool (northcx-cloud-sandbox). The page files exist only in that sandbox: never activate or use local-system, device or other shells for the page. Other people may be editing the same page at the same time, and your edits merge with theirs.
 
 <page_files>
 /mnt/page/doc.xml        The page as LiteXML. Editing this file edits the page.

@@ -1,6 +1,6 @@
 import type { ExtendedHumanInterventionConfig } from '@/types/index';
 
-export interface LobeChatPluginApi {
+export interface NorthCXPluginApi {
   /**
    * Default execution timeout in milliseconds for this API.
    * Falls back to the global default (120_000 ms) when omitted.
@@ -26,8 +26,8 @@ export interface LobeChatPluginApi {
   url?: string;
 }
 
-export interface LobeToolManifest {
-  api: LobeChatPluginApi[];
+export interface NorthCXToolManifest {
+  api: NorthCXPluginApi[];
   /** A connector row's tool set: its row and the base identifier it serves. */
   connector?: { id: string; identifier: string };
   connectorLinks?: { connectorId: string; param: string };
@@ -60,7 +60,7 @@ export interface ToolsGenerationContext {
  */
 export type PluginEnableChecker = (params: {
   context?: ToolsGenerationContext;
-  manifest: LobeToolManifest;
+  manifest: NorthCXToolManifest;
   model: string;
   pluginId: string;
   provider: string;
@@ -115,7 +115,7 @@ export interface ToolsEngineOptions {
   /** Optional tool name generator function */
   generateToolName?: ToolNameGenerator;
   /** Statically injected manifest schemas */
-  manifestSchemas: LobeToolManifest[];
+  manifestSchemas: NorthCXToolManifest[];
 }
 
 /**
@@ -123,7 +123,7 @@ export interface ToolsEngineOptions {
  */
 export interface ToolsGenerationResult {
   /** List of enabled manifests with systemRole and other metadata */
-  enabledManifests: LobeToolManifest[];
+  enabledManifests: NorthCXToolManifest[];
   /** List of enabled tool IDs */
   enabledToolIds: string[];
   /** Filtered plugins and their reasons */
@@ -169,7 +169,7 @@ export interface UniformTool {
 
 // ---- Tool Lifecycle Types ----
 
-export type ToolSource = 'builtin' | 'client' | 'mcp' | 'composio' | 'lobehubSkill';
+export type ToolSource = 'builtin' | 'client' | 'mcp' | 'composio' | 'northcxSkill';
 
 /**
  * Where the tool is executed for a given invocation.
@@ -194,7 +194,7 @@ export interface OperationToolSet {
    * `manifestMap` holds for it. They are not offered in `<available_tools>`:
    * the runtime activates them itself once the run comes to need them.
    */
-  deferredManifestMap?: Record<string, LobeToolManifest>;
+  deferredManifestMap?: Record<string, NorthCXToolManifest>;
   enabledToolIds: string[];
   executorMap?: Record<string, ToolExecutor>;
   /**
@@ -204,7 +204,7 @@ export interface OperationToolSet {
    * them for this run even when the agent's custom tool set does not list them.
    */
   grantedToolIds?: string[];
-  manifestMap: Record<string, LobeToolManifest>;
+  manifestMap: Record<string, NorthCXToolManifest>;
   sourceMap: Record<string, ToolSource>;
   tools: UniformTool[];
 }
@@ -217,7 +217,7 @@ export interface ActivatedStepTool {
   /** Absent for initially available tools and older persisted operations. */
   afterToolCallId?: string;
   id: string;
-  manifest?: LobeToolManifest;
+  manifest?: NorthCXToolManifest;
   source: ActivationSource;
 }
 
@@ -228,7 +228,7 @@ export interface ActivatedStepTool {
 export interface StepToolDelta {
   activatedTools: Array<{
     id: string;
-    manifest?: LobeToolManifest;
+    manifest?: NorthCXToolManifest;
     source: ActivationSource;
   }>;
   deactivatedToolIds?: string[];
@@ -240,8 +240,8 @@ export interface StepToolDelta {
 export interface ResolvedToolSet {
   enabledToolIds: string[];
   executorMap?: Record<string, ToolExecutor>;
-  manifestMap: Record<string, LobeToolManifest>;
-  promptManifestMap: Record<string, LobeToolManifest>;
+  manifestMap: Record<string, NorthCXToolManifest>;
+  promptManifestMap: Record<string, NorthCXToolManifest>;
   sourceMap: Record<string, ToolSource>;
   tools: UniformTool[];
 }

@@ -2,7 +2,7 @@ import { RequestTrigger } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { ChatMethodOptions, OnFinishData } from '../../types';
-import type { LobeRuntimeAI } from '../BaseAI';
+import type { NorthCXRuntimeAI } from '../BaseAI';
 import { createRouterRuntime } from './createRuntime';
 
 const encoder = new TextEncoder();
@@ -41,7 +41,7 @@ const createRuntimeWith = (
   const channels: string[] = [];
   let calls = 0;
 
-  class MockRuntime implements LobeRuntimeAI {
+  class MockRuntime implements NorthCXRuntimeAI {
     chat = async (_payload: unknown, options?: ChatMethodOptions) => {
       calls += 1;
       return chatImpl(calls, options);
@@ -52,7 +52,7 @@ const createRuntimeWith = (
     channels.push(result.channelId ?? '');
   });
   const Runtime = createRouterRuntime({
-    id: 'lobehub',
+    id: 'northcx',
     onRouteAttemptFinished: finished,
     routers: [
       {

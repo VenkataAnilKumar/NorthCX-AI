@@ -74,7 +74,7 @@ describe('extractToolKeyword', () => {
 
   describe('url args', () => {
     it('returns the hostname', () => {
-      expect(extractToolKeyword({ url: 'https://lobehub.com/docs/changelog' })).toBe('lobehub.com');
+      expect(extractToolKeyword({ url: 'https://example.com/docs/changelog' })).toBe('example.com');
     });
 
     it('takes the first entry of a url array', () => {

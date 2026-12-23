@@ -13,7 +13,7 @@ import {
   userMemories,
   users,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { AgentSignalReviewContextModel } from '../reviewContext';
 
 const createReviewAgents = (agentId: string, userId: string) => [
@@ -25,7 +25,7 @@ const createReviewAgents = (agentId: string, userId: string) => [
   },
 ];
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'agent-signal-review-context-user';
 const agentId = 'agent-signal-review-context-agent';
@@ -41,12 +41,12 @@ describe('AgentSignalReviewContextModel', () => {
      * @example
      * await expect(model.canAgentRunSelfIteration('agent-signal-review-context-inbox')).resolves.toBe(true).
      */
-    it('allows inbox Lobe AI even when virtual and selfIteration chat config is absent', async () => {
+    it('allows inbox NorthCX AI even when virtual and selfIteration chat config is absent', async () => {
       await serverDB.insert(users).values({ id: userId });
       await serverDB.insert(agents).values({
         id: 'agent-signal-review-context-inbox',
         slug: INBOX_SESSION_ID,
-        title: 'Lobe AI',
+        title: 'NorthCX AI',
         userId,
         virtual: true,
       });
@@ -61,13 +61,13 @@ describe('AgentSignalReviewContextModel', () => {
     /**
      * Labs → Self-evolving is the only control; legacy per-agent values are ignored.
      */
-    it('ignores legacy per-agent opt-out values on inbox Lobe AI', async () => {
+    it('ignores legacy per-agent opt-out values on inbox NorthCX AI', async () => {
       await serverDB.insert(users).values({ id: userId });
       await serverDB.insert(agents).values({
         chatConfig: { selfIteration: { enabled: false, optedOut: true } } as never,
         id: 'agent-signal-review-context-inbox-off',
         slug: INBOX_SESSION_ID,
-        title: 'Lobe AI',
+        title: 'NorthCX AI',
         userId,
         virtual: true,
       });
@@ -181,7 +181,7 @@ describe('AgentSignalReviewContextModel', () => {
           apiName: 'createDocument',
           arguments: '{"title":"Release Skill"}',
           id: 'agent-signal-review-context-tool-1',
-          identifier: 'lobe-agent-documents',
+          identifier: 'northcx-agent-documents',
           toolCallId: 'tool-call-review-context-1',
           userId,
         },
@@ -190,7 +190,7 @@ describe('AgentSignalReviewContextModel', () => {
           arguments: '{"title":"Release Skill"}',
           error: { message: 'timeout while creating document' },
           id: 'agent-signal-review-context-tool-2',
-          identifier: 'lobe-agent-documents',
+          identifier: 'northcx-agent-documents',
           toolCallId: 'tool-call-review-context-2',
           userId,
         },
@@ -198,7 +198,7 @@ describe('AgentSignalReviewContextModel', () => {
           apiName: 'createDocument',
           arguments: '{"title":"Outside"}',
           id: 'agent-signal-review-context-tool-outside',
-          identifier: 'lobe-agent-documents',
+          identifier: 'northcx-agent-documents',
           toolCallId: 'tool-call-review-context-outside',
           userId,
         },
@@ -216,7 +216,7 @@ describe('AgentSignalReviewContextModel', () => {
         expect.objectContaining({
           apiName: 'createDocument',
           failedCount: 1,
-          identifier: 'lobe-agent-documents',
+          identifier: 'northcx-agent-documents',
           messageIds: expect.arrayContaining([
             'agent-signal-review-context-tool-1',
             'agent-signal-review-context-tool-2',
@@ -243,7 +243,7 @@ describe('AgentSignalReviewContextModel', () => {
           id: 'agent-signal-review-context-doc-skill',
           metadata: {
             agentSignal: {
-              hintedByTool: 'lobe-agent-documents.createDocument',
+              hintedByTool: 'northcx-agent-documents.createDocument',
               hintIsSkill: true,
             },
           },
@@ -260,7 +260,7 @@ describe('AgentSignalReviewContextModel', () => {
           id: 'agent-signal-review-context-doc-outside',
           metadata: {
             agentSignal: {
-              hintedByTool: 'lobe-agent-documents.createDocument',
+              hintedByTool: 'northcx-agent-documents.createDocument',
               hintIsSkill: true,
             },
           },

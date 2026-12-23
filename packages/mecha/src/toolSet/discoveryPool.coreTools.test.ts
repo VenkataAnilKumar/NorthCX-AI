@@ -59,49 +59,50 @@ const firstRequestFunctions = (overrides: Partial<ToolRuleRequest> = {}) => {
 describe('first-call core tools', () => {
   it('can read a local file and page a large attachment without an activation turn', () => {
     const functions = firstRequestFunctions();
-    expect(functions).toContain('lobe-local-system____readFile');
-    expect(functions).toContain('lobe-attachments____readAttachment');
-    expect(functions.some((name) => name.startsWith('lobe-web-browsing____'))).toBe(true);
+    expect(functions).toContain('northcx-local-system____readFile');
+    expect(functions).toContain('northcx-attachments____readAttachment');
+    expect(functions.some((name) => name.startsWith('northcx-web-browsing____'))).toBe(true);
     expect(
       functions.some(
         (name) =>
-          name.startsWith('lobe-knowledge-base____') || name.startsWith('lobe-user-memory____'),
+          name.startsWith('northcx-knowledge-base____') ||
+          name.startsWith('northcx-user-memory____'),
       ),
     ).toBe(false);
-    expect(functions).not.toContain('lobe-cloud-sandbox____executeCode');
+    expect(functions).not.toContain('northcx-cloud-sandbox____executeCode');
   });
 
   it('can execute in the selected sandbox without predeclaring a local executor', () => {
     const functions = firstRequestFunctions({ executionTarget: 'sandbox' });
-    expect(functions).toContain('lobe-cloud-sandbox____executeCode');
-    expect(functions).not.toContain('lobe-local-system____readFile');
+    expect(functions).toContain('northcx-cloud-sandbox____executeCode');
+    expect(functions).not.toContain('northcx-local-system____readFile');
   });
 
   it('keeps unready devices, small attachments and revoked tools out of the request', () => {
     const functions = firstRequestFunctions({
       localExecutionReady: false,
       hasOversizedFiles: false,
-      disabledPluginIds: ['lobe-web-browsing'],
+      disabledPluginIds: ['northcx-web-browsing'],
     });
-    expect(functions).not.toContain('lobe-local-system____readFile');
-    expect(functions).not.toContain('lobe-attachments____readAttachment');
-    expect(functions.some((name) => name.startsWith('lobe-web-browsing____'))).toBe(false);
+    expect(functions).not.toContain('northcx-local-system____readFile');
+    expect(functions).not.toContain('northcx-attachments____readAttachment');
+    expect(functions.some((name) => name.startsWith('northcx-web-browsing____'))).toBe(false);
   });
 
   it('normalizes legacy enableAgentMode=false configs to Agent mode core tools', () => {
     const functions = firstRequestFunctions({
       agent: { chatConfig: { enableAgentMode: false }, plugins: [] },
     });
-    expect(functions).toContain('lobe-attachments____readAttachment');
-    expect(functions).toContain('lobe-local-system____readFile');
+    expect(functions).toContain('northcx-attachments____readAttachment');
+    expect(functions).toContain('northcx-local-system____readFile');
   });
 
   it('does not widen an explicitly custom toolset', () => {
     const functions = firstRequestFunctions({
-      agent: { chatConfig: { toolMode: 'custom' }, plugins: ['lobe-web-browsing'] },
+      agent: { chatConfig: { toolMode: 'custom' }, plugins: ['northcx-web-browsing'] },
     });
-    expect(functions.some((name) => name.startsWith('lobe-web-browsing____'))).toBe(true);
-    expect(functions).not.toContain('lobe-local-system____readFile');
-    expect(functions).not.toContain('lobe-attachments____readAttachment');
+    expect(functions.some((name) => name.startsWith('northcx-web-browsing____'))).toBe(true);
+    expect(functions).not.toContain('northcx-local-system____readFile');
+    expect(functions).not.toContain('northcx-attachments____readAttachment');
   });
 });

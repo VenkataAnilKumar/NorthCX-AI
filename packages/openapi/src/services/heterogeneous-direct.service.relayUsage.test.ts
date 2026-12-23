@@ -33,7 +33,7 @@ describe('server-default relay usage accounting', () => {
   const setupRuntime = (chat: ReturnType<typeof vi.fn>) => {
     vi.mocked(resolveServerDefaultHeterogeneousModel).mockResolvedValue({
       model: 'gpt-5.4',
-      provider: 'lobehub',
+      provider: 'northcx',
       supportsAdaptiveThinking: false,
     });
     vi.mocked(initModelRuntimeFromServerConfig).mockResolvedValue({
@@ -54,7 +54,7 @@ describe('server-default relay usage accounting', () => {
       agentType: 'codex',
       model: 'gpt-5.4',
       operationId,
-      payload: { messages: [], model: 'lobehub-default' },
+      payload: { messages: [], model: 'northcx-default' },
       signal: new AbortController().signal,
       userId: 'user-1',
       workspaceId: 'workspace-1',

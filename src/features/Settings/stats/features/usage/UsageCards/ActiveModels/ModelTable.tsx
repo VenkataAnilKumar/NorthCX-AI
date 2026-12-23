@@ -4,7 +4,7 @@ import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import InlineTable from '@/components/InlineTable';
-import { ModelIcon, ProviderIcon } from '@/components/LobeIcons';
+import { ModelIcon, ProviderIcon } from '@/components/NorthCXIcons';
 import { ICON_SIZE } from '@/const/iconSize';
 import { type UsageLog, type UsageRecordItem } from '@/types/usage/usageRecord';
 import { formatPrice } from '@/utils/format';

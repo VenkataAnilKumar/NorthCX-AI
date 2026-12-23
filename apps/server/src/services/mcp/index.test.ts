@@ -6,7 +6,7 @@ import {
   SdkError,
   SdkErrorCode,
 } from '@modelcontextprotocol/client';
-import type * as LobeConst from '@northcx/const';
+import type * as NorthCXConst from '@northcx/const';
 import { getMcpServerFingerprint } from '@northcx/const/mcpApp';
 import { TRPCError } from '@trpc/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -22,7 +22,7 @@ const environment = vi.hoisted(() => ({ isDesktop: false }));
 const debugLog = vi.hoisted(() => vi.fn());
 
 vi.mock('@northcx/const', async (importOriginal) => ({
-  ...(await importOriginal<typeof LobeConst>()),
+  ...(await importOriginal<typeof NorthCXConst>()),
   get isDesktop() {
     return environment.isDesktop;
   },
@@ -945,7 +945,7 @@ describe('MCPService', () => {
   describe('listTools', () => {
     const mockParams = stdioTestParams();
 
-    it('should successfully list tools and transform to LobeChatPluginApi format', async () => {
+    it('should successfully list tools and transform to NorthCXPluginApi format', async () => {
       const mockTools = [
         {
           name: 'tool1',

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { agents, chatGroups, messages, sessions, threads, topics } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { ThreadStatus, ThreadType } from '@northcx/types';
@@ -22,7 +22,7 @@ const completedThreadState = (status: (typeof ThreadStatus)['Completed']) => ({
 });
 
 // Mock getServerDB to return our test database instance
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
@@ -54,7 +54,7 @@ vi.mock('@/server/services/aiChat', () => ({
 }));
 
 describe('aiAgentRouter.getSubAgentTaskStatus', () => {
-  let serverDB: LobeChatDatabase;
+  let serverDB: NorthCXDatabase;
   let userId: string;
   let testAgentId: string;
   let testGroupId: string;
@@ -319,8 +319,8 @@ describe('aiAgentRouter.getSubAgentTaskStatus', () => {
             tools: {
               totalCalls: 5,
               byTool: [
-                { name: 'lobe-web-browsing/search', calls: 3 },
-                { name: 'lobe-web-browsing/fetch', calls: 2 },
+                { name: 'northcx-web-browsing/search', calls: 3 },
+                { name: 'northcx-web-browsing/fetch', calls: 2 },
               ],
             },
           },
@@ -618,7 +618,7 @@ describe('aiAgentRouter.getSubAgentTaskStatus', () => {
         topicId: testTopicId,
         threadId: testThreadId,
         tools: [
-          { identifier: 'lobe-web-browsing', apiName: 'search', arguments: '{"query":"test"}' },
+          { identifier: 'northcx-web-browsing', apiName: 'search', arguments: '{"query":"test"}' },
         ],
       });
 
@@ -629,7 +629,7 @@ describe('aiAgentRouter.getSubAgentTaskStatus', () => {
       expect(result.status).toBe('processing');
       expect(result.currentActivity).toEqual({
         type: 'tool_calling',
-        identifier: 'lobe-web-browsing',
+        identifier: 'northcx-web-browsing',
         apiName: 'search',
       });
     });
@@ -645,7 +645,7 @@ describe('aiAgentRouter.getSubAgentTaskStatus', () => {
           agentId: testAgentId,
           topicId: testTopicId,
           threadId: testThreadId,
-          tools: [{ identifier: 'lobe-web-browsing', apiName: 'search' }],
+          tools: [{ identifier: 'northcx-web-browsing', apiName: 'search' }],
           createdAt: new Date(now.getTime() - 1000),
         },
         {
@@ -671,7 +671,7 @@ describe('aiAgentRouter.getSubAgentTaskStatus', () => {
         await serverDB.insert(messagePlugins).values({
           id: toolMsg.id,
           userId,
-          identifier: 'lobe-web-browsing',
+          identifier: 'northcx-web-browsing',
           apiName: 'search',
           type: 'default',
         });
@@ -683,7 +683,7 @@ describe('aiAgentRouter.getSubAgentTaskStatus', () => {
 
       expect(result.status).toBe('processing');
       expect(result.currentActivity?.type).toBe('tool_result');
-      expect(result.currentActivity?.identifier).toBe('lobe-web-browsing');
+      expect(result.currentActivity?.identifier).toBe('northcx-web-browsing');
       expect(result.currentActivity?.apiName).toBe('search');
       expect(result.currentActivity?.contentPreview).toBe(
         'Search results: found 10 items matching your query...',

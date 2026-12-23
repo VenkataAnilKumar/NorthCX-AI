@@ -1,6 +1,6 @@
 import type { TaskTemplate } from '@northcx/const';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { taskTemplateRouter } from '@/server/routers/lambda/taskTemplate';
 
 import { BaseService } from '../common/base.service';
@@ -13,7 +13,7 @@ import type { TaskTemplateListQuery } from '../types/task-template.type';
  * matching, daily rotation and connector requirements stay identical.
  */
 export class TaskTemplateRestService extends BaseService {
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
   }
 

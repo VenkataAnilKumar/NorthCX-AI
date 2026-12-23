@@ -1,5 +1,5 @@
 import { PluginModel } from '@/database/models/plugin';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { pluginRouter } from '@/server/routers/lambda/plugin';
 
 import { BaseService } from '../common/base.service';
@@ -19,7 +19,7 @@ export class PluginRestService extends BaseService {
   private readonly pluginModel: PluginModel;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string | null,
     workspaceId?: string,
     workspaceRole?: string,

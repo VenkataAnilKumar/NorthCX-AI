@@ -25,7 +25,7 @@ const styles = stylex.create({
   hint: { fontSize: '12px', lineHeight: 1.5, color: cssVar.colorTextSecondary },
   value: {
     paddingBlock: '8px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: cssVar.colorBorderSecondary,

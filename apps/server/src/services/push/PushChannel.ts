@@ -10,20 +10,20 @@ import { getApnsConfig, sendApnsAlert } from './apns';
 import { DEFAULT_PUSH_CHANNEL_ID, LOBOT_APNS_TOPIC } from './constants';
 import type { PushDeliveryContext, PushDeliveryResult, PushTicketRecord } from './types';
 
-const log = debug('lobe-notification:push');
+const log = debug('northcx-notification:push');
 
 /** Expo Push Service hard rate limit (messages per second per project) */
 const SEND_CHUNK_THROTTLE_MS = 100;
 
 /**
- * Push channel implementation: the Expo Push Service for the LobeHub app, APNs
+ * Push channel implementation: the Expo Push Service for the NorthCX app, APNs
  * directly for Lobot, which is a native app without Expo tokens.
  *
  * Structurally compatible with cloud's `NotificationChannel`; can be registered
  * directly into cloud's `channelInstances` map. Also usable standalone by
  * self-hosters who supply their own EAS credentials.
  *
- * Behaviour for the LobeHub app:
+ * Behaviour for the NorthCX app:
  *  1. Resolves all of `userId`'s registered Expo tokens via `PushTokenModel`
  *  2. Filters out malformed tokens via `Expo.isExpoPushToken`
  *  3. Chunks + sends with `expo.sendPushNotificationsAsync`, with throttling
@@ -45,7 +45,7 @@ export class PushChannel {
   async deliver(ctx: PushDeliveryContext): Promise<PushDeliveryResult> {
     if (ctx.app === 'lobot') return this.deliverToLobot(ctx);
 
-    const tokens = await new PushTokenModel(serverDB, ctx.userId).listByUserId('lobehub');
+    const tokens = await new PushTokenModel(serverDB, ctx.userId).listByUserId('northcx');
 
     if (tokens.length === 0) {
       log('No push tokens for userId=%s', ctx.userId);

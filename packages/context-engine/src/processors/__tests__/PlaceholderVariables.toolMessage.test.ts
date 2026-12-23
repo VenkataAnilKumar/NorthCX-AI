@@ -8,9 +8,9 @@ import { PlaceholderVariablesProcessor } from '../PlaceholderVariables';
  *
  * Confirms that PlaceholderVariablesProcessor does substitute `{{...}}` tokens
  * inside the `role: 'tool'` results of the *activation* tools. If this test ever
- * fails, it means the processor is silently skipping them and the lobehub skill
+ * fails, it means the processor is silently skipping them and the northcx skill
  * identity placeholders won't be filled in after the model calls
- * `lobe-activator.activateSkill('lobehub')`.
+ * `northcx-activator.activateSkill('northcx')`.
  *
  * The complementary half of the contract — every other tool result is passed
  * through verbatim — lives in `PlaceholderVariables.toolResultPassthrough.test.ts`.
@@ -42,16 +42,16 @@ describe('PlaceholderVariablesProcessor — tool message substitution', () => {
           {
             id: 'toolu_1',
             type: 'function',
-            function: { name: 'lobe-activator____activateSkill', arguments: '{}' },
+            function: { name: 'northcx-activator____activateSkill', arguments: '{}' },
           },
         ],
       },
       {
         role: 'tool',
         tool_call_id: 'toolu_1',
-        name: 'lobe-activator____activateSkill',
+        name: 'northcx-activator____activateSkill',
         content:
-          '<lobehub_platform_guides>\n| Agent ID | `{{agent_id}}` |\n| Agent Title | {{agent_title}} |\n| Topic ID | `{{topic_id}}` |\n</lobehub_platform_guides>',
+          '<northcx_platform_guides>\n| Agent ID | `{{agent_id}}` |\n| Agent Title | {{agent_title}} |\n| Topic ID | `{{topic_id}}` |\n</northcx_platform_guides>',
       },
     ]);
 
@@ -104,7 +104,7 @@ describe('PlaceholderVariablesProcessor — tool message substitution', () => {
       {
         role: 'tool',
         tool_call_id: 'toolu_err',
-        name: 'lobe-agent',
+        name: 'northcx-agent',
         content: undefined,
         error: { errorType: 'InsufficientBudgetForModel' },
       },

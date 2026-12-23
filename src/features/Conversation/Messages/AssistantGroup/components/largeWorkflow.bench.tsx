@@ -11,7 +11,7 @@
  * one streaming chunk (a content update on the last step) while the list is
  * mounted next to the same chunk with nothing mounted (parse + reference
  * stabilisation only), and the cost of one "show earlier steps" click when the
- * list is windowed. `LOBE_PERF_TOOLS` sets the number of tool calls (600).
+ * list is windowed. `NORTHCX_PERF_TOOLS` sets the number of tool calls (600).
  * happy-dom timings are not browser timings; compare runs of this file against
  * each other, not against the browser.
  */
@@ -32,7 +32,7 @@ vi.mock('react-i18next', () => ({
 }));
 vi.mock('@/hooks/usePermission', () => ({ usePermission: () => ({ allowed: true }) }));
 
-const TOOL_COUNT = Number(process.env.LOBE_PERF_TOOLS ?? 600);
+const TOOL_COUNT = Number(process.env.NORTHCX_PERF_TOOLS ?? 600);
 const CHUNKS = 20;
 const RESULT_TEXT = 'line of tool output\n'.repeat(200);
 

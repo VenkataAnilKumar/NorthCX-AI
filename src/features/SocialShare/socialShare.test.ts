@@ -15,11 +15,11 @@ import {
   twitterTextWeight,
 } from './socialShare';
 
-const url = 'https://app.lobehub.com/share/t/abc123';
+const url = 'https://app.example.com/share/t/abc123';
 const input = { description: '来看看这段对话', title: 'React & Vue 对比?', url };
 
 describe('composeShareCopy', () => {
-  it('joins title, description and the LobeHub signature, then the link', () => {
+  it('joins title, description and the NorthCX signature, then the link', () => {
     const copy = composeShareCopy(input);
 
     expect(copy.text).toBe(`React & Vue 对比? — 来看看这段对话 ${SHARE_SIGNATURE}`);

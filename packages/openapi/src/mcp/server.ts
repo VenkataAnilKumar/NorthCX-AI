@@ -17,9 +17,9 @@ import {
   TOPIC_READ,
 } from './tools';
 
-const log = debug('lobe-hono:mcp');
+const log = debug('northcx-hono:mcp');
 
-export const LOBEHUB_MCP_SERVER_NAME = 'lobehub';
+export const NORTHCX_MCP_SERVER_NAME = 'northcx';
 
 const INSTRUCTIONS = `NorthCX is a workspace of AI agents. Use these tools to find an agent (list_agents) and run it (run_agent), to look through past conversations (search_topics, search_messages, get_topic), and to work with files and knowledge bases. A run that is still going when run_agent returns can be polled with get_run.`;
 
@@ -39,9 +39,9 @@ const jsonResource = (uri: URL, value: unknown): ReadResourceResult => ({
  * its scopes reach. Each call then re-checks the caller's RBAC with the
  * permission codes of the REST route the capability mirrors.
  */
-export const createLobeHubMcpServer = (ctx: McpCallContext, version: string): McpServer => {
+export const createNorthCXMcpServer = (ctx: McpCallContext, version: string): McpServer => {
   const server = new McpServer(
-    { name: LOBEHUB_MCP_SERVER_NAME, title: 'NorthCX', version },
+    { name: NORTHCX_MCP_SERVER_NAME, title: 'NorthCX', version },
     { instructions: INSTRUCTIONS },
   );
 
@@ -79,7 +79,7 @@ export const createLobeHubMcpServer = (ctx: McpCallContext, version: string): Mc
   if (allowsScopes(ctx, ['agent:read'])) {
     server.registerResource(
       'agents',
-      'lobehub://agents',
+      'northcx://agents',
       {
         description: 'The agents you can run, newest first.',
         mimeType: 'application/json',
@@ -93,7 +93,7 @@ export const createLobeHubMcpServer = (ctx: McpCallContext, version: string): Mc
 
     server.registerResource(
       'agent',
-      new ResourceTemplate('lobehub://agents/{agentId}', {
+      new ResourceTemplate('northcx://agents/{agentId}', {
         list: async () => {
           await assertPermissions(ctx, [AGENT_READ]);
           const { agents } = await listAgents(ctx, { limit: RESOURCE_LIST_LIMIT });
@@ -102,7 +102,7 @@ export const createLobeHubMcpServer = (ctx: McpCallContext, version: string): Mc
               description: agent.description ?? undefined,
               mimeType: 'application/json',
               name: agent.title || agent.id,
-              uri: `lobehub://agents/${agent.id}`,
+              uri: `northcx://agents/${agent.id}`,
             })),
           };
         },
@@ -122,7 +122,7 @@ export const createLobeHubMcpServer = (ctx: McpCallContext, version: string): Mc
   if (allowsScopes(ctx, ['chat:read'])) {
     server.registerResource(
       'topic',
-      new ResourceTemplate('lobehub://topics/{topicId}', {
+      new ResourceTemplate('northcx://topics/{topicId}', {
         list: async () => {
           await assertPermissions(ctx, [TOPIC_READ]);
           const { topics } = await searchTopics(ctx, { limit: RESOURCE_LIST_LIMIT });
@@ -130,7 +130,7 @@ export const createLobeHubMcpServer = (ctx: McpCallContext, version: string): Mc
             resources: topics.map((topic) => ({
               mimeType: 'application/json',
               name: topic.title || topic.id,
-              uri: `lobehub://topics/${topic.id}`,
+              uri: `northcx://topics/${topic.id}`,
             })),
           };
         },

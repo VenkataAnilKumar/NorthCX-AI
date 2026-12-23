@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { GenerateObjectOptions, GenerateObjectPayload } from '../../types';
-import type { LobeRuntimeAI } from '../BaseAI';
+import type { NorthCXRuntimeAI } from '../BaseAI';
 import { createRouterRuntime, type RouteAttemptResult } from './createRuntime';
 
 /**
@@ -9,7 +9,7 @@ import { createRouterRuntime, type RouteAttemptResult } from './createRuntime';
  * absent, so non-chat methods must report each attempt exactly once without it.
  */
 const createRuntime = (failingChannels: string[]) => {
-  class MockRuntime implements LobeRuntimeAI {
+  class MockRuntime implements NorthCXRuntimeAI {
     constructor(private readonly options: { channel: string }) {}
 
     async generateObject(_payload: GenerateObjectPayload, _options?: GenerateObjectOptions) {

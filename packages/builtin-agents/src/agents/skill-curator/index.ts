@@ -8,9 +8,9 @@ import { systemRole } from './systemRole';
 /** Skill read/write tools of the curated agent (`@northcx/builtin-tool-agent-signal`). */
 const SKILL_CURATOR_TOOL_IDENTIFIER = 'agent-signal-skill-curator';
 /** The cloud sandbox's runCommand runs `lh topic view`. */
-const CLOUD_SANDBOX_IDENTIFIER = 'lobe-cloud-sandbox';
+const CLOUD_SANDBOX_IDENTIFIER = 'northcx-cloud-sandbox';
 /** Teaches the `lh` CLI. */
-const LOBEHUB_SKILL_IDENTIFIER = 'northcx-app';
+const NORTHCX_SKILL_IDENTIFIER = 'northcx-app';
 /** How to distill transcripts into a skill (`@northcx/builtin-skills`). */
 const SKILL_CURATION_SKILL_IDENTIFIER = 'skill-curation';
 
@@ -38,7 +38,7 @@ export const SKILL_CURATOR: BuiltinAgentDefinition = {
     plugins: [
       SKILL_CURATOR_TOOL_IDENTIFIER,
       CLOUD_SANDBOX_IDENTIFIER,
-      LOBEHUB_SKILL_IDENTIFIER,
+      NORTHCX_SKILL_IDENTIFIER,
       SKILL_CURATION_SKILL_IDENTIFIER,
     ],
     systemRole,

@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import { and, asc, eq, inArray, isNotNull, sql } from 'drizzle-orm';
@@ -25,7 +25,7 @@ import {
   type AgentInboxWebhookInput,
 } from './types';
 
-const log = debug('lobe-server:agent-inbox');
+const log = debug('northcx-server:agent-inbox');
 
 export { EXTERNAL_INBOX_METADATA_KEY, type ExternalInboxEntry } from './entry';
 export {
@@ -56,18 +56,18 @@ const inboxEntry = (metadata: unknown): ExternalInboxEntry | undefined => {
 };
 
 /**
- * The agent inbox of a hosted External Agent: one that runs on its own platform, so LobeHub has
+ * The agent inbox of a hosted External Agent: one that runs on its own platform, so NorthCX has
  * no machine to send its runs to. Its runs are queued on their operation rows
  * (`heteroDispatch/inbox.ts`); the agent reads them and posts each reply with its inbox key.
  *
  * The key speaks for that agent alone. A reply goes through `agentNotify.notify` bound to the
  * run (`heteroOperationScope`), exactly like a device run's own `agent:notify` token: only that
  * run's topic, only as the agent, never a new turn. Nothing reaches any machine, and the key
- * reaches no other LobeHub API.
+ * reaches no other NorthCX API.
  */
 export class AgentInboxService {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     /** The key's owner. */
     private readonly userId: string,
     private readonly workspaceId: string | undefined,

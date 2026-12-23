@@ -14,8 +14,9 @@ export const CANVAS_TEXT_COMPONENTS: readonly CanvasComponentSpec[] = [
     category: 'text',
     children: 'content',
     description: 'Callout for a warning, a risk or a result the reader must not miss.',
-    example: '<lobe-alert type="info" title="Cost is up 23%">Almost all from Opus.</lobe-alert>',
-    tag: 'lobe-alert',
+    example:
+      '<northcx-alert type="info" title="Cost is up 23%">Almost all from Opus.</northcx-alert>',
+    tag: 'northcx-alert',
   },
   {
     attributes: {
@@ -24,8 +25,8 @@ export const CANVAS_TEXT_COMPONENTS: readonly CanvasComponentSpec[] = [
     category: 'text',
     children: 'content',
     description: 'Short label or status tag.',
-    example: '<lobe-tag color="green">Stable</lobe-tag>',
-    tag: 'lobe-tag',
+    example: '<northcx-tag color="green">Stable</northcx-tag>',
+    tag: 'northcx-tag',
   },
   {
     attributes: {
@@ -40,8 +41,8 @@ export const CANVAS_TEXT_COMPONENTS: readonly CanvasComponentSpec[] = [
     category: 'text',
     children: 'content',
     description: 'Status dot or count badge.',
-    example: '<lobe-badge status="success" text="Healthy"></lobe-badge>',
-    tag: 'lobe-badge',
+    example: '<northcx-badge status="success" text="Healthy"></northcx-badge>',
+    tag: 'northcx-badge',
   },
   {
     attributes: {
@@ -59,13 +60,13 @@ export const CANVAS_TEXT_COMPONENTS: readonly CanvasComponentSpec[] = [
     description:
       'Code block with syntax highlighting and a copy button. The code is the text content: write < as &lt; and & as &amp;.',
     example:
-      '<lobe-code language="ts">const ids: Array&lt;string&gt; = rows.map((row) =&gt; row.id);</lobe-code>',
-    tag: 'lobe-code',
+      '<northcx-code language="ts">const ids: Array&lt;string&gt; = rows.map((row) =&gt; row.id);</northcx-code>',
+    tag: 'northcx-code',
   },
   {
     attributes: {
       'action-label': {
-        description: 'Label of a button; clicking it fires lobe-change with value "action".',
+        description: 'Label of a button; clicking it fires northcx-change with value "action".',
         type: 'string',
       },
       icon,
@@ -79,10 +80,10 @@ export const CANVAS_TEXT_COMPONENTS: readonly CanvasComponentSpec[] = [
     category: 'text',
     children: 'content',
     description:
-      'Highlighted tip or note. Neutral by default; use <lobe-alert> for risks and results the reader must not miss.',
+      'Highlighted tip or note. Neutral by default; use <northcx-alert> for risks and results the reader must not miss.',
     example:
-      '<lobe-callout icon="lightbulb" title="Tip">Turn on prompt caching for review jobs.</lobe-callout>',
-    tag: 'lobe-callout',
+      '<northcx-callout icon="lightbulb" title="Tip">Turn on prompt caching for review jobs.</northcx-callout>',
+    tag: 'northcx-callout',
   },
   {
     attributes: {
@@ -92,8 +93,9 @@ export const CANVAS_TEXT_COMPONENTS: readonly CanvasComponentSpec[] = [
     category: 'text',
     children: 'text',
     description: 'Pull quote with attribution: a testimonial, a review or a reviewer comment.',
-    example: '<lobe-quote author="Ana Ruiz" role="CFO">Costs are finally predictable.</lobe-quote>',
-    tag: 'lobe-quote',
+    example:
+      '<northcx-quote author="Ana Ruiz" role="CFO">Costs are finally predictable.</northcx-quote>',
+    tag: 'northcx-quote',
   },
   {
     attributes: {
@@ -107,8 +109,8 @@ export const CANVAS_TEXT_COMPONENTS: readonly CanvasComponentSpec[] = [
     category: 'text',
     children: 'none',
     description: 'Keyboard shortcut chips.',
-    example: '<lobe-kbd keys=\'["Cmd","K"]\' label="Search"></lobe-kbd>',
-    tag: 'lobe-kbd',
+    example: '<northcx-kbd keys=\'["Cmd","K"]\' label="Search"></northcx-kbd>',
+    tag: 'northcx-kbd',
   },
   {
     attributes: {
@@ -125,13 +127,13 @@ export const CANVAS_TEXT_COMPONENTS: readonly CanvasComponentSpec[] = [
     children: 'none',
     description: 'Preview card for a link: domain, title, description and an optional thumbnail.',
     example:
-      '<lobe-link-card href="https://lobehub.com/docs" title="NorthCX docs" description="Guides and API reference"></lobe-link-card>',
-    tag: 'lobe-link-card',
+      '<northcx-link-card href="https://example.com/docs" title="NorthCX docs" description="Guides and API reference"></northcx-link-card>',
+    tag: 'northcx-link-card',
   },
   {
     attributes: {
       'action-label': {
-        description: 'Label of a button; clicking it fires lobe-change with value "action".',
+        description: 'Label of a button; clicking it fires northcx-change with value "action".',
         type: 'string',
       },
       'description': { description: 'Hint under the title.', type: 'string' },
@@ -141,8 +143,8 @@ export const CANVAS_TEXT_COMPONENTS: readonly CanvasComponentSpec[] = [
     category: 'text',
     children: 'none',
     description: 'Empty or zero-results state. Use it only when the data really is empty.',
-    example: '<lobe-empty icon="circle-check" title="No incidents this month"></lobe-empty>',
-    tag: 'lobe-empty',
+    example: '<northcx-empty icon="circle-check" title="No incidents this month"></northcx-empty>',
+    tag: 'northcx-empty',
   },
   {
     attributes: {
@@ -152,7 +154,7 @@ export const CANVAS_TEXT_COMPONENTS: readonly CanvasComponentSpec[] = [
     children: 'text',
     description:
       'TeX math formula typeset with KaTeX. The TeX is the text content: write < as &lt; and & as &amp;.',
-    example: '<lobe-math block>\\text{cost} = \\sum_i p_i \\cdot t_i</lobe-math>',
-    tag: 'lobe-math',
+    example: '<northcx-math block>\\text{cost} = \\sum_i p_i \\cdot t_i</northcx-math>',
+    tag: 'northcx-math',
   },
 ];

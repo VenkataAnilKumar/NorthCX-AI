@@ -20,7 +20,7 @@ import {
   topics,
   users,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { mockSkillStorage } from '../userSkill/testUtils';
 import type { GoalService } from './index';
@@ -44,7 +44,7 @@ export const createBatchDecomposition = () => ({
 });
 
 /** Seed the test user before each test and clear everything a goal test writes after it. */
-export const registerGoalServiceTestCleanup = (serverDB: LobeChatDatabase, userId: string) => {
+export const registerGoalServiceTestCleanup = (serverDB: NorthCXDatabase, userId: string) => {
   beforeEach(async () => {
     await serverDB.insert(users).values({ id: userId }).onConflictDoNothing();
     // A batch's plan skill publishes every version to storage.
@@ -93,7 +93,7 @@ export const approveRelease = async (service: GoalService, goalId: string) => {
  * The turn a round's settled probes were handed to, so the main Agent rewrites
  * the plan from them before the gate judges them.
  */
-export const distillTurn = async (db: LobeChatDatabase, userId: string, goalId: string) => {
+export const distillTurn = async (db: NorthCXDatabase, userId: string, goalId: string) => {
   const state = (await new GoalModel(db, userId).findById(goalId))!.config!.managerState!;
   expect(state.problemKind).toBe('rollout_distill');
   const op = await new AgentOperationModel(db, userId).findByTopicSourceMessage(
@@ -109,7 +109,7 @@ export const distillTurn = async (db: LobeChatDatabase, userId: string, goalId: 
  */
 export const answerDistill = async (
   service: GoalService,
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   goalId: string,
   recipe: string,

@@ -39,13 +39,13 @@ vi.mock('@/server/services/deviceGateway/scopedDevices', () => ({
 
 describe('ToolExecutionService', () => {
   it('keeps a readable content when a runtime throws a plain budget error object', async () => {
-    // The lobehub provider rejects with a plain object (not an Error) whose
+    // The northcx provider rejects with a plain object (not an Error) whose
     // message is nested under `error.message`.
     const budgetError = {
       budget: { availableCredits: 0, requiredCredits: 1219, shortfallCredits: 1219 },
       error: { message: 'Budget exceeded' },
       errorType: 'InsufficientBudgetForModel',
-      provider: 'lobehub',
+      provider: 'northcx',
     };
     const service = new ToolExecutionService({
       builtinToolsExecutor: { execute: vi.fn().mockRejectedValue(budgetError) } as any,
@@ -57,7 +57,7 @@ describe('ToolExecutionService', () => {
         apiName: 'analyzeMedia',
         arguments: '{}',
         id: 'call_budget',
-        identifier: 'lobe-agent',
+        identifier: 'northcx-agent',
         type: 'builtin',
       },
       { toolManifestMap: {} },
@@ -83,7 +83,7 @@ describe('ToolExecutionService', () => {
         apiName: 'runCommand',
         arguments: '{}',
         id: 'http-command',
-        identifier: 'lobe-cloud-sandbox',
+        identifier: 'northcx-cloud-sandbox',
         type: 'builtin',
       },
       { toolManifestMap: {} },
@@ -122,7 +122,7 @@ describe('ToolExecutionService', () => {
               apiName: 'readFile',
               arguments: '{}',
               id: 'read-retry',
-              identifier: 'lobe-cloud-sandbox',
+              identifier: 'northcx-cloud-sandbox',
               type: 'builtin',
             },
             { toolManifestMap: {} },
@@ -189,7 +189,7 @@ describe('ToolExecutionService', () => {
             apiName: 'runCommand',
             arguments: '{}',
             id: 'device-call',
-            identifier: 'lobe-local-system',
+            identifier: 'northcx-local-system',
             type: 'builtin',
           },
           { toolManifestMap: {} },
@@ -247,7 +247,7 @@ describe('ToolExecutionService', () => {
                   apiName: api,
                   arguments: '{}',
                   id: 'side-effect',
-                  identifier: 'lobe-cloud-sandbox',
+                  identifier: 'northcx-cloud-sandbox',
                   type: 'builtin',
                 },
                 { toolManifestMap: {} },
@@ -265,8 +265,8 @@ describe('ToolExecutionService', () => {
   );
 
   it.each([
-    { identifier: 'lobe-cloud-sandbox', error: { message: 'Forbidden' } },
-    { identifier: 'linear', error: { code: 'LOBEHUB_SKILL_ERROR', message: 'Forbidden' } },
+    { identifier: 'northcx-cloud-sandbox', error: { message: 'Forbidden' } },
+    { identifier: 'linear', error: { code: 'NORTHCX_SKILL_ERROR', message: 'Forbidden' } },
   ])('makes a bare denial actionable for $identifier', async ({ identifier, error }) => {
     const service = new ToolExecutionService({
       builtinToolsExecutor: {
@@ -360,7 +360,7 @@ describe('ToolExecutionService', () => {
         apiName: 'search',
         arguments: '{}',
         id: 'tool-call-1',
-        identifier: 'lobe-web-browsing',
+        identifier: 'northcx-web-browsing',
         type: 'builtin',
       },
       {
@@ -390,7 +390,7 @@ describe('ToolExecutionService', () => {
         apiName: 'search',
         arguments: '{}',
         id: 'tool-call-1',
-        identifier: 'lobe-web-browsing',
+        identifier: 'northcx-web-browsing',
         type: 'builtin',
       },
       {
@@ -467,7 +467,7 @@ describe('ToolExecutionService', () => {
         apiName: 'readFile',
         arguments: '{}',
         id: 'tool-call-1',
-        identifier: 'lobe-local-system',
+        identifier: 'northcx-local-system',
         type: 'builtin',
       },
       { toolManifestMap: {} },

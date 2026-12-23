@@ -23,7 +23,7 @@ import {
   releaseUntrackedMarker,
 } from './untrackedHeteroRun';
 
-const log = debug('lobe-store:server-steer-queue');
+const log = debug('northcx-store:server-steer-queue');
 
 /** How often a conversation with follow-ups on the server checks which are still waiting. */
 export const SERVER_QUEUE_POLL_MS = 1500;

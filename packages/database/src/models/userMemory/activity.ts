@@ -9,18 +9,18 @@ import { and, asc, desc, eq, inArray, or, sql } from 'drizzle-orm';
 
 import type { FtsSearchCandidateSource } from '../../repositories/ftsSearch';
 import { userMemories, userMemoriesActivities } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { normalizeBm25MatchQuery, SAFE_BM25_QUERY_OPTIONS } from '../../utils/bm25';
 import { inJsonStringArray } from '../../utils/inJsonStringArray';
 import { buildUserMemoryWhere } from './where';
 
 export class UserMemoryActivityModel {
   private userId: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private ftsSearchCandidateSource?: FtsSearchCandidateSource;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     ftsSearchCandidateSource?: FtsSearchCandidateSource,
   ) {

@@ -728,7 +728,7 @@ describe('ServerLLMTransport.runAttempt · step deadline', () => {
       return new Response('');
     });
     vi.mocked(initModelRuntimeFromDB).mockImplementation(async () => new ModelRuntime({ chat }));
-    vi.mocked(resolveServerModel).mockResolvedValue({ model: 'claude-opus', provider: 'lobehub' });
+    vi.mocked(resolveServerModel).mockResolvedValue({ model: 'claude-opus', provider: 'northcx' });
 
     const transport = new ServerLLMTransport({
       messageModel: { update },
@@ -763,7 +763,7 @@ describe('ServerLLMTransport.runAttempt · step deadline', () => {
         events: [],
         maxAttempts: 6,
         model: 'claude-opus',
-        provider: 'lobehub',
+        provider: 'northcx',
         state: {},
       } as unknown as LLMAttemptInput),
     );
@@ -826,12 +826,12 @@ describe('ServerLLMTransport.runAttempt · step output cap', () => {
       events: [],
       maxAttempts: 6,
       model: 'claude-opus-5-5',
-      provider: 'lobehub',
+      provider: 'northcx',
       state: {
         modelRuntimeConfig: {
           model: 'claude-opus-5-5',
-          modelFacts: { cards, model: 'claude-opus-5-5', provider: 'lobehub' },
-          provider: 'lobehub',
+          modelFacts: { cards, model: 'claude-opus-5-5', provider: 'northcx' },
+          provider: 'northcx',
         },
       },
     } as unknown as LLMAttemptInput);
@@ -843,7 +843,7 @@ describe('ServerLLMTransport.runAttempt · step output cap', () => {
     // The agent config carries `max_tokens: undefined` when the limit is off,
     // which must not clear the cap.
     const payload = await runWith({
-      cards: [{ id: 'claude-opus-5-5', maxOutput: 128_000, providerId: 'lobehub' }],
+      cards: [{ id: 'claude-opus-5-5', maxOutput: 128_000, providerId: 'northcx' }],
     });
 
     expect(payload.max_tokens).toBe(64_000);
@@ -852,7 +852,7 @@ describe('ServerLLMTransport.runAttempt · step output cap', () => {
   it('falls back to the canonical card when the provider card has no window', async () => {
     const payload = await runWith({
       cards: [
-        { id: 'claude-opus-5-5', providerId: 'lobehub' },
+        { id: 'claude-opus-5-5', providerId: 'northcx' },
         { id: 'claude-opus-5-5', maxOutput: 128_000, providerId: 'anthropic' },
       ],
     });
@@ -862,7 +862,7 @@ describe('ServerLLMTransport.runAttempt · step output cap', () => {
 
   it('leaves models with a smaller or unknown window on the provider default', async () => {
     const small = await runWith({
-      cards: [{ id: 'claude-opus-5-5', maxOutput: 32_000, providerId: 'lobehub' }],
+      cards: [{ id: 'claude-opus-5-5', maxOutput: 32_000, providerId: 'northcx' }],
     });
     const unknown = await runWith({ cards: [] });
 
@@ -872,7 +872,7 @@ describe('ServerLLMTransport.runAttempt · step output cap', () => {
 
   it('keeps the limit the user configured', async () => {
     const payload = await runWith({
-      cards: [{ id: 'claude-opus-5-5', maxOutput: 128_000, providerId: 'lobehub' }],
+      cards: [{ id: 'claude-opus-5-5', maxOutput: 128_000, providerId: 'northcx' }],
       modelParameters: { max_tokens: 100_000 },
     });
 
@@ -1028,11 +1028,11 @@ describe('ServerLLMTransport.streamWithContext · warm-prefix compression', () =
       modelRuntimeConfig: {
         model: 'claude-opus-5-5',
         modelFacts: {
-          cards: [{ id: 'claude-opus-5-5', maxOutput: 128_000, providerId: 'lobehub' }],
+          cards: [{ id: 'claude-opus-5-5', maxOutput: 128_000, providerId: 'northcx' }],
           model: 'claude-opus-5-5',
-          provider: 'lobehub',
+          provider: 'northcx',
         },
-        provider: 'lobehub',
+        provider: 'northcx',
       },
       toolChoice: 'auto',
     };
@@ -1045,14 +1045,14 @@ describe('ServerLLMTransport.streamWithContext · warm-prefix compression', () =
       events: [],
       maxAttempts: 6,
       model: 'claude-opus-5-5',
-      provider: 'lobehub',
+      provider: 'northcx',
       state,
     } as unknown as LLMAttemptInput);
     await transport.streamWithContext({
       appendMessages: [{ content: 'Summarize the conversation above', role: 'user' }],
       context: context as any,
       model: 'claude-opus-5-5',
-      provider: 'lobehub',
+      provider: 'northcx',
       state: state as any,
     });
 

@@ -21,7 +21,7 @@ import {
 import { AgentModel } from '@/database/models/agent';
 import { AgentSkillModel } from '@/database/models/agentSkill';
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AgentDocumentsService } from '@/server/services/agentDocuments';
 import { UserSkillService } from '@/server/services/userSkill';
 
@@ -47,7 +47,7 @@ interface GrantableSkillsInput {
    * device-only skill the Agent turns on is granted to visitors who can run it.
    */
   canExecuteOnDevice?: boolean;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /**
    * Apply the owner-run legacy builtin rules: implicit builtin skills for a
    * pre-opt-in Agent, minus legacy library uninstalls. On for the share picker

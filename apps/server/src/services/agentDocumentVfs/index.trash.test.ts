@@ -223,7 +223,7 @@ describe('AgentDocumentVfsService', () => {
     const service = new AgentDocumentVfsService(db, userId);
 
     await expect(
-      service.delete('./lobe/skills/builtin/skills/lobehub/SKILL.md', { agentId: 'agent-1' }),
+      service.delete('./northcx/skills/builtin/skills/northcx/SKILL.md', { agentId: 'agent-1' }),
     ).rejects.toMatchObject({ code: 'FORBIDDEN' });
   });
 
@@ -289,18 +289,18 @@ describe('AgentDocumentVfsService', () => {
   it('deletes an agent skill through its SKILL.md path', async () => {
     const service = new AgentDocumentVfsService(db, userId);
 
-    await service.delete('./lobe/skills/agent/skills/writer', {
+    await service.delete('./northcx/skills/agent/skills/writer', {
       agentId: 'agent-1',
       topicId: 'topic-1',
     });
 
     expect(mockSkillMount.delete).toHaveBeenCalledWith({
       agentId: 'agent-1',
-      path: './lobe/skills/agent/skills/writer/SKILL.md',
+      path: './northcx/skills/agent/skills/writer/SKILL.md',
       topicId: 'topic-1',
     });
     await expect(
-      service.delete('./lobe/skills/agent/skills', { agentId: 'agent-1' }),
+      service.delete('./northcx/skills/agent/skills', { agentId: 'agent-1' }),
     ).rejects.toMatchObject({ code: 'BAD_REQUEST' });
   });
 

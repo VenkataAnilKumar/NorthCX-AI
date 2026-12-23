@@ -14,16 +14,16 @@ describe('canReadLocalFileReferences', () => {
     expect(canReadLocalFileReferences(base)).toBe(true);
   });
 
-  it('keeps uploading in chat mode, which never offers lobe-local-system', () => {
+  it('keeps uploading in chat mode, which never offers northcx-local-system', () => {
     expect(canReadLocalFileReferences({ ...base, toolMode: 'chat' })).toBe(false);
   });
 
-  it('allows custom mode only when lobe-local-system is pinned', () => {
+  it('allows custom mode only when northcx-local-system is pinned', () => {
     expect(canReadLocalFileReferences({ ...base, toolMode: 'custom' })).toBe(false);
     expect(
       canReadLocalFileReferences({
         ...base,
-        pinnedPluginIds: ['lobe-local-system'],
+        pinnedPluginIds: ['northcx-local-system'],
         toolMode: 'custom',
       }),
     ).toBe(true);

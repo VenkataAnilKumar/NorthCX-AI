@@ -48,7 +48,7 @@ const sharedArtboard = async () => {
     changeType: 'created',
     projectId,
     title: artboard.title,
-    toolIdentifier: 'lobe-artboard',
+    toolIdentifier: 'northcx-artboard',
     toolName: 'createArtboard',
   });
   await workModel.recordArtboardPublish(artboard.id, {
@@ -56,7 +56,7 @@ const sharedArtboard = async () => {
     publishedRevision: 1,
     publisherUserId: userId,
     snapshotHash: 'hash',
-    url: 'https://onboarding.lobe.page',
+    url: 'https://onboarding.pages.example.com',
   });
   blobs.set(`artboards/${artboard.id}/files/pages/home.html`, 120);
   await db.insert(files).values({

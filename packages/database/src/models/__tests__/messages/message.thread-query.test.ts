@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { agents, messages, sessions, threads, topics, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { MessageModel } from '../../message';
 
 const continuationThreads = (): (typeof threads.$inferInsert)[] => [
@@ -60,7 +60,7 @@ const assistantThreadMessage = (): typeof messages.$inferInsert => ({
   createdAt: new Date('2023-01-02T11:00:00'),
 });
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'thread-query-test-user';
 const messageModel = new MessageModel(serverDB, userId);

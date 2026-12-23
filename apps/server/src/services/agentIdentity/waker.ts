@@ -8,7 +8,7 @@ import type { AgentAccountView } from '@/database/models/agentAccount';
 import type { AgentInboxEntry } from '@/database/models/agentInbox';
 import { AgentInboxModel } from '@/database/models/agentInbox';
 import { TopicModel } from '@/database/models/topic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AiAgentService } from '@/server/services/aiAgent';
 import { TopicStartReservationError } from '@/server/services/aiAgent/topicStartReservation';
 
@@ -43,7 +43,7 @@ export const buildInboundPrompt = (account: AgentAccountView, message: AgentInbo
  * The run is started on the owner's `userId` — the webhook has no caller
  * identity, and the message belongs to whoever owns the account.
  */
-export const createAgentInboundWaker = (db: LobeChatDatabase): AgentInboundWaker => ({
+export const createAgentInboundWaker = (db: NorthCXDatabase): AgentInboundWaker => ({
   wake: async ({ account, message }: AgentInboundWakeInput) => {
     const service = new AiAgentService(db, account.userId, {
       workspaceId: account.workspaceId ?? undefined,

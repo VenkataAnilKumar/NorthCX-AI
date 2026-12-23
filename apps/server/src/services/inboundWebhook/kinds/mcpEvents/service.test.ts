@@ -13,7 +13,7 @@ import { McpEventsService } from './service';
 
 const mocks = vi.hoisted(() => ({
   agentExists: vi.fn(),
-  appEnv: { APP_URL: 'https://lobehub.example.com' },
+  appEnv: { APP_URL: 'https://northcx.example.com' },
   audit: vi.fn(),
   channelOrigin: vi.fn(),
   resolveDefaultChannelDelivery: vi.fn(),
@@ -219,7 +219,7 @@ beforeEach(() => {
     mocks.rows.delete(target.id);
   });
   mocks.audit.mockResolvedValue(undefined);
-  mocks.appEnv.APP_URL = 'https://lobehub.example.com';
+  mocks.appEnv.APP_URL = 'https://northcx.example.com';
 });
 afterEach(() => {
   vi.restoreAllMocks();
@@ -474,11 +474,11 @@ describe('creating an event subscription', () => {
   });
 
   it.each([
-    'http://lobehub.example.com',
+    'http://northcx.example.com',
     'https://localhost',
     'https://127.0.0.1',
     'https://192.168.1.10',
-    'https://lobe.internal',
+    'https://northcx.internal',
   ])('rejects a nonpublic callback origin: %s', async (url) => {
     mocks.appEnv.APP_URL = url;
     await expect(service().subscribeEvent(args)).rejects.toMatchObject({

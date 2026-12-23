@@ -59,7 +59,7 @@ const createSession = (overrides: Partial<ConstructorParameters<typeof PiRpcSess
     cwd: '/workspace',
     env: { ...process.env },
     operationId: 'op-1',
-    sessionId: 'lobe-session-1',
+    sessionId: 'northcx-session-1',
     onEvents: (batch) => void events.push(...batch),
     onRuntimeStatus: (status) => void statuses.push(status.state),
     onSessionId: (id) => void sessionIds.push(id),
@@ -509,7 +509,7 @@ describe('PiRpcSession', () => {
     const onRuntimeStatus = vi.fn();
     session.rebind({
       operationId: 'op-2',
-      sessionId: 'lobe-session-2',
+      sessionId: 'northcx-session-2',
       onEvents: (batch) => {
         for (const event of batch) expect(event.operationId).toBe('op-2');
         rebound.push(...batch.map((e) => e.type));
@@ -532,7 +532,7 @@ describe('PiRpcSession', () => {
     expect(onRuntimeStatus).toHaveBeenCalledWith(
       expect.objectContaining({
         operationId: 'op-2',
-        sessionId: 'lobe-session-2',
+        sessionId: 'northcx-session-2',
         state: 'running',
       }),
     );

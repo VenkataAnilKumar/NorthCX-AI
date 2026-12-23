@@ -48,7 +48,7 @@ const waitForOAuthPopup = (popup: Window, connectorId: string): Promise<OAuthPop
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
       const data = event.data;
-      if (!data || data.type !== 'lobe-connector-oauth') return;
+      if (!data || data.type !== 'northcx-connector-oauth') return;
       if (data.connectorId && data.connectorId !== connectorId) return;
       cleanup();
       resolve(
@@ -138,7 +138,7 @@ const AddConnectorModal = memo<AddConnectorModalProps>(({ open, onClose, connect
     // browser blocks it once we cross the first `await` below. It's navigated to
     // the real authorize URL after the connector + OAuth-start mutations resolve.
     setSubmitError(null);
-    const popup = window.open('about:blank', 'lobe-connector-oauth', 'width=600,height=720');
+    const popup = window.open('about:blank', 'northcx-connector-oauth', 'width=600,height=720');
     if (!popup) {
       setSubmitError(
         toInlineError(
@@ -248,7 +248,7 @@ const AddConnectorModal = memo<AddConnectorModalProps>(({ open, onClose, connect
     setSubmitError(null);
     let popup: Window | null = null;
     if (needsReAuth) {
-      popup = window.open('about:blank', 'lobe-connector-oauth', 'width=600,height=720');
+      popup = window.open('about:blank', 'northcx-connector-oauth', 'width=600,height=720');
       if (!popup) {
         setSubmitError(
           toInlineError(
@@ -425,7 +425,7 @@ const AddConnectorModal = memo<AddConnectorModalProps>(({ open, onClose, connect
                   setSubmitError(null);
                 }}
               />
-              <div style={{ color: 'var(--lobe-colors-neutral-500)', fontSize: 12 }}>
+              <div style={{ color: 'var(--northcx-colors-neutral-500)', fontSize: 12 }}>
                 {t('connector.add.redirectHint', 'Redirect URI to register with your OAuth app:')}
                 <br />
                 <code style={{ wordBreak: 'break-all' }}>{redirectUri}</code>

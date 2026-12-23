@@ -24,7 +24,7 @@ describe('buildMessagesEngineParams', () => {
         .toolsConfig?.anchorActivatedTools;
     expect(forProvider('openai')).toBe(true);
     expect(forProvider('chatgpt')).toBe(true);
-    expect(forProvider('lobehub')).toBe(true);
+    expect(forProvider('northcx')).toBe(true);
     expect(forProvider('deepseek')).toBe(true);
     expect(forProvider('my-openai-relay')).toBe(true);
     expect(forProvider('anthropic')).toBe(false);
@@ -83,7 +83,7 @@ describe('buildMessagesEngineParams', () => {
       },
       tools: {
         enabledSkills: [{ identifier: 's1' } as any],
-        manifests: [{ identifier: 'lobe-web-browsing' } as any],
+        manifests: [{ identifier: 'northcx-web-browsing' } as any],
         skillChanges: {} as any,
         toolDiscoveryConfig: { availableTools: [] },
       },
@@ -186,7 +186,7 @@ describe('buildMessagesEngineParams', () => {
       tools: {
         manifests: [
           {
-            identifier: 'lobe-web-browsing',
+            identifier: 'northcx-web-browsing',
             systemRole: 'Search.\nCurrent date: 2026-10-22',
           } as any,
           { identifier: 'other', systemRole: 'No date here' } as any,

@@ -12,11 +12,11 @@ import {
   users,
   workspaces,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { isFailingCheck, mergeChecks, ScmChangeRequestModel } from '../changeRequest';
 import { ScmInstallationModel } from '../installation';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'scm-scope-user';
 const otherUserId = 'scm-scope-other-user';
@@ -30,9 +30,9 @@ const snapshot = {
   headSha: sha,
   number: 7,
   provider: 'github' as const,
-  repoFullName: 'lobehub/lobehub',
+  repoFullName: 'northcx/northcx',
   state: 'open' as const,
-  url: 'https://github.com/lobehub/lobehub/pull/7',
+  url: 'https://github.com/northcx/northcx/pull/7',
   userId,
 };
 
@@ -157,7 +157,7 @@ describe('ScmChangeRequestModel lookups', () => {
   it('shows a scope its own rows plus everything on the installations it connected', async () => {
     const installation = await ScmInstallationModel.bind(serverDB, {
       accountExternalId: '1',
-      accountLogin: 'lobehub',
+      accountLogin: 'northcx',
       accountType: 'organization',
       installationId: '91001',
       provider: 'github',
@@ -235,13 +235,13 @@ describe('ScmChangeRequestModel lookups', () => {
     await ScmChangeRequestModel.upsert(serverDB, snapshot);
 
     expect(
-      await ScmChangeRequestModel.findByIdentity(serverDB, 'github', 'lobehub/lobehub', 999),
+      await ScmChangeRequestModel.findByIdentity(serverDB, 'github', 'northcx/northcx', 999),
     ).toBeNull();
     expect(
       await ScmChangeRequestModel.findByIdentity(
         serverDB,
         'gitlab' as unknown as ScmProvider,
-        'lobehub/lobehub',
+        'northcx/northcx',
         7,
       ),
     ).toBeNull();
@@ -370,7 +370,7 @@ describe('ScmChangeRequestModel lookups', () => {
     // Once the comment is posted the slot is closed for good.
     await serverDB
       .update(scmChangeRequests)
-      .set({ metadata: { lobehubCommentId: '99001' } })
+      .set({ metadata: { northcxCommentId: '99001' } })
       .where(eq(scmChangeRequests.id, row.id));
     expect(await ScmChangeRequestModel.claimCommentSlot(serverDB, row.id)).toBe(false);
   });

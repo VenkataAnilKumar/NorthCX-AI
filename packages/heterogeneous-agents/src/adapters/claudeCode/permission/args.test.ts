@@ -6,9 +6,9 @@ import {
   resolveClaudeCodePermissionMode,
 } from './args';
 
-const EXPECTED_ROOT_ALLOWED_TOOLS = 'Bash,Read,Write,Edit,MultiEdit,WebSearch,mcp__lobe_cc__*';
+const EXPECTED_ROOT_ALLOWED_TOOLS = 'Bash,Read,Write,Edit,MultiEdit,WebSearch,mcp__northcx_cc__*';
 const EXPECTED_ALWAYS_ALLOWED_TOOLS =
-  'mcp__lobe_cc__ask_user_question,mcp__lobe_cc__lobehub_search';
+  'mcp__northcx_cc__ask_user_question,mcp__northcx_cc__northcx_search';
 
 describe('buildClaudeCodePermissionArgs', () => {
   it('keeps every action allowed when the lab picked no mode', () => {
@@ -39,18 +39,18 @@ describe('buildClaudeCodePermissionArgs', () => {
     ]);
   });
 
-  it('uses an explicit mcp__lobe_cc__* allow rule instead of bare mcp__* for root runs', () => {
+  it('uses an explicit mcp__northcx_cc__* allow rule instead of bare mcp__* for root runs', () => {
     // ROOT CAUSE:
     //
     // In root containers/sandboxes where bypassPermissions falls back to
     // acceptEdits + --allowed-tools without --permission-prompt-tool, passing
     // bare `mcp__*` caused Claude Code to reject builtin MCP calls such as
-    // `mcp__lobe_cc__lobehub_search` because allow rules require an explicit
+    // `mcp__northcx_cc__northcx_search` because allow rules require an explicit
     // server prefix (`mcp__<server>__*`).
     const args = buildClaudeCodePermissionArgs({ isRoot: true, mode: 'bypassPermissions' });
     const allowedTools = args[args.indexOf('--allowed-tools') + 1].split(',');
 
-    expect(allowedTools).toContain('mcp__lobe_cc__*');
+    expect(allowedTools).toContain('mcp__northcx_cc__*');
     expect(allowedTools).not.toContain('mcp__*');
   });
 
@@ -80,12 +80,12 @@ describe('buildClaudeCodePermissionArgs', () => {
     ]);
   });
 
-  it('keeps side-effecting lobehub_exec out of always-allowed tools', () => {
+  it('keeps side-effecting northcx_exec out of always-allowed tools', () => {
     expect(CLAUDE_CODE_ALWAYS_ALLOWED_TOOLS).toEqual([
-      'mcp__lobe_cc__ask_user_question',
-      'mcp__lobe_cc__lobehub_search',
+      'mcp__northcx_cc__ask_user_question',
+      'mcp__northcx_cc__northcx_search',
     ]);
-    expect(CLAUDE_CODE_ALWAYS_ALLOWED_TOOLS).not.toContain('mcp__lobe_cc__lobehub_exec');
+    expect(CLAUDE_CODE_ALWAYS_ALLOWED_TOOLS).not.toContain('mcp__northcx_cc__northcx_exec');
   });
 });
 

@@ -120,7 +120,7 @@ vi.mock('@/server/services/agentRuntime', () => ({
 vi.mock('@/server/services/market', () => ({
   MarketService: vi.fn().mockImplementation(function () {
     return {
-      getLobehubSkillManifests: vi.fn().mockResolvedValue([]),
+      getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
     };
   }),
 }));
@@ -185,7 +185,7 @@ vi.mock('model-bank', async (importOriginal) => {
   const actual = await importOriginal<typeof ModelBankModule>();
   return {
     ...actual,
-    LOBE_DEFAULT_MODEL_LIST: [
+    NORTHCX_DEFAULT_MODEL_LIST: [
       {
         abilities: { functionCall: true, video: false, vision: true },
         id: 'gpt-4',
@@ -203,17 +203,17 @@ describe('AiAgentService.execAgent - share-visitor historical activations', () =
     vi.clearAllMocks();
     mockMessageCreate.mockResolvedValue({ id: 'msg-1' });
     // An earlier turn of this topic activated one granted and one ungranted
-    // tool through lobe-activator.
+    // tool through northcx-activator.
     mockMessageQuery.mockResolvedValue([
       { content: 'Use tools', id: 'msg-prev-user', role: 'user' },
       {
         content: 'Activated',
         id: 'msg-prev-tool',
-        plugin: { apiName: 'activateTools', identifier: 'lobe-activator' },
+        plugin: { apiName: 'activateTools', identifier: 'northcx-activator' },
         pluginState: {
           activatedTools: [
-            { apiCount: 1, identifier: 'lobe-calculator', name: 'Calculator' },
-            { apiCount: 9, identifier: 'lobe-agent-management', name: 'Agent Management' },
+            { apiCount: 1, identifier: 'northcx-calculator', name: 'Calculator' },
+            { apiCount: 9, identifier: 'northcx-agent-management', name: 'Agent Management' },
             { apiCount: 1, identifier: 'mcp-private', name: 'Private MCP' },
           ],
         },
@@ -255,7 +255,7 @@ describe('AiAgentService.execAgent - share-visitor historical activations', () =
       shareGate: {
         agentId: 'agent-1',
         canUseDevice: false,
-        shareConfig: { toolGrants: [{ identifier: 'lobe-calculator' }] },
+        shareConfig: { toolGrants: [{ identifier: 'northcx-calculator' }] },
         shareId: 'share-1',
         visitorUserId: 'visitor-1',
       },
@@ -264,7 +264,7 @@ describe('AiAgentService.execAgent - share-visitor historical activations', () =
     expect(mockMessageQuery).toHaveBeenCalled();
     expect(mockCreateOperation).toHaveBeenCalledTimes(1);
     expect(mockCreateOperation.mock.calls[0][0].toolSet.activatableToolIds).toEqual([
-      'lobe-calculator',
+      'northcx-calculator',
     ]);
   });
 
@@ -278,8 +278,8 @@ describe('AiAgentService.execAgent - share-visitor historical activations', () =
     });
 
     expect(mockCreateOperation.mock.calls[0][0].toolSet.activatableToolIds).toEqual([
-      'lobe-calculator',
-      'lobe-agent-management',
+      'northcx-calculator',
+      'northcx-agent-management',
       'mcp-private',
     ]);
   });

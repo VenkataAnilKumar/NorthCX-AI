@@ -1,7 +1,7 @@
 export enum RecommendedSkillType {
   Builtin = 'builtin',
   Composio = 'composio',
-  Lobehub = 'lobehub',
+  NorthCX = 'northcx',
 }
 
 export interface RecommendedSkillItem {
@@ -11,21 +11,21 @@ export interface RecommendedSkillItem {
 
 export const RECOMMENDED_SKILLS: RecommendedSkillItem[] = [
   // Builtin skills
-  { id: 'lobe-agent', type: RecommendedSkillType.Builtin },
-  { id: 'lobe-skill-store', type: RecommendedSkillType.Builtin },
-  { id: 'lobe-artifacts', type: RecommendedSkillType.Builtin },
-  { id: 'lobe-user-memory', type: RecommendedSkillType.Builtin },
-  { id: 'lobe-cloud-sandbox', type: RecommendedSkillType.Builtin },
-  { id: 'lobe-task', type: RecommendedSkillType.Builtin },
-  { id: 'lobe-agent-documents', type: RecommendedSkillType.Builtin },
-  { id: 'lobe-message', type: RecommendedSkillType.Builtin },
+  { id: 'northcx-agent', type: RecommendedSkillType.Builtin },
+  { id: 'northcx-skill-store', type: RecommendedSkillType.Builtin },
+  { id: 'northcx-artifacts', type: RecommendedSkillType.Builtin },
+  { id: 'northcx-user-memory', type: RecommendedSkillType.Builtin },
+  { id: 'northcx-cloud-sandbox', type: RecommendedSkillType.Builtin },
+  { id: 'northcx-task', type: RecommendedSkillType.Builtin },
+  { id: 'northcx-agent-documents', type: RecommendedSkillType.Builtin },
+  { id: 'northcx-message', type: RecommendedSkillType.Builtin },
   // Opt-in chat image/video generation: default-installed so Tools can pin them without Skill Store first.
-  { id: 'lobe-image-generation', type: RecommendedSkillType.Builtin },
-  { id: 'lobe-video-generation', type: RecommendedSkillType.Builtin },
-  // LobeHub skills
-  { id: 'notion', type: RecommendedSkillType.Lobehub },
-  { id: 'posthog', type: RecommendedSkillType.Lobehub },
-  { id: 'twitter', type: RecommendedSkillType.Lobehub },
+  { id: 'northcx-image-generation', type: RecommendedSkillType.Builtin },
+  { id: 'northcx-video-generation', type: RecommendedSkillType.Builtin },
+  // NorthCX skills
+  { id: 'notion', type: RecommendedSkillType.NorthCX },
+  { id: 'posthog', type: RecommendedSkillType.NorthCX },
+  { id: 'twitter', type: RecommendedSkillType.NorthCX },
   // Composio skills
   { id: 'gmail', type: RecommendedSkillType.Composio },
   { id: 'google-drive', type: RecommendedSkillType.Composio },

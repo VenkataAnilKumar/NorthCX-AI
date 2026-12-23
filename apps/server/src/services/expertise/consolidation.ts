@@ -24,7 +24,7 @@ import { z } from 'zod';
 
 import { FileModel } from '@/database/models/file';
 import { VerifyEvidenceModel } from '@/database/models/verifyEvidence';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AiGenerationService } from '@/server/services/aiGeneration';
 import { FileService } from '@/server/services/file';
 import { resolveModelReadableFrameUrl } from '@/server/services/verify/modelFrames';
@@ -32,7 +32,7 @@ import { resolveModelReadableFrameUrl } from '@/server/services/verify/modelFram
 import { renderAnnotationRegion } from './annotationRegion';
 import { resolveExpertiseModelConfig } from './modelConfig';
 
-const log = debug('lobe-server:expertise-consolidation');
+const log = debug('northcx-server:expertise-consolidation');
 
 /**
  * Instances a standard needs before it is worth restating.
@@ -149,7 +149,7 @@ export interface ConsolidationResult {
  */
 export class ExpertiseConsolidationService {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}
@@ -487,7 +487,7 @@ export class ExpertiseConsolidationService {
     lesson: { currentRevision?: null | number; id: string; title: string },
     sections: ExpertiseLessonSection[],
     note: string,
-    options: { evidence: ExpertiseRevisionEvidence; generalized: boolean; tx: LobeChatDatabase },
+    options: { evidence: ExpertiseRevisionEvidence; generalized: boolean; tx: NorthCXDatabase },
   ) => {
     const db = options.tx;
     const [prior] = await db

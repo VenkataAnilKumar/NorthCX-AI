@@ -3,7 +3,7 @@ import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 
 import { agents } from '../schemas/agent';
 import { projects } from '../schemas/project';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { buildWorkspaceWhere } from './workspace';
 
 // Ownership levels for entities that can live directly on a user, a workspace,
@@ -69,7 +69,7 @@ export const hasPrivateParent = (parents: ScopeParents): boolean =>
  * caller can tighten the row's own visibility.
  */
 export const assertScopeParents = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   ctx: ScopeCtx,
   scope: ScopeLevelFilter,
 ): Promise<ScopeParents> => {

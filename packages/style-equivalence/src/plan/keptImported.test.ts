@@ -6,7 +6,7 @@ import { stylexAdapter } from '../extract/adapters/stylex';
 import { extractFile } from '../extract/index';
 import { planFile } from './planFile';
 
-const TOKEN = 'lobe-crumb-30cd-root';
+const TOKEN = 'northcx-crumb-30cd-root';
 
 const component = (css = true) => `${css ? "import './crumb.css';\n" : ''}
 import { Breadcrumb } from '@lobehub/ui';

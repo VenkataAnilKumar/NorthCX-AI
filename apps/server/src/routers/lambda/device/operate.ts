@@ -51,7 +51,7 @@ const isTerminalDeviceUnreachable = (message: string) =>
 /**
  * Relay a terminal call, surfacing the device's own reason. A device that is
  * offline — or a client without PTY support — answers with a message the user
- * needs to read; a bare 500 would make it look like a LobeHub bug.
+ * needs to read; a bare 500 would make it look like a NorthCX bug.
  *
  * An unreachable device answers 412: an open panel keeps re-reading until the
  * device comes back, and a 5xx per read would flood the error-rate metrics

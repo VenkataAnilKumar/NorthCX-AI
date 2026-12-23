@@ -54,15 +54,15 @@ const AGENT = 'agt_r9collab';
 const PRIVATE_AGENT = 'agt_r9collabpriv';
 const DOCUMENT = 'docs_r9collab';
 
-/** `sk-lh-` + 16 lowercase alphanumerics — the format the auth middleware checks. */
+/** `sk-ncx-` + 16 lowercase alphanumerics — the format the auth middleware checks. */
 const KEYS = {
-  member: 'sk-lh-r9collabmember01',
-  ownerFull: 'sk-lh-r9collabownerful',
-  ownerPersonal: 'sk-lh-r9collabownerper',
-  ownerRead: 'sk-lh-r9collabownerrea',
-  ownerWsBound: 'sk-lh-r9collabownerwsb',
-  stranger: 'sk-lh-r9collabstranger',
-  strangerInWs: 'sk-lh-r9collabstrangin',
+  member: 'sk-ncx-r9collabmember01',
+  ownerFull: 'sk-ncx-r9collabownerful',
+  ownerPersonal: 'sk-ncx-r9collabownerper',
+  ownerRead: 'sk-ncx-r9collabownerrea',
+  ownerWsBound: 'sk-ncx-r9collabownerwsb',
+  stranger: 'sk-ncx-r9collabstranger',
+  strangerInWs: 'sk-ncx-r9collabstrangin',
 } as const;
 
 const call = (

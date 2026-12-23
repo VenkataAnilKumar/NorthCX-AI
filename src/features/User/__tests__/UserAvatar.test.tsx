@@ -69,7 +69,7 @@ describe('UserAvatar', () => {
     );
   });
 
-  it('should show LobeChat and default avatar when the user is not logged in', () => {
+  it('should show NorthCX and default avatar when the user is not logged in', () => {
     act(() => {
       useUserStore.setState({ isSignedIn: false, user: undefined });
     });

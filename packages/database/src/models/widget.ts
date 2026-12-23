@@ -37,7 +37,7 @@ import {
   widgets,
   widgetVersions,
 } from '../schemas/widget';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { NorthCXDatabase, Transaction } from '../type';
 import {
   assertScopeParents,
   buildDirectLevelWhere,
@@ -149,7 +149,7 @@ const producesOutput = (status: WidgetRunFinalStatus) =>
  */
 export class WidgetModel {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}
@@ -653,7 +653,7 @@ export class WidgetModel {
   }
 
   private trashRegistry(tx: Transaction) {
-    return new TrashModel(tx as unknown as LobeChatDatabase, this.userId, this.workspaceId);
+    return new TrashModel(tx as unknown as NorthCXDatabase, this.userId, this.workspaceId);
   }
 
   /** Whether the widget's project or agent is currently private. */
@@ -674,7 +674,7 @@ export class WidgetModel {
   // ── Scheduler (trusted, cross-user) ──
 
   /** A live widget and its published version, for a queued scheduled run. */
-  static async findLiveWithPublishedVersion(db: LobeChatDatabase, widgetId: string) {
+  static async findLiveWithPublishedVersion(db: NorthCXDatabase, widgetId: string) {
     if (!isUuid(widgetId)) return undefined;
 
     const [row] = await db
@@ -697,7 +697,7 @@ export class WidgetModel {
 
   /** Point the widget at its trend series once the first point is written. */
   static async linkMetric(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     widgetId: string,
     metricId: string,
     /** Only link while this run still owns the snapshot (`last_run_id`). */
@@ -717,7 +717,7 @@ export class WidgetModel {
    * project / agent (trashed, or private to someone else). `next_run_at` is
    * left as is, so the schedule resumes once access returns.
    */
-  static async findDue(db: LobeChatDatabase, options: { limit?: number; now?: Date } = {}) {
+  static async findDue(db: NorthCXDatabase, options: { limit?: number; now?: Date } = {}) {
     return db
       .select({ version: widgetVersions, widget: widgets })
       .from(widgets)
@@ -745,7 +745,7 @@ export class WidgetModel {
    * undefined when another worker won the slot.
    */
   static async claimDueRun(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     params: {
       expectedNextRunAt: Date;
       nextRunAt: Date | null;
@@ -804,7 +804,7 @@ export class WidgetModel {
    * unscheduled or no longer reachable by their owner are not resumed.
    */
   static async findStaleScheduledRuns(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     options: {
       createdAfter: Date;
       limit: number;
@@ -849,7 +849,7 @@ export class WidgetModel {
    * wins; the others get undefined.
    */
   static async renewRunLease(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     params: { expectedStartedAt: Date; runId: string },
   ): Promise<WidgetRunRow | undefined> {
     if (!isUuid(params.runId)) return undefined;
@@ -871,7 +871,7 @@ export class WidgetModel {
 
   /** Insert a `running` run owned by the widget's owner and workspace. */
   static async startRun(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     widget: Pick<
       WidgetRow,
       'draftVersionId' | 'id' | 'publishedVersionId' | 'userId' | 'workspaceId'
@@ -957,7 +957,7 @@ export class WidgetModel {
    * widget's current value" (the metric trend) follows the same rule.
    */
   static async finishRun(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     runId: string,
     input: FinishWidgetRunInput,
     publishMetrics?: (tx: Transaction, run: WidgetRunRow) => Promise<void>,

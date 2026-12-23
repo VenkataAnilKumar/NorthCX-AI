@@ -19,8 +19,8 @@ const log = debug('context-engine:processor:RevokedDocumentResultFilter');
  * and `AgentDocumentsIdentifier` (@northcx/builtin-tool-agent-documents): they are
  * persisted in message rows and not importable here without tool-package deps.
  */
-const KNOWLEDGE_BASE_IDENTIFIER = 'lobe-knowledge-base';
-const AGENT_DOCUMENTS_IDENTIFIER = 'lobe-agent-documents';
+const KNOWLEDGE_BASE_IDENTIFIER = 'northcx-knowledge-base';
+const AGENT_DOCUMENTS_IDENTIFIER = 'northcx-agent-documents';
 
 const isDocumentReadTool = (identifier?: string, apiName?: string) =>
   (identifier === KNOWLEDGE_BASE_IDENTIFIER && apiName === 'readKnowledge') ||

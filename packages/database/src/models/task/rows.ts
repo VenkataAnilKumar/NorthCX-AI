@@ -2,7 +2,7 @@ import type { NewTask, TaskItem } from '@northcx/types';
 import { and, eq, inArray, ne, or, sql } from 'drizzle-orm';
 
 import { tasks } from '../../schemas/task';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { isUniqueViolation } from '../../utils/uniqueViolation';
 import { countOf } from '../utils/rows';
 import { seqOwnership, type TaskModelContext, taskOwnership } from './context';
@@ -101,7 +101,7 @@ export const findAssigneesByIds = async (
 /** The column write itself — the assignee rule lives in `update`. */
 export const writeRow = async (
   ctx: TaskModelContext,
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   id: string,
   data: Partial<Omit<NewTask, 'id' | 'identifier' | 'seq' | 'createdByUserId'>>,
 ): Promise<TaskItem | null> => {

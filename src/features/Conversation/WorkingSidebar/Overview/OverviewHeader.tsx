@@ -35,7 +35,7 @@ const styles = stylex.create({
     minHeight: '40px',
     marginBlockStart: '4px',
     marginBlockEnd: '8px',
-    paddingBlock: densityTokens['--lobe-density-space-xs'],
+    paddingBlock: densityTokens['--northcx-density-space-xs'],
     paddingInline: overviewLayout.inline,
     borderRadius: sidebarRow.radius,
     transition: 'background-color 0.12s ease',

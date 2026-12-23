@@ -306,7 +306,7 @@ describe('acceptance extension sign-in', () => {
     const { visit } = browser();
     const verifier = randomBytes(32).toString('base64url');
     const query = new URLSearchParams({
-      client_id: 'lobehub-desktop',
+      client_id: 'northcx-desktop',
       code_challenge: createHash('sha256').update(verifier).digest('base64url'),
       code_challenge_method: 'S256',
       redirect_uri: 'http://localhost:3210/oidc/callback/desktop',
@@ -324,7 +324,7 @@ describe('acceptance extension sign-in', () => {
     const { visit } = browser();
     const verifier = randomBytes(32).toString('base64url');
     const query = new URLSearchParams({
-      client_id: 'lobehub-desktop',
+      client_id: 'northcx-desktop',
       code_challenge: createHash('sha256').update(verifier).digest('base64url'),
       code_challenge_method: 'S256',
       redirect_uri: 'http://localhost:3210/oidc/callback/desktop',

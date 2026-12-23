@@ -10,7 +10,7 @@ import type {
 import { MemorySourceType } from '@northcx/types';
 
 import type { FtsSearchCandidateSource } from '../../../repositories/ftsSearch';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { TopicModel } from '../../topic';
 import type { UserMemoryHybridSearchAggregatedResult } from '../query';
 import { UserMemoryQueryModel } from '../query';
@@ -210,13 +210,13 @@ export class UserMemoryModel {
     return new Date(normalized);
   }
   private userId: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private topicModel: TopicModel;
   private queryModel: UserMemoryQueryModel;
   private readonly context: UserMemoryModelContext;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     private readonly ftsSearchCandidateSource?: FtsSearchCandidateSource,
   ) {

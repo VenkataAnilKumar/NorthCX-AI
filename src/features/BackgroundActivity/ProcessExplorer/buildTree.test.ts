@@ -4,7 +4,7 @@ import type { Activity } from '../state';
 import { buildProcessTree, SECTION_APP, SECTION_BACKGROUND } from './buildTree';
 
 const labels = {
-  app: 'LobeHub',
+  app: 'NorthCX',
   background: 'Background activity',
   conversation: 'Conversation',
   gpu: 'GPU',
@@ -80,7 +80,7 @@ describe('buildProcessTree', () => {
   it('names windows by their title and sums section totals', () => {
     const { rows } = build();
     expect(rows.get('app:8')).toMatchObject({ label: 'Refactor auth', sub: 'Window' });
-    expect(rows.get('app:7')).toMatchObject({ label: 'LobeHub', sub: 'Main process' });
+    expect(rows.get('app:7')).toMatchObject({ label: 'NorthCX', sub: 'Main process' });
     expect(rows.get(SECTION_APP)).toMatchObject({ cpu: 3, memory: 700 });
     expect(rows.get(SECTION_BACKGROUND)).toMatchObject({ cpu: 141, memory: 30 });
   });

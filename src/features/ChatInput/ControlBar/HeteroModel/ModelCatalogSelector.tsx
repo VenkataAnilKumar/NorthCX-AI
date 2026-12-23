@@ -55,7 +55,7 @@ const styles = stylex.create({
   check: { flex: 'none', color: cssVar.colorPrimary },
   empty: {
     paddingBlock: '24px',
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
     fontSize: '12px',
     color: cssVar.colorTextTertiary,
     textAlign: 'center',

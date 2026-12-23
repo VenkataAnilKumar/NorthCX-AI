@@ -37,8 +37,8 @@ const renderLink = () =>
   render(
     <Render
       id="file-link-1"
-      tagName="lobeFileLink"
-      type="lobeFileLink"
+      tagName="northcxFileLink"
+      type="northcxFileLink"
       node={{
         properties: {
           fileId: 'file_1',

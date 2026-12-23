@@ -18,7 +18,7 @@ import {
   registerPoolForMetrics,
 } from './poolMetrics';
 
-const REGISTRY_KEY = Symbol.for('lobehub.dbPoolMetrics');
+const REGISTRY_KEY = Symbol.for('northcx.dbPoolMetrics');
 const cleanups: (() => Promise<unknown> | unknown)[] = [];
 afterEach(async () => {
   vi.restoreAllMocks();

@@ -1,7 +1,7 @@
 import { TRPCError } from '@trpc/server';
 
 import { KnowledgeBaseModel } from '@/database/models/knowledgeBase';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { assertKnowledgeBaseBrowsable } from '@/server/services/knowledgeBaseAccess';
 
 const namedError = (name: string, message: string) => Object.assign(new Error(message), { name });
@@ -14,7 +14,7 @@ const namedError = (name: string, message: string) => Object.assign(new Error(me
  * Throws the `NotFoundError` / `AuthorizationError` shapes `BaseService` uses.
  */
 export const assertKnowledgeBaseAcceptsUpload = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId: string | undefined,
   { knowledgeBaseId }: { knowledgeBaseId?: string },

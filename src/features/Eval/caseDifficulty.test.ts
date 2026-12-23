@@ -97,13 +97,13 @@ describe('resolveCaseDifficulty', () => {
 });
 
 describe('shared release difficulty helpers', () => {
-  it('keeps level, detail and label behavior for LobeBench callers', () => {
+  it('keeps level, detail and label behavior for NorthCXBench callers', () => {
     const details = { level: 'Advanced', score: 4, signals: ['tool use'] };
     const testCase = { metadata: { difficulty: details, level: 'Starter' } };
     expect(getCaseLevel(testCase)).toBe('L3');
     expect(getCaseDifficulty(testCase)).toEqual(details);
     expect(getCaseLevel({ metadata: { level: 'Starter' } })).toBe('L1');
-    expect(levelLabelKey('L1')).toBe('lobeBench.case.level.L1');
+    expect(levelLabelKey('L1')).toBe('northcxBench.case.level.L1');
     expect(levelTagColor('L1')).toBe('success');
     expect(levelTagColor('L2')).toBe('processing');
     expect(levelTagColor('L3')).toBe('warning');

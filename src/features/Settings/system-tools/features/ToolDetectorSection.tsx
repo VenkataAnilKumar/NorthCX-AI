@@ -20,7 +20,7 @@ const TOOL_CATEGORIES = {
     descKey: 'settingSystemTools.category.runtimeEnvironment.desc',
     titleKey: 'settingSystemTools.category.runtimeEnvironment',
     tools: [
-      { descKey: 'settingSystemTools.tools.lobehub.desc', name: 'lobehub' },
+      { descKey: 'settingSystemTools.tools.northcx.desc', name: 'northcx' },
       { descKey: 'settingSystemTools.tools.node.desc', name: 'node' },
       { descKey: 'settingSystemTools.tools.python.desc', name: 'python' },
       { descKey: 'settingSystemTools.tools.npm.desc', name: 'npm' },

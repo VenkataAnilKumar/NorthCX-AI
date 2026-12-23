@@ -15,7 +15,7 @@ describe('providerCardDeclaresEffort', () => {
     expect(providerCardDeclaresEffort('my-provider', 'remote-model')).toBe(false);
   });
 
-  it('is true for LobeHub, whose cards are managed server-side', () => {
-    expect(providerCardDeclaresEffort('lobehub', 'any-model')).toBe(true);
+  it('is true for NorthCX, whose cards are managed server-side', () => {
+    expect(providerCardDeclaresEffort('northcx', 'any-model')).toBe(true);
   });
 });

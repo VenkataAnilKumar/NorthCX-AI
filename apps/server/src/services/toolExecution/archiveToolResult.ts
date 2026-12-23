@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 
 import { MAX_READ_DOCUMENT_CONTENT_CHARS } from '@northcx/builtin-tool-agent-documents';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import {
   appendTextWindowNotice,
   formatTextWindowNotice,
@@ -20,7 +20,7 @@ import { AgentDocumentVfsService } from '@/server/services/agentDocumentVfs';
 
 import { TOOL_RESULTS_DIR_NAME } from './constants';
 
-const log = debug('lobe-server:tool-result-archive');
+const log = debug('northcx-server:tool-result-archive');
 
 const TOOL_RESULTS_DIR = `./${TOOL_RESULTS_DIR_NAME}`;
 const ARCHIVE_VERIFICATION_ERROR = 'Archived content verification failed';
@@ -43,7 +43,7 @@ interface ArchiveToolResultParams {
   agentId?: string | null;
   apiName?: string;
   /**
-   * Whether the run can call `lobe-agent-documents` readDocument, the only way to page an archive.
+   * Whether the run can call `northcx-agent-documents` readDocument, the only way to page an archive.
    * When false, nothing is persisted and the model gets the truncated window with a notice that
    * names no tool. Defaults to true for callers that cannot resolve the run's tool set.
    */
@@ -51,7 +51,7 @@ interface ArchiveToolResultParams {
   content: string;
   identifier?: string;
   limit?: number;
-  serverDB?: LobeChatDatabase;
+  serverDB?: NorthCXDatabase;
   toolCallId?: string;
   topicId?: string | null;
   userId?: string;
@@ -104,14 +104,14 @@ const buildArchivedContent = (
   const documentId = agentDocumentId ?? '<Agent Document ID>';
   const notice = formatTextWindowNotice(window, {
     continueFrom: (line) =>
-      `call lobe-agent-documents readDocument with id="${documentId}", format="markdown" and offset=${line}`,
+      `call northcx-agent-documents readDocument with id="${documentId}", format="markdown" and offset=${line}`,
     continueMaxChars: MAX_READ_DOCUMENT_CONTENT_CHARS,
   });
   const agentDocumentIdHint =
     agentDocumentId ??
-    '(call lobe-agent-documents.listDocuments with scope=currentTopic to look up)';
+    '(call northcx-agent-documents.listDocuments with scope=currentTopic to look up)';
 
-  return `${window.content}\n${notice}\nFull content archived to the agent-document VFS.\nPath: ${archivePath}\nAgent Document ID: ${agentDocumentIdHint}\nRead it with the lobe-agent-documents tool: apiName=readDocument, id=<Agent Document ID above>, format="markdown", and offset/limit to page by line. Do NOT activate cloud-sandbox or local-system file tools — this archive exists only inside the agent document tree.`;
+  return `${window.content}\n${notice}\nFull content archived to the agent-document VFS.\nPath: ${archivePath}\nAgent Document ID: ${agentDocumentIdHint}\nRead it with the northcx-agent-documents tool: apiName=readDocument, id=<Agent Document ID above>, format="markdown", and offset/limit to page by line. Do NOT activate cloud-sandbox or local-system file tools — this archive exists only inside the agent document tree.`;
 };
 
 export const archiveToolResultIfNeeded = async ({
@@ -162,7 +162,7 @@ export const archiveToolResultIfNeeded = async ({
       );
 
       const vfsService = new AgentDocumentVfsService(
-        tx as unknown as LobeChatDatabase,
+        tx as unknown as NorthCXDatabase,
         userId,
         workspaceId,
       );
@@ -225,7 +225,7 @@ export const archiveToolResultIfNeeded = async ({
 
       if (resolved.documentId) {
         const topicDocumentModel = new TopicDocumentModel(
-          tx as unknown as LobeChatDatabase,
+          tx as unknown as NorthCXDatabase,
           userId,
           workspaceId,
         );

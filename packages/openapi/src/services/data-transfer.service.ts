@@ -3,7 +3,7 @@ import { nanoid } from '@northcx/utils';
 import { TRPCError } from '@trpc/server';
 
 import { FileModel } from '@/database/models/file';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { fileEnv } from '@/envs/file';
 import { exporterRouter } from '@/server/routers/lambda/exporter';
 import { importerRouter } from '@/server/routers/lambda/importer';
@@ -104,7 +104,7 @@ const isCounts = (value: unknown): value is ImportCounts =>
 export class DataTransferService extends BaseService {
   private readonly ctx: { userId: string; workspaceId?: string };
 
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
     this.ctx = { userId: this.userId, workspaceId };
   }
@@ -278,7 +278,7 @@ export class DataTransferService extends BaseService {
         throw storageUnavailable(error, 'read the export');
       }
 
-      return this.describeExport(id, format, `lobehub-export-${id}.${EXTENSIONS[format]}`, size);
+      return this.describeExport(id, format, `northcx-export-${id}.${EXTENSIONS[format]}`, size);
     }
 
     throw this.createNotFoundError('Export not found');

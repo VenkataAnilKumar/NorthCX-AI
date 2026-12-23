@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 
 import type { ExternalInboxEntry } from './entry';
 
@@ -36,7 +36,7 @@ export class AgentInboxError extends Error {
 /** Who is asking: the hosted agent, as its inbox key speaks for it. Checked before any call. */
 export interface AgentInboxSourceContext {
   agentId: string;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /** The key's owner, who owns the agent. */
   userId: string;
   workspaceId?: string;

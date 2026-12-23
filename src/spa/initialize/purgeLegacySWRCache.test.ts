@@ -24,14 +24,14 @@ const seedLegacyCache = async () => {
     data: [],
     updatedAt: 1,
   });
-  localStorage.setItem('lobechat-swr-cache', '[]');
-  localStorage.setItem('lobechat-swr-cache:u1:personal', '[]');
-  localStorage.setItem('lobechat-swr-cache:u2:ws_1', '[]');
+  localStorage.setItem('northcx-swr-cache', '[]');
+  localStorage.setItem('northcx-swr-cache:u1:personal', '[]');
+  localStorage.setItem('northcx-swr-cache:u2:ws_1', '[]');
 };
 
 const legacyRows = () => localDatabase.entriesByPrefix(LEGACY_SWR_CACHE_COLLECTION, '');
 const legacyLocalStorageKeys = () =>
-  Object.keys(localStorage).filter((key) => key.startsWith('lobechat-swr-cache'));
+  Object.keys(localStorage).filter((key) => key.startsWith('northcx-swr-cache'));
 
 let restoreAdapter: () => void;
 

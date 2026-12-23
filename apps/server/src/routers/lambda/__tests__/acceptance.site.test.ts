@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { workspaceMembers, workspaces } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -10,7 +10,7 @@ import { ProjectReviewService } from '@/server/services/projectReview';
 import { acceptanceRouter } from '../acceptance';
 import { cleanupTestUser, createTestUser } from './integration/setup';
 
-let serverDB: LobeChatDatabase;
+let serverDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: () => serverDB }));
 describe('acceptanceRouter on a site review', () => {
   let ownerId: string;

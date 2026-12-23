@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { generateKeyPairSync, randomUUID } from 'node:crypto';
 
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { agentOperations, topics, users, workspaces } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { inArray } from 'drizzle-orm';
@@ -32,7 +32,7 @@ vi.mock('@/database/core/web-server', async (importOriginal) => ({
   getServerDB: async () => db,
 }));
 
-let db: LobeChatDatabase;
+let db: NorthCXDatabase;
 
 const deviceId = 'fixture-managed-device';
 const owner = randomUUID();

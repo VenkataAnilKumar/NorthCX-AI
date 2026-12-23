@@ -16,7 +16,7 @@ vi.mock('./resolveAttachments', () => ({
 
 const ctx = { db: {} as any, userId: 'user-1', workspaceId: 'ws-1' };
 const pasted =
-  '![image.png](https://app.lobehub.com/f/file_VbV3vFGeXLTN)\n\n环境变量加了，然后 CI 这个好像挂了';
+  '![image.png](https://app.example.com/f/file_VbV3vFGeXLTN)\n\n环境变量加了，然后 CI 这个好像挂了';
 
 describe('collectMarkdownImageUrls', () => {
   it('collects the URL of every markdown image, in order', () => {
@@ -25,7 +25,7 @@ describe('collectMarkdownImageUrls', () => {
         `${pasted}\n![](/f/file_2) and ![b](<https://cdn.example.com/b.png> "title")`,
       ),
     ).toEqual([
-      'https://app.lobehub.com/f/file_VbV3vFGeXLTN',
+      'https://app.example.com/f/file_VbV3vFGeXLTN',
       '/f/file_2',
       'https://cdn.example.com/b.png',
     ]);
@@ -40,7 +40,7 @@ describe('collectMarkdownImageUrls', () => {
   });
 
   it('ignores plain links and text without images', () => {
-    expect(collectMarkdownImageUrls('see [the file](https://app.lobehub.com/f/file_1)')).toEqual(
+    expect(collectMarkdownImageUrls('see [the file](https://app.example.com/f/file_1)')).toEqual(
       [],
     );
     expect(collectMarkdownImageUrls('just text')).toEqual([]);
@@ -72,7 +72,7 @@ describe('resolveInlineImages', () => {
       },
     ]);
     expect(mocks.resolveFileIdsFromUrls).toHaveBeenCalledWith(
-      ['https://app.lobehub.com/f/file_VbV3vFGeXLTN'],
+      ['https://app.example.com/f/file_VbV3vFGeXLTN'],
       { db: ctx.db, userId: 'user-1', workspaceId: 'ws-1' },
     );
     expect(mocks.resolveAttachmentMetadata).toHaveBeenCalledWith({

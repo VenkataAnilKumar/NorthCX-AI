@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { ConnectorModel } from '@/database/models/connector';
 import { agents, userConnectors, users, workspaces } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { resolvePluginIdentifier } from '../pluginResolution';
 
@@ -18,7 +18,7 @@ const workspaceAgent = 'pr-agent-workspace';
 // No installed-plugin projection: the connector row is the only source
 const pluginModel = { findById: async () => undefined, query: async () => [] } as any;
 
-let serverDB: LobeChatDatabase;
+let serverDB: NorthCXDatabase;
 
 const resolve = (userId: string, agentId: string) =>
   resolvePluginIdentifier(

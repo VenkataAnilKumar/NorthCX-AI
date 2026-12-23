@@ -8,7 +8,7 @@ const styles = stylex.create({
   root: {
     display: 'flex',
     flexDirection: 'column',
-    gap: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
   },
   head: { alignItems: 'baseline', display: 'flex', gap: '8px' },
   title: {

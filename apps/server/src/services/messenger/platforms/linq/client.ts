@@ -12,7 +12,7 @@ import { LinqChatAdapter } from './adapter';
 import { pickLinqPoolNumber } from './pool';
 import { decodeLinqThreadId } from './threadId';
 
-const log = debug('lobe-server:messenger:linq:client');
+const log = debug('northcx-server:messenger:linq:client');
 
 export const LINQ_APPLICATION_ID = 'messenger-linq';
 

@@ -14,12 +14,12 @@ import { sx } from '@/styles/sx';
 // The compiler supports registered custom-property keyframes; its public
 // CSSProperties type does not yet include them. Keep that extension local.
 type SweepFrame = stylex.CSSProperties & {
-  '--lobe-generating-border-angle': `${number}deg`;
+  '--northcx-generating-border-angle': `${number}deg`;
 };
 
 const sweep = stylex.keyframes({
-  from: { '--lobe-generating-border-angle': '0deg' } as SweepFrame,
-  to: { '--lobe-generating-border-angle': '360deg' } as SweepFrame,
+  from: { '--northcx-generating-border-angle': '0deg' } as SweepFrame,
+  to: { '--northcx-generating-border-angle': '360deg' } as SweepFrame,
 });
 
 // `@property` is what makes the angle animatable: an unregistered custom property
@@ -27,7 +27,7 @@ const sweep = stylex.keyframes({
 // the class, so it is registered once, document-wide.
 const fallback = createStaticStyles(({ css }) => ({
   angleProperty: css`
-    @property --lobe-generating-border-angle {
+    @property --northcx-generating-border-angle {
       inherits: false;
       initial-value: 0deg;
       syntax: '<angle>';
@@ -60,7 +60,7 @@ const styles = stylex.create({
       padding: '2px',
       borderRadius: 'inherit',
       backgroundImage: `conic-gradient(
-        from var(--lobe-generating-border-angle),
+        from var(--northcx-generating-border-angle),
         ${cssVar.colorBorderSecondary} 0deg 210deg,
         #ff3d8d 238deg,
         #8b5cf6 258deg,

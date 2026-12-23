@@ -2,7 +2,7 @@ import { inArray } from 'drizzle-orm';
 
 import { releaseProjectEnvironments } from '../models/utils/projectEnvironmentCleanup';
 import { environmentInstances, environments, projectEnvironments, users } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 
 /**
  * Deletes test users the way account deletion does: every project has its own
@@ -10,7 +10,7 @@ import type { LobeChatDatabase } from '../type';
  * the users' projects are released first. Without ids, every user goes, and so
  * does every environment.
  */
-export const deleteTestUsers = async (db: LobeChatDatabase, ids?: string[]) => {
+export const deleteTestUsers = async (db: NorthCXDatabase, ids?: string[]) => {
   if (ids) {
     for (const userId of ids) await releaseProjectEnvironments(db, { userId });
     await db.delete(users).where(inArray(users.id, ids));

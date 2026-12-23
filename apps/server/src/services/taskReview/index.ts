@@ -4,7 +4,7 @@ import type { EvalBenchmarkRubric, UserSystemAgentConfig } from '@northcx/types'
 import debug from 'debug';
 
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { initModelRuntimeForRequest } from '@/server/modules/AgentRuntime/llmRelay/oneShot';
 
 import { resolveSystemAgentModelConfig } from '../systemAgent/modelConfig';
@@ -34,11 +34,11 @@ export interface ReviewResult {
 }
 
 export class TaskReviewService {
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private userId: string;
   private workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

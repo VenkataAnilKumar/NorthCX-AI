@@ -7,11 +7,7 @@ import { Pencil, Trash } from 'lucide-react';
 import { type FC, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import {
-  API_KEY_FULL_ACCESS_SCOPE,
-  type ApiKeyScope,
-  isFullAccessApiKey,
-} from '@/const/apiKeyScope';
+import { type ApiKeyScope } from '@/const/apiKeyScope';
 import { densityTokens } from '@/styles/density.stylex';
 import { type ApiKeyItem, type UpdateApiKeyParams } from '@/types/apiKey';
 
@@ -24,7 +20,7 @@ import { ApiKeyDisplay, EditableCell } from './index';
 
 const styles = stylex.create({
   fullAccessCard: {
-    padding: densityTokens['--lobe-density-content-gap'],
+    padding: densityTokens['--northcx-density-content-gap'],
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: cssVar.colorBorderSecondary,
@@ -33,7 +29,7 @@ const styles = stylex.create({
   label: { flex: 'none', width: '96px', fontSize: '12px', color: cssVar.colorTextSecondary },
   metaRow: {
     display: 'flex',
-    gap: densityTokens['--lobe-density-section-gap'],
+    gap: densityTokens['--northcx-density-section-gap'],
     alignItems: 'center',
     minHeight: '28px',
   },
@@ -191,7 +187,7 @@ const ApiKeyDetail: FC<ApiKeyDetailProps> = ({
               <span {...stylex.props(styles.label)}>{t('apikey.list.columns.key')}</span>
               <span {...stylex.props(styles.value)}>
                 {apiKey.isMine === false ? (
-                  <span style={{ opacity: 0.5 }}>{`sk-lh-${'*'.repeat(12)}`}</span>
+                  <span style={{ opacity: 0.5 }}>{`sk-ncx-${'*'.repeat(12)}`}</span>
                 ) : apiKey.keyDecryptionFailed ? (
                   <span title={t('apikey.display.unavailableDescription')}>
                     {t('apikey.display.unavailable')}

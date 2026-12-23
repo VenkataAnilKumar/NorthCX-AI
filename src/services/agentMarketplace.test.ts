@@ -63,7 +63,7 @@ describe('normalizeAgentTemplate', () => {
     expect(
       normalizeAgentTemplate(
         {
-          author: { name: 'LobeHub' },
+          author: { name: 'NorthCX' },
           forkCount: 12,
           identifier: 'agent-template-release-manager',
           name: 'Release Manager',
@@ -71,7 +71,7 @@ describe('normalizeAgentTemplate', () => {
         },
         'product-management',
       ),
-    ).toMatchObject({ author: 'LobeHub', forkCount: 12, pluginCount: 2 });
+    ).toMatchObject({ author: 'NorthCX', forkCount: 12, pluginCount: 2 });
   });
 
   it('maps an onboarding-full item using the outer category key', () => {

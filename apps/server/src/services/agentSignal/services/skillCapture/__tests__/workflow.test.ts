@@ -30,10 +30,10 @@ describe('skill capture workflow rules', () => {
 
   it('ignores the background self-iteration tools', () => {
     expect(isWorkflowTool('agent-signal-skill-management')).toBe(false);
-    expect(isWorkflowTool('lobe-self-feedback-intent')).toBe(false);
-    expect(isWorkflowTool('lobe-web-browsing')).toBe(true);
+    expect(isWorkflowTool('northcx-self-feedback-intent')).toBe(false);
+    expect(isWorkflowTool('northcx-web-browsing')).toBe(true);
     expect(isWorkflowTool(null)).toBe(false);
-    expect(toToolKey('lobe-web-browsing', 'search')).toBe('lobe-web-browsing/search');
+    expect(toToolKey('northcx-web-browsing', 'search')).toBe('northcx-web-browsing/search');
   });
 
   /**

@@ -343,7 +343,7 @@ describe('CompletionLifecycle.emitSignalEvents — assistant anchor', () => {
               title: 'Prefers bullet answers',
             }),
             id: 'call_pref',
-            identifier: 'lobe-user-memory',
+            identifier: 'northcx-user-memory',
             type: 'builtin',
           },
         ],
@@ -370,7 +370,7 @@ describe('CompletionLifecycle.emitSignalEvents — assistant anchor', () => {
         stepCount: 3,
         usage: {
           tools: {
-            byTool: [{ calls: 1, errors: 0, name: 'lobe-user-memory/addPreferenceMemory' }],
+            byTool: [{ calls: 1, errors: 0, name: 'northcx-user-memory/addPreferenceMemory' }],
           },
         },
       },

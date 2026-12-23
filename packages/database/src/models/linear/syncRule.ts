@@ -3,17 +3,17 @@ import { and, desc, eq, isNull } from 'drizzle-orm';
 
 import type { LinearSyncRuleItem, NewLinearSyncRule } from '../../schemas';
 import { linearSyncRules } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import type { LinearConnectionScope } from './connection';
 
 /**
- * Saved Linear → task sync filters, each owned by a LobeHub project. Like
+ * Saved Linear → task sync filters, each owned by a NorthCX project. Like
  * `LinearConnectionModel` it exposes static methods; every read is narrowed
  * to a scope (the workspace's rules, or the user's personal ones).
  */
 export class LinearSyncRuleModel {
   static listByProject = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     scope: LinearConnectionScope,
     projectId: string,
   ): Promise<LinearSyncRuleItem[]> =>
@@ -24,7 +24,7 @@ export class LinearSyncRuleModel {
       .orderBy(desc(linearSyncRules.createdAt));
 
   static findInScope = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
     scope: LinearConnectionScope,
   ): Promise<LinearSyncRuleItem | null> => {
@@ -40,7 +40,7 @@ export class LinearSyncRuleModel {
    * same rule check for a running job one at a time. False when it is gone.
    */
   static lockInScope = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
     scope: LinearConnectionScope,
   ): Promise<boolean> => {
@@ -53,7 +53,7 @@ export class LinearSyncRuleModel {
   };
 
   static create = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     values: NewLinearSyncRule,
   ): Promise<LinearSyncRuleItem> => {
     const [row] = await db.insert(linearSyncRules).values(values).returning();
@@ -61,7 +61,7 @@ export class LinearSyncRuleModel {
   };
 
   static delete = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
     scope: LinearConnectionScope,
   ): Promise<void> => {
@@ -69,7 +69,7 @@ export class LinearSyncRuleModel {
   };
 
   static recordRun = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
     scope: LinearConnectionScope,
     result: LinearSyncResult,

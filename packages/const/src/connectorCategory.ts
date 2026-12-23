@@ -1,7 +1,7 @@
 import { getOfficialMcpServerById } from './officialMcp';
 
 /**
- * App categories shared by every connector catalog (LobeHub, Composio and
+ * App categories shared by every connector catalog (NorthCX, Composio and
  * official MCP servers), in display order. Modeled on OpenBot's taxonomy, with
  * its oversized "productivity" split into productivity / communication / sales
  * and its "other" (mostly money apps) named finance.
@@ -22,7 +22,7 @@ export const CONNECTOR_CATEGORIES = [
 
 export type ConnectorCategory = (typeof CONNECTOR_CATEGORIES)[number];
 
-/** Categories of the LobeHub and Composio entries; official MCP servers carry their own. */
+/** Categories of the NorthCX and Composio entries; official MCP servers carry their own. */
 const CATEGORY_BY_ID: Record<string, ConnectorCategory> = {
   'airtable': 'documents',
   'cal-com': 'productivity',

@@ -57,12 +57,12 @@ export {
   resolveCodexInitialModel,
 } from '../adapters/codex/modelResolution';
 export {
-  buildCodexLobeHubContextArgs,
+  buildCodexNorthCXContextArgs,
   buildCodexShellEnvSetArgs,
-  CODEX_LOBEHUB_CONTEXT_ENV_KEYS,
+  CODEX_NORTHCX_CONTEXT_ENV_KEYS,
   type CodexJwtFile,
   createCodexJwtFile,
-  LOBEHUB_JWT_FILE_ENV,
+  NORTHCX_JWT_FILE_ENV,
   refreshCodexJwtFiles,
   toTomlBasicString,
 } from '../adapters/codex/shellEnv';
@@ -186,16 +186,16 @@ export {
 } from './input';
 export { JsonlStreamProcessor } from './jsonlProcessor';
 export {
-  buildLobeHubCliPluginFiles,
+  buildNorthCXCliPluginFiles,
   CLAUDE_CODE_PLUGIN_SKILLS_MIN_VERSION,
   claudeCodeLoadsPluginSkills,
-  type ClaudeCodeLobeHubCliDelivery,
-  LOBEHUB_CLI_PLUGIN_NAME,
-  LOBEHUB_CLI_SKILL_NAME,
-  omitLobeHubCliGuide,
-  prepareClaudeCodeLobeHubCli,
-  resolveLobeHubCliPluginDir,
-} from './lobeHubCliPlugin';
+  type ClaudeCodeNorthCXCliDelivery,
+  NORTHCX_CLI_PLUGIN_NAME,
+  NORTHCX_CLI_SKILL_NAME,
+  omitNorthCXCliGuide,
+  prepareClaudeCodeNorthCXCli,
+  resolveNorthCXCliPluginDir,
+} from './northcxHubCliPlugin';
 // NOTE: `resolveCliCommand` is intentionally NOT re-exported here. It runs
 // `promisify(execFile)` at module load, which throws under a partial
 // `node:child_process` mock — and this barrel is widely imported (e.g. for

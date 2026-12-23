@@ -17,7 +17,7 @@ import type {
   UnlinkedMessageContext,
 } from '../../types';
 
-const log = debug('lobe-server:messenger:discord');
+const log = debug('northcx-server:messenger:discord');
 
 /**
  * Application prefix on Discord button `custom_id`s so we can distinguish

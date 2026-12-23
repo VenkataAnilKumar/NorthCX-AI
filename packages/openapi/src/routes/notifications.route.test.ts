@@ -28,7 +28,7 @@ holder.serverDB = serverDB;
 const { call } = buildRouteApp({ notifications: NotificationRoutes });
 
 const OWNER = 'notif-route-owner';
-const KEY = 'sk-lh-notifrouteowner1';
+const KEY = 'sk-ncx-notifrouteowner1';
 
 /** Well-formed, but matches no row. */
 const MISSING_ID = '3f1c2b9e-6d4a-4f7b-9a1e-2c5d8e7f0a12';

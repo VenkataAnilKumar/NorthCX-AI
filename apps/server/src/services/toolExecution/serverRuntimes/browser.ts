@@ -30,7 +30,7 @@ import { withoutDeviceReplay } from './withoutDeviceReplay';
  * the run's identity in the args (mirroring how localSystem injects `cwd`); the
  * device strips it back out before invoking the executor.
  */
-const log = debug('lobe-server:browser-runtime');
+const log = debug('northcx-server:browser-runtime');
 
 /** `data:image/png;base64,…` → the media type and the payload. */
 const DATA_URL_RE = /^data:(image\/[\w.+-]+);base64,(.+)$/;
@@ -116,14 +116,14 @@ const buildCliOnlyDeviceBrowserResult = (
   deviceId: string,
   { webBrowsingAvailable }: { webBrowsingAvailable: boolean },
 ) => {
-  // Only point at lobe-web-browsing when this run can actually call it —
+  // Only point at northcx-web-browsing when this run can actually call it —
   // custom / exclusive-tool / share runs may enable the browser without it.
   const publicPageHint = webBrowsingAvailable
     ? `For public pages use ${WebBrowsingManifest.identifier} (search / crawl) instead. `
     : '';
   const message =
     `The active device (${deviceId}) is connected only through the \`lh connect\` CLI, ` +
-    `which has no browser installed, so lobe-browser cannot run there. ` +
+    `which has no browser installed, so northcx-browser cannot run there. ` +
     publicPageHint +
     `To enable it, ask the user to install agent-browser on that machine ` +
     `(\`npm i -g agent-browser && agent-browser install\`) and restart \`lh connect\`; ` +
@@ -146,7 +146,7 @@ export const BROWSER_DEVICE_UNVERIFIED_ERROR_CODE = 'BROWSER_DEVICE_UNVERIFIED';
 const buildUnverifiedCliBrowserResult = (deviceId: string, reason: string) => {
   const message =
     `Could not confirm whether the \`lh connect\` CLI on the active device (${deviceId}) ` +
-    `can run lobe-browser: its capability check did not answer (${reason}). ` +
+    `can run northcx-browser: its capability check did not answer (${reason}). ` +
     `Nothing was sent to the device. Retry shortly; if it keeps failing, ask the user to check ` +
     `that \`lh connect\` is still running on that machine.`;
   return {

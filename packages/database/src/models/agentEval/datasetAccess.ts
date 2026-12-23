@@ -19,18 +19,18 @@ export class AgentEvalDatasetWriteError extends Error {
 }
 
 /** Classify by domain, independently of the dataset's write authorization. */
-export const isFixedLobeBenchDataset = async (
+export const isFixedNorthCXBenchDataset = async (
   tx: Transaction,
   dataset: { benchmarkId?: string | null; metadata?: Record<string, unknown> | null },
 ) => {
-  if (dataset.metadata?.kind === 'lobe-bench') return true;
+  if (dataset.metadata?.kind === 'northcx-bench') return true;
   if (!dataset.benchmarkId) return false;
   const [benchmark] = await tx
     .select({ metadata: agentEvalBenchmarks.metadata })
     .from(agentEvalBenchmarks)
     .where(eq(agentEvalBenchmarks.id, dataset.benchmarkId))
     .limit(1);
-  return benchmark?.metadata?.kind === 'lobe-bench';
+  return benchmark?.metadata?.kind === 'northcx-bench';
 };
 
 export const assertReadableEvalEnvironments = async (
@@ -133,7 +133,7 @@ export const assertEvalDatasetCasesMutable = async (
   }>,
 ) => {
   for (const dataset of datasets) {
-    if (!(await isFixedLobeBenchDataset(tx, dataset))) continue;
+    if (!(await isFixedNorthCXBenchDataset(tx, dataset))) continue;
     const [existing] = await tx
       .select({ id: agentEvalTestCases.id })
       .from(agentEvalTestCases)

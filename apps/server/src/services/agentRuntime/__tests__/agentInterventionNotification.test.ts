@@ -9,7 +9,7 @@ const binaryTool = {
   apiName: 'editFile',
   arguments: '{"path":"/tmp/a"}',
   id: 'call-1',
-  identifier: 'lobe-local-system',
+  identifier: 'northcx-local-system',
   type: 'builtin' as const,
 };
 
@@ -32,9 +32,9 @@ const buildState = (overrides: Record<string, unknown> = {}) => ({
   pendingToolsCalling: [binaryTool],
   status: 'waiting_for_human',
   toolManifestMap: {
-    'lobe-local-system': {
+    'northcx-local-system': {
       api: [{ name: 'editFile' }],
-      identifier: 'lobe-local-system',
+      identifier: 'northcx-local-system',
     },
   },
   userInterventionConfig: { approvalMode: 'manual' },
@@ -72,7 +72,7 @@ describe('buildRuntimeInterventionNotification', () => {
       items: [
         {
           allowedActions: ['approve_tool', 'edit_arguments', 'reject_continue', 'stop'],
-          canonicalToolKey: 'lobe-local-system/editFile',
+          canonicalToolKey: 'northcx-local-system/editFile',
           interactionKind: 'tool_approval',
           requestRevision: {
             hash: '15df809ad5fadb66f0b31bafc206dcfe620d8da8767fb76e41d3603a45dc870d',
@@ -137,9 +137,9 @@ describe('buildRuntimeInterventionNotification', () => {
       operationId: 'operation-1',
       state: buildState({
         toolManifestMap: {
-          'lobe-local-system': {
+          'northcx-local-system': {
             api: [{ name: 'readFile' }],
-            identifier: 'lobe-local-system',
+            identifier: 'northcx-local-system',
           },
         },
       }),
@@ -164,7 +164,7 @@ describe('buildRuntimeInterventionNotification', () => {
         title: 'Choose storage',
       }),
       id: 'call-2',
-      identifier: 'lobe-agent',
+      identifier: 'northcx-agent',
       type: 'builtin' as const,
     };
     const state = buildState({
@@ -235,7 +235,7 @@ describe('buildRuntimeInterventionNotification', () => {
       apiName: 'requestCredsInput',
       arguments: '{"key":"openai","name":"OpenAI","type":"kv-env","fieldNames":["OPENAI_API_KEY"]}',
       id: 'call-creds',
-      identifier: 'lobe-creds',
+      identifier: 'northcx-creds',
       type: 'builtin' as const,
     };
     const result = await buildRuntimeInterventionNotification({
@@ -244,7 +244,7 @@ describe('buildRuntimeInterventionNotification', () => {
         pendingToolMessageIds: { 'call-creds': 'tool-creds' },
         pendingToolsCalling: [credsForm],
         toolManifestMap: {
-          'lobe-creds': { api: [{ name: 'requestCredsInput' }], identifier: 'lobe-creds' },
+          'northcx-creds': { api: [{ name: 'requestCredsInput' }], identifier: 'northcx-creds' },
         },
       }),
       userId: 'user-1',

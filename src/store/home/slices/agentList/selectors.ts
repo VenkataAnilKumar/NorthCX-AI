@@ -105,7 +105,7 @@ const allAgents = (s: HomeStore): SidebarAgentItem[] => {
 };
 
 /**
- * Whether the loaded list carries Lobe AI (the inbox). It can be missing from a
+ * Whether the loaded list carries NorthCX AI (the inbox). It can be missing from a
  * list cached before the server started returning it, or one fetched before
  * the inbox row was first created.
  */

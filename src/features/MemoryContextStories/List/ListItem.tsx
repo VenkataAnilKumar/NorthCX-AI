@@ -16,7 +16,7 @@ const styles = stylex.create({
     color: cssVar.colorText,
     cursor: 'pointer',
     display: 'flex',
-    gap: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
     paddingBlock: '8px',
     paddingInline: '8px',
     textAlign: 'start',
@@ -40,7 +40,7 @@ const styles = stylex.create({
   titleLine: { alignItems: 'baseline', display: 'flex', gap: '8px' },
   title: {
     flex: '1',
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     fontWeight: 500,
     lineHeight: '20px',
     minWidth: 0,

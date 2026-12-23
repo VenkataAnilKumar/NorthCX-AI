@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-const STORAGE_KEY = 'LOBE_LIVE_TAB_ROUTER_CAP';
+const STORAGE_KEY = 'NORTHCX_LIVE_TAB_ROUTER_CAP';
 
 export const DEFAULT_LIVE_TAB_ROUTER_CAP = 5;
 

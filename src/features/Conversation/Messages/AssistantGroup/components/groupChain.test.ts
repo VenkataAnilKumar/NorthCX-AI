@@ -190,7 +190,7 @@ describe('buildChainView image reads', () => {
     'gen',
     'generateImage',
     { generations: [{ asset: { url: 'https://x/g.png' } }] },
-    'lobe-image-generation',
+    'northcx-image-generation',
   );
   const mcpApp = tool('app', 'show', { mcpApp: { resourceUri: 'ui://dash/view' } }, 'dash');
   const workflowRows = (
@@ -323,7 +323,7 @@ describe('shouldInlineWorkflowSegment and trailing reasoning after breakout tool
     apiName: 'activateTools',
     arguments: '{}',
     id: 'tool-activate',
-    identifier: 'lobe-tools',
+    identifier: 'northcx-tools',
     result: { content: 'ok', id: 'r-activate' },
     type: 'builtin' as const,
   };
@@ -331,7 +331,7 @@ describe('shouldInlineWorkflowSegment and trailing reasoning after breakout tool
     apiName: 'generateImage',
     arguments: '{}',
     id: 'tool-image',
-    identifier: 'lobe-image-generation',
+    identifier: 'northcx-image-generation',
     result: {
       content: 'ok',
       id: 'r-image',

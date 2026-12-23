@@ -2,36 +2,36 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { ModelProvider } from '../../const/modelProvider';
 import { resolveReasoningEffortSettings } from '../../types/reasoningEffort';
-import { loadModels, LOBE_DEFAULT_MODEL_LIST } from '../index';
+import { loadModels, NORTHCX_DEFAULT_MODEL_LIST } from '../index';
 
 /** The effort default a card runs at, resolved like the runtime does. */
 const resolvedEffortDefault = (providerId: string, id: string) => {
-  const own = LOBE_DEFAULT_MODEL_LIST.find(
+  const own = NORTHCX_DEFAULT_MODEL_LIST.find(
     (entry) => entry.providerId === providerId && entry.id === id,
   );
-  const sameModel = LOBE_DEFAULT_MODEL_LIST.filter((entry) => entry.id === id && entry !== own).map(
-    (entry) => entry.settings?.reasoningEffort,
-  );
+  const sameModel = NORTHCX_DEFAULT_MODEL_LIST.filter(
+    (entry) => entry.id === id && entry !== own,
+  ).map((entry) => entry.settings?.reasoningEffort);
   return resolveReasoningEffortSettings(own?.settings?.reasoningEffort, sameModel)?.default;
 };
 
 describe('loadModels', () => {
   it('returns the static model list by default', async () => {
-    await expect(loadModels()).resolves.toBe(LOBE_DEFAULT_MODEL_LIST);
+    await expect(loadModels()).resolves.toBe(NORTHCX_DEFAULT_MODEL_LIST);
   });
 
   it('overrides provider models with injected async loaders', async () => {
     const loader = vi.fn().mockResolvedValue([
       {
         enabled: true,
-        id: 'injected-lobehub-model',
+        id: 'injected-northcx-model',
         type: 'chat',
       },
     ]);
 
     const models = await loadModels({
       providerLoaders: {
-        [ModelProvider.LobeHub]: loader,
+        [ModelProvider.NorthCX]: loader,
       },
     });
 
@@ -40,8 +40,8 @@ describe('loadModels', () => {
       expect.arrayContaining([
         expect.objectContaining({
           enabled: true,
-          id: 'injected-lobehub-model',
-          providerId: ModelProvider.LobeHub,
+          id: 'injected-northcx-model',
+          providerId: ModelProvider.NorthCX,
           source: 'builtin',
           type: 'chat',
         }),
@@ -53,10 +53,10 @@ describe('loadModels', () => {
     await expect(
       loadModels({
         providerLoaders: {
-          [ModelProvider.LobeHub]: undefined,
+          [ModelProvider.NorthCX]: undefined,
         },
       }),
-    ).resolves.toBe(LOBE_DEFAULT_MODEL_LIST);
+    ).resolves.toBe(NORTHCX_DEFAULT_MODEL_LIST);
   });
 
   it('propagates injected loader errors without falling back to static models', async () => {
@@ -65,7 +65,7 @@ describe('loadModels', () => {
     await expect(
       loadModels({
         providerLoaders: {
-          [ModelProvider.LobeHub]: loader,
+          [ModelProvider.NorthCX]: loader,
         },
       }),
     ).rejects.toThrow('model config missing');
@@ -74,23 +74,23 @@ describe('loadModels', () => {
 
 describe('knowledgeCutoff backfill', () => {
   it('fills knowledgeCutoff from the canonical map for builtin models', () => {
-    const fable = LOBE_DEFAULT_MODEL_LIST.find(
+    const fable = NORTHCX_DEFAULT_MODEL_LIST.find(
       (m) => m.providerId === 'anthropic' && m.id === 'claude-fable-5',
     );
     expect(fable?.knowledgeCutoff).toBe('2026-01');
 
-    const opus = LOBE_DEFAULT_MODEL_LIST.find(
+    const opus = NORTHCX_DEFAULT_MODEL_LIST.find(
       (m) => m.providerId === 'anthropic' && m.id === 'claude-opus-4-8',
     );
     expect(opus?.knowledgeCutoff).toBe('2026-01');
 
     // aggregator spelling of the same model gets the same cutoff
-    const bedrockOpus = LOBE_DEFAULT_MODEL_LIST.find(
+    const bedrockOpus = NORTHCX_DEFAULT_MODEL_LIST.find(
       (m) => m.providerId === 'bedrock' && m.id === 'global.anthropic.claude-opus-4-7',
     );
     expect(bedrockOpus?.knowledgeCutoff).toBe('2026-01');
 
-    const vertexGemini3Pro = LOBE_DEFAULT_MODEL_LIST.find(
+    const vertexGemini3Pro = NORTHCX_DEFAULT_MODEL_LIST.find(
       (m) => m.providerId === 'vertexai' && m.id === 'gemini-3-pro-preview',
     );
     expect(vertexGemini3Pro?.knowledgeCutoff).toBe('2025-01');
@@ -103,18 +103,18 @@ describe('knowledgeCutoff backfill', () => {
     ]);
 
     const models = await loadModels({
-      providerLoaders: { [ModelProvider.LobeHub]: loader },
+      providerLoaders: { [ModelProvider.NorthCX]: loader },
     });
 
-    const lobehubModels = models.filter((m) => m.providerId === ModelProvider.LobeHub);
-    expect(lobehubModels.find((m) => m.id === 'gpt-5')?.knowledgeCutoff).toBe('2020-01');
-    expect(lobehubModels.find((m) => m.id === 'gpt-5-mini')?.knowledgeCutoff).toBe('2024-05');
+    const northcxModels = models.filter((m) => m.providerId === ModelProvider.NorthCX);
+    expect(northcxModels.find((m) => m.id === 'gpt-5')?.knowledgeCutoff).toBe('2020-01');
+    expect(northcxModels.find((m) => m.id === 'gpt-5-mini')?.knowledgeCutoff).toBe('2024-05');
   });
 });
 
 describe('ChatGPT subscription models', () => {
   it('advertises reasoning replay support', () => {
-    const models = LOBE_DEFAULT_MODEL_LIST.filter(
+    const models = NORTHCX_DEFAULT_MODEL_LIST.filter(
       (model) => model.providerId === ModelProvider.ChatGPT,
     );
 
@@ -127,7 +127,7 @@ describe('ChatGPT subscription models', () => {
 
 describe('OpenAI audio models', () => {
   it('advertises native audio support for gpt-audio', () => {
-    const gptAudio = LOBE_DEFAULT_MODEL_LIST.find(
+    const gptAudio = NORTHCX_DEFAULT_MODEL_LIST.find(
       (model) => model.providerId === ModelProvider.OpenAI && model.id === 'gpt-audio',
     );
 
@@ -137,7 +137,7 @@ describe('OpenAI audio models', () => {
 
 describe('OpenCode Go models', () => {
   it('registers the Muse Spark Contributor series', () => {
-    const models = LOBE_DEFAULT_MODEL_LIST.filter(
+    const models = NORTHCX_DEFAULT_MODEL_LIST.filter(
       (model) =>
         model.providerId === ModelProvider.OpenCodeCodingPlan && model.id.startsWith('muse-spark-'),
     );
@@ -164,7 +164,7 @@ describe('OpenCode Go models', () => {
 
 describe('Moonshot models', () => {
   it('advertises Kimi K3 reasoning effort controls', () => {
-    const kimiK3 = LOBE_DEFAULT_MODEL_LIST.find(
+    const kimiK3 = NORTHCX_DEFAULT_MODEL_LIST.find(
       (model) => model.providerId === ModelProvider.Moonshot && model.id === 'kimi-k3',
     );
 
@@ -177,7 +177,7 @@ describe('Moonshot models', () => {
 
 describe('Hunyuan models', () => {
   it('registers Hy3 with agent capabilities', () => {
-    const hy3 = LOBE_DEFAULT_MODEL_LIST.find(
+    const hy3 = NORTHCX_DEFAULT_MODEL_LIST.find(
       (model) => model.providerId === ModelProvider.Hunyuan && model.id === 'hy3',
     );
 
@@ -203,7 +203,7 @@ describe('Hunyuan models', () => {
 
 describe('MiniMax video models', () => {
   it('registers MiniMax-H3 with the official v2 parameter limits', () => {
-    const h3 = LOBE_DEFAULT_MODEL_LIST.find(
+    const h3 = NORTHCX_DEFAULT_MODEL_LIST.find(
       (model) => model.providerId === ModelProvider.Minimax && model.id === 'MiniMax-H3',
     );
 
@@ -223,7 +223,7 @@ describe('MiniMax video models', () => {
   });
 
   it('lets References mode fill the whole MiniMax-H3 reference pool of 9', () => {
-    const h3 = LOBE_DEFAULT_MODEL_LIST.find(
+    const h3 = NORTHCX_DEFAULT_MODEL_LIST.find(
       (model) => model.providerId === ModelProvider.Minimax && model.id === 'MiniMax-H3',
     );
 
@@ -235,7 +235,9 @@ describe('MiniMax video models', () => {
 
 describe('Google rolling model aliases', () => {
   it('tracks the current Flash and Flash-Lite model versions', () => {
-    const googleModels = LOBE_DEFAULT_MODEL_LIST.filter((model) => model.providerId === 'google');
+    const googleModels = NORTHCX_DEFAULT_MODEL_LIST.filter(
+      (model) => model.providerId === 'google',
+    );
     const flashLatest = googleModels.find((model) => model.id === 'gemini-flash-latest');
     const flash = googleModels.find((model) => model.id === 'gemini-3.8-flash');
     const flashLiteLatest = googleModels.find((model) => model.id === 'gemini-flash-lite-latest');
@@ -263,7 +265,7 @@ describe('Google rolling model aliases', () => {
 
 describe('Google Gemini 3.1 Flash Image models', () => {
   it('registers stable IDs without removing the preview compatibility cards', () => {
-    const googleModels = LOBE_DEFAULT_MODEL_LIST.filter(
+    const googleModels = NORTHCX_DEFAULT_MODEL_LIST.filter(
       (model) => model.providerId === ModelProvider.Google,
     );
     const stableImageModel = googleModels.find(
@@ -313,7 +315,7 @@ describe('vendor provider cards', () => {
   it('advertises native search, image and video input for GLM-5.3-Flash', () => {
     // Without `video: true` the chat pipeline falls back to media analysis instead of sending
     // video to the model natively, even though the official card lists video input.
-    const glm53Flash = LOBE_DEFAULT_MODEL_LIST.find(
+    const glm53Flash = NORTHCX_DEFAULT_MODEL_LIST.find(
       (m) => m.providerId === 'zhipu' && m.id === 'glm-5.3-flash',
     );
 
@@ -365,7 +367,7 @@ describe('recent direct-provider models', () => {
   ])(
     'registers OpenAI $id with its published limits and rates',
     ({ cutoff, generation, id, rates, releasedAt }) => {
-      const model = LOBE_DEFAULT_MODEL_LIST.find(
+      const model = NORTHCX_DEFAULT_MODEL_LIST.find(
         (entry) => entry.providerId === ModelProvider.OpenAI && entry.id === id,
       );
 
@@ -409,7 +411,7 @@ describe('recent direct-provider models', () => {
   );
 
   it('registers GPT-6.1 Sol with its published limits, pricing, and reasoning controls', () => {
-    const model = LOBE_DEFAULT_MODEL_LIST.find(
+    const model = NORTHCX_DEFAULT_MODEL_LIST.find(
       (entry) => entry.providerId === ModelProvider.OpenAI && entry.id === 'gpt-6.1-sol',
     );
 
@@ -438,7 +440,7 @@ describe('recent direct-provider models', () => {
   it.each(['qwen3.8-max', 'qwen3.8-max-0902'])(
     'exposes exactly one %s card with effort and thinking preservation controls',
     (id) => {
-      const models = LOBE_DEFAULT_MODEL_LIST.filter(
+      const models = NORTHCX_DEFAULT_MODEL_LIST.filter(
         (entry) => entry.providerId === 'qwen' && entry.id === id,
       );
       expect(models).toHaveLength(1);
@@ -473,7 +475,7 @@ describe('recent direct-provider models', () => {
     ['qwen', 'qwen3.8-max', 'medium'],
     ['qwen', 'qwen3.8-max-0902', 'medium'],
   ])('exposes %s/%s with its reasoning controls', (providerId, id, defaultEffort) => {
-    const model = LOBE_DEFAULT_MODEL_LIST.find(
+    const model = NORTHCX_DEFAULT_MODEL_LIST.find(
       (entry) => entry.providerId === providerId && entry.id === id,
     );
 
@@ -494,10 +496,10 @@ describe('GPT-6.2+ reseller cards', () => {
     ['openrouter', 'openai/gpt-6.2-astra', 'gpt-6.2-astra'],
     ['openrouter', 'openai/gpt-6.2-sol', 'gpt-6.2-sol'],
   ])('prices %s/%s at the official OpenAI list price', (providerId, id, officialId) => {
-    const official = LOBE_DEFAULT_MODEL_LIST.find(
+    const official = NORTHCX_DEFAULT_MODEL_LIST.find(
       (entry) => entry.providerId === 'openai' && entry.id === officialId,
     );
-    const model = LOBE_DEFAULT_MODEL_LIST.find(
+    const model = NORTHCX_DEFAULT_MODEL_LIST.find(
       (entry) => entry.providerId === providerId && entry.id === id,
     );
     expect(official?.isOfficial).toBe(true);
@@ -507,7 +509,7 @@ describe('GPT-6.2+ reseller cards', () => {
   });
 
   it.each(['gpt-6.2-astra', 'gpt-6.2-sol'])('deploys azure/%s under its model id', (id) => {
-    const model = LOBE_DEFAULT_MODEL_LIST.find(
+    const model = NORTHCX_DEFAULT_MODEL_LIST.find(
       (entry) => entry.providerId === 'azure' && entry.id === id,
     );
     expect(model?.config?.deploymentName).toBe(id);
@@ -516,7 +518,7 @@ describe('GPT-6.2+ reseller cards', () => {
 
 describe('Gemini 3.8 introductory pricing', () => {
   it.each(['google', 'vertexai'])('uses the published output rate for %s', (providerId) => {
-    const model = LOBE_DEFAULT_MODEL_LIST.find(
+    const model = NORTHCX_DEFAULT_MODEL_LIST.find(
       (entry) => entry.providerId === providerId && entry.id === 'gemini-3.8-flash',
     );
     expect(model?.pricing?.units).toContainEqual({
@@ -535,7 +537,7 @@ describe('Gemini 4 standard pricing after the introductory period', () => {
     ['google', 'gemini-4-carbon'],
     ['vertexai', 'gemini-4-carbon'],
   ])('bills %s/%s at $4 input, $0.20 cached input and $20 output', (providerId, id) => {
-    const model = LOBE_DEFAULT_MODEL_LIST.find(
+    const model = NORTHCX_DEFAULT_MODEL_LIST.find(
       (entry) => entry.providerId === providerId && entry.id === id,
     );
     expect(model?.pricing?.units).toEqual(
@@ -554,7 +556,7 @@ describe('Gemini 4 standard pricing after the introductory period', () => {
  */
 describe('Gemini 4 Hydrogen cards', () => {
   it('has an official Google card at $1.50 for every input, $0.075 cached input and $7.50 output', () => {
-    const official = LOBE_DEFAULT_MODEL_LIST.find(
+    const official = NORTHCX_DEFAULT_MODEL_LIST.find(
       (entry) => entry.id === 'gemini-4-hydrogen' && entry.isOfficial,
     );
     expect(official?.providerId).toBe('google');
@@ -569,7 +571,7 @@ describe('Gemini 4 Hydrogen cards', () => {
   });
 
   it('is listed for Vertex AI', () => {
-    const vertex = LOBE_DEFAULT_MODEL_LIST.find(
+    const vertex = NORTHCX_DEFAULT_MODEL_LIST.find(
       (entry) => entry.providerId === 'vertexai' && entry.id === 'gemini-4-hydrogen',
     );
     expect(vertex).toMatchObject({ enabled: true, type: 'chat' });
@@ -583,7 +585,7 @@ describe('Gemini 4 Carbon OpenRouter pricing', () => {
   it.each([['openrouter', 'google/gemini-4-carbon']])(
     'bills %s/%s at $2 input and $10 output',
     (providerId, id) => {
-      const model = LOBE_DEFAULT_MODEL_LIST.find(
+      const model = NORTHCX_DEFAULT_MODEL_LIST.find(
         (entry) => entry.providerId === providerId && entry.id === id,
       );
       expect(model?.pricing?.units).toEqual(
@@ -606,7 +608,7 @@ describe('subscription model catalogs', () => {
     ['chatgpt', 'gpt-6.1-terra', 'medium'],
     ['supergrok', 'grok-4.6', 'high'],
   ])('exposes %s/%s without usage-based pricing', (providerId, id, defaultEffort) => {
-    const model = LOBE_DEFAULT_MODEL_LIST.find(
+    const model = NORTHCX_DEFAULT_MODEL_LIST.find(
       (entry) => entry.providerId === providerId && entry.id === id,
     );
     expect(model).toMatchObject({ enabled: true, type: 'chat' });
@@ -617,7 +619,7 @@ describe('subscription model catalogs', () => {
   it.each(['gpt-6-astra', 'gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.3-astra'])(
     'keeps the ChatGPT context cap and thinking preservation for %s',
     (id) => {
-      const model = LOBE_DEFAULT_MODEL_LIST.find(
+      const model = NORTHCX_DEFAULT_MODEL_LIST.find(
         (entry) => entry.providerId === 'chatgpt' && entry.id === id,
       );
       expect(model?.contextWindowTokens).toBe(272_000);
@@ -630,7 +632,7 @@ describe('Anthropic cache-write pricing', () => {
   it('lists both the 5-minute and 1-hour cache-write prices for flat-priced models', () => {
     // Official multipliers: a 5-minute write is 1.25x base input, a 1-hour write is 2x.
     // https://platform.claude.com/docs/en/about-claude/pricing
-    const flatPriced = LOBE_DEFAULT_MODEL_LIST.filter(
+    const flatPriced = NORTHCX_DEFAULT_MODEL_LIST.filter(
       (m) =>
         m.providerId === ModelProvider.Anthropic &&
         m.pricing?.units.find((u) => u.name === 'textInput')?.strategy === 'fixed',
@@ -663,7 +665,7 @@ describe('Anthropic cache-write pricing', () => {
 describe('Google context-caching pricing', () => {
   // https://ai.google.dev/gemini-api/docs/pricing
   const units = (id: string) =>
-    LOBE_DEFAULT_MODEL_LIST.find((m) => m.providerId === ModelProvider.Google && m.id === id)
+    NORTHCX_DEFAULT_MODEL_LIST.find((m) => m.providerId === ModelProvider.Google && m.id === id)
       ?.pricing?.units;
   const storage = {
     lookup: { prices: { '1h': 1 }, pricingParams: ['ttl'] },
@@ -727,7 +729,7 @@ describe('Google context-caching pricing', () => {
   ])(
     'lists text and image cache reads for Nano Banana model %s/%s',
     (providerId, id, expectedRate) => {
-      const model = LOBE_DEFAULT_MODEL_LIST.find(
+      const model = NORTHCX_DEFAULT_MODEL_LIST.find(
         (entry) => entry.providerId === providerId && entry.id === id,
       );
       expect(model?.pricing?.units).toEqual(
@@ -748,7 +750,7 @@ describe('Gemini Helium cards', () => {
   ])(
     'exposes %s/%s with 5 thinking levels, $1.50/$7.50/$0.075 pricing and 2026-03 cutoff',
     (providerId, id) => {
-      const model = LOBE_DEFAULT_MODEL_LIST.find(
+      const model = NORTHCX_DEFAULT_MODEL_LIST.find(
         (entry) => entry.providerId === providerId && entry.id === id,
       );
       expect(model).toMatchObject({
@@ -780,7 +782,7 @@ describe('Gemini Helium cards', () => {
   );
 
   it('marks only the Gemini API card as the official price source', () => {
-    const official = LOBE_DEFAULT_MODEL_LIST.filter(
+    const official = NORTHCX_DEFAULT_MODEL_LIST.filter(
       (entry) => entry.id === 'gemini-helium' && entry.isOfficial,
     );
     expect(official.map((entry) => entry.providerId)).toEqual(['google']);
@@ -793,7 +795,7 @@ describe('Gemini 4 Neon pricing', () => {
     ['vertexai', 'gemini-4-neon'],
     ['openrouter', 'google/gemini-4-neon'],
   ])('bills %s/%s at $3 input and $15 output', (providerId, id) => {
-    const model = LOBE_DEFAULT_MODEL_LIST.find(
+    const model = NORTHCX_DEFAULT_MODEL_LIST.find(
       (entry) => entry.providerId === providerId && entry.id === id,
     );
     expect(model?.pricing?.units).toEqual(
@@ -805,7 +807,7 @@ describe('Gemini 4 Neon pricing', () => {
   });
 
   it('marks only the Gemini API card as the official price source', () => {
-    const official = LOBE_DEFAULT_MODEL_LIST.filter(
+    const official = NORTHCX_DEFAULT_MODEL_LIST.filter(
       (entry) => entry.id === 'gemini-4-neon' && entry.isOfficial,
     );
     expect(official.map((entry) => entry.providerId)).toEqual(['google']);
@@ -814,7 +816,7 @@ describe('Gemini 4 Neon pricing', () => {
 
 describe('reasoning effort declarations', () => {
   it('declares levels on every card and only a default those levels offer', () => {
-    const invalid = LOBE_DEFAULT_MODEL_LIST.filter((model) => {
+    const invalid = NORTHCX_DEFAULT_MODEL_LIST.filter((model) => {
       const spec = model.settings?.reasoningEffort;
       return (
         spec &&
@@ -828,7 +830,7 @@ describe('reasoning effort declarations', () => {
   // Regression: M3.1 Flash ran at the upstream default (max) while the control showed high.
   // Card defaults follow the upstream's documented default, so the control now shows max.
   it('defaults MiniMax-M3.1-Flash to the upstream default (max)', () => {
-    const model = LOBE_DEFAULT_MODEL_LIST.find(
+    const model = NORTHCX_DEFAULT_MODEL_LIST.find(
       (entry) => entry.providerId === 'minimax' && entry.id === 'MiniMax-M3.1-Flash',
     );
     expect(model?.settings?.reasoningEffort?.default).toBe('max');
@@ -837,7 +839,7 @@ describe('reasoning effort declarations', () => {
 
 describe('OpenRouter decision models', () => {
   it('exposes TypeSafe Jev 1.16 with its 262k context window and standard list price', () => {
-    const model = LOBE_DEFAULT_MODEL_LIST.find(
+    const model = NORTHCX_DEFAULT_MODEL_LIST.find(
       (entry) => entry.providerId === ModelProvider.OpenRouter && entry.id === 'typesafe/jev-1.16',
     );
 

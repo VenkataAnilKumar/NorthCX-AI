@@ -7,7 +7,7 @@ import {
 } from '@/business/server/deviceAgentRunAccount';
 import type { TopicModel } from '@/database/models/topic';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 /**
  * The deployment-supplied account a topic's run on `deviceId` uses

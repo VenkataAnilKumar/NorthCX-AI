@@ -22,7 +22,7 @@ import { toolInterventionSelectors } from '@/store/user/selectors';
 import { connectorForTool } from './connectorForTool';
 
 /**
- * What LobeHub does with a `tools/call` a view sends. A view can call tools on
+ * What NorthCX does with a `tools/call` a view sends. A view can call tools on
  * load without any user gesture, so a call the conversation would stop for
  * approval must ask here too, and a tool known not to be offered to views is
  * refused before it reaches the server.

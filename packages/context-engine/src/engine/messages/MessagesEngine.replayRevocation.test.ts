@@ -229,7 +229,7 @@ describe('context replay after source changes', () => {
       apiName: 'readKnowledge',
       arguments: '{}',
       id,
-      identifier: 'lobe-knowledge-base',
+      identifier: 'northcx-knowledge-base',
       type: 'builtin',
     });
     const snapshot = (invocationId: string, sourceIds: string[]) =>
@@ -284,7 +284,7 @@ describe('context replay after source changes', () => {
       apiName: 'readKnowledge',
       arguments: '{"fileIds":["file_gone"]}',
       id: 'call_read',
-      identifier: 'lobe-knowledge-base',
+      identifier: 'northcx-knowledge-base',
       type: 'builtin',
     };
     const snapshot = {
@@ -337,7 +337,7 @@ describe('context replay after source changes', () => {
       apiName: 'readKnowledge',
       arguments: '{"fileIds":["file_gone"]}',
       id: 'call_member',
-      identifier: 'lobe-knowledge-base',
+      identifier: 'northcx-knowledge-base',
       type: 'builtin',
     };
     const messages = [
@@ -379,7 +379,7 @@ describe('context replay after source changes', () => {
       apiName: 'readKnowledge',
       arguments: '{"fileIds":["file_gone"]}',
       id: 'call_old',
-      identifier: 'lobe-knowledge-base',
+      identifier: 'northcx-knowledge-base',
       type: 'builtin',
     };
     const messages = [
@@ -425,7 +425,7 @@ describe('context replay after source changes', () => {
       apiName: 'readKnowledge',
       arguments: '{"fileIds":["file_gone"]}',
       id: 'call_member',
-      identifier: 'lobe-knowledge-base',
+      identifier: 'northcx-knowledge-base',
       type: 'builtin',
     };
     const messages = [
@@ -462,7 +462,7 @@ describe('context replay after source changes', () => {
       apiName: 'readKnowledge',
       arguments: '{"fileIds":["file_gone"]}',
       id,
-      identifier: 'lobe-knowledge-base',
+      identifier: 'northcx-knowledge-base',
       type: 'builtin',
     });
     const messages = [
@@ -512,7 +512,7 @@ describe('context replay after source changes', () => {
       apiName: 'readDocument',
       arguments: '{"id":"binding-gone"}',
       id: 'call_doc',
-      identifier: 'lobe-agent-documents',
+      identifier: 'northcx-agent-documents',
       type: 'builtin',
     };
     const messages = [
@@ -559,14 +559,14 @@ describe('context replay after source changes', () => {
       apiName: 'readDocument',
       arguments: '{"id":"docs_shared"}',
       id: 'call_live',
-      identifier: 'lobe-agent-documents',
+      identifier: 'northcx-agent-documents',
       type: 'builtin',
     };
     const deletedRead = {
       apiName: 'readDocument',
       arguments: '{"id":"docs_member_gone"}',
       id: 'call_gone',
-      identifier: 'lobe-agent-documents',
+      identifier: 'northcx-agent-documents',
       type: 'builtin',
     };
     const messages = [
@@ -621,7 +621,7 @@ describe('context replay after source changes', () => {
       apiName: 'readDocument',
       arguments: JSON.stringify({ id: bindingId }),
       id: 'call_old',
-      identifier: 'lobe-agent-documents',
+      identifier: 'northcx-agent-documents',
       type: 'builtin',
     };
     const messages = [

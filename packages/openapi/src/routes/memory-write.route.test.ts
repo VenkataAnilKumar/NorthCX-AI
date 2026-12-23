@@ -95,12 +95,12 @@ const STRANGER = 'r5-mem-stranger';
 const WORKSPACE = 'r5-mem-ws';
 
 const KEYS = {
-  chatOnly: 'sk-lh-r5memchatonly000',
-  extract: 'sk-lh-r5memextract0000',
-  read: 'sk-lh-r5memreadonly000',
-  stranger: 'sk-lh-r5memstranger000',
-  workspace: 'sk-lh-r5memworkspace00',
-  write: 'sk-lh-r5memwriter00001',
+  chatOnly: 'sk-ncx-r5memchatonly000',
+  extract: 'sk-ncx-r5memextract0000',
+  read: 'sk-ncx-r5memreadonly000',
+  stranger: 'sk-ncx-r5memstranger000',
+  workspace: 'sk-ncx-r5memworkspace00',
+  write: 'sk-ncx-r5memwriter00001',
 } as const;
 
 const call = (
@@ -322,13 +322,13 @@ describe('POST /memories/{category}', () => {
     // The shared write procedures report failures as `{ success: false, message }`
     // where the message is raw provider / database text; the REST layer must log it
     // and answer a generic `internal_error` instead.
-    holder.embeddingsFail = new Error('embedding provider rejected: sk-lh-internal-7f3a');
+    holder.embeddingsFail = new Error('embedding provider rejected: sk-ncx-internal-7f3a');
     const res = await call('/memories/identities', { body: identityBody, key: KEYS.write });
 
     expect(res.status).toBe(500);
     const body = await json(res);
     expect(body.code).toBe('internal_error');
-    expect(JSON.stringify(body)).not.toContain('sk-lh-internal-7f3a');
+    expect(JSON.stringify(body)).not.toContain('sk-ncx-internal-7f3a');
     await expect(serverDB.select().from(userMemoriesIdentities)).resolves.toHaveLength(0);
   });
 

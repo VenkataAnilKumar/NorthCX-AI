@@ -53,7 +53,7 @@ interface HeteroExecutionTargetSelectProps {
   isOverridden: boolean;
   isPending: boolean;
   isSelectable: boolean;
-  /** The heterogeneous runtime; absent for a LobeHub agent. */
+  /** The heterogeneous runtime; absent for a NorthCX agent. */
   providerType?: string;
   target: DeviceExecutionTarget;
 }
@@ -63,7 +63,7 @@ interface HeteroExecutionTargetSelectProps {
  * actually run them: the picker, the line saying whose pick applies, and the
  * device-list error. The host supplies the surrounding card.
  *
- * A LobeHub agent (no `providerType`) also lists "No device" and "Auto", as the
+ * A NorthCX agent (no `providerType`) also lists "No device" and "Auto", as the
  * chat-input switcher does; a heterogeneous agent must run somewhere, so it
  * does not.
  *

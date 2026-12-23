@@ -6,7 +6,7 @@ import { memo } from 'react';
 import { Trans } from 'react-i18next';
 
 import { GITHUB } from '@/const/url';
-import { EntityLinkRender, type LobeLinkKind } from '@/features/EntityLink';
+import { EntityLinkRender, type NorthCXLinkKind } from '@/features/EntityLink';
 import { densityTokens } from '@/styles/density.stylex';
 
 const styles = stylex.create({
@@ -15,7 +15,7 @@ const styles = stylex.create({
     paddingBlock: '10px',
     paddingInline: '14px',
     borderRadius: '12px',
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     lineHeight: 1.8,
     color: cssVar.colorText,
     backgroundColor: cssVar.colorFillTertiary,
@@ -25,7 +25,7 @@ const styles = stylex.create({
 
 interface SampleLinkProps {
   href: string;
-  kind: LobeLinkKind;
+  kind: NorthCXLinkKind;
   label: string;
 }
 
@@ -35,7 +35,7 @@ const SampleLink = memo<SampleLinkProps>(({ kind, href, label }) => (
   <EntityLinkRender
     id={`link-icon-preview-${kind}`}
     node={{ properties: { linkHref: href, linkKind: kind, linkLabel: label } }}
-    tagName="lobeLink"
+    tagName="northcxLink"
     type="element"
   >
     {null}

@@ -19,7 +19,7 @@ const question = createMockMessage({
   plugin: {
     apiName: 'askUserQuestion',
     arguments: '{}',
-    identifier: 'lobe-agent',
+    identifier: 'northcx-agent',
     type: 'default',
   },
   pluginIntervention: { batchId: 'batch', operationId: 'operation', status: 'pending' },

@@ -108,7 +108,7 @@ describe('useDeleteCanvas', () => {
 
     act(() =>
       result.current(
-        canvasOf({ publishedUrl: 'https://climate.lobehub.sites', totalSize: undefined }),
+        canvasOf({ publishedUrl: 'https://climate.sites.example.com', totalSize: undefined }),
       ),
     );
 

@@ -21,7 +21,7 @@ const DEFAULT_WAKE_UP_GRACE_MS = 30 * 1000;
 const TERMINAL_TASK_STATUSES = new Set(['completed', 'failed', 'killed']);
 
 const readIdleCloseMs = (): number => {
-  const value = Number(process.env.LOBE_CLAUDE_CODE_LIVE_INPUT_IDLE_MS);
+  const value = Number(process.env.NORTHCX_CLAUDE_CODE_LIVE_INPUT_IDLE_MS);
   return Number.isFinite(value) && value > 0 ? value : DEFAULT_IDLE_CLOSE_MS;
 };
 

@@ -5,7 +5,7 @@ import debug from 'debug';
 import { GoalModel } from '@/database/models/goal';
 import { TopicModel } from '@/database/models/topic';
 import type { AcceptanceItem } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { notifyAcceptance } from '@/server/services/acceptanceReview/events';
 import { GoalService } from '@/server/services/goal';
 import { scheduleGoalAdvance } from '@/server/services/goal/scheduler';
@@ -14,7 +14,7 @@ import type { AcceptanceService } from '@/server/services/verify';
 import type { agentNotifyRouter } from '../agentNotify';
 import { createAgentNotifyRouter } from '../agentNotify';
 
-const log = debug('lobe-server:acceptance-repair-dispatch');
+const log = debug('northcx-server:acceptance-repair-dispatch');
 
 /**
  * What a reject did beyond recording the decision.
@@ -46,7 +46,7 @@ export type AcceptanceRepairDispatch =
 type DispatchContext = Exclude<
   Parameters<typeof agentNotifyRouter.createCaller>[0],
   (...args: never[]) => unknown
-> & { serverDB: LobeChatDatabase; userId: string; workspaceId?: string | null };
+> & { serverDB: NorthCXDatabase; userId: string; workspaceId?: string | null };
 
 /**
  * Send a rejected delivery back to the agent that authored it: the repair

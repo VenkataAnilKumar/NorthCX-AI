@@ -4,10 +4,10 @@ import { CLOUD_SANDBOX_DELETE_AUDIT } from './interventionAudit';
 import { systemPrompt } from './systemRole';
 import { CloudSandboxApiName } from './types';
 
-export const CloudSandboxIdentifier = 'lobe-cloud-sandbox';
+export const CloudSandboxIdentifier = 'northcx-cloud-sandbox';
 
 /**
- * Same wording as `lobe-local-system`'s `READ_FILE_DESCRIPTION`. The sandbox
+ * Same wording as `northcx-local-system`'s `READ_FILE_DESCRIPTION`. The sandbox
  * service (`readSandboxImageFile`) handles an image path before the provider's
  * UTF-8 reader sees it: it uploads the bytes and returns the visual result the
  * desktop returns. A description that only promised a string made models

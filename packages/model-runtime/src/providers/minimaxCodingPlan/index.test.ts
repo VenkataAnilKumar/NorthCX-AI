@@ -3,7 +3,7 @@ import { ModelProvider } from 'model-bank';
 import { describe, expect, it, vi } from 'vitest';
 
 import { testProvider } from '../../providerTestUtils';
-import { LobeMinimaxCodingPlanAI } from './index';
+import { NorthCXMinimaxCodingPlanAI } from './index';
 
 // The always-thinking path reuses the MiniMax payload builder, which reads model cards.
 vi.mock('@northcx/business-model-bank/model-config', () => ({
@@ -14,7 +14,7 @@ const provider = ModelProvider.MinimaxCodingPlan;
 const defaultBaseURL = 'https://api.minimaxi.com/v1';
 
 testProvider({
-  Runtime: LobeMinimaxCodingPlanAI,
+  Runtime: NorthCXMinimaxCodingPlanAI,
   provider,
   defaultBaseURL,
   chatDebugEnv: 'DEBUG_MINIMAX_CODING_PLAN_CHAT_COMPLETION',
@@ -24,11 +24,11 @@ testProvider({
   },
 });
 
-describe('LobeMinimaxCodingPlanAI - always-thinking models', () => {
+describe('NorthCXMinimaxCodingPlanAI - always-thinking models', () => {
   it.each(['MiniMax-M4', 'MiniMax-M3.1-Flash'])(
     'sends the MiniMax API contract for %s',
     async (model) => {
-      const runtime = new LobeMinimaxCodingPlanAI({ apiKey: 'test' });
+      const runtime = new NorthCXMinimaxCodingPlanAI({ apiKey: 'test' });
       const createSpy = vi
         .spyOn(runtime['client'].chat.completions, 'create')
         .mockResolvedValue(new ReadableStream() as any);

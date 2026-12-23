@@ -4,7 +4,7 @@ import debug from 'debug';
 
 import { afterResponse, captureAfterTaskOrigin, reportAfterTaskFailure } from './requestScope';
 
-const log = debug('lobe-server:schedule-after-response');
+const log = debug('northcx-server:schedule-after-response');
 
 export type ScheduleAfterResponseWork = () => Promise<unknown> | unknown;
 

@@ -35,8 +35,8 @@ const styles = stylex.create({
     borderRadius: cssVar.borderRadiusLG,
     borderStyle: 'solid',
     borderWidth: 1,
-    paddingBlock: densityTokens['--lobe-density-card-padding'],
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingBlock: densityTokens['--northcx-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
   metaText: {
     color: cssVar.colorTextSecondary,

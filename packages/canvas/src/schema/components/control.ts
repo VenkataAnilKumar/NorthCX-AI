@@ -16,9 +16,9 @@ export const CANVAS_CONTROL_COMPONENTS: readonly CanvasComponentSpec[] = [
     },
     category: 'control',
     children: 'content',
-    description: 'Button. Clicking fires lobe-change with its value.',
-    example: '<lobe-button type="primary" value="refresh">Recalculate</lobe-button>',
-    tag: 'lobe-button',
+    description: 'Button. Clicking fires northcx-change with its value.',
+    example: '<northcx-button type="primary" value="refresh">Recalculate</northcx-button>',
+    tag: 'northcx-button',
   },
   {
     attributes: {
@@ -30,28 +30,28 @@ export const CANVAS_CONTROL_COMPONENTS: readonly CanvasComponentSpec[] = [
     },
     category: 'control',
     children: 'options',
-    description: 'Dropdown select with <lobe-option> children.',
+    description: 'Dropdown select with <northcx-option> children.',
     example:
-      '<lobe-select id="range" value="30d"><lobe-option value="7d">7 days</lobe-option><lobe-option value="30d">30 days</lobe-option></lobe-select>',
-    tag: 'lobe-select',
+      '<northcx-select id="range" value="30d"><northcx-option value="7d">7 days</northcx-option><northcx-option value="30d">30 days</northcx-option></northcx-select>',
+    tag: 'northcx-select',
   },
   {
     attributes: { label: fieldLabel, disabled, size, value: optionValue },
     category: 'control',
     children: 'options',
-    description: 'Segmented switch between a few views, with <lobe-option> children.',
+    description: 'Segmented switch between a few views, with <northcx-option> children.',
     example:
-      '<lobe-segmented id="view" value="chart"><lobe-option value="chart">Chart</lobe-option><lobe-option value="table">Table</lobe-option></lobe-segmented>',
-    tag: 'lobe-segmented',
+      '<northcx-segmented id="view" value="chart"><northcx-option value="chart">Chart</northcx-option><northcx-option value="table">Table</northcx-option></northcx-segmented>',
+    tag: 'northcx-segmented',
   },
   {
     attributes: { label: fieldLabel, disabled, value: optionValue },
     category: 'control',
     children: 'options',
-    description: 'Radio group with <lobe-option> children.',
+    description: 'Radio group with <northcx-option> children.',
     example:
-      '<lobe-radio-group value="a"><lobe-option value="a">A</lobe-option><lobe-option value="b">B</lobe-option></lobe-radio-group>',
-    tag: 'lobe-radio-group',
+      '<northcx-radio-group value="a"><northcx-option value="a">A</northcx-option><northcx-option value="b">B</northcx-option></northcx-radio-group>',
+    tag: 'northcx-radio-group',
   },
   {
     attributes: {
@@ -62,15 +62,15 @@ export const CANVAS_CONTROL_COMPONENTS: readonly CanvasComponentSpec[] = [
     children: 'content',
     description:
       'One option inside a select, segmented, radio group, chip select or combobox. Text content is the label.',
-    example: '<lobe-option value="7d">7 days</lobe-option>',
+    example: '<northcx-option value="7d">7 days</northcx-option>',
     parents: [
-      'lobe-select',
-      'lobe-segmented',
-      'lobe-radio-group',
-      'lobe-chip-select',
-      'lobe-combobox',
+      'northcx-select',
+      'northcx-segmented',
+      'northcx-radio-group',
+      'northcx-chip-select',
+      'northcx-combobox',
     ],
-    tag: 'lobe-option',
+    tag: 'northcx-option',
   },
   {
     attributes: {
@@ -81,8 +81,8 @@ export const CANVAS_CONTROL_COMPONENTS: readonly CanvasComponentSpec[] = [
     category: 'control',
     children: 'none',
     description: 'On/off switch.',
-    example: '<lobe-switch id="cached" label="Include cached" checked></lobe-switch>',
-    tag: 'lobe-switch',
+    example: '<northcx-switch id="cached" label="Include cached" checked></northcx-switch>',
+    tag: 'northcx-switch',
   },
   {
     attributes: {
@@ -92,8 +92,8 @@ export const CANVAS_CONTROL_COMPONENTS: readonly CanvasComponentSpec[] = [
     category: 'control',
     children: 'content',
     description: 'Checkbox. Text content is the label.',
-    example: '<lobe-checkbox id="opus" checked>Opus</lobe-checkbox>',
-    tag: 'lobe-checkbox',
+    example: '<northcx-checkbox id="opus" checked>Opus</northcx-checkbox>',
+    tag: 'northcx-checkbox',
   },
   {
     attributes: {
@@ -106,8 +106,8 @@ export const CANVAS_CONTROL_COMPONENTS: readonly CanvasComponentSpec[] = [
     category: 'control',
     children: 'none',
     description: 'Single-line text input.',
-    example: '<lobe-input id="q" placeholder="Filter models"></lobe-input>',
-    tag: 'lobe-input',
+    example: '<northcx-input id="q" placeholder="Filter models"></northcx-input>',
+    tag: 'northcx-input',
   },
   {
     attributes: {
@@ -121,8 +121,8 @@ export const CANVAS_CONTROL_COMPONENTS: readonly CanvasComponentSpec[] = [
     category: 'control',
     children: 'none',
     description: 'Slider for a numeric parameter.',
-    example: '<lobe-slider id="share" min="0" max="100" value="40"></lobe-slider>',
-    tag: 'lobe-slider',
+    example: '<northcx-slider id="share" min="0" max="100" value="40"></northcx-slider>',
+    tag: 'northcx-slider',
   },
   {
     attributes: {
@@ -134,10 +134,10 @@ export const CANVAS_CONTROL_COMPONENTS: readonly CanvasComponentSpec[] = [
     },
     category: 'control',
     children: 'none',
-    description: 'Multi-line text input. Fires lobe-change with the text as it is typed.',
+    description: 'Multi-line text input. Fires northcx-change with the text as it is typed.',
     example:
-      '<lobe-textarea id="notes" label="Notes" placeholder="Anything to add"></lobe-textarea>',
-    tag: 'lobe-textarea',
+      '<northcx-textarea id="notes" label="Notes" placeholder="Anything to add"></northcx-textarea>',
+    tag: 'northcx-textarea',
   },
   {
     attributes: {
@@ -148,10 +148,10 @@ export const CANVAS_CONTROL_COMPONENTS: readonly CanvasComponentSpec[] = [
     category: 'control',
     children: 'options',
     description:
-      'Multi-select chips with <lobe-option> children. Fires lobe-change with the array of selected values.',
+      'Multi-select chips with <northcx-option> children. Fires northcx-change with the array of selected values.',
     example:
-      '<lobe-chip-select id="models" value=\'["opus"]\'><lobe-option value="opus">Opus</lobe-option><lobe-option value="sonnet">Sonnet</lobe-option></lobe-chip-select>',
-    tag: 'lobe-chip-select',
+      '<northcx-chip-select id="models" value=\'["opus"]\'><northcx-option value="opus">Opus</northcx-option><northcx-option value="sonnet">Sonnet</northcx-option></northcx-chip-select>',
+    tag: 'northcx-chip-select',
   },
   {
     attributes: {
@@ -162,9 +162,10 @@ export const CANVAS_CONTROL_COMPONENTS: readonly CanvasComponentSpec[] = [
     },
     category: 'control',
     children: 'none',
-    description: 'Date picker. Fires lobe-change with the date as YYYY-MM-DD.',
-    example: '<lobe-date-picker id="from" label="From" value="2026-10-01"></lobe-date-picker>',
-    tag: 'lobe-date-picker',
+    description: 'Date picker. Fires northcx-change with the date as YYYY-MM-DD.',
+    example:
+      '<northcx-date-picker id="from" label="From" value="2026-10-01"></northcx-date-picker>',
+    tag: 'northcx-date-picker',
   },
   {
     attributes: {
@@ -175,9 +176,9 @@ export const CANVAS_CONTROL_COMPONENTS: readonly CanvasComponentSpec[] = [
     },
     category: 'control',
     children: 'options',
-    description: 'Searchable dropdown for long option lists, with <lobe-option> children.',
+    description: 'Searchable dropdown for long option lists, with <northcx-option> children.',
     example:
-      '<lobe-combobox id="team" placeholder="Find a team"><lobe-option value="core">Core</lobe-option><lobe-option value="growth">Growth</lobe-option></lobe-combobox>',
-    tag: 'lobe-combobox',
+      '<northcx-combobox id="team" placeholder="Find a team"><northcx-option value="core">Core</northcx-option><northcx-option value="growth">Growth</northcx-option></northcx-combobox>',
+    tag: 'northcx-combobox',
   },
 ];

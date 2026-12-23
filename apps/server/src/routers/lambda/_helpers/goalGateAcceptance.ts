@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { GoalModel } from '@/database/models/goal';
 import { VerifyRunModel } from '@/database/models/verifyRun';
 import type { AcceptanceItem } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { GoalService } from '@/server/services/goal';
 import { advanceGoal } from '@/server/services/goal/advanceGoal';
 import { scheduleGoalAdvance } from '@/server/services/goal/scheduler';
@@ -28,7 +28,7 @@ import type { AcceptanceService } from '@/server/services/verify/acceptanceServi
  * the earlier plan is refused instead of approving a plan nobody reviewed.
  */
 const answerGoalGate = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   service: AcceptanceService,
   acceptance: AcceptanceItem,
   optionId: 'release' | 'revise',
@@ -73,7 +73,7 @@ interface GoalGateAnswer {
  * advances only once both landed.
  */
 export const withGoalGateAnswer = async <T>(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   service: AcceptanceService,
   acceptance: AcceptanceItem,
   optionId: 'release' | 'revise',
@@ -108,7 +108,7 @@ export const withGoalGateAnswer = async <T>(
  * bury its dossier under foreign rounds, so only its own accept or reject may
  * settle it.
  */
-export const assertNotHoldingRelease = async (db: LobeChatDatabase, acceptance: AcceptanceItem) => {
+export const assertNotHoldingRelease = async (db: NorthCXDatabase, acceptance: AcceptanceItem) => {
   if (acceptance.subjectType !== 'goal_gate') return;
   const goal = await new GoalModel(
     db,

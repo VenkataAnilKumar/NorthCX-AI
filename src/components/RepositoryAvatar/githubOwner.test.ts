@@ -4,9 +4,9 @@ import { githubOwner } from './index';
 
 describe('githubOwner', () => {
   it('reads the owner of every form an environment names its repository in', () => {
-    expect(githubOwner('https://github.com/lobehub-biz/agent-mail')).toBe('lobehub-biz');
-    expect(githubOwner('git@github.com:lobehub/lobehub.git')).toBe('lobehub');
-    expect(githubOwner('lobehub/lobe-tts')).toBe('lobehub');
+    expect(githubOwner('https://github.com/northcx-biz/agent-mail')).toBe('northcx-biz');
+    expect(githubOwner('git@github.com:northcx/northcx.git')).toBe('northcx');
+    expect(githubOwner('northcx/northcx-tts')).toBe('northcx');
   });
 
   it('names no owner for anything else', () => {

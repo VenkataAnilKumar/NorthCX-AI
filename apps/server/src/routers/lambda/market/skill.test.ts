@@ -225,7 +225,7 @@ describe('skillRouter.getSkillList error mapping', () => {
   /**
    * `UNAUTHORIZED` drives re-authentication UI: `createResponseMeta` tags it
    * with `X-Auth-Required` (unless it carries the Market sentinel message) and
-   * the desktop proxy opens the LobeHub re-login prompt on that header. These
+   * the desktop proxy opens the NorthCX re-login prompt on that header. These
    * are `publicProcedure`s authenticated by the server's trusted-client token,
    * so an upstream 401 is our misconfiguration — it must never ask the user to
    * sign in again.
@@ -267,7 +267,7 @@ describe('skillRouter.getSkillList without a caller identity', () => {
   });
 
   /**
-   * Market's skill list requires a caller identity. A request with no LobeHub
+   * Market's skill list requires a caller identity. A request with no NorthCX
    * session carries neither a trusted-client token nor a Market token, so
    * Market answers 401 "Missing bearer token", which mapMarketError keeps as a
    * 500. The caller is just signed out: answer 401 before calling Market.

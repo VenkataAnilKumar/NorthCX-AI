@@ -169,7 +169,7 @@ describe('installMarketMentions', () => {
     // A dependency that failed to install when the copy was created must be
     // retried, or the agent keeps running without it.
     mocks.getAgentByForkedFromIdentifier.mockResolvedValue('agt_earlier');
-    mocks.getAgentConfigById.mockResolvedValue({ plugins: ['okr-skill', 'lobe-web-browsing'] });
+    mocks.getAgentConfigById.mockResolvedValue({ plugins: ['okr-skill', 'northcx-web-browsing'] });
 
     await installMarketMentions({
       agents: [{ identifier: 'coach-with-skills', label: 'OKR 教练', visibility: 'private' }],
@@ -179,7 +179,7 @@ describe('installMarketMentions', () => {
     expect(mocks.getAgentConfigById).toHaveBeenCalledWith('agt_earlier');
     expect(mocks.ensureAgentMarketSkillsAndWarn).toHaveBeenCalledWith([
       'okr-skill',
-      'lobe-web-browsing',
+      'northcx-web-browsing',
     ]);
     expect(mocks.getAssistantDetail).not.toHaveBeenCalled();
   });

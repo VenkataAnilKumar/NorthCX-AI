@@ -1,4 +1,4 @@
-import { LOBE_URL_IMPORT_NAME } from '@/const/url';
+import { NORTHCX_URL_IMPORT_NAME } from '@/const/url';
 import { shareService } from '@/services/share';
 import { getUserStoreState, useUserStore } from '@/store/user';
 
@@ -15,10 +15,10 @@ const readImportSettingsFromUrl = (): string | null => {
   if (typeof window === 'undefined') return null;
 
   const params = new URLSearchParams(window.location.search);
-  const settings = params.get(LOBE_URL_IMPORT_NAME);
+  const settings = params.get(NORTHCX_URL_IMPORT_NAME);
   if (!settings) return null;
 
-  params.delete(LOBE_URL_IMPORT_NAME);
+  params.delete(NORTHCX_URL_IMPORT_NAME);
   const search = params.toString();
   const nextUrl = `${window.location.pathname}${search ? `?${search}` : ''}${window.location.hash}`;
   window.history.replaceState({}, '', nextUrl);

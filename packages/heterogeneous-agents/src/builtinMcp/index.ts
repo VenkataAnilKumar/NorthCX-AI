@@ -14,21 +14,21 @@ export {
   formatCallerToolResult,
 } from './CallerToolBridge';
 export {
-  LobeBuiltinMcpServer,
-  type LobeBuiltinMcpServerOptions,
   type McpExtraTool,
   type McpToolResult,
+  NorthCXBuiltinMcpServer,
+  type NorthCXBuiltinMcpServerOptions,
   type RegisterOperationOptions,
   type StartedServer,
-} from './LobeBuiltinMcpServer';
+} from './NorthCXBuiltinMcpServer';
 export {
-  buildLobeHubMcpTools,
+  buildNorthCXMcpTools,
   formatSearchResult,
-  LOBEHUB_EXEC_TOOL_NAME,
-  LOBEHUB_SEARCH_TOOL_NAME,
-  type LobeHubToolCategory,
-  type LobeHubToolEntry,
-  type LobeHubToolExecResult,
-  type LobeHubToolPort,
-  type LobeHubToolSearchResult,
-} from './lobehubTools';
+  NORTHCX_EXEC_TOOL_NAME,
+  NORTHCX_SEARCH_TOOL_NAME,
+  type NorthCXToolCategory,
+  type NorthCXToolEntry,
+  type NorthCXToolExecResult,
+  type NorthCXToolPort,
+  type NorthCXToolSearchResult,
+} from './northcxTools';

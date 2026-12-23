@@ -290,7 +290,7 @@ describe('ClientCompressionTransport', () => {
           ...defaultSettings,
           systemAgent: {
             ...defaultSettings.systemAgent,
-            contextCompression: { model: 'deploy-default', provider: 'lobehub' },
+            contextCompression: { model: 'deploy-default', provider: 'northcx' },
           },
         },
         settings: {
@@ -305,7 +305,7 @@ describe('ClientCompressionTransport', () => {
       useUserStore.setState({ settings: {} } as any);
       await expect(transport.resolveModel()).resolves.toEqual({
         model: 'deploy-default',
-        provider: 'lobehub',
+        provider: 'northcx',
       });
     } finally {
       useUserStore.setState({ defaultSettings, settings });

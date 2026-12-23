@@ -15,14 +15,14 @@ import { TopicAnalysisModel } from '@/database/models/topicAnalysis';
 import { topicSummaryEligibleMessage, TopicSummaryModel } from '@/database/models/topicSummary';
 import { UserModel } from '@/database/models/user';
 import { messages, topics } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { notTrashed } from '@/database/utils/softDelete';
 import { AiGenerationService } from '@/server/services/aiGeneration';
 import { resolveSystemAgentModelConfig } from '@/server/services/systemAgent/modelConfig';
 
 import { classifyTopicSummaryFailure, type TopicSummaryFailure } from './failure';
 
-const log = debug('lobe-server:service:topic-auto-summary');
+const log = debug('northcx-server:service:topic-auto-summary');
 
 const MAX_MESSAGES = 80;
 const MAX_MESSAGE_CHARS = 12_000;
@@ -85,7 +85,7 @@ const logFailure = (context: FailureContext, failure: TopicSummaryFailure) => {
 
 export class TopicAutoSummaryService {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}

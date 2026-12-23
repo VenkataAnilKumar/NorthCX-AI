@@ -1,4 +1,4 @@
-import { type LobeTool } from '@northcx/types';
+import { type NorthCXTool } from '@northcx/types';
 
 import { createReplicaState, type ReplicaState } from '@/libs/replica';
 import { type PluginInstallError } from '@/types/tool/plugin';
@@ -10,9 +10,9 @@ export interface PluginState {
    * projection (no `settings`, no connection parameters): read full records
    * through `pluginSelectors.confirmedInstalledPlugins` and the by-id lookups.
    */
-  installedPlugins: LobeTool[];
+  installedPlugins: NorthCXTool[];
   /** Replica bookkeeping for `installedPlugins`. */
-  installedPluginsReplica: ReplicaState<LobeTool[]>;
+  installedPluginsReplica: ReplicaState<NorthCXTool[]>;
   /**
    * Whether the installed-plugins view has been filled (from storage or the
    * server). Gates the replica lens: an un-loaded list must read `undefined`,

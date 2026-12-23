@@ -1,6 +1,6 @@
 import { getAgentRuntimeConfig } from '@northcx/builtin-agents';
 import { builtinTools } from '@northcx/builtin-tools';
-import type { LobeToolManifest } from '@northcx/context-engine';
+import type { NorthCXToolManifest } from '@northcx/context-engine';
 import { assertToolDispatchPolicy } from '@northcx/mecha';
 import type { ContextReplayExecutionBinding } from '@northcx/types';
 import { getOptedInPluginIds, resolveAgentAgencyConfig } from '@northcx/types';
@@ -8,7 +8,7 @@ import { getOptedInPluginIds, resolveAgentAgencyConfig } from '@northcx/types';
 import { AgentModel } from '@/database/models/agent';
 import { TopicModel } from '@/database/models/topic';
 import type { TopicItem } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { assertCanUseConversationTargets } from '@/server/routers/lambda/_helpers/conversationResourceGuard';
 import {
   loadWorkspaceMemberOverrides,
@@ -17,7 +17,7 @@ import {
 
 interface ToolPolicyContext {
   agentId: string;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   includeShareVisitor?: boolean;
   /**
    * Shared topic read already made in this request with the same user,
@@ -114,7 +114,7 @@ export const createToolDispatchFilter = async (
   const { policy, topic } = loaded;
   const plugins = withBuiltinRuntimePlugins(policy);
   const currentBinding = bindingOf(loaded);
-  return (tool: { apiName: string; identifier: string; manifest?: LobeToolManifest }) => {
+  return (tool: { apiName: string; identifier: string; manifest?: NorthCXToolManifest }) => {
     try {
       assertToolDispatchPolicy({
         ...tool,

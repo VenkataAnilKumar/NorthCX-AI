@@ -1,4 +1,4 @@
-import { TextArea as LobeTextArea, type TextAreaProps as Props } from '@lobehub/ui';
+import { TextArea as NorthCXTextArea, type TextAreaProps as Props } from '@lobehub/ui';
 import { memo, useRef, useState } from 'react';
 
 import { useIMECompositionEvent } from '@/hooks/useIMECompositionEvent';
@@ -14,7 +14,7 @@ const TextArea = memo<TextAreaProps>(({ onBlur, onChange, value: defaultValue, .
   const [value, setValue] = useState(defaultValue as string);
 
   return (
-    <LobeTextArea
+    <NorthCXTextArea
       ref={ref}
       onBlur={(e) => {
         onChange?.(value);

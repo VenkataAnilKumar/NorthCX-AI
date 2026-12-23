@@ -61,7 +61,7 @@ vi.mock('react-i18next', () => ({
   }),
 }));
 
-vi.mock('../../components/LobeMessage', () => ({
+vi.mock('../../components/NorthCXMessage', () => ({
   default: ({ sentences }: { sentences: string[] }) => <div>{sentences.join(' / ')}</div>,
 }));
 

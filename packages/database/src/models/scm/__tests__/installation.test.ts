@@ -4,10 +4,10 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { scmInstallations, users, workspaces } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { ScmInstallationModel } from '../installation';
 
-const db: LobeChatDatabase = await getTestDB();
+const db: NorthCXDatabase = await getTestDB();
 
 const userId = 'scm-install-user';
 const otherUserId = 'scm-install-other';
@@ -16,7 +16,7 @@ const workspaceId = 'scm-install-ws';
 /** Snapshot shared by the fixtures; individual tests override the parts they exercise. */
 const account = {
   accountExternalId: 'ext-1',
-  accountLogin: 'lobehub',
+  accountLogin: 'northcx',
   accountType: 'organization' as const,
 };
 
@@ -46,7 +46,7 @@ describe('ScmInstallationModel', () => {
 
     // Optional fields default rather than persist as null/undefined.
     expect(row).toMatchObject({
-      accountLogin: 'lobehub',
+      accountLogin: 'northcx',
       metadata: {},
       repositories: [],
       revokedAt: null,

@@ -21,12 +21,12 @@ import { asArray, NodesSlot } from './shared';
 const AVATAR_SIZE = { lg: 48, md: 36, sm: 28 } as const;
 
 export const recordViews: Record<string, CanvasView> = {
-  'lobe-agenda': ({ props }) => (
-    <div data-lobe-canvas-block="">
+  'northcx-agenda': ({ props }) => (
+    <div data-northcx-canvas-block="">
       <Agenda days={asArray(props.days)} locale={pageLocale()} title={props.title} />
     </div>
   ),
-  'lobe-avatar': ({ props }) => (
+  'northcx-avatar': ({ props }) => (
     <Flexbox horizontal align={'center'} gap={10}>
       <Avatar
         fallbackVariant={'text'}
@@ -47,13 +47,13 @@ export const recordViews: Record<string, CanvasView> = {
       />
       {(props.name || props.subtitle) && (
         <Flexbox gap={2} style={{ minWidth: 0 }}>
-          {props.name && <span data-lobe-canvas-avatar-name="">{props.name}</span>}
-          {props.subtitle && <span data-lobe-canvas-muted="">{props.subtitle}</span>}
+          {props.name && <span data-northcx-canvas-avatar-name="">{props.name}</span>}
+          {props.subtitle && <span data-northcx-canvas-muted="">{props.subtitle}</span>}
         </Flexbox>
       )}
     </Flexbox>
   ),
-  'lobe-avatar-group': ({ props }) => (
+  'northcx-avatar-group': ({ props }) => (
     <AvatarGroup
       label={props.label}
       max={props.max ?? 5}
@@ -64,8 +64,8 @@ export const recordViews: Record<string, CanvasView> = {
       }))}
     />
   ),
-  'lobe-comparison-table': ({ props }) => (
-    <div data-lobe-canvas-block="">
+  'northcx-comparison-table': ({ props }) => (
+    <div data-northcx-canvas-block="">
       <ComparisonTable
         highlight={props.highlight}
         options={asArray(props.options)}
@@ -74,7 +74,7 @@ export const recordViews: Record<string, CanvasView> = {
       />
     </div>
   ),
-  'lobe-entity-card': ({ props }) => (
+  'northcx-entity-card': ({ props }) => (
     <EntityCard
       badge={props.badge}
       description={props.description}
@@ -89,10 +89,10 @@ export const recordViews: Record<string, CanvasView> = {
       title={props.title ?? ''}
     />
   ),
-  'lobe-image-gallery': ({ items, props }) => (
+  'northcx-image-gallery': ({ items, props }) => (
     <ImageGallery columns={props.columns} images={galleryImages(items)} />
   ),
-  'lobe-list': ({ items, props }) => (
+  'northcx-list': ({ items, props }) => (
     <List
       connector={props.connector === 'line' ? 'solid' : 'none'}
       direction={props.direction}
@@ -105,7 +105,7 @@ export const recordViews: Record<string, CanvasView> = {
       }))}
     />
   ),
-  'lobe-rating': ({ props }) => (
+  'northcx-rating': ({ props }) => (
     <Rate
       allowHalf
       readOnly
@@ -114,9 +114,9 @@ export const recordViews: Record<string, CanvasView> = {
       value={props.value ?? 0}
     />
   ),
-  'lobe-stat-group': ({ props }) => <MetricStrip items={statGroupItems(asArray(props.items))} />,
-  'lobe-timeline': ({ props }) => (
-    <div data-lobe-canvas-block="">
+  'northcx-stat-group': ({ props }) => <MetricStrip items={statGroupItems(asArray(props.items))} />,
+  'northcx-timeline': ({ props }) => (
+    <div data-northcx-canvas-block="">
       <Steps items={timelineItems(asArray(props.items))} orientation={'vertical'} />
     </div>
   ),

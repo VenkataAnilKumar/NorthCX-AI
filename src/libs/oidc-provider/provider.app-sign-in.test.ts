@@ -12,7 +12,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 const USER_ID = 'user_app';
 /** A web-type client, like Lobot Desktop: nothing but the login prompt makes it stop and ask. */
-const APP_CLIENT_ID = 'lobehub-desktop';
+const APP_CLIENT_ID = 'northcx-desktop';
 const APP_REDIRECT_URI = 'http://localhost:3210/oidc/callback/desktop';
 const APP_SIGN_IN_PATH = '/oidc/app-sign-in/';
 
@@ -26,7 +26,7 @@ vi.mock('@northcx/business-const', async (importOriginal) => ({
   BUSINESS_OIDC_APP_SIGN_INS: [
     {
       appName: 'Example',
-      clientIds: ['lobehub-desktop'],
+      clientIds: ['northcx-desktop'],
       signInPath: '/signin/example',
       signUpPath: '/signup/example',
     },

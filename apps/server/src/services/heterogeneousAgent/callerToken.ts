@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { HeteroOperationJwtClaims } from '@/libs/trpc/utils/internalJwt';
 
 import {
@@ -37,7 +37,7 @@ const describeScope = (workspaceId?: string) =>
  */
 export const authorizeHeteroCallerToken = async (params: {
   claims: HeteroOperationJwtClaims;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   requestedWorkspaceId?: string | null;
 }) => {
   const { claims, db } = params;

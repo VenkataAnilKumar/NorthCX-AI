@@ -30,7 +30,7 @@ vi.mock('@/database/models/oauthHandoff', () => ({
 
 const createRequest = (search: string) => {
   const url = new URL(
-    `https://lobehub-cloud-next-stable.vercel.app/oidc/callback/desktop${search}`,
+    `https://northcx-cloud-next-stable.vercel.app/oidc/callback/desktop${search}`,
   );
   return Object.assign(new Request(url), { nextUrl: url }) as unknown as RouteRequest;
 };

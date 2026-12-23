@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { LobeOllamaCloudAI, params } from './index';
+import { NorthCXOllamaCloudAI, params } from './index';
 
 const loadModelsMock = vi.hoisted(() => vi.fn().mockResolvedValue([]));
 
@@ -10,7 +10,7 @@ vi.mock('@northcx/business-model-bank/model-config', () => ({
 }));
 
 // Custom feature tests
-describe('LobeOllamaCloudAI - custom features', () => {
+describe('NorthCXOllamaCloudAI - custom features', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
@@ -196,22 +196,22 @@ describe('LobeOllamaCloudAI - custom features', () => {
 
   describe('runtime instantiation', () => {
     it('should create instance with api key', () => {
-      const runtime = new LobeOllamaCloudAI({ apiKey: 'test_api_key' });
+      const runtime = new NorthCXOllamaCloudAI({ apiKey: 'test_api_key' });
       expect(runtime).toBeDefined();
-      expect(runtime).toBeInstanceOf(LobeOllamaCloudAI);
+      expect(runtime).toBeInstanceOf(NorthCXOllamaCloudAI);
     });
 
     it('should create instance with custom baseURL', () => {
-      const runtime = new LobeOllamaCloudAI({
+      const runtime = new NorthCXOllamaCloudAI({
         apiKey: 'test_api_key',
         baseURL: 'https://custom.ollama.com/v1',
       });
       expect(runtime).toBeDefined();
-      expect(runtime).toBeInstanceOf(LobeOllamaCloudAI);
+      expect(runtime).toBeInstanceOf(NorthCXOllamaCloudAI);
     });
 
     it('should create instance with additional options', () => {
-      const runtime = new LobeOllamaCloudAI({
+      const runtime = new NorthCXOllamaCloudAI({
         apiKey: 'test_api_key',
         baseURL: 'https://ollama.com/v1',
       });

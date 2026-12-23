@@ -15,15 +15,15 @@ describe('maskId', () => {
 describe('findInviteLink', () => {
   it('finds Discord’s invite link once the app ID is known', () => {
     const guide = getSetupGuide('discord', {
-      appName: 'Lobe',
+      appName: 'NorthCX',
       applicationId: '1294857201938475610',
     });
     expect(findInviteLink(guide)?.href).toContain('1294857201938475610');
   });
 
   it('has none before the app ID, or on platforms without an invite step', () => {
-    expect(findInviteLink(getSetupGuide('discord', { appName: 'Lobe' }))).toBeUndefined();
-    expect(findInviteLink(getSetupGuide('feishu', { appName: 'Lobe' }))).toBeUndefined();
+    expect(findInviteLink(getSetupGuide('discord', { appName: 'NorthCX' }))).toBeUndefined();
+    expect(findInviteLink(getSetupGuide('feishu', { appName: 'NorthCX' }))).toBeUndefined();
     expect(findInviteLink(undefined)).toBeUndefined();
   });
 });

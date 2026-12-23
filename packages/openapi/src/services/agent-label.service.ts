@@ -1,5 +1,5 @@
 import type { AgentLabelWithUsage } from '@/database/models/agentLabel';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { agentLabelRouter } from '@/server/routers/lambda/agentLabel';
 
 import { BaseService } from '../common/base.service';
@@ -36,7 +36,7 @@ export const projectPublicAgentLabel = (label: AgentLabelWithUsage): PublicAgent
  * registry and reads as 404.
  */
 export class AgentLabelRestService extends BaseService {
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
   }
 

@@ -1,5 +1,5 @@
 /**
- * Workspace-scoped LobeHub Skill connections (GitHub, Linear, X, …) belong to
+ * Workspace-scoped NorthCX Skill connections (GitHub, Linear, X, …) belong to
  * the workspace's account on Market, so that account — and the caller's
  * membership in it — has to exist before the workspace can be authorized.
  * Called only after Market refused an authorization; returns whether anything

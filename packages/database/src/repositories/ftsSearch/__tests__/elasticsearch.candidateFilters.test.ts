@@ -2,11 +2,11 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { ElasticsearchFtsSearchBackend, type ElasticsearchFtsSearchClient } from '../elasticsearch';
 import type { FtsSearchBackendRequest } from '../types';
 
-const db: LobeChatDatabase = await getTestDB();
+const db: NorthCXDatabase = await getTestDB();
 
 const userId = 'es-time-range-user';
 const start = new Date('2026-10-12T00:00:00.000Z');

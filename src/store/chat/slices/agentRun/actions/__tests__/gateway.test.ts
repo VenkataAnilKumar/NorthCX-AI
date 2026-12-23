@@ -1194,7 +1194,7 @@ describe('GatewayActionImpl', () => {
           plugin: {
             apiName: 'askUserQuestion',
             arguments: '{}',
-            identifier: 'lobe-agent',
+            identifier: 'northcx-agent',
             type: 'default',
           },
           pluginIntervention: { status: 'pending' },
@@ -1864,7 +1864,7 @@ describe('GatewayActionImpl', () => {
 
     it('should keep optimistic topic metadata when replacing the placeholder topic id', async () => {
       const { action, internalReplaceTopicId } = createExecuteTestAction();
-      const selectedRepo = 'https://github.com/lobehub/lobehub';
+      const selectedRepo = 'https://github.com/northcx/northcx';
 
       vi.mocked(aiAgentService.execAgentTask).mockResolvedValue({
         agentId: 'agent-1',
@@ -1979,7 +1979,7 @@ describe('GatewayActionImpl', () => {
     it('should forward current user intervention config to execAgentTask', async () => {
       const { action } = createExecuteTestAction();
       mockToolInterventionConfig.approvalMode = 'allow-list';
-      mockToolInterventionConfig.allowList = ['lobe-user-interaction/askUserQuestion'];
+      mockToolInterventionConfig.allowList = ['northcx-user-interaction/askUserQuestion'];
 
       vi.mocked(aiAgentService.execAgentTask).mockResolvedValue({
         agentId: 'agent-1',
@@ -2005,7 +2005,7 @@ describe('GatewayActionImpl', () => {
         expect.objectContaining({
           prompt: 'Hello',
           userInterventionConfig: {
-            allowList: ['lobe-user-interaction/askUserQuestion'],
+            allowList: ['northcx-user-interaction/askUserQuestion'],
             approvalMode: 'allow-list',
           },
         }),

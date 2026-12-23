@@ -6,7 +6,7 @@ import type {
   GenerateObjectOptions,
   GenerateObjectPayload,
 } from '../../types';
-import type { LobeRuntimeAI } from '../BaseAI';
+import type { NorthCXRuntimeAI } from '../BaseAI';
 import { createRouterRuntime } from './createRuntime';
 
 const createAbortError = () =>
@@ -15,7 +15,7 @@ const createAbortError = () =>
 /** Every channel rejects with an abort error, as an SDK does once the request signal fires. */
 const createCancelledRuntime = () => {
   const servedBy: string[] = [];
-  class MockRuntime implements LobeRuntimeAI {
+  class MockRuntime implements NorthCXRuntimeAI {
     constructor(private readonly options: { channel: string }) {}
 
     async embeddings(

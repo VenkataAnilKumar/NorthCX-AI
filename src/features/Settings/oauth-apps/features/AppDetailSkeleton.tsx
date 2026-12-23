@@ -12,7 +12,7 @@ import { densityTokens } from '@/styles/density.stylex';
 const styles = stylex.create({
   // Same frame as `SectionCard`.
   card: {
-    padding: densityTokens['--lobe-density-card-padding'],
+    padding: densityTokens['--northcx-density-card-padding'],
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: cssVar.colorBorderSecondary,

@@ -39,12 +39,12 @@ vi.mock('@lobehub/ui', async (importOriginal) => ({
 }));
 
 const view = (number: number, state = 'open') => ({
-  identifier: `lobehub/lobehub#${number}`,
+  identifier: `northcx/northcx#${number}`,
   number,
-  repoFullName: 'lobehub/lobehub',
+  repoFullName: 'northcx/northcx',
   state,
   title: `PR ${number}`,
-  url: `https://github.com/lobehub/lobehub/pull/${number}`,
+  url: `https://github.com/northcx/northcx/pull/${number}`,
 });
 
 describe('TopicPullRequestChip', () => {
@@ -66,7 +66,7 @@ describe('TopicPullRequestChip', () => {
     expect(chip).toHaveTextContent('#12');
     expect(chip).not.toHaveTextContent('+');
     fireEvent.click(chip);
-    expect(mocks.open).toHaveBeenCalledWith('https://github.com/lobehub/lobehub/pull/12');
+    expect(mocks.open).toHaveBeenCalledWith('https://github.com/northcx/northcx/pull/12');
   });
 
   it('shows the latest open PR plus the count, and lists them all', () => {
@@ -83,7 +83,7 @@ describe('TopicPullRequestChip', () => {
 
     expect(screen.getByTestId('topic-pull-request-chip')).toHaveTextContent('#12+1');
     fireEvent.click(screen.getByText('#13 PR 13'));
-    expect(mocks.open).toHaveBeenCalledWith('https://github.com/lobehub/lobehub/pull/13');
+    expect(mocks.open).toHaveBeenCalledWith('https://github.com/northcx/northcx/pull/13');
     expect(screen.getByText('#12 PR 12')).toBeInTheDocument();
   });
 });

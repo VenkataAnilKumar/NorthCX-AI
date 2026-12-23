@@ -128,12 +128,12 @@ const OWNER = 'r12-export-owner';
 const STRANGER = 'r12-export-stranger';
 const WORKSPACE = 'r12-export-ws';
 
-/** `sk-lh-` + 16 lowercase alphanumerics — the format the auth middleware checks. */
+/** `sk-ncx-` + 16 lowercase alphanumerics — the format the auth middleware checks. */
 const KEYS = {
-  owner: 'sk-lh-r12exportowner01',
-  restricted: 'sk-lh-r12exportrestri1',
-  stranger: 'sk-lh-r12exportstrang1',
-  workspace: 'sk-lh-r12exportwkspce1',
+  owner: 'sk-ncx-r12exportowner01',
+  restricted: 'sk-ncx-r12exportrestri1',
+  stranger: 'sk-ncx-r12exportstrang1',
+  workspace: 'sk-ncx-r12exportwkspce1',
 } as const;
 
 const call = (

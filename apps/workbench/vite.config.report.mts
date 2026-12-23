@@ -76,7 +76,7 @@ const localReportStubs = (): Plugin => ({
   async resolveId(source, importer, options) {
     if (stubs[source]) return stubs[source];
     if (source === 'katex/dist/katex.min.css') return uiRequire.resolve(source);
-    // lobeUiImports resolves the root barrel's Markdown export to this entry.
+    // northcxUiImports resolves the root barrel's Markdown export to this entry.
     // The wrapper itself must still reach the original component.
     if (source === '@lobehub/ui/es/Markdown/Markdown' && importer !== localMarkdown)
       return LOCAL_MARKDOWN;
@@ -218,7 +218,7 @@ const singleFile = (outDir: string): Plugin => {
 };
 
 /** Shared renderer plugins that emit files a report page never loads. */
-const UNUSED_PLUGINS = new Set(['lobe-canvas-runtime', 'lobe-completion-sounds']);
+const UNUSED_PLUGINS = new Set(['northcx-canvas-runtime', 'northcx-completion-sounds']);
 
 const outDir = path.resolve(import.meta.dirname, 'dist-report');
 

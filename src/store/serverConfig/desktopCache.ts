@@ -10,7 +10,7 @@ import { type GlobalRuntimeConfig } from '@/types/serverConfig';
  * none of this: its server renders the config into the page.
  */
 const storage = new AppLocalStorage<GlobalRuntimeConfig>({
-  namespace: 'lobehub:runtime-config:v1',
+  namespace: 'northcx:runtime-config:v1',
 });
 const rowKey = (userId: string) => ({ queryKey: 'runtime', scope: userId });
 

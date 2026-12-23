@@ -2,7 +2,7 @@
 import { ModelProvider } from 'model-bank';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { LobeCohereAI, params } from './index';
+import { NorthCXCohereAI, params } from './index';
 
 const createCommandRPlusModel = () => ({
   name: 'command-r-plus',
@@ -14,10 +14,10 @@ const createCommandRPlusModel = () => ({
 // Mock the console.error to avoid polluting test output
 vi.spyOn(console, 'error').mockImplementation(() => {});
 
-let instance: InstanceType<typeof LobeCohereAI>;
+let instance: InstanceType<typeof NorthCXCohereAI>;
 
 beforeEach(() => {
-  instance = new LobeCohereAI({ apiKey: 'test' });
+  instance = new NorthCXCohereAI({ apiKey: 'test' });
 
   // Mock chat.completions.create method
   vi.spyOn(instance['client'].chat.completions, 'create').mockResolvedValue(
@@ -29,7 +29,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-describe('LobeCohereAI - custom features', () => {
+describe('NorthCXCohereAI - custom features', () => {
   describe('Debug Configuration', () => {
     it('should disable debug by default', () => {
       delete process.env.DEBUG_COHERE_CHAT_COMPLETION;
@@ -307,7 +307,7 @@ describe('LobeCohereAI - custom features', () => {
       const models = await params.models({ client: mockClient as any });
 
       expect(models).toHaveLength(1);
-      // Should have displayName and enabled from LOBE_DEFAULT_MODEL_LIST
+      // Should have displayName and enabled from NORTHCX_DEFAULT_MODEL_LIST
       expect(models[0].displayName).toBeDefined();
       expect(models[0].enabled).toBeDefined();
     });
@@ -357,7 +357,7 @@ describe('LobeCohereAI - custom features', () => {
 
       expect(models).toHaveLength(1);
       expect(models[0].id).toBe('COMMAND-R-PLUS');
-      // Should match with lowercase in LOBE_DEFAULT_MODEL_LIST
+      // Should match with lowercase in NORTHCX_DEFAULT_MODEL_LIST
       expect(models[0].displayName).toBeDefined();
     });
 
@@ -645,7 +645,7 @@ describe('LobeCohereAI - custom features', () => {
     });
 
     it('should initialize instance with custom baseURL', () => {
-      const customInstance = new LobeCohereAI({
+      const customInstance = new NorthCXCohereAI({
         apiKey: 'test',
         baseURL: 'https://custom.cohere.ai/v1',
       });

@@ -1,5 +1,5 @@
 /**
- * Monaco support shared by both `lobe-browser` devices.
+ * Monaco support shared by both `northcx-browser` devices.
  *
  * Monaco keeps its text in a model and only mirrors a small window of it into a
  * 1×1 px input. Writing that input's value makes Monaco read the change as
@@ -154,7 +154,7 @@ const apiWriteScript = (
   const to = at(end);
   const range = { endColumn: to.column, endLineNumber: to.lineNumber, startColumn: from.column, startLineNumber: from.lineNumber };
   bound.editor.pushUndoStop();
-  const ok = bound.editor.executeEdits('lobe-browser', [{ forceMoveMarkers: true, range, text }]);
+  const ok = bound.editor.executeEdits('northcx-browser', [{ forceMoveMarkers: true, range, text }]);
   bound.editor.pushUndoStop();
   return JSON.stringify({ ok: ok !== false });
 })(${start}, ${end}, ${JSON.stringify(text)})`;

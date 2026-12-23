@@ -55,9 +55,9 @@ const OWNER = 'r12-signal-owner';
 const STRANGER = 'r12-signal-stranger';
 
 const KEYS = {
-  agentRead: 'sk-lh-r12sigagentread1',
-  owner: 'sk-lh-r12sigownerkey01',
-  stranger: 'sk-lh-r12sigstranger01',
+  agentRead: 'sk-ncx-r12sigagentread1',
+  owner: 'sk-ncx-r12sigownerkey01',
+  stranger: 'sk-ncx-r12sigstranger01',
 } as const;
 
 const rollback = (id: string, key?: string) =>

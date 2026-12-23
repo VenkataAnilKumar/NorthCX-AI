@@ -9,7 +9,7 @@ import { GoalAdvanceRecorder, TERMINAL_GOAL_STATUSES } from './goalTraceRecorder
 import { GoalService } from './index';
 import type { GoalTickOptions } from './traceObservation';
 
-const log = debug('lobe-server:goal-advance');
+const log = debug('northcx-server:goal-advance');
 
 /**
  * Outcomes the coordinator cannot get past by ticking again.

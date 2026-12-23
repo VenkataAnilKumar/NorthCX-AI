@@ -6,11 +6,11 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { agentInterventions, agentOperations, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import * as agentInterventionModule from '../agentIntervention';
 import { AgentInterventionModel } from '../agentIntervention';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const ownerId = 'agent-intervention-surface-owner';
 const otherUserId = 'agent-intervention-surface-other';

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import {
   agents,
   dashboards,
@@ -37,7 +37,7 @@ vi.hoisted(() => {
   process.env.KEY_VAULTS_SECRET = Buffer.alloc(32, 7).toString('base64');
 });
 
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
@@ -94,7 +94,7 @@ const context = (userId: string, workspaceId?: string) => ({
 });
 
 describe('widget + dashboard routers integration', () => {
-  let db: LobeChatDatabase;
+  let db: NorthCXDatabase;
   let ownerId: string;
   let memberId: string;
   let outsiderId: string;

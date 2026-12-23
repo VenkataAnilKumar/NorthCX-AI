@@ -1,6 +1,6 @@
 import { COMPOSIO_APP_TYPES } from '@northcx/const';
-import type { LobeToolManifest } from '@northcx/context-engine';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXToolManifest } from '@northcx/context-engine';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { CustomPluginParams, ResolvedConnectorRef } from '@northcx/types';
 import debug from 'debug';
 
@@ -20,7 +20,7 @@ import { type ToolExecutionResult } from '@/server/services/toolExecution/types'
 
 import { selectLegacyComposioMirrors, VALID_COMPOSIO_IDENTIFIERS } from './legacyMirrors';
 
-const log = debug('lobe-server:composio-service');
+const log = debug('northcx-server:composio-service');
 
 export interface ComposioToolExecuteParams {
   /**
@@ -40,7 +40,7 @@ export interface ComposioToolExecuteParams {
 }
 
 export interface ComposioServiceOptions {
-  db?: LobeChatDatabase;
+  db?: NorthCXDatabase;
   userId?: string;
   /**
    * Workspace scope. When set, connector/plugin rows resolve within the team
@@ -314,12 +314,12 @@ export class ComposioService {
         readonly {
           customParams?: CustomPluginParams | null;
           identifier: string;
-          manifest?: LobeToolManifest | null;
+          manifest?: NorthCXToolManifest | null;
         }[]
       >;
     },
-  ): Promise<LobeToolManifest[]> {
-    const manifests: LobeToolManifest[] = [];
+  ): Promise<NorthCXToolManifest[]> {
+    const manifests: NorthCXToolManifest[] = [];
     const coveredIdentifiers = new Set<string>();
     const identifiers = options?.identifiers?.filter((id) => VALID_COMPOSIO_IDENTIFIERS.has(id));
     if (identifiers?.length === 0) return manifests;
@@ -383,7 +383,7 @@ export class ComposioService {
               },
               type: 'builtin',
               version: '1.0.0',
-            } as LobeToolManifest);
+            } as NorthCXToolManifest);
             coveredIdentifiers.add(connector.identifier);
           }
         }
@@ -433,7 +433,7 @@ export class ComposioService {
             },
             type: 'builtin',
             version: '1.0.0',
-          } as LobeToolManifest);
+          } as NorthCXToolManifest);
         }
       } catch (error) {
         console.error('ComposioService.getComposioManifests (plugin) error: %O', error);

@@ -79,7 +79,7 @@
   "cmdk.askAIHeadingEmpty": "AI 機能を選択してください",
   "cmdk.askAgentHeading": "エージェントに質問",
   "cmdk.askAgentPlaceholder": "{{agent}} に質問してください...",
-  "cmdk.askLobeAI": "NorthCX AI に質問する",
+  "cmdk.askNorthCXAI": "NorthCX AI に質問する",
   "cmdk.communitySupport": "コミュニティサポート",
   "cmdk.contactUs": "お問い合わせ",
   "cmdk.context.agent": "アシスタント",

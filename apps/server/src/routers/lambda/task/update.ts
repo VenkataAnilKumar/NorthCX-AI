@@ -4,7 +4,7 @@ import { z } from 'zod';
 
 import { TaskTreeProjectMoveError } from '@/database/models/task';
 import { TaskTakeOverError } from '@/database/repositories/taskSubtree';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { assertAgentUsableBy } from '@/database/utils/agent-access';
 import { router } from '@/libs/trpc/lambda';
 import { publishResourceEvent } from '@/server/services/resourceEvents';
@@ -76,7 +76,7 @@ const updateSchema = z.object({
 async function resolveActivityActor(
   ctx: {
     actingAgentId?: string | null;
-    serverDB: LobeChatDatabase;
+    serverDB: NorthCXDatabase;
     userId: string;
     workspaceId?: string | null;
   },
@@ -363,7 +363,7 @@ export const updateRouter = router({
       }
     }),
   /**
-   * Resolves and checks a Channel delivery without storing it, so `lobe-task.setTaskSchedule` on
+   * Resolves and checks a Channel delivery without storing it, so `northcx-task.setTaskSchedule` on
    * the client can refuse it before writing anything. `{}` is where the asking run answers: the
    * Channel job of `operationId`, a run of the caller's own.
    */

@@ -3,7 +3,7 @@ import debug from 'debug';
 
 import { AgentModel } from '@/database/models/agent';
 import { ConnectorModel, type DecryptedConnector } from '@/database/models/connector';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import type { FeishuRegistrationBrand } from '@/server/services/bot/platforms/feishu/registration';
 
@@ -17,7 +17,7 @@ import {
 export { FEISHU_CLI_APP_ADDONS, FEISHU_CLI_AUTHORIZATION_SCOPE } from './scopes';
 export * from './userAuth';
 
-const log = debug('lobe-server:connector:feishu-cli');
+const log = debug('northcx-server:connector:feishu-cli');
 
 /**
  * The Feishu CLI connector: Feishu / Lark reached through `lark-cli` in the
@@ -72,7 +72,7 @@ const oauthSlot = (connector: DecryptedConnector): ConnectorOAuthCredentials | u
 
 /** The model for the scope the caller is in: their workspace, or their personal space. */
 export const createFeishuCliConnectorModel = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId?: string | null,
 ) =>
@@ -113,7 +113,7 @@ export const findFeishuCliConnector = async (
  * gates that decide whether to offer `lark-cli` at all.
  */
 export const hasFeishuCliConnection = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   run: FeishuCliRunTarget = {},
 ): Promise<boolean> => {
@@ -263,7 +263,7 @@ export interface FeishuCliRunTarget {
  * connection, as before the switch existed; a failed read hands nothing over.
  */
 export const isFeishuCliOnForAgent = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   agent: Pick<FeishuCliRunTarget, 'agentId' | 'workspaceId'> | undefined,
 ): Promise<boolean> => {
@@ -299,7 +299,7 @@ export const isFeishuCliOnForAgent = async (
  * connected but unusable right now.
  */
 export const resolveFeishuCliAuth = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   run: FeishuCliRunTarget = {},
 ): Promise<FeishuCliAuth | null | undefined> => {

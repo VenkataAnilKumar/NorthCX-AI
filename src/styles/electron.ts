@@ -14,7 +14,7 @@ const styles = stylex.create({
  * button in the page into a hole in the titlebar — including buttons in the content
  * below that scroll up under it, which come after the titlebar in layout order.
  */
-const DRAG_REGION_CLASS = 'lobe-drag-region';
+const DRAG_REGION_CLASS = 'northcx-drag-region';
 
 export const draggable = cx(stylex.props(styles.draggable).className, DRAG_REGION_CLASS);
 

@@ -11,7 +11,7 @@ import {
   oidcGrants,
   oidcRefreshTokens,
 } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { createNanoId } from '../utils/idGenerator';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 
@@ -55,12 +55,12 @@ const generateClientSecret = () => {
 };
 
 export class OidcClientModel {
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private userId: string;
   private workspaceId?: string;
   private gateKeeperPromise: Promise<KeyVaultsGateKeeper> | null = null;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

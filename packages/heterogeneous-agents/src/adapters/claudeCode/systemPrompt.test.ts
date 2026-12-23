@@ -14,7 +14,7 @@ describe('prepareClaudeCodeSystemPrompt', () => {
   const originalTmpdir = process.env.TMPDIR;
 
   beforeEach(async () => {
-    tempRoot = await mkdtemp(path.join(tmpdir(), 'lobehub-system-prompt-test-'));
+    tempRoot = await mkdtemp(path.join(tmpdir(), 'northcx-system-prompt-test-'));
     process.env.TMPDIR = tempRoot;
   });
 

@@ -6,11 +6,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { acceptanceComments, acceptances, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AcceptanceCommentModel } from '../acceptanceComment';
 import { createProxyTestDB } from './_proxyTestDB';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const owner = 'acceptance-comment-cov-owner';
 const reviewer = 'acceptance-comment-cov-reviewer';

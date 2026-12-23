@@ -91,7 +91,7 @@ export const wakeManagedDeviceAndWait = async (
  * - A managed cloud device is woken through the server. It has no desktop app,
  *   so the desktop deep link cannot reach it.
  * - This desktop app's own device reconnects its gateway connection.
- * - Any other device gets the `lobehub://` deep link for its desktop app.
+ * - Any other device gets the `northcx://` deep link for its desktop app.
  *
  * A failed wake or reconnect request throws. A failed list refresh does not:
  * it counts as one poll in which the device is not online yet, so a passing
@@ -109,7 +109,7 @@ export const reconnectDevice = async (
   if (isCurrentMachine) {
     await deps.connectGateway();
   } else {
-    deps.openDeepLink(`lobehub://device/reconnect?deviceId=${encodeURIComponent(deviceId)}`);
+    deps.openDeepLink(`northcx://device/reconnect?deviceId=${encodeURIComponent(deviceId)}`);
   }
 
   const online = await pollDeviceOnline(deviceId, DEVICE_RECONNECT_POLL, {

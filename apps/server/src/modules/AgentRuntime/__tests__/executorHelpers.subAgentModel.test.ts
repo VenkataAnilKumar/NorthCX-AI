@@ -105,9 +105,9 @@ describe('buildServerVirtualSubAgentRunner continuing an earlier sub-agent', () 
       } as unknown as RuntimeExecutorContext,
       {
         origin: { agentId: 'agent', topicId: 'topic' },
-        usage: { tools: { byTool: [{ name: 'lobe-agent/callSubAgent', calls: 1 }] } },
+        usage: { tools: { byTool: [{ name: 'northcx-agent/callSubAgent', calls: 1 }] } },
       } as AgentState,
-      { id: 'call', identifier: 'lobe-agent', apiName: 'callSubAgent' } as ChatToolPayload,
+      { id: 'call', identifier: 'northcx-agent', apiName: 'callSubAgent' } as ChatToolPayload,
       'assistant',
     );
     await runner!.run({ description: 'task', instruction: 'run' });

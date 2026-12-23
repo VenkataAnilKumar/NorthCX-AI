@@ -45,7 +45,7 @@ export const skillStatKeys = (data: SkillStatsData): SkillStatKey[] => {
 };
 
 /**
- * The figures under a skill's header, as a lobe-ui MetricStrip: rating,
+ * The figures under a skill's header, as a @lobehub/ui MetricStrip: rating,
  * installs, GitHub stars, reviews, category and version.
  * A figure the market does not have, or that is still zero, is left out; with
  * nothing to show the strip is gone too.

@@ -60,7 +60,7 @@ const WorkspaceAgentListContent = memo<{ hideInbox?: boolean }>(({ hideInbox }) 
     [agentPageSize, resolved],
   );
 
-  // Signed-in lists carry Lobe AI (the inbox) as an ordinary item from the
+  // Signed-in lists carry NorthCX AI (the inbox) as an ordinary item from the
   // server, so it can be pinned, hidden and found again like any Agent. The
   // standalone entry covers the moments no list row exists: a signed-out
   // visitor, the first load, and a list cached or fetched before the inbox row.

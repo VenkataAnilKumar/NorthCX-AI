@@ -40,7 +40,7 @@ const SETTLED_REQUEST_ERRORS = new Set<string>([
   AgentRuntimeErrorType.ExceededContextWindow,
   AgentRuntimeErrorType.ModelNotFound,
   AgentRuntimeErrorType.OllamaServiceUnavailable,
-  ChatErrorType.LobeHubModelDeprecated,
+  ChatErrorType.NorthCXModelDeprecated,
 ]);
 const SETTLED_CATEGORIES = new Set(['auth', 'config', 'quota']);
 

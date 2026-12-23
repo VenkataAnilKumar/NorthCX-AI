@@ -8,7 +8,7 @@ import type {
 } from '@northcx/types';
 
 import type { FtsSearchCandidateSource } from '../../../repositories/ftsSearch';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import type { TopicModel } from '../../topic';
 import type { buildUserMemoryWhere } from '../where';
 import type { BaseCreateUserMemoryParams } from './types';
@@ -32,7 +32,7 @@ export interface UserMemoryModelContext {
       tags?: string[] | null;
     },
   ) => UserMemoryInsert;
-  readonly db: LobeChatDatabase;
+  readonly db: NorthCXDatabase;
   extractSourceMetadata: (metadata?: Record<string, unknown> | null) => {
     sourceId?: string;
     sourceType?: MemorySourceType;

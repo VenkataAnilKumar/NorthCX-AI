@@ -19,7 +19,7 @@ interface MeasurablePipeline {
   exec: (...args: any[]) => Promise<unknown>;
 }
 
-const INSTRUMENTED = Symbol.for('lobehub.agentLoopObservation.redis');
+const INSTRUMENTED = Symbol.for('northcx.agentLoopObservation.redis');
 
 const sizeOf = (value: unknown): number => {
   if (typeof value === 'string') return value.length;

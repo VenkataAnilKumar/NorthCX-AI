@@ -72,8 +72,8 @@ const GenerationTile = memo<{
 
   return (
     <ImageCanvas
-      alt={t('builtins.lobe-image-generation.render.imageAlt', { index: index + 1 })}
-      badge={t(`builtins.lobe-image-generation.render.status.${status}`)}
+      alt={t('builtins.northcx-image-generation.render.imageAlt', { index: index + 1 })}
+      badge={t(`builtins.northcx-image-generation.render.status.${status}`)}
       ratio={ratio}
       seed={index}
       startedAt={startedAt}
@@ -83,11 +83,11 @@ const GenerationTile = memo<{
       {status === 'error' && !url && (
         <>
           <Text as={'span'} color={cssVar.colorError} fontSize={12}>
-            {errorDetail || t('builtins.lobe-image-generation.render.status.error')}
+            {errorDetail || t('builtins.northcx-image-generation.render.status.error')}
           </Text>
           {canRetry && (
             <Button loading={isValidating} size={'small'} onClick={retry}>
-              {t('builtins.lobe-image-generation.render.retry')}
+              {t('builtins.northcx-image-generation.render.retry')}
             </Button>
           )}
         </>
@@ -137,7 +137,7 @@ export const GenerateImageRender = memo<
       <Alert
         showIcon
         description={getPluginErrorMessage(pluginError)}
-        title={t('builtins.lobe-image-generation.render.generationFailed')}
+        title={t('builtins.northcx-image-generation.render.generationFailed')}
         type={'error'}
       />
     );

@@ -70,17 +70,17 @@ const sleep = (ms: number, signal?: AbortSignal) =>
     signal?.addEventListener('abort', onAbort, { once: true });
   });
 
-/** `lobehub.generations`, plus `wait()` to poll a generation until it is final. */
+/** `northcx.generations`, plus `wait()` to poll a generation until it is final. */
 export class GenerationsResource extends Generations {
   /**
    * Poll `GET /generations/{id}` until the generation succeeded or failed, and
    * return its final state. A failed generation resolves too — check `status`
-   * (and `error`). Request errors (404, 403, …) reject with `LobeHubAPIError`;
+   * (and `error`). Request errors (404, 403, …) reject with `NorthCXAPIError`;
    * running out of `timeout` rejects with `GenerationWaitTimeoutError`.
    *
    * ```ts
-   * const { data } = await lobehub.videos.generate({ body: { model, prompt, provider } });
-   * const video = await lobehub.generations.wait(data!.data.generations[0].id);
+   * const { data } = await northcx.videos.generate({ body: { model, prompt, provider } });
+   * const video = await northcx.generations.wait(data!.data.generations[0].id);
    * if (video.status === 'success') console.log(video.asset?.url);
    * ```
    */

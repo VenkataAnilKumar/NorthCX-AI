@@ -43,7 +43,7 @@ export const RemoveDocumentInspector = memo<
         className={cx((isArgumentsStreaming || isLoading) && shinyTextStyles.shinyText)}
         style={{ color: cssVar.colorError }}
       >
-        {t('builtins.lobe-agent-documents.apiName.removeDocument')}
+        {t('builtins.northcx-agent-documents.apiName.removeDocument')}
       </span>
       {id && <span {...stylex.props(styles.removeChip)}>{formatDocumentId(id)}</span>}
     </div>

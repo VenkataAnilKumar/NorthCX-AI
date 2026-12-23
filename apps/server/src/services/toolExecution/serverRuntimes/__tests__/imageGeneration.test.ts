@@ -82,7 +82,7 @@ describe('imageGenerationRuntime', () => {
       agentShareVisitor: {
         agentId: 'agent-1',
         allowReadMemory: true,
-        toolGrants: [{ identifier: 'lobe-image-generation' }],
+        toolGrants: [{ identifier: 'northcx-image-generation' }],
         shareId: 'share-1',
         visitorUserId: 'visitor-1',
       },
@@ -116,7 +116,7 @@ describe('imageGenerationRuntime', () => {
       agentShareVisitor: {
         agentId: 'agent-1',
         allowReadMemory: false,
-        toolGrants: [{ identifier: 'lobe-image-generation' }],
+        toolGrants: [{ identifier: 'northcx-image-generation' }],
         shareId: 'share-1',
         visitorUserId: 'visitor-1',
       },
@@ -233,8 +233,8 @@ describe('imageGenerationRuntime', () => {
   it('does not list models hidden for the current user', async () => {
     callerMocks.aiProvider.mockReturnValue({
       getAiProviderRuntimeState: vi.fn().mockResolvedValue({
-        enabledImageAiProviders: [{ id: 'lobehub', name: 'LobeHub' }],
-        hiddenBuiltinModels: [{ id: 'hidden-image', providerId: 'lobehub' }],
+        enabledImageAiProviders: [{ id: 'northcx', name: 'NorthCX' }],
+        hiddenBuiltinModels: [{ id: 'hidden-image', providerId: 'northcx' }],
       }),
     });
     callerMocks.aiModel.mockReturnValue({
@@ -250,11 +250,11 @@ describe('imageGenerationRuntime', () => {
       workspaceId: 'workspace-1',
     });
 
-    const result = await runtime.listImageModels({ limit: 1, provider: 'lobehub' });
+    const result = await runtime.listImageModels({ limit: 1, provider: 'northcx' });
 
     expect(result).toMatchObject({
       state: {
-        providers: [{ id: 'lobehub', models: [{ id: 'visible-image' }] }],
+        providers: [{ id: 'northcx', models: [{ id: 'visible-image' }] }],
         totalModels: 1,
       },
       success: true,

@@ -20,23 +20,23 @@ const CreateWebhookIntervention = ({ args }: BuiltinInterventionProps<CreateWebh
 
   return (
     <Flexbox gap={4} paddingBlock={4}>
-      <Row label={t('builtins.lobe-webhook.intervention.name')}>
+      <Row label={t('builtins.northcx-webhook.intervention.name')}>
         {args?.name?.trim() || tAgent('webhook.defaultName')}
       </Row>
-      <Row label={t('builtins.lobe-webhook.intervention.instructions')}>
+      <Row label={t('builtins.northcx-webhook.intervention.instructions')}>
         {args?.instructions?.trim()}
       </Row>
-      <Row label={t('builtins.lobe-webhook.intervention.topicMode')}>
+      <Row label={t('builtins.northcx-webhook.intervention.topicMode')}>
         {tAgent(args?.topicMode === 'reuse' ? 'webhook.topicMode.reuse' : 'webhook.topicMode.new')}
       </Row>
-      <Row label={t('builtins.lobe-webhook.intervention.destination.label')}>
+      <Row label={t('builtins.northcx-webhook.intervention.destination.label')}>
         {destination(args?.deliverTo)}
       </Row>
       {args?.autoApprove && <NoApprovalWarning />}
       <Alert
         showIcon
-        description={t('builtins.lobe-webhook.intervention.createDesc')}
-        title={t('builtins.lobe-webhook.intervention.createTitle')}
+        description={t('builtins.northcx-webhook.intervention.createDesc')}
+        title={t('builtins.northcx-webhook.intervention.createTitle')}
         type={'info'}
         variant={'borderless'}
       />

@@ -1,6 +1,6 @@
 # @northcx/prompts
 
-This package contains prompt chains and templates for the LobeHub application.
+This package contains prompt chains and templates for the NorthCX application.
 
 ## Features
 

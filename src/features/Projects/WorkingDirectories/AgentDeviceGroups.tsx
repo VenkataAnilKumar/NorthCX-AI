@@ -1,6 +1,6 @@
 import { Button, cssVar, Flexbox, Icon, Tag, Text } from '@lobehub/ui';
 import { getHeterogeneousTypeLabel } from '@northcx/heterogeneous-agents';
-import type { LobeAgentAgencyConfig, resolveAgencyConfig } from '@northcx/types';
+import type { NorthCXAgentAgencyConfig, resolveAgencyConfig } from '@northcx/types';
 import { agentDisplayName, resolveAgentAgencyConfig } from '@northcx/types';
 import { PlusIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -23,7 +23,7 @@ type MemberAgent = NonNullable<ProjectDetail['agents']>[number]['agent'];
 type DeviceOverride = Parameters<typeof resolveAgencyConfig>[1];
 
 const agencyConfigOf = (agent: MemberAgent) =>
-  agent.agencyConfig as LobeAgentAgencyConfig | null | undefined;
+  agent.agencyConfig as NorthCXAgentAgencyConfig | null | undefined;
 
 /**
  * The project's members that may run on a device of their own: heterogeneous
@@ -60,7 +60,7 @@ const resolveMemberAgencyConfig = (
   override: DeviceOverride,
   canManage: boolean,
 ) =>
-  resolveAgentAgencyConfig(agent.agencyConfig as LobeAgentAgencyConfig | null, override, {
+  resolveAgentAgencyConfig(agent.agencyConfig as NorthCXAgentAgencyConfig | null, override, {
     canManage,
     visibility: agent.visibility,
     workspaceId: agent.workspaceId,

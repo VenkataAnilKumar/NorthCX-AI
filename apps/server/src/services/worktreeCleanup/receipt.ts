@@ -14,7 +14,7 @@ import type { OwnedWorktree } from '@northcx/types';
  * another member's topic never verifies there.
  */
 
-const DOMAIN = 'lobehub:owned-worktree:v1';
+const DOMAIN = 'northcx:owned-worktree:v1';
 
 const secret = () => process.env.KEY_VAULTS_SECRET?.trim() || undefined;
 

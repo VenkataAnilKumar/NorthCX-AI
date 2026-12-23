@@ -1,7 +1,7 @@
 import { MARKETPLACE_APPS_PATH, marketplaceAppPath } from '@/features/Marketplace/paths';
 
 /**
- * Connectors whose Marketplace page also manages a LobeHub-owned integration
+ * Connectors whose Marketplace page also manages a NorthCX-owned integration
  * (the GitHub App, a Linear workspace), so the page has content before the
  * user's account is connected.
  */

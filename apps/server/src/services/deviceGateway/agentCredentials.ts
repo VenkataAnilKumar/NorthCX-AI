@@ -17,7 +17,7 @@ import debug from 'debug';
 
 import type { DeviceClientGetter } from './types';
 
-const log = debug('lobe-server:device-gateway');
+const log = debug('northcx-server:device-gateway');
 
 /** Which device the credential RPC addresses. */
 export interface AgentCredentialRpcAddress {

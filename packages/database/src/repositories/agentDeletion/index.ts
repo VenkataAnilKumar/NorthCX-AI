@@ -8,7 +8,7 @@ import { AGENT_COPY_IN_PROGRESS, AgentCopyJobModel } from '../../models/agentCop
 import { AGENT_TRANSFER_IN_PROGRESS, AgentTransferJobModel } from '../../models/agentTransferJob';
 import type { FileItem } from '../../schemas';
 import { agents, agentsToSessions, sessions } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import {
   type AgentStorageReleaseOptions,
   AgentStorageReleaseRepository,
@@ -84,7 +84,7 @@ const deleteAgent = async (
       .where(and(eq(agentsToSessions.agentId, agentId), ctx.agentsToSessionsOwnership()));
 
     const sessionIds = links.map((link) => link.sessionId);
-    const db = trx as unknown as LobeChatDatabase;
+    const db = trx as unknown as NorthCXDatabase;
 
     const { releasedFiles } = await new AgentStorageReleaseRepository(
       db,
@@ -137,7 +137,7 @@ const batchDelete = async (
     if (ownedIds.length === 0) return { releasedFiles: [] };
 
     const { releasedFiles } = await new AgentStorageReleaseRepository(
-      trx as unknown as LobeChatDatabase,
+      trx as unknown as NorthCXDatabase,
       ctx.userId,
       ctx.workspaceId,
     ).deleteAgents(
@@ -162,7 +162,7 @@ const batchDelete = async (
 export class AgentDeletionRepository {
   private readonly ctx: AgentModelContext;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.ctx = createAgentModelContext({ db, userId, workspaceId });
   }
 

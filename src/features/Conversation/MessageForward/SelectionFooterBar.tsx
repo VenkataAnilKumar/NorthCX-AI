@@ -16,8 +16,8 @@ const styles = stylex.create({
   bar: {
     position: 'relative',
     inlineSize: '100%',
-    paddingBlock: densityTokens['--lobe-density-content-gap'],
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingBlock: densityTokens['--northcx-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
     borderBlockStartWidth: '1px',
     borderBlockStartStyle: 'solid',
     borderBlockStartColor: cssVar.colorBorderSecondary,

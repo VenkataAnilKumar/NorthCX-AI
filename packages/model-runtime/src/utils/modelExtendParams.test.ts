@@ -1,4 +1,4 @@
-import type { LobeAgentChatConfig } from '@northcx/types';
+import type { NorthCXAgentChatConfig } from '@northcx/types';
 import type { ResolvedReasoningEffortSettings } from 'model-bank/aiModel';
 import { describe, expect, it } from 'vitest';
 
@@ -8,8 +8,8 @@ import {
   resolveEffectiveReasoningChatConfig,
 } from './modelExtendParams';
 
-const chatConfig = (config: Partial<LobeAgentChatConfig> = {}): LobeAgentChatConfig =>
-  ({ ...config }) as LobeAgentChatConfig;
+const chatConfig = (config: Partial<NorthCXAgentChatConfig> = {}): NorthCXAgentChatConfig =>
+  ({ ...config }) as NorthCXAgentChatConfig;
 
 const GPT_EFFORT: ResolvedReasoningEffortSettings = {
   default: 'medium',

@@ -1,12 +1,12 @@
 import { getUserDisabledToolIds, isOnDemandBuiltinTool } from '@northcx/builtin-tools';
 import { resolveSubAgentChatConfig } from '@northcx/const';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { type AgentConfigSnapshot, resolveAgentConfig } from '@northcx/mecha';
 import type {
   AgentModelOverride,
-  LobeAgentAgencyConfig,
-  LobeAgentChatConfig,
   MessageMapScope,
+  NorthCXAgentAgencyConfig,
+  NorthCXAgentChatConfig,
 } from '@northcx/types';
 import {
   applicableAgentDeviceOverride,
@@ -31,10 +31,10 @@ import type { RunFacts } from '../runFacts';
 import type { InternalExecAgentParams } from '../types';
 import { preferredConversationMode } from './userTurnConversationMode';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 export interface ResolveRunAgentConfigDeps {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /**
    * The run's models were opted in to share-visitor topics (see
    * `TopicModel.includesShareVisitors`), so its topic may be one.
@@ -90,7 +90,7 @@ export interface ResolvedRunAgentConfig {
   /** Tri-state disabled plugin identifiers, captured before pinned-id collapse. */
   disabledPluginIds: string[];
   isPublicWorkspaceAgent: boolean;
-  memberDeviceOverride?: Pick<LobeAgentAgencyConfig, 'boundDeviceId' | 'executionTarget'>;
+  memberDeviceOverride?: Pick<NorthCXAgentAgencyConfig, 'boundDeviceId' | 'executionTarget'>;
   /** Persistence-attribution agent id (Agent Signal marker aware). */
   persistAgentId: string;
   /** The actual executing agent row id resolved from id/slug. */
@@ -100,11 +100,11 @@ export interface ResolvedRunAgentConfig {
    * evaluation, decoupled from the forced Agent-mode upgrade applied to
    * `agentConfig.chatConfig` for runtime execution.
    */
-  shareGrantChatConfig?: LobeAgentChatConfig;
+  shareGrantChatConfig?: NorthCXAgentChatConfig;
 }
 
 export interface WorkspaceMemberOverrides {
-  device?: Pick<LobeAgentAgencyConfig, 'boundDeviceId' | 'executionTarget'>;
+  device?: Pick<NorthCXAgentAgencyConfig, 'boundDeviceId' | 'executionTarget'>;
   mode?: boolean;
   model?: AgentModelOverride;
 }
@@ -388,7 +388,7 @@ export const resolveRunAgentConfig = async (
   if (conversationMode)
     agentConfig.chatConfig = withConversationMode(agentConfig.chatConfig, conversationMode);
 
-  const shareGrantChatConfig: LobeAgentChatConfig | undefined =
+  const shareGrantChatConfig: NorthCXAgentChatConfig | undefined =
     agentConfig.chatConfig?.toolMode === 'custom'
       ? agentConfig.chatConfig
       : {

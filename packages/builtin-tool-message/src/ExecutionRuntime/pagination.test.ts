@@ -76,7 +76,7 @@ describe('model-visible message pagination', () => {
       const out = await runtime.readMessages({ ...params, ...cursor });
       expect(out.content).toContain('Within the 3–5-call readMessages budget');
       expect(out.content).toContain('For large-volume requests or tasks needing more calls');
-      expect(out.content).toContain('use the lobehub skill');
+      expect(out.content).toContain('use the northcx skill');
       expect(out.content).toContain('lh bot message read');
       expect(out.content).not.toContain('continue until');
     },

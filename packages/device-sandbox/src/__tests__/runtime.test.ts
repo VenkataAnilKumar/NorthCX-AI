@@ -89,21 +89,21 @@ describe('SrtSandboxRuntime policy switching', () => {
     expect(mockInitialize.mock.calls[1][0]).toEqual({ roots: ['/project-b'] });
   });
 
-  // A CLI in the fence (e.g. Artideck's `adeck`) reads LOBEHUB_SANDBOX to say
-  // "this does not work in LobeHub's sandbox" instead of failing with a network
-  // error. Only the marker is added: the run's other LOBEHUB_* ids stay out.
+  // A CLI in the fence (e.g. Artideck's `adeck`) reads NORTHCX_SANDBOX to say
+  // "this does not work in NorthCX's sandbox" instead of failing with a network
+  // error. Only the marker is added: the run's other NORTHCX_* ids stay out.
   it('marks the sandboxed environment, and adds nothing else', async () => {
     const plan = await runtime.createLaunchPlan(
       {
         command: { args: ['-c', 'echo hi'], cmd: '/bin/sh' },
         cwd: '/project-a',
-        env: { HOME: '/Users/test', LOBEHUB_SANDBOX: '0', LOBEHUB_TOPIC_ID: 'tpc-1' },
+        env: { HOME: '/Users/test', NORTHCX_SANDBOX: '0', NORTHCX_TOPIC_ID: 'tpc-1' },
         policy: policyFor('/project-a'),
       },
       capability,
     );
 
-    expect(plan.env).toEqual({ HOME: '/Users/test', LOBEHUB_SANDBOX: '1' });
+    expect(plan.env).toEqual({ HOME: '/Users/test', NORTHCX_SANDBOX: '1' });
   });
 
   // srt-win starts the child from the sandbox user's fresh profile env plus its
@@ -142,7 +142,7 @@ describe('SrtSandboxRuntime policy switching', () => {
         '--env',
         'PATH=C:\\bin',
         '--env',
-        'LOBEHUB_SANDBOX=1',
+        'NORTHCX_SANDBOX=1',
         '--',
         'bash.exe',
         '-c',

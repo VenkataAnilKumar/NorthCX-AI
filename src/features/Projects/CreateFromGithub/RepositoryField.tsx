@@ -35,7 +35,7 @@ const styles = stylex.create({
     gap: 8,
     paddingBlock: 6,
     paddingInlineEnd: 6,
-    paddingInlineStart: densityTokens['--lobe-density-content-gap'],
+    paddingInlineStart: densityTokens['--northcx-density-content-gap'],
   },
   popover: {
     width: 'min(400px, calc(100vw - 32px))',

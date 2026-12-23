@@ -9,7 +9,7 @@ import { and, desc, eq } from 'drizzle-orm';
 import isEqual from 'fast-deep-equal';
 
 import { userPersonaDocumentHistories, userPersonaDocuments, users } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { NorthCXDatabase, Transaction } from '../../type';
 
 export interface UpsertUserPersonaParams {
   capturedAt?: Date;
@@ -181,10 +181,10 @@ export const upsertUserPersonaInTransaction = async (
 };
 
 export class UserPersonaModel {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
 
-  constructor(db: LobeChatDatabase, userId: string) {
+  constructor(db: NorthCXDatabase, userId: string) {
     this.db = db;
     this.userId = userId;
   }

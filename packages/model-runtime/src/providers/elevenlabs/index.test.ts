@@ -5,13 +5,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ModelRuntime } from '../../core/ModelRuntime';
 import { providerRuntimeMap } from '../../runtimeMap';
 import { getModelPricing } from '../../utils/getModelPricing';
-import { LobeElevenLabsAI } from './index';
+import { NorthCXElevenLabsAI } from './index';
 
 vi.mock('../../utils/getModelPricing', () => ({ getModelPricing: vi.fn() }));
 
 const VOICE = 'OZ0L6eISlOejga3XjDFt';
 
-describe('LobeElevenLabsAI', () => {
+describe('NorthCXElevenLabsAI', () => {
   let fetchMock: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
@@ -36,29 +36,29 @@ describe('LobeElevenLabsAI', () => {
     it.each([undefined, '', '   '])(
       'throws InvalidProviderAPIKey when the API key is %j',
       (apiKey) => {
-        expect(() => new LobeElevenLabsAI({ apiKey })).toThrow(
+        expect(() => new NorthCXElevenLabsAI({ apiKey })).toThrow(
           expect.objectContaining({ errorType: AgentRuntimeErrorType.InvalidProviderAPIKey }),
         );
       },
     );
 
     it('throws InvalidProviderAPIKey when constructed with no options', () => {
-      expect(() => new LobeElevenLabsAI()).toThrow(
+      expect(() => new NorthCXElevenLabsAI()).toThrow(
         expect.objectContaining({ errorType: AgentRuntimeErrorType.InvalidProviderAPIKey }),
       );
     });
 
     it('defaults to the global API host and accepts an override', () => {
-      expect(new LobeElevenLabsAI({ apiKey: 'k' }).baseURL).toBe('https://api.elevenlabs.io');
+      expect(new NorthCXElevenLabsAI({ apiKey: 'k' }).baseURL).toBe('https://api.elevenlabs.io');
       expect(
-        new LobeElevenLabsAI({ apiKey: 'k', baseURL: 'https://api.eu.residency.elevenlabs.io/' })
+        new NorthCXElevenLabsAI({ apiKey: 'k', baseURL: 'https://api.eu.residency.elevenlabs.io/' })
           .baseURL,
       ).toBe('https://api.eu.residency.elevenlabs.io');
     });
   });
 
   it('synthesizes through the configured host with the trimmed key', async () => {
-    const runtime = new LobeElevenLabsAI({
+    const runtime = new NorthCXElevenLabsAI({
       apiKey: '  xi-key  ',
       baseURL: 'https://proxy.example.com',
     });
@@ -79,7 +79,7 @@ describe('LobeElevenLabsAI', () => {
   });
 
   it('uses its provider id for pricing and errors, overridable for custom providers', async () => {
-    await new LobeElevenLabsAI({ apiKey: 'k', id: 'my-elevenlabs' }).textToSpeech({
+    await new NorthCXElevenLabsAI({ apiKey: 'k', id: 'my-elevenlabs' }).textToSpeech({
       input: 'Hi',
       model: 'eleven_v4',
       voice: VOICE,
@@ -90,13 +90,13 @@ describe('LobeElevenLabsAI', () => {
 
   describe('via ModelRuntime', () => {
     it("is registered in the runtime map under 'elevenlabs'", () => {
-      expect(providerRuntimeMap.elevenlabs).toBe(LobeElevenLabsAI);
+      expect(providerRuntimeMap.elevenlabs).toBe(NorthCXElevenLabsAI);
     });
 
     it("initializes from the provider id 'elevenlabs' instead of falling back to OpenAI", () => {
       const runtime = ModelRuntime.initializeWithProvider('elevenlabs', { apiKey: 'xi-key' });
 
-      expect(runtime['_runtime']).toBeInstanceOf(LobeElevenLabsAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXElevenLabsAI);
     });
 
     it('rejects initialization without an API key', () => {

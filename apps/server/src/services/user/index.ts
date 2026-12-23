@@ -1,5 +1,5 @@
 import { ENABLE_BUSINESS_FEATURES } from '@northcx/business-const';
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 
 import { initNewUserForBusiness } from '@/business/server/user';
 import { UserModel } from '@/database/models/user';
@@ -18,9 +18,9 @@ type CreatedUser = {
 };
 
 export class UserService {
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
 
-  constructor(db: LobeChatDatabase) {
+  constructor(db: NorthCXDatabase) {
     this.db = db;
   }
 

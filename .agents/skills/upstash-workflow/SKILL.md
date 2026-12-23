@@ -6,11 +6,11 @@ user-invocable: false
 
 # Upstash Workflow Implementation Guide
 
-Standard patterns for implementing Upstash Workflow + QStash async workflows in the LobeHub codebase.
+Standard patterns for implementing Upstash Workflow + QStash async workflows in the NorthCX codebase.
 
 ## 🎯 The Three Core Patterns
 
-Every workflow in LobeHub combines these three patterns. They exist because the platform constrains you in three ways: rate limits make blind fan-out dangerous, step limits cap a single workflow's size, and idempotency demands that retries don't double-process.
+Every workflow in NorthCX combines these three patterns. They exist because the platform constrains you in three ways: rate limits make blind fan-out dangerous, step limits cap a single workflow's size, and idempotency demands that retries don't double-process.
 
 1. **🔍 Dry-Run Mode** — get statistics without triggering actual execution
 2. **🌟 Fan-Out Pattern** — split large batches into smaller chunks for parallel processing

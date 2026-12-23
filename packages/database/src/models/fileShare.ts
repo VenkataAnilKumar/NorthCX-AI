@@ -3,7 +3,7 @@ import { TRPCError } from '@trpc/server';
 import { and, eq, sql } from 'drizzle-orm';
 
 import { files, fileShares } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { notTrashed } from '../utils/softDelete';
 import { buildWorkspaceWhere } from '../utils/workspace';
 
@@ -13,10 +13,10 @@ export type FileShareData = NonNullable<
 
 export class FileShareModel {
   private userId: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.userId = userId;
     this.db = db;
     this.workspaceId = workspaceId;
@@ -118,7 +118,7 @@ export class FileShareModel {
    * Find shared file by share ID.
    * Returns share info including ownerId for permission checking by caller.
    */
-  static findByShareId = async (db: LobeChatDatabase, shareId: string) => {
+  static findByShareId = async (db: NorthCXDatabase, shareId: string) => {
     const result = await db
       .select({
         fileId: files.id,
@@ -149,7 +149,7 @@ export class FileShareModel {
    * Increment page view count for a share.
    * Should be called after permission check passes.
    */
-  static incrementViewCount = async (db: LobeChatDatabase, shareId: string) => {
+  static incrementViewCount = async (db: NorthCXDatabase, shareId: string) => {
     await db
       .update(fileShares)
       .set({ pageViewCount: sql`${fileShares.pageViewCount} + 1` })
@@ -161,7 +161,7 @@ export class FileShareModel {
    * Throws TRPCError if access is denied.
    */
   static findByShareIdWithAccessCheck = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     shareId: string,
     accessUserId?: string,
   ): Promise<FileShareData> => {

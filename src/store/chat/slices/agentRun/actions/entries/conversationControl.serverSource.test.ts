@@ -47,7 +47,7 @@ const sourceMutation = () =>
 const seed = (serverSource = true) => {
   const message = createMockMessage({
     id: toolMessageId,
-    plugin: { apiName: 'askUser', arguments: '{}', identifier: 'lobe-agent', type: 'builtin' },
+    plugin: { apiName: 'askUser', arguments: '{}', identifier: 'northcx-agent', type: 'builtin' },
     pluginIntervention: {
       batchId: serverSource ? 'server-batch' : 'client-op:1:assistant',
       operationId: serverSource ? 'original-server-op' : 'client-op',

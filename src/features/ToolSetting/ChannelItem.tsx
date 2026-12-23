@@ -15,7 +15,7 @@ const styles = stylex.create({
   inactive: { opacity: 0.45 },
   item: {
     paddingBlock: '8px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderRadius: cssVar.borderRadius,
     transition: 'background 0.2s ease-in-out',
     backgroundColor: { 'default': null, ':hover': cssVar.colorFillTertiary },

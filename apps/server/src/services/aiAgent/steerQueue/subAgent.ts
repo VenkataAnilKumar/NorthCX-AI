@@ -9,7 +9,7 @@ import type { ComposerRunContext } from '../composerRun';
 import type { QueuedFollowUp } from './index';
 import { isRunAlive } from './liveRuns';
 
-const log = debug('lobe-server:steer-queue');
+const log = debug('northcx-server:steer-queue');
 
 export type SubAgentSteerOutcome =
   | { queued: true }

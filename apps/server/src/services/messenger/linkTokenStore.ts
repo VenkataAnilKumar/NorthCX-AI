@@ -5,7 +5,7 @@ import debug from 'debug';
 import { getMessengerLinkTokenTtl, type MessengerPlatform } from '@/config/messenger';
 import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 
-const log = debug('lobe-server:messenger:link-token');
+const log = debug('northcx-server:messenger:link-token');
 
 /** Lower-cased random token used as the URL `random_id` query param. */
 export type LinkToken = string;
@@ -169,7 +169,7 @@ export const peekConsumedLinkToken = async (
 // user id first, the web page binds it). Carrier platforms (Linq iMessage /
 // SMS) run the other way round: the signed-in web user asks for a code, then
 // texts it from their phone to a shared pool number. The inbound sender is the
-// identity being linked, so the code has to remember the LobeHub side instead.
+// identity being linked, so the code has to remember the NorthCX side instead.
 // ---------------------------------------------------------------------------
 
 /** One-time code a person sends from the IM side, e.g. `LH-7Q2M4XKP`. */

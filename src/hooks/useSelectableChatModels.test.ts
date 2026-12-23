@@ -7,7 +7,7 @@ const { guard, enabledList } = vi.hoisted(() => ({
   enabledList: [
     {
       children: [{ id: 'mini' }, { id: 'opus' }],
-      id: 'lobehub',
+      id: 'northcx',
     },
     { children: [{ id: 'opus' }], id: 'openai' },
   ],
@@ -31,12 +31,12 @@ describe('useSelectableChatModels', () => {
 
   it('leaves out the models the business policy hides, per provider', () => {
     guard.current = {
-      isModelHidden: (model, provider) => provider === 'lobehub' && model === 'opus',
+      isModelHidden: (model, provider) => provider === 'northcx' && model === 'opus',
     };
     const { result } = renderHook(() => useSelectableChatModels());
 
     expect(result.current.map((p) => [p.id, p.children.map((m) => m.id)])).toEqual([
-      ['lobehub', ['mini']],
+      ['northcx', ['mini']],
       ['openai', ['opus']],
     ]);
   });

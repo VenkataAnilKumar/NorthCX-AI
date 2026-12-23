@@ -4,11 +4,11 @@ import { isChannelEnabled } from '@/business/server/channel/featureGate';
 import { getAddressBook } from '@/business/server/contact/addressBook';
 import { AgentShareModel } from '@/database/models/agentShare';
 import type { AgentShareConfig } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { DEVICE_TOOL_IDENTIFIERS, REMOTE_DEVICE_TOOL_IDENTIFIERS } from '../deviceToolRegistry';
 
-const log = debug('lobe-server:share-gate:device-access');
+const log = debug('northcx-server:share-gate:device-access');
 
 /**
  * Builtin tools that act on the agent's execution device. They are not picked
@@ -63,7 +63,7 @@ export interface ShareDeviceAccessSubject {
  * (or unlisting them) withdraws it.
  */
 export const resolveShareVisitorDeviceAccess = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   share: ShareDeviceAccessSubject,
   visitorUserId: string,
 ): Promise<boolean> => {

@@ -13,7 +13,7 @@ const plan = {
         name: 'root',
         source: 'project',
       },
-      { description: 'Builtin', identifier: 'lobehub', name: 'lobehub', source: 'builtin' },
+      { description: 'Builtin', identifier: 'northcx', name: 'northcx', source: 'builtin' },
     ],
   },
 };
@@ -67,7 +67,7 @@ describe('resolveRunAgentFiles', () => {
       deviceId: 'device-a',
       instructionPaths: ['/home/u/repo/AGENTS.md', '/home/u/repos/admin/AGENTS.md'],
       knownDirs: ['/home/u/repo/app', '/home/u/repo', '/home/u/repos/admin'],
-      skillNames: ['root', 'lobehub', 'admin', 'ROOT'],
+      skillNames: ['root', 'northcx', 'admin', 'ROOT'],
     });
   });
 

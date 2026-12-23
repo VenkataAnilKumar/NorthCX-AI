@@ -92,7 +92,7 @@ const styles = stylex.create({
   },
   commandHint: {
     display: 'flex',
-    gap: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
     alignItems: 'center',
     justifyContent: 'space-between',
     minWidth: 0,
@@ -201,10 +201,10 @@ const styles = stylex.create({
   row: {
     cursor: 'pointer',
     display: 'flex',
-    gap: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
     alignItems: 'center',
-    paddingBlock: densityTokens['--lobe-density-content-gap'],
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingBlock: densityTokens['--northcx-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
     transitionProperty: 'background',
     transitionDuration: '0.15s',
     borderBlockEndWidth: { 'default': null, ':not(:last-child)': '1px' },

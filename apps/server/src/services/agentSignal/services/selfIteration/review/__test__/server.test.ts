@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { SkillManagementService } from '@/server/services/skillManagement';
 import { SkillRegistryError } from '@/server/services/skillRegistry';
 
@@ -23,7 +23,7 @@ describe('createServerSelfReviewPolicyOptions', () => {
   it('exposes dispatch-shaped handler deps (gate, guard, collector, db) without legacy runner/brief/receipt wiring', () => {
     const options = createServerSelfReviewPolicyOptions({
       agentId: 'agent-1',
-      db: {} as unknown as LobeChatDatabase,
+      db: {} as unknown as NorthCXDatabase,
       selfIterationEnabled: true,
       userId: 'user-1',
     });
@@ -43,7 +43,7 @@ describe('createServerSelfReviewPolicyOptions', () => {
   it('rejects the review when self-iteration is disabled (before any DB access)', async () => {
     const options = createServerSelfReviewPolicyOptions({
       agentId: 'agent-1',
-      db: {} as unknown as LobeChatDatabase,
+      db: {} as unknown as NorthCXDatabase,
       selfIterationEnabled: false,
       userId: 'user-1',
     });
@@ -54,7 +54,7 @@ describe('createServerSelfReviewPolicyOptions', () => {
   it('rejects reviews whose payload user id does not match the policy owner', async () => {
     const options = createServerSelfReviewPolicyOptions({
       agentId: 'agent-1',
-      db: {} as unknown as LobeChatDatabase,
+      db: {} as unknown as NorthCXDatabase,
       selfIterationEnabled: true,
       userId: 'user-1',
     });
@@ -70,7 +70,7 @@ describe('createReviewRuntimePrimitives', () => {
     const service = createReviewRuntimePrimitives({
       agentId: 'agent-1',
       briefModel: {} as never,
-      db: {} as unknown as LobeChatDatabase,
+      db: {} as unknown as NorthCXDatabase,
       localDate: '2026-05-04',
       proposalBriefWriter: {} as never,
       reviewWindowEnd: '2026-05-04T14:00:00.000Z',
@@ -106,7 +106,7 @@ describe('createReviewRuntimePrimitives', () => {
     const service = createReviewRuntimePrimitives({
       agentId: 'agent-1',
       briefModel: {} as never,
-      db: {} as unknown as LobeChatDatabase,
+      db: {} as unknown as NorthCXDatabase,
       localDate: '2026-05-04',
       proposalBriefWriter: {} as never,
       reviewWindowEnd: '2026-05-04T14:00:00.000Z',
@@ -180,7 +180,7 @@ describe('createReviewRuntimePrimitives', () => {
     const service = createReviewRuntimePrimitives({
       agentId: 'agent-1',
       briefModel: {} as never,
-      db: {} as unknown as LobeChatDatabase,
+      db: {} as unknown as NorthCXDatabase,
       localDate: '2026-05-04',
       operationId: 'op-1',
       proposalBriefWriter: {} as never,
@@ -230,7 +230,7 @@ describe('createReviewRuntimePrimitives', () => {
     const service = createReviewRuntimePrimitives({
       agentId: 'agent-1',
       briefModel: {} as never,
-      db: {} as unknown as LobeChatDatabase,
+      db: {} as unknown as NorthCXDatabase,
       localDate: '2026-10-10',
       proposalBriefWriter: { writeDailyBrief } as never,
       reviewWindowEnd: '2026-10-10T14:00:00.000Z',
@@ -277,7 +277,7 @@ describe('createReviewRuntimePrimitives', () => {
     const service = createReviewRuntimePrimitives({
       agentId: 'agent-1',
       briefModel: {} as never,
-      db: {} as unknown as LobeChatDatabase,
+      db: {} as unknown as NorthCXDatabase,
       localDate: '2026-10-10',
       proposalBriefWriter: { writeDailyBrief: vi.fn() } as never,
       reviewWindowEnd: '2026-10-10T14:00:00.000Z',
@@ -307,7 +307,7 @@ describe('createReviewRuntimePrimitives', () => {
       const service = createReviewRuntimePrimitives({
         agentId: 'agent-1',
         briefModel: {} as never,
-        db: {} as unknown as LobeChatDatabase,
+        db: {} as unknown as NorthCXDatabase,
         localDate: '2026-11-17',
         proposalBriefWriter: { writeDailyBrief } as never,
         reviewWindowEnd: '2026-11-17T14:00:00.000Z',

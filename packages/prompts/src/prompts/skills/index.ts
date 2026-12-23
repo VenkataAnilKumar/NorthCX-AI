@@ -42,7 +42,7 @@ export interface SkillsPromptOptions {
  *
  * The list has no natural size limit: a device can carry hundreds of SKILL.md
  * files, and rendering 483 of them in full took ~65K tokens, enough on its own
- * to push a plain "Hello" past a 64K context window (lobehub#22284). A list
+ * to push a plain "Hello" past a 64K context window (northcx#22284). A list
  * within the budget renders exactly as before; a larger one switches to the
  * compact form built by {@link compactSkillTags}.
  */
@@ -144,7 +144,7 @@ const skillsIntro = (
     return `${head}
 Use the activateSkill tool to load a skill when the user's task matches its description. activateSkill loads installed skills only: a skill the user links by URL is not installed, even when a listed skill has the same name, ${
       canInstallSkill
-        ? 'so install it with the Skill Store (lobe-skill-store) first and activate it by the name the install returns.'
+        ? 'so install it with the Skill Store (northcx-skill-store) first and activate it by the name the install returns.'
         : 'and it cannot be installed in this run, so do not activate a listed skill in its place.'
     }`;
   return hasFilesystemSkill

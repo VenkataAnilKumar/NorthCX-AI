@@ -7,7 +7,7 @@ import {
   useAgentDocumentStore,
 } from '@/store/agentDocument';
 
-const log = debug('lobe-chat:useDocumentChatTopic');
+const log = debug('northcx:useDocumentChatTopic');
 
 /**
  * Resolve the doc-anchored chat topic for an `(agentId, documentId)` pair.

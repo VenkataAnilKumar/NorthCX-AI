@@ -10,7 +10,7 @@ import {
   projectKnowledgeBases,
   projects,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 export type ProjectOwnershipTransferResult =
   | { project: { id: string; userId: string }; status: 'transferred' }
@@ -28,7 +28,7 @@ export type ProjectOwnershipTransferResult =
  */
 export class ProjectOwnershipRepository {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     /** Who performs the transfer; the project must be readable to them. */
     private readonly actorId: string,
     private readonly workspaceId: string,
@@ -72,7 +72,7 @@ export class ProjectOwnershipRepository {
    * private to someone would leave the new owner with a project missing pieces.
    * Making a project public does not re-check what it already binds.
    */
-  private async hasPrivateBindings(tx: LobeChatDatabase, projectId: string) {
+  private async hasPrivateBindings(tx: NorthCXDatabase, projectId: string) {
     const [coordinator] = await tx
       .select({ id: agents.id })
       .from(projects)

@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto';
 
-import { LOBEHUB_SKILL_PROVIDERS } from '@northcx/const';
+import { NORTHCX_SKILL_PROVIDERS } from '@northcx/const';
 import type { WidgetEnvRequirement } from '@northcx/types';
 
 import type { DecryptedConnector } from '@/database/models/connector';
@@ -33,10 +33,10 @@ export const MARKET_CONNECTOR_INJECT_DEFAULTS: Record<string, MarketConnectorInj
   vercel: { header: 'Authorization', hosts: ['api.vercel.com'], prefix: 'Bearer ' },
 };
 
-const MARKET_CONNECTOR_IDS = new Set(LOBEHUB_SKILL_PROVIDERS.map((p) => p.id));
+const MARKET_CONNECTOR_IDS = new Set(NORTHCX_SKILL_PROVIDERS.map((p) => p.id));
 
 /**
- * A connector whose OAuth token lives in LobeHub Market rather than in
+ * A connector whose OAuth token lives in NorthCX Market rather than in
  * `user_connectors.credentials`: the local row (created when the user connects
  * through Market) only proves the connection exists in this scope. Composio
  * rows share `sourceType: 'marketplace'` but carry their own runtime config.

@@ -13,7 +13,7 @@ import { buildFinalSnapshotKey } from '@/server/modules/AgentTracing';
 
 import { eventKey } from './HeterogeneousPersistenceHandler/operationState';
 
-const log = debug('lobe-server:hetero-trace-recorder');
+const log = debug('northcx-server:hetero-trace-recorder');
 
 /**
  * What to log for a failure. Never the error object: an ioredis `ReplyError`

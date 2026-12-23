@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import AsyncBoundary from '@/components/AsyncBoundary';
 import ImperativeModal from '@/components/ImperativeModal';
-import { ModelIcon } from '@/components/LobeIcons';
+import { ModelIcon } from '@/components/NorthCXIcons';
 import { ICON_SIZE } from '@/const/iconSize';
 import { statsActions, statsSelectors, useStatsStore } from '@/store/stats';
 

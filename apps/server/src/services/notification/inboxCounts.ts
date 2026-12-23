@@ -1,6 +1,6 @@
 import type { NotificationModel } from '@/database/models/notification';
 import { ResourceTransferRequestModel } from '@/database/models/resourceTransferRequest';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 export type NotificationNavigationCount = Awaited<
   ReturnType<NotificationModel['getNavigationCounts']>
@@ -10,7 +10,7 @@ type TransferCard = Awaited<ReturnType<ResourceTransferRequestModel['listPending
 
 export interface InboxCountContext {
   notificationModel: NotificationModel;
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: string | null;
 }

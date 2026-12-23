@@ -71,7 +71,7 @@ def evict(entries, limit=${index + 8}):
     return entries[-limit:] if len(entries) > limit else entries
 \`\`\`
 
-> Rolled out to ${index + 1} of ${RICHREPLY_BLOCKS} regions. [Runbook](https://lobehub.com/docs)`;
+> Rolled out to ${index + 1} of ${RICHREPLY_BLOCKS} regions. [Runbook](https://example.com/docs)`;
 
 /** About 10 KB of tables, nested lists, quotes and code in two languages. */
 export const RICHREPLY_REPLY = `${Array.from({ length: RICHREPLY_BLOCKS }, (_, index) =>
@@ -113,8 +113,8 @@ const toolstormCalls = (): MockToolCall[] =>
   Array.from({ length: TOOLSTORM_CALLS }, (_, index) => ({
     arguments: JSON.stringify({ expression: `${index + 1} * ${index + 2}` }),
     id: `call_toolstorm_${index}`,
-    // `lobe-calculator` runs in the browser with no approval and no network.
-    name: 'lobe-calculator____calculate',
+    // `northcx-calculator` runs in the browser with no approval and no network.
+    name: 'northcx-calculator____calculate',
   }));
 
 /**

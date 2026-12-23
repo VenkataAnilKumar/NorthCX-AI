@@ -1,11 +1,11 @@
 import type { ErrorResponse, ErrorType } from '@northcx/types';
 
 import { getErrorCodeSpec } from '../errors';
-import type { ILobeAgentRuntimeErrorType } from '../types';
+import type { INorthCXAgentRuntimeErrorType } from '../types';
 
-const getStatus = (errorType: ILobeAgentRuntimeErrorType | ErrorType) => {
+const getStatus = (errorType: INorthCXAgentRuntimeErrorType | ErrorType) => {
   // 1. Authoritative source: the unified spec table.
-  const spec = getErrorCodeSpec(errorType as ILobeAgentRuntimeErrorType);
+  const spec = getErrorCodeSpec(errorType as INorthCXAgentRuntimeErrorType);
   if (spec) return spec.httpStatus;
 
   // 2. Fallback: legacy `Invalid*APIKey` shorthand codes (InvalidAccessCode,
@@ -16,7 +16,7 @@ const getStatus = (errorType: ILobeAgentRuntimeErrorType | ErrorType) => {
   return errorType as number;
 };
 
-export const createErrorResponse = (errorType: ILobeAgentRuntimeErrorType, body?: any) => {
+export const createErrorResponse = (errorType: INorthCXAgentRuntimeErrorType, body?: any) => {
   const statusCode = getStatus(errorType);
 
   const data: ErrorResponse = { body, errorType };

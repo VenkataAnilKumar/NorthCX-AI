@@ -1,4 +1,4 @@
-import { type CustomPluginParams, type LobeTool } from '@northcx/types';
+import { type CustomPluginParams, type NorthCXTool } from '@northcx/types';
 
 import { arrayEntity, defineReplica, type ReplicaEntityAdapter } from '@/libs/replica';
 
@@ -20,7 +20,7 @@ export const INSTALLED_PLUGINS_PARAMS: InstalledPluginsParams = {};
  * paints the persisted display projection on the first frame and lets the
  * network confirm the full records in the background.
  */
-export const installedPluginsResource = defineReplica<InstalledPluginsParams, LobeTool[]>({
+export const installedPluginsResource = defineReplica<InstalledPluginsParams, NorthCXTool[]>({
   key: () => INSTALLED_PLUGINS_KEY,
   name: 'installedPlugins',
   storage: 'indexedDB',
@@ -28,8 +28,8 @@ export const installedPluginsResource = defineReplica<InstalledPluginsParams, Lo
 });
 
 /** Plugins are addressed by `identifier` across the tool store. */
-export const installedPluginsEntity: ReplicaEntityAdapter<LobeTool[], LobeTool> =
-  arrayEntity<LobeTool>((plugin) => plugin.identifier);
+export const installedPluginsEntity: ReplicaEntityAdapter<NorthCXTool[], NorthCXTool> =
+  arrayEntity<NorthCXTool>((plugin) => plugin.identifier);
 
 /**
  * Reduce a plugin record to what the first frame paints: identity, manifest
@@ -54,9 +54,9 @@ export const installedPluginsEntity: ReplicaEntityAdapter<LobeTool[], LobeTool> 
  * selectors (`pluginSelectors.confirmedInstalledPlugins` and the by-id record
  * lookups) and every write wait for the server-confirmed list.
  */
-export const toInstalledPluginProjection = (plugin: LobeTool): LobeTool => {
+export const toInstalledPluginProjection = (plugin: NorthCXTool): NorthCXTool => {
   const { customParams, identifier, manifest, runtimeType, source, type } = plugin;
-  const row: LobeTool = { identifier, type };
+  const row: NorthCXTool = { identifier, type };
   if (manifest !== undefined) row.manifest = manifest;
   if (runtimeType !== undefined) row.runtimeType = runtimeType;
   if (source !== undefined) row.source = source;
@@ -78,5 +78,5 @@ export const toInstalledPluginProjection = (plugin: LobeTool): LobeTool => {
 };
 
 /** `toPersisted` of the installed-plugins replica: rows only, never the index. */
-export const toInstalledPluginsProjection = (plugins: LobeTool[]): LobeTool[] =>
+export const toInstalledPluginsProjection = (plugins: NorthCXTool[]): NorthCXTool[] =>
   plugins.map(toInstalledPluginProjection);

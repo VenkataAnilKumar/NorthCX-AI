@@ -91,7 +91,7 @@ describe('formatErrorEventData', () => {
         {
           error: { message: 'Payment required', status: 402, traceId: 'trace-402' },
           errorType: AgentRuntimeErrorType.ProviderBizError,
-          provider: 'lobehub',
+          provider: 'northcx',
         },
         'llm_execution',
       );
@@ -99,7 +99,7 @@ describe('formatErrorEventData', () => {
       expect(out).toMatchObject({
         body: {
           message: 'Payment required',
-          provider: 'lobehub',
+          provider: 'northcx',
           status: 402,
           traceId: 'trace-402',
         },
@@ -115,7 +115,7 @@ describe('formatErrorEventData', () => {
           error: { message: 'Payment required', status: 402, traceId: 'trace-402' },
           errorType: AgentRuntimeErrorType.ProviderBizError,
           message: 'error',
-          provider: 'lobehub',
+          provider: 'northcx',
         },
         'llm_execution',
       );
@@ -123,7 +123,7 @@ describe('formatErrorEventData', () => {
       expect(out).toMatchObject({
         body: {
           message: 'Payment required',
-          provider: 'lobehub',
+          provider: 'northcx',
           status: 402,
           traceId: 'trace-402',
         },
@@ -164,7 +164,7 @@ describe('formatErrorEventData', () => {
       const diagnostics = {
         finishReason: 'sensitive',
         model: 'glm-5.3-flash',
-        provider: 'lobehub',
+        provider: 'northcx',
       };
       const out = formatErrorEventData(new ErrorClass(undefined, diagnostics), 'call_llm');
 
@@ -180,13 +180,13 @@ describe('formatErrorEventData', () => {
         _responseBody: { traceId: 'trace-1' },
         error: { message: 'got status: RESOURCE_EXHAUSTED', name: 'StreamChunkError' },
         errorType: AgentRuntimeErrorType.StreamChunkError,
-        provider: 'lobehub',
+        provider: 'northcx',
       });
 
       const out = formatErrorEventData(err, 'llm_execution');
 
       expect(out).toMatchObject({
-        body: { provider: 'lobehub', traceId: 'trace-1' },
+        body: { provider: 'northcx', traceId: 'trace-1' },
         error: 'got status: RESOURCE_EXHAUSTED',
         errorType: AgentRuntimeErrorType.StreamChunkError,
       });

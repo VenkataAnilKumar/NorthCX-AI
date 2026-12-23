@@ -25,7 +25,7 @@ export interface ImageModelSelection {
  *
  * 1. With `model` given, the first enabled provider (restricted to `provider` if given) serving it.
  * 2. Otherwise `DEFAULT_AI_IMAGE_MODEL`, preferring `DEFAULT_AI_IMAGE_PROVIDER`, then any other
- *    enabled provider that serves it (on Cloud this is usually the `lobehub` provider).
+ *    enabled provider that serves it (on Cloud this is usually the `northcx` provider).
  * 3. Otherwise the first enabled image model.
  *
  * The image page additionally tries the user's last selection first; that preference is stored

@@ -19,9 +19,9 @@ export const LOCAL_DATA_ELEMENT_ID = 'acceptance-local-data';
  * saved file on its next `view` / `feedback`). Until then it lives here, so a
  * reload keeps it.
  */
-const pendingKey = (acceptanceId: string) => `lobehub-acceptance-local:${acceptanceId}:reviews`;
+const pendingKey = (acceptanceId: string) => `northcx-acceptance-local:${acceptanceId}:reviews`;
 /** Pending decisions already downloaded in a saved review log. */
-const exportedKey = (acceptanceId: string) => `lobehub-acceptance-local:${acceptanceId}:exported`;
+const exportedKey = (acceptanceId: string) => `northcx-acceptance-local:${acceptanceId}:exported`;
 
 const readSource = (): LocalAcceptanceSource => {
   const element = document.getElementById(LOCAL_DATA_ELEMENT_ID);

@@ -3,7 +3,7 @@ import { TRPCError } from '@trpc/server';
 
 import { GoalModel } from '@/database/models/goal';
 import { GoalGraphModel } from '@/database/models/goalGraph';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { TERMINAL_GOAL_STATUSES } from '../goal/goalTraceRecorder';
 
@@ -51,11 +51,11 @@ export const assertArchivedTaskStaysIdle = (
  * first holds the row lock, and the archive's own guard then matches nothing.
  */
 export const writeKeepingArchivedIdle = <T extends ArchiveGuardTask | null>(
-  db: LobeChatDatabase,
-  write: (tx: LobeChatDatabase) => Promise<T>,
+  db: NorthCXDatabase,
+  write: (tx: NorthCXDatabase) => Promise<T>,
 ): Promise<T> =>
   db.transaction(async (tx) => {
-    const row = await write(tx as LobeChatDatabase);
+    const row = await write(tx as NorthCXDatabase);
     if (row) assertArchivedTaskStaysIdle(row, {});
     return row;
   });
@@ -69,7 +69,7 @@ const FINISHED_TASK_STATUSES = new Set(['canceled', 'completed']);
  * finishes (or the task does). Throws CONFLICT so clients can tell it apart.
  */
 export const assertNotInOpenGoal = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: { userId: string; workspaceId?: string },
   task: { id: string; status: string },
 ): Promise<void> => {
@@ -95,7 +95,7 @@ export const assertNotInOpenGoal = async (
  * are passed. Finished tasks are never blocked, exactly as for one task.
  */
 export const findTasksInOpenGoals = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: { userId: string; workspaceId?: string },
   tasks: { id: string; status: string }[],
 ): Promise<Set<string>> => {

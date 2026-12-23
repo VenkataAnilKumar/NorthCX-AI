@@ -1,7 +1,7 @@
 import { and, count, eq, or, sql } from 'drizzle-orm';
 
 import { userConnectors } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 
 /**
  * How many private connectors in the workspace serve `agentId`: the agent's own
@@ -12,7 +12,7 @@ import type { LobeChatDatabase } from '../type';
  * connector of the same identifier running another account.
  */
 export const countPrivateConnectorBindings = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   workspaceId: string | null | undefined,
   agentId: string,
 ): Promise<number> => {

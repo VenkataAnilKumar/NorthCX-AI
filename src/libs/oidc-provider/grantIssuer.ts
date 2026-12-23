@@ -19,10 +19,10 @@ import { legacyOidcIssuerUrl, oidcIssuerUrl } from './issuer';
  */
 
 /** Key in a grant's stored `data` holding the issuer the grant was created under. */
-export const GRANT_ISSUER_KEY = 'lobeIssuer';
+export const GRANT_ISSUER_KEY = 'northcxIssuer';
 
-const GRANT_ISSUERS = Symbol('lobe.oidc.grantIssuers');
-const REQUEST_ISSUER = Symbol('lobe.oidc.requestIssuer');
+const GRANT_ISSUERS = Symbol('northcx.oidc.grantIssuers');
+const REQUEST_ISSUER = Symbol('northcx.oidc.requestIssuer');
 
 type IssuerContext = {
   [GRANT_ISSUERS]?: Map<string, string>;

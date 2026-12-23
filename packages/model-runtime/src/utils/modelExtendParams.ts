@@ -1,4 +1,4 @@
-import type { LobeAgentChatConfig } from '@northcx/types';
+import type { NorthCXAgentChatConfig } from '@northcx/types';
 import type {
   AiModelReasoningConfig,
   ExtendParamsType,
@@ -20,7 +20,7 @@ export interface ResolveEffectiveReasoningChatConfigContext {
    * user-level per-model settings, and legacy agent values must not leak into
    * outbound payloads.
    */
-  agentChatConfig: LobeAgentChatConfig;
+  agentChatConfig: NorthCXAgentChatConfig;
   /**
    * The user's per-model-instance defaults (`ai_models.config.chatConfig`,
    * personal scope).
@@ -43,8 +43,8 @@ export interface ResolveEffectiveReasoningChatConfigContext {
  */
 export const resolveEffectiveReasoningChatConfig = (
   ctx: ResolveEffectiveReasoningChatConfigContext,
-): LobeAgentChatConfig => {
-  const base: LobeAgentChatConfig = { ...ctx.agentChatConfig };
+): NorthCXAgentChatConfig => {
+  const base: NorthCXAgentChatConfig = { ...ctx.agentChatConfig };
   for (const key of MODEL_REASONING_CONFIG_KEYS) delete base[key];
 
   return {
@@ -80,7 +80,7 @@ export interface ModelExtendParams {
  * Without this fallback, an old `thinking: 'enabled'` or `thinking: 'disabled'`
  * setting would be treated as unset by models that now expose the `enableReasoning` switch.
  */
-const resolveEnableReasoningValue = (chatConfig: LobeAgentChatConfig): boolean | undefined => {
+const resolveEnableReasoningValue = (chatConfig: NorthCXAgentChatConfig): boolean | undefined => {
   if (Object.hasOwn(chatConfig, 'enableReasoning')) return chatConfig.enableReasoning;
 
   if (chatConfig.thinking === 'enabled') return true;
@@ -103,7 +103,7 @@ export const resolveDefaultEnableAdaptiveThinkingForModel = (
 };
 
 export interface ApplyModelExtendParamsContext {
-  chatConfig: LobeAgentChatConfig;
+  chatConfig: NorthCXAgentChatConfig;
   /**
    * The model's supported extend params (`settings.extendParams` from its model card).
    */

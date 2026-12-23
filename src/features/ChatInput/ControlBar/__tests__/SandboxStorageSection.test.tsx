@@ -205,7 +205,9 @@ beforeEach(() => {
   state.projectEnvironments = {
     'project-1': [
       {
-        configuration: { sources: [{ kind: 'git', url: 'https://github.com/lobehub/lobe-write' }] },
+        configuration: {
+          sources: [{ kind: 'git', url: 'https://github.com/northcx/northcx-write' }],
+        },
         id: 'env-project',
       },
     ],

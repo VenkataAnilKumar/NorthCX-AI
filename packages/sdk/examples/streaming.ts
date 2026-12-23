@@ -1,11 +1,11 @@
-/** LOBEHUB_AGENT_ID=agt_... bun examples/streaming.ts "your prompt" — stream a response. */
+/** NORTHCX_AGENT_ID=agt_... bun examples/streaming.ts "your prompt" — stream a response. */
 /* eslint-disable no-console -- examples print their results */
-import { lobehub } from './client';
+import { northcx } from './client';
 
-const model = process.env.LOBEHUB_AGENT_ID;
-if (!model) throw new Error('Set LOBEHUB_AGENT_ID to the agent that should answer');
+const model = process.env.NORTHCX_AGENT_ID;
+if (!model) throw new Error('Set NORTHCX_AGENT_ID to the agent that should answer');
 
-const stream = lobehub().responses.stream({
+const stream = northcx().responses.stream({
   input: process.argv[2] ?? 'Say hello in one sentence.',
   model,
 });

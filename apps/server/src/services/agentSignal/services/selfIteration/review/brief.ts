@@ -5,7 +5,7 @@ import type { BriefArtifactDocument, BriefMetadata } from '@northcx/types';
 
 import { BriefModel } from '@/database/models/brief';
 import type { BriefItem, NewBrief } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import type { EvidenceRef, RunResult } from '../types';
 import { ActionStatus } from '../types';
@@ -600,7 +600,7 @@ export const createBriefSelfReviewService = () => ({
  *   reuses an existing ideas brief for the same agent + local date
  */
 export const createServerSelfReviewBriefWriter = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId?: string,
 ) => {

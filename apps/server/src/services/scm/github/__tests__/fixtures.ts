@@ -4,7 +4,7 @@
  */
 
 export const repository = {
-  full_name: 'lobehub/lobehub',
+  full_name: 'northcx/northcx',
   id: 601_000_001,
   private: false,
 };
@@ -15,11 +15,11 @@ export const sender = { id: 42, login: 'arvinxx' };
 
 export const pullRequest = (overrides: Record<string, unknown> = {}) => ({
   base: { ref: 'canary' },
-  body: 'Closes the loop.\n\n- Acceptance: https://app.lobehub.com/acceptance/0f1e2d3c-4b5a-4c6d-8e9f-0a1b2c3d4e5f',
+  body: 'Closes the loop.\n\n- Acceptance: https://app.example.com/acceptance/0f1e2d3c-4b5a-4c6d-8e9f-0a1b2c3d4e5f',
   closed_at: null,
   draft: false,
   head: { ref: 'feat/scm-github-app', sha: 'a'.repeat(40) },
-  html_url: 'https://github.com/lobehub/lobehub/pull/19719',
+  html_url: 'https://github.com/northcx/northcx/pull/19719',
   merged: false,
   merged_at: null,
   merged_by: null,
@@ -47,9 +47,9 @@ export const checkRunEvent = (overrides: Record<string, unknown> = {}) => ({
   check_run: {
     completed_at: '2026-09-20T06:05:00Z',
     conclusion: 'failure',
-    details_url: 'https://github.com/lobehub/lobehub/actions/runs/1/job/2',
+    details_url: 'https://github.com/northcx/northcx/actions/runs/1/job/2',
     head_sha: 'a'.repeat(40),
-    html_url: 'https://github.com/lobehub/lobehub/runs/2',
+    html_url: 'https://github.com/northcx/northcx/runs/2',
     id: 2,
     name: 'Test Packages',
     pull_requests: [{ number: 19_719 }],
@@ -69,7 +69,7 @@ export const reviewEvent = (state: string) => ({
   review: {
     author_association: 'COLLABORATOR',
     body: 'Please split the handler.',
-    html_url: 'https://github.com/lobehub/lobehub/pull/19719#pullrequestreview-7',
+    html_url: 'https://github.com/northcx/northcx/pull/19719#pullrequestreview-7',
     id: 7,
     state,
     submitted_at: '2026-09-20T06:10:00Z',
@@ -82,7 +82,7 @@ export const reviewCommentEvent = () => ({
   comment: {
     body: 'This guard is inverted.',
     created_at: '2026-09-20T06:11:00Z',
-    html_url: 'https://github.com/lobehub/lobehub/pull/19719#discussion_r9',
+    html_url: 'https://github.com/northcx/northcx/pull/19719#discussion_r9',
     id: 9,
     line: 42,
     path: 'apps/server/src/services/scm/ScmIngestService.ts',
@@ -99,7 +99,7 @@ export const installationEvent = (action: string) => ({
     account: {
       avatar_url: 'https://avatars.githubusercontent.com/u/1',
       id: 1,
-      login: 'lobehub',
+      login: 'northcx',
       type: 'Organization',
     },
     events: ['pull_request', 'check_run'],
@@ -115,7 +115,7 @@ export const installationEvent = (action: string) => ({
 export const installationRepositoriesEvent = () => ({
   action: 'added',
   installation,
-  repositories_added: [{ full_name: 'lobehub/lobehub-cloud', id: 601_000_002, private: true }],
+  repositories_added: [{ full_name: 'northcx/northcx-cloud', id: 601_000_002, private: true }],
   repositories_removed: [repository],
   sender,
 });
@@ -126,6 +126,6 @@ export const statusEvent = (state: string) => ({
   repository,
   sha: 'a'.repeat(40),
   state,
-  target_url: 'https://circleci.com/gh/lobehub/lobehub/1',
+  target_url: 'https://circleci.com/gh/northcx/northcx/1',
   updated_at: '2026-09-20T06:06:00Z',
 });

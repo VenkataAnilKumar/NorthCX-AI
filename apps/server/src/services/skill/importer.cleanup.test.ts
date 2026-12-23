@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { setImmediate } from 'node:timers/promises';
 
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TempFileManager } from '@/server/utils/tempFileManager';
@@ -85,7 +85,7 @@ describe('SkillImporter ZIP temp file cleanup', () => {
       }
 
       let settled = false;
-      const result = new SkillImporter({} as LobeChatDatabase, 'owner')
+      const result = new SkillImporter({} as NorthCXDatabase, 'owner')
         .importFromZip({ zipFileId: 'zip-id' })
         .then(
           (value) => ({ value }),

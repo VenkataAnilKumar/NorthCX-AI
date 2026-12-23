@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { ssrfSafeFetch } from '@northcx/ssrf-safe-fetch';
 import type {
   EvalConnectorBindings,
@@ -30,7 +30,7 @@ import {
 import { ensureFreshConnectorToken } from '@/server/services/connector/tokens';
 import { mcpService } from '@/server/services/mcp';
 
-const log = debug('lobe-server:agent-eval-connector');
+const log = debug('northcx-server:agent-eval-connector');
 
 export class EvalConnectorBindingError extends Error {
   readonly code = 'BAD_REQUEST' as const;
@@ -100,7 +100,7 @@ const stable = (value: unknown): string => {
 };
 
 /** Only the selected connection's own MCP route may supply its forwarding destination. */
-export const getLobeBenchForwardingEndpoint = (serverUrl: string): string => {
+export const getNorthCXBenchForwardingEndpoint = (serverUrl: string): string => {
   let url: URL;
   try {
     url = new URL(serverUrl);
@@ -110,7 +110,7 @@ export const getLobeBenchForwardingEndpoint = (serverUrl: string): string => {
   const route = url.pathname.match(/^(.*)\/mcp\/([^/]+)\/([^/]+)\/?$/);
   if (!route || url.username || url.password || url.search || url.hash) {
     throw new EvalConnectorBindingError(
-      'A LobeBench connection must use its /mcp/<dataset>/<service> discovery URL without credentials or query parameters.',
+      'A NorthCXBench connection must use its /mcp/<dataset>/<service> discovery URL without credentials or query parameters.',
     );
   }
   if (!['http:', 'https:'].includes(url.protocol)) {
@@ -127,7 +127,7 @@ export class AgentEvalConnectorService {
   private readonly toolModel: ConnectorToolModel;
 
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly datasetId: string,
     private readonly workspaceId?: string,
@@ -170,9 +170,9 @@ export class AgentEvalConnectorService {
     });
   }
 
-  /** The LobeBench adapter authenticates /sessions/* before lookup: 200 or 404 proves the credentials. */
-  private async probeLobeBench(serverUrl: string, headers: Headers) {
-    const endpoint = new URL(getLobeBenchForwardingEndpoint(serverUrl));
+  /** The NorthCXBench adapter authenticates /sessions/* before lookup: 200 or 404 proves the credentials. */
+  private async probeNorthCXBench(serverUrl: string, headers: Headers) {
+    const endpoint = new URL(getNorthCXBenchForwardingEndpoint(serverUrl));
     endpoint.pathname = endpoint.pathname.replace(
       /\/tool-exec\/[^/]+\/[^/]+\/exec$/,
       `/sessions/eval-connection-check-${crypto.randomUUID()}`,
@@ -207,13 +207,16 @@ export class AgentEvalConnectorService {
       }
       const connector = await this.findPublic(binding.connectorId);
       if (!isEligible(connector)) throw unavailable();
-      if (parseEnvironmentConnectionId(binding.connectorId) && binding.transport !== 'lobe-bench') {
+      if (
+        parseEnvironmentConnectionId(binding.connectorId) &&
+        binding.transport !== 'northcx-bench'
+      ) {
         throw new EvalConnectorBindingError(
-          'A connection stored in an Environment must use the LobeBench transport.',
+          'A connection stored in an Environment must use the NorthCXBench transport.',
         );
       }
-      if (binding.transport === 'lobe-bench') {
-        getLobeBenchForwardingEndpoint(connector.mcpServerUrl!);
+      if (binding.transport === 'northcx-bench') {
+        getNorthCXBenchForwardingEndpoint(connector.mcpServerUrl!);
       }
     }
   }
@@ -397,7 +400,7 @@ export class AgentEvalConnectorService {
         if (parseEnvironmentConnectionId(binding.connectorId)) {
           const stored = await this.findStored(binding.connectorId);
           if (!stored) throw unavailable();
-          await this.probeLobeBench(stored.connection.url, await this.storedHeaders(stored));
+          await this.probeNorthCXBench(stored.connection.url, await this.storedHeaders(stored));
           continue;
         }
         const publicRow = await this.connectorModel.findPublicById(binding.connectorId);
@@ -414,13 +417,13 @@ export class AgentEvalConnectorService {
           { connectorModel, connectorToolModel: this.toolModel, serverDB: undefined },
           { pruneMissingAutoTools: true },
         );
-        // The canonical LobeBench adapter authenticates /sessions/* before lookup.
+        // The canonical NorthCXBench adapter authenticates /sessions/* before lookup.
         // Its missing-session 404 therefore verifies auth; arbitrary MCP servers
         // must use the standard adapter instead of claiming this protocol.
-        if (binding.transport === 'lobe-bench') {
+        if (binding.transport === 'northcx-bench') {
           const connector = await connectorModel.findById(binding.connectorId);
           if (!connector?.mcpServerUrl) throw unavailable();
-          await this.probeLobeBench(
+          await this.probeNorthCXBench(
             connector.mcpServerUrl,
             this.authHeaders(buildConnectorMcpParams(connector)),
           );
@@ -458,7 +461,7 @@ export class AgentEvalConnectorService {
   async testStoredConnection(connectorId: string) {
     const stored = await this.findStored(connectorId);
     if (!stored) throw unavailable();
-    await this.probeLobeBench(stored.connection.url, await this.storedHeaders(stored));
+    await this.probeNorthCXBench(stored.connection.url, await this.storedHeaders(stored));
     return { toolCount: stored.toolManifest?.api.length ?? 0 };
   }
 
@@ -500,7 +503,11 @@ export class AgentEvalConnectorService {
     if (parseEnvironmentConnectionId(binding.connectorId)) {
       const stored = await this.findStored(binding.connectorId);
       if (!stored || stored.connection.url !== approved.mcpServerUrl) throw unavailable();
-      return this.forwardLobeBench(stored.connection.url, await this.storedHeaders(stored), params);
+      return this.forwardNorthCXBench(
+        stored.connection.url,
+        await this.storedHeaders(stored),
+        params,
+      );
     }
     const gateKeeper = await KeyVaultsGateKeeper.initWithEnvKey();
     const credentialModel = ConnectorModel.forEvaluation(
@@ -524,7 +531,7 @@ export class AgentEvalConnectorService {
     }
     connector = await ensureFreshConnectorToken(connector, credentialModel);
     const clientParams = buildConnectorMcpParams(connector);
-    if (binding.transport !== 'lobe-bench') {
+    if (binding.transport !== 'northcx-bench') {
       return mcpService.callTool({
         argsStr: params.args,
         clientParams,
@@ -534,11 +541,11 @@ export class AgentEvalConnectorService {
     }
 
     if (!connector.mcpServerUrl) throw unavailable();
-    return this.forwardLobeBench(connector.mcpServerUrl, this.authHeaders(clientParams), params);
+    return this.forwardNorthCXBench(connector.mcpServerUrl, this.authHeaders(clientParams), params);
   }
 
-  /** One tool call forwarded to a LobeBench mock's /tool-exec route for this case attempt. */
-  private async forwardLobeBench(
+  /** One tool call forwarded to a NorthCXBench mock's /tool-exec route for this case attempt. */
+  private async forwardNorthCXBench(
     serverUrl: string,
     headers: Headers,
     params: {
@@ -553,10 +560,10 @@ export class AgentEvalConnectorService {
   ) {
     if (!params.caseId || !params.attemptId) {
       throw new EvalConnectorBindingError(
-        'The LobeBench mock requires a case and attempt identity.',
+        'The NorthCXBench mock requires a case and attempt identity.',
       );
     }
-    const endpoint = getLobeBenchForwardingEndpoint(serverUrl);
+    const endpoint = getNorthCXBenchForwardingEndpoint(serverUrl);
     headers.set('Content-Type', 'application/json');
     const response = await ssrfSafeFetch(endpoint, {
       body: JSON.stringify({

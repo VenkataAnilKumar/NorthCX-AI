@@ -1,7 +1,7 @@
 import { TRPCError } from '@trpc/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 const commentAccess = vi.fn();
 const canManage = vi.fn();
@@ -19,7 +19,7 @@ vi.mock('@/server/routers/lambda/_helpers/acceptanceWriteScope', () => ({
   canManageAcceptance: (...args: unknown[]) => canManage(...args),
 }));
 
-const db = {} as LobeChatDatabase;
+const db = {} as NorthCXDatabase;
 const acceptance = { id: 'acc-1', userId: 'owner', workspaceId: null };
 
 describe('resolveReviewAccess', () => {

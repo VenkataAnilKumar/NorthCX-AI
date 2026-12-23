@@ -14,7 +14,7 @@ import {
   projectWorkingDirectories,
   topics,
 } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { topicParentsVisibleTo } from '../utils/topicVisibility';
 import { buildWorkspaceWhere } from '../utils/workspace';
 
@@ -37,7 +37,7 @@ export const normalizeProjectDirectory = (value: string, platform: string | null
  */
 export class ProjectWorkingDirectoryModel {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}

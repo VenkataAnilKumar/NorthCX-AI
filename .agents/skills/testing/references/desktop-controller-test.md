@@ -2,7 +2,7 @@
 
 ## Testing Framework & Directory Structure
 
-LobeHub Desktop uses Vitest as the test framework. A new controller unit test sits beside the controller, named with the controller filename plus `.test.ts` (`source-layout` §2). Existing tests in `controllers/__tests__/` move beside their controller when that test file is split or rewritten.
+NorthCX Desktop uses Vitest as the test framework. A new controller unit test sits beside the controller, named with the controller filename plus `.test.ts` (`source-layout` §2). Existing tests in `controllers/__tests__/` move beside their controller when that test file is split or rewritten.
 
 ```plaintext
 apps/desktop/src/main/controllers/

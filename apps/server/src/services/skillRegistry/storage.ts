@@ -1,11 +1,11 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { SkillResourceMeta } from '@northcx/types';
 
 import { FileService } from '../file';
 import { SkillResourceService } from '../skill/resource';
 
 interface StorageOwner {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   userId: string;
   workspaceId?: string;
 }

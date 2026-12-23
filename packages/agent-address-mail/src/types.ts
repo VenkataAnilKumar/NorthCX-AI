@@ -1,8 +1,8 @@
 /**
- * Types for the Agent Mail (`lobe.id`) email adapter.
+ * Types for the Agent Mail (`mail.example.com`) email adapter.
  *
- * The service is documented at https://api.lobe.id — an agent owns one inbox
- * (`k7x2p9mq4d@lobe.id`) and receives mail through a signed webhook. The
+ * The service is documented at https://api.mail.example.com — an agent owns one inbox
+ * (`k7x2p9mq4d@mail.example.com`) and receives mail through a signed webhook. The
  * webhook payload deliberately carries only a *summary*: the body must be
  * fetched back through `GET /v1/messages/:id`.
  */

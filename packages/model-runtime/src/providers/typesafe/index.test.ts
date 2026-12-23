@@ -1,20 +1,20 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeRuntimeAI } from '../../core/BaseAI';
-import { LobeTypeSafeAI } from './index';
+import type { NorthCXRuntimeAI } from '../../core/BaseAI';
+import { NorthCXTypeSafeAI } from './index';
 
 vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: vi.fn().mockResolvedValue([]),
 }));
 
-describe('LobeTypeSafeAI', () => {
+describe('NorthCXTypeSafeAI', () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
 
   it('calls the official System One endpoint with Jev 1.14', async () => {
-    const runtime = new LobeTypeSafeAI({ apiKey: 'test-key' });
+    const runtime = new NorthCXTypeSafeAI({ apiKey: 'test-key' });
     const post = vi.spyOn(runtime['runtime']['client'], 'post').mockResolvedValue({
       answers: { approve_refund: { noul: 0.97, type: 'noul' } },
       model: 'jev-1.14.0',
@@ -64,7 +64,7 @@ describe('LobeTypeSafeAI', () => {
   });
 
   it('does not expose unsupported OpenAI-compatible capabilities', () => {
-    const runtime: LobeRuntimeAI = new LobeTypeSafeAI({ apiKey: 'test-key' });
+    const runtime: NorthCXRuntimeAI = new NorthCXTypeSafeAI({ apiKey: 'test-key' });
 
     expect(runtime.chat).toBeUndefined();
     expect(runtime.embeddings).toBeUndefined();

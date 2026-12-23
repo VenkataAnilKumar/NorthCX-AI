@@ -71,7 +71,7 @@ const createBot = async () => {
   const chatBot = new Chat({
     adapters: client.createAdapter(),
     state: createMemoryState(),
-    userName: `lobehub-bot-${APPLICATION_ID}`,
+    userName: `northcx-bot-${APPLICATION_ID}`,
   } as any);
   const mentions: string[] = [];
   chatBot.onNewMention(async (_thread, message) => {

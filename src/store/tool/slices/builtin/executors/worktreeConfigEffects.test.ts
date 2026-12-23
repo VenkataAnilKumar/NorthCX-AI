@@ -13,7 +13,7 @@ const autoCreated: WorkingDirConfig = {
     activeWorktree: '/wt/quiet-hill',
     autoCreated: true,
     autoCreatedAt: '2026-11-17T00:00:00.000Z',
-    branch: 'lobehub/quiet-hill',
+    branch: 'northcx/quiet-hill',
     isWorktree: true,
   },
   path: '/repo',
@@ -21,7 +21,7 @@ const autoCreated: WorkingDirConfig = {
 
 describe('the auto-created worktree marker', () => {
   it('stays while the topic is still on that worktree', () => {
-    const next = applyBranchToConfig(autoCreated, '/repo', 'lobehub/renamed');
+    const next = applyBranchToConfig(autoCreated, '/repo', 'northcx/renamed');
     expect(next.git).toMatchObject({
       autoCreated: true,
       autoCreatedAt: autoCreated.git!.autoCreatedAt,

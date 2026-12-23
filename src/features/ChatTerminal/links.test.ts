@@ -23,10 +23,10 @@ beforeEach(() => {
 
 describe('openTerminalLink', () => {
   it('hands http(s) links to the system browser', () => {
-    openTerminalLink('https://lobehub.com/docs?a=1#x');
+    openTerminalLink('https://example.com/docs?a=1#x');
 
     expect(electronSystemService.openExternalLink).toHaveBeenCalledWith(
-      'https://lobehub.com/docs?a=1#x',
+      'https://example.com/docs?a=1#x',
     );
   });
 

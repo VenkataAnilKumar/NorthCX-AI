@@ -160,7 +160,7 @@ export interface RequiredEvidenceSpec {
  * check (related through `verify_check_results`), so this table stays flat.
  *
  * The payload lives in exactly one of three places: `content` for small inline
- * text, `documentId` for a LobeHub document, or `fileId` for a stored artifact.
+ * text, `documentId` for a NorthCX document, or `fileId` for a stored artifact.
  */
 export interface VerifyEvidence {
   capturedAt?: Date | null;
@@ -173,7 +173,7 @@ export interface VerifyEvidence {
   createdAt: Date;
   /** Human-readable caption, e.g. "首页首屏完整渲染". */
   description?: string | null;
-  /** LobeHub document evidence — FK to `documents`. */
+  /** NorthCX document evidence — FK to `documents`. */
   documentId?: string | null;
   /** Stored artifact — FK to `files`, which owns mime / size / hash / url. */
   fileId?: string | null;

@@ -1,7 +1,7 @@
 import { and, isNull, lt, sql } from 'drizzle-orm';
 
 import { signals } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 
 /** Rows kept per `(user, channel, source)` bucket when the caller does not say otherwise. */
 export const DEFAULT_SIGNAL_RETENTION_PER_SOURCE = 10_000;
@@ -40,7 +40,7 @@ export class SignalRetentionModel {
    *
    * Returns the number of rows deleted and the buckets it looked at.
    */
-  static pruneOverflow = async (db: LobeChatDatabase, options: PruneSignalOverflowOptions = {}) => {
+  static pruneOverflow = async (db: NorthCXDatabase, options: PruneSignalOverflowOptions = {}) => {
     const keep = Math.max(
       0,
       Math.floor(options.keepPerSource ?? DEFAULT_SIGNAL_RETENTION_PER_SOURCE),
@@ -92,7 +92,7 @@ export class SignalRetentionModel {
    * Returns the number of rows purged.
    */
   static purgeExpiredPayloads = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     options: PurgeSignalPayloadsOptions = {},
   ) => {
     const now = options.now ?? new Date();

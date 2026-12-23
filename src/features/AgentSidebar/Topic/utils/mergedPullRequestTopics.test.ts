@@ -18,10 +18,10 @@ const pr = (
   status: string | null,
   extra: Partial<TopicPullRequestItem> = {},
 ): TopicPullRequestItem => ({
-  identifier: `lobehub/lobehub#${number}`,
+  identifier: `northcx/northcx#${number}`,
   linkedAt: new Date('2026-11-20T00:00:00Z'),
   number,
-  repoFullName: 'lobehub/lobehub',
+  repoFullName: 'northcx/northcx',
   scm: null,
   source: 'created',
   status,
@@ -123,10 +123,10 @@ describe('getMergedPullRequestTopics', () => {
     const detail = {
       mergedAt: '2026-11-21T00:00:00Z',
       number: 7,
-      repo: { name: 'LobeHub', owner: 'LobeHub' },
+      repo: { name: 'NorthCX', owner: 'NorthCX' },
       state: 'merged',
       title: 'Device read',
-      url: 'https://github.com/lobehub/lobehub/pull/7',
+      url: 'https://github.com/northcx/northcx/pull/7',
     } as DeviceGitPullRequestDetail;
     const byTopic = { t: [pr(7, 'open')] };
 
@@ -135,7 +135,7 @@ describe('getMergedPullRequestTopics', () => {
       getMergedPullRequestTopics(
         [topic('t')],
         byTopic,
-        new Map([[pullRequestIdentityKey('LobeHub/LobeHub', 7), detail]]),
+        new Map([[pullRequestIdentityKey('NorthCX/NorthCX', 7), detail]]),
       ).map((t) => t.id),
     ).toEqual(['t']);
   });

@@ -16,13 +16,13 @@ interface RouterInstance {
   };
 }
 
-interface LobehubRouterRuntimeOptions {
+interface NorthCXRouterRuntimeOptions {
   id: string;
   routers: (options: any, runtimeContext: RouterRuntimeRequestContext) => Promise<RouterInstance[]>;
 }
 
-export const lobehubRouterRuntimeOptions: LobehubRouterRuntimeOptions = {
-  id: 'lobehub',
+export const northcxRouterRuntimeOptions: NorthCXRouterRuntimeOptions = {
+  id: 'northcx',
 
   routers: async (_options, { model: _model }) => {
     return [];

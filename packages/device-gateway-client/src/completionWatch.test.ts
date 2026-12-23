@@ -9,7 +9,7 @@ import {
 const request = {
   completion: { toolCallId: 'call-1' },
   operationId: 'op-1',
-  toolCall: { apiName: 'runCommand', arguments: '{}', identifier: 'lobe-local-system' },
+  toolCall: { apiName: 'runCommand', arguments: '{}', identifier: 'northcx-local-system' },
 };
 
 const done = { content: 'Exit code: 0', state: { exitCode: 0, running: false }, success: true };

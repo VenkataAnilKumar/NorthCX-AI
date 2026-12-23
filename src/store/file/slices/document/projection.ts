@@ -1,5 +1,5 @@
 import { defineReplica } from '@/libs/replica';
-import { type LobeDocument } from '@/types/document';
+import { type NorthCXDocument } from '@/types/document';
 
 /**
  * The value of one file-store document entry.
@@ -11,7 +11,7 @@ import { type LobeDocument } from '@/types/document';
  */
 export interface FileDocumentDetail {
   /** The document row, or `null` when the server has no such document. */
-  document: LobeDocument | null;
+  document: NorthCXDocument | null;
 }
 
 /**

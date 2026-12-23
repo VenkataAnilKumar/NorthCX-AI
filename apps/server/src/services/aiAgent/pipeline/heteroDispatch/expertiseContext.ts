@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { ExpertisePromptDomain, ExpertisePromptLesson } from '@northcx/prompts';
 import { promptExpertise } from '@northcx/prompts';
 import { RequestTrigger } from '@northcx/types';
@@ -95,7 +95,7 @@ export const renderExpertiseWithinBudget = (
 };
 
 export interface HeteroExpertiseContextDeps {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   userId: string;
   workspaceId?: string;
 }

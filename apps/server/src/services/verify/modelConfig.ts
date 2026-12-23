@@ -11,7 +11,7 @@ import { EXTERNAL_AGENT_TYPES, LOCAL_HETEROGENEOUS_AGENT_TYPES } from '@northcx/
 
 import { AgentModel } from '@/database/models/agent';
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { appEnv } from '@/envs/app';
 import { parseSystemAgent } from '@/server/globalConfig/parseSystemAgent';
 
@@ -78,7 +78,7 @@ const isUsableVerifyModelConfig = (
   Boolean(config?.model && config?.provider && !isHeterogeneousVerifyProvider(config.provider));
 
 /**
- * The fallback model used by Verify's LobeHub LLM calls when neither a pinned
+ * The fallback model used by Verify's NorthCX LLM calls when neither a pinned
  * verifier agent nor the user's or deployment's `verify` service model
  * provides a runnable config — the floor under the whole resolution chain.
  *
@@ -102,7 +102,7 @@ export const VERIFY_FALLBACK_MODEL_CONFIG: VerifyModelConfig = {
  * when neither set one, so callers fall through to their own floor.
  */
 export const resolveVerifyServiceModel = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
 ): Promise<VerifyModelConfig | undefined> => {
   const settings = await new UserModel(db, userId).getUserSettings();
@@ -118,7 +118,7 @@ export const resolveVerifyServiceModel = async (
 };
 
 /**
- * Pick the model used by Verify's LobeHub LLM calls. Heterogeneous parent runs
+ * Pick the model used by Verify's NorthCX LLM calls. Heterogeneous parent runs
  * expose CLI/runtime identifiers (e.g. `claude-code`) that are not valid model
  * runtime providers, so Verify must resolve its own runnable provider/model.
  *
@@ -134,7 +134,7 @@ export const resolveVerifyServiceModel = async (
  * reading it first meant the vision-capable floor was never reached.
  */
 export const resolveVerifyModelConfig = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   params: ResolveVerifyModelConfigParams,
   workspaceId?: string,

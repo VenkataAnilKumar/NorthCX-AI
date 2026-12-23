@@ -3,7 +3,7 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import {
   type ActivateToolsParams,
   ActivatorApiName,
-  LobeActivatorIdentifier,
+  NorthCXActivatorIdentifier,
 } from '@northcx/builtin-tool-activator';
 import { builtinToolIdentifiers } from '@northcx/builtin-tools/identifiers';
 import { safeParseJSON } from '@northcx/utils';
@@ -37,7 +37,7 @@ const styles = stylex.create({
   },
   description: {
     paddingBlock: '8px',
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
     fontSize: cssVar.fontSize,
     fontWeight: 600,
     color: cssVar.colorText,
@@ -45,7 +45,7 @@ const styles = stylex.create({
   reason: {
     marginBlockStart: '-4px',
     paddingBlockEnd: '8px',
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
     fontSize: cssVar.fontSizeSM,
     lineHeight: 1.45,
     color: cssVar.colorTextSecondary,
@@ -105,7 +105,7 @@ const FallbackIntervention = memo<FallbackInterventionProps>(
       useConnectorAccountNames(parsedArgs, { identifier, messageId: id }),
     )[0];
     const isActivateToolsIntervention =
-      identifier === LobeActivatorIdentifier && apiName === ActivatorApiName.activateTools;
+      identifier === NorthCXActivatorIdentifier && apiName === ActivatorApiName.activateTools;
     const requestedToolIdentifiers = useMemo(() => {
       if (!isActivateToolsIntervention) return [];
 

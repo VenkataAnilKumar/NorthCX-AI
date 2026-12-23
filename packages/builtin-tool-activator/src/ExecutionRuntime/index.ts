@@ -17,7 +17,7 @@ export interface ToolManifestInfo {
   systemRole?: string;
   /**
    * Tool type as the host classifies it (`mcp`, `standalone`, …). Mirrored
-   * from `LobeToolManifest.type`: `ToolNameResolver.generate` appends a
+   * from `NorthCXToolManifest.type`: `ToolNameResolver.generate` appends a
    * `____<type>` segment for any type other than `builtin`/`default`, so wire
    * names for hashed MCP/standalone identifiers can carry a third segment
    * (`MD5HASH_x____MD5HASH_y____mcp`) that only resolves when the host passed
@@ -122,7 +122,7 @@ const wireTypeSegment = (type: string | undefined): string => {
  * (`ToolNameResolver`) understands all three; activation previously accepted
  * only the bare identifier and answered "Not found" for the platform's own
  * naming, so the model retried the exact same call until it vented (e.g.
- * `lobe-web-browsing____search` with `lobe-web-browsing` enabled and
+ * `northcx-web-browsing____search` with `northcx-web-browsing` enabled and
  * discoverable).
  *
  * Resolve each requested name against the run's discovery manifests before
@@ -288,7 +288,7 @@ export class ActivatorExecutionRuntime {
         discoveryManifests = await this.service.listToolManifests(run);
       }
       // Deduplicate after resolution: two wire names of the same plugin
-      // (`lobe-web-browsing____search`, `…____crawlSinglePage`) both resolve
+      // (`northcx-web-browsing____search`, `…____crawlSinglePage`) both resolve
       // to the plugin identifier, and duplicate entries would surface as
       // duplicate manifests (and duplicate React keys) downstream.
       const resolvedIdentifiers = [

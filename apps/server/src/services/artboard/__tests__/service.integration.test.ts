@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { createHash } from 'node:crypto';
 
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { getTestDB } from '@northcx/database/test-utils';
 import type { ArtboardOp } from '@northcx/types';
 import { eq } from 'drizzle-orm';
@@ -35,7 +35,7 @@ const projectTopicId = 'tpc_artboard_project';
 const looseTopicId = 'tpc_artboard_loose';
 const context = { topicId: projectTopicId };
 
-const db: LobeChatDatabase = await getTestDB();
+const db: NorthCXDatabase = await getTestDB();
 
 const shotBytes = new Uint8Array([137, 80, 78, 71]);
 

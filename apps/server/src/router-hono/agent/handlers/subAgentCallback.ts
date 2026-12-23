@@ -8,7 +8,7 @@ import { AgentRuntimeCoordinator } from '@/server/modules/AgentRuntime';
 import { SubAgentBridgeUndeliverableError } from '@/server/services/agentRuntime/AgentRuntimeService/subAgentBridgeError';
 import { AiAgentService } from '@/server/services/aiAgent';
 
-const log = debug('lobe-server:agent:subagent-callback');
+const log = debug('northcx-server:agent:subagent-callback');
 
 /**
  * QStash redelivers every non-2xx, 4xx included. This status plus the header

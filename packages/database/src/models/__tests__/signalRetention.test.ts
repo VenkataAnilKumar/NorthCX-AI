@@ -4,11 +4,11 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { agentAccounts, agentMails, agents, signalDecisions, signals, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { SignalDecisionModel } from '../signalDecision';
 import { SignalRetentionModel } from '../signalRetention';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'signal-retention-user';
 const otherUserId = 'signal-retention-other-user';
@@ -115,7 +115,7 @@ describe('SignalRetentionModel.pruneOverflow', () => {
       .values({
         agentId,
         capabilities: { receive: true, send: true },
-        identifier: 'retention@lobe.id',
+        identifier: 'retention@mail.example.com',
         kind: 'mail',
         provider: 'agent-mail',
         status: 'active',

@@ -1,12 +1,12 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { getCodexAppServerUnsupportedArgs } from '@northcx/heterogeneous-agents/codexAppServerParams';
-import type { DeviceClient, LobeAgentAgencyConfig } from '@northcx/types';
+import type { DeviceClient, NorthCXAgentAgencyConfig } from '@northcx/types';
 import { CODEX_COLLABORATION_MODE_RUNTIME } from '@northcx/types';
 import debug from 'debug';
 
 import { UserModel } from '@/database/models/user';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 /** Device capability advertised by a CLI that can run `lh hetero exec --codex-app-server`. */
 export const CODEX_APP_SERVER_RUNTIME = 'codex-app-server-v1';
@@ -136,8 +136,8 @@ export type CodexDeviceDispatch =
     });
 
 export interface SelectCodexDeviceDispatchParams {
-  db: LobeChatDatabase;
-  heterogeneousProvider?: LobeAgentAgencyConfig['heterogeneousProvider'];
+  db: NorthCXDatabase;
+  heterogeneousProvider?: NorthCXAgentAgencyConfig['heterogeneousProvider'];
   heteroType: string;
   /** Reads system info from the dispatch device, restricted to the given clients. */
   readSystemInfo: (clientKinds: DeviceClient[]) => Promise<AgentRunSystemInfoRead>;

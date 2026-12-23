@@ -4,7 +4,7 @@ import { redisService } from '@/server/services/redis';
 
 import { AGENT_SIGNAL_DEFAULTS } from '../../../constants';
 
-const log = debug('lobe-server:agent-signal:nightly-topic-quota');
+const log = debug('northcx-server:agent-signal:nightly-topic-quota');
 
 /** Input for claiming nightly review topics against the per-user nightly quota. */
 export interface ClaimNightlyReviewTopicsInput {

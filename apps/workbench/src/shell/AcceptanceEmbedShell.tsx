@@ -49,7 +49,7 @@ const AcceptanceEmbedShell = ({
     };
 
     window.addEventListener('message', handleMessage);
-    window.parent.postMessage({ type: 'lobehub:acceptance:ready' }, trustedOrigin);
+    window.parent.postMessage({ type: 'northcx:acceptance:ready' }, trustedOrigin);
 
     return () => window.removeEventListener('message', handleMessage);
   }, [embed]);

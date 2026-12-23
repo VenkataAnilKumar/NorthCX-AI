@@ -5,7 +5,7 @@ import { pick } from 'es-toolkit/compat';
 import type { RuntimeImageGenParamsValue } from 'model-bank';
 import type { ClientOptions } from 'openai';
 
-import type { LobeRuntimeAI } from '../../core/BaseAI';
+import type { NorthCXRuntimeAI } from '../../core/BaseAI';
 import type { CheckCredentialsResult } from '../../types/credentials';
 import { AgentRuntimeErrorType } from '../../types/error';
 import type { CreateImagePayload, CreateImageResponse } from '../../types/image';
@@ -37,7 +37,7 @@ import {
 import { coerceFalInput } from './schema';
 
 // Create debug logger
-const log = debug('lobe-image:fal');
+const log = debug('northcx-image:fal');
 
 interface FalImageOutput {
   image?: { height?: number; url: string; width?: number };
@@ -127,7 +127,7 @@ const toFalRuntimeError = (error: unknown) => {
   return AgentRuntimeError.createError(AgentRuntimeErrorType.ProviderBizError, { error });
 };
 
-export class LobeFalAI implements LobeRuntimeAI {
+export class NorthCXFalAI implements NorthCXRuntimeAI {
   private readonly modelIdMappingOptions: ModelIdMappingOptions;
   /**
    * Video requests use a client scoped to this instance: the global `fal.config` is shared by
@@ -138,7 +138,7 @@ export class LobeFalAI implements LobeRuntimeAI {
   private readonly apiKey: string;
   private readonly music: FalMusicClient;
 
-  // OpenAI SDK v6 widened `apiKey` to `string | ApiKeySetter`; lobehub only uses the string form.
+  // OpenAI SDK v6 widened `apiKey` to `string | ApiKeySetter`; northcx only uses the string form.
   constructor({
     apiKey,
     modelIdMapping,

@@ -20,7 +20,7 @@ const createAccount = async () => {
     .values({
       agentId,
       capabilities: { receive: true, send: true },
-      identifier: 'signals-schema@lobe.id',
+      identifier: 'signals-schema@mail.example.com',
       kind: 'mail',
       provider: 'agent-mail',
       status: 'active',

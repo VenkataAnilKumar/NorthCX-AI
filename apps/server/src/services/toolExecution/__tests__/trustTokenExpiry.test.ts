@@ -1,5 +1,5 @@
 /**
- * Regression: a LobeHub Skill (github / notion / twitter …) started failing with
+ * Regression: a NorthCX Skill (github / notion / twitter …) started failing with
  * `"invalid_trust_token"` once the executor had been alive for > 5 minutes —
  * the inline step loop keeps one executor alive for a whole `/api/agent/run`
  * invocation (up to 450s), but the trusted-client token was minted only once.
@@ -19,13 +19,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { BuiltinToolsExecutor } from '../builtin';
 import type { ToolExecutionContext } from '../types';
 
-const SECRET = 'lobehub-market_tcs_repro-secret';
+const SECRET = 'northcx-market_tcs_repro-secret';
 const EXPIRY_MS = 5 * 60 * 1000;
 
 vi.mock('@/envs/app', () => ({
   appEnv: {
-    MARKET_TRUSTED_CLIENT_ID: 'lobehub-cloud',
-    MARKET_TRUSTED_CLIENT_SECRET: 'lobehub-market_tcs_repro-secret',
+    MARKET_TRUSTED_CLIENT_ID: 'northcx-cloud',
+    MARKET_TRUSTED_CLIENT_SECRET: 'northcx-market_tcs_repro-secret',
   },
 }));
 
@@ -101,13 +101,13 @@ const githubRunCommand = {
   arguments: '{"command":"gh auth status"}',
   id: 'call-1',
   identifier: 'github',
-  source: 'lobehubSkill',
+  source: 'northcxSkill',
   type: 'default',
 } as any;
 
 const context = { topicId: 'tpc_repro', userId: 'user_repro' } as ToolExecutionContext;
 
-describe('LobeHub Skill trust token lifetime vs executor lifetime', () => {
+describe('NorthCX Skill trust token lifetime vs executor lifetime', () => {
   beforeEach(() => {
     market.calls.length = 0;
     market.minted.length = 0;

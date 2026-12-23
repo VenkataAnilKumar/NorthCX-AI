@@ -4,13 +4,13 @@ import { displayTitle } from './WebpageFileItem';
 
 describe('displayTitle', () => {
   it('keeps a real page title unchanged', () => {
-    expect(displayTitle('Agent Skills Marketplace | LobeHub')).toBe(
-      'Agent Skills Marketplace | LobeHub',
+    expect(displayTitle('Agent Skills Marketplace | NorthCX')).toBe(
+      'Agent Skills Marketplace | NorthCX',
     );
   });
 
   it('falls back to the last path segment for URL-only titles', () => {
-    expect(displayTitle('https://raw.githubusercontent.com/lobehub/lobehub/main/SKILL.md')).toBe(
+    expect(displayTitle('https://raw.githubusercontent.com/northcx/northcx/main/SKILL.md')).toBe(
       'SKILL.md',
     );
   });

@@ -3,7 +3,7 @@ import { ModelProvider } from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { ModelScopeModelCard } from './index';
-import { LobeModelScopeAI, params } from './index';
+import { NorthCXModelScopeAI, params } from './index';
 
 const loadModelsMock = vi.hoisted(() => vi.fn().mockResolvedValue([]));
 
@@ -15,7 +15,7 @@ const provider = ModelProvider.ModelScope;
 const defaultBaseURL = 'https://api-inference.modelscope.cn/v1';
 
 // Custom feature tests
-describe('LobeModelScopeAI - custom features', () => {
+describe('NorthCXModelScopeAI - custom features', () => {
   describe('params export', () => {
     it('should export params object', () => {
       expect(params).toBeDefined();
@@ -203,14 +203,14 @@ describe('LobeModelScopeAI - custom features', () => {
 
   describe('runtime instantiation', () => {
     it('should create runtime instance with default config', () => {
-      const instance = new LobeModelScopeAI({ apiKey: 'test_api_key' });
+      const instance = new NorthCXModelScopeAI({ apiKey: 'test_api_key' });
       expect(instance).toBeDefined();
       expect(instance.baseURL).toBe(defaultBaseURL);
     });
 
     it('should create runtime instance with custom baseURL', () => {
       const customBaseURL = 'https://custom.modelscope.cn/v1';
-      const instance = new LobeModelScopeAI({
+      const instance = new NorthCXModelScopeAI({
         apiKey: 'test_api_key',
         baseURL: customBaseURL,
       });

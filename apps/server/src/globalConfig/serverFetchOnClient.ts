@@ -11,7 +11,7 @@ import { isDesktop } from '@/const/version';
  *   tab), so the settings switch must show them on rather than unset.
  * - A deployment with `OLLAMA_PROXY_URL` proxies Ollama through the server.
  * - magpie is a desktop app on the user's own machine, answering on
- *   `127.0.0.1:3425`, and a hosted LobeHub cannot reach that from its server, so
+ *   `127.0.0.1:3425`, and a hosted NorthCX cannot reach that from its server, so
  *   the browser sends the requests. A deployment that reaches a magpie
  *   elsewhere sets `MAGPIE_PROXY_URL` and the server sends them instead, which
  *   is what a magpie in Docker or on another host needs: it refuses a preflight

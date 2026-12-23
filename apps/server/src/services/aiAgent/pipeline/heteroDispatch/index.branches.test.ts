@@ -855,7 +855,7 @@ describe('dispatchHeteroAgent — local CLI agents', () => {
   it('spawns in a worktree the app created on the first send, without describing it', async () => {
     // Fixed before the first turn, so the CLI session starts — and stays — there.
     const workingDirectoryConfig = {
-      git: { activeWorktree: '/wt/quiet-hill', autoCreated: true, branch: 'lobehub/quiet-hill' },
+      git: { activeWorktree: '/wt/quiet-hill', autoCreated: true, branch: 'northcx/quiet-hill' },
       path: '/repo',
       repoType: 'github' as const,
       sessionPath: '/wt/quiet-hill',

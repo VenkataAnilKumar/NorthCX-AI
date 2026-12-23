@@ -631,7 +631,7 @@ export const executeDeviceRpc = async (
     }
 
     // Only the named fields are forwarded: the guard root is the device's own
-    // `~/.lobehub/worktrees`, never something a request can widen.
+    // `~/.northcx/worktrees`, never something a request can widen.
     case 'cleanupOwnedWorktree': {
       const { discard, ownerToken, sourcePath, worktreePath } = params as {
         discard?: boolean;

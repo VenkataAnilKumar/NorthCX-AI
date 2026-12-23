@@ -11,7 +11,7 @@ import { MetricModel } from '@/database/models/metric';
 import { ProjectModel } from '@/database/models/project';
 import { TaskModel } from '@/database/models/task';
 import { WidgetModel } from '@/database/models/widget';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { GoalSubscriptionService } from '@/server/services/goal/subscriptions';
@@ -86,7 +86,7 @@ const notFound = () => new TRPCError({ code: 'NOT_FOUND', message: 'Metric serie
  * legitimate owner could never claim.
  */
 const assertSubjectVisible = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   ctx: { userId: string; workspaceId?: string | null },
   subjectType: MetricSubjectType,
   subjectId: string,
@@ -140,7 +140,7 @@ const assertSubjectWritable = (subjectType: MetricSubjectType) => {
 };
 
 const requireVisibleSeries = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   ctx: { metricModel: MetricModel; userId: string; workspaceId?: string | null },
   id: string,
 ) => {

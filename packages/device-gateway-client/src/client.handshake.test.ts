@@ -145,13 +145,13 @@ describe('GatewayClient handshake', () => {
       autoReconnect: false,
       gatewayUrl: 'https://gateway.test.com',
       token: 'tok',
-      userAgent: 'LobeHub Desktop/1.2.3',
+      userAgent: 'NorthCX Desktop/1.2.3',
     });
     c.connect();
     const ws = (c as any).ws;
     expect(ws.options).toEqual({
       handshakeTimeout: 15_000,
-      headers: { 'User-Agent': 'LobeHub Desktop/1.2.3' },
+      headers: { 'User-Agent': 'NorthCX Desktop/1.2.3' },
     });
     c.disconnect();
   });
@@ -163,7 +163,7 @@ describe('GatewayClient handshake', () => {
       clientVersion: '0.0.520',
       gatewayUrl: 'https://gateway.test.com',
       token: 'tok',
-      userAgent: '@lobehub/cli/0.0.520',
+      userAgent: '@example/cli/0.0.520',
     });
     c.connect();
     const ws = (c as any).ws;
@@ -171,8 +171,8 @@ describe('GatewayClient handshake', () => {
     expect(ws.options).toEqual({
       handshakeTimeout: 15_000,
       headers: {
-        'User-Agent': '@lobehub/cli/0.0.520',
-        'x-lobe-client-version': '0.0.520',
+        'User-Agent': '@example/cli/0.0.520',
+        'x-northcx-client-version': '0.0.520',
       },
     });
 

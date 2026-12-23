@@ -4,11 +4,11 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { trashItems, users, widgetRuns, widgets, widgetVersions } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import type { CreateWidgetVersionInput } from '../widget';
 import { WidgetModel } from '../widget';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'widget-guards-user';
 const otherUserId = 'widget-guards-other';

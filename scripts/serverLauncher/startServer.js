@@ -174,17 +174,17 @@ const startGateway = async () => {
 const QSTASH_SCHEDULES = [
   {
     cron: '*/5 * * * *',
-    id: 'lobe-inbound-webhook-sweep',
+    id: 'northcx-inbound-webhook-sweep',
     path: '/api/workflows/inbound-webhook/sweep',
   },
   {
     cron: '*/10 * * * *',
-    id: 'lobe-task-schedule-dispatch',
+    id: 'northcx-task-schedule-dispatch',
     path: '/api/workflows/task/schedule-dispatch',
   },
   {
     cron: '*/5 * * * *',
-    id: 'lobe-goal-sweep',
+    id: 'northcx-goal-sweep',
     path: '/api/workflows/goal/sweep',
   },
 ];

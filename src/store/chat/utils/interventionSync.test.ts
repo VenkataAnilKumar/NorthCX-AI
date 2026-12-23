@@ -132,7 +132,7 @@ describe('cross-device intervention reconciliation', () => {
       plugin: {
         apiName: 'askUserQuestion',
         arguments: '{}',
-        identifier: 'lobe-agent',
+        identifier: 'northcx-agent',
         type: 'builtin' as const,
         intervention: { status: 'pending' as const },
       },

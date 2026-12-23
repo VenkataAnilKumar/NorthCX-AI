@@ -21,10 +21,10 @@ import {
   userSettings,
   workspaces,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { AgentInterventionRepository } from '../index';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const ownerId = 'agent-intervention-repo-owner';
 const workspaceId = 'agent-intervention-repo-workspace';

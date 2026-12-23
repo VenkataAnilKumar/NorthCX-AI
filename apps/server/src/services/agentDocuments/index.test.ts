@@ -11,7 +11,7 @@ import { AgentDocumentModel, buildDocumentFilename } from '@/database/models/age
 import { AgentSkillModel } from '@/database/models/agentSkill';
 import { FileModel } from '@/database/models/file';
 import { TopicDocumentModel } from '@/database/models/topicDocument';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { DocumentService } from '../document';
 import { FileService } from '../file';
@@ -109,7 +109,7 @@ const oldAgentDocument = () => ({
 });
 
 describe('AgentDocumentsService', () => {
-  const db = {} as LobeChatDatabase;
+  const db = {} as NorthCXDatabase;
   const userId = 'user-1';
 
   const mockModel = {
@@ -441,7 +441,7 @@ describe('AgentDocumentsService', () => {
         expect.objectContaining({
           metadata: {
             agentSignal: {
-              hintedByTool: 'lobe-agent-documents.createDocument',
+              hintedByTool: 'northcx-agent-documents.createDocument',
               hintIsSkill: true,
             },
           },

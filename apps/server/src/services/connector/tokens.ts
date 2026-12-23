@@ -17,7 +17,7 @@ import {
   toClientInformation,
 } from './oauth';
 
-const log = debug('lobe-server:connector:tokens');
+const log = debug('northcx-server:connector:tokens');
 
 /** Refresh slightly before actual expiry to avoid races on the boundary. */
 const EXPIRY_SKEW_MS = 60_000;

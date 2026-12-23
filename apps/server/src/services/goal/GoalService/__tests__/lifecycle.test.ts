@@ -13,7 +13,7 @@ import { TaskArchiveModel } from '@/database/models/taskArchive';
 import { TaskTopicModel } from '@/database/models/taskTopic';
 import { GoalArchiveRepository } from '@/database/repositories/goalArchive';
 import { agents, goalEvents, goals, tasks, topics, users, workspaces } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AiAgentService } from '@/server/services/aiAgent';
 
 import { TaskService } from '../../../task';
@@ -21,7 +21,7 @@ import { TaskRunnerService } from '../../../taskRunner';
 import { registerGoalServiceTestCleanup } from '../../testUtils';
 import { GoalService } from '../index';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'goal-service-test-user';
 
 registerGoalServiceTestCleanup(serverDB, userId);

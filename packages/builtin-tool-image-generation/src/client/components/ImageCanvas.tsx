@@ -269,7 +269,7 @@ export const ImageCanvas = memo<ImageCanvasProps>(
 
     const badgeText =
       badge && elapsed !== undefined
-        ? t('builtins.lobe-image-generation.render.status.elapsed', {
+        ? t('builtins.northcx-image-generation.render.status.elapsed', {
             seconds: elapsed,
             status: badge,
           })

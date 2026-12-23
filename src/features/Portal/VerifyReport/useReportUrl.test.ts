@@ -8,9 +8,9 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@/business/client/hooks/useActiveWorkspaceSlug', () => ({
-  useActiveWorkspaceSlug: () => 'lobe-team',
+  useActiveWorkspaceSlug: () => 'northcx-team',
 }));
-vi.mock('@/hooks/useAppOrigin', () => ({ useAppOrigin: () => 'https://app.lobehub.com' }));
+vi.mock('@/hooks/useAppOrigin', () => ({ useAppOrigin: () => 'https://app.example.com' }));
 vi.mock('@/store/chat', () => ({
   useChatStore: (selector: (state: unknown) => unknown) => selector({}),
 }));
@@ -33,8 +33,8 @@ describe('useVerifyReportUrl', () => {
     const { result } = renderHook(() => useVerifyReportUrl());
 
     expect(result.current).toEqual({
-      externalUrl: 'https://app.lobehub.com/acceptance/acc_1?r=2',
-      reportUrl: 'https://app.lobehub.com/acceptance/acc_1?r=2',
+      externalUrl: 'https://app.example.com/acceptance/acc_1?r=2',
+      reportUrl: 'https://app.example.com/acceptance/acc_1?r=2',
       runId: 'run_1',
       standalone: false,
     });

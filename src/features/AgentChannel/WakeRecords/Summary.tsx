@@ -18,7 +18,7 @@ const styles = stylex.create({
     flex: '1',
     minWidth: 104,
     paddingBlock: 10,
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
   },
 });
 

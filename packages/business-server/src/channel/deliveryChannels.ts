@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 
 export interface DeliveryChannelScope {
   userId: string;
@@ -16,7 +16,7 @@ export interface DeliveryChannelSummary {
  * private. The default knows no conversations.
  */
 export const visibleDeliveryChannels = async (
-  _db: LobeChatDatabase,
+  _db: NorthCXDatabase,
   _scope: DeliveryChannelScope,
   _channelIds: string[],
 ): Promise<Map<string, DeliveryChannelSummary>> => new Map();

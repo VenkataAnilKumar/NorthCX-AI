@@ -2,7 +2,7 @@ import type { DocumentAccessScope } from '@northcx/types';
 import { ordinaryDocumentAccessScope } from '@northcx/types';
 
 import { AgentDocumentRepository } from '../../../repositories/agentDocument';
-import type { LobeChatDatabase, Transaction } from '../../../type';
+import type { NorthCXDatabase, Transaction } from '../../../type';
 import type {
   AgentDocument,
   AgentDocumentContextQueryOptions,
@@ -42,7 +42,7 @@ export class AgentDocumentModel {
   private readonly repository: AgentDocumentRepository;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     documentAccessScope: DocumentAccessScope = ordinaryDocumentAccessScope,
@@ -540,7 +540,7 @@ export class AgentDocumentModel {
    * Use when:
    * - The recycle-bin sweep purges agent documents past the trash retention window.
    */
-  static listExpiredTrash(db: LobeChatDatabase, options: { deletedBefore: Date; limit: number }) {
+  static listExpiredTrash(db: NorthCXDatabase, options: { deletedBefore: Date; limit: number }) {
     return queries.listExpiredTrash(db, options);
   }
 

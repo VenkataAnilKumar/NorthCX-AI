@@ -106,7 +106,7 @@ vi.mock('@/business/server/aiProvider', () => ({
   getModelRedirects: async () => ({}),
 }));
 vi.mock('@/server/globalConfig', () => ({
-  getServerGlobalConfig: async () => ({ aiProvider: { lobehub: { enabled: true } } }),
+  getServerGlobalConfig: async () => ({ aiProvider: { northcx: { enabled: true } } }),
 }));
 vi.mock('@/business/client/model-bank/loadModels', () => ({ loadModels }));
 
@@ -137,7 +137,7 @@ describe('createServerContextFactProviders', () => {
       const providers = createServerContextFactProviders(
         source({
           operationCredentials: frozen,
-          toolSourceMap: { 'lobe-creds': 'mcp' },
+          toolSourceMap: { 'northcx-creds': 'mcp' },
         }),
       );
       await expect(providers.listCredentials!({ workspaceId: 'ws-1' })).resolves.toBeUndefined();
@@ -265,20 +265,20 @@ describe('createServerContextFactProviders', () => {
     it('shares one user settings read between credentials and uninstalled builtins', async () => {
       getUserSettings.mockResolvedValue({
         market: { accessToken: 't' },
-        tool: { uninstalledBuiltinToolsByWorkspace: { 'ws-1': ['lobe-gone'] } },
+        tool: { uninstalledBuiltinToolsByWorkspace: { 'ws-1': ['northcx-gone'] } },
       });
       credsList.mockResolvedValue({ data: [] });
       const providers = createServerContextFactProviders(source());
 
       await providers.listCredentials!({ workspaceId: 'ws-1' });
-      await expect(providers.listUninstalledBuiltinIds!()).resolves.toEqual(['lobe-gone']);
+      await expect(providers.listUninstalledBuiltinIds!()).resolves.toEqual(['northcx-gone']);
       expect(getUserSettings).toHaveBeenCalledTimes(1);
     });
 
     it('reads user settings again for a second request', async () => {
       getUserSettings.mockResolvedValue({
         market: { accessToken: 't' },
-        tool: { uninstalledBuiltinTools: ['lobe-personal-gone'] },
+        tool: { uninstalledBuiltinTools: ['northcx-personal-gone'] },
       });
       credsList.mockResolvedValue({ data: [] });
 
@@ -313,14 +313,14 @@ describe('createServerContextFactProviders', () => {
     expect(getInfoForAIGeneration).toHaveBeenLastCalledWith(expect.anything(), 'owner-1');
   });
 
-  it('unions connected Composio services with the run’s LobeHub skill providers', async () => {
+  it('unions connected Composio services with the run’s NorthCX skill providers', async () => {
     loadConnectedComposioIds.mockResolvedValue(new Set(['gmail']));
     const providers = createServerContextFactProviders(
       source({
         operationToolSet: {
           sourceMap: {
             'gmail': 'composio',
-            'lobehub-skill-x': 'lobehubSkill',
+            'northcx-skill-x': 'northcxSkill',
             'weather': 'builtin',
           },
         },
@@ -328,7 +328,7 @@ describe('createServerContextFactProviders', () => {
     );
 
     const ids = new Set(await providers.listConnectedConnectorIds!('agt_1'));
-    expect(ids).toEqual(new Set(['gmail', 'lobehub-skill-x']));
+    expect(ids).toEqual(new Set(['gmail', 'northcx-skill-x']));
   });
 
   it('offers every installed custom MCP connector, pinned or not, and nothing else', async () => {
@@ -379,26 +379,26 @@ describe('createServerContextFactProviders', () => {
   it('reads the uninstalled builtin list from the scope the run belongs to', async () => {
     getUserSettings.mockResolvedValue({
       tool: {
-        uninstalledBuiltinTools: ['lobe-personal-gone'],
-        uninstalledBuiltinToolsByWorkspace: { 'ws-1': ['lobe-ws-gone'] },
+        uninstalledBuiltinTools: ['northcx-personal-gone'],
+        uninstalledBuiltinToolsByWorkspace: { 'ws-1': ['northcx-ws-gone'] },
       },
     });
 
     await expect(
       createServerContextFactProviders(source({ origin: { workspaceId: 'ws-1' } }))
         .listUninstalledBuiltinIds!(),
-    ).resolves.toEqual(['lobe-ws-gone']);
+    ).resolves.toEqual(['northcx-ws-gone']);
     await expect(
       createServerContextFactProviders({
         ctx: { serverDB: {}, userId: 'owner-1' } as never,
         state: {} as never,
       }).listUninstalledBuiltinIds!(),
-    ).resolves.toEqual(['lobe-personal-gone']);
+    ).resolves.toEqual(['northcx-personal-gone']);
   });
 
   it('falls back to the default uninstalled seed when the scope was never configured', async () => {
     getUserSettings.mockResolvedValue({
-      tool: { uninstalledBuiltinTools: ['lobe-personal-gone'] },
+      tool: { uninstalledBuiltinTools: ['northcx-personal-gone'] },
     });
 
     // A workspace without its own slot gets the seed, never the personal list.
@@ -689,18 +689,18 @@ describe('createServerContextFactProviders', () => {
 
     // Regression: the list was built from saved `ai_models` rows alone, so it
     // listed models of disabled providers (an `aihubmix` with no key) and left out
-    // LobeHub's default models, which nobody had saved a row for.
+    // NorthCX's default models, which nobody had saved a row for.
     it('lists the enabled chat models of enabled providers in the run workspace', async () => {
       getAiProviderRuntimeState.mockResolvedValue(
         runtimeState(
           [
-            { id: 'lobehub', name: 'LobeHub' },
+            { id: 'northcx', name: 'NorthCX' },
             { id: 'deepseek', name: 'DeepSeek' },
             { id: 'openai', name: 'OpenAI' },
           ],
           [
-            model({ id: 'deepseek-flash', providerId: 'lobehub' }),
-            model({ id: 'lobe-image', providerId: 'lobehub', type: 'image' }),
+            model({ id: 'deepseek-flash', providerId: 'northcx' }),
+            model({ id: 'northcx-image', providerId: 'northcx', type: 'image' }),
             model({ id: 'deepseek-chat', providerId: 'deepseek' }),
             model({ id: 'gpt-image', providerId: 'openai', type: 'image' }),
           ],
@@ -712,25 +712,25 @@ describe('createServerContextFactProviders', () => {
       expect(aiInfraArgs).toHaveBeenLastCalledWith(
         expect.anything(),
         'owner-1',
-        { lobehub: { enabled: true } },
+        { northcx: { enabled: true } },
         'ws-1',
       );
       expect(result!.map((p) => [p.id, p.models.map((m) => m.id)])).toEqual([
-        ['lobehub', ['deepseek-flash']],
+        ['northcx', ['deepseek-flash']],
         ['deepseek', ['deepseek-chat']],
       ]);
     });
 
     it('hides builtin models the user may not use', async () => {
       getHiddenBuiltinModelsForUser.mockResolvedValue([
-        { id: 'deepseek-pro', providerId: 'lobehub' },
+        { id: 'deepseek-pro', providerId: 'northcx' },
       ]);
       getAiProviderRuntimeState.mockResolvedValue(
         runtimeState(
-          [{ id: 'lobehub', name: 'LobeHub' }],
+          [{ id: 'northcx', name: 'NorthCX' }],
           [
-            model({ id: 'deepseek-flash', providerId: 'lobehub' }),
-            model({ id: 'deepseek-pro', providerId: 'lobehub' }),
+            model({ id: 'deepseek-flash', providerId: 'northcx' }),
+            model({ id: 'deepseek-pro', providerId: 'northcx' }),
           ],
         ),
       );
@@ -750,7 +750,7 @@ describe('createServerContextFactProviders', () => {
     it('scopes the lookup to the run workspace, not the raw context', async () => {
       mockResolveSandboxSessionConfig.mockResolvedValueOnce({
         claim: { key: 'ws-org-ws-from-origin', quotaBytes: 1024 },
-        cwd: 'lobehub-dev',
+        cwd: 'northcx-dev',
         mode: 'persistent',
       } as never);
 
@@ -760,7 +760,7 @@ describe('createServerContextFactProviders', () => {
       });
 
       await expect(providers.resolveSandboxPersistence!()).resolves.toEqual({
-        cwd: 'lobehub-dev',
+        cwd: 'northcx-dev',
         mode: 'persistent',
         workingDir: undefined,
       });

@@ -116,7 +116,7 @@ export interface ConnectGatewayParams {
    */
   executor?: boolean;
   /**
-   * Gateway WebSocket URL (e.g. https://agent-gateway.lobehub.com)
+   * Gateway WebSocket URL (e.g. https://agent-gateway.example.com)
    */
   gatewayUrl: string;
   /**

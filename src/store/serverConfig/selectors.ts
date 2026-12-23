@@ -28,7 +28,7 @@ export const serverConfigSelectors = {
     s.featureFlags.enableManagedCloudDevice === true,
   enableGatewayMode: (s: ServerConfigStore) => s.serverConfig.enableGatewayMode || false,
   enableTopicPreview: (s: ServerConfigStore) => s.featureFlags.enableTopicPreview === true,
-  enableLobehubSkill: (s: ServerConfigStore) => s.serverConfig.enableLobehubSkill || false,
+  enableNorthCXSkill: (s: ServerConfigStore) => s.serverConfig.enableNorthCXSkill || false,
   enableMagicLink: (s: ServerConfigStore) => s.serverConfig.enableMagicLink || false,
   /** Runtime flag `mcp_apps`: MCP Apps views in the conversation. */
   enableMcpApps: (s: ServerConfigStore) => s.featureFlags.enableMcpApps === true,

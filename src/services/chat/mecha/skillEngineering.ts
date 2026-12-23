@@ -1,4 +1,4 @@
-import { LobeHubIdentifier } from '@northcx/builtin-skills/manifests';
+import { NorthCXIdentifier } from '@northcx/builtin-skills/manifests';
 import { getUserDisabledToolIds } from '@northcx/builtin-tools';
 import { isDesktop } from '@northcx/const';
 import type { OperationSkillSet } from '@northcx/context-engine';
@@ -115,7 +115,7 @@ export const resolveClientRunHasSkills = async ({
       ...legacyDisabledBuiltinSkillsForRun(getToolStoreState(), rawPlugins),
     ],
     chatConfig?.skillActivateMode,
-    mentionsTopic(messages) ? [LobeHubIdentifier] : undefined,
+    mentionsTopic(messages) ? [NorthCXIdentifier] : undefined,
     getAutoPluginIds(rawPlugins),
     installedImplicitBuiltinSkillIds(getToolStoreState(), agentItem?.createdAt, chatConfig),
   );

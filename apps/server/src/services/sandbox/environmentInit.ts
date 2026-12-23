@@ -8,10 +8,10 @@ export const SANDBOX_ENVIRONMENT_INIT_TIMEOUT_MS = 600_000;
  * Where a sandbox records the folders it initialized: under its home, never in
  * the folder — the folder holds only what the repository and setup put there.
  */
-export const SANDBOX_ENVIRONMENT_STATE_DIR = '.lobe/environments';
+export const SANDBOX_ENVIRONMENT_STATE_DIR = '.northcx/environments';
 
 /** Printed first by a run that did something, so a no-op is told apart without parsing. */
-export const SANDBOX_ENVIRONMENT_RAN_LINE = '__lobe_environment_ran';
+export const SANDBOX_ENVIRONMENT_RAN_LINE = '__northcx_environment_ran';
 
 /**
  * What a working directory is initialized from: an environment's repository
@@ -153,7 +153,7 @@ export const buildSandboxEnvironmentInitCommand = (init: SandboxInitialization):
     // Cloned beside the directory and copied in, so a second repository can
     // land in a sub-path of a directory the first one already filled; the
     // checkout's own `.git` comes along.
-    const staging = `"$__lobe_tmp/${index}"`;
+    const staging = `"$__northcx_tmp/${index}"`;
 
     return [
       `git clone --depth 1${branch} ${url} ${staging}`,
@@ -192,7 +192,9 @@ export const buildSandboxEnvironmentInitCommand = (init: SandboxInitialization):
   // ends: a second copy of every repository would otherwise stay in the
   // sandbox, one more for each failed attempt.
   const staging =
-    clones.length > 0 ? [`__lobe_tmp="$(mktemp -d)"`, `trap 'rm -rf "$__lobe_tmp"' EXIT`] : [];
+    clones.length > 0
+      ? [`__northcx_tmp="$(mktemp -d)"`, `trap 'rm -rf "$__northcx_tmp"' EXIT`]
+      : [];
 
   const steps = [
     ...exports,
@@ -217,20 +219,20 @@ export const buildSandboxEnvironmentInitCommand = (init: SandboxInitialization):
   // record still holds, so a broken clone is not retried on every call, and a
   // setup with nothing to clone keeps relying on its record alone.
   const staleWhenEmpty =
-    clones.length > 0 ? ` || [ "$(cat "$__lobe_state" 2>/dev/null)" = done ]` : '';
+    clones.length > 0 ? ` || [ "$(cat "$__northcx_state" 2>/dev/null)" = done ]` : '';
 
   return [
-    `__lobe_state=${record}/${key}`,
-    `if [ -z "$(ls -A . 2>/dev/null)" ] && { [ ! -e "$__lobe_state" ]${staleWhenEmpty}; }; then`,
+    `__northcx_state=${record}/${key}`,
+    `if [ -z "$(ls -A . 2>/dev/null)" ] && { [ ! -e "$__northcx_state" ]${staleWhenEmpty}; }; then`,
     `  echo ${SANDBOX_ENVIRONMENT_RAN_LINE}`,
     `  mkdir -p ${record}`,
     `  if ${body}; then`,
-    `    echo done > "$__lobe_state"`,
+    `    echo done > "$__northcx_state"`,
     `    echo "Initialized from the environment "${label}"."`,
     `  else`,
-    `    __lobe_status=$?`,
-    `    echo failed > "$__lobe_state"`,
-    `    echo "Initializing from the environment "${label}" failed (exit $__lobe_status)."`,
+    `    __northcx_status=$?`,
+    `    echo failed > "$__northcx_state"`,
+    `    echo "Initializing from the environment "${label}" failed (exit $__northcx_status)."`,
     `  fi`,
     `fi`,
   ].join('\n');

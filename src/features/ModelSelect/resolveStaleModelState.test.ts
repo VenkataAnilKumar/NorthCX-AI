@@ -1,4 +1,4 @@
-import { type LobeDefaultAiModelListItem } from 'model-bank';
+import { type NorthCXDefaultAiModelListItem } from 'model-bank';
 import { describe, expect, it } from 'vitest';
 
 import { type EnabledProviderWithModels } from '@/types/aiProvider';
@@ -8,8 +8,8 @@ import { resolveEnableTargetProviderId, resolveStaleModelState } from './resolve
 const enabledList = [
   {
     children: [{ abilities: {}, displayName: 'Claude Opus 4.6', id: 'claude-opus-4-6' }],
-    id: 'lobehub',
-    name: 'LobeHub',
+    id: 'northcx',
+    name: 'NorthCX',
     source: 'builtin',
   },
 ] as unknown as EnabledProviderWithModels[];
@@ -20,17 +20,17 @@ const builtinAiModelList = [
     displayName: 'GPT-5.4 nano',
     enabled: false,
     id: 'gpt-5.4-nano',
-    providerId: 'lobehub',
+    providerId: 'northcx',
     type: 'chat',
   },
-] as unknown as LobeDefaultAiModelListItem[];
+] as unknown as NorthCXDefaultAiModelListItem[];
 
 const context = { builtinAiModelList, enabledList, modelType: 'chat' as const };
 
 describe('resolveStaleModelState', () => {
   it('returns undefined for a value present in the enabled list', () => {
     expect(
-      resolveStaleModelState({ model: 'claude-opus-4-6', provider: 'lobehub' }, context),
+      resolveStaleModelState({ model: 'claude-opus-4-6', provider: 'northcx' }, context),
     ).toBeUndefined();
   });
 
@@ -39,7 +39,7 @@ describe('resolveStaleModelState', () => {
   });
 
   it('resolves a disabled builtin model as notEnabled with its metadata', () => {
-    const state = resolveStaleModelState({ model: 'gpt-5.4-nano', provider: 'lobehub' }, context);
+    const state = resolveStaleModelState({ model: 'gpt-5.4-nano', provider: 'northcx' }, context);
 
     expect(state?.status).toBe('notEnabled');
     expect(state?.meta?.displayName).toBe('GPT-5.4 nano');
@@ -54,7 +54,7 @@ describe('resolveStaleModelState', () => {
 
   it('resolves an enabled model a business policy hides as restricted, with its name', () => {
     const state = resolveStaleModelState(
-      { model: 'claude-opus-4-6', provider: 'lobehub' },
+      { model: 'claude-opus-4-6', provider: 'northcx' },
       { ...context, isModelHidden: (model) => model === 'claude-opus-4-6' },
     );
 
@@ -65,7 +65,7 @@ describe('resolveStaleModelState', () => {
   it('keeps an enabled model the policy does not hide valid', () => {
     expect(
       resolveStaleModelState(
-        { model: 'claude-opus-4-6', provider: 'lobehub' },
+        { model: 'claude-opus-4-6', provider: 'northcx' },
         { ...context, isModelHidden: () => false },
       ),
     ).toBeUndefined();
@@ -89,7 +89,7 @@ describe('resolveStaleModelState', () => {
 
   it('ignores builtin models of a different type', () => {
     const state = resolveStaleModelState(
-      { model: 'gpt-5.4-nano', provider: 'lobehub' },
+      { model: 'gpt-5.4-nano', provider: 'northcx' },
       { ...context, modelType: 'embedding' },
     );
 
@@ -100,30 +100,30 @@ describe('resolveStaleModelState', () => {
     it('prefers the persisted provider when it has enabled models of this type', () => {
       expect(
         resolveEnableTargetProviderId(
-          { model: 'gpt-5.4-nano', provider: 'lobehub' },
+          { model: 'gpt-5.4-nano', provider: 'northcx' },
           { enabledList, metaProviderId: 'openai' },
         ),
-      ).toBe('lobehub');
+      ).toBe('northcx');
     });
 
     it('prefers the persisted provider when it is enabled without models of this type', () => {
       expect(
         resolveEnableTargetProviderId(
-          { model: 'gpt-5.4-nano', provider: 'lobehub' },
+          { model: 'gpt-5.4-nano', provider: 'northcx' },
           {
-            enabledAiProviders: [{ id: 'lobehub' }],
+            enabledAiProviders: [{ id: 'northcx' }],
             enabledList: [],
             metaProviderId: 'openai',
           },
         ),
-      ).toBe('lobehub');
+      ).toBe('northcx');
     });
 
     it('falls back to the builtin provider when the persisted provider is unknown', () => {
       expect(
         resolveEnableTargetProviderId(
           { model: 'gpt-5.4-nano', provider: 'legacy-provider' },
-          { enabledAiProviders: [{ id: 'lobehub' }], enabledList, metaProviderId: 'openai' },
+          { enabledAiProviders: [{ id: 'northcx' }], enabledList, metaProviderId: 'openai' },
         ),
       ).toBe('openai');
     });
@@ -139,21 +139,21 @@ describe('resolveStaleModelState', () => {
   });
 
   describe('redirected', () => {
-    const modelRedirects = { 'lobehub/gemini-3.1-flash-lite-preview': 'gemini-3.1-flash-lite' };
+    const modelRedirects = { 'northcx/gemini-3.1-flash-lite-preview': 'gemini-3.1-flash-lite' };
     const withSuccessorMeta = [
       ...builtinAiModelList,
       {
         abilities: {},
         displayName: 'Gemini 3.1 Flash Lite',
         id: 'gemini-3.1-flash-lite',
-        providerId: 'lobehub',
+        providerId: 'northcx',
         type: 'chat',
       },
-    ] as unknown as LobeDefaultAiModelListItem[];
+    ] as unknown as NorthCXDefaultAiModelListItem[];
 
     it('resolves a redirect-mapped id as redirected with successor metadata', () => {
       const state = resolveStaleModelState(
-        { model: 'gemini-3.1-flash-lite-preview', provider: 'lobehub' },
+        { model: 'gemini-3.1-flash-lite-preview', provider: 'northcx' },
         { ...context, builtinAiModelList: withSuccessorMeta, modelRedirects },
       );
 
@@ -164,7 +164,7 @@ describe('resolveStaleModelState', () => {
 
     it('keeps successorId even when the successor has no builtin metadata', () => {
       const state = resolveStaleModelState(
-        { model: 'gemini-3.1-flash-lite-preview', provider: 'lobehub' },
+        { model: 'gemini-3.1-flash-lite-preview', provider: 'northcx' },
         { ...context, modelRedirects },
       );
 
@@ -175,8 +175,8 @@ describe('resolveStaleModelState', () => {
 
     it('prefers the notEnabled state when the id still exists in the builtin bank', () => {
       const state = resolveStaleModelState(
-        { model: 'gpt-5.4-nano', provider: 'lobehub' },
-        { ...context, modelRedirects: { 'lobehub/gpt-5.4-nano': 'gpt-5.5-nano' } },
+        { model: 'gpt-5.4-nano', provider: 'northcx' },
+        { ...context, modelRedirects: { 'northcx/gpt-5.4-nano': 'gpt-5.5-nano' } },
       );
 
       expect(state?.status).toBe('notEnabled');

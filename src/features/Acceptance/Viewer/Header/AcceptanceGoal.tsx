@@ -14,7 +14,7 @@ import { acceptanceCodingScope } from '../History/codingScope';
 import { goalCardMarker } from '../markers.stylex';
 import { useAcceptanceBundle } from '../useAcceptanceBundle';
 
-const GOAL_COLLAPSED_STORAGE_KEY = 'lobehub-acceptance-goal-collapsed';
+const GOAL_COLLAPSED_STORAGE_KEY = 'northcx-acceptance-goal-collapsed';
 
 const styles = stylex.create({
   goalToggle: {

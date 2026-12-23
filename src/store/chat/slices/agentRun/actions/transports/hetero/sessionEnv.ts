@@ -1,7 +1,7 @@
 /**
  * Provenance env for a heterogeneous agent's child process.
  *
- * An external CLI agent (Claude Code / Codex) runs blind to the LobeHub session
+ * An external CLI agent (Claude Code / Codex) runs blind to the NorthCX session
  * it was launched from: it has no way to name the topic it lives in, so anything
  * it publishes — a verification report, an artifact, a trace — lands detached
  * from the conversation that asked for it. Echoing the ids into the child env
@@ -14,7 +14,7 @@
  * the topic lives in; without it the CLI falls back to personal scope and a
  * workspace goal, task or topic reads as "not found".
  */
-export interface LobeHubSessionEnvIds {
+export interface NorthCXSessionEnvIds {
   agentId?: string | null;
   operationId?: string | null;
   topicId?: string | null;
@@ -22,18 +22,18 @@ export interface LobeHubSessionEnvIds {
 }
 
 /** Only the ids that actually resolved — never an env var set to "undefined". */
-export const buildLobeHubSessionEnv = ({
+export const buildNorthCXSessionEnv = ({
   agentId,
   operationId,
   topicId,
   workspaceId,
-}: LobeHubSessionEnvIds): Record<string, string> => {
+}: NorthCXSessionEnvIds): Record<string, string> => {
   const env: Record<string, string> = {};
 
-  if (agentId) env.LOBEHUB_AGENT_ID = agentId;
-  if (operationId) env.LOBEHUB_OPERATION_ID = operationId;
-  if (topicId) env.LOBEHUB_TOPIC_ID = topicId;
-  if (workspaceId) env.LOBEHUB_WORKSPACE_ID = workspaceId;
+  if (agentId) env.NORTHCX_AGENT_ID = agentId;
+  if (operationId) env.NORTHCX_OPERATION_ID = operationId;
+  if (topicId) env.NORTHCX_TOPIC_ID = topicId;
+  if (workspaceId) env.NORTHCX_WORKSPACE_ID = workspaceId;
 
   return env;
 };

@@ -4,7 +4,7 @@ import { getMessengerLinqConfig } from '@/config/messenger';
 
 import type { InstallationCredentials, MessengerInstallationStore } from './types';
 
-const log = debug('lobe-server:messenger:install-store:linq');
+const log = debug('northcx-server:messenger:install-store:linq');
 
 /**
  * The Linq pool is one deployment-level install: the same API key serves every

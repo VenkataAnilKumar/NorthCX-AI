@@ -49,12 +49,12 @@ describe('createUploadKeyMatcher', () => {
 describe('legacyKeySuffixes', () => {
   it('collects every trailing path of a full URL', () => {
     const suffixes = legacyKeySuffixes([
-      'https://s3.example.com/lobe/files/494311/a.png?X-Amz-Signature=1',
+      'https://s3.example.com/northcx/files/494311/a.png?X-Amz-Signature=1',
       'not a url',
     ]);
 
     expect(suffixes).toEqual(
-      new Set(['lobe/files/494311/a.png', 'files/494311/a.png', '494311/a.png', 'a.png']),
+      new Set(['northcx/files/494311/a.png', 'files/494311/a.png', '494311/a.png', 'a.png']),
     );
   });
 });

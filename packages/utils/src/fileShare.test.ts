@@ -4,8 +4,8 @@ import { fileSharePath, fileShareUrl } from './fileShare';
 
 describe('fileShareUrl', () => {
   it('builds the share page address on the given origin', () => {
-    expect(fileShareUrl('https://lobehub.com/', 'Ab3_x')).toBe(
-      'https://lobehub.com/share/file/Ab3_x',
+    expect(fileShareUrl('https://example.com/', 'Ab3_x')).toBe(
+      'https://example.com/share/file/Ab3_x',
     );
   });
 

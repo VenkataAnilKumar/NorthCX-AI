@@ -8,7 +8,7 @@ const mocks = vi.hoisted(() => ({
   getAiProviderModelList: vi.fn(),
   getAiProviderRuntimeState: vi.fn(),
   insertValues: [] as unknown[],
-  isLobeHubModelAvailable: vi.fn(),
+  isNorthCXModelAvailable: vi.fn(),
   loadModels: vi.fn(),
   resolveBusinessImageModel: vi.fn(),
   resolveBusinessModelMapping: vi.fn(),
@@ -87,7 +87,7 @@ vi.mock('@northcx/business-model-runtime', async (importOriginal) => ({
 }));
 
 vi.mock('@northcx/business-model-bank/model-config', () => ({
-  isLobeHubModelAvailable: (...args: unknown[]) => mocks.isLobeHubModelAvailable(...args),
+  isNorthCXModelAvailable: (...args: unknown[]) => mocks.isNorthCXModelAvailable(...args),
   loadModels: (...args: unknown[]) => mocks.loadModels(...args),
 }));
 
@@ -107,7 +107,7 @@ describe('imageRouter.createImage business image model resolution', () => {
     mocks.insertValues.length = 0;
     mocks.asyncCreateImage.mockReset().mockResolvedValue(undefined);
     mocks.chargeBeforeGenerate.mockReset().mockResolvedValue(undefined);
-    mocks.isLobeHubModelAvailable.mockReset().mockResolvedValue(true);
+    mocks.isNorthCXModelAvailable.mockReset().mockResolvedValue(true);
     mocks.loadModels.mockReset().mockResolvedValue([]);
     mocks.resolveBusinessImageModel.mockReset().mockResolvedValue(undefined);
     mocks.resolveBusinessModelMapping
@@ -118,10 +118,10 @@ describe('imageRouter.createImage business image model resolution', () => {
       }));
     mocks.getAiProviderRuntimeState.mockReset().mockResolvedValue({
       enabledAiModels: [
-        { id: 'gpt-image-2.5-sunburst', providerId: 'lobehub', type: 'image' },
-        { id: 'gemini-nano-banana-2.1:image', providerId: 'lobehub', type: 'image' },
+        { id: 'gpt-image-2.5-sunburst', providerId: 'northcx', type: 'image' },
+        { id: 'gemini-nano-banana-2.1:image', providerId: 'northcx', type: 'image' },
       ],
-      enabledImageAiProviders: [{ id: 'lobehub' }],
+      enabledImageAiProviders: [{ id: 'northcx' }],
     });
     mocks.getAiProviderModelList.mockReset().mockResolvedValue([
       {
@@ -167,7 +167,7 @@ describe('imageRouter.createImage business image model resolution', () => {
   it('uses resolveBusinessImageModel, forwards requestedModelId, and strips incompatible params', async () => {
     mocks.resolveBusinessImageModel.mockResolvedValue({
       model: 'gpt-image-2.5-sunburst',
-      provider: 'lobehub',
+      provider: 'northcx',
       requestedModelId: 'virtual-model',
     });
 
@@ -182,12 +182,12 @@ describe('imageRouter.createImage business image model resolution', () => {
 
     expect(result.data.batch).toMatchObject({
       model: 'gpt-image-2.5-sunburst',
-      provider: 'lobehub',
+      provider: 'northcx',
     });
     expect(mocks.chargeBeforeGenerate).toHaveBeenCalledWith(
       expect.objectContaining({
         model: 'gpt-image-2.5-sunburst',
-        provider: 'lobehub',
+        provider: 'northcx',
         requestedModelId: 'virtual-model',
       }),
     );
@@ -207,7 +207,7 @@ describe('imageRouter.createImage business image model resolution', () => {
   it('normalizes single-image imageUrl into imageUrls when the dynamically routed model declares imageUrls', async () => {
     mocks.resolveBusinessImageModel.mockResolvedValue({
       model: 'gpt-image-2.5-sunburst',
-      provider: 'lobehub',
+      provider: 'northcx',
       requestedModelId: 'virtual-model',
     });
     mocks.getAiProviderModelList.mockResolvedValue([
@@ -245,7 +245,7 @@ describe('imageRouter.createImage business image model resolution', () => {
   it('rejects unsupported reference images or task directives instead of stripping them on dynamic routing', async () => {
     mocks.resolveBusinessImageModel.mockResolvedValue({
       model: 'gpt-image-2.5-sunburst',
-      provider: 'lobehub',
+      provider: 'northcx',
       requestedModelId: 'virtual-model',
     });
 
@@ -276,7 +276,7 @@ describe('imageRouter.createImage business image model resolution', () => {
   it('rejects multi-image imageUrls when dynamically routed to a single-image-only model', async () => {
     mocks.resolveBusinessImageModel.mockResolvedValue({
       model: 'single-image-model',
-      provider: 'lobehub',
+      provider: 'northcx',
       requestedModelId: 'virtual-model',
     });
     mocks.getAiProviderModelList.mockResolvedValue([
@@ -304,7 +304,7 @@ describe('imageRouter.createImage business image model resolution', () => {
   it('rejects merged reference images that exceed the routed model imageUrls maxCount', async () => {
     mocks.resolveBusinessImageModel.mockResolvedValue({
       model: 'gpt-image-2',
-      provider: 'lobehub',
+      provider: 'northcx',
       requestedModelId: 'virtual-model',
     });
     mocks.getAiProviderModelList.mockResolvedValue([
@@ -343,7 +343,7 @@ describe('imageRouter.createImage business image model resolution', () => {
 
     expect(result.data.batch).toMatchObject({
       model: 'gpt-image-2.5-sunburst',
-      provider: 'lobehub',
+      provider: 'northcx',
     });
   });
 
@@ -355,7 +355,7 @@ describe('imageRouter.createImage business image model resolution', () => {
       imageNum: 1,
       model: 'gpt-image-2.5-sunburst',
       params: { prompt: 'a mountain sunset' },
-      provider: 'lobehub',
+      provider: 'northcx',
     });
 
     expect(mocks.getAiProviderRuntimeState).not.toHaveBeenCalled();
@@ -364,7 +364,7 @@ describe('imageRouter.createImage business image model resolution', () => {
   it('sanitizes unsupported enum values (resolution/aspectRatio) after dynamic routing', async () => {
     mocks.resolveBusinessImageModel.mockResolvedValue({
       model: 'gemini-nano-banana-2.1:image',
-      provider: 'lobehub',
+      provider: 'northcx',
       requestedModelId: 'virtual-model',
     });
     mocks.getAiProviderModelList.mockResolvedValue([
@@ -413,7 +413,7 @@ describe('imageRouter.createImage business image model resolution', () => {
   it('still rejects invalid imageTask values on dynamically routed requests instead of stripping them', async () => {
     mocks.resolveBusinessImageModel.mockResolvedValue({
       model: 'layer-model',
-      provider: 'lobehub',
+      provider: 'northcx',
       requestedModelId: 'virtual-model',
     });
     mocks.getAiProviderModelList.mockResolvedValue([
@@ -441,7 +441,7 @@ describe('imageRouter.createImage business image model resolution', () => {
   it('falls back to model defaults when a dynamically routed request has multiple unpriced lookup params', async () => {
     mocks.resolveBusinessImageModel.mockResolvedValue({
       model: 'grok-imagine-image-2.0',
-      provider: 'lobehub',
+      provider: 'northcx',
       requestedModelId: 'virtual-model',
     });
     // Both quality ('auto') and resolution ('4k') are absent from lookup prices while present in
@@ -477,7 +477,7 @@ describe('imageRouter.createImage business image model resolution', () => {
             },
           ],
         },
-        providerId: 'lobehub',
+        providerId: 'northcx',
       },
     ]);
 

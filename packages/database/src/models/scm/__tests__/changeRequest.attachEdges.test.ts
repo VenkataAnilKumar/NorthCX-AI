@@ -4,10 +4,10 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { scmChangeRequests, topics, users, works, workspaces } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { ScmChangeRequestModel } from '../changeRequest';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'scm-attach-user';
 const workspaceId = 'scm-attach-ws';
@@ -17,9 +17,9 @@ const row = (number: number, overrides: Record<string, unknown> = {}) =>
   ScmChangeRequestModel.upsert(serverDB, {
     number,
     provider: 'github',
-    repoFullName: 'LobeHub/LobeHub',
+    repoFullName: 'NorthCX/NorthCX',
     state: 'open',
-    url: `https://github.com/LobeHub/LobeHub/pull/${number}`,
+    url: `https://github.com/NorthCX/NorthCX/pull/${number}`,
     userId,
     ...overrides,
   });
@@ -57,7 +57,7 @@ describe('ScmChangeRequestModel attach edges', () => {
     await serverDB.insert(topics).values({ id: 'topic-ws', userId });
     await serverDB.insert(works).values({
       id: 'work-ws',
-      resourceId: 'lobehub/lobehub#502',
+      resourceId: 'northcx/northcx#502',
       resourceType: 'github_pull_request',
       toolIdentifier: 'github',
       toolName: 'create_pull_request',
@@ -69,7 +69,7 @@ describe('ScmChangeRequestModel attach edges', () => {
 
     await ScmChangeRequestModel.attachPullRequestWork(serverDB, {
       number: 502,
-      repoFullName: 'lobehub/lobehub',
+      repoFullName: 'northcx/northcx',
       scope: { userId, workspaceId },
       topicId: 'topic-ws',
       workId: 'work-ws',

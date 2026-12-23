@@ -183,7 +183,7 @@ const AgentEditorCanvas = memo<AgentEditorCanvasProps>(({ agentId, description, 
    *   raw Markdown with the editor's normalized rendering — and the next source-mode
    *   keystroke would persist that normalized text. Nullish (no persisted source)
    *   falls back to the editor's own, normalized Markdown.
-   *   See source mode toggle in agent profile core instructions editor / lobehub/lobehub#17580.
+   *   See source mode toggle in agent profile core instructions editor / northcx/northcx#17580.
    */
   const setProgrammaticDocument = useCallback(
     (

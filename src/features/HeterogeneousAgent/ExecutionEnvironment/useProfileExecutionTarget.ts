@@ -1,5 +1,5 @@
 import { isDesktop } from '@northcx/const';
-import type { DeviceExecutionTarget, LobeAgentAgencyConfig } from '@northcx/types';
+import type { DeviceExecutionTarget, NorthCXAgentAgencyConfig } from '@northcx/types';
 
 import { isApiAuthBlockedOnTarget } from '@/features/HeterogeneousAgent/apiMode';
 import { resolveExecutionTarget } from '@/helpers/executionTarget';
@@ -10,7 +10,7 @@ import { type HeteroProfilePanel, resolveHeteroProfilePanel } from './heteroProf
 
 export interface ProfileExecutionTarget {
   /** Shared config merged with the caller's own override, without a topic binding. */
-  agencyConfig: LobeAgentAgencyConfig | undefined;
+  agencyConfig: NorthCXAgentAgencyConfig | undefined;
   /** The gateway-routed device, set only when `target` is `device`. */
   deviceId?: string;
   /** API-mode auth cannot run on `target`; dispatch rejects it off this desktop. */
@@ -42,7 +42,7 @@ export const useProfileExecutionTarget = (agentId: string): ProfileExecutionTarg
     workspaceScoped,
   } = useEffectiveAgencyConfig(agentId, { topicId: null });
   const deviceRoutingAvailable = useIsGatewayModeEnabled(agentId);
-  // A LobeHub agent resolves the way the chat input's switcher does (auto on the web, this
+  // A NorthCX agent resolves the way the chat input's switcher does (auto on the web, this
   // computer on desktop by default); a heterogeneous one keeps its own local/sandbox fallback.
   const target = resolveExecutionTarget(agencyConfig, {
     clientExecutionAvailable: isDesktop,

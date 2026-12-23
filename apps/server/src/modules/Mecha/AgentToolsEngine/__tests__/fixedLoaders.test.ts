@@ -5,10 +5,12 @@ import { expect, it } from 'vitest';
 import { createServerAgentToolsEngine } from '../index';
 
 it('preserves fixed loaders despite legacy user preferences, but honors optional tool disables', () => {
-  const disabled = ['builtin-skills', 'lobe-activator', 'lobe-skill-store'].map((identifier) => ({
-    identifier,
-    mode: 'disabled' as const,
-  }));
+  const disabled = ['builtin-skills', 'northcx-activator', 'northcx-skill-store'].map(
+    (identifier) => ({
+      identifier,
+      mode: 'disabled' as const,
+    }),
+  );
   const engine = createServerAgentToolsEngine(
     { installedPlugins: [], isModelSupportToolUse: () => true },
     {
@@ -24,7 +26,7 @@ it('preserves fixed loaders despite legacy user preferences, but honors optional
     toolIds: [],
   });
   expect(enabledToolIds).toContain('builtin-skills');
-  expect(enabledToolIds).toContain('lobe-activator');
-  expect(engine.getAvailablePlugins()).not.toContain('lobe-skill-store');
+  expect(enabledToolIds).toContain('northcx-activator');
+  expect(engine.getAvailablePlugins()).not.toContain('northcx-skill-store');
   expect(getUserDisabledToolIds(disabled, { toolMode: 'custom' })).toContain('builtin-skills');
 });

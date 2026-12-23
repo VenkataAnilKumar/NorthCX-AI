@@ -13,7 +13,7 @@ import { TaskService } from '@/server/services/task';
 
 import type { AcceptanceServiceDeps } from './deps';
 
-const log = debug('lobe-server:verify-acceptance');
+const log = debug('northcx-server:verify-acceptance');
 
 /**
  * Completes a task subject that verification didn't already settle — on

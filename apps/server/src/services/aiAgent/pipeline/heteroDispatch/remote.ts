@@ -15,7 +15,7 @@ import type { ExecRunContext } from '../../types';
 import type { HeteroDispatchDeps, HeteroDispatchInput, HeteroRun } from './types';
 import { failHeteroDispatch } from './utils';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 /**
  * External agents (openclaw / hermes / registered ones) communicate back via

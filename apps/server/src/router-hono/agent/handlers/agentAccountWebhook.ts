@@ -5,7 +5,7 @@ import { bodyLimit } from 'hono/body-limit';
 import { getServerDB } from '@/database/core/db-adaptor';
 import { createAgentInboundService } from '@/server/services/agentIdentity/inbound';
 
-const log = debug('lobe-server:agent:account-webhook');
+const log = debug('northcx-server:agent:account-webhook');
 
 /**
  * Largest delivery the route will buffer. Provider webhooks carry a summary

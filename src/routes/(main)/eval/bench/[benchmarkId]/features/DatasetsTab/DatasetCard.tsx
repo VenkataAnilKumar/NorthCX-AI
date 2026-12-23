@@ -16,8 +16,8 @@ import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ICON_SIZE } from '@/const/iconSize';
-import { benchmarkDatasetPath } from '@/features/LobeBench/experimentNavigation';
-import { useIsLobeBenchBenchmark } from '@/features/LobeBench/useIsLobeBenchBenchmark';
+import { benchmarkDatasetPath } from '@/features/NorthCXBench/experimentNavigation';
+import { useIsNorthCXBenchBenchmark } from '@/features/NorthCXBench/useIsNorthCXBenchBenchmark';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
 import { useEvalStore } from '@/store/eval';
 import { densityVars } from '@/styles/densityVars';
@@ -182,7 +182,7 @@ const DatasetCard = memo<DatasetCardProps>(
   }) => {
     const { t } = useTranslation('eval');
     const deleteDataset = useEvalStore((s) => s.deleteDataset);
-    const lobeBench = useIsLobeBenchBenchmark(benchmarkId);
+    const northcxBench = useIsNorthCXBenchBenchmark(benchmarkId);
 
     const handleDelete = useCallback(() => {
       confirmModal({
@@ -297,7 +297,7 @@ const DatasetCard = memo<DatasetCardProps>(
             <Flexbox horizontal align="center" className={styles.footer} justify="center">
               <WorkspaceLink
                 className={styles.footerLink}
-                to={benchmarkDatasetPath(dataset.id, lobeBench)}
+                to={benchmarkDatasetPath(dataset.id, northcxBench)}
               >
                 <Button icon={ArrowRight} iconPosition="end" size="small" variant="ghost">
                   {t('dataset.detail.viewDetail')}

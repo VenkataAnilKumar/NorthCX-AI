@@ -2,7 +2,7 @@ import { drizzle as drizzleProxy } from 'drizzle-orm/pg-proxy';
 import { Client, Pool } from 'pg';
 
 import * as schema from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 /** One raw result in array row mode, as both node-postgres and PGlite return it. */
 export interface ArrayQueryResult {
@@ -17,7 +17,7 @@ type RowRewriter = (query: string, result: ArrayQueryResult) => unknown[][];
  * node-postgres (server suite, `TEST_SERVER_DB=1`) or PGlite (client suite), and the two take
  * row mode differently: a query-config object versus a third options argument.
  */
-const queryArrayRows = (db: LobeChatDatabase, text: string, values: unknown[]) => {
+const queryArrayRows = (db: NorthCXDatabase, text: string, values: unknown[]) => {
   // A root database exposes its driver as `$client`; a transaction only through its session,
   // which holds the checked-out node-postgres client or PGlite's transaction handle.
   const client =
@@ -40,24 +40,21 @@ const queryArrayRows = (db: LobeChatDatabase, text: string, values: unknown[]) =
  * hands the callback a proxy bound to it: every statement inside still shares that connection,
  * and nested calls become savepoints.
  */
-export const createProxyTestDB = (
-  db: LobeChatDatabase,
-  rewrite?: RowRewriter,
-): LobeChatDatabase => {
+export const createProxyTestDB = (db: NorthCXDatabase, rewrite?: RowRewriter): NorthCXDatabase => {
   const proxy = drizzleProxy(
     async (query, params) => {
       const result = await queryArrayRows(db, query, params);
       return { rows: rewrite ? rewrite(query, result) : result.rows };
     },
     { schema },
-  ) as unknown as LobeChatDatabase;
+  ) as unknown as NorthCXDatabase;
 
   return Object.assign(proxy, {
     transaction: ((callback, config) =>
       db.transaction(
-        (tx) => callback(createProxyTestDB(tx as unknown as LobeChatDatabase, rewrite) as any),
+        (tx) => callback(createProxyTestDB(tx as unknown as NorthCXDatabase, rewrite) as any),
         config,
-      )) as LobeChatDatabase['transaction'],
+      )) as NorthCXDatabase['transaction'],
   });
 };
 

@@ -1,5 +1,5 @@
 import { siteReviewFromResource } from '@northcx/const';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import debug from 'debug';
 import type { Configuration, CookiesSetOptions, KoaContextWithOIDC } from 'oidc-provider';
 import Provider, { errors } from 'oidc-provider';
@@ -42,7 +42,7 @@ import {
 } from './openPlatform';
 import { defaultAccessTokenTTL } from './userClientTTL';
 
-const logProvider = debug('lobe-oidc:provider');
+const logProvider = debug('northcx-oidc:provider');
 
 /** CIMD, configured by the deployment; off in the open-source build. */
 type ClientIdMetadataDocumentFeature = NonNullable<
@@ -64,7 +64,7 @@ const clientIdMetadataDocumentFeature = (): ClientIdMetadataDocumentFeature => {
   };
 };
 
-export const API_AUDIENCE = 'urn:lobehub:chat';
+export const API_AUDIENCE = 'urn:northcx:chat';
 
 const MINUTE_SECONDS = 60;
 const HOUR_SECONDS = 60 * MINUTE_SECONDS;
@@ -99,7 +99,7 @@ export const oidcArtifactTTL = {
  * @param db - Database instance
  * @returns Configured OIDC Provider instance
  */
-export const createOIDCProvider = async (db: LobeChatDatabase): Promise<Provider> => {
+export const createOIDCProvider = async (db: NorthCXDatabase): Promise<Provider> => {
   // Get JWKS
   const jwks = getJWKS();
 

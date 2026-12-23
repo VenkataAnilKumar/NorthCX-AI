@@ -1,6 +1,6 @@
 /**
- * SCM (source control management) integration domain: a LobeHub-owned app
- * installed on a provider account, the provider identities of LobeHub users,
+ * SCM (source control management) integration domain: a NorthCX-owned app
+ * installed on a provider account, the provider identities of NorthCX users,
  * and the change requests (GitHub pull requests, GitLab merge requests, …)
  * that agents open and the provider reports back on.
  *
@@ -179,10 +179,10 @@ export interface ScmChangeRequestMetadata {
   lastProviderEventAt?: string;
   /** The most recent time the agent was notified about this change request, and why. */
   lastWake?: { at: string; reason: string };
-  /** Provider id of the LobeHub comment posted on this change request, once posted. */
-  lobehubCommentId?: string;
   /** Provider's mergeability verdict, when it exposes one (`MERGEABLE`, `CONFLICTING`, …). */
   mergeable?: string;
+  /** Provider id of the NorthCX comment posted on this change request, once posted. */
+  northcxCommentId?: string;
   /**
    * Check results for a commit that is not the head yet. GitHub can report
    * a job before the `synchronize` that moves the pull request onto its
@@ -246,7 +246,7 @@ export interface ScmChangeRequestSnapshot {
   url: string;
 }
 
-/** The LobeHub records a change request is tied to. Only ever filled in, never cleared. */
+/** The NorthCX records a change request is tied to. Only ever filled in, never cleared. */
 export interface ScmChangeRequestLinks {
   acceptanceId?: string | null;
   /**

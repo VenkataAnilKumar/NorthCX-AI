@@ -16,11 +16,11 @@ import { type BuiltinToolAction, createBuiltinToolSlice } from './slices/builtin
 import { type ComposioStoreAction, createComposioStoreSlice } from './slices/composioStore';
 import { type ConnectorAction, createConnectorSlice } from './slices/connector';
 import { createCustomPluginSlice, type CustomPluginAction } from './slices/customPlugin';
-import {
-  createLobehubSkillStoreSlice,
-  type LobehubSkillStoreAction,
-} from './slices/lobehubSkillStore';
 import { createMCPPluginStoreSlice, type PluginMCPStoreAction } from './slices/mcpStore';
+import {
+  createNorthCXSkillStoreSlice,
+  type NorthCXSkillStoreAction,
+} from './slices/northcxSkillStore';
 import { createPluginSlice, type PluginAction } from './slices/plugin';
 import { createProjectSkillsSlice, type ProjectSkillsAction } from './slices/projectSkills';
 
@@ -33,7 +33,7 @@ export type ToolStore = ToolStoreState &
   BuiltinToolAction &
   PluginMCPStoreAction &
   ComposioStoreAction &
-  LobehubSkillStoreAction &
+  NorthCXSkillStoreAction &
   AgentSkillsAction &
   AgentDocumentSkillsAction &
   ProjectSkillsAction &
@@ -45,7 +45,7 @@ type ToolStoreAction = ConnectorAction &
   BuiltinToolAction &
   PluginMCPStoreAction &
   ComposioStoreAction &
-  LobehubSkillStoreAction &
+  NorthCXSkillStoreAction &
   AgentSkillsAction &
   AgentDocumentSkillsAction &
   ProjectSkillsAction &
@@ -66,7 +66,7 @@ const createStore: StateCreator<ToolStore, [['zustand/devtools', never]]> = (
     createBuiltinToolSlice(...parameters),
     createMCPPluginStoreSlice(...parameters),
     createComposioStoreSlice(...parameters),
-    createLobehubSkillStoreSlice(...parameters),
+    createNorthCXSkillStoreSlice(...parameters),
     createAgentSkillsSlice(...parameters),
     createAgentDocumentSkillsSlice(...parameters),
     createProjectSkillsSlice(...parameters),

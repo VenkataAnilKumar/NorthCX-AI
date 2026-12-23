@@ -14,14 +14,14 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AcceptanceModel } from '../acceptance';
 import { GoalModel } from '../goal';
 import { GoalGraphModel } from '../goalGraph';
 import { TaskModel } from '../task';
 import { WorkModel } from '../work';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'goal-graph-test-user';
 const otherUserId = 'goal-graph-other-user';
 
@@ -527,12 +527,12 @@ describe('GoalGraphModel', () => {
 
     const work = await new WorkModel(serverDB, userId, workspaceId).registerExternal({
       changeType: 'created',
-      resourceId: 'lobehub/lobehub#1',
+      resourceId: 'northcx/northcx#1',
       resourceType: 'github_issue',
       title: 'Private follow-up issue',
       toolIdentifier: 'goal-test',
       toolName: 'createIssue',
-      url: 'https://github.com/lobehub/lobehub/issues/1',
+      url: 'https://github.com/northcx/northcx/issues/1',
     });
     await ownerGraph.attachWorkVersion(goal.id, node!.id, work!.currentVersionId!, 'produced');
 

@@ -1,5 +1,5 @@
 import { PLUGIN_SCHEMA_SEPARATOR } from '@northcx/const';
-import type { LobeToolManifest } from '@northcx/context-engine';
+import type { NorthCXToolManifest } from '@northcx/context-engine';
 import { generateToolsFromManifest, ToolNameResolver } from '@northcx/context-engine';
 
 import { resolveShareToolManifest } from '../shareToolManifest';
@@ -33,7 +33,7 @@ const toolNameResolver = new ToolNameResolver();
 const generateToolNames = (
   identifier: string,
   apiNames: Iterable<string>,
-  type: LobeToolManifest['type'],
+  type: NorthCXToolManifest['type'],
 ): Set<string> => {
   const names = new Set<string>();
   for (const apiName of apiNames) names.add(toolNameResolver.generate(identifier, apiName, type));
@@ -81,7 +81,7 @@ const replaceToolsForIdentifier = (
   toolSet: ShareGateToolSet,
   identifier: string,
   ownedNames: ReadonlySet<string>,
-  manifest: LobeToolManifest,
+  manifest: NorthCXToolManifest,
 ): void => {
   if (!toolSet.tools) return;
 
@@ -102,7 +102,7 @@ const replaceToolsForIdentifier = (
 /** Every generated tool-call name the manifest can currently produce. */
 export const generateOwnedToolNames = (
   identifier: string,
-  manifest: LobeToolManifest | undefined,
+  manifest: NorthCXToolManifest | undefined,
 ): Set<string> =>
   manifest
     ? generateToolNames(

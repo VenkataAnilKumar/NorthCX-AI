@@ -1,7 +1,7 @@
 import { toast } from '@lobehub/ui';
 import { DEFAULT_MODEL, DEFAULT_PROVIDER } from '@northcx/business-const';
 import { TOPIC_TITLE_JSON_SCHEMA } from '@northcx/prompts';
-import type { LobeUser, UIChatMessage } from '@northcx/types';
+import type { NorthCXUser, UIChatMessage } from '@northcx/types';
 import { RequestTrigger } from '@northcx/types';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { type Mock } from 'vitest';
@@ -142,7 +142,7 @@ beforeEach(() => {
     false,
   );
   useAgentStore.setState({ agentDocumentsMap: {} });
-  useUserStore.setState({ user: { id: 'user-1' } as LobeUser });
+  useUserStore.setState({ user: { id: 'user-1' } as NorthCXUser });
   useSessionStore.setState(
     {
       activeId: 'inbox',
@@ -436,7 +436,7 @@ describe('topic action', () => {
                 {
                   id: 'builder-topic',
                   model: 'glm-5.2',
-                  provider: 'lobehub',
+                  provider: 'northcx',
                   title: 'Builder chat',
                 } as ChatTopic,
               ],
@@ -456,13 +456,13 @@ describe('topic action', () => {
       await act(async () => {
         await result.current.updateTopicModel('builder-topic', {
           model: 'deepseek-v4-flash',
-          provider: 'lobehub',
+          provider: 'northcx',
         });
       });
 
       expect(useChatStore.getState().topicDataMap[BUILDER_KEY].items[0]).toMatchObject({
         model: 'deepseek-v4-flash',
-        provider: 'lobehub',
+        provider: 'northcx',
       });
     });
 
@@ -475,7 +475,7 @@ describe('topic action', () => {
       await act(async () => {
         await result.current.updateTopicModel('builder-topic', {
           model: 'deepseek-v4-flash',
-          provider: 'lobehub',
+          provider: 'northcx',
         });
       });
 
@@ -499,14 +499,14 @@ describe('topic action', () => {
       await act(async () => {
         await result.current.updateTopicModel('builder-topic', {
           model: 'deepseek-v4-flash',
-          provider: 'lobehub',
+          provider: 'northcx',
         });
       });
 
       expect(spy).toHaveBeenCalledWith('builder-topic', {
         metadata: { reasoningConfig: { reasoningEffort: 'high' } },
         model: 'deepseek-v4-flash',
-        provider: 'lobehub',
+        provider: 'northcx',
       });
       expect(useChatStore.getState().topicDataMap[BUILDER_KEY].items[0]).toMatchObject({
         metadata: { reasoningConfig: { reasoningEffort: 'high' } },
@@ -543,14 +543,14 @@ describe('topic action', () => {
       await act(async () => {
         await result.current.updateTopicModel('builder-topic', {
           model: 'plain-model',
-          provider: 'lobehub',
+          provider: 'northcx',
         });
       });
 
       expect(spy).toHaveBeenCalledWith('builder-topic', {
         metadata: undefined,
         model: 'plain-model',
-        provider: 'lobehub',
+        provider: 'northcx',
       });
       expect(useChatStore.getState().topicDataMap[BUILDER_KEY].items[0].metadata).toEqual({
         workingDirectory: '/w',

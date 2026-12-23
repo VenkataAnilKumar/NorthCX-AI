@@ -3,7 +3,7 @@ import { and, desc, eq, gt, inArray, isNotNull, lte, or, sql } from 'drizzle-orm
 
 import type { ResourceTransferRequestItem } from '../schemas';
 import { notifications, resourceTransferRequests } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { NorthCXDatabase, Transaction } from '../type';
 import { isUniqueViolation } from '../utils/uniqueViolation';
 
 /** Create rejected: the resource already carries a live transfer request. */
@@ -18,7 +18,7 @@ export const TRANSFER_REQUEST_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 /** Upper bound for a user's pending-transfer listing (inbox drawer renders all rows it gets). */
 export const PENDING_TRANSFER_LIST_LIMIT = 50;
 
-type Executor = Transaction | LobeChatDatabase;
+type Executor = Transaction | NorthCXDatabase;
 
 /**
  * Lifecycle of member-to-member ownership handover requests, scoped to one
@@ -31,10 +31,10 @@ type Executor = Transaction | LobeChatDatabase;
  * treated as terminal either way.
  */
 export class ResourceTransferRequestModel {
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private workspaceId: string;
 
-  constructor(db: LobeChatDatabase, workspaceId: string) {
+  constructor(db: NorthCXDatabase, workspaceId: string) {
     this.db = db;
     this.workspaceId = workspaceId;
   }

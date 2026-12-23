@@ -1,5 +1,5 @@
 import { messages, topics } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 
 /**
  * Seed `rounds` rounds of (1 user + `stepsPerRound` assistant) as one contiguous
@@ -7,7 +7,7 @@ import type { LobeChatDatabase } from '../../../type';
  * round-start user ids.
  */
 export const seedCursorRounds = async (
-  serverDB: LobeChatDatabase,
+  serverDB: NorthCXDatabase,
   userId: string,
   topicId: string,
   rounds: number,

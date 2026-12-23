@@ -582,7 +582,7 @@ describe('buildGoalGraphView', () => {
             relation: 'produced',
             work: {
               identifier: 'ENG-1',
-              resourceId: 'lobehub/lobehub#1',
+              resourceId: 'northcx/northcx#1',
               status: 'open',
               title: 'Issue',
               type: 'external',

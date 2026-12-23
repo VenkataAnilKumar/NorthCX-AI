@@ -185,7 +185,7 @@ export const spawnAntigravityAcpAgent = async (
   const session = new AntigravityAcpSession({
     args: options.extraArgs ?? [],
     askUserBridge: options.askUserBridge,
-    clientVersion: 'lobehub-cli',
+    clientVersion: 'northcx-cli',
     commandPath: command,
     cwd,
     detached: options.detached,
@@ -222,7 +222,7 @@ export const spawnGrokAcpAgent = async (
   const bridge = createAcpSpawnBridge();
   const session = new GrokAcpSession({
     args: options.extraArgs ?? [],
-    clientVersion: 'lobehub-cli',
+    clientVersion: 'northcx-cli',
     commandPath: command,
     cwd,
     detached: options.detached,
@@ -250,7 +250,7 @@ export const spawnCursorAcpAgent = async (
   const session = new CursorAcpSession({
     args: options.extraArgs ?? [],
     askUserBridge: options.askUserBridge,
-    clientVersion: 'lobehub-cli',
+    clientVersion: 'northcx-cli',
     commandPath: command,
     cwd,
     detached: options.detached,
@@ -278,7 +278,7 @@ export const spawnDroidAcpAgent = async (
   const session = new DroidAcpSession({
     args: options.extraArgs ?? [],
     askUserBridge: options.askUserBridge,
-    clientVersion: 'lobehub-cli',
+    clientVersion: 'northcx-cli',
     commandPath: command,
     cwd,
     env: { ...process.env, ...options.env },
@@ -321,7 +321,7 @@ export const spawnDevinAcpAgent = async (
   const session = new DevinAcpSession({
     args: options.extraArgs ?? [],
     askUserBridge: options.askUserBridge,
-    clientVersion: 'lobehub-cli',
+    clientVersion: 'northcx-cli',
     commandPath: command,
     cwd,
     detached: options.detached,
@@ -363,7 +363,7 @@ export const spawnCopilotAcpAgent = async (
   const session = new CopilotAcpSession({
     args: options.extraArgs ?? [],
     askUserBridge: options.askUserBridge,
-    clientVersion: 'lobehub-cli',
+    clientVersion: 'northcx-cli',
     commandPath: command,
     cwd,
     detached: options.detached,

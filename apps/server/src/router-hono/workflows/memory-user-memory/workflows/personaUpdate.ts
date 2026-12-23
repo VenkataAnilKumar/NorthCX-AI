@@ -85,7 +85,7 @@ export const personaUpdateHandler = async (context: WorkflowContext) => {
         };
       } catch (error) {
         // NOTICE: The persona writer model comes from the user's own setting
-        // (`systemAgent.userMemoryPersonaWriter`) or the server default, and LobeHub refuses it
+        // (`systemAgent.userMemoryPersonaWriter`) or the server default, and NorthCX refuses it
         // when the user's plan cannot use it (e.g. a Free user on a Pro-tier model). That refusal
         // is deterministic: throwing would answer 500 and make QStash retry the step for nothing,
         // and fail every other user in this batch with it. Record the user as skipped instead.

@@ -41,7 +41,7 @@ import {
   trashItems,
   widgets,
 } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { NorthCXDatabase, Transaction } from '../type';
 import { buildWorkspaceWhere } from '../utils/workspace';
 
 /** Rows per multi-row registry insert — well under Postgres' bind-parameter cap. */
@@ -219,11 +219,11 @@ const toTrashItem = (row: TrashItemRow): TrashItem => ({
  * tidying a member's both land here — the row records who pressed delete).
  */
 export class TrashModel {
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private userId: string;
   private workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;
@@ -299,7 +299,7 @@ export class TrashModel {
     trx?: Transaction,
   ): Promise<TrashItemRow[]> => {
     if (params.cascades.length === 0) return [];
-    const run = async (tx: Transaction | LobeChatDatabase) => {
+    const run = async (tx: Transaction | NorthCXDatabase) => {
       const expiresAt =
         params.expiresAt ?? new Date(params.deletedAt.getTime() + TRASH_RETENTION_MS);
       const stamp = {
@@ -651,7 +651,7 @@ export class TrashModel {
    * a per-owner service for each so hard deletes run under the right scope.
    */
   static listExpiredRoots = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     params: TrashKindScope & { limit: number; now?: Date },
   ): Promise<TrashItemRow[]> => {
     const now = params.now ?? new Date();
@@ -675,7 +675,7 @@ export class TrashModel {
    * was itself purged, …) or is no longer stamped (restored through a
    * non-trash path). Returns how many were pruned.
    */
-  static pruneOrphans = async (db: LobeChatDatabase): Promise<number> => {
+  static pruneOrphans = async (db: NorthCXDatabase): Promise<number> => {
     let pruned = 0;
     for (const [resourceType, source] of Object.entries(ROOT_TABLES) as [
       TrashResourceType,

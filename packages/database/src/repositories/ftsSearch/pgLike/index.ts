@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { PostgresFtsSearchBackend } from '../postgres/backend';
 import type {
   FtsSearchBackendRequest,
@@ -20,7 +20,7 @@ import { pgLikeDialect } from './dialect';
 export class PgLikeFtsSearchBackend extends PostgresFtsSearchBackend {
   readonly key = 'pg_like';
 
-  constructor(db: LobeChatDatabase, scope: FtsSearchBackendScope) {
+  constructor(db: NorthCXDatabase, scope: FtsSearchBackendScope) {
     super(db, scope, pgLikeDialect);
   }
 

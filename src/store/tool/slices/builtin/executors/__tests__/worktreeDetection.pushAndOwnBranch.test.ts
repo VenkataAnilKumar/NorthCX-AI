@@ -29,7 +29,7 @@ const topic = (git: Record<string, unknown> = { branch: 'feat/x' }) => ({
 const PUSH = {
   command: 'git push',
   resultContent: [
-    'To github.com:lobehub/lobehub.git',
+    'To github.com:northcx/northcx.git',
     '   031bf96..f6b1c2a  feat/x -> feat/x',
   ].join('\n'),
 };
@@ -44,9 +44,9 @@ describe('recordGitCommandEffects — pushes and own branches', () => {
     await recordGitCommandEffects({
       command: 'git push -u origin HEAD && gh pr create --title "Fix"',
       resultContent: [
-        'To github.com:lobehub/lobehub.git',
+        'To github.com:northcx/northcx.git',
         ' * [new branch]      HEAD -> feat/x',
-        'https://github.com/lobehub/lobehub/pull/456',
+        'https://github.com/northcx/northcx/pull/456',
       ].join('\n'),
       toolCallId: 'call-1',
       topicId: 't1',
@@ -104,7 +104,7 @@ describe('recordGitCommandEffects — pushes and own branches', () => {
   });
 
   it('links a push whose result repeats the ref table under Stdout and Stderr', async () => {
-    const table = ['To github.com:lobehub/lobehub.git', '   031bf96..f6b1c2a  feat/x -> feat/x'];
+    const table = ['To github.com:northcx/northcx.git', '   031bf96..f6b1c2a  feat/x -> feat/x'];
     await recordGitCommandEffects({
       command: 'git push',
       resultContent: ['Stdout:', ...table, 'Stderr:', ...table].join('\n'),

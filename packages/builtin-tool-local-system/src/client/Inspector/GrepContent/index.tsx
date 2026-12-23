@@ -3,6 +3,6 @@
 import { createGrepContentInspector } from '@northcx/shared-tool-ui/inspectors';
 
 export const GrepContentInspector = createGrepContentInspector({
-  noResultsKey: 'builtins.lobe-local-system.inspector.noResults',
-  translationKey: 'builtins.lobe-local-system.apiName.grepContent',
+  noResultsKey: 'builtins.northcx-local-system.inspector.noResults',
+  translationKey: 'builtins.northcx-local-system.apiName.grepContent',
 });

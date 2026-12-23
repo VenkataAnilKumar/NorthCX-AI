@@ -75,12 +75,12 @@ describe('buildReleaseGateDossier', () => {
             nodeId: 'n1',
             work: {
               identifier: '#22737',
-              resourceId: 'lobehub/lobehub#22737',
+              resourceId: 'northcx/northcx#22737',
               resourceType: 'github_pull_request',
               status: 'open',
               title: 'Move inbox reads to replica',
               type: 'external',
-              url: 'https://github.com/lobehub/lobehub/pull/22737',
+              url: 'https://github.com/northcx/northcx/pull/22737',
               workId: 'work_1',
             },
           },
@@ -96,7 +96,7 @@ describe('buildReleaseGateDossier', () => {
         status: 'open',
         title: 'Move inbox reads to replica',
         type: 'external',
-        url: 'https://github.com/lobehub/lobehub/pull/22737',
+        url: 'https://github.com/northcx/northcx/pull/22737',
         workId: 'work_1',
       },
     ]);

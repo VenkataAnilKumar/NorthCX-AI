@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 
 import {
   AgentEvalBenchmarkModel,
@@ -23,7 +23,7 @@ import type { EvalRunDeps } from './types';
  * set of models without importing the service class (which would be circular).
  */
 export const createEvalRunDeps = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId?: string,
 ): EvalRunDeps => {

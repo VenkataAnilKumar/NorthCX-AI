@@ -12,7 +12,7 @@ import { ArtifactDeploymentSchema, PublishArtifactRequestSchema } from '../types
  *
  * Publishes an HTML page (with optional sidecar assets) to a public URL — the
  * same deployment `lh artifact publish` and the app's Publish button create.
- * Available on LobeHub Cloud; other servers answer 404. Restricted API keys
+ * Available on NorthCX Cloud; other servers answer 404. Restricted API keys
  * need `artifact:publish`; in a workspace the caller needs the member role.
  */
 const ArtifactRoutes = new Hono();

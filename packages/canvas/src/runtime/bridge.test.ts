@@ -18,7 +18,7 @@ it('initializes without secure-context UUID support or an HTTP runtime fallback'
 
 it('keeps a BFCache preview alive and disposes only on a final pagehide', () => {
   const disposed = vi.fn();
-  window.addEventListener('lobe-canvas-dispose', disposed, { once: true });
+  window.addEventListener('northcx-canvas-dispose', disposed, { once: true });
   installCanvasBridge();
   const cached = new PageTransitionEvent('pagehide');
   Object.defineProperty(cached, 'persisted', { value: true });

@@ -17,7 +17,7 @@ import { resolveOperationInitSlots } from './operationInitSlots';
 import { createHistoryMessagesLoader } from './operationPrep';
 import { traceSendStage } from './sendTracing';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 export type DeferredOperationInitDeps = Omit<
   OperationInitDeps,
@@ -38,7 +38,7 @@ const resolveShareGate = async (
   deps: Pick<DeferredOperationInitDeps, 'db' | 'userId' | 'workspaceId'>,
   shareVisitor: NonNullable<NonNullable<AgentState['principal']>['actor']>['shareVisitor'],
   agent: ShareAutoGrantAgent,
-  listLobehubSkillProviderIds: () => Promise<string[]>,
+  listNorthCXSkillProviderIds: () => Promise<string[]>,
 ): Promise<AgentShareGate | undefined> => {
   if (!shareVisitor) return undefined;
 
@@ -68,7 +68,7 @@ const resolveShareGate = async (
     {
       agent,
       db: deps.db,
-      listLobehubSkillProviderIds,
+      listNorthCXSkillProviderIds,
       userId: deps.userId,
       workspaceId: deps.workspaceId,
     },
@@ -181,7 +181,7 @@ export const runDeferredOperationInit = async (
       disabledPluginIds: ctx.disabledPluginIds,
       plugins: ctx.agentConfig.plugins,
     },
-    async () => (await deps.getMarketService(ctx.runFacts)).listLobehubSkillProviderIds(),
+    async () => (await deps.getMarketService(ctx.runFacts)).listNorthCXSkillProviderIds(),
   );
 
   const effectiveResume =

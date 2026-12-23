@@ -1,4 +1,4 @@
-import type { LobeAgentAgencyConfig } from '@northcx/types';
+import type { NorthCXAgentAgencyConfig } from '@northcx/types';
 import { RequestTrigger } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
@@ -11,7 +11,9 @@ import {
   resolveSoleOwnDeviceId,
 } from './executionTarget';
 
-const cfg = (over: Partial<LobeAgentAgencyConfig> = {}): LobeAgentAgencyConfig => ({ ...over });
+const cfg = (over: Partial<NorthCXAgentAgencyConfig> = {}): NorthCXAgentAgencyConfig => ({
+  ...over,
+});
 
 describe('unset execution target takes the platform default', () => {
   it('shows auto on web and this machine on desktop, gateway or not', () => {

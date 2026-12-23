@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { randomUUID } from 'node:crypto';
 
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { taskTopics, topics } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -11,14 +11,14 @@ import { TaskModel } from '@/database/models/task';
 import { acceptanceRouter } from '../acceptance';
 import { createTestUser } from './integration/setup';
 
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(() => testDB),
 }));
 
 /**
  * `acceptance.ensure` folds a Task's run topic onto the Task only when report
- * ingest asks for it (the topic came from the ambient `LOBEHUB_TOPIC_ID`). An
+ * ingest asks for it (the topic came from the ambient `NORTHCX_TOPIC_ID`). An
  * explicitly requested subject — `lh acceptance create --subject topic:…` —
  * must stay exactly what the caller asked for.
  */

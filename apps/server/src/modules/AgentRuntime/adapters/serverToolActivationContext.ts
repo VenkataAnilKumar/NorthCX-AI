@@ -1,5 +1,5 @@
 import type { AgentState } from '@northcx/agent-runtime';
-import { LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
+import { NorthCXActivatorIdentifier } from '@northcx/builtin-tool-activator';
 import { AgentEmailIdentifier } from '@northcx/builtin-tool-agent-email';
 import {
   generateToolsFromManifest,
@@ -30,7 +30,7 @@ export function createToolActivationResolver(
 ): ResolveToolActivationContext | undefined {
   if (input.contextReplay) return async () => replayToolActivationContext(canonicalMessages);
   const initial = state.operationToolSet;
-  if (!initial || !resolved.enabledToolIds.includes(LobeActivatorIdentifier)) return;
+  if (!initial || !resolved.enabledToolIds.includes(NorthCXActivatorIdentifier)) return;
   // Keep evaluation runs using their session clock on the canonical, hydrated prompt.
   if (!state.activatedStepTools?.length || input.evalContext?.sessionDate) return;
   // The same step can be retried on another provider route; share its lazy reconstruction.

@@ -48,7 +48,7 @@ describe('normalizeLinearToolResult · field fallbacks', () => {
 
   it('leaves the identifier unset when a document url has no document segment', () => {
     const operation = normalizeLinearToolResult({
-      data: { id: 'doc-uuid-1', title: 'Spec', url: 'https://linear.app/lobehub/view/all' },
+      data: { id: 'doc-uuid-1', title: 'Spec', url: 'https://linear.app/northcx/view/all' },
       toolName: 'update_document',
     });
 
@@ -57,7 +57,7 @@ describe('normalizeLinearToolResult · field fallbacks', () => {
       identifier: null,
       resourceId: 'doc-uuid-1',
       resourceType: 'linear_document',
-      url: 'https://linear.app/lobehub/view/all',
+      url: 'https://linear.app/northcx/view/all',
     });
     expect(operation?.params.patchFields).not.toContain('identifier');
   });

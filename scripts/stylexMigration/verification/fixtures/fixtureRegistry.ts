@@ -305,7 +305,7 @@ export const getStyleFixture = (id: string): StyleFixture => {
     surfaces: [
       { id: 'host', kind: 'host', selector: '[data-verification-host]' },
       { id: 'component', kind: 'component', selector: '[data-component-mount] > *' },
-      { id: 'lobe-portals', kind: 'portal', selector: '[data-lobe-portal-host]' },
+      { id: 'northcx-portals', kind: 'portal', selector: '[data-lobe-portal-host]' },
     ],
   });
 };

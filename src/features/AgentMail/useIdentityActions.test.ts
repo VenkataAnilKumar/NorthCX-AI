@@ -30,7 +30,7 @@ const mailChannel = IDENTITY_CHANNELS.find((channel) => channel.kind === 'mail')
 /** The mail channel with the prefix preference switched off. */
 const unprefixableChannel = { ...mailChannel, prefixable: false };
 
-const mailAccount = { id: 'acc_mail', identifier: 'research@lobe.id' } as any;
+const mailAccount = { id: 'acc_mail', identifier: 'research@mail.example.com' } as any;
 const unreadMessage = { id: 'msg_1', readAt: null } as any;
 const readMessage = { id: 'msg_2', readAt: new Date('2026-10-02T02:00:00Z') } as any;
 
@@ -39,7 +39,7 @@ const lastConfirm = () => ui.confirmModal.mock.calls.at(-1)![0] as { onOk: () =>
 describe('useAccountActions', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    service.provision.mockResolvedValue({ id: 'acc_new', identifier: 'support@lobe.id' });
+    service.provision.mockResolvedValue({ id: 'acc_new', identifier: 'support@mail.example.com' });
     service.revoke.mockResolvedValue({ id: 'acc_mail' });
   });
 

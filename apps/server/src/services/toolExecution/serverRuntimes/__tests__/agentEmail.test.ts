@@ -4,7 +4,7 @@ import { eq } from 'drizzle-orm';
 import { describe, expect, it, vi } from 'vitest';
 
 import { agentInboxMessages, agentMails } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AgentAccountService } from '@/server/services/agentIdentity';
 import { AgentInboxService } from '@/server/services/agentIdentity/inbox';
 import { AgentAccountProviderRegistry } from '@/server/services/agentIdentity/registry';
@@ -17,7 +17,7 @@ import { agentId, fencedEntries, useAgentEmailRuntime, userId } from './agentEma
  * relay checks have their own file (`agentAccount.relay.test.ts`).
  */
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 // Off by default, so every other send fails at the unconfigured provider as
 // before; a test that needs the provider to accept a send switches it on.
@@ -61,7 +61,7 @@ describe('agent-email server runtime', () => {
     const parsed = JSON.parse(result.content);
     expect(parsed.mailboxes).toHaveLength(1);
     expect(parsed.mailboxes[0]).toMatchObject({
-      identifier: 'toby-agent@lobe.id',
+      identifier: 'toby-agent@mail.example.com',
       kind: 'mail',
     });
     expect(parsed.mailboxes[0]).not.toHaveProperty('credentials');
@@ -126,7 +126,7 @@ describe('agent-email server runtime', () => {
     // Postgres 22P02 cast error; it must instead resolve to the owned account
     // and simply time out (a normal, retryable answer).
     const result = await runtime().waitForMessage({
-      mailbox: 'toby-agent@lobe.id',
+      mailbox: 'toby-agent@mail.example.com',
       timeoutMs: 1_200,
     });
 
@@ -139,18 +139,18 @@ describe('agent-email server runtime', () => {
     // its address. Before the fix this was refused as "not owned"; now it must
     // resolve the account and reach the (unconfigured) provider instead.
     const result = await runtime().sendMessage({
-      mailbox: 'toby-agent@lobe.id',
+      mailbox: 'toby-agent@mail.example.com',
       text: '839201',
       to: 'login@service.com',
     });
 
     expect(result.success).toBe(false);
-    expect(result.content).toContain('Failed to send from toby-agent@lobe.id');
+    expect(result.content).toContain('Failed to send from toby-agent@mail.example.com');
   });
 
   it('waitForMessage refuses an account the agent does not own without a DB error', async () => {
     const result = await runtime().waitForMessage({
-      mailbox: 'someone-else@lobe.id',
+      mailbox: 'someone-else@mail.example.com',
       timeoutMs: 1_200,
     });
 
@@ -243,7 +243,7 @@ describe('agent-email server runtime', () => {
       receivedAt: new Date(),
       text: 'Lunch tomorrow?',
       threadKey: 'thread_friend',
-      to: 'toby-agent@lobe.id',
+      to: 'toby-agent@mail.example.com',
     });
 
     const result = await runtime().sendMessage({
@@ -268,7 +268,7 @@ describe('agent-email server runtime', () => {
       subject: 'Lunch',
       text: 'Lunch tomorrow?',
       threadKey: 'thread_sent',
-      to: 'toby-agent@lobe.id',
+      to: 'toby-agent@mail.example.com',
     });
 
     const result = await runtime().sendMessage({
@@ -287,7 +287,7 @@ describe('agent-email server runtime', () => {
     expect(sent).toHaveLength(1);
     expect(sent[0]).toMatchObject({
       accountId: state.accountId,
-      fromAddress: 'toby-agent@lobe.id',
+      fromAddress: 'toby-agent@mail.example.com',
       providerMessageId: 'msg_out_1',
       subject: 'Re: Lunch',
       text: 'Sounds good',
@@ -307,7 +307,7 @@ describe('agent-email server runtime', () => {
     expect(listed.mailboxes).toEqual([]);
 
     const send = await runtime().sendMessage({
-      mailbox: 'toby-agent@lobe.id',
+      mailbox: 'toby-agent@mail.example.com',
       text: 'hi',
       to: 'someone@example.com',
     });
@@ -382,19 +382,19 @@ describe('agent-email server runtime', () => {
     }).create({
       agentId,
       capabilities: { receive: true, send: false },
-      identifier: 'listen-only@lobe.id',
+      identifier: 'listen-only@mail.example.com',
       kind: 'mail',
       provider: 'user',
     });
 
     const result = await runtime().sendMessage({
-      mailbox: 'listen-only@lobe.id',
+      mailbox: 'listen-only@mail.example.com',
       text: 'hi',
       to: 'someone@example.com',
     });
 
     expect(result.success).toBe(false);
-    expect(result.content).toContain('listen-only@lobe.id is receive-only');
+    expect(result.content).toContain('listen-only@mail.example.com is receive-only');
   });
 
   it('readInbox shows what a sender attached, as the provider holds it', async () => {
@@ -408,7 +408,7 @@ describe('agent-email server runtime', () => {
       providerMessageId: 'msg_photo',
       receivedAt: new Date(),
       text: '',
-      to: 'toby-agent@lobe.id',
+      to: 'toby-agent@mail.example.com',
     });
 
     const result = await runtime().readInbox({});

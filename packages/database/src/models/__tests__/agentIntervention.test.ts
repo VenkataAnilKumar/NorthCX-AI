@@ -16,7 +16,7 @@ import {
   userSettings,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import {
   AGENT_INTERVENTION_IDENTITY_CONFLICT,
   AGENT_INTERVENTION_INVALID_ACTION,
@@ -55,7 +55,7 @@ const createInstallRequest = () => ({
   fields: [{ id: 'confirm', label: 'Install', required: true, type: 'boolean' }],
 });
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const ownerId = 'agent-intervention-owner';
 const actorId = 'agent-intervention-collaborator';

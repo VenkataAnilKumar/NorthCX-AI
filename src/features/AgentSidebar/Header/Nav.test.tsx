@@ -1,7 +1,7 @@
 /**
  * @vitest-environment happy-dom
  */
-import type * as LobeUI from '@lobehub/ui';
+import type * as NorthCXUI from '@lobehub/ui';
 import { fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -17,7 +17,7 @@ vi.mock('@/features/NavPanel/ToggleLeftPanelButton', () => ({
   },
 }));
 vi.mock('@lobehub/ui', async (importOriginal) => {
-  const actual = await importOriginal<typeof LobeUI>();
+  const actual = await importOriginal<typeof NorthCXUI>();
   return {
     ...actual,
     // Real ActionIcon only surfaces `title` through a hover Tooltip, which

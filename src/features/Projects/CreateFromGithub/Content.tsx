@@ -29,7 +29,7 @@ interface FormState {
   duplicate?: 'identifier' | 'name';
   identifier: string;
   loading: boolean;
-  /** Explicit pick in this dialog; otherwise the workspace inbox agent, LobeAI. */
+  /** Explicit pick in this dialog; otherwise the workspace inbox agent, NorthCXAI. */
   mainAgentId?: string;
   mainAgentMode: MainAgentMode;
   name: string;
@@ -39,7 +39,7 @@ interface FormState {
 /**
  * New project from a GitHub repository: pick one the connected GitHub App can
  * read, or paste a URL, and the project is named after it, led by an existing
- * agent (LobeAI unless another is picked) or by one created for it, and created
+ * agent (NorthCXAI unless another is picked) or by one created for it, and created
  * with the repository attached as its environment —
  * no fields to fill unless the defaults are wrong.
  */

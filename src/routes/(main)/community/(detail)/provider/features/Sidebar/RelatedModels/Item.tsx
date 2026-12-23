@@ -4,7 +4,7 @@ import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ModelIcon } from '@/components/LobeIcons';
+import { ModelIcon } from '@/components/NorthCXIcons';
 import { ICON_DISPLAY_SIZE } from '@/const/iconSize';
 import { densityTokens } from '@/styles/density.stylex';
 import { type DiscoverProviderDetailModelItem } from '@/types/discover';
@@ -13,12 +13,12 @@ const styles = stylex.create({
   desc: {
     flex: '1',
     margin: '0',
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     color: cssVar.colorTextSecondary,
   },
   title: {
     margin: '0',
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     fontWeight: 500,
     color: { 'default': null, ':hover': cssVar.colorLink },
   },

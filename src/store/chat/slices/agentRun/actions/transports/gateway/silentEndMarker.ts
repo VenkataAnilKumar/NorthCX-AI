@@ -15,7 +15,7 @@ type RunningOperationMarker = NonNullable<NonNullable<ChatTopic['metadata']>['ru
  * Reading the marker alone kept a tab that missed the park's terminal frame
  * (for example a desktop window whose socket dropped while the Mac slept)
  * showing the run as working forever, with no question card, while a fresh web
- * tab showed the card at once (lobehub#23933).
+ * tab showed the card at once (northcx#23933).
  *
  * False when the status cannot be read: an unreadable status is not evidence
  * that the stream ended.

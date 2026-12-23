@@ -277,8 +277,8 @@ export class DroidAcpSession extends AcpAgentSession<
     return {
       clientCapabilities: {},
       clientInfo: {
-        name: 'lobehub',
-        title: 'LobeHub',
+        name: 'northcx',
+        title: 'NorthCX',
         version: this.options.clientVersion,
       },
       protocolVersion: ACP_PROTOCOL_VERSION,

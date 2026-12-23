@@ -28,7 +28,7 @@ const DELETE_RESULT_XML =
 const createRecordingS3 = () => {
   const requests: CapturedRequest[] = [];
   const s3 = new S3('test-access-key', 'test-secret-key', 'https://cos.ap-chengdu.myqcloud.com', {
-    bucket: 'lobe-1300000000',
+    bucket: 'northcx-1300000000',
     region: 'ap-chengdu',
   });
   const client = (s3 as unknown as { client: S3Client }).client;

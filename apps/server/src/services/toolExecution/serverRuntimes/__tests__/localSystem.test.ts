@@ -29,14 +29,14 @@ vi.mock('@/libs/trpc/utils/internalJwt', async (importOriginal) => ({
 }));
 vi.mock('@/envs/app', async (importOriginal) => {
   const actual = await importOriginal<typeof AppEnvModule>();
-  return { ...actual, appEnv: { ...actual.appEnv, APP_URL: 'https://app.lobehub.com' } };
+  return { ...actual, appEnv: { ...actual.appEnv, APP_URL: 'https://app.example.com' } };
 });
 
 // Import after mock setup
 const { localSystemRuntime } = await import('../localSystem');
 
 /** What a command's env carries once the run has its own sign-in. */
-const RUN_SIGN_IN = { LOBEHUB_JWT: 'run-token', LOBEHUB_SERVER: 'https://app.lobehub.com' };
+const RUN_SIGN_IN = { NORTHCX_JWT: 'run-token', NORTHCX_SERVER: 'https://app.example.com' };
 
 const deviceExecutionContext = () => ({
   activeDeviceId: 'device-1',
@@ -71,8 +71,8 @@ describe('localSystemRuntime', () => {
     it('should return a structured NO_ACTIVE_DEVICE result per API when activeDeviceId is missing', async () => {
       const context: ToolExecutionContext = {
         // Device-unrouted run WITH the picker still advertised: recovery via
-        // lobe-remote-device activation is possible.
-        toolManifestMap: { 'lobe-remote-device': {} as any },
+        // northcx-remote-device activation is possible.
+        toolManifestMap: { 'northcx-remote-device': {} as any },
         userId: 'user-1',
       };
 
@@ -92,7 +92,7 @@ describe('localSystemRuntime', () => {
 
       expect(result.success).toBe(false);
       expect(result.error).toMatchObject({ code: 'NO_ACTIVE_DEVICE' });
-      expect(result.content).toContain('lobe-remote-device.listOnlineDevices');
+      expect(result.content).toContain('northcx-remote-device.listOnlineDevices');
       expect(result.content).toContain('activateDevice');
       expect(result.content).toContain('desktop application or cli');
       // No device dispatch happened.
@@ -104,7 +104,7 @@ describe('localSystemRuntime', () => {
         toolManifestMap: {
           // Device-locked run: only local-system is present, the picker is
           // physically stripped, so recovery via activation is impossible.
-          'lobe-local-system': {} as any,
+          'northcx-local-system': {} as any,
         },
         userId: 'user-1',
       };
@@ -322,7 +322,7 @@ describe('localSystemRuntime', () => {
       expect(parseArgs()).toEqual({
         command: 'git status',
         cwd: '/Users/me/repo',
-        env: { LOBEHUB_DEVICE_ID: 'device-1' },
+        env: { NORTHCX_DEVICE_ID: 'device-1' },
       });
     });
 
@@ -334,7 +334,7 @@ describe('localSystemRuntime', () => {
       expect(parseArgs()).toEqual({
         command: 'git status',
         cwd: '/Users/me/repo',
-        env: { LOBEHUB_DEVICE_ID: 'device-1' },
+        env: { NORTHCX_DEVICE_ID: 'device-1' },
         sandbox: true,
         sandboxNetwork: false,
       });
@@ -485,7 +485,7 @@ describe('localSystemRuntime', () => {
       expect(parseArgs()).toEqual({
         command: 'ls',
         cwd: '/Users/me/repo',
-        env: { LOBEHUB_DEVICE_ID: 'device-1' },
+        env: { NORTHCX_DEVICE_ID: 'device-1' },
       });
     });
 
@@ -549,7 +549,7 @@ describe('localSystemRuntime', () => {
       const proxy = buildProxy(undefined);
       await proxy[LocalSystemApiName.runCommand]({ command: 'pwd' });
 
-      expect(parseArgs()).toEqual({ command: 'pwd', env: { LOBEHUB_DEVICE_ID: 'device-1' } });
+      expect(parseArgs()).toEqual({ command: 'pwd', env: { NORTHCX_DEVICE_ID: 'device-1' } });
     });
 
     // With nothing trusted to overwrite it with, an off-contract cwd is dropped
@@ -583,8 +583,8 @@ describe('localSystemRuntime', () => {
       await proxy[LocalSystemApiName.runCommand]({ command: 'lh agent edit agt_1 -t x' });
 
       expect(parseArgs().env).toEqual({
-        LOBEHUB_DEVICE_ID: 'device-1',
-        LOBEHUB_WORKSPACE_ID: 'ws-42',
+        NORTHCX_DEVICE_ID: 'device-1',
+        NORTHCX_WORKSPACE_ID: 'ws-42',
       });
     });
 
@@ -603,12 +603,12 @@ describe('localSystemRuntime', () => {
 
       expect(parseArgs().env).toEqual({
         ...RUN_SIGN_IN,
-        LOBEHUB_AGENT_ID: 'agt-1',
-        LOBEHUB_DEVICE_ID: 'device-1',
-        LOBEHUB_MODEL: 'claude-sonnet-5-5',
-        LOBEHUB_OPERATION_ID: 'op-1',
-        LOBEHUB_PROVIDER: 'anthropic',
-        LOBEHUB_TOPIC_ID: 'tpc-1',
+        NORTHCX_AGENT_ID: 'agt-1',
+        NORTHCX_DEVICE_ID: 'device-1',
+        NORTHCX_MODEL: 'claude-sonnet-5-5',
+        NORTHCX_OPERATION_ID: 'op-1',
+        NORTHCX_PROVIDER: 'anthropic',
+        NORTHCX_TOPIC_ID: 'tpc-1',
       });
     });
 
@@ -616,13 +616,13 @@ describe('localSystemRuntime', () => {
       const proxy = buildProxy({ model: 'claude-sonnet-5-5', topicId: 'tpc-1' });
       await proxy[LocalSystemApiName.runCommand]({
         command: 'adeck start --artifact doc/x',
-        env: { LOBEHUB_MODEL: 'model-explicit' },
+        env: { NORTHCX_MODEL: 'model-explicit' },
       });
 
       expect(parseArgs().env).toEqual({
-        LOBEHUB_DEVICE_ID: 'device-1',
-        LOBEHUB_MODEL: 'model-explicit',
-        LOBEHUB_TOPIC_ID: 'tpc-1',
+        NORTHCX_DEVICE_ID: 'device-1',
+        NORTHCX_MODEL: 'model-explicit',
+        NORTHCX_TOPIC_ID: 'tpc-1',
       });
     });
 
@@ -631,7 +631,7 @@ describe('localSystemRuntime', () => {
       await proxy[LocalSystemApiName.runCommand]({ command: 'lh agent list' });
 
       expect(mockSignHeteroOperationJWT).not.toHaveBeenCalled();
-      expect(parseArgs().env).not.toHaveProperty('LOBEHUB_JWT');
+      expect(parseArgs().env).not.toHaveProperty('NORTHCX_JWT');
     });
 
     // Regression: the run ids marked the command as inside an agent run, where
@@ -661,7 +661,7 @@ describe('localSystemRuntime', () => {
       await proxy[LocalSystemApiName.runCommand]({ command: 'lh gen text hi' });
 
       expect(mockSignHeteroOperationJWT).not.toHaveBeenCalled();
-      expect(parseArgs().env).not.toHaveProperty('LOBEHUB_JWT');
+      expect(parseArgs().env).not.toHaveProperty('NORTHCX_JWT');
     });
 
     it('still runs the command when signing fails', async () => {
@@ -671,8 +671,8 @@ describe('localSystemRuntime', () => {
 
       expect(mockExecuteToolCall).toHaveBeenCalledTimes(1);
       expect(parseArgs().env).toEqual({
-        LOBEHUB_DEVICE_ID: 'device-1',
-        LOBEHUB_OPERATION_ID: 'op-1',
+        NORTHCX_DEVICE_ID: 'device-1',
+        NORTHCX_OPERATION_ID: 'op-1',
       });
     });
 
@@ -683,7 +683,7 @@ describe('localSystemRuntime', () => {
       // Gateway addressing drops the workspace (no `workspace:<id>` connection
       // for this device) — the CONTENT scope must not follow it down.
       expect(mockExecuteToolCall.mock.calls[0][0].workspaceId).toBeUndefined();
-      expect(parseArgs().env).toMatchObject({ LOBEHUB_WORKSPACE_ID: 'ws-42' });
+      expect(parseArgs().env).toMatchObject({ NORTHCX_WORKSPACE_ID: 'ws-42' });
     });
 
     // Regression: injection used to be gated on detecting `lh` in command
@@ -700,14 +700,14 @@ describe('localSystemRuntime', () => {
       const proxy = buildProxy({ workspaceId: 'ws-42' });
       await proxy[LocalSystemApiName.runCommand]({ command });
 
-      expect(parseArgs().env).toMatchObject({ LOBEHUB_WORKSPACE_ID: 'ws-42' });
+      expect(parseArgs().env).toMatchObject({ NORTHCX_WORKSPACE_ID: 'ws-42' });
     });
 
     it('does not inject a workspace scope in a personal run', async () => {
       const proxy = buildProxy({});
       await proxy[LocalSystemApiName.runCommand]({ command: 'lh agent list' });
 
-      expect(parseArgs().env).not.toHaveProperty('LOBEHUB_WORKSPACE_ID');
+      expect(parseArgs().env).not.toHaveProperty('NORTHCX_WORKSPACE_ID');
     });
 
     // Regression: only the workspace scope travelled, so `lh goal plan` on the
@@ -721,8 +721,8 @@ describe('localSystemRuntime', () => {
 
       expect(parseArgs().env).toEqual({
         ...RUN_SIGN_IN,
-        LOBEHUB_DEVICE_ID: 'device-1',
-        LOBEHUB_OPERATION_ID: 'op-1',
+        NORTHCX_DEVICE_ID: 'device-1',
+        NORTHCX_OPERATION_ID: 'op-1',
       });
     });
 
@@ -732,9 +732,9 @@ describe('localSystemRuntime', () => {
 
       expect(parseArgs().env).toEqual({
         ...RUN_SIGN_IN,
-        LOBEHUB_DEVICE_ID: 'device-1',
-        LOBEHUB_OPERATION_ID: 'op-1',
-        LOBEHUB_WORKSPACE_ID: 'ws-42',
+        NORTHCX_DEVICE_ID: 'device-1',
+        NORTHCX_OPERATION_ID: 'op-1',
+        NORTHCX_WORKSPACE_ID: 'ws-42',
       });
     });
 
@@ -742,10 +742,10 @@ describe('localSystemRuntime', () => {
       const proxy = buildProxy({ workspaceId: 'ws-42' });
       await proxy[LocalSystemApiName.runCommand]({
         command: 'lh agent list',
-        env: { LOBEHUB_WORKSPACE_ID: 'ws-explicit' },
+        env: { NORTHCX_WORKSPACE_ID: 'ws-explicit' },
       });
 
-      expect(parseArgs().env).toMatchObject({ LOBEHUB_WORKSPACE_ID: 'ws-explicit' });
+      expect(parseArgs().env).toMatchObject({ NORTHCX_WORKSPACE_ID: 'ws-explicit' });
     });
   });
 });

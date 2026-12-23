@@ -38,7 +38,7 @@ describe('OIDC Provider - Market Client Integration', () => {
       vi.doMock('@/envs/app', () => ({
         appEnv: {
           APP_URL: 'https://example.com',
-          MARKET_BASE_URL: 'https://market.lobehub.com',
+          MARKET_BASE_URL: 'https://market.example.com',
         },
       }));
 
@@ -57,7 +57,7 @@ describe('OIDC Provider - Market Client Integration', () => {
       }));
 
       const { defaultClients } = await import('./config');
-      const client = defaultClients.find((c) => c.client_id === 'lobehub-acceptance');
+      const client = defaultClients.find((c) => c.client_id === 'northcx-acceptance');
 
       expect(client?.client_name).toBe('NorthCX Acceptance');
       expect(client?.redirect_uris).toEqual(['https://example.com/oidc/acceptance/callback']);
@@ -70,14 +70,14 @@ describe('OIDC Provider - Market Client Integration', () => {
     it('should not register lobot-mobile in the open-source distribution', async () => {
       vi.doMock('@/envs/app', () => ({
         appEnv: {
-          APP_URL: 'https://app.lobehub.com',
+          APP_URL: 'https://app.example.com',
           MARKET_BASE_URL: undefined,
         },
       }));
 
       const { default: Provider } = await import('oidc-provider');
       const { defaultClients } = await import('./config');
-      const provider = new Provider('https://app.lobehub.com/oidc', { clients: defaultClients });
+      const provider = new Provider('https://app.example.com/oidc', { clients: defaultClients });
       const lobotClient = await provider.Client.find('lobot-mobile');
 
       expect(await provider.Client.find('toby')).toBeUndefined();
@@ -95,7 +95,7 @@ describe('OIDC Provider - Market Client Integration', () => {
       }));
 
       const module = await import('./provider');
-      expect(module.API_AUDIENCE).toBe('urn:lobehub:chat');
+      expect(module.API_AUDIENCE).toBe('urn:northcx:chat');
 
       vi.doUnmock('@/envs/app');
     }, 10000);

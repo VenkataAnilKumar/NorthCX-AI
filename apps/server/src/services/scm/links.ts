@@ -9,12 +9,12 @@ import {
   works,
   workspaceMembers,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { SCM_WRITE_ROLES } from './scope';
 
 /**
- * Resolve which LobeHub records a provider change request belongs to. Three
+ * Resolve which NorthCX records a provider change request belongs to. Three
  * sources, in order of trust:
  *
  * 1. The acceptance link the `pr` skill puts in the PR body
@@ -59,7 +59,7 @@ export const parseAcceptanceIds = (text: string | null | undefined): string[] =>
  * Who a change request's links may be resolved against.
  *
  * - `author` — the provider named the pull request's author, and that
- *   account is linked to a LobeHub user. The strongest signal we get: it
+ *   account is linked to a NorthCX user. The strongest signal we get: it
  *   comes from a signature-verified webhook, not from text anyone can
  *   write, and it identifies the person whose agent opened the pull
  *   request. Their records are in scope wherever they live, so an agent
@@ -74,9 +74,9 @@ export type ScmLinkScope =
   | { kind: 'author'; userId: string }
   | { kind: 'installation'; userId: string; workspaceId?: string | null };
 
-/** Resolve the pull request's author to a LobeHub user, when we know them. */
+/** Resolve the pull request's author to a NorthCX user, when we know them. */
 export const resolveChangeRequestOwner = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   params: {
     authorExternalId?: string | null;
     installation: { userId: string; workspaceId?: string | null };
@@ -129,7 +129,7 @@ export interface ResolvedChangeRequestLinks {
 type ScopePin = string | null | undefined;
 
 const inScope = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   table: { userId: SQL.Aliased | any; workspaceId: any },
   scope: ScmLinkScope,
   pin: ScopePin,
@@ -183,7 +183,7 @@ const inScope = (
  * own tenant, as before.
  */
 const inTenantScope = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   table: { userId: SQL.Aliased | any; workspaceId: any },
   scope: ScmLinkScope,
   pin: ScopePin,
@@ -217,7 +217,7 @@ const inTenantScope = (
 };
 
 export const resolveChangeRequestLinks = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   params: ResolveLinksParams,
 ): Promise<ResolvedChangeRequestLinks> => {
   const links: ScmChangeRequestLinks = {};

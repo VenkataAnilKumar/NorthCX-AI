@@ -10,7 +10,7 @@ import type {
   ChatStreamPayload,
   GenerateObjectPayload,
 } from '../../types';
-import type { ILobeAgentRuntimeErrorType } from '../../types/error';
+import type { INorthCXAgentRuntimeErrorType } from '../../types/error';
 import type { CreateImagePayload, CreateImageResponse } from '../../types/image';
 import type {
   CreateVideoPayload,
@@ -26,10 +26,10 @@ import type { ResponsesToolAnchoringMode } from '../protocols/openaiResponses/to
 import type { ChatPayloadForTransformStream } from '../streams/protocol';
 import type { DecideConfig } from './decide';
 
-// OpenAI SDK v6 widened `apiKey` to `string | ApiKeySetter`; lobehub only ever
+// OpenAI SDK v6 widened `apiKey` to `string | ApiKeySetter`; northcx only ever
 // passes a plain string, so narrow it back to keep `.trim()` / string assignments valid.
-export type LobeClientOptions = Omit<ClientOptions, 'apiKey'> & { apiKey?: string };
-export type ConstructorOptions<T extends Record<string, any> = any> = LobeClientOptions &
+export type NorthCXClientOptions = Omit<ClientOptions, 'apiKey'> & { apiKey?: string };
+export type ConstructorOptions<T extends Record<string, any> = any> = NorthCXClientOptions &
   ModelIdMappingOptions &
   T;
 export type OpenAIExtraParams = { prompt_cache_key?: string; safety_identifier?: string };
@@ -123,7 +123,7 @@ export interface OpenAICompatibleFactoryOptions<T extends Record<string, any> = 
     handleStreamBizErrorType?: (error: {
       message: string;
       name: string;
-    }) => ILobeAgentRuntimeErrorType | undefined;
+    }) => INorthCXAgentRuntimeErrorType | undefined;
     handleTransformResponseToStream?: (
       data: OpenAI.ChatCompletion,
     ) => ReadableStream<OpenAI.ChatCompletionChunk>;
@@ -156,8 +156,8 @@ export interface OpenAICompatibleFactoryOptions<T extends Record<string, any> = 
   };
   decide?: DecideConfig;
   errorType?: {
-    bizError: ILobeAgentRuntimeErrorType;
-    invalidAPIKey: ILobeAgentRuntimeErrorType;
+    bizError: INorthCXAgentRuntimeErrorType;
+    invalidAPIKey: INorthCXAgentRuntimeErrorType;
   };
   generateObject?: {
     /**

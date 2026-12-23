@@ -9,9 +9,7 @@ import { AgentRuntimeService } from '..';
 import { setUpService } from './testUtils';
 
 vi.mock('@northcx/model-runtime', (...args) =>
-  import('./testUtils').then((m) =>
-    (m.lobechatModelRuntimeModule as (...a: any[]) => any)(...args),
-  ),
+  import('./testUtils').then((m) => (m.northcxModelRuntimeModule as (...a: any[]) => any)(...args)),
 );
 
 const { ssrfSafeFetch: mockSsrfSafeFetch } = vi.hoisted(() => ({ ssrfSafeFetch: vi.fn() }));
@@ -83,9 +81,7 @@ vi.mock('@/server/modules/AgentRuntime', (...args) =>
 // Keeps the real status predicates + package-hosted executors (e.g. `finish`),
 // so this mock survives future executor migrations without edits.
 vi.mock('@northcx/agent-runtime', (...args) =>
-  import('./testUtils').then((m) =>
-    (m.lobechatAgentRuntimeModule as (...a: any[]) => any)(...args),
-  ),
+  import('./testUtils').then((m) => (m.northcxAgentRuntimeModule as (...a: any[]) => any)(...args)),
 );
 
 vi.mock('@/server/services/queue', (...args) =>
@@ -173,7 +169,7 @@ describe('AgentRuntimeService', () => {
             data: 'Search found 3 results for "weather"',
             executionTime: 120,
             isSuccess: true,
-            toolCall: { identifier: 'lobe-web-browsing', apiName: 'search', id: 'tc-1' },
+            toolCall: { identifier: 'northcx-web-browsing', apiName: 'search', id: 'tc-1' },
             toolCallId: 'tc-1',
           },
           session: {
@@ -198,7 +194,7 @@ describe('AgentRuntimeService', () => {
           toolsResult: [
             expect.objectContaining({
               apiName: 'search',
-              identifier: 'lobe-web-browsing',
+              identifier: 'northcx-web-browsing',
               output: 'Search found 3 results for "weather"',
             }),
           ],

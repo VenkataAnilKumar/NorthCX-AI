@@ -17,7 +17,7 @@ const execFileAsync = promisify(execFile);
 
 /**
  * Cleanup and restore of the worktrees the app created for a conversation
- * (`~/.lobehub/worktrees/<repoKey>/<branch>`). Everything that decides whether
+ * (`~/.northcx/worktrees/<repoKey>/<branch>`). Everything that decides whether
  * a folder may be deleted runs here, on the device that holds it: the server
  * only names a path, and a path is acted on only when every guard agrees it is
  * a linked worktree of that source repo inside the app's worktree root.
@@ -30,7 +30,7 @@ const GIT_TIMEOUT_MS = 15_000;
 /** Node's `rm` retries EBUSY / ENOTEMPTY / EPERM (Windows file locks, a watcher). */
 const RM_RETRY = { maxRetries: 5, retryDelay: 200 } as const;
 
-export const defaultOwnedWorktreeRoot = () => path.join(homedir(), '.lobehub', 'worktrees');
+export const defaultOwnedWorktreeRoot = () => path.join(homedir(), '.northcx', 'worktrees');
 
 const git = async (cwd: string, args: string[], timeout = GIT_TIMEOUT_MS) =>
   (await execFileAsync('git', args, { cwd, maxBuffer: 16 * 1024 * 1024, timeout })).stdout;
@@ -144,7 +144,7 @@ const assertOwner = async (
 
 /**
  * A detached HEAD whose commits no branch holds would lose them with the
- * worktree. Give them a branch first (`lobehub/detached-<sha>`) and report it,
+ * worktree. Give them a branch first (`northcx/detached-<sha>`) and report it,
  * so they survive and a restore checks them out again.
  */
 const keepDetachedCommits = async (sourcePath: string, worktreePath: string) => {
@@ -153,7 +153,7 @@ const keepDetachedCommits = async (sourcePath: string, worktreePath: string) => 
     await git(sourcePath, ['for-each-ref', '--count=1', '--contains', head, 'refs/heads'])
   ).trim();
   if (holders) return undefined;
-  const branch = `lobehub/detached-${head.slice(0, 12)}`;
+  const branch = `northcx/detached-${head.slice(0, 12)}`;
   await git(sourcePath, ['branch', '--force', branch, head]);
   return branch;
 };

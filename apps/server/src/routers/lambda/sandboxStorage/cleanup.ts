@@ -18,7 +18,7 @@ import {
 import { instanceProcedure, mapStorageError } from './procedures';
 import { driveSchema, relativePathSchema, topicIdSchema } from './schemas';
 
-const log = debug('lobe-server:sandbox:drive-cleanup');
+const log = debug('northcx-server:sandbox:drive-cleanup');
 
 /** One batch, matching the storage service's own ceiling. */
 export const MAX_DELETE_PATHS = 100;

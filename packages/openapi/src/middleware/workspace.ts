@@ -9,7 +9,7 @@ import { workspaceMembers, workspaces } from '@/database/schemas';
 
 import { ApiException } from '../common/errors';
 
-const log = debug('lobe-hono:workspace-middleware');
+const log = debug('northcx-hono:workspace-middleware');
 
 export const OPENAPI_WORKSPACE_HEADER = 'X-Workspace-Id';
 

@@ -18,7 +18,7 @@ import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
 import { TopicModel } from '@/database/models/topic';
 import { GoalRepository } from '@/database/repositories/goal';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AiAgentService } from '@/server/services/aiAgent';
 import { readDeviceDispatchRoute } from '@/server/services/aiAgent/helpers/heteroErrors';
 import { TopicStartReservationError } from '@/server/services/aiAgent/topicStartReservation';
@@ -75,7 +75,7 @@ const FEEDBACK_NOTE_LIMIT = 20;
 /** Durable wakeups around ordinary CLI-capable Agent runs. No supervisor builtin tools. */
 export class GoalManagerService {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}
@@ -168,7 +168,7 @@ export class GoalManagerService {
   stop = async (graph: GoalGraphSnapshot, options?: { ownerConfirmsExit?: boolean }) => {
     const state = graph.goal.config?.managerState;
     if (!state || state.consumed) return;
-    const findRun = (db: LobeChatDatabase, receipt: GoalManagerState) => {
+    const findRun = (db: NorthCXDatabase, receipt: GoalManagerState) => {
       const operations = new AgentOperationModel(db, this.userId, this.workspaceId);
       return receipt.operationId
         ? operations.findById(receipt.operationId)

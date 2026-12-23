@@ -74,4 +74,4 @@ export const params = {
   provider: ModelProvider.Github,
 } satisfies OpenAICompatibleFactoryOptions;
 
-export const LobeGithubAI = createOpenAICompatibleRuntime(params);
+export const NorthCXGithubAI = createOpenAICompatibleRuntime(params);

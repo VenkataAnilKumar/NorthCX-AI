@@ -1,7 +1,7 @@
 import { isRetiredTopicStatus } from '@northcx/types';
 
 import { TopicModel } from '@/database/models/topic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { scheduleWorktreeCleanup } from '@/server/services/worktreeCleanup';
 
 /**
@@ -27,7 +27,7 @@ export class TopicArchiveService {
   private readonly topicModel: TopicModel;
 
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {

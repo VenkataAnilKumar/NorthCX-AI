@@ -203,7 +203,7 @@ describe('OIDC access control', () => {
       expect(revocableIssuedAt({ iat: 100 })).toBe(100);
     });
 
-    it('skips tokens LobeHub minted for itself', () => {
+    it('skips tokens NorthCX minted for itself', () => {
       expect(revocableIssuedAt({ iat: 100, purpose: 'cli-sandbox' })).toBeUndefined();
       expect(revocableIssuedAt({ iat: 100, purpose: 'hetero-operation' })).toBeUndefined();
     });

@@ -77,7 +77,7 @@ describe('Redis domain service', () => {
       tools: ['tool'],
     }));
     expect(set).toHaveBeenCalledWith(
-      'lobehub_skill_tools:v1:u:github:date|account',
+      'northcx_skill_tools:v1:u:github:date|account',
       JSON.stringify({ source: 'live', tools: ['tool'] }),
       { px: 600_000 },
     );

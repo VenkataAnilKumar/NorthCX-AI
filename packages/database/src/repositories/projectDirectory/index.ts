@@ -19,7 +19,7 @@ import {
   projectWorkingDirectories,
   topics,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { joinTopicAgentsToProjects } from '../../utils/projectTopicAgents';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import { mergeRepositories, ProjectEnvironmentRepository } from '../projectEnvironment';
@@ -107,7 +107,7 @@ export interface BindProjectDirectoryInput {
  */
 export class ProjectDirectoryRepository {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}
@@ -130,7 +130,7 @@ export class ProjectDirectoryRepository {
   async bind(input: BindProjectDirectoryInput) {
     const project = await this.assertManageableProject(input.projectId);
     return this.db.transaction(async (tx) => {
-      const db = tx as LobeChatDatabase;
+      const db = tx as NorthCXDatabase;
       const instanceModel = new EnvironmentInstanceModel(db, this.userId, this.workspaceId);
       const directoryModel = new ProjectWorkingDirectoryModel(db, this.userId, this.workspaceId);
       // Serialize bindings of the same device, including bindings from different projects.
@@ -281,7 +281,7 @@ export class ProjectDirectoryRepository {
   async associateTopic(projectId: string, topicId: string, directoryId?: string) {
     await this.assertManageableProject(projectId);
     return this.db.transaction(async (tx) => {
-      const db = tx as LobeChatDatabase;
+      const db = tx as NorthCXDatabase;
       const directory = directoryId
         ? await new ProjectWorkingDirectoryModel(db, this.userId, this.workspaceId).resolve(
             directoryId,
@@ -371,7 +371,7 @@ export class ProjectDirectoryRepository {
   async remove(projectId: string, directoryId: string) {
     await this.assertManageableProject(projectId);
     return this.db.transaction(async (tx) => {
-      const db = tx as LobeChatDatabase;
+      const db = tx as NorthCXDatabase;
       const bound = await db
         .select()
         .from(topics)
@@ -415,7 +415,7 @@ export class ProjectDirectoryRepository {
   async relocate(input: RelocateProjectDirectoryInput) {
     await this.assertManageableProject(input.projectId);
     return this.db.transaction(async (tx) => {
-      const db = tx as LobeChatDatabase;
+      const db = tx as NorthCXDatabase;
       const current = (
         await new ProjectWorkingDirectoryModel(db, this.userId, this.workspaceId).list(
           input.projectId,
@@ -518,7 +518,7 @@ export class ProjectDirectoryRepository {
   async reorderExecutionEnvironments(projectId: string, order: string[]) {
     const project = await this.assertManageableProject(projectId);
     return this.db.transaction(async (tx) => {
-      const db = tx as LobeChatDatabase;
+      const db = tx as NorthCXDatabase;
       const environment = await ProjectEnvironmentRepository.ensure(db, project);
       const directoryIds = order.filter((id) => id !== 'sandbox');
       if (directoryIds.length > 0) {
@@ -569,7 +569,7 @@ export class ProjectDirectoryRepository {
   }
 
   private static async sandboxOrder(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     projectId: string,
     environmentId: string,
   ): Promise<number> {
@@ -591,7 +591,7 @@ export class ProjectDirectoryRepository {
    * end, after whatever the person put ahead of it.
    */
   private static async placeNewDirectory<T extends { id: string; sortOrder: number }>(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     projectId: string,
     environmentId: string,
     directory: T,
@@ -631,7 +631,7 @@ export class ProjectDirectoryRepository {
 
   async moveTopic(topicId: string, directoryId: string) {
     return this.db.transaction(async (tx) => {
-      const db = tx as LobeChatDatabase;
+      const db = tx as NorthCXDatabase;
       const [topic] = await db
         .select()
         .from(topics)
@@ -694,7 +694,7 @@ export class ProjectDirectoryRepository {
    */
   async requestTopicMove(topicId: string, directoryId: string) {
     return this.db.transaction(async (tx) => {
-      const db = tx as LobeChatDatabase;
+      const db = tx as NorthCXDatabase;
       const [topic] = await db
         .select()
         .from(topics)
@@ -747,7 +747,7 @@ export class ProjectDirectoryRepository {
     target: { deviceId: string; path: string },
   ) {
     return this.db.transaction(async (tx) => {
-      const db = tx as LobeChatDatabase;
+      const db = tx as NorthCXDatabase;
       const [topic] = await db
         .select()
         .from(topics)
@@ -797,7 +797,7 @@ export class ProjectDirectoryRepository {
    */
   async applyPendingTopicMove(topicId: string) {
     return this.db.transaction(async (tx) => {
-      const db = tx as LobeChatDatabase;
+      const db = tx as NorthCXDatabase;
       const [topic] = await db
         .select()
         .from(topics)
@@ -883,7 +883,7 @@ export class ProjectDirectoryRepository {
   }
 
   private async assertAgentCanUseDevice(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     agentId: string | null,
     deviceId: string,
   ) {

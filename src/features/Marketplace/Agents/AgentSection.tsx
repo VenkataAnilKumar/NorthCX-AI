@@ -19,7 +19,7 @@ export const agentGridStyles = stylex.create({
       'default': 'repeat(3, minmax(0, 1fr))',
       '@media (max-width: 720px)': 'minmax(0, 1fr)',
     },
-    gap: densityTokens['--lobe-density-space-base'],
+    gap: densityTokens['--northcx-density-space-base'],
   },
   divider: {
     height: 1,
@@ -31,11 +31,11 @@ export const agentGridStyles = stylex.create({
       'default': 'repeat(2, minmax(0, 1fr))',
       '@media (max-width: 720px)': 'minmax(0, 1fr)',
     },
-    columnGap: densityTokens['--lobe-density-space-xl'],
-    rowGap: densityTokens['--lobe-density-space2xs'],
+    columnGap: densityTokens['--northcx-density-space-xl'],
+    rowGap: densityTokens['--northcx-density-space2xs'],
   },
   header: {
-    paddingBlock: densityTokens['--lobe-density-space-sm'],
+    paddingBlock: densityTokens['--northcx-density-space-sm'],
   },
 });
 

@@ -2,8 +2,8 @@ import type { IR } from '@hey-api/openapi-ts';
 import { defineConfig } from '@hey-api/openapi-ts';
 
 /**
- * SDK structure: `new LobeHub(...)` root instance with one resource group per
- * top-level path segment — `lobehub.agents.list()`, `lobehub.files.uploadBatch()`.
+ * SDK structure: `new NorthCX(...)` root instance with one resource group per
+ * top-level path segment — `northcx.agents.list()`, `northcx.files.uploadBatch()`.
  *
  * The spec owns the names: every operationId is `<resource>.<method>` (see
  * `packages/openapi/src/common/operation-id.ts`), so nesting is a plain split.
@@ -28,7 +28,7 @@ export default defineConfig({
       name: '@hey-api/sdk',
       operations: {
         container: 'class',
-        containerName: 'LobeHub',
+        containerName: { casing: 'preserve', name: 'NorthCX' },
         methods: 'instance',
         nesting,
         strategy: 'single',

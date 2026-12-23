@@ -1,9 +1,9 @@
 import { and, desc, eq, sql } from 'drizzle-orm';
 
 import { verifyRuns } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
-export const latestPreviewUrl = async (db: LobeChatDatabase, acceptanceId: string) => {
+export const latestPreviewUrl = async (db: NorthCXDatabase, acceptanceId: string) => {
   const [run] = await db
     .select({ previewUrl: sql<string>`${verifyRuns.metadata}->>'previewUrl'` })
     .from(verifyRuns)
@@ -18,7 +18,7 @@ export const latestPreviewUrl = async (db: LobeChatDatabase, acceptanceId: strin
   return run?.previewUrl;
 };
 
-export const latestPreviewOrigin = async (db: LobeChatDatabase, acceptanceId: string) => {
+export const latestPreviewOrigin = async (db: NorthCXDatabase, acceptanceId: string) => {
   const previewUrl = await latestPreviewUrl(db, acceptanceId);
   if (!previewUrl) return undefined;
   try {

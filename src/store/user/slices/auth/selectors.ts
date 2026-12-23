@@ -1,4 +1,4 @@
-import { type LobeUser, type SSOProvider } from '@northcx/types';
+import { type NorthCXUser, type SSOProvider } from '@northcx/types';
 import { t } from 'i18next';
 
 import { type UserStore } from '@/store/user';
@@ -24,7 +24,7 @@ export const userProfileSelectors = {
   nickName,
   userAvatar: (s: UserStore): string => s.user?.avatar || '',
   userId: (s: UserStore) => s.user?.id,
-  userProfile: (s: UserStore): LobeUser | null | undefined => s.user,
+  userProfile: (s: UserStore): NorthCXUser | null | undefined => s.user,
   username,
 };
 

@@ -6,7 +6,7 @@ import {
   DECISION_MODEL_SUFFIX,
   DECISION_MODEL_WHITELIST,
   IMAGE_GENERATION_MODEL_WHITELIST,
-  LOBE_DEFAULT_MODEL_LIST,
+  NORTHCX_DEFAULT_MODEL_LIST,
 } from 'model-bank';
 
 export {
@@ -19,7 +19,7 @@ export {
 const toDecisionModel = (model: ChatModelCard): ChatModelCard => {
   const id = `${model.id}${DECISION_MODEL_SUFFIX}`;
   // The chat card's abilities and output pricing do not apply to the decision endpoint.
-  const builtin = LOBE_DEFAULT_MODEL_LIST.find(
+  const builtin = NORTHCX_DEFAULT_MODEL_LIST.find(
     (card) => card.id === id && card.type === 'decision',
   );
 

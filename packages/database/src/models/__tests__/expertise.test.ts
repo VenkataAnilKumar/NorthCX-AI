@@ -21,10 +21,10 @@ import {
   verifyRuns,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { ExpertiseModel } from '../expertise';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'expertise-model-test-user';
 const runId = '6432288d-281b-4ffa-839f-8e8f45502f57';
 const lessonId = '7e21f858-688d-4a20-9866-51a256f2154a';
@@ -390,7 +390,7 @@ describe('ExpertiseModel', () => {
         domainFilter: '设计体系',
         id: 'rules-domain-2',
         slug: 'rules-domain-2',
-        title: 'LobeHub 设计体系',
+        title: 'NorthCX 设计体系',
         userId,
       },
       {
@@ -452,7 +452,7 @@ describe('ExpertiseModel', () => {
 
     const groups = await new ExpertiseModel(serverDB, userId).listRules();
 
-    expect(groups.map((g) => g.domain.title)).toEqual(['我的交付审美', 'LobeHub 设计体系']);
+    expect(groups.map((g) => g.domain.title)).toEqual(['我的交付审美', 'NorthCX 设计体系']);
     // The reviewer's own order, not hit count: they said the order matters.
     expect(groups[0].rules.map(({ code }) => code)).toEqual(['P-02', 'P-01']);
     expect(groups[0].rules[0].enforcement).toBe('remind');
@@ -491,8 +491,8 @@ describe('ExpertiseModel', () => {
     await serverDB.insert(projects).values({
       coordinatorAgentId: 'rules-agent',
       id: 'rules-project',
-      identifier: 'LOBE',
-      name: 'lobehub',
+      identifier: 'NORTHCX',
+      name: 'northcx',
       userId,
     });
     await serverDB.insert(expertiseDomains).values([
@@ -501,7 +501,7 @@ describe('ExpertiseModel', () => {
         domainFilter: '项目里的打回',
         id: 'project-domain',
         slug: 'project-domain',
-        title: 'lobehub 的规矩',
+        title: 'northcx 的规矩',
         userId,
       },
       {
@@ -522,7 +522,7 @@ describe('ExpertiseModel', () => {
 
     expect(groups.find((g) => g.domain.id === 'project-domain')?.owner).toEqual({ kind: 'mine' });
     expect(groups.find((g) => g.domain.id === 'project-domain')?.scopes).toEqual([
-      { id: 'rules-project', kind: 'project', title: 'lobehub' },
+      { id: 'rules-project', kind: 'project', title: 'northcx' },
     ]);
     // Agent self-learning is listed too, owned by its agent, after every group of the reviewer's.
     expect(groups.at(-1)?.domain.id).toBe('agent-domain');
@@ -908,7 +908,7 @@ describe('ExpertiseModel', () => {
         .for('update');
       reportLocked();
       await released;
-      await new ExpertiseModel(tx as LobeChatDatabase, userId).insertMaterialRun({
+      await new ExpertiseModel(tx as NorthCXDatabase, userId).insertMaterialRun({
         domainId: 'rules-domain',
         reflectionKey: 'material:text:other',
         subjectId: 'other',
@@ -1334,7 +1334,7 @@ describe('ExpertiseModel', () => {
     // The newly opened group lands after the ones already there, not at the top.
     expect(groups.map((g) => g.domain.title)).toEqual([
       '我的交付审美',
-      'LobeHub 设计体系',
+      'NorthCX 设计体系',
       'OSS 工程规范',
     ]);
     // The reused group keeps its own gate question; the caller does not get to overwrite it.

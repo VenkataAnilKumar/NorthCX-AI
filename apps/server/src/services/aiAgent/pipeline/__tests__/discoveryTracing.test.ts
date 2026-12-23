@@ -54,7 +54,7 @@ describe('markDegradedStage', () => {
   it('marks a stage that absorbed failures as errored', () => {
     markDegradedStage(span as any, 2, 'skill discovery requests');
 
-    expect(span.setAttribute).toHaveBeenCalledWith('lobehub.tool_discovery.failure_count', 2);
+    expect(span.setAttribute).toHaveBeenCalledWith('northcx.tool_discovery.failure_count', 2);
     expect(span.setStatus).toHaveBeenCalledWith({
       code: SpanStatusCode.ERROR,
       message: '2 skill discovery requests failed',
@@ -64,7 +64,7 @@ describe('markDegradedStage', () => {
   it('leaves a clean stage unmarked', () => {
     markDegradedStage(span as any, 0, 'metadata lookups');
 
-    expect(span.setAttribute).toHaveBeenCalledWith('lobehub.tool_discovery.failure_count', 0);
+    expect(span.setAttribute).toHaveBeenCalledWith('northcx.tool_discovery.failure_count', 0);
     expect(span.setStatus).not.toHaveBeenCalled();
   });
 });

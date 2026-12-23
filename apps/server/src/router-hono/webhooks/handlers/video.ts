@@ -31,7 +31,7 @@ import { VideoGenerationService } from '@/server/services/generation/video';
 import { measureVideoOutputUsage } from '@/server/services/generation/videoOutputUsage';
 import { sanitizeFileName } from '@/utils/sanitizeFileName';
 
-const log = debug('lobe-video:webhook');
+const log = debug('northcx-video:webhook');
 
 /** Constant-time string comparison that handles different lengths safely */
 const safeCompare = (a: string, b: string): boolean => {

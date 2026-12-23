@@ -26,7 +26,7 @@ export type {
  * The scanner recognizes two kinds of edit-producing sources: STRUCTURED ones
  * (cloud-sandbox + local-system writeFile/editFile/moveFiles, codex
  * file_change, claude-code Edit/Write/MultiEdit) plus HETERO-SHELL command-text
- * scanning (lobe-local-system runCommand, claude-code Bash, codex
+ * scanning (northcx-local-system runCommand, claude-code Bash, codex
  * command_execution, device-routed builtin-skills runCommand/execScript) —
  * see `extractShellCommandOps`. Built-in tool identifiers / apiNames use their
  * packages' canonical exported contracts; heterogeneous-agent names remain
@@ -96,7 +96,7 @@ const CLAUDE_CODE_EDIT_APIS = new Set(['Edit', 'Write', 'MultiEdit']);
  * entity-document write markers (see `extractShellCommandOps`). Each carries the
  * command in its `arguments` JSON as `{ command: string }`.
  *
- * - lobe-local-system runCommand. Source: `@northcx/builtin-tool-local-system`
+ * - northcx-local-system runCommand. Source: `@northcx/builtin-tool-local-system`
  *   `LocalSystemIdentifier` + `LocalSystemApiName.runCommand`; state
  *   `@northcx/tool-runtime` `RunCommandState` (`{ exitCode?, success, … }`).
  * - claude-code Bash. Source: `@northcx/heterogeneous-agents`
@@ -111,12 +111,12 @@ const CLAUDE_CODE_EDIT_APIS = new Set(['Edit', 'Write', 'MultiEdit']);
  *   `arguments.command` (execScript's script body shares the field name), and
  *   the server runtime stamps `state.executionEnv: 'device' | 'sandbox'` on
  *   every persisted result. Only `executionEnv === 'device'` rows are scanned:
- *   a device-run skill behaves exactly like lobe-local-system runCommand (the
+ *   a device-run skill behaves exactly like northcx-local-system runCommand (the
  *   file lands on the user's device). Sandbox rows stay excluded for the same
  *   reason as sandbox runCommand below, and rows missing the field (legacy
  *   data) are ambiguous — excluded to preserve the heuristic's precision.
  *
- * Deliberately NOT in scope: `lobe-cloud-sandbox` runCommand and SANDBOX-side
+ * Deliberately NOT in scope: `northcx-cloud-sandbox` runCommand and SANDBOX-side
  * `builtin-skills` rows (sandbox delivery is covered by `exportFile` registration;
  * un-exported sandbox shell output is usually intermediate). Skill-produced
  * deliverables are still captured: a successful `builtin-skills` exportFile row is
@@ -213,7 +213,7 @@ const isFailedState = (state: unknown): boolean => {
 /**
  * A shell tool call whose state reports a non-zero exit code failed — the
  * command's output (and any file it would have written) never landed. Only
- * `RunCommandState` (lobe-local-system) and the codex `command_execution`
+ * `RunCommandState` (northcx-local-system) and the codex `command_execution`
  * pluginState carry an `exitCode`; the other structured sources never set it,
  * so this generic guard only fires for the hetero-shell branch.
  */
@@ -765,10 +765,10 @@ const extractRecordOps = (record: FileEditToolCallRecord): EditOp[] => {
     return extractClaudeCodeOps(record);
   }
 
-  // Hetero-shell: lobe-local-system runCommand / claude-code Bash / codex
+  // Hetero-shell: northcx-local-system runCommand / claude-code Bash / codex
   // command_execution / DEVICE-routed builtin-skills runCommand+execScript — scan
   // the raw command text for entity-document write markers. Gated on
-  // identifier+apiName so lobe-cloud-sandbox runCommand (covered by exportFile
+  // identifier+apiName so northcx-cloud-sandbox runCommand (covered by exportFile
   // registration) stays out; skills rows additionally require
   // `state.executionEnv === 'device'` — sandbox skills output is delivered via
   // exportFile, and legacy rows without the field are ambiguous.

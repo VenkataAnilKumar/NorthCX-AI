@@ -27,7 +27,7 @@ vi.mock('@northcx/business-const', async (importOriginal) => ({
 }));
 // The official model catalog: one live chat model plus one beta model granted to a single user.
 vi.mock('@northcx/business-model-bank/model-config', () => ({
-  isLobeHubModelAvailable: async (
+  isNorthCXModelAvailable: async (
     id: string,
     type: string,
     options?: { userEmail?: string | null },
@@ -74,7 +74,7 @@ describe('DiscoverService Market model availability', () => {
       model: {
         model: 'retired-model',
         parameters: { temperature: 1, top_p: 1 },
-        provider: 'lobehub',
+        provider: 'northcx',
       },
       params: { temperature: 0.3 },
       systemRole: 'You parse documents.',
@@ -95,13 +95,13 @@ describe('DiscoverService Market model availability', () => {
   });
 
   it('keeps an official model that is still served', async () => {
-    const model = { model: 'live-model', parameters: { temperature: 1 }, provider: 'lobehub' };
+    const model = { model: 'live-model', parameters: { temperature: 1 }, provider: 'northcx' };
 
     await expect(detailConfig({ model })).resolves.toEqual({ model });
   });
 
   it('judges beta models for the reading user', async () => {
-    const config = { model: { model: 'beta-model', provider: 'lobehub' } };
+    const config = { model: { model: 'beta-model', provider: 'northcx' } };
 
     await expect(detailConfig(config)).resolves.not.toHaveProperty('model');
 
@@ -117,7 +117,7 @@ describe('DiscoverService Market model availability', () => {
 
   it('changes nothing without business features', async () => {
     business.enabled = false;
-    const config = { model: { model: 'retired-model', provider: 'lobehub' } };
+    const config = { model: { model: 'retired-model', provider: 'northcx' } };
 
     await expect(detailConfig(config)).resolves.toEqual(config);
   });
@@ -125,7 +125,7 @@ describe('DiscoverService Market model availability', () => {
   it('drops a retired model from group members', async () => {
     market.agentGroups.getAgentGroupDetail.mockResolvedValue(
       groupDetail({
-        model: { model: 'retired-model', parameters: { temperature: 1 }, provider: 'lobehub' },
+        model: { model: 'retired-model', parameters: { temperature: 1 }, provider: 'northcx' },
         systemRole: 'Lead the group.',
       }),
     );

@@ -21,18 +21,18 @@ const SetWebhookRouteIntervention = ({ args }: BuiltinInterventionProps<SetWebho
       <Flexbox paddingBlock={'0 8px'}>
         <Text weight={500}>{target?.name?.trim() || tAgent('webhook.defaultName')}</Text>
       </Flexbox>
-      <Row label={t('builtins.lobe-webhook.intervention.routeTarget')}>
+      <Row label={t('builtins.northcx-webhook.intervention.routeTarget')}>
         {destination(args?.target ?? 'channel')}
       </Row>
       {args?.instructions && (
-        <Row label={t('builtins.lobe-webhook.intervention.routeRule')}>{args.instructions}</Row>
+        <Row label={t('builtins.northcx-webhook.intervention.routeRule')}>{args.instructions}</Row>
       )}
       {args?.enabled !== undefined && (
-        <Row label={t('builtins.lobe-webhook.intervention.state')}>
+        <Row label={t('builtins.northcx-webhook.intervention.state')}>
           {t(
             enabled
-              ? 'builtins.lobe-webhook.intervention.on'
-              : 'builtins.lobe-webhook.intervention.off',
+              ? 'builtins.northcx-webhook.intervention.on'
+              : 'builtins.northcx-webhook.intervention.off',
           )}
         </Row>
       )}

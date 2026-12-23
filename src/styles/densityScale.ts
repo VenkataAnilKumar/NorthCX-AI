@@ -12,7 +12,7 @@ import type { InterfaceDensity } from '@northcx/types';
  * - `density.ts` derives `DENSITY_TOKENS`, the numeric scale used for component
  *   props, including composed values such as `headerActionSize`.
  *
- * Every key also becomes a `--lobe-density-<kebab-case>` CSS variable, so
+ * Every key also becomes a `--northcx-density-<kebab-case>` CSS variable, so
  * stylesheets read the same number instead of keeping a second token table.
  * Editing a value only ever happens here.
  */

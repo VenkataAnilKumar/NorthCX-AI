@@ -5,9 +5,9 @@ import type {
   MemoryExtractionResult,
 } from '@northcx/memory-user-memory';
 import {
-  LobeChatTopicContextProvider,
-  LobeChatTopicResultRecorder,
   MemoryExtractionService,
+  NorthCXTopicContextProvider,
+  NorthCXTopicResultRecorder,
   RetrievalUserMemoryContextProvider,
   RetrievalUserMemoryIdentitiesProvider,
 } from '@northcx/memory-user-memory';
@@ -42,7 +42,7 @@ import {
   MemoryExtractionAggregateError,
   serializeError,
 } from './errors';
-import { withoutRetiredLobeHubMemoryModels } from './runtime';
+import { withoutRetiredNorthCXMemoryModels } from './runtime';
 import type { TopicExtractionJob } from './types';
 
 const isTopicExtracted = (metadata?: ChatTopicMetadata | null): boolean => {
@@ -115,7 +115,7 @@ export async function extractTopic(ctx: MemoryExtractionExecutorContext, job: To
       const startTime = Date.now();
       let extractionJob: MemoryExtractionJob | null = null;
       let extraction: MemoryExtractionResult | null = null;
-      let resultRecorder: LobeChatTopicResultRecorder | null = null;
+      let resultRecorder: NorthCXTopicResultRecorder | null = null;
       let tracePayload: MemoryExtractionTracePayload<
         MemoryExtractionResult,
         MemoryExtractionJob | null,
@@ -181,7 +181,7 @@ export async function extractTopic(ctx: MemoryExtractionExecutorContext, job: To
           ctx.getAiProviderRuntimeState(job.userId, job.workspaceId),
         ]);
         const memoryServiceConfig = ctx.resolveUserMemoryServiceConfig(
-          await withoutRetiredLobeHubMemoryModels(
+          await withoutRetiredNorthCXMemoryModels(
             userState.settings?.systemAgent as Partial<UserServiceModelConfig> | undefined,
             userState.email,
           ),
@@ -229,14 +229,14 @@ export async function extractTopic(ctx: MemoryExtractionExecutorContext, job: To
 
         const messageIds = extractorConversations.map((item) => item.id);
 
-        const topicContextProvider = new LobeChatTopicContextProvider({
+        const topicContextProvider = new NorthCXTopicContextProvider({
           conversations: extractorConversations,
           topic,
           topicId: topic.id,
         });
         const topicContext = await topicContextProvider.buildContext(extractionJob.userId);
 
-        resultRecorder = new LobeChatTopicResultRecorder({
+        resultRecorder = new NorthCXTopicResultRecorder({
           currentMetadata: topic.metadata || {},
           database: db,
           lastMessageAt: (conversations?.at(-1)?.createdAt || topic.updatedAt).toISOString(),

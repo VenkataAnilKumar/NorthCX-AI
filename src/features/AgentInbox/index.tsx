@@ -53,8 +53,8 @@ const PageSkeleton = createSurfaceSkeleton('list');
 
 const styles = stylex.create({
   card: {
-    paddingBlock: densityTokens['--lobe-density-card-padding'],
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingBlock: densityTokens['--northcx-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: cssVar.colorBorderSecondary,
@@ -62,7 +62,7 @@ const styles = stylex.create({
   },
   endpoint: {
     paddingBlock: '8px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderRadius: cssVar.borderRadius,
     fontFamily: cssVar.fontFamilyCode,
     fontSize: '12px',

@@ -16,7 +16,7 @@ const render = (md: string) =>
       .processSync(md),
   );
 
-const PR = 'https://github.com/lobehub-biz/lobe-admin/pull/866';
+const PR = 'https://github.com/northcx-biz/northcx-admin/pull/866';
 const link = (u: string) => `<a href="${u}">${u}</a>`;
 
 describe('remarkAutolinkBoundary', () => {

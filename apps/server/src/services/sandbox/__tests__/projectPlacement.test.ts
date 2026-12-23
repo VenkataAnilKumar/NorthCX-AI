@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
@@ -20,13 +20,13 @@ vi.mock('@/database/models/agent', () => ({
 
 const { resolveProjectTopicSandbox } = await import('../projectPlacement');
 
-const db = {} as LobeChatDatabase;
+const db = {} as NorthCXDatabase;
 const environment = {
   configuration: {
     kind: 'code',
     sources: [
-      { kind: 'git', url: 'https://github.com/lobehub-biz/agent-mail' },
-      { kind: 'git', path: 'lobe-tts', url: 'https://github.com/lobehub/lobe-tts' },
+      { kind: 'git', url: 'https://github.com/northcx-biz/agent-mail' },
+      { kind: 'git', path: 'northcx-tts', url: 'https://github.com/northcx/northcx-tts' },
     ],
   },
   id: 'env-project',

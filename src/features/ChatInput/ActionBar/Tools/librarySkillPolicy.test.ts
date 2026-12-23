@@ -18,7 +18,7 @@ describe('resolveDisabledIds', () => {
   });
 
   it('leaves tools and builtin skills on the explicit disabled entries only', () => {
-    // `lobe-web-browsing` and `artifacts` are not library skills: no entry is Auto.
+    // `northcx-web-browsing` and `artifacts` are not library skills: no entry is Auto.
     expect(
       resolveDisabledIds([{ identifier: 'github', mode: 'disabled' }], ['excalidraw']),
     ).toEqual(['github', 'excalidraw']);

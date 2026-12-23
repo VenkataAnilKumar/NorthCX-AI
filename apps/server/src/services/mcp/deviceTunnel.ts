@@ -1,5 +1,5 @@
 import { BRANDING_NAME } from '@northcx/business-const';
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import type { GatewayMcpParams } from '@northcx/device-gateway-client';
 import type { DeviceClient } from '@northcx/types';
 import type { McpDeviceBinding } from '@northcx/utils/mcpEndpoint';
@@ -14,7 +14,7 @@ import {
 import { resolveDeviceDispatchAuthorizationFailure } from '@/server/services/deviceGateway/dispatchAuthorization';
 import { getScopedOnlineDevices } from '@/server/services/deviceGateway/scopedDevices';
 
-const log = debug('lobe-server:mcp:device-tunnel');
+const log = debug('northcx-server:mcp:device-tunnel');
 
 /** Code of the error a device-routed MCP fails with when no device can run it. */
 export const MCP_DEVICE_UNAVAILABLE = 'MCP_DEVICE_UNAVAILABLE';
@@ -131,7 +131,7 @@ export interface McpDeviceTarget {
  * raw gateway pool) applies device visibility and merges DB state.
  */
 export const findPersonalMcpDevice = async (
-  serverDB: LobeChatDatabase,
+  serverDB: NorthCXDatabase,
   userId: string,
 ): Promise<McpDeviceTarget | undefined> => {
   try {
@@ -176,7 +176,7 @@ export const resolveBoundMcpDevice = async ({
 }: {
   binding: McpDeviceBinding;
   identifier: string;
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
 }): Promise<McpDeviceTarget> => {
   const { deviceId, workspaceId } = binding;
@@ -225,7 +225,7 @@ export const listMcpToolsOnDevice = async ({
 }: {
   mcpApps?: boolean;
   params: StdioMCPParams | HttpMCPClientParams;
-  serverDB?: LobeChatDatabase;
+  serverDB?: NorthCXDatabase;
   userId?: string | null;
 }): Promise<McpTool[]> => {
   if (!serverDB || !userId) throw new McpDeviceUnavailableError(params.name);

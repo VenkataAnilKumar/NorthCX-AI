@@ -15,20 +15,20 @@ cd packages/openapi
 
 # Run all tests (dev mode, localhost:3010)
 APP_URL=http://localhost:3010 bun run test:response-compliance -- \
-  --auth-header "lobe-auth-dev-backend-api" --no-bearer --api-key 1
+  --auth-header "northcx-auth-dev-backend-api" --no-bearer --api-key 1
 
 # Run specific tests only
 APP_URL=http://localhost:3010 bun run test:response-compliance -- \
-  --auth-header "lobe-auth-dev-backend-api" --no-bearer --api-key 1 \
+  --auth-header "northcx-auth-dev-backend-api" --no-bearer --api-key 1 \
   --filter basic-response,streaming-response
 
 # Verbose mode (shows request/response details)
 APP_URL=http://localhost:3010 bun run test:response-compliance -- \
-  --auth-header "lobe-auth-dev-backend-api" --no-bearer --api-key 1 -v
+  --auth-header "northcx-auth-dev-backend-api" --no-bearer --api-key 1 -v
 
 # JSON output (for CI)
 APP_URL=http://localhost:3010 bun run test:response-compliance -- \
-  --auth-header "lobe-auth-dev-backend-api" --no-bearer --api-key 1 --json
+  --auth-header "northcx-auth-dev-backend-api" --no-bearer --api-key 1 --json
 ```
 
 ## Prerequisites
@@ -38,11 +38,11 @@ APP_URL=http://localhost:3010 bun run test:response-compliance -- \
 
 ## Auth Modes
 
-| Mode            | Flags                                                               |
-| --------------- | ------------------------------------------------------------------- |
-| Dev (mock user) | `--auth-header "lobe-auth-dev-backend-api" --no-bearer --api-key 1` |
-| API Key         | `--api-key lb-xxxxxxxxxxxxxxxx`                                     |
-| Custom          | `--auth-header <name> --api-key <value>`                            |
+| Mode            | Flags                                                                  |
+| --------------- | ---------------------------------------------------------------------- |
+| Dev (mock user) | `--auth-header "northcx-auth-dev-backend-api" --no-bearer --api-key 1` |
+| API Key         | `--api-key lb-xxxxxxxxxxxxxxxx`                                        |
+| Custom          | `--auth-header <name> --api-key <value>`                               |
 
 ## Test IDs
 

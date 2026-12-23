@@ -1,6 +1,6 @@
 // @vitest-environment node
 /**
- * TTSService → initModelRuntimeFromDB → ModelRuntime → LobeElevenLabsAI → fetch, with only
+ * TTSService → initModelRuntimeFromDB → ModelRuntime → NorthCXElevenLabsAI → fetch, with only
  * the provider row, the server env and the network mocked, so provider='elevenlabs' runs
  * through the same code a tRPC / OpenAPI request does.
  */
@@ -194,12 +194,12 @@ describe('TTSService with provider elevenlabs', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('caps ElevenLabs models routed through the LobeHub provider too', async () => {
+  it('caps ElevenLabs models routed through the NorthCX provider too', async () => {
     await expect(
       service.synthesize({
         input: 'a'.repeat(INLINE_TTS_MAX_INPUT_CHARACTERS + 1),
         model: 'eleven_flash_v2_5',
-        provider: 'lobehub',
+        provider: 'northcx',
       }),
     ).rejects.toMatchObject({ name: 'TTSRequestError', reason: 'invalid_params' });
     expect(fetchMock).not.toHaveBeenCalled();

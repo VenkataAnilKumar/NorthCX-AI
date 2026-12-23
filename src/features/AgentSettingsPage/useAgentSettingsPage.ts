@@ -1,4 +1,4 @@
-import type { LobeAgentConfig, MetaData } from '@northcx/types';
+import type { MetaData, NorthCXAgentConfig } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 
 import { usePermission } from '@/hooks/usePermission';
@@ -12,7 +12,7 @@ export const useAgentSettingsPage = () => {
   const config = useAgentStore(agentSelectors.currentAgentConfig, isEqual);
   const meta = useAgentStore(agentSelectors.currentAgentMeta, isEqual);
 
-  const updateConfig = async (next: Partial<LobeAgentConfig>) => {
+  const updateConfig = async (next: Partial<NorthCXAgentConfig>) => {
     if (!canEdit || !agentId) return;
     await useAgentStore.getState().optimisticUpdateAgentConfig(agentId, next);
   };

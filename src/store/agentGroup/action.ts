@@ -274,7 +274,7 @@ class ChatGroupInternalAction implements ResetableStore {
         continue;
       }
 
-      // AgentGroupMember extends AgentItem which shares fields with LobeAgentConfig
+      // AgentGroupMember extends AgentItem which shares fields with NorthCXAgentConfig
       agentStore.internal_dispatchAgentMap(agent.id, agent as any);
     }
 

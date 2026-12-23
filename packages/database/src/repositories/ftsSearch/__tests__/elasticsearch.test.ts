@@ -18,7 +18,7 @@ import {
   users,
   workspaces,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { ElasticsearchFtsSearchBackend, type ElasticsearchFtsSearchClient } from '../elasticsearch';
 import type {
   FtsSearchBackendFilters,
@@ -26,13 +26,13 @@ import type {
   FtsSearchBackendScope,
 } from '../types';
 
-const db: LobeChatDatabase = await getTestDB();
+const db: NorthCXDatabase = await getTestDB();
 
 const userId = 'es-search-user';
 const otherUserId = 'es-search-other-user';
 const workspaceId = 'es-search-workspace';
 const otherWorkspaceId = 'es-search-other-workspace';
-const indexNamespace = 'lobehub-dev';
+const indexNamespace = 'northcx-dev';
 
 const request = (
   entity: FtsSearchBackendRequest['entity'],
@@ -310,7 +310,7 @@ describe('ElasticsearchFtsSearchBackend', () => {
           },
         }),
         entity: 'userMemories',
-        index: 'lobehub-dev-user-memories',
+        index: 'northcx-dev-user-memories',
         pagination: 'bounded',
       }),
     );
@@ -416,7 +416,7 @@ describe('ElasticsearchFtsSearchBackend', () => {
       },
       entity: 'memoryContexts',
       executedQueryChars: 13,
-      index: 'lobehub-dev-memory-contexts',
+      index: 'northcx-dev-memory-contexts',
       originalQueryChars: 13,
       pagination: 'bounded',
       queryFieldCount: 4,
@@ -572,7 +572,7 @@ describe('ElasticsearchFtsSearchBackend', () => {
           },
         }),
         entity: 'topics',
-        index: 'lobehub-dev-topics',
+        index: 'northcx-dev-topics',
         pagination: 'unbounded',
       }),
     );
@@ -636,7 +636,7 @@ describe('ElasticsearchFtsSearchBackend', () => {
           },
         }),
         entity: 'messages',
-        index: 'lobehub-dev-messages',
+        index: 'northcx-dev-messages',
         pagination: 'unbounded',
       }),
     );
@@ -842,7 +842,7 @@ describe('ElasticsearchFtsSearchBackend', () => {
       },
       entity: 'agents',
       executedQueryChars: 13,
-      index: 'lobehub-dev-agents',
+      index: 'northcx-dev-agents',
       originalQueryChars: 13,
       pagination: 'bounded',
       queryFieldCount: 5,
@@ -910,7 +910,7 @@ describe('ElasticsearchFtsSearchBackend', () => {
           },
         }),
         entity: 'chatGroups',
-        index: 'lobehub-dev-chat-groups',
+        index: 'northcx-dev-chat-groups',
         pagination: 'bounded',
       }),
     );
@@ -1366,7 +1366,7 @@ describe('ElasticsearchFtsSearchBackend', () => {
           },
         }),
         entity: 'messages',
-        index: 'lobehub-dev-messages',
+        index: 'northcx-dev-messages',
         pagination: 'bounded',
       }),
     );
@@ -1520,7 +1520,7 @@ describe('ElasticsearchFtsSearchBackend', () => {
           },
         }),
         entity: 'files',
-        index: 'lobehub-dev-files',
+        index: 'northcx-dev-files',
         pagination: 'bounded',
       }),
     );
@@ -1618,7 +1618,7 @@ describe('ElasticsearchFtsSearchBackend', () => {
           },
         }),
         entity: 'documents',
-        index: 'lobehub-dev-documents',
+        index: 'northcx-dev-documents',
         pagination: 'bounded',
       }),
     );
@@ -2043,7 +2043,7 @@ describe('ElasticsearchFtsSearchBackend', () => {
           },
         }),
         entity: 'knowledgeBases',
-        index: 'lobehub-dev-knowledge-bases',
+        index: 'northcx-dev-knowledge-bases',
         pagination: 'bounded',
       }),
     );

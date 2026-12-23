@@ -11,7 +11,7 @@ describe('defaultAccessTokenTTL', () => {
   });
 
   it('keeps the default for first-party clients', () => {
-    expect(defaultAccessTokenTTL({ clientId: 'lobehub-desktop' }, WEEK)).toBe(WEEK);
+    expect(defaultAccessTokenTTL({ clientId: 'northcx-desktop' }, WEEK)).toBe(WEEK);
     expect(defaultAccessTokenTTL({}, WEEK)).toBe(WEEK);
   });
 

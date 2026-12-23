@@ -373,7 +373,7 @@ export const SuccessCard = memo<SuccessCardProps>(({ openBotUrl, platform, platf
           size="large"
           variant={openBotUrl ? 'outline' : 'primary'}
         >
-          {t('verify.success.backToLobeHub')}
+          {t('verify.success.backToNorthCX')}
         </Button>
       </Flexbox>
     </Flexbox>

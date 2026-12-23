@@ -1,7 +1,7 @@
 import { and, eq } from 'drizzle-orm';
 
 import { projectAgents } from '../../schemas/project';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 export interface ProjectAgentInput {
   agentId: string;
@@ -24,7 +24,7 @@ const bindingOf = (projectId: string, agentId: string) =>
   and(eq(projectAgents.projectId, projectId), eq(projectAgents.agentId, agentId));
 
 export const hasProjectAgentBinding = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   projectId: string,
   agentId: string,
 ) => {
@@ -38,7 +38,7 @@ export const hasProjectAgentBinding = async (
 
 /** Binds an Agent to a project, or updates its existing binding in place. */
 export const upsertProjectAgent = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: BindingScope,
   input: ProjectAgentInput,
 ) => {
@@ -60,7 +60,7 @@ export const upsertProjectAgent = async (
 };
 
 export const updateProjectAgent = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   projectId: string,
   agentId: string,
   patch: ProjectAgentPatch,
@@ -74,7 +74,7 @@ export const updateProjectAgent = async (
 };
 
 export const deleteProjectAgent = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   projectId: string,
   agentId: string,
 ) => {
@@ -90,7 +90,7 @@ export const deleteProjectAgent = async (
  * the predecessor stays on as a member that reads like any other.
  */
 export const seatCoordinator = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: BindingScope & { agentId: string; previousId: string | null },
 ) => {
   const { agentId, previousId, ...binding } = scope;

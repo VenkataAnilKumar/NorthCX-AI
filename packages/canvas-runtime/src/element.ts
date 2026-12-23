@@ -119,7 +119,7 @@ export const defineCanvasElement = (
         })
         .catch((error) => {
           window.dispatchEvent(
-            new CustomEvent('lobe-canvas-component-error', {
+            new CustomEvent('northcx-canvas-component-error', {
               detail: { message: `${source}="${url}": ${String(error)}`, tag: spec.tag },
             }),
           );
@@ -133,7 +133,7 @@ export const defineCanvasElement = (
           else this.#value = value;
           this.#render();
           this.dispatchEvent(
-            new CustomEvent('lobe-change', {
+            new CustomEvent('northcx-change', {
               bubbles: true,
               detail: { checked: this.#checked, value },
             }),

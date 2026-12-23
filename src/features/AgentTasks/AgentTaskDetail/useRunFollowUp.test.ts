@@ -45,7 +45,7 @@ const run = {
   author: { id: 'agt_1', name: 'Email Agent', type: 'agent' },
   id: 'topic-1',
   status: 'success',
-  title: 'Email 通道: lobe.id 邮箱接入',
+  title: 'Email 通道: mail.example.com 邮箱接入',
   type: 'topic',
 } as unknown as TaskDetailActivity;
 
@@ -141,7 +141,7 @@ describe('useRunFollowUp', () => {
 
     expect(mocks.openTopicDrawer).toHaveBeenCalledWith('topic-1', {
       agentId: 'agt_1',
-      title: 'Email 通道: lobe.id 邮箱接入',
+      title: 'Email 通道: mail.example.com 邮箱接入',
     });
   });
 

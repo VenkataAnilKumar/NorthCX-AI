@@ -5,7 +5,7 @@ import { getTestDB } from '../../../core/getTestDB';
 import { FtsSearchRepo } from '../../../repositories/ftsSearch';
 import { PgLikeFtsSearchBackend } from '../../../repositories/ftsSearch/pgLike';
 import { agents, messages, topics, users, workspaces } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { MessageModel } from '../../message';
 import { TopicModel } from '../../topic';
 
@@ -13,7 +13,7 @@ const requesterId = 'topic-channel-visibility-requester';
 const teammateId = 'topic-channel-visibility-teammate';
 const workspaceId = 'topic-channel-visibility-workspace';
 const agentId = 'topic-channel-visibility-agent';
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 /** Hands every seeded row back as a candidate so only SQL hydration filters apply. */
 const allCandidates = (topicIds: string[], messageIds: string[]) => ({

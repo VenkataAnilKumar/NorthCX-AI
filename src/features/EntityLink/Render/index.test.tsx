@@ -62,7 +62,7 @@ const mockOpenTaskDetail = vi.fn();
 const mockOpenVerifyReport = vi.fn();
 
 vi.mock('@/business/client/hooks/useWorkspaces', () => ({
-  useWorkspaces: () => [{ id: 'ws-1', slug: 'lobe-team' }],
+  useWorkspaces: () => [{ id: 'ws-1', slug: 'northcx-team' }],
 }));
 
 vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({
@@ -130,7 +130,7 @@ vi.mock('@/utils/openTrustedExternalUrl', () => ({
   openTrustedExternalUrl: (url: string) => mockOpenTrustedExternalUrl(url),
 }));
 
-let mockAppOrigin = 'https://app.lobehub.com';
+let mockAppOrigin = 'https://app.example.com';
 
 vi.mock('@/hooks/useAppOrigin', () => ({
   useAppOrigin: () => mockAppOrigin,
@@ -143,7 +143,7 @@ vi.mock('@/store/global', () => ({
 
 const renderLink = (properties: Record<string, unknown>) =>
   render(
-    <Render id="msg-1" node={{ properties }} tagName="lobeLink" type="element">
+    <Render id="msg-1" node={{ properties }} tagName="northcxLink" type="element">
       {null}
     </Render>,
   );
@@ -152,7 +152,7 @@ const renderLink = (properties: Record<string, unknown>) =>
 const renderLinkInHost = (properties: Record<string, unknown>, portal: EntityLinkPortalScope) =>
   render(
     <EntityLinkHostProvider portal={portal}>
-      <Render id="msg-1" node={{ properties }} tagName="lobeLink" type="element">
+      <Render id="msg-1" node={{ properties }} tagName="northcxLink" type="element">
         {null}
       </Render>
     </EntityLinkHostProvider>,
@@ -170,7 +170,7 @@ afterEach(() => {
   mockShowIcon = true;
   mockConst.isDesktop = false;
   mockEntityPreview = null;
-  mockAppOrigin = 'https://app.lobehub.com';
+  mockAppOrigin = 'https://app.example.com';
   vi.restoreAllMocks();
 });
 
@@ -198,9 +198,9 @@ describe('Link Render — message link icon toggle', () => {
     it('renders a github link with an icon (svg)', () => {
       mockShowIcon = true;
       const { container } = renderLink({
-        linkHref: 'https://github.com/lobehub/lobehub',
+        linkHref: 'https://github.com/northcx/northcx',
         linkKind: 'github',
-        linkLabel: 'lobehub/lobehub',
+        linkLabel: 'northcx/northcx',
       });
       const anchor = container.querySelector('a')!;
       expect(anchor.querySelector('span')).toBeTruthy();
@@ -229,9 +229,9 @@ describe('Link Render — message link icon toggle', () => {
       mockShowIcon = false;
       for (const properties of [
         {
-          linkHref: 'https://github.com/lobehub/lobehub',
+          linkHref: 'https://github.com/northcx/northcx',
           linkKind: 'github',
-          linkLabel: 'lobehub/lobehub',
+          linkLabel: 'northcx/northcx',
         },
         { linkHref: 'https://linear.app/x/issue/ABC-1', linkKind: 'linear', linkLabel: 'ABC-1' },
         { linkHref: 'mailto:a@b.com', linkKind: 'email', linkLabel: 'a@b.com' },
@@ -295,28 +295,9 @@ describe('Link Render — internal entities', () => {
     fireEvent.click(previewBrowserAction(container)!);
 
     expect(mockOpenTrustedExternalUrl).toHaveBeenCalledWith(
-      'https://app.lobehub.com/acceptance/acceptance-1',
+      'https://app.example.com/acceptance/acceptance-1',
     );
     expect(mockOpenAcceptance).not.toHaveBeenCalled();
-  });
-
-  it('opens the app, not the gateway apex, from the desktop cloud preview', () => {
-    // Desktop in cloud mode reports `https://lobehub.com` as its origin, where
-    // `/acceptance/<id>` is the marketing site's page rather than the report.
-    mockAppOrigin = 'https://lobehub.com';
-    mockEntityPreview = { title: 'Workspace publishing' };
-    const { container } = renderLink({
-      linkHref: '/acceptance/acceptance-1',
-      linkKind: 'generic',
-      linkLabel: 'Acceptance',
-    });
-    hoverPreview(container);
-
-    fireEvent.click(previewBrowserAction(container)!);
-
-    expect(mockOpenTrustedExternalUrl).toHaveBeenCalledWith(
-      'https://app.lobehub.com/acceptance/acceptance-1',
-    );
   });
 
   it('offers no browser action without an app origin to resolve against', () => {
@@ -359,14 +340,14 @@ describe('Link Render — internal entities', () => {
     fireEvent.click(action);
 
     expect(mockOpenTrustedExternalUrl).toHaveBeenCalledWith(
-      'https://app.lobehub.com/acceptance/acceptance-1',
+      'https://app.example.com/acceptance/acceptance-1',
     );
     expect(mockOpenAcceptance).not.toHaveBeenCalled();
   });
 
   it('keeps a workspace-qualified acceptance link scoped when opening it in the browser', () => {
     const { container } = renderLink({
-      linkHref: '/lobe-team/acceptance/acceptance-1',
+      linkHref: '/northcx-team/acceptance/acceptance-1',
       linkKind: 'generic',
       linkLabel: 'Acceptance',
     });
@@ -374,7 +355,7 @@ describe('Link Render — internal entities', () => {
     fireEvent.click(container.querySelector('[data-acceptance-browser]')!);
 
     expect(mockOpenTrustedExternalUrl).toHaveBeenCalledWith(
-      'https://app.lobehub.com/lobe-team/acceptance/acceptance-1',
+      'https://app.example.com/northcx-team/acceptance/acceptance-1',
     );
   });
 
@@ -476,17 +457,17 @@ describe('Link Render — internal entities', () => {
   });
 
   it('does not resolve titles for workspace-qualified links', () => {
-    // The ambient client reads the ACTIVE scope; /lobe-team/task/T-198 may
+    // The ambient client reads the ACTIVE scope; /northcx-team/task/T-198 may
     // name a different entity there, so the URL stays.
     mockEntityPreview = { title: 'Wrong-scope title' };
 
     const { container } = renderLink({
-      linkHref: '/lobe-team/task/T-198',
+      linkHref: '/northcx-team/task/T-198',
       linkKind: 'generic',
-      linkLabel: '/lobe-team/task/T-198',
+      linkLabel: '/northcx-team/task/T-198',
     });
 
-    expect(container.querySelector('a')!.textContent).toBe('/lobe-team/task/T-198');
+    expect(container.querySelector('a')!.textContent).toBe('/northcx-team/task/T-198');
   });
 
   it('opens acceptance links in the conversation portal', () => {
@@ -611,12 +592,12 @@ describe('Link Render — internal entities', () => {
 
   it('opens a verify link for the active workspace in the report portal', () => {
     const { getByRole } = renderLink({
-      linkHref: '/lobe-team/verify/run-1',
+      linkHref: '/northcx-team/verify/run-1',
       linkKind: 'generic',
-      linkLabel: 'LobeHub Verify',
+      linkLabel: 'NorthCX Verify',
     });
 
-    fireEvent.click(getByRole('link', { name: 'LobeHub Verify' }));
+    fireEvent.click(getByRole('link', { name: 'NorthCX Verify' }));
 
     expect(mockOpenVerifyReport).toHaveBeenCalledWith('run-1');
     expect(mockNavigate).not.toHaveBeenCalled();
@@ -668,9 +649,9 @@ describe('Link Render — desktop preload contract', () => {
 
   it('leaves external links unclaimed so the preload opens them in the system browser', () => {
     const { container } = renderLink({
-      linkHref: 'https://github.com/lobehub/lobehub',
+      linkHref: 'https://github.com/northcx/northcx',
       linkKind: 'github',
-      linkLabel: 'lobehub/lobehub',
+      linkLabel: 'northcx/northcx',
     });
 
     expect(container.querySelector('a')).not.toHaveAttribute(RENDERER_HANDLED_LINK_ATTR);
@@ -707,7 +688,7 @@ describe('Link Render — open an external link in the side browser', () => {
       <EntityLinkHostProvider portal={['acceptance']} onOpenSideBrowser={openInHostBrowser}>
         <Render
           id="msg-1"
-          tagName="lobeLink"
+          tagName="northcxLink"
           type="element"
           node={{
             properties: {
@@ -791,39 +772,39 @@ describe('Link Render — open an external link in the side browser', () => {
 
   it('preserves workspace prefixes for workspace-qualified SPA routes', () => {
     const { getByRole } = renderLink({
-      linkHref: '/lobe-team/tasks',
+      linkHref: '/northcx-team/tasks',
       linkKind: 'generic',
       linkLabel: 'Workspace tasks',
     });
 
     fireEvent.click(getByRole('link', { name: 'Workspace tasks' }));
 
-    expect(mockNavigate).toHaveBeenCalledWith('/lobe-team/tasks', { escape: true });
+    expect(mockNavigate).toHaveBeenCalledWith('/northcx-team/tasks', { escape: true });
   });
 
   it('opens a task from another workspace beside the chat, scoped to that workspace', () => {
     const { getByRole } = renderLink({
-      linkHref: '/lobe-team/task/T-198',
+      linkHref: '/northcx-team/task/T-198',
       linkKind: 'generic',
       linkLabel: 'Workspace task',
     });
 
     fireEvent.click(getByRole('link', { name: 'Workspace task' }));
 
-    expect(mockOpenTaskDetail).toHaveBeenCalledWith('T-198', { id: 'ws-1', slug: 'lobe-team' });
+    expect(mockOpenTaskDetail).toHaveBeenCalledWith('T-198', { id: 'ws-1', slug: 'northcx-team' });
     expect(mockNavigate).not.toHaveBeenCalled();
   });
 
   it('still navigates other workspace-qualified entities into their workspace', () => {
     const { getByRole } = renderLink({
-      linkHref: '/lobe-team/agent/agt_9',
+      linkHref: '/northcx-team/agent/agt_9',
       linkKind: 'generic',
       linkLabel: 'Workspace agent',
     });
 
     fireEvent.click(getByRole('link', { name: 'Workspace agent' }));
 
-    expect(mockNavigate).toHaveBeenCalledWith('/lobe-team/agent/agt_9', { escape: true });
+    expect(mockNavigate).toHaveBeenCalledWith('/northcx-team/agent/agt_9', { escape: true });
     expect(mockOpenAgentDetail).not.toHaveBeenCalled();
   });
 
@@ -865,7 +846,7 @@ describe('Link Render — host portal scope', () => {
       <EntityLinkHostProvider portal={false} onDismiss={onDismiss}>
         <Render
           id="msg-1"
-          tagName="lobeLink"
+          tagName="northcxLink"
           type="element"
           node={{
             properties: {
@@ -901,13 +882,13 @@ describe('Link Render — host portal scope', () => {
 
   it('navigates a task from another workspace when the host has no panel', () => {
     const { getByRole } = renderLinkInHost(
-      { linkHref: '/lobe-team/task/T-198', linkKind: 'generic', linkLabel: 'Workspace task' },
+      { linkHref: '/northcx-team/task/T-198', linkKind: 'generic', linkLabel: 'Workspace task' },
       false,
     );
 
     fireEvent.click(getByRole('link', { name: 'Workspace task' }));
 
-    expect(mockNavigate).toHaveBeenCalledWith('/lobe-team/task/T-198', { escape: true });
+    expect(mockNavigate).toHaveBeenCalledWith('/northcx-team/task/T-198', { escape: true });
     expect(mockOpenTaskDetail).not.toHaveBeenCalled();
   });
 

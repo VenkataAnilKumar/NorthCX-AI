@@ -63,7 +63,7 @@ export const DEFAULT_ACCEPTANCE_DISPUTE_PANEL: { model: string; provider: string
 ];
 
 /**
- * The model the Verify LobeHub LLM calls judge a deliverable with when neither
+ * The model the Verify NorthCX LLM calls judge a deliverable with when neither
  * a pinned verifier agent nor a usable parent model is available. MUST be
  * vision-capable — agent-type checks attach screenshot evidence, and a
  * text-only verifier cannot read the frames it is judging (it has to detour

@@ -425,7 +425,7 @@ describe('MessagesEngine', () => {
               apiName: 'runCommand',
               arguments: '{"command":"ls"}',
               id: 'call-1',
-              identifier: 'lobe-skills',
+              identifier: 'northcx-skills',
               type: 'builtin',
             },
           ],
@@ -438,7 +438,7 @@ describe('MessagesEngine', () => {
           plugin: {
             apiName: 'runCommand',
             arguments: '{"command":"ls"}',
-            identifier: 'lobe-skills',
+            identifier: 'northcx-skills',
             type: 'builtin',
           },
           role: 'tool',
@@ -480,7 +480,7 @@ describe('MessagesEngine', () => {
                 arguments: { path: '/tmp/a.ts' },
                 capturedAt: '2026-04-28T12:21:08.785Z',
                 content: 'File: /tmp/a.ts (lines 0-200)\n\nconst a = 1;\n',
-                identifier: 'lobe-local-system',
+                identifier: 'northcx-local-system',
                 snapshotId: 'local-system-snapshot-1',
                 success: true,
                 toolCallId: 'call_local-system-snapshot-1',
@@ -512,7 +512,7 @@ describe('MessagesEngine', () => {
           {
             function: {
               arguments: '{"path":"/tmp/a.ts"}',
-              name: 'lobe-local-system____readLocalFile',
+              name: 'northcx-local-system____readLocalFile',
             },
             id: 'call_local-system-snapshot-1',
             type: 'function',
@@ -521,7 +521,7 @@ describe('MessagesEngine', () => {
       });
       expect(result.messages).toContainEqual({
         content: 'File: /tmp/a.ts (lines 0-200)\n\nconst a = 1;\n',
-        name: 'lobe-local-system____readLocalFile',
+        name: 'northcx-local-system____readLocalFile',
         role: 'tool',
         tool_call_id: 'call_local-system-snapshot-1',
       });
@@ -814,7 +814,7 @@ describe('MessagesEngine', () => {
 
       it('names readAttachment when the final tool set carries it', async () => {
         const text = await userText(
-          oversizedParams({ toolsConfig: { tools: ['lobe-attachments'] } }),
+          oversizedParams({ toolsConfig: { tools: ['northcx-attachments'] } }),
         );
 
         expect(text).toContain('call readAttachment with fileId="big-file" and offset=401');
@@ -824,7 +824,7 @@ describe('MessagesEngine', () => {
       it('does not promise readAttachment when the tool is not enabled', async () => {
         // Custom / exclusive tool modes, share visitors and legacy clients never enable it.
         const text = await userText(
-          oversizedParams({ toolsConfig: { tools: ['lobe-web-browsing'] } }),
+          oversizedParams({ toolsConfig: { tools: ['northcx-web-browsing'] } }),
         );
 
         expect(text).toContain('no tool to read the rest is available here');
@@ -835,7 +835,7 @@ describe('MessagesEngine', () => {
         const text = await userText(
           oversizedParams({
             capabilities: { isCanUseFC: () => false },
-            toolsConfig: { tools: ['lobe-attachments'] },
+            toolsConfig: { tools: ['northcx-attachments'] },
           }),
         );
 
@@ -979,7 +979,7 @@ describe('MessagesEngine', () => {
             {
               function: {
                 arguments: '{}',
-                name: 'lobe-page-agent____modifyNodes',
+                name: 'northcx-page-agent____modifyNodes',
               },
               id: 'call_1',
               type: 'function',
@@ -1007,8 +1007,8 @@ describe('MessagesEngine', () => {
       const params = createBasicParams({
         messages,
         toolsConfig: {
-          disabledToolIdentifiers: ['lobe-page-agent'],
-          tools: ['lobe-agent-documents'],
+          disabledToolIdentifiers: ['northcx-page-agent'],
+          tools: ['northcx-agent-documents'],
         },
       });
       const engine = new MessagesEngine(params);
@@ -1019,7 +1019,8 @@ describe('MessagesEngine', () => {
       expect(
         result.messages.some(
           (m) =>
-            m.role === 'assistant' && JSON.stringify(m).includes('lobe-page-agent____modifyNodes'),
+            m.role === 'assistant' &&
+            JSON.stringify(m).includes('northcx-page-agent____modifyNodes'),
         ),
       ).toBe(false);
       expect(result.metadata.disabledToolCallFilter).toEqual({
@@ -1086,8 +1087,8 @@ describe('MessagesEngine', () => {
   describe('Provider-reused tool_call ids', () => {
     it('should send each step its own stored result when every step reuses `<tool>:0`', async () => {
       // Stored shape of a Kimi (zeabur / nvidia / moonshot) run: every step's
-      // call id is `lobe-local-system____runCommand:0`, and every step succeeded.
-      const reusedId = 'lobe-local-system____runCommand:0';
+      // call id is `northcx-local-system____runCommand:0`, and every step succeeded.
+      const reusedId = 'northcx-local-system____runCommand:0';
       const step = (n: number): UIChatMessage[] => [
         {
           content: '',
@@ -1099,7 +1100,7 @@ describe('MessagesEngine', () => {
               apiName: 'runCommand',
               arguments: `{"command":"echo ok-${n}"}`,
               id: reusedId,
-              identifier: 'lobe-local-system',
+              identifier: 'northcx-local-system',
               type: 'builtin',
             },
           ],
@@ -1112,7 +1113,7 @@ describe('MessagesEngine', () => {
           plugin: {
             apiName: 'runCommand',
             arguments: `{"command":"echo ok-${n}"}`,
-            identifier: 'lobe-local-system',
+            identifier: 'northcx-local-system',
             type: 'builtin',
           },
           role: 'tool',

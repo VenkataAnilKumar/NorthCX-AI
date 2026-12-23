@@ -90,8 +90,8 @@ const styles = stylex.create({
     borderStyle: 'solid',
     borderWidth: 1,
     minWidth: 0,
-    paddingBlock: densityTokens['--lobe-density-card-padding'],
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingBlock: densityTokens['--northcx-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
   cardCompact: { paddingBlock: 12, paddingInline: 12 },
   gridLine: {

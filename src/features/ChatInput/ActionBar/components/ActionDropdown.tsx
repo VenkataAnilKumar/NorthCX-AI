@@ -82,7 +82,7 @@ const SubmenuScrollStyle = createGlobalStyle`
   }
 
   /* A stable width keeps switching filters and searching from moving the menu. */
-  [data-submenu] > [role='menu']:has(.lobe-tool-picker-header) {
+  [data-submenu] > [role='menu']:has(.northcx-tool-picker-header) {
     width: min(90vw, 320px);
   }
 
@@ -100,19 +100,19 @@ const SubmenuScrollStyle = createGlobalStyle`
     background: ${cssVarValue.colorBorderSecondary};
   }
 
-  [data-submenu] > [role='menu'] > *:has(> .lobe-tool-picker-header) {
+  [data-submenu] > [role='menu'] > *:has(> .northcx-tool-picker-header) {
     padding: 8px;
   }
 
   /* Submenu triggers that opt into a custom trailing chevron (the Plus menu's
-     Skills / Web Search / Attachments rows mark their extra icon with .lobe-submenu-chevron)
+     Skills / Web Search / Attachments rows mark their extra icon with .northcx-submenu-chevron)
      render that chevron themselves; hide base-ui's default triangle submenu arrow
      so the two don't stack.
      Target the arrow by its stable class, never with a universal part after
      :has() (such as \`> * > *:last-child\`): Chrome shares one invalidation set
      across every :has() rule, and a universal right-hand side turns each row the
      message list mounts into a whole-page style recalc (T-14366). */
-  [role='menuitem']:has(.lobe-submenu-chevron) .lobe-dropdown-menu__submenu-arrow {
+  [role='menuitem']:has(.northcx-submenu-chevron) .lobe-dropdown-menu__submenu-arrow {
     display: none;
   }
 `;

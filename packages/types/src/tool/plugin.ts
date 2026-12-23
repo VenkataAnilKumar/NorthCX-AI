@@ -1,6 +1,6 @@
 import type { Meta } from './builtin';
 import type { ToolManifest, ToolManifestType } from './manifest';
-import type { LobeToolType } from './tool';
+import type { NorthCXToolType } from './tool';
 
 export type PluginManifestMap = Record<string, ToolManifest>;
 
@@ -40,13 +40,6 @@ export interface CustomPluginParams {
   };
   description?: string;
   enableSettings?: boolean;
-  /**
-   * Set on the mock connectors Lobe Bench installs for an account from a
-   * benchmark's mock service: the discovery URL the manifest was read from.
-   * A run refreshes the plugin when its cases point at another URL and never
-   * touches plugins without this marker.
-   */
-  lobeBench?: { url: string };
   manifestMode?: 'local' | 'url';
   manifestUrl?: string;
   /**
@@ -78,10 +71,17 @@ export interface CustomPluginParams {
     boundDeviceId?: string;
   };
   name?: string;
+  /**
+   * Set on the mock connectors NorthCX Bench installs for an account from a
+   * benchmark's mock service: the discovery URL the manifest was read from.
+   * A run refreshes the plugin when its cases point at another URL and never
+   * touches plugins without this marker.
+   */
+  northcxBench?: { url: string };
   useProxy?: boolean;
 }
 
-export interface LobeToolCustomPlugin {
+export interface NorthCXToolCustomPlugin {
   customParams?: CustomPluginParams;
   identifier: string;
   manifest?: ToolManifest;
@@ -95,7 +95,7 @@ export interface InstallPluginMeta extends Partial<Meta> {
   homepage?: string;
   identifier: string;
   runtimeType?: ToolManifestType;
-  type: LobeToolType;
+  type: NorthCXToolType;
 }
 
 export interface PluginInstallError {

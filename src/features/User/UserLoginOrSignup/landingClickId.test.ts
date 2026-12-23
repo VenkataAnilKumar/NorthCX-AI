@@ -24,19 +24,19 @@ describe('resolveLandingClickId', () => {
     expect(resolveLandingClickId()).toBe('cid-from-storage');
   });
 
-  it('falls back to the lh_cid URL param when sessionStorage is empty', () => {
-    window.history.replaceState({}, '', '/signup?lh_cid=cid-from-url');
+  it('falls back to the ncx_cid URL param when sessionStorage is empty', () => {
+    window.history.replaceState({}, '', '/signup?ncx_cid=cid-from-url');
     expect(resolveLandingClickId()).toBe('cid-from-url');
   });
 
   it('prefers the current URL param over a stale sessionStorage id', () => {
     window.sessionStorage.setItem(LANDING_CLICK_ID_KEY, 'stale-cid-from-storage');
-    window.history.replaceState({}, '', '/signup?lh_cid=fresh-cid-from-url');
+    window.history.replaceState({}, '', '/signup?ncx_cid=fresh-cid-from-url');
     expect(resolveLandingClickId()).toBe('fresh-cid-from-url');
   });
 
-  it('decodes an encoded lh_cid from the URL', () => {
-    window.history.replaceState({}, '', `/signup?lh_cid=${encodeURIComponent('a b+c')}`);
+  it('decodes an encoded ncx_cid from the URL', () => {
+    window.history.replaceState({}, '', `/signup?ncx_cid=${encodeURIComponent('a b+c')}`);
     expect(resolveLandingClickId()).toBe('a b+c');
   });
 
@@ -44,7 +44,7 @@ describe('resolveLandingClickId', () => {
     vi.spyOn(window.sessionStorage, 'getItem').mockImplementation(() => {
       throw new Error('SecurityError');
     });
-    window.history.replaceState({}, '', '/signup?lh_cid=cid-from-url');
+    window.history.replaceState({}, '', '/signup?ncx_cid=cid-from-url');
     expect(resolveLandingClickId()).toBe('cid-from-url');
   });
 

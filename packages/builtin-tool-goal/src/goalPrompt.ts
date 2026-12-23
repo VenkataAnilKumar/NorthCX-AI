@@ -10,8 +10,8 @@ export const isGoalPrompt = (prompt: unknown): boolean =>
  *
  * Claude Code ships its own `/goal` slash command. Sent verbatim, the user's
  * message is taken over by it — it pins a session goal and installs a stop
- * hook that refuses to end the run until the work is done, while LobeHub's goal
- * waits for that same run to end before dispatching the work. The LobeHub
+ * hook that refuses to end the run until the work is done, while NorthCX's goal
+ * waits for that same run to end before dispatching the work. The NorthCX
  * instructions travel in the system context; the prompt only carries the ask.
  * Other prompts pass through unchanged.
  */

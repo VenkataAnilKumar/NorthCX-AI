@@ -101,7 +101,7 @@ const styles = stylex.create({
     borderBlockEndStyle: 'solid',
     borderBlockEndWidth: 1,
     paddingBlock: 6,
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
   muted: {
     color: cssVar.colorTextTertiary,
@@ -114,7 +114,7 @@ const styles = stylex.create({
     borderRadius: cssVar.borderRadius,
     minHeight: 40,
     paddingBlock: 4,
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
   },
   toolbar: {
     borderBlockEndColor: cssVar.colorBorderSecondary,
@@ -122,7 +122,7 @@ const styles = stylex.create({
     borderBlockEndWidth: 1,
     minHeight: 48,
     paddingBlock: 8,
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
   },
 });
 

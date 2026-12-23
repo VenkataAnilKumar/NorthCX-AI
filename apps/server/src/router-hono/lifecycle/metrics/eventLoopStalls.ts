@@ -1,5 +1,5 @@
 /**
- * Event loop stalls, as lobe-ops measures them (`src/server/observability/eventLoopLag.ts`): how
+ * Event loop stalls, as northcx-ops measures them (`src/server/observability/eventLoopLag.ts`): how
  * late a timer due every `sampleIntervalMs` actually runs.
  *
  * @prometheus-io/client's default `nodejs_eventloop_lag_*` gauges cover the percentiles but reset on every

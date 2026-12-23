@@ -2,7 +2,7 @@ import type { AgentOperationStatus, ChatTopicMetadata } from '@northcx/types';
 import { and, eq } from 'drizzle-orm';
 
 import { agentOperations, type TopicItem, topics } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import type { TopicModelContext } from './context';
 import type {
   RunningOperation,
@@ -418,7 +418,7 @@ export const takeRunningOperation = async (
  */
 export const isRunningOperationAlive = async (
   ctx: TopicModelContext,
-  tx: Pick<LobeChatDatabase, 'select'>,
+  tx: Pick<NorthCXDatabase, 'select'>,
   runningOperation: NonNullable<ChatTopicMetadata['runningOperation']>,
 ): Promise<boolean> => {
   const [operation] = await tx

@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { messageGroups, messagePlugins, messages, topics, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { MessageModel } from '../../message';
 import {
   MAX_COMPRESSED_GROUP_MEMBERS,
@@ -16,7 +16,7 @@ const userId = 'compressed-group-members-test-user';
 const topicId = 'compressed-group-members-topic';
 
 let messageModel: MessageModel;
-let serverDB: LobeChatDatabase;
+let serverDB: NorthCXDatabase;
 
 beforeEach(async () => {
   serverDB = await getTestDB();
@@ -133,21 +133,21 @@ describe('MessageModel.query compression group member cap', () => {
         {
           apiName: 'activateTools',
           id: idOf(1),
-          identifier: 'lobe-activator',
-          state: { activatedTools: [{ identifier: 'lobe-task' }] },
+          identifier: 'northcx-activator',
+          state: { activatedTools: [{ identifier: 'northcx-task' }] },
           userId,
         },
         {
           apiName: 'writeTodos',
           id: idOf(2),
-          identifier: 'lobe-agent',
+          identifier: 'northcx-agent',
           state: { todos: { items: [{ status: 'todo', text: 'ship it' }] } },
           userId,
         },
         {
           apiName: 'search',
           id: idOf(3),
-          identifier: 'lobe-web-browsing',
+          identifier: 'northcx-web-browsing',
           state: { results: [] },
           userId,
         },
@@ -179,11 +179,11 @@ describe('MessageModel.query compression group member cap', () => {
       expect(node.compressedMessages.slice(0, 2)).toEqual(stateRows);
       expect(stateRows[0]).toMatchObject({
         content: '',
-        plugin: { apiName: 'activateTools', identifier: 'lobe-activator', type: 'default' },
-        pluginState: { activatedTools: [{ identifier: 'lobe-task' }] },
+        plugin: { apiName: 'activateTools', identifier: 'northcx-activator', type: 'default' },
+        pluginState: { activatedTools: [{ identifier: 'northcx-task' }] },
       });
       expect(stateRows[1]).toMatchObject({
-        plugin: { apiName: 'writeTodos', identifier: 'lobe-agent', type: 'default' },
+        plugin: { apiName: 'writeTodos', identifier: 'northcx-agent', type: 'default' },
         pluginState: { todos: { items: [{ status: 'todo', text: 'ship it' }] } },
       });
     });
@@ -210,8 +210,8 @@ describe('MessageModel.query compression group member cap', () => {
       await serverDB.insert(messagePlugins).values({
         apiName: 'activateTools',
         id: 'st-small-2',
-        identifier: 'lobe-activator',
-        state: { activatedTools: [{ identifier: 'lobe-task' }] },
+        identifier: 'northcx-activator',
+        state: { activatedTools: [{ identifier: 'northcx-task' }] },
         userId,
       });
       await serverDB.insert(messageGroups).values({
@@ -272,8 +272,8 @@ describe('MessageModel.query compression group member cap', () => {
       await serverDB.insert(messagePlugins).values({
         apiName: 'activateTools',
         id: 'sk-3',
-        identifier: 'lobe-activator',
-        state: { activatedTools: [{ identifier: 'lobe-task' }] },
+        identifier: 'northcx-activator',
+        state: { activatedTools: [{ identifier: 'northcx-task' }] },
         userId,
       });
       await serverDB.insert(messageGroups).values({
@@ -315,8 +315,8 @@ describe('MessageModel.query compression group member cap', () => {
       expect(node.compressedMessages[0]).toMatchObject({
         content: '',
         id: 'sk-3',
-        plugin: { apiName: 'activateTools', identifier: 'lobe-activator' },
-        pluginState: { activatedTools: [{ identifier: 'lobe-task' }] },
+        plugin: { apiName: 'activateTools', identifier: 'northcx-activator' },
+        pluginState: { activatedTools: [{ identifier: 'northcx-task' }] },
         role: 'tool',
       });
       expect(JSON.stringify(node)).not.toContain('MEMBER');
@@ -351,7 +351,7 @@ describe('MessageModel.query compression group member cap', () => {
               apiName: 'createTodos',
               arguments: '{}',
               id: 'call-1',
-              identifier: 'lobe-gtd',
+              identifier: 'northcx-gtd',
               type: 'builtin',
             },
           ],
@@ -378,7 +378,7 @@ describe('MessageModel.query compression group member cap', () => {
               apiName: 'createTodos',
               arguments: '{}',
               id: 'call-2',
-              identifier: 'lobe-gtd',
+              identifier: 'northcx-gtd',
               type: 'builtin',
             },
           ],
@@ -399,7 +399,7 @@ describe('MessageModel.query compression group member cap', () => {
         {
           apiName: 'createTodos',
           id: 'br-t1',
-          identifier: 'lobe-gtd',
+          identifier: 'northcx-gtd',
           state: todos('ACTIVE TODO'),
           toolCallId: 'call-1',
           userId,
@@ -407,7 +407,7 @@ describe('MessageModel.query compression group member cap', () => {
         {
           apiName: 'createTodos',
           id: 'br-t2',
-          identifier: 'lobe-gtd',
+          identifier: 'northcx-gtd',
           state: todos('ABANDONED TODO'),
           toolCallId: 'call-2',
           userId,
@@ -448,7 +448,7 @@ describe('MessageModel.query compression group member cap', () => {
         const user = {
           ...record('u', 'user', null),
           ...(hasSelection && {
-            toolSelection: { agentId: null, selectedToolIds: ['lobe-calculator'] },
+            toolSelection: { agentId: null, selectedToolIds: ['northcx-calculator'] },
           }),
         };
         const plan = planMessageGroupHydration(

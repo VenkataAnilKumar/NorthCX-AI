@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { connectorRouter } from '@/server/routers/lambda/connector';
 
 import { BaseService } from '../common/base.service';
@@ -28,7 +28,7 @@ export class ToolCallRestService extends BaseService {
   private readonly ctx: { userId: string; workspaceId?: string; workspaceRole?: string };
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string | null,
     workspaceId?: string,
     workspaceRole?: string,

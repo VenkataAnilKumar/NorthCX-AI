@@ -33,9 +33,9 @@ const views = {
 };
 
 const reportError = (error: unknown, host: HTMLElement) => {
-  console.error('[lobe-canvas]', error);
+  console.error('[northcx-canvas]', error);
   window.dispatchEvent(
-    new CustomEvent('lobe-canvas-component-error', {
+    new CustomEvent('northcx-canvas-component-error', {
       detail: {
         message: error instanceof Error ? error.message : String(error),
         tag: host.tagName.toLowerCase(),
@@ -44,7 +44,7 @@ const reportError = (error: unknown, host: HTMLElement) => {
   );
 };
 
-if (typeof window !== 'undefined' && !customElements.get('lobe-flex')) {
+if (typeof window !== 'undefined' && !customElements.get('northcx-flex')) {
   const stopThemeSync = startThemeSync();
 
   let hosts: CanvasHostRoot | undefined;
@@ -59,7 +59,7 @@ if (typeof window !== 'undefined' && !customElements.get('lobe-flex')) {
   };
 
   window.addEventListener(
-    'lobe-canvas-dispose',
+    'northcx-canvas-dispose',
     () => {
       disposed = true;
       stopThemeSync();
@@ -75,5 +75,5 @@ if (typeof window !== 'undefined' && !customElements.get('lobe-flex')) {
     );
   }
 
-  document.dispatchEvent(new CustomEvent('lobe-canvas:ready'));
+  document.dispatchEvent(new CustomEvent('northcx-canvas:ready'));
 }

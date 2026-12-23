@@ -13,7 +13,7 @@
  * 6. Credential   — A saved vault credential, inserted from the composer's vault menu.
  *                   The chip holds the key and display name only, never the value; it
  *                   serializes as `<credential key="..." name="..." />` and selects the
- *                   credentials tool so the run can use it through `lobe-creds`.
+ *                   credentials tool so the run can use it through `northcx-creds`.
  */
 export type ActionTagCategory =
   'command' | 'skill' | 'tool' | 'projectSkill' | 'agentSkill' | 'credential';

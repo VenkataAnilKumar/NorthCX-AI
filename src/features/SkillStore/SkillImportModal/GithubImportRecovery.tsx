@@ -14,7 +14,7 @@ import {
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
 import { usePermission } from '@/hooks/usePermission';
 
-const github: TaskTemplateConnectorReference[] = [{ identifier: 'github', source: 'lobehub' }];
+const github: TaskTemplateConnectorReference[] = [{ identifier: 'github', source: 'northcx' }];
 
 interface GithubImportRecoveryProps {
   onConnected: () => void;
@@ -70,7 +70,7 @@ export const GithubImportRecovery = ({ recovery, onConnected }: GithubImportReco
             <WorkspaceLink
               rel="noopener noreferrer"
               target="_blank"
-              to="/settings/connector?open=lobehub-connector%3Agithub"
+              to="/settings/connector?open=northcx-connector%3Agithub"
             >
               <Flexbox horizontal align="center" as="span" gap={4}>
                 {t('agentSkillModal.github.connectionSettings')}

@@ -25,16 +25,16 @@ interface ResourceRef {
 
 /**
  * Tool arguments that name a resource, per `identifier` → `apiName`. Literal
- * copies of the builtin tool manifests (`lobe-local-system`, `lobe-cloud-sandbox`,
- * `lobe-web-browsing`, `lobe-browser`): context-engine does not depend on the
+ * copies of the builtin tool manifests (`northcx-local-system`, `northcx-cloud-sandbox`,
+ * `northcx-web-browsing`, `northcx-browser`): context-engine does not depend on the
  * tool packages. Searches, listings, commands and deletions are left out — they
  * name no single resource worth re-reading.
  */
 const ARGUMENT_EXTRACTORS: Record<string, Record<string, (args: any) => ResourceRef[]>> = {
-  'lobe-browser': {
+  'northcx-browser': {
     navigate: (args) => [{ kind: 'urls', value: args.url }],
   },
-  'lobe-cloud-sandbox': {
+  'northcx-cloud-sandbox': {
     editFile: (args) => [{ kind: 'modifiedFiles', value: args.path }],
     moveFiles: (args) =>
       (Array.isArray(args.operations) ? args.operations : []).map((operation: any) => ({
@@ -44,7 +44,7 @@ const ARGUMENT_EXTRACTORS: Record<string, Record<string, (args: any) => Resource
     readFile: (args) => [{ kind: 'readFiles', value: args.path }],
     writeFile: (args) => [{ kind: 'modifiedFiles', value: args.path }],
   },
-  'lobe-local-system': {
+  'northcx-local-system': {
     editFile: (args) => [{ kind: 'modifiedFiles', value: args.file_path }],
     moveFiles: (args) =>
       (Array.isArray(args.items) ? args.items : []).map((item: any) => ({
@@ -54,7 +54,7 @@ const ARGUMENT_EXTRACTORS: Record<string, Record<string, (args: any) => Resource
     readFile: (args) => [{ kind: 'readFiles', value: args.path }],
     writeFile: (args) => [{ kind: 'modifiedFiles', value: args.path }],
   },
-  'lobe-web-browsing': {
+  'northcx-web-browsing': {
     crawlMultiPages: (args) =>
       (Array.isArray(args.urls) ? args.urls : []).map((url: unknown) => ({
         kind: 'urls' as const,
@@ -69,7 +69,7 @@ const ARGUMENT_EXTRACTORS: Record<string, Record<string, (args: any) => Resource
  * `@northcx/agent-runtime` reads them: the activation state names the skill
  * only when it succeeded.
  */
-const SKILL_IDENTIFIERS = new Set(['builtin-skills', 'lobe-skills', 'lobe-activator']);
+const SKILL_IDENTIFIERS = new Set(['builtin-skills', 'northcx-skills', 'northcx-activator']);
 
 const skillRefs = (apiName: string | undefined, state: any): ResourceRef[] => {
   if (apiName === 'activateSkill') return [{ kind: 'skills', value: state?.name }];

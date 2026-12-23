@@ -2,10 +2,10 @@
 import { desc, eq } from 'drizzle-orm';
 
 import { agents, topics } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 export class TopicListModel {
-  constructor(private readonly db: LobeChatDatabase) {}
+  constructor(private readonly db: NorthCXDatabase) {}
 
   async listWithAgent(userId: string) {
     return this.db

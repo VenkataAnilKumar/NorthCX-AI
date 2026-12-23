@@ -4,7 +4,7 @@ import { TRPCClientError } from '@trpc/client';
 
 import { AsyncTaskModel } from '@/database/models/asyncTask';
 import { LinearSyncJobModel, LinearSyncRuleModel } from '@/database/models/linear';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { createAsyncCaller } from '@/server/routers/async';
 import { isAsyncCallRejectedBeforeRun } from '@/server/routers/async/rejection';
 import { after } from '@/server/utils/scheduleAfterResponse';
@@ -24,7 +24,7 @@ const MAX_DISPATCH_ATTEMPTS = 2;
  * import it without importing itself back.
  */
 export const startLinearSyncJob = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId: string | undefined,
   metadata: LinearSyncJobMetadata,
@@ -40,7 +40,7 @@ export const startLinearSyncJob = async (
  * (two tabs, two members) queue one run, not two.
  */
 export const startLinearRuleSyncJob = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId: string | undefined,
   metadata: LinearSyncJobMetadata & { kind: 'rule'; ruleId: string },
@@ -71,7 +71,7 @@ export const startLinearRuleSyncJob = async (
  * of its rule (a click on Sync joins it) and is handed off again like a new one.
  */
 export const continueLinearRuleSyncJob = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId: string | undefined,
   taskId: string,
@@ -90,7 +90,7 @@ export const continueLinearRuleSyncJob = async (
 };
 
 const recordJob = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId: string | undefined,
   metadata: LinearSyncJobMetadata,
@@ -102,7 +102,7 @@ const recordJob = (
   });
 
 const dispatchJob = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId: string | undefined,
   taskId: string,

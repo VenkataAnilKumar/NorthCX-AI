@@ -1,10 +1,10 @@
 import type { UpdateAgentConfigParams } from '@northcx/builtin-tool-agent-builder';
-import type { LobeAgentConfig, MetaData } from '@northcx/types';
+import type { MetaData, NorthCXAgentConfig } from '@northcx/types';
 
 /**
  * Group Agent Builder Tool Identifier
  */
-export const GroupAgentBuilderIdentifier = 'lobe-group-agent-builder';
+export const GroupAgentBuilderIdentifier = 'northcx-group-agent-builder';
 
 /**
  * Group Agent Builder API Names
@@ -144,7 +144,7 @@ export interface CreateGroupParams {
     /**
      * Model parameters for the supervisor
      */
-    params?: Partial<LobeAgentConfig['params']>;
+    params?: Partial<NorthCXAgentConfig['params']>;
     /**
      * AI provider for the supervisor
      */

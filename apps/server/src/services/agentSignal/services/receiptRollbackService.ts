@@ -7,7 +7,7 @@ import {
   UserMemoryIdentityModel,
   UserMemoryPreferenceModel,
 } from '@/database/models/userMemory';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import {
   type AgentSignalReceipt,
   getAgentSignalReceipt,
@@ -43,7 +43,7 @@ export interface RollbackAgentSignalReceiptInput {
  */
 export interface AgentSignalReceiptRollbackContext {
   /** Database handle used by the document / memory models. */
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /** Owner user id; the receipt and its target must belong to this user. */
   userId: string;
   /** Optional workspace scope for collaborative documents. */
@@ -114,7 +114,7 @@ const persistRollbackStatus = async (
  * Returns `false` when the row no longer exists for this user.
  */
 const deleteMemoryByLayer = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   layer: LayersEnum,
   id: string,

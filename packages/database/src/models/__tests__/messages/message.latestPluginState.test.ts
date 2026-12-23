@@ -4,16 +4,16 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { messagePlugins, messages, threads, topics, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { MessageModel } from '../../message';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'latest-plugin-state-user';
 const otherUserId = 'latest-plugin-state-other';
 const messageModel = new MessageModel(serverDB, userId);
 
-const identifier = 'lobe-group-agent-builder';
+const identifier = 'northcx-group-agent-builder';
 
 const seedToolCall = async (opts: {
   apiName?: string;

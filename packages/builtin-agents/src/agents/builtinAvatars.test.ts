@@ -66,6 +66,6 @@ describe('built-in agent avatars', () => {
     expect(avatars.agentBuilder).toBe('/avatars/agent-builder.png');
     expect(avatars.groupAgentBuilder).toBe('/avatars/agent-builder.png');
     expect(avatars.pageAgent).toBe('/avatars/doc-copilot.png');
-    expect(avatars.inbox).toBe('/avatars/lobe-ai.png');
+    expect(avatars.inbox).toBe('/avatars/northcx-ai.png');
   });
 });

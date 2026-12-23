@@ -4,12 +4,12 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { getTestDB } from '../../../core/getTestDB';
 import { documents, files, knowledgeBaseFiles, knowledgeBases } from '../../../schemas/file';
 import { users } from '../../../schemas/user';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { KnowledgeRepo } from '../index';
 
 const userId = 'drive-listing-user';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 let knowledgeRepo: KnowledgeRepo;
 

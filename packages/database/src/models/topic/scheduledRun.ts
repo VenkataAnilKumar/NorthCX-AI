@@ -7,7 +7,7 @@ import {
 import { and, eq, or, sql } from 'drizzle-orm';
 
 import { topics } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { notTrashed } from '../../utils/softDelete';
 import type { TopicModelContext } from './context';
 
@@ -116,7 +116,7 @@ export const retryWorktreeStart = async (ctx: TopicModelContext, id: string) =>
  * payload the dispatcher then reads.
  */
 export async function getDueScheduledTopics(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   now: Date = new Date(),
   topicId?: string,
 ) {
@@ -158,7 +158,7 @@ export async function getDueScheduledTopics(
 
 /** Complete only the worker that still owns this first send's claim. */
 export async function finishWorktreeStart(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   id: string,
   claimId: string,
   result: { error?: string; retryAt?: string; retryable?: boolean; success: boolean },
@@ -208,7 +208,7 @@ export async function finishWorktreeStart(
  * lease. Returns `true` when this caller won the claim.
  */
 export async function claimScheduledTopic(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   id: string,
   claim: { claimedAt: string; expiresAt: string; id: string },
   now: Date = new Date(),
@@ -258,7 +258,7 @@ export async function claimScheduledTopic(
  * a continuation is successfully dispatched/executed and when it is cancelled.
  */
 export async function clearScheduledRun(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   id: string,
   nextStatus: ChatTopicStatus = 'active',
   expectedClaimId?: string,
@@ -301,7 +301,7 @@ export async function clearScheduledRun(
  * schedule was cleared or the claim no longer matches.
  */
 export async function repointScheduledRunFailedMessage(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   id: string,
   failedAssistantMessageId: string,
   expectedClaimId: string,

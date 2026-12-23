@@ -3,7 +3,7 @@ import debug from 'debug';
 
 import { managedDeviceProvider } from '@/business/server/managedDevice';
 
-const log = debug('lobe-server:managed-device-unavailable');
+const log = debug('northcx-server:managed-device-unavailable');
 
 const BY_REASON = {
   ended: {

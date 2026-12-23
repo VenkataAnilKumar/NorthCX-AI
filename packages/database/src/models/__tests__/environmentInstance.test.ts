@@ -5,10 +5,10 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { devices, environmentInstances, environments, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { EnvironmentInstanceModel, InstanceDirectoryOverlapError } from '../environmentInstance';
 
-const db: LobeChatDatabase = await getTestDB();
+const db: NorthCXDatabase = await getTestDB();
 
 const userId = 'env-instance-user';
 const otherUserId = 'env-instance-other';
@@ -158,7 +158,7 @@ describe('EnvironmentInstanceModel', () => {
 
   it('snapshots the environment configuration unless one is supplied', async () => {
     const configuration = {
-      sources: [{ kind: 'git' as const, url: 'https://github.com/lobehub/lobehub' }],
+      sources: [{ kind: 'git' as const, url: 'https://github.com/northcx/northcx' }],
     };
     const [env] = await db
       .insert(environments)

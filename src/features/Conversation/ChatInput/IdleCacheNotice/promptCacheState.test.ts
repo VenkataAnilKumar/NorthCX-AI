@@ -186,8 +186,8 @@ describe('getCacheBreakReason', () => {
       getCacheBreakReason({
         model: 'gemini-4-argon',
         now: warm,
-        provider: 'lobehub',
-        snapshot: { ...uncached, model: 'gemini-4-carbon', provider: 'lobehub' },
+        provider: 'northcx',
+        snapshot: { ...uncached, model: 'gemini-4-carbon', provider: 'northcx' },
         toolsChanged: false,
       }),
     ).toBe('modelChanged');
@@ -239,7 +239,7 @@ describe('toToolsKey', () => {
 
 describe('toChatConfigToolsEntries', () => {
   const keyOf = (chatConfig: Parameters<typeof toChatConfigToolsEntries>[0]) =>
-    toToolsKey(['lobe-web-browsing:auto', ...toChatConfigToolsEntries(chatConfig)]);
+    toToolsKey(['northcx-web-browsing:auto', ...toChatConfigToolsEntries(chatConfig)]);
 
   it('changes the tools key when web browsing or memory is switched off in chatConfig', () => {
     const before = keyOf({ memory: { enabled: true }, searchMode: 'auto' });

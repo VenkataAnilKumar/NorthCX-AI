@@ -37,7 +37,7 @@ export function mcpConnectionBinding(
       boundHeaders.set(key, [...(boundHeaders.get(key) ?? []), value]);
     }
   return createHmac('sha256', secret)
-    .update('lobehub:mcp-connection-binding:v1\0')
+    .update('northcx:mcp-connection-binding:v1\0')
     .update(
       canonicalJson(
         {

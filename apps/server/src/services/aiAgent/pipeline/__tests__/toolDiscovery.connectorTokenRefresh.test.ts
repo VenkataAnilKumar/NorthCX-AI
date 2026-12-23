@@ -123,7 +123,7 @@ const run = (options: RunOptions = {}) => {
       },
       db: {} as never,
       getMarketService: vi.fn().mockResolvedValue({
-        getLobehubSkillManifests: vi.fn().mockResolvedValue([]),
+        getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
       }),
       messageModel: { update: vi.fn() },
       pluginModel: { query: vi.fn().mockResolvedValue([]) },

@@ -2,7 +2,7 @@ import { siteOriginMatches } from '@northcx/utils/siteOrigin';
 import type { MiddlewareHandler } from 'hono';
 
 import { getServerDB } from '@/database/core/db-adaptor';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { appEnv } from '@/envs/app';
 import { verifyAcceptanceReviewJWT } from '@/libs/oidc-provider/jwt';
 import type { ReviewAccess } from '@/server/services/acceptanceReview/access';
@@ -19,7 +19,7 @@ import { reviewError } from './errors';
 export interface ReviewEnv {
   Variables: {
     access: ReviewAccess;
-    db: LobeChatDatabase;
+    db: NorthCXDatabase;
     expiresAt: number;
     project?: { id: string; name: string };
     role?: ProjectReviewRole | null;
@@ -29,7 +29,7 @@ export interface ReviewEnv {
 }
 
 // Browsers omit Origin on same-origin GETs, which is every read the toolbar
-// makes when the reviewed site is the LobeHub app itself.
+// makes when the reviewed site is the NorthCX app itself.
 const requestOrigin = (origin: string | undefined, fetchSite: string | undefined) => {
   if (origin) return origin;
   if (fetchSite !== 'same-origin' || !appEnv.APP_URL) return undefined;

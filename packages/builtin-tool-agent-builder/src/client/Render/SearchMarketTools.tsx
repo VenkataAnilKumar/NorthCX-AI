@@ -63,7 +63,7 @@ const ToolItem = memo<ToolItemProps>(({ tool }) => {
       horizontal
       gap={12}
       style={{
-        background: 'var(--lobe-fill-tertiary)',
+        background: 'var(--northcx-fill-tertiary)',
         borderRadius: 8,
         padding: 12,
       }}
@@ -73,7 +73,7 @@ const ToolItem = memo<ToolItemProps>(({ tool }) => {
         <Flexbox horizontal align="center" gap={8}>
           <span style={{ fontWeight: 600 }}>{tool.name}</span>
           {tool.author && (
-            <span style={{ color: 'var(--lobe-text-tertiary)', fontSize: 12 }}>
+            <span style={{ color: 'var(--northcx-text-tertiary)', fontSize: 12 }}>
               by {tool.author}
             </span>
           )}
@@ -81,7 +81,7 @@ const ToolItem = memo<ToolItemProps>(({ tool }) => {
         {tool.description && (
           <div
             style={{
-              color: 'var(--lobe-text-secondary)',
+              color: 'var(--northcx-text-secondary)',
               fontSize: 12,
               lineHeight: 1.5,
               overflow: 'hidden',
@@ -108,7 +108,7 @@ const ToolItem = memo<ToolItemProps>(({ tool }) => {
             horizontal
             align="center"
             gap={4}
-            style={{ color: 'var(--lobe-success-6)', fontSize: 12 }}
+            style={{ color: 'var(--northcx-success-6)', fontSize: 12 }}
           >
             <CheckCircle size="1em" />
             <span>Installed</span>
@@ -133,7 +133,11 @@ const SearchMarketTools = memo<BuiltinRenderProps<SearchMarketToolsParams, Searc
 
     if (!tools || tools.length === 0) {
       return (
-        <Flexbox align="center" gap={8} style={{ color: 'var(--lobe-text-tertiary)', padding: 16 }}>
+        <Flexbox
+          align="center"
+          gap={8}
+          style={{ color: 'var(--northcx-text-tertiary)', padding: 16 }}
+        >
           <Search size={ICON_SIZE.xxl} />
           <span>No tools found{query ? ` for "${query}"` : ''}.</span>
         </Flexbox>
@@ -149,7 +153,7 @@ const SearchMarketTools = memo<BuiltinRenderProps<SearchMarketToolsParams, Searc
           <span style={{ fontWeight: 500 }}>
             {query ? `Search results for "${query}"` : 'Available Tools'}
           </span>
-          <span style={{ color: 'var(--lobe-text-tertiary)', fontSize: 12 }}>
+          <span style={{ color: 'var(--northcx-text-tertiary)', fontSize: 12 }}>
             ({totalCount} total, {installedCount} installed)
           </span>
         </Flexbox>

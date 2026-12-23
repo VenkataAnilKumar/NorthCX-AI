@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { randomUUID } from 'node:crypto';
 
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import {
   agentOperations,
   agents,
@@ -46,7 +46,7 @@ vi.mock('@/server/modules/AgentRuntime/factory', () => ({
   createStreamEventManager: () => ({ publishStreamEvent: mock.publish }),
 }));
 
-let db: LobeChatDatabase;
+let db: NorthCXDatabase;
 const owner = `user_${randomUUID()}`;
 const stranger = `user_${randomUUID()}`;
 const agentId = `agt_${randomUUID()}`;
@@ -64,11 +64,11 @@ const claimsFor = (
   capabilities: HeteroOperationJwtClaims['capabilities'] = ['caller:act', 'vault:request'],
   overrides: Partial<HeteroOperationJwtClaims> = {},
 ): HeteroOperationJwtClaims => ({
-  aud: 'urn:lobehub:hetero-operation',
+  aud: 'urn:northcx:hetero-operation',
   capabilities,
   exp: 2,
   iat: 1,
-  iss: 'urn:lobehub:internal',
+  iss: 'urn:northcx:internal',
   jti: randomUUID(),
   operation_id: operationId,
   purpose: 'hetero-operation',

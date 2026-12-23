@@ -1,9 +1,9 @@
 import type {
   AgentPluginEntry,
   AgentProfile,
-  LobeAgentAgencyConfig,
-  LobeAgentChatConfig,
-  LobeAgentTTSConfig,
+  NorthCXAgentAgencyConfig,
+  NorthCXAgentChatConfig,
+  NorthCXAgentTTSConfig,
 } from '@northcx/types';
 import { AgentChatConfigSchema } from '@northcx/types';
 import { isNotNull, isNull } from 'drizzle-orm';
@@ -81,15 +81,15 @@ export const agents = pgTable(
       .notNull(),
     workspaceId: text('workspace_id').references(() => workspaces.id, { onDelete: 'cascade' }),
 
-    agencyConfig: jsonb('agency_config').$type<LobeAgentAgencyConfig>(),
-    chatConfig: jsonb('chat_config').$type<LobeAgentChatConfig>(),
+    agencyConfig: jsonb('agency_config').$type<NorthCXAgentAgencyConfig>(),
+    chatConfig: jsonb('chat_config').$type<NorthCXAgentChatConfig>(),
 
     fewShots: jsonb('few_shots'),
     model: text('model'),
     params: jsonb('params').default({}),
     provider: text('provider'),
     systemRole: text('system_role'),
-    tts: jsonb('tts').$type<LobeAgentTTSConfig>(),
+    tts: jsonb('tts').$type<NorthCXAgentTTSConfig>(),
 
     virtual: boolean('virtual').default(false),
     pinned: boolean('pinned'),
@@ -131,7 +131,7 @@ export const agents = pgTable(
 
 /** @deprecated Use CreateAgentSchema from @northcx/types instead */
 export const insertAgentSchema = createInsertSchema(agents, {
-  agencyConfig: z.custom<LobeAgentAgencyConfig>().nullish(),
+  agencyConfig: z.custom<NorthCXAgentAgencyConfig>().nullish(),
   // Override chatConfig type to use the proper schema
   chatConfig: AgentChatConfigSchema.nullish(),
   // See insertSessionGroupSchema: Zod 4 + drizzle-zod text-enum inference pollution.

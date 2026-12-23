@@ -1,4 +1,4 @@
-import type { ILobeAgentRuntimeErrorType } from '@northcx/types';
+import type { INorthCXAgentRuntimeErrorType } from '@northcx/types';
 import { AgentRuntimeErrorType } from '@northcx/types';
 
 /**
@@ -13,7 +13,7 @@ import { AgentRuntimeErrorType } from '@northcx/types';
  */
 export interface ErrorPattern {
   /** Code produced when this pattern matches. */
-  code: ILobeAgentRuntimeErrorType;
+  code: INorthCXAgentRuntimeErrorType;
 
   /** Optional upstream errorType scope. When set, only matches errors carrying that errorType. */
   errorType?: string;
@@ -1389,7 +1389,7 @@ export const ERROR_PATTERNS: ErrorPattern[] = [
   {
     code: AgentRuntimeErrorType.InvalidRequestFormat,
     match: sub('function_declarations'),
-    note: 'custom gemini proxies mangle tool schema; lobehub-native schema bug fixed in #14740',
+    note: 'custom gemini proxies mangle tool schema; northcx-native schema bug fixed in #14740',
   },
   {
     code: AgentRuntimeErrorType.InvalidRequestFormat,

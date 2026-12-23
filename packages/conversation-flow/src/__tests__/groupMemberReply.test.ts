@@ -36,7 +36,7 @@ const speakCall = (id: string, parentId: string, createdAt: number, resultId: st
         apiName: 'speak',
         arguments: '{"agentId":"member"}',
         id: `${id}-tool`,
-        identifier: 'lobe-group-management',
+        identifier: 'northcx-group-management',
         result_msg_id: resultId,
         type: 'builtin',
       },

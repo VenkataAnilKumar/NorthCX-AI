@@ -20,7 +20,7 @@ import type { CanvasStorageQuotaResult } from '@/business/server/canvasStorage';
 import { CanvasFileModel } from '@/database/models/canvasFile';
 import { WorkModel } from '@/database/models/work';
 import { CanvasFileRepository } from '@/database/repositories/canvasFile';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 export interface CanvasBlobStore {
   delete: (keys: string[]) => Promise<void>;
@@ -40,7 +40,7 @@ interface CanvasStorageDeps {
     userId: string;
     workspaceId?: string | null;
   }) => Promise<CanvasStorageQuotaResult>;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   store: CanvasBlobStore;
   userId: string;
   workspaceId?: string;

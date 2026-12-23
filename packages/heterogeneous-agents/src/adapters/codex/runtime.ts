@@ -33,9 +33,9 @@ export const CODEX_EXECUTION_MODE_FLAGS = [
 const hasAnyFlag = (args: readonly string[], flags: readonly string[]) =>
   args.some((arg) => flags.includes(arg as (typeof flags)[number]));
 
-const HOST_PROVIDER_ID = 'lobehub';
-const HOST_API_KEY_ENV = 'LOBEHUB_CODEX_API_KEY';
-const SERVER_TOKEN_ENV = 'LOBEHUB_HETERO_TOKEN';
+const HOST_PROVIDER_ID = 'northcx';
+const HOST_API_KEY_ENV = 'NORTHCX_CODEX_API_KEY';
+const SERVER_TOKEN_ENV = 'NORTHCX_HETERO_TOKEN';
 const SERVER_DEFAULT_MODEL_CATALOG_FILE = 'models.json';
 
 interface CodexServerDefaultModelMetadata {
@@ -288,7 +288,7 @@ export class CodexRuntime implements HarnessRuntime {
       `model_provider = ${tomlString(HOST_PROVIDER_ID)}`,
       '',
       `[model_providers.${HOST_PROVIDER_ID}]`,
-      `name = ${tomlString('LobeHub Provider')}`,
+      `name = ${tomlString('NorthCX Provider')}`,
       `base_url = ${tomlString(resolution.endpoint)}`,
       `env_key = ${tomlString(HOST_API_KEY_ENV)}`,
       'wire_api = "responses"',
@@ -327,7 +327,7 @@ export class CodexRuntime implements HarnessRuntime {
       ...(modelCatalogPath ? [`model_catalog_json = ${tomlString(modelCatalogPath)}`] : []),
       '',
       `[model_providers.${HOST_PROVIDER_ID}]`,
-      `name = ${tomlString('LobeHub Server Default')}`,
+      `name = ${tomlString('NorthCX Server Default')}`,
       `base_url = ${tomlString(`${endpoint}/api/v1/openai/v1`)}`,
       `env_key = ${tomlString(SERVER_TOKEN_ENV)}`,
       'wire_api = "responses"',

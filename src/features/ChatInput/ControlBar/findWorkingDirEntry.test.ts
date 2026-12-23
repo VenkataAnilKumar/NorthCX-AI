@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest';
 
 import { findWorkingDirEntry } from './findWorkingDirEntry';
 
-const SOURCE = '/Users/me/Projects/lobehub';
-const WORKTREE = '/Users/me/Projects/lobehub-wt-easy-badger';
+const SOURCE = '/Users/me/Projects/northcx';
+const WORKTREE = '/Users/me/Projects/northcx-wt-easy-badger';
 
 const withWorktree: WorkingDirEntry = {
   git: { activeWorktree: WORKTREE, branch: 'wt/easy-badger' },

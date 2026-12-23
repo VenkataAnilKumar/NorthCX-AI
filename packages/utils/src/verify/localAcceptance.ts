@@ -67,7 +67,7 @@ export interface LocalAcceptanceInfo {
   createdAt: IsoDate;
   /** Stable local id (a UUID), minted on the first render and kept forever. */
   id: string;
-  /** Present once the rounds were published to LobeHub with `lh acceptance publish`. */
+  /** Present once the rounds were published to NorthCX with `lh acceptance publish`. */
   remote?: LocalAcceptanceRemote;
   /** The durable business goal; immutable once recorded, like the server's. */
   requirement: string | null;
@@ -370,7 +370,7 @@ export interface LocalAcceptanceBundle {
   author: { avatar: string | null; fullName: string | null; id: string; username: string | null };
   canCollaborate: false;
   canReject: boolean;
-  /** Feedback hand-offs to an agent are a LobeHub feature. */
+  /** Feedback hand-offs to an agent are a NorthCX feature. */
   canRequestRepair: false;
   canReview: boolean;
   checks: LocalCheck[];
@@ -689,7 +689,7 @@ export const assembleLocalAcceptance = (source: LocalAcceptanceSource): LocalAcc
 /**
  * The discussion of a local acceptance: each round's `proposal.md`, posted as
  * the round's own note the way ingest posts it. There is nobody else to talk
- * to — writing comments is what publishing to LobeHub is for.
+ * to — writing comments is what publishing to NorthCX is for.
  */
 export const localAcceptanceComments = (source: LocalAcceptanceSource): AcceptanceCommentList => ({
   canApprove: false,

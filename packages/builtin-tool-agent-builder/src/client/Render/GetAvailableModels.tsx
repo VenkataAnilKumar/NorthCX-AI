@@ -11,7 +11,7 @@ const GetAvailableModels = memo<
 
   if (!providers || providers.length === 0) {
     return (
-      <Flexbox style={{ color: 'var(--lobe-text-secondary)', fontSize: 13 }}>
+      <Flexbox style={{ color: 'var(--northcx-text-secondary)', fontSize: 13 }}>
         No available models found.
       </Flexbox>
     );
@@ -30,7 +30,7 @@ const GetAvailableModels = memo<
           <Flexbox
             gap={4}
             style={{
-              background: 'var(--lobe-fill-tertiary)',
+              background: 'var(--northcx-fill-tertiary)',
               borderRadius: 6,
               maxHeight: 200,
               overflow: 'auto',
@@ -39,7 +39,7 @@ const GetAvailableModels = memo<
           >
             {provider.models.map((model) => (
               <Flexbox horizontal align="center" gap={8} key={model.id} style={{ fontSize: 12 }}>
-                <code style={{ color: 'var(--lobe-text)' }}>{model.id}</code>
+                <code style={{ color: 'var(--northcx-text)' }}>{model.id}</code>
                 {model.abilities?.vision && (
                   <Tag color="purple" style={{ fontSize: 10, margin: 0 }}>
                     vision

@@ -28,7 +28,7 @@ const registration = (overrides: Record<string, unknown> = {}) => ({
   createdAt: 1_000,
   createdBy: 'user-1',
   deviceId: 'device-1',
-  hostname: '3000--abcdefgh.lobe.sh',
+  hostname: '3000--abcdefgh.tunnel.example.com',
   port: 3000,
   principal: 'user:user-1',
   slug: 'abcdefgh',
@@ -56,7 +56,10 @@ describe('DeviceTunnelRegistry', () => {
         principal: 'user:user-1',
         ttlSeconds: undefined,
       });
-      expect(link).toMatchObject({ slug: 'abcdefgh', url: 'https://3000--abcdefgh.lobe.sh/' });
+      expect(link).toMatchObject({
+        slug: 'abcdefgh',
+        url: 'https://3000--abcdefgh.tunnel.example.com/',
+      });
     });
 
     it('registers a workspace tunnel against the workspace principal', async () => {

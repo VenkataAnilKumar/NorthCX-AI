@@ -5,7 +5,7 @@ import { agents } from '../schemas/agent';
 import { dashboardItems, dashboards } from '../schemas/dashboard';
 import { projects } from '../schemas/project';
 import { widgets, widgetVersions } from '../schemas/widget';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { NorthCXDatabase, Transaction } from '../type';
 import {
   assertScopeParents,
   buildDirectLevelWhere,
@@ -77,7 +77,7 @@ export interface DashboardItemLayoutPatch {
  */
 export class DashboardModel {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}
@@ -446,7 +446,7 @@ export class DashboardModel {
   }
 
   private trashRegistry(tx: Transaction) {
-    return new TrashModel(tx as unknown as LobeChatDatabase, this.userId, this.workspaceId);
+    return new TrashModel(tx as unknown as NorthCXDatabase, this.userId, this.workspaceId);
   }
 
   /** Whether the board's project or agent is currently private. */

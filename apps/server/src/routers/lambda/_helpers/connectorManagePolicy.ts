@@ -2,12 +2,12 @@ import type { ConnectorVisibility, WorkspaceConnectorMemberManage } from '@north
 import { TRPCError } from '@trpc/server';
 
 import { WorkspaceModel } from '@/database/models/workspace';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { assertWorkspaceRowManageable } from './assertWorkspaceRowManageable';
 
 interface ConnectorManageCtx {
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: string | null;
   workspaceRole?: string;

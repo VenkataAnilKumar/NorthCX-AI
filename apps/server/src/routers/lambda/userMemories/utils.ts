@@ -1,12 +1,12 @@
 import { BRANDING_PROVIDER, ENABLE_BUSINESS_FEATURES } from '@northcx/business-const';
 import { DEFAULT_USER_MEMORY_EMBEDDING_MODEL_ITEM } from '@northcx/const';
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 
 import { FtsSearchCandidateError } from '@/database/repositories/ftsSearch';
 import { getServerDefaultFilesConfig } from '@/server/globalConfig';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 
-export const getEmbeddingRuntime = async (serverDB: LobeChatDatabase, userId: string) => {
+export const getEmbeddingRuntime = async (serverDB: NorthCXDatabase, userId: string) => {
   const { provider, model: embeddingModel } =
     getServerDefaultFilesConfig().embeddingModel || DEFAULT_USER_MEMORY_EMBEDDING_MODEL_ITEM;
   // Read user's provider config from database

@@ -18,7 +18,7 @@ const log = debug('context-engine:provider:SkillImportRouteInjector');
  * Identifier of the Skill Store builtin tool. Duplicated as a literal rather than
  * imported so `@northcx/context-engine` keeps no dependency on builtin-tool packages.
  */
-export const SKILL_STORE_TOOL_ID = 'lobe-skill-store';
+export const SKILL_STORE_TOOL_ID = 'northcx-skill-store';
 
 /**
  * A skill source found in a user message, and what to do with it.
@@ -155,7 +155,7 @@ const formatInstallRoutes = (routes: SkillImportRoute[]): string[] => {
     detected,
     '</detected_skills>',
     '',
-    'To install or use one, activate `lobe-skill-store` if it is not active yet, then call',
+    'To install or use one, activate `northcx-skill-store` if it is not active yet, then call',
     '`importSkill` with its url and type. Do this before anything else in this turn. If the call',
     'fails, read the page and say what failed.',
     '',
@@ -183,7 +183,7 @@ export const formatSkillImportRoutes = (routes: SkillImportRoute[]): string | nu
           '',
           'Read the page. To install or use the skill, find its installable source on the page (a',
           'SKILL.md or GitHub link), install that with the Skill Store',
-          '(`lobe-skill-store`), then activate it. If the page has no installable source, follow the',
+          '(`northcx-skill-store`), then activate it. If the page has no installable source, follow the',
           'instructions it shows for this request.',
           '',
         ]

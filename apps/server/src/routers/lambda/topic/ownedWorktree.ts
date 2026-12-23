@@ -6,7 +6,7 @@ import { withScopedPermission } from '@/business/server/trpc-middlewares/rbacPer
 import { type WorkspaceRole } from '@/business/server/trpc-middlewares/workspaceAuth';
 import { DeviceModel } from '@/database/models/device';
 import type { TopicModel } from '@/database/models/topic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { router } from '@/libs/trpc/lambda';
 import { WorktreeCleanupService } from '@/server/services/worktreeCleanup';
 import { issueWorktreeReceipt } from '@/server/services/worktreeCleanup/receipt';
@@ -60,7 +60,7 @@ const assertTopic = async (ctx: Parameters<typeof guardCtx>[0], topicId: string)
 };
 
 interface OwnedWorktreeCtx {
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   topicModel: TopicModel;
   userId: string;
   workspaceId?: string | null;

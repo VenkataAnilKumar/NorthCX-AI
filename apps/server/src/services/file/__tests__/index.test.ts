@@ -16,7 +16,7 @@ vi.mock('@/config/db', () => ({
 
 vi.mock('@/envs/app', () => ({
   appEnv: {
-    APP_URL: 'https://lobehub.com',
+    APP_URL: 'https://example.com',
   },
 }));
 
@@ -597,7 +597,7 @@ describe('FileService', () => {
 
       expect(result).toEqual({
         fileId: 'new-file-id',
-        url: 'https://lobehub.com/f/new-file-id',
+        url: 'https://example.com/f/new-file-id',
       });
     });
 

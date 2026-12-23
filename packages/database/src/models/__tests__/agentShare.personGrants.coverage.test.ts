@@ -2,10 +2,10 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { reportPersonGrants } from '../agentShare/personGrants';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 describe('reportPersonGrants', () => {
   it('reports nothing when the share was already destroyed', async () => {

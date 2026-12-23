@@ -1,4 +1,4 @@
-import type { DeviceBoundAgentItem, LobeAgentAgencyConfig } from '@northcx/types';
+import type { DeviceBoundAgentItem, NorthCXAgentAgencyConfig } from '@northcx/types';
 
 /** One chat group an agent belongs to, as surfaced by the transfer guards. */
 /**
@@ -7,7 +7,7 @@ import type { DeviceBoundAgentItem, LobeAgentAgencyConfig } from '@northcx/types
  * effective target.
  */
 export interface DeviceBindingCandidate extends DeviceBoundAgentItem {
-  agencyConfig: LobeAgentAgencyConfig | null;
+  agencyConfig: NorthCXAgentAgencyConfig | null;
   userId: string;
   workspaceId: string | null;
 }

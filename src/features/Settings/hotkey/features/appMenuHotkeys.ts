@@ -33,7 +33,7 @@ const ACCELERATOR_KEY_MAP: Record<string, string> = {
   'super': 'meta',
 };
 
-/** Convert an Electron accelerator (`Alt+CmdOrCtrl+A`) into a lobe-ui hotkey string. */
+/** Convert an Electron accelerator (`Alt+CmdOrCtrl+A`) into a @lobehub/ui hotkey string. */
 export const acceleratorToHotkey = (accelerator: string): string =>
   accelerator
     // `CmdOrCtrl++` binds the plus key itself; keep it from vanishing in the split.

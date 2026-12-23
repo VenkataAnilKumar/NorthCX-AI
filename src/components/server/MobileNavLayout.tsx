@@ -5,11 +5,11 @@ import { type ReactNode } from 'react';
 
 import { sx } from '@/styles/sx';
 
-const DEFAULT_SCROLL_ID = 'lobe-mobile-scroll-container';
+const DEFAULT_SCROLL_ID = 'northcx-mobile-scroll-container';
 
 const styles = stylex.create({
   // Full-height mobile pages scroll their content pane without a visible bar.
-  // This used to be AppTheme's descendant `#lobe-mobile-scroll-container` rule.
+  // This used to be AppTheme's descendant `#northcx-mobile-scroll-container` rule.
   hiddenScrollbar: {
     '::-webkit-scrollbar': { height: 0, width: 0 },
     'scrollbarWidth': 'none',

@@ -2,7 +2,7 @@ import { Avatar } from '@lobehub/ui';
 import { BRANDING_PROVIDER } from '@northcx/business-const';
 
 import { ProductLogo } from '@/components/Branding';
-import { ProviderIcon } from '@/components/LobeIcons';
+import { ProviderIcon } from '@/components/NorthCXIcons';
 import { AiProviderSourceEnum, type AiProviderSourceType } from '@/types/aiProvider';
 
 const AVATAR_SIZE = 22;

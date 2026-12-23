@@ -146,9 +146,9 @@ vi.mock('../../utils/model', () => ({
   getModelPricing: vi.fn().mockResolvedValue({}),
 }));
 
-let instance: InstanceType<typeof LobeMockProvider>;
+let instance: InstanceType<typeof NorthCXMockProvider>;
 
-const LobeMockProvider = createOpenAICompatibleRuntime({
+const NorthCXMockProvider = createOpenAICompatibleRuntime({
   baseURL: defaultBaseURL,
   chatCompletion: {
     handleError: (error) => {
@@ -164,7 +164,7 @@ const LobeMockProvider = createOpenAICompatibleRuntime({
 });
 
 beforeEach(() => {
-  instance = new LobeMockProvider({ apiKey: 'test' });
+  instance = new NorthCXMockProvider({ apiKey: 'test' });
 
   // Use vi.spyOn to mock the chat.completions.create method
   vi.spyOn(instance['client'].chat.completions, 'create').mockResolvedValue(
@@ -177,7 +177,7 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe('LobeOpenAICompatibleFactory', () => {
+describe('NorthCXOpenAICompatibleFactory', () => {
   // Polyfill File for Node environment used in image tests
   if (typeof File === 'undefined') {
     // @ts-ignore
@@ -192,8 +192,8 @@ describe('LobeOpenAICompatibleFactory', () => {
 
   describe('init', () => {
     it('should correctly initialize with an API key', async () => {
-      const instance = new LobeMockProvider({ apiKey: 'test_api_key' });
-      expect(instance).toBeInstanceOf(LobeMockProvider);
+      const instance = new NorthCXMockProvider({ apiKey: 'test_api_key' });
+      expect(instance).toBeInstanceOf(NorthCXMockProvider);
       expect(instance.baseURL).toEqual(defaultBaseURL);
     });
   });
@@ -666,7 +666,7 @@ describe('LobeOpenAICompatibleFactory', () => {
         );
       });
 
-      // https://github.com/lobehub/lobe-chat/issues/2752
+      // https://github.com/northcx/workspace/issues/2752
       it('should handle burn hair data chunks correctly', async () => {
         const chunks = [
           {
@@ -948,12 +948,12 @@ describe('LobeOpenAICompatibleFactory', () => {
       });
 
       it('should add prompt_cache_key for OpenAI chat requests with user', async () => {
-        const LobeOpenAIProvider = createOpenAICompatibleRuntime({
+        const NorthCXOpenAIProvider = createOpenAICompatibleRuntime({
           baseURL: 'https://api.openai.com/v1',
           provider: ModelProvider.OpenAI,
         });
 
-        const instance = new LobeOpenAIProvider({ apiKey: 'test' });
+        const instance = new NorthCXOpenAIProvider({ apiKey: 'test' });
         const mockCreateMethod = vi
           .spyOn(instance['client'].chat.completions, 'create')
           .mockResolvedValue(new ReadableStream() as any);
@@ -969,7 +969,7 @@ describe('LobeOpenAICompatibleFactory', () => {
 
         expect(mockCreateMethod).toHaveBeenCalledWith(
           expect.objectContaining({
-            prompt_cache_key: 'lobe:testUser:gpt-4o',
+            prompt_cache_key: 'northcx:testUser:gpt-4o',
           }),
           expect.anything(),
         );
@@ -996,11 +996,11 @@ describe('LobeOpenAICompatibleFactory', () => {
       });
 
       it('should not add prompt_cache_key for GPT chat requests without user', async () => {
-        const LobeOpenAIProvider = createOpenAICompatibleRuntime({
+        const NorthCXOpenAIProvider = createOpenAICompatibleRuntime({
           baseURL: 'https://api.openai.com/v1',
           provider: ModelProvider.OpenAI,
         });
-        const instance = new LobeOpenAIProvider({ apiKey: 'test' });
+        const instance = new NorthCXOpenAIProvider({ apiKey: 'test' });
         const mockCreateMethod = vi
           .spyOn(instance['client'].chat.completions, 'create')
           .mockResolvedValue(new ReadableStream() as any);
@@ -1021,12 +1021,12 @@ describe('LobeOpenAICompatibleFactory', () => {
 
       it('should add prompt_cache_key for GPT models from any provider (including new-api/aihubmix)', async () => {
         // Test with non-OpenAI provider but GPT model
-        const LobeCustomOpenAICompatibleProvider = createOpenAICompatibleRuntime({
+        const NorthCXCustomOpenAICompatibleProvider = createOpenAICompatibleRuntime({
           baseURL: 'https://custom-proxy.new-api.com/v1',
           provider: 'custom-openai-compatible',
         });
 
-        const instance = new LobeCustomOpenAICompatibleProvider({ apiKey: 'test' });
+        const instance = new NorthCXCustomOpenAICompatibleProvider({ apiKey: 'test' });
         const mockCreateMethod = vi
           .spyOn(instance['client'].chat.completions, 'create')
           .mockResolvedValue(new ReadableStream() as any);
@@ -1042,14 +1042,14 @@ describe('LobeOpenAICompatibleFactory', () => {
 
         expect(mockCreateMethod).toHaveBeenCalledWith(
           expect.objectContaining({
-            prompt_cache_key: 'lobe:testUser:gpt-4o-mini',
+            prompt_cache_key: 'northcx:testUser:gpt-4o-mini',
           }),
           expect.anything(),
         );
       });
 
       it('should not override custom prompt_cache_key from handlePayload', async () => {
-        const LobeOpenAIProvider = createOpenAICompatibleRuntime({
+        const NorthCXOpenAIProvider = createOpenAICompatibleRuntime({
           baseURL: 'https://api.openai.com/v1',
           chatCompletion: {
             handlePayload: (payload) =>
@@ -1062,7 +1062,7 @@ describe('LobeOpenAICompatibleFactory', () => {
           provider: ModelProvider.OpenAI,
         });
 
-        const instance = new LobeOpenAIProvider({ apiKey: 'test' });
+        const instance = new NorthCXOpenAIProvider({ apiKey: 'test' });
         const mockCreateMethod = vi
           .spyOn(instance['client'].chat.completions, 'create')
           .mockResolvedValue(new ReadableStream() as any);
@@ -1087,7 +1087,7 @@ describe('LobeOpenAICompatibleFactory', () => {
 
     describe('noUserId option', () => {
       it('should not add user to payload when noUserId is true', async () => {
-        const LobeMockProvider = createOpenAICompatibleRuntime({
+        const NorthCXMockProvider = createOpenAICompatibleRuntime({
           baseURL: 'https://api.mistral.ai/v1',
           chatCompletion: {
             noUserId: true,
@@ -1095,7 +1095,7 @@ describe('LobeOpenAICompatibleFactory', () => {
           provider: ModelProvider.Mistral,
         });
 
-        const instance = new LobeMockProvider({ apiKey: 'test' });
+        const instance = new NorthCXMockProvider({ apiKey: 'test' });
         const mockCreateMethod = vi
           .spyOn(instance['client'].chat.completions, 'create')
           .mockResolvedValue(new ReadableStream() as any);
@@ -1118,7 +1118,7 @@ describe('LobeOpenAICompatibleFactory', () => {
       });
 
       it('should add user to payload when noUserId is false', async () => {
-        const LobeMockProvider = createOpenAICompatibleRuntime({
+        const NorthCXMockProvider = createOpenAICompatibleRuntime({
           baseURL: 'https://api.mistral.ai/v1',
           chatCompletion: {
             noUserId: false,
@@ -1126,7 +1126,7 @@ describe('LobeOpenAICompatibleFactory', () => {
           provider: ModelProvider.Mistral,
         });
 
-        const instance = new LobeMockProvider({ apiKey: 'test' });
+        const instance = new NorthCXMockProvider({ apiKey: 'test' });
         const mockCreateMethod = vi
           .spyOn(instance['client'].chat.completions, 'create')
           .mockResolvedValue(new ReadableStream() as any);
@@ -1149,12 +1149,12 @@ describe('LobeOpenAICompatibleFactory', () => {
       });
 
       it('should add user to payload when noUserId is not set in chatCompletion', async () => {
-        const LobeMockProvider = createOpenAICompatibleRuntime({
+        const NorthCXMockProvider = createOpenAICompatibleRuntime({
           baseURL: 'https://api.mistral.ai/v1',
           provider: ModelProvider.Mistral,
         });
 
-        const instance = new LobeMockProvider({ apiKey: 'test' });
+        const instance = new NorthCXMockProvider({ apiKey: 'test' });
         const mockCreateMethod = vi
           .spyOn(instance['client'].chat.completions, 'create')
           .mockResolvedValue(new ReadableStream() as any);
@@ -1194,7 +1194,7 @@ describe('LobeOpenAICompatibleFactory', () => {
       };
 
       it('aborts before dispatch with ExceededContextWindow when prompt exceeds ctx', async () => {
-        const LobePreFlightProvider = createOpenAICompatibleRuntime({
+        const NorthCXPreFlightProvider = createOpenAICompatibleRuntime({
           baseURL: defaultBaseURL,
           chatCompletion: {
             contextPreFlight: { models: [tightModel] },
@@ -1202,7 +1202,7 @@ describe('LobeOpenAICompatibleFactory', () => {
           provider: 'preflight-test',
         });
 
-        const instance = new LobePreFlightProvider({ apiKey: 'test' });
+        const instance = new NorthCXPreFlightProvider({ apiKey: 'test' });
         const mockCreateMethod = vi
           .spyOn(instance['client'].chat.completions, 'create')
           .mockResolvedValue(new ReadableStream() as any);
@@ -1235,7 +1235,7 @@ describe('LobeOpenAICompatibleFactory', () => {
       });
 
       it('passes through when prompt fits comfortably', async () => {
-        const LobePreFlightProvider = createOpenAICompatibleRuntime({
+        const NorthCXPreFlightProvider = createOpenAICompatibleRuntime({
           baseURL: defaultBaseURL,
           chatCompletion: {
             contextPreFlight: { models: [roomyModel] },
@@ -1243,7 +1243,7 @@ describe('LobeOpenAICompatibleFactory', () => {
           provider: 'preflight-test',
         });
 
-        const instance = new LobePreFlightProvider({ apiKey: 'test' });
+        const instance = new NorthCXPreFlightProvider({ apiKey: 'test' });
         const mockCreateMethod = vi
           .spyOn(instance['client'].chat.completions, 'create')
           .mockResolvedValue(new ReadableStream() as any);
@@ -1258,7 +1258,7 @@ describe('LobeOpenAICompatibleFactory', () => {
       });
 
       it('skips when the model is unknown to the pre-flight list', async () => {
-        const LobePreFlightProvider = createOpenAICompatibleRuntime({
+        const NorthCXPreFlightProvider = createOpenAICompatibleRuntime({
           baseURL: defaultBaseURL,
           chatCompletion: {
             contextPreFlight: { models: [tightModel] },
@@ -1266,7 +1266,7 @@ describe('LobeOpenAICompatibleFactory', () => {
           provider: 'preflight-test',
         });
 
-        const instance = new LobePreFlightProvider({ apiKey: 'test' });
+        const instance = new NorthCXPreFlightProvider({ apiKey: 'test' });
         const mockCreateMethod = vi
           .spyOn(instance['client'].chat.completions, 'create')
           .mockResolvedValue(new ReadableStream() as any);
@@ -1286,7 +1286,7 @@ describe('LobeOpenAICompatibleFactory', () => {
         // minOutputTokens before deciding, which rejected a ~198.5k-token
         // prompt against a 200k-token window. The corrected threshold
         // only fires on real overflow.
-        const LobePreFlightProvider = createOpenAICompatibleRuntime({
+        const NorthCXPreFlightProvider = createOpenAICompatibleRuntime({
           baseURL: defaultBaseURL,
           chatCompletion: {
             contextPreFlight: { models: [roomyModel] },
@@ -1294,7 +1294,7 @@ describe('LobeOpenAICompatibleFactory', () => {
           provider: 'preflight-test',
         });
 
-        const instance = new LobePreFlightProvider({ apiKey: 'test' });
+        const instance = new NorthCXPreFlightProvider({ apiKey: 'test' });
         const mockCreateMethod = vi
           .spyOn(instance['client'].chat.completions, 'create')
           .mockResolvedValue(new ReadableStream() as any);
@@ -1475,7 +1475,7 @@ describe('LobeOpenAICompatibleFactory', () => {
 
       it('should throw AgentRuntimeError with invalidErrorType if no apiKey is provided', async () => {
         try {
-          new LobeMockProvider({});
+          new NorthCXMockProvider({});
         } catch (e) {
           expect(e).toEqual({ errorType: invalidErrorType });
         }
@@ -1515,7 +1515,7 @@ describe('LobeOpenAICompatibleFactory', () => {
         };
         const apiError = new OpenAI.APIError(400, errorInfo, 'module error', new Headers());
 
-        instance = new LobeMockProvider({
+        instance = new NorthCXMockProvider({
           apiKey: 'test',
 
           baseURL: 'https://api.abc.com/v1',
@@ -1776,7 +1776,7 @@ describe('LobeOpenAICompatibleFactory', () => {
         },
       );
 
-      const LobeMockProvider = createOpenAICompatibleRuntime({
+      const NorthCXMockProvider = createOpenAICompatibleRuntime({
         baseURL: 'https://api.test.com/v1',
         chatCompletion: {
           handleStream: customStreamHandler,
@@ -1784,7 +1784,7 @@ describe('LobeOpenAICompatibleFactory', () => {
         provider: ModelProvider.OpenAI,
       });
 
-      const instance = new LobeMockProvider({ apiKey: 'test' });
+      const instance = new NorthCXMockProvider({ apiKey: 'test' });
 
       // Create a mock stream
       const mockStream = new ReadableStream({
@@ -1840,7 +1840,7 @@ describe('LobeOpenAICompatibleFactory', () => {
         });
       });
 
-      const LobeMockProvider = createOpenAICompatibleRuntime({
+      const NorthCXMockProvider = createOpenAICompatibleRuntime({
         baseURL: 'https://api.test.com/v1',
         chatCompletion: {
           handleTransformResponseToStream: customTransformHandler,
@@ -1848,7 +1848,7 @@ describe('LobeOpenAICompatibleFactory', () => {
         provider: ModelProvider.OpenAI,
       });
 
-      const instance = new LobeMockProvider({ apiKey: 'test' });
+      const instance = new NorthCXMockProvider({ apiKey: 'test' });
 
       const mockResponse: OpenAI.ChatCompletion = {
         choices: [
@@ -1891,7 +1891,7 @@ describe('LobeOpenAICompatibleFactory', () => {
         'should route to Responses API when chatCompletion.useResponse is true',
         { timeout: 10000 },
         async () => {
-          const LobeMockProviderUseResponses = createOpenAICompatibleRuntime({
+          const NorthCXMockProviderUseResponses = createOpenAICompatibleRuntime({
             baseURL: 'https://api.test.com/v1',
             chatCompletion: {
               useResponse: true,
@@ -1899,7 +1899,7 @@ describe('LobeOpenAICompatibleFactory', () => {
             provider: ModelProvider.OpenAI,
           });
 
-          const inst = new LobeMockProviderUseResponses({ apiKey: 'test' });
+          const inst = new NorthCXMockProviderUseResponses({ apiKey: 'test' });
 
           // Mock responses.create to return a proper stream-like object
           const mockResponsesCreate = vi
@@ -1964,7 +1964,7 @@ describe('LobeOpenAICompatibleFactory', () => {
       });
 
       it('should keep OpenRouter OpenAI slugs on chat completions for provider payload normalization', async () => {
-        const LobeMockOpenRouter = createOpenAICompatibleRuntime({
+        const NorthCXMockOpenRouter = createOpenAICompatibleRuntime({
           baseURL: 'https://openrouter.ai/api/v1',
           chatCompletion: {
             handlePayload: (payload) => {
@@ -1980,7 +1980,7 @@ describe('LobeOpenAICompatibleFactory', () => {
           provider: ModelProvider.OpenRouter,
         });
 
-        const inst = new LobeMockOpenRouter({ apiKey: 'test' });
+        const inst = new NorthCXMockOpenRouter({ apiKey: 'test' });
         const chatSpy = vi
           .spyOn(inst['client'].chat.completions, 'create')
           .mockResolvedValue(new ReadableStream() as any);
@@ -2008,14 +2008,14 @@ describe('LobeOpenAICompatibleFactory', () => {
         'should route to Responses API when model matches useResponseModels',
         { timeout: 10000 },
         async () => {
-          const LobeMockProviderUseResponseModels = createOpenAICompatibleRuntime({
+          const NorthCXMockProviderUseResponseModels = createOpenAICompatibleRuntime({
             baseURL: 'https://api.test.com/v1',
             chatCompletion: {
               useResponseModels: ['special-model', /special-\w+/],
             },
             provider: ModelProvider.OpenAI,
           });
-          const inst = new LobeMockProviderUseResponseModels({ apiKey: 'test' });
+          const inst = new NorthCXMockProviderUseResponseModels({ apiKey: 'test' });
           const spy = vi.spyOn(inst['client'].responses, 'create');
           // Prevent hanging by mocking normal chat completion stream
           vi.spyOn(inst['client'].chat.completions, 'create').mockResolvedValue(
@@ -2148,7 +2148,7 @@ describe('LobeOpenAICompatibleFactory', () => {
       });
 
       it('should route mapped logical image-chat models through chat completions', async () => {
-        const mappedInstance = new LobeMockProvider({
+        const mappedInstance = new NorthCXMockProvider({
           apiKey: 'test',
           modelIdMapping: { 'logical-image-model:image': 'upstream-image-model' },
         });
@@ -2716,7 +2716,7 @@ describe('LobeOpenAICompatibleFactory', () => {
         {
           input: payload.messages,
           model: payload.model,
-          prompt_cache_key: 'lobe:test-user:gpt-4o',
+          prompt_cache_key: 'northcx:test-user:gpt-4o',
           // @ts-ignore
           text: { format: { strict: true, type: 'json_schema', ...payload.schema } },
           safety_identifier: options.user,
@@ -2728,12 +2728,12 @@ describe('LobeOpenAICompatibleFactory', () => {
     });
 
     it('should add prompt_cache_key for OpenAI generateObject responses requests with user', async () => {
-      const LobeOpenAIProvider = createOpenAICompatibleRuntime({
+      const NorthCXOpenAIProvider = createOpenAICompatibleRuntime({
         baseURL: 'https://api.openai.com/v1',
         provider: ModelProvider.OpenAI,
       });
 
-      const instance = new LobeOpenAIProvider({ apiKey: 'test' });
+      const instance = new NorthCXOpenAIProvider({ apiKey: 'test' });
       const mockResponse = {
         output_text: '{"status": "success"}',
       };
@@ -2754,7 +2754,7 @@ describe('LobeOpenAICompatibleFactory', () => {
 
       expect(instance['client'].responses.create).toHaveBeenCalledWith(
         expect.objectContaining({
-          prompt_cache_key: 'lobe:testUser:gpt-4o',
+          prompt_cache_key: 'northcx:testUser:gpt-4o',
         }),
         expect.anything(),
       );
@@ -2988,7 +2988,7 @@ describe('LobeOpenAICompatibleFactory', () => {
           {
             messages: payload.messages,
             model: payload.model,
-            prompt_cache_key: 'lobe:test-user-123:gpt-4o',
+            prompt_cache_key: 'northcx:test-user-123:gpt-4o',
             response_format: { json_schema: payload.schema, type: 'json_schema' },
             user: options.user,
           },
@@ -2999,12 +2999,12 @@ describe('LobeOpenAICompatibleFactory', () => {
       });
 
       it('should add prompt_cache_key for OpenAI generateObject chat completion requests with user', async () => {
-        const LobeOpenAIProvider = createOpenAICompatibleRuntime({
+        const NorthCXOpenAIProvider = createOpenAICompatibleRuntime({
           baseURL: 'https://api.openai.com/v1',
           provider: ModelProvider.OpenAI,
         });
 
-        const instance = new LobeOpenAIProvider({ apiKey: 'test' });
+        const instance = new NorthCXOpenAIProvider({ apiKey: 'test' });
         const mockResponse = {
           choices: [
             {
@@ -3033,7 +3033,7 @@ describe('LobeOpenAICompatibleFactory', () => {
 
         expect(instance['client'].chat.completions.create).toHaveBeenCalledWith(
           expect.objectContaining({
-            prompt_cache_key: 'lobe:testUser:gpt-4o',
+            prompt_cache_key: 'northcx:testUser:gpt-4o',
           }),
           expect.anything(),
         );

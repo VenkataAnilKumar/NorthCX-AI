@@ -7,7 +7,7 @@ import { FileModel } from '@/database/models/file';
 import { GoalModel } from '@/database/models/goal';
 import { VerifyCriterionModel } from '@/database/models/verifyCriterion';
 import { goalNodes } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { TransferErrorCode } from '@/types/transferError';
 
 import { GoalService } from './GoalService';
@@ -54,7 +54,7 @@ const copyableConfig = (config: GoalConfig | null, now: Date): GoalCreateConfig 
  */
 export class GoalCopyService {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}
@@ -107,7 +107,7 @@ export class GoalCopyService {
     const targetScope = targetWorkspaceId ?? undefined;
 
     return this.db.transaction(async (tx) => {
-      const db = tx as unknown as LobeChatDatabase;
+      const db = tx as unknown as NorthCXDatabase;
       const criteriaIds = await this.copyCriteria(
         db,
         source.config?.acceptance?.criteriaIds ?? [],
@@ -148,7 +148,7 @@ export class GoalCopyService {
    * order; a criterion the caller can no longer read is skipped.
    */
   private copyCriteria = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     ids: string[],
     targetWorkspaceId: string | undefined,
   ): Promise<string[]> => {

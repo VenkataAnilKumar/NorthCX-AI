@@ -22,8 +22,8 @@ vi.mock('@/store/agent', () => ({
     }),
 }));
 const PROJECT_ENVIRONMENTS = [
-  { id: 'env-project', name: 'Lobe Write', visibility: 'private' },
-  { id: 'env-project-public', name: 'Lobe Write (public)', visibility: 'public' },
+  { id: 'env-project', name: 'NorthCX Write', visibility: 'private' },
+  { id: 'env-project-public', name: 'NorthCX Write (public)', visibility: 'public' },
 ];
 
 vi.mock('@/store/projectWorkingDirectory', () => ({

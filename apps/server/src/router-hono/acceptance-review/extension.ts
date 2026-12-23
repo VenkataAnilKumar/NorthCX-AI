@@ -13,7 +13,7 @@ import {
   workspaceMembers,
   workspaces,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { signAcceptanceReviewToken, verifyAcceptanceExtensionJWT } from '@/libs/oidc-provider/jwt';
 import { resolveReviewAccess } from '@/server/services/acceptanceReview/access';
 import { latestPreviewOrigin } from '@/server/services/acceptanceReview/previewOrigin';
@@ -42,7 +42,7 @@ export const extensionAuth: MiddlewareHandler<ReviewEnv> = async (c, next) => {
   await next();
 };
 
-const memberWorkspaceIds = async (db: LobeChatDatabase, userId: string) => {
+const memberWorkspaceIds = async (db: NorthCXDatabase, userId: string) => {
   const rows = await db
     .select({ workspaceId: workspaceMembers.workspaceId })
     .from(workspaceMembers)
@@ -60,7 +60,7 @@ const ownedOrShared = (
   return workspaceIds.length ? or(inArray(workspaceColumn, workspaceIds), personal)! : personal;
 };
 
-const reviewableSites = async (db: LobeChatDatabase, userId: string, workspaceIds: string[]) => {
+const reviewableSites = async (db: NorthCXDatabase, userId: string, workspaceIds: string[]) => {
   const candidates = await db
     .select({
       acceptanceId: projectSites.acceptanceId,
@@ -97,7 +97,7 @@ const reviewableSites = async (db: LobeChatDatabase, userId: string, workspaceId
   return sites;
 };
 
-const latestPreviewUrls = async (db: LobeChatDatabase, acceptanceIds: string[]) => {
+const latestPreviewUrls = async (db: NorthCXDatabase, acceptanceIds: string[]) => {
   if (!acceptanceIds.length) return new Map<string, string>();
   const rounds = await db
     .selectDistinctOn([verifyRuns.acceptanceId], {
@@ -121,7 +121,7 @@ const latestPreviewUrls = async (db: LobeChatDatabase, acceptanceIds: string[]) 
   return urls;
 };
 
-const openPreviews = async (db: LobeChatDatabase, userId: string, workspaceIds: string[]) => {
+const openPreviews = async (db: NorthCXDatabase, userId: string, workspaceIds: string[]) => {
   const candidates = await db
     .select({ id: acceptances.id, updatedAt: acceptances.updatedAt })
     .from(acceptances)

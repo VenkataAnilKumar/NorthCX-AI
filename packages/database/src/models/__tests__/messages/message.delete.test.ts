@@ -17,7 +17,7 @@ import {
   topics,
   users,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { MessageModel } from '../../message';
 
 const ownedMessages = () => ({
@@ -42,7 +42,7 @@ const branchBMessage = (): typeof messages.$inferInsert => ({
   userId,
 });
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'message-delete-test';
 const otherUserId = 'message-delete-test-other';

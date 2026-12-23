@@ -91,7 +91,7 @@ const stripTrailingSlashes = (url: string) => {
  * envelope flattened into the message.
  */
 /** A non-2xx answer from the Agent Mail REST API, with its HTTP status kept. */
-export class LobeMailApiError extends Error {
+export class NorthCXMailApiError extends Error {
   readonly status: number;
   /**
    * The provider's own message, without the method, path and status wrapped around it — what a
@@ -101,13 +101,13 @@ export class LobeMailApiError extends Error {
 
   constructor(status: number, message: string, detail = '') {
     super(message);
-    this.name = 'LobeMailApiError';
+    this.name = 'NorthCXMailApiError';
     this.status = status;
     this.detail = detail;
   }
 }
 
-export class LobeMailApiClient {
+export class NorthCXMailApiClient {
   readonly apiKey: string;
   readonly baseUrl: string;
 
@@ -143,7 +143,7 @@ export class LobeMailApiClient {
       } catch {
         // keep the raw body
       }
-      throw new LobeMailApiError(
+      throw new NorthCXMailApiError(
         response.status,
         `Agent Mail ${init.method ?? 'GET'} ${path} failed: ${response.status}${
           detail ? ` — ${detail}` : ''

@@ -5,7 +5,7 @@ import { createTaskRuntime } from '../task';
 
 vi.mock('@/business/server/task/notifyTaskAssigned', () => ({ notifyTaskAssigned: vi.fn() }));
 vi.mock('@/server/routers/lambda/task', () => ({ taskRouter: { createCaller: vi.fn() } }));
-vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'https://app.lobehub.com' } }));
+vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'https://app.example.com' } }));
 vi.mock('@/server/services/task', () => ({ TaskService: vi.fn() }));
 
 describe('createTaskRuntime listTasks', () => {

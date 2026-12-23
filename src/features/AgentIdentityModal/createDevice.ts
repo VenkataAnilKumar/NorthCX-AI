@@ -1,4 +1,4 @@
-import type { LobeAgentAgencyConfig } from '@northcx/types';
+import type { NorthCXAgentAgencyConfig } from '@northcx/types';
 
 import type { CreateAgentCloudHostState } from '@/business/client/hooks/useBusinessCreateAgentCloudHost';
 
@@ -71,7 +71,7 @@ export const stepCreateAgentDevice = (
 export const createAgentDeviceAgencyConfig = (
   device: CreateAgentDevice,
   boundDeviceId?: string,
-): LobeAgentAgencyConfig => {
+): NorthCXAgentAgencyConfig => {
   if (device === 'cloudHost') {
     return boundDeviceId
       ? { boundDeviceId, executionTarget: 'device' }

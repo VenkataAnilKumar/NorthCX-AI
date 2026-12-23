@@ -10,7 +10,7 @@ const request = (overrides: Partial<ContextFactRequest> = {}): ContextFactReques
   agent: { chatConfig: {} as never, description: 'helps', slug: null, title: 'Helper' },
   agentId: 'agt_1',
   enabledToolIds: [],
-  features: { composio: true, lobehubSkill: true },
+  features: { composio: true, northcxSkill: true },
   messages: [],
   topicId: 'tpc_1',
   ...overrides,
@@ -78,7 +78,7 @@ describe('gatherContextFacts', () => {
 
     it('injects the plan block from the document and its todos when history has none', async () => {
       const facts = await gatherContextFacts(
-        request({ enabledToolIds: ['lobe-agent'] }),
+        request({ enabledToolIds: ['northcx-agent'] }),
         providers,
       );
 
@@ -89,7 +89,7 @@ describe('gatherContextFacts', () => {
     it('keeps the plan block but takes todos from history when history has them', async () => {
       const facts = await gatherContextFacts(
         request({
-          enabledToolIds: ['lobe-agent'],
+          enabledToolIds: ['northcx-agent'],
           messages: [
             {
               content: 'done',
@@ -108,16 +108,16 @@ describe('gatherContextFacts', () => {
       expect(facts.step.planTodo?.todos?.items.map((t) => t.text)).toEqual(['from history']);
     });
 
-    it('keeps an existing topic plan available before Lobe Agent is activated', async () => {
+    it('keeps an existing topic plan available before NorthCX Agent is activated', async () => {
       const facts = await gatherContextFacts(
-        request({ toolDiscoveryConfig: discovery('lobe-agent') }),
+        request({ toolDiscoveryConfig: discovery('northcx-agent') }),
         providers,
       );
 
       expect(facts.step.planTodo?.plan?.goal).toBe('Ship it');
     });
 
-    it('does not read the plan document when Lobe Agent is unavailable', async () => {
+    it('does not read the plan document when NorthCX Agent is unavailable', async () => {
       const getPlanDocument = vi.fn(providers.getPlanDocument);
       const facts = await gatherContextFacts(request(), { getPlanDocument });
 
@@ -136,8 +136,8 @@ describe('gatherContextFacts', () => {
         gatherContextFacts(
           request({
             agent: { chatConfig: { disabledCredentialKeys } },
-            enabledToolIds: ['lobe-creds'],
-            toolDiscoveryConfig: discovery('lobe-creds'),
+            enabledToolIds: ['northcx-creds'],
+            toolDiscoveryConfig: discovery('northcx-creds'),
           }),
           { listCredentials: async () => vault },
         );
@@ -160,7 +160,7 @@ describe('gatherContextFacts', () => {
     });
 
     it('previews names and usage notes before activation, then supplies keys only to the enabled tool', async () => {
-      const toolDiscoveryConfig = discovery('lobe-creds');
+      const toolDiscoveryConfig = discovery('northcx-creds');
       const listCredentials = vi.fn(async () => [
         {
           description: 'Check staging deployments',
@@ -182,11 +182,14 @@ describe('gatherContextFacts', () => {
       expect(preview).toContain('Reports');
       expect(preview).not.toMatch(/infra-private-key|second-key|Private owner|secret-sentinel/);
       expect(before.variables.CREDS_LIST).toBe('');
-      expect(toolDiscoveryConfig).toEqual(discovery('lobe-creds'));
+      expect(toolDiscoveryConfig).toEqual(discovery('northcx-creds'));
 
-      const after = await gatherContextFacts(request({ ...base, enabledToolIds: ['lobe-creds'] }), {
-        listCredentials,
-      });
+      const after = await gatherContextFacts(
+        request({ ...base, enabledToolIds: ['northcx-creds'] }),
+        {
+          listCredentials,
+        },
+      );
       expect(listCredentials).toHaveBeenCalledTimes(2);
       expect(after.toolDiscoveryConfig).toEqual(before.toolDiscoveryConfig);
       expect(after.variables.CREDS_LIST).toContain('infra-private-key');
@@ -194,11 +197,11 @@ describe('gatherContextFacts', () => {
     });
 
     it.each([
-      { disabledPluginIds: ['lobe-creds'] },
+      { disabledPluginIds: ['northcx-creds'] },
       { shareVisitor: { agentId: 'agt_1', visitorUserId: 'visitor' } },
     ])('does not read vault metadata for a restricted run %o', async (restriction) => {
       const listCredentials = vi.fn();
-      const toolDiscoveryConfig = discovery('lobe-creds');
+      const toolDiscoveryConfig = discovery('northcx-creds');
       const facts = await gatherContextFacts(request({ ...restriction, toolDiscoveryConfig }), {
         listCredentials,
       });
@@ -208,7 +211,7 @@ describe('gatherContextFacts', () => {
     });
 
     it('preserves the original discovery prompt for an empty or unavailable vault', async () => {
-      const toolDiscoveryConfig = discovery('lobe-creds');
+      const toolDiscoveryConfig = discovery('northcx-creds');
       for (const listCredentials of [
         vi.fn().mockResolvedValue([]),
         vi.fn().mockRejectedValue(new Error('offline')),
@@ -230,7 +233,7 @@ describe('gatherContextFacts', () => {
       expect(off.variables.CREDS_LIST).toBe('');
 
       const on = await gatherContextFacts(
-        request({ enabledToolIds: ['lobe-creds'], workspaceId: 'ws_1' }),
+        request({ enabledToolIds: ['northcx-creds'], workspaceId: 'ws_1' }),
         { listCredentials },
       );
       expect(listCredentials).toHaveBeenCalledWith({ workspaceId: 'ws_1' });
@@ -245,7 +248,7 @@ describe('gatherContextFacts', () => {
       expect(off.variables.COMPOSIO_SERVICES_LIST).toBe('');
 
       const on = await gatherContextFacts(
-        request({ disabledPluginIds: ['slack'], enabledToolIds: ['lobe-creds', 'gmail'] }),
+        request({ disabledPluginIds: ['slack'], enabledToolIds: ['northcx-creds', 'gmail'] }),
         { listConnectedConnectorIds },
       );
       const list = on.variables.COMPOSIO_SERVICES_LIST as string;
@@ -257,7 +260,7 @@ describe('gatherContextFacts', () => {
       const listConnectedConnectorIds = vi.fn(async () => ['gmail', 'slack']);
 
       const facts = await gatherContextFacts(
-        request({ enabledToolIds: ['lobe-creds'], toolDiscoveryConfig: discovery('gmail') }),
+        request({ enabledToolIds: ['northcx-creds'], toolDiscoveryConfig: discovery('gmail') }),
         { listConnectedConnectorIds },
       );
       const list = facts.variables.COMPOSIO_SERVICES_LIST as string;
@@ -296,7 +299,7 @@ describe('gatherContextFacts', () => {
       const messages = [message('<refer_document name="Voice" id="doc-1" />'), message('Next')];
 
       const withTool = await gatherContextFacts(
-        request({ enabledToolIds: ['lobe-agent-documents'], messages }),
+        request({ enabledToolIds: ['northcx-agent-documents'], messages }),
         { findAgentDocument },
       );
       expect(withTool.step.documentReferences).toEqual([
@@ -392,7 +395,7 @@ describe('gatherContextFacts', () => {
       const facts = await gatherContextFacts(
         request({
           // Auto skill mode and even a leaked tool id must not open the door.
-          enabledToolIds: ['lobe-agent-management'],
+          enabledToolIds: ['northcx-agent-management'],
           mentionedAgents: [{ id: 'agt_3', title: 'Mentioned' }] as never,
           shareVisitor: visitor,
         }),
@@ -454,7 +457,7 @@ describe('gatherContextFacts', () => {
     expect(plain.agentDocuments).toEqual([{ id: 'doc-of-agt_1' }]);
 
     const building = await gatherContextFacts(
-      request({ editingAgentId: 'agt_edit', enabledToolIds: ['lobe-agent-builder'] }),
+      request({ editingAgentId: 'agt_edit', enabledToolIds: ['northcx-agent-builder'] }),
       { listAgentDocuments },
     );
     expect(building.agentDocuments).toEqual([{ id: 'doc-of-agt_edit' }]);
@@ -474,7 +477,7 @@ describe('gatherContextFacts', () => {
       expect(ctx.availablePlugins).toBeUndefined();
     });
 
-    it.each([{ enabledToolIds: [] }, { enabledToolIds: ['lobe-agent-management'] }])(
+    it.each([{ enabledToolIds: [] }, { enabledToolIds: ['northcx-agent-management'] }])(
       'omits unsolicited recent agents without disabling self-management or explicit mentions ($enabledToolIds)',
       async ({ enabledToolIds }) => {
         const listRecentAgents = vi.fn(async () => recent);
@@ -515,7 +518,7 @@ describe('gatherContextFacts', () => {
       const facts = await gatherContextFacts(
         request({
           agent: { chatConfig: { skillActivateMode: 'manual' } as never },
-          enabledToolIds: ['lobe-agent-management'],
+          enabledToolIds: ['northcx-agent-management'],
         }),
         {
           listCustomPlugins: async () => [{ identifier: 'my-mcp', name: 'Mine', type: 'custom' }],
@@ -527,35 +530,35 @@ describe('gatherContextFacts', () => {
       const ctx = facts.step.agentManagementContext!;
       expect(ctx.availableProviders).toEqual([{ id: 'openai', models: [], name: 'OpenAI' }]);
       const types = new Set(ctx.availablePlugins?.map((p) => p.type));
-      expect(types).toEqual(new Set(['builtin', 'composio', 'lobehub-skill', 'custom']));
-      expect(ctx.availablePlugins?.map((p) => p.identifier)).not.toContain('lobe-agent-builder');
+      expect(types).toEqual(new Set(['builtin', 'composio', 'northcx-skill', 'custom']));
+      expect(ctx.availablePlugins?.map((p) => p.identifier)).not.toContain('northcx-agent-builder');
     });
 
     // Regression: providers came in database order and only five were kept, so a
-    // user with old rows for aihubmix/azure/bedrock/... never saw LobeHub, and the
+    // user with old rows for aihubmix/azure/bedrock/... never saw NorthCX, and the
     // builder created agents on a provider the workspace had no key for.
-    it('puts LobeHub first, with the default model first, before the provider cap', async () => {
+    it('puts NorthCX first, with the default model first, before the provider cap', async () => {
       const others = ['aihubmix', 'azure', 'bedrock', 'deepseek', 'google', 'groq'].map((id) => ({
         id,
         models: [{ id: `${id}-model`, name: id }],
         name: id,
       }));
-      const lobehub = {
-        id: 'lobehub',
+      const northcx = {
+        id: 'northcx',
         models: [
           { id: 'deepseek-pro', name: 'Pro' },
           { id: DEFAULT_MODEL, name: 'Default' },
         ],
-        name: 'LobeHub',
+        name: 'NorthCX',
       };
       const facts = await gatherContextFacts(
-        request({ enabledToolIds: ['lobe-agent-management'] }),
-        { listEnabledProviders: async () => [...others, lobehub] },
+        request({ enabledToolIds: ['northcx-agent-management'] }),
+        { listEnabledProviders: async () => [...others, northcx] },
       );
 
       const providers = facts.step.agentManagementContext!.availableProviders!;
       expect(providers.map((p) => p.id)).toEqual([
-        'lobehub',
+        'northcx',
         'aihubmix',
         'azure',
         'bedrock',
@@ -581,7 +584,7 @@ describe('gatherContextFacts', () => {
       const listRecentAgents = vi.fn(async () => recent);
       const facts = await gatherContextFacts(
         request({
-          enabledToolIds: ['lobe-agent-management'],
+          enabledToolIds: ['northcx-agent-management'],
           isSubAgent: true,
           mentionedAgents: [{ id: 'agt_9', title: 'Nine' }] as never,
         }),
@@ -611,24 +614,24 @@ describe('gatherContextFacts', () => {
     });
   });
 
-  it('lists LobeHub skill connectors in the official tool catalog with their status', () => {
-    const [lobehubProvider] = getConnectorCatalog({ composio: false, lobehub: true });
-    const lobehubId = lobehubProvider.type === 'lobehub' ? lobehubProvider.provider.id : '';
+  it('lists NorthCX skill connectors in the official tool catalog with their status', () => {
+    const [northcxProvider] = getConnectorCatalog({ composio: false, northcx: true });
+    const northcxId = northcxProvider.type === 'northcx' ? northcxProvider.provider.id : '';
     const tools = listOfficialTools({
-      connectedConnectorIds: new Set(['gmail', lobehubId]),
+      connectedConnectorIds: new Set(['gmail', northcxId]),
       enabledPlugins: ['gmail'],
-      features: { composio: true, lobehubSkill: true },
+      features: { composio: true, northcxSkill: true },
     });
 
     const types = new Set(tools.map((t) => t.type));
-    expect(types).toEqual(new Set(['builtin', 'composio', 'lobehub-skill']));
+    expect(types).toEqual(new Set(['builtin', 'composio', 'northcx-skill']));
     expect(tools.find((t) => t.identifier === 'gmail')).toMatchObject({
       enabled: true,
       installed: true,
     });
-    expect(tools.find((t) => t.identifier === lobehubId)).toMatchObject({
+    expect(tools.find((t) => t.identifier === northcxId)).toMatchObject({
       installed: true,
-      type: 'lobehub-skill',
+      type: 'northcx-skill',
     });
   });
 
@@ -636,19 +639,19 @@ describe('gatherContextFacts', () => {
     const builtinId = listOfficialTools({
       connectedConnectorIds: new Set(),
       enabledPlugins: [],
-      features: { composio: false, lobehubSkill: false },
+      features: { composio: false, northcxSkill: false },
     }).find((t) => t.type === 'builtin')!.identifier;
 
     const tools = listOfficialTools({
       connectedConnectorIds: new Set(),
       enabledPlugins: [],
-      features: { composio: false, lobehubSkill: false },
+      features: { composio: false, northcxSkill: false },
       uninstalledBuiltinIds: new Set([builtinId]),
     });
     expect(tools.find((t) => t.identifier === builtinId)).toMatchObject({ installed: false });
 
     const facts = await gatherContextFacts(
-      request({ editingAgentId: 'agt_edit', enabledToolIds: ['lobe-agent-builder'] }),
+      request({ editingAgentId: 'agt_edit', enabledToolIds: ['northcx-agent-builder'] }),
       {
         getAgentDefinition: async () => ({ plugins: [] }),
         listUninstalledBuiltinIds: async () => [builtinId],
@@ -683,7 +686,7 @@ describe('gatherContextFacts', () => {
 });
 
 describe('which tool counts as reaching the sandbox', () => {
-  const persistence = { cwd: 'lobehub-dev', mode: 'persistent' as const };
+  const persistence = { cwd: 'northcx-dev', mode: 'persistent' as const };
 
   it('describes the persistent workspace for a run that only has the always-on skills tool', async () => {
     // `builtin-skills` runCommand opens the same session in the same directory as
@@ -695,11 +698,11 @@ describe('which tool counts as reaching the sandbox', () => {
     });
 
     expect(facts.variables.sandbox_workspace).toContain('environment directory');
-    expect(facts.variables.sandbox_workspace).toContain('`lobehub-dev`');
+    expect(facts.variables.sandbox_workspace).toContain('`northcx-dev`');
   });
 
   it('still describes it for the cloud-sandbox tool on its own', async () => {
-    const facts = await gatherContextFacts(request({ enabledToolIds: ['lobe-cloud-sandbox'] }), {
+    const facts = await gatherContextFacts(request({ enabledToolIds: ['northcx-cloud-sandbox'] }), {
       resolveSandboxPersistence: async () => persistence,
     });
 
@@ -707,7 +710,7 @@ describe('which tool counts as reaching the sandbox', () => {
   });
 
   it('describes a drive folder as a folder on the network drive', async () => {
-    const facts = await gatherContextFacts(request({ enabledToolIds: ['lobe-cloud-sandbox'] }), {
+    const facts = await gatherContextFacts(request({ enabledToolIds: ['northcx-cloud-sandbox'] }), {
       resolveSandboxPersistence: async () => ({ cwd: 'reports', mode: 'drive' as const }),
     });
 
@@ -717,7 +720,7 @@ describe('which tool counts as reaching the sandbox', () => {
 
   it('asks for nothing when no tool can run a command in the sandbox', async () => {
     const resolveSandboxPersistence = vi.fn(async () => persistence);
-    await gatherContextFacts(request({ enabledToolIds: ['lobe-agent'] }), {
+    await gatherContextFacts(request({ enabledToolIds: ['northcx-agent'] }), {
       resolveSandboxPersistence,
     });
 
@@ -744,7 +747,7 @@ describe('gatherContextFacts — revoked document reads', () => {
       plugin: {
         apiName: 'readKnowledge',
         arguments: JSON.stringify({ fileIds }),
-        identifier: 'lobe-knowledge-base',
+        identifier: 'northcx-knowledge-base',
       },
       role: 'tool',
       updatedAt: 0,
@@ -796,7 +799,7 @@ describe('gatherContextFacts — revoked document reads', () => {
     await gatherContextFacts(
       request({
         editingAgentId: 'agt_edit',
-        enabledToolIds: ['lobe-agent-builder'],
+        enabledToolIds: ['northcx-agent-builder'],
         messages: [readKnowledge(['docs_a'])],
       }),
       { findRevokedDocumentReads },

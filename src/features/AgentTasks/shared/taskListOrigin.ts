@@ -10,7 +10,7 @@ import { resolveTaskCollection, type TaskCollection, taskCollectionParam } from 
 /**
  * The task list a task detail was opened from, as the full in-app URL of that
  * list (`pathname + search`, workspace prefix included, e.g.
- * `/lobehub/tasks?collection=mine`). It rides on the history entry's
+ * `/northcx/tasks?collection=mine`). It rides on the history entry's
  * `location.state`, so the breadcrumb can return to the filtered list instead
  * of the bare `/tasks`. Entries opened from anywhere else (home, command menu,
  * chat, deep links, new tabs) carry no origin and fall back to the plain list.

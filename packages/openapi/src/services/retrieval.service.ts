@@ -5,7 +5,7 @@ import { AsyncTaskModel } from '@/database/models/asyncTask';
 import { ChunkModel } from '@/database/models/chunk';
 import { FileModel } from '@/database/models/file';
 import { KnowledgeBaseModel } from '@/database/models/knowledgeBase';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { getChunkingLoaderType } from '@/libs/document-loaders/loaderType';
 import {
   KnowledgeBaseSearchService,
@@ -51,7 +51,7 @@ export class RetrievalRestService extends BaseService {
   private readonly fileModel: FileModel;
   private readonly knowledgeBaseModel: KnowledgeBaseModel;
 
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
     this.asyncTaskModel = new AsyncTaskModel(db, this.userId, workspaceId);
     this.chunkModel = new ChunkModel(db, this.userId, workspaceId);

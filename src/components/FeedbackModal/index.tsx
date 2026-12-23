@@ -11,7 +11,7 @@ interface OpenFeedbackModalOptions {
 
 /**
  * Opens a new issue in the NorthCX repository, prefilled when values are given. The upstream form
- * posted the message, email address and screenshot to the LobeHub marketplace service.
+ * posted the message, email address and screenshot to the NorthCX marketplace service.
  */
 export const openFeedbackModal = ({ initialValues }: OpenFeedbackModalOptions = {}) => {
   useGlobalStore.getState().updateSystemStatus({ showCommandMenu: false });

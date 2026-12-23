@@ -325,7 +325,7 @@ describe('useTopicItemDropdownMenu', () => {
   });
 
   it('keeps the active workspace prefix in the copied link', async () => {
-    workspaceMock.slug = 'lobehub';
+    workspaceMock.slug = 'northcx';
     const writeText = vi.fn();
     vi.spyOn(navigator, 'clipboard', 'get').mockReturnValue({ writeText } as unknown as Clipboard);
     const { result } = renderHook(() =>
@@ -334,7 +334,7 @@ describe('useTopicItemDropdownMenu', () => {
     const item = getMenuItem(result.current.dropdownMenu(), 'copyLink');
     if (!item || !('onClick' in item)) throw new Error('Missing copy link');
     await item.onClick?.({} as never);
-    expect(writeText).toHaveBeenCalledWith('https://example.com/lobehub/agent/agent-1/topic-1');
+    expect(writeText).toHaveBeenCalledWith('https://example.com/northcx/agent/agent-1/topic-1');
   });
 
   it.each(['favorite', 'markCompleted'])(

@@ -1,4 +1,4 @@
-import { type LobeTool } from '@northcx/types';
+import { type NorthCXTool } from '@northcx/types';
 
 import { lambdaClient } from '@/libs/trpc/client';
 
@@ -7,7 +7,7 @@ import { lambdaClient } from '@/libs/trpc/client';
  * installs go through the connector service (`connector.create`).
  */
 export class PluginService {
-  getInstalledPlugins = (): Promise<LobeTool[]> => {
+  getInstalledPlugins = (): Promise<NorthCXTool[]> => {
     return lambdaClient.plugin.getPlugins.query();
   };
 

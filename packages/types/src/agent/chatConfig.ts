@@ -29,7 +29,8 @@ export interface AgentSelfIterationChatConfig {
   };
 }
 
-export interface LobeAgentChatConfig extends AgentMemoryChatConfig, AgentSelfIterationChatConfig {
+export interface NorthCXAgentChatConfig
+  extends AgentMemoryChatConfig, AgentSelfIterationChatConfig {
   /**
    * Disable context caching
    */
@@ -139,7 +140,7 @@ export interface LobeAgentChatConfig extends AgentMemoryChatConfig, AgentSelfIte
   searchMode?: SearchMode;
   /**
    * Skill activate mode:
-   * - 'auto': Default tools (LobeTools, Skills, SkillStore, etc.) are always active,
+   * - 'auto': Default tools (NorthCXTools, Skills, SkillStore, etc.) are always active,
    *   allowing AI to autonomously activate tools, run skills, and install new skills.
    * - 'manual': Only user-selected tools/skills are active, giving precise control.
    */

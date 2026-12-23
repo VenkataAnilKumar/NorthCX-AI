@@ -1,5 +1,5 @@
 import type { MemoryRuntimeService } from '@northcx/builtin-tool-memory/executionRuntime';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type {
   ActivityMemoryItemSchema,
   AddIdentityActionSchema,
@@ -72,7 +72,7 @@ const normalizeEffort = (value: unknown, fallback: MemorySearchEffort): MemorySe
 export class EvalMemoryRuntimeService implements MemoryRuntimeService {
   constructor(
     private readonly options: {
-      db: LobeChatDatabase;
+      db: NorthCXDatabase;
       embed: EvalMemoryEmbedder;
       memoryEffort: MemorySearchEffort;
       reference: EvalMemoryReference;

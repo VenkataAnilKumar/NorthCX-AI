@@ -560,608 +560,610 @@ export default {
   'testCaseDetail.role.tool': 'Tool',
   'testCaseDetail.role.user': 'User',
   'testCaseDetail.title': 'Test case',
-  'lobeBench.switch.agent': 'Evaluation Lab',
-  'lobeBench.switch.bench': 'NorthCX Bench',
-  'lobeBench.title': 'NorthCX Bench',
-  'lobeBench.subtitle':
+  'northcxBench.switch.agent': 'Evaluation Lab',
+  'northcxBench.switch.bench': 'NorthCX Bench',
+  'northcxBench.title': 'NorthCX Bench',
+  'northcxBench.subtitle':
     "NorthCX's standard cases. Run experiments to compare models, settings and harnesses.",
-  'lobeBench.sidebar.overview': 'Dashboard',
-  'lobeBench.sidebar.experiments': 'Experiments',
-  'lobeBench.sidebar.newBenchmark': 'New benchmark',
-  'lobeBench.sidebar.newExperiment': 'New experiment',
-  'lobeBench.sidebar.draft': 'New experiment (not started)',
-  'lobeBench.sidebar.library': 'Case library',
-  'lobeBench.sidebar.empty': 'No experiments yet',
-  'lobeBench.overview.createBenchmark': 'New benchmark',
-  'lobeBench.overview.experiments.empty':
+  'northcxBench.sidebar.overview': 'Dashboard',
+  'northcxBench.sidebar.experiments': 'Experiments',
+  'northcxBench.sidebar.newBenchmark': 'New benchmark',
+  'northcxBench.sidebar.newExperiment': 'New experiment',
+  'northcxBench.sidebar.draft': 'New experiment (not started)',
+  'northcxBench.sidebar.library': 'Case library',
+  'northcxBench.sidebar.empty': 'No experiments yet',
+  'northcxBench.overview.createBenchmark': 'New benchmark',
+  'northcxBench.overview.experiments.empty':
     'No experiments yet. Start one to compare models on a dataset.',
-  'lobeBench.overview.card.top': 'Leader · {{name}}',
-  'lobeBench.overview.card.on': 'on {{dataset}}',
-  'lobeBench.overview.card.noRun': 'No full run yet',
-  'lobeBench.overview.card.noRunHint': 'Run every case of a dataset to rank here',
-  'lobeBench.overview.card.noDataset': 'No datasets yet',
-  'lobeBench.overview.card.noDatasetHint': 'Datasets are chosen when a benchmark is created',
-  'lobeBench.overview.card.openBenchmark': 'Open benchmark',
-  'lobeBench.overview.card.runs': 'Runs',
-  'lobeBench.overview.card.contenders': 'Contenders',
-  'lobeBench.overview.newExperiment': 'New experiment',
-  'lobeBench.overview.notInstalled':
+  'northcxBench.overview.card.top': 'Leader · {{name}}',
+  'northcxBench.overview.card.on': 'on {{dataset}}',
+  'northcxBench.overview.card.noRun': 'No full run yet',
+  'northcxBench.overview.card.noRunHint': 'Run every case of a dataset to rank here',
+  'northcxBench.overview.card.noDataset': 'No datasets yet',
+  'northcxBench.overview.card.noDatasetHint': 'Datasets are chosen when a benchmark is created',
+  'northcxBench.overview.card.openBenchmark': 'Open benchmark',
+  'northcxBench.overview.card.runs': 'Runs',
+  'northcxBench.overview.card.contenders': 'Contenders',
+  'northcxBench.overview.newExperiment': 'New experiment',
+  'northcxBench.overview.notInstalled':
     'Start by importing a dataset ZIP. You can use a shared package or create your own from the example.',
-  'lobeBench.overview.running': 'Running',
-  'lobeBench.overview.runningLine': '{{done}}/{{total}} cases · {{cost}} so far',
-  'lobeBench.overview.passedOf': '{{passed}}/{{total}}',
-  'lobeBench.overview.attention.errors': '{{count}} cases with execution errors',
-  'lobeBench.experiment.line_one': '{{count}} contender · {{dataset}} · {{k}}× per case',
-  'lobeBench.experiment.line_other': '{{count}} contenders · {{dataset}} · {{k}}× per case',
-  'lobeBench.experiment.unnamed': 'Untitled experiment',
-  'lobeBench.experiment.runCount_one': '{{count}} run in this experiment',
-  'lobeBench.experiment.runCount_other': '{{count}} runs in this experiment',
-  'lobeBench.experiment.noRuns': 'No run in this experiment yet.',
-  'lobeBench.experiment.more': 'More actions',
-  'lobeBench.experiment.edit.title': 'Edit experiment',
-  'lobeBench.experiment.edit.saved': 'Experiment updated',
-  'lobeBench.experiment.edit.failed': 'Could not update the experiment',
-  'lobeBench.experiment.delete': 'Delete experiment',
-  'lobeBench.experiment.delete.confirm':
+  'northcxBench.overview.running': 'Running',
+  'northcxBench.overview.runningLine': '{{done}}/{{total}} cases · {{cost}} so far',
+  'northcxBench.overview.passedOf': '{{passed}}/{{total}}',
+  'northcxBench.overview.attention.errors': '{{count}} cases with execution errors',
+  'northcxBench.experiment.line_one': '{{count}} contender · {{dataset}} · {{k}}× per case',
+  'northcxBench.experiment.line_other': '{{count}} contenders · {{dataset}} · {{k}}× per case',
+  'northcxBench.experiment.unnamed': 'Untitled experiment',
+  'northcxBench.experiment.runCount_one': '{{count}} run in this experiment',
+  'northcxBench.experiment.runCount_other': '{{count}} runs in this experiment',
+  'northcxBench.experiment.noRuns': 'No run in this experiment yet.',
+  'northcxBench.experiment.more': 'More actions',
+  'northcxBench.experiment.edit.title': 'Edit experiment',
+  'northcxBench.experiment.edit.saved': 'Experiment updated',
+  'northcxBench.experiment.edit.failed': 'Could not update the experiment',
+  'northcxBench.experiment.delete': 'Delete experiment',
+  'northcxBench.experiment.delete.confirm':
     'Delete "{{name}}"? Its runs, per-case results and Judge verdicts are removed with it, and the leaderboard no longer counts them. This cannot be undone.',
-  'lobeBench.experiment.delete.active': 'Stop the experiment before deleting it',
-  'lobeBench.experiment.delete.done': 'Experiment deleted',
-  'lobeBench.experiment.delete.failed': 'Could not delete the experiment',
-  'lobeBench.status.done': 'Done',
-  'lobeBench.status.running': 'Running {{done}}/{{total}}',
-  'lobeBench.status.pending': 'Pending',
-  'lobeBench.status.failed': 'Failed',
-  'lobeBench.status.aborted': 'Aborted',
-  'lobeBench.new.title': 'New experiment',
-  'lobeBench.new.subtitle':
+  'northcxBench.experiment.delete.active': 'Stop the experiment before deleting it',
+  'northcxBench.experiment.delete.done': 'Experiment deleted',
+  'northcxBench.experiment.delete.failed': 'Could not delete the experiment',
+  'northcxBench.status.done': 'Done',
+  'northcxBench.status.running': 'Running {{done}}/{{total}}',
+  'northcxBench.status.pending': 'Pending',
+  'northcxBench.status.failed': 'Failed',
+  'northcxBench.status.aborted': 'Aborted',
+  'northcxBench.new.title': 'New experiment',
+  'northcxBench.new.subtitle':
     'Two steps: benchmarks and contenders. Each benchmark sets its own judge, attempts per case, step limit and timeout.',
-  'lobeBench.new.name': 'Experiment name',
-  'lobeBench.new.name.placeholder': 'Optional — named after the contenders if empty',
-  'lobeBench.new.question': 'Question you want answered',
-  'lobeBench.new.question.placeholder':
+  'northcxBench.new.name': 'Experiment name',
+  'northcxBench.new.name.placeholder': 'Optional — named after the contenders if empty',
+  'northcxBench.new.question': 'Question you want answered',
+  'northcxBench.new.question.placeholder':
     'Optional, e.g. "Does deep thinking help on finance cases?"',
-  'lobeBench.new.step.dataset': '1 · Benchmarks · choose one or more',
-  'lobeBench.new.step.contenders': '2 · Contenders · model + settings',
-  'lobeBench.new.step.k': '3 · Attempts per case',
-  'lobeBench.new.dataset.cases': '{{count}} cases',
-  'lobeBench.new.group.benchmarks': 'Benchmarks',
-  'lobeBench.new.group.datasets': 'My datasets',
-  'lobeBench.new.cases.selected': '{{selected}} of {{total}} cases',
-  'lobeBench.new.k.once': 'once',
-  'lobeBench.new.k.times': '{{k}}×',
-  'lobeBench.new.contenders.add': 'Add contender',
-  'lobeBench.new.contenders.remove': 'Remove contender',
-  'lobeBench.new.providerKeyMissing':
+  'northcxBench.new.step.dataset': '1 · Benchmarks · choose one or more',
+  'northcxBench.new.step.contenders': '2 · Contenders · model + settings',
+  'northcxBench.new.step.k': '3 · Attempts per case',
+  'northcxBench.new.dataset.cases': '{{count}} cases',
+  'northcxBench.new.group.benchmarks': 'Benchmarks',
+  'northcxBench.new.group.datasets': 'My datasets',
+  'northcxBench.new.cases.selected': '{{selected}} of {{total}} cases',
+  'northcxBench.new.k.once': 'once',
+  'northcxBench.new.k.times': '{{k}}×',
+  'northcxBench.new.contenders.add': 'Add contender',
+  'northcxBench.new.contenders.remove': 'Remove contender',
+  'northcxBench.new.providerKeyMissing':
     'No API key for {{provider}} on this server. Add one under Settings → AI providers, or pick a model from another provider.',
-  'lobeBench.new.providerCheckFailed': 'Could not check the model providers. Try again.',
-  'lobeBench.new.contenders.hint':
+  'northcxBench.new.providerCheckFailed': 'Could not check the model providers. Try again.',
+  'northcxBench.new.contenders.hint':
     'The same model with other settings is another contender; they compare side by side.',
-  'lobeBench.new.contenders.empty': 'Add at least one contender.',
-  'lobeBench.new.advanced': 'Advanced',
-  'lobeBench.new.maxConcurrency': 'Cases at once',
-  'lobeBench.new.maxConcurrency.hint_one':
+  'northcxBench.new.contenders.empty': 'Add at least one contender.',
+  'northcxBench.new.advanced': 'Advanced',
+  'northcxBench.new.maxConcurrency': 'Cases at once',
+  'northcxBench.new.maxConcurrency.hint_one':
     'How many cases each contender runs at the same time, each with its single attempt. Lower it if a provider rate-limits you. Leave empty to start every case together.',
-  'lobeBench.new.maxConcurrency.hint_other':
+  'northcxBench.new.maxConcurrency.hint_other':
     'How many cases each contender runs at the same time, each with its {{count}} attempts. Lower it if a provider rate-limits you. Leave empty to start every case together.',
-  'lobeBench.new.maxConcurrency.placeholder': 'No limit',
-  'lobeBench.new.maxSteps': 'Max steps per attempt',
-  'lobeBench.new.timeout': 'Timeout per attempt (minutes)',
-  'lobeBench.new.draft.restored': 'Your unfinished experiment has been restored.',
-  'lobeBench.new.draft.discard': 'Discard draft',
-  'lobeBench.new.draft.storageError':
+  'northcxBench.new.maxConcurrency.placeholder': 'No limit',
+  'northcxBench.new.maxSteps': 'Max steps per attempt',
+  'northcxBench.new.timeout': 'Timeout per attempt (minutes)',
+  'northcxBench.new.draft.restored': 'Your unfinished experiment has been restored.',
+  'northcxBench.new.draft.discard': 'Discard draft',
+  'northcxBench.new.draft.storageError':
     'This browser could not save your draft. Keep this page open until you start the experiment.',
-  'lobeBench.new.draft.datasetUnavailable':
+  'northcxBench.new.draft.datasetUnavailable':
     'This case set is no longer available. Choose another case set.',
-  'lobeBench.new.draft.modelsUnavailable':
+  'northcxBench.new.draft.modelsUnavailable':
     'A selected model or judge is no longer available. Remove it or select an available model.',
-  'lobeBench.new.estimate':
+  'northcxBench.new.estimate':
     '{{attempts}} attempts. Each attempt uses separate memory and a mock environment. Runs with incomplete or errored attempts are not ranked.',
-  'lobeBench.new.start': 'Start experiment',
-  'lobeBench.new.cancel': 'Cancel',
-  'lobeBench.new.error': 'Could not start the experiment',
-  'lobeBench.contender.title': 'New contender',
-  'lobeBench.contender.subtitle':
+  'northcxBench.new.start': 'Start experiment',
+  'northcxBench.new.cancel': 'Cancel',
+  'northcxBench.new.error': 'Could not start the experiment',
+  'northcxBench.contender.title': 'New contender',
+  'northcxBench.contender.subtitle':
     'The same model list and settings as in chat. Add providers under Settings → AI providers.',
-  'lobeBench.contender.model': 'Model',
-  'lobeBench.contender.model.placeholder': 'Pick a model that supports tool calls',
-  'lobeBench.contender.name': 'Name',
-  'lobeBench.contender.name.placeholder': 'Optional — model name plus settings if empty',
-  'lobeBench.contender.temperature': 'Temperature',
-  'lobeBench.contender.topP': 'Top P',
-  'lobeBench.contender.modelSettings': 'Model settings',
-  'lobeBench.contender.modelDefault': 'Model default',
-  'lobeBench.contender.save': 'Add to experiment',
-  'lobeBench.contender.settings.default': 'Default settings',
-  'lobeBench.contender.settings.temperature': 'temperature',
-  'lobeBench.contender.settings.topP': 'top_p',
-  'lobeBench.contender.settings.reasoning': 'reasoning',
-  'lobeBench.dashboard.tabs.results': 'Results',
-  'lobeBench.dashboard.tabs.cases': 'By case',
-  'lobeBench.dashboard.tabs.setup': 'Setup',
-  'lobeBench.dashboard.progress':
+  'northcxBench.contender.model': 'Model',
+  'northcxBench.contender.model.placeholder': 'Pick a model that supports tool calls',
+  'northcxBench.contender.name': 'Name',
+  'northcxBench.contender.name.placeholder': 'Optional — model name plus settings if empty',
+  'northcxBench.contender.temperature': 'Temperature',
+  'northcxBench.contender.topP': 'Top P',
+  'northcxBench.contender.modelSettings': 'Model settings',
+  'northcxBench.contender.modelDefault': 'Model default',
+  'northcxBench.contender.save': 'Add to experiment',
+  'northcxBench.contender.settings.default': 'Default settings',
+  'northcxBench.contender.settings.temperature': 'temperature',
+  'northcxBench.contender.settings.topP': 'top_p',
+  'northcxBench.contender.settings.reasoning': 'reasoning',
+  'northcxBench.dashboard.tabs.results': 'Results',
+  'northcxBench.dashboard.tabs.cases': 'By case',
+  'northcxBench.dashboard.tabs.setup': 'Setup',
+  'northcxBench.dashboard.progress':
     '{{done}}/{{total}} attempts done. Results below are partial and refresh automatically.',
-  'lobeBench.dashboard.filter.clear': 'Clear filters',
-  'lobeBench.dashboard.loading': 'Loading experiment results…',
-  'lobeBench.dashboard.loadError': 'Could not load experiment results',
-  'lobeBench.dashboard.missingRuns':
+  'northcxBench.dashboard.filter.clear': 'Clear filters',
+  'northcxBench.dashboard.loading': 'Loading experiment results…',
+  'northcxBench.dashboard.loadError': 'Could not load experiment results',
+  'northcxBench.dashboard.missingRuns':
     'Some experiment runs are unavailable. Results cannot be compared until all contender runs are available.',
-  'lobeBench.dashboard.missingCases':
+  'northcxBench.dashboard.missingCases':
     '{{count}} selected cases are no longer available in this case set. The breakdown and CSV include only available selected cases.',
-  'lobeBench.dashboard.coverageGap':
+  'northcxBench.dashboard.coverageGap':
     '{{name}}: {{available}} of {{expected}} case results are available; {{missing}} are missing. Saved summary scores are unchanged. Breakdowns and CSV include only available evidence.',
-  'lobeBench.dashboard.statusIncomplete': 'Incomplete',
-  'lobeBench.dashboard.partialCounts':
+  'northcxBench.dashboard.statusIncomplete': 'Incomplete',
+  'northcxBench.dashboard.partialCounts':
     'Counts show confirmed passes so far. Final pass rates and ranking are available once every case is fully evaluated.',
-  'lobeBench.dashboard.caseProgress':
+  'northcxBench.dashboard.caseProgress':
     '{{evaluated}}/{{total}} cases evaluated · {{errors}} with errors · {{pending}} awaiting completion',
-  'lobeBench.dashboard.col.passedAllK': 'All {{k}} passed',
-  'lobeBench.dashboard.cases.unavailable':
+  'northcxBench.dashboard.col.passedAllK': 'All {{k}} passed',
+  'northcxBench.dashboard.cases.unavailable':
     'No selected cases are available. Return to the case library to inspect this case set.',
-  'lobeBench.dashboard.caseUnavailable': 'Result unavailable',
-  'lobeBench.dashboard.errors':
+  'northcxBench.dashboard.caseUnavailable': 'Result unavailable',
+  'northcxBench.dashboard.errors':
     '{{count}} cases have execution errors. Their results are incomplete; rerun these cases to finish the evaluation.',
-  'lobeBench.dashboard.rerun': 'Rerun',
-  'lobeBench.dashboard.rerun.hint':
+  'northcxBench.dashboard.rerun': 'Rerun',
+  'northcxBench.dashboard.rerun.hint':
     'Runs again every case with an attempt that has no verdict (error, timeout, or ungraded), with the same models and settings. Cases with verdicts stay.',
-  'lobeBench.dashboard.rerun.none': 'Every attempt has a verdict; nothing to rerun.',
-  'lobeBench.dashboard.rerun.confirm_one':
+  'northcxBench.dashboard.rerun.none': 'Every attempt has a verdict; nothing to rerun.',
+  'northcxBench.dashboard.rerun.confirm_one':
     '{{count}} case will run again (all of its attempts) with the same models and settings. This costs model calls.',
-  'lobeBench.dashboard.rerun.confirm_other':
+  'northcxBench.dashboard.rerun.confirm_other':
     '{{count}} cases will run again (all of their attempts) with the same models and settings. This costs model calls.',
-  'lobeBench.dashboard.action.rerunSuccess': '{{models}}: {{count}} cases are running again.',
-  'lobeBench.dashboard.action.rerunFailed':
+  'northcxBench.dashboard.action.rerunSuccess': '{{models}}: {{count}} cases are running again.',
+  'northcxBench.dashboard.action.rerunFailed':
     'Could not start the rerun for {{models}}. Reload and inspect the runs.',
-  'lobeBench.dashboard.insight.leader': 'Leader',
-  'lobeBench.dashboard.insight.leaderLine':
+  'northcxBench.dashboard.insight.leader': 'Leader',
+  'northcxBench.dashboard.insight.leaderLine':
     '{{passed}}/{{total}} passed all {{k}} attempts · any of {{k}}: {{anyK}}',
-  'lobeBench.dashboard.insight.gap': 'Gap to second',
-  'lobeBench.dashboard.insight.gapLine': '{{gap}} cases',
-  'lobeBench.dashboard.insight.weakest': 'Shared weak spot',
-  'lobeBench.dashboard.insight.weakestLine': '{{rate}} average pass rate',
-  'lobeBench.dashboard.ranking': 'Contender ranking',
-  'lobeBench.dashboard.col.contender': 'Contender',
-  'lobeBench.dashboard.col.passRate': 'Pass rate',
-  'lobeBench.dashboard.col.passRateAllK': 'Pass rate · all {{k}} attempts',
-  'lobeBench.dashboard.col.passed': 'Passed',
-  'lobeBench.dashboard.col.anyK': 'Any of {{k}}',
-  'lobeBench.dashboard.col.cost': 'Cost per case · time',
-  'lobeBench.dashboard.col.errors': '{{count}} errors',
-  'lobeBench.dashboard.byCategory': 'By category',
-  'lobeBench.dashboard.byCategory.hint':
+  'northcxBench.dashboard.insight.gap': 'Gap to second',
+  'northcxBench.dashboard.insight.gapLine': '{{gap}} cases',
+  'northcxBench.dashboard.insight.weakest': 'Shared weak spot',
+  'northcxBench.dashboard.insight.weakestLine': '{{rate}} average pass rate',
+  'northcxBench.dashboard.ranking': 'Contender ranking',
+  'northcxBench.dashboard.col.contender': 'Contender',
+  'northcxBench.dashboard.col.passRate': 'Pass rate',
+  'northcxBench.dashboard.col.passRateAllK': 'Pass rate · all {{k}} attempts',
+  'northcxBench.dashboard.col.passed': 'Passed',
+  'northcxBench.dashboard.col.anyK': 'Any of {{k}}',
+  'northcxBench.dashboard.col.cost': 'Cost per case · time',
+  'northcxBench.dashboard.col.errors': '{{count}} errors',
+  'northcxBench.dashboard.byCategory': 'By category',
+  'northcxBench.dashboard.byCategory.hint':
     'Colour is the pass rate. Click a cell to see only that category by case.',
-  'lobeBench.dashboard.filter.diff': 'Cases with disagreement',
-  'lobeBench.dashboard.filter.all': 'All',
-  'lobeBench.dashboard.filter.allFail': 'Everyone failed',
-  'lobeBench.dashboard.filter.errors': 'With errors',
-  'lobeBench.dashboard.filter.category': 'Category: {{category}}',
-  'lobeBench.dashboard.cases.count':
+  'northcxBench.dashboard.filter.diff': 'Cases with disagreement',
+  'northcxBench.dashboard.filter.all': 'All',
+  'northcxBench.dashboard.filter.allFail': 'Everyone failed',
+  'northcxBench.dashboard.filter.errors': 'With errors',
+  'northcxBench.dashboard.filter.category': 'Category: {{category}}',
+  'northcxBench.dashboard.cases.count':
     '{{count}} cases · cells are passes out of {{k}}; click a row to compare',
-  'lobeBench.dashboard.cases.empty': 'No cases under this filter.',
-  'lobeBench.dashboard.setup.col.model': 'Model',
-  'lobeBench.dashboard.setup.col.settings': 'Settings',
-  'lobeBench.dashboard.setup.col.cases': 'Cases',
-  'lobeBench.dashboard.setup.col.k': 'Per case',
-  'lobeBench.dashboard.setup.col.steps': 'Max steps',
-  'lobeBench.dashboard.setup.col.cost': 'Cost',
-  'lobeBench.dashboard.notFound':
+  'northcxBench.dashboard.cases.empty': 'No cases under this filter.',
+  'northcxBench.dashboard.setup.col.model': 'Model',
+  'northcxBench.dashboard.setup.col.settings': 'Settings',
+  'northcxBench.dashboard.setup.col.cases': 'Cases',
+  'northcxBench.dashboard.setup.col.k': 'Per case',
+  'northcxBench.dashboard.setup.col.steps': 'Max steps',
+  'northcxBench.dashboard.setup.col.cost': 'Cost',
+  'northcxBench.dashboard.notFound':
     'This experiment does not exist or is not a NorthCX Bench experiment.',
-  'lobeBench.dashboard.spent': 'Spent {{cost}}',
-  'lobeBench.compare.attempt': 'Attempt {{n}}',
-  'lobeBench.compare.toolCalls': 'Tool calls',
-  'lobeBench.compare.timeCost': 'Time · cost',
-  'lobeBench.compare.reason': 'Judge reason',
-  'lobeBench.compare.open': 'Open conversation',
-  'lobeBench.compare.error': 'Error',
-  'lobeBench.compare.pending': 'Not finished yet',
-  'lobeBench.compare.noReason': 'No judge reason recorded.',
-  'lobeBench.compare.passes': '{{passed}}/{{total}} passed',
-  'lobeBench.library.title': 'Case library',
-  'lobeBench.library.subtitle':
+  'northcxBench.dashboard.spent': 'Spent {{cost}}',
+  'northcxBench.compare.attempt': 'Attempt {{n}}',
+  'northcxBench.compare.toolCalls': 'Tool calls',
+  'northcxBench.compare.timeCost': 'Time · cost',
+  'northcxBench.compare.reason': 'Judge reason',
+  'northcxBench.compare.open': 'Open conversation',
+  'northcxBench.compare.error': 'Error',
+  'northcxBench.compare.pending': 'Not finished yet',
+  'northcxBench.compare.noReason': 'No judge reason recorded.',
+  'northcxBench.compare.passes': '{{passed}}/{{total}} passed',
+  'northcxBench.library.title': 'Case library',
+  'northcxBench.library.subtitle':
     'Previously installed shared cases. Select cases to make a dataset, or import a dataset ZIP directly.',
-  'lobeBench.library.empty':
+  'northcxBench.library.empty':
     'No shared case library is installed. You can import a dataset ZIP without one.',
-  'lobeBench.sidebar.benchmarks': 'Benchmarks',
-  'lobeBench.sidebar.datasets': 'Datasets',
-  'lobeBench.benchmark.notFound': 'Benchmark not found',
-  'lobeBench.benchmark.rank.title': 'Leaderboard',
-  'lobeBench.benchmark.rank.hint':
+  'northcxBench.sidebar.benchmarks': 'Benchmarks',
+  'northcxBench.sidebar.datasets': 'Datasets',
+  'northcxBench.benchmark.notFound': 'Benchmark not found',
+  'northcxBench.benchmark.rank.title': 'Leaderboard',
+  'northcxBench.benchmark.rank.hint':
     "Each contender's best completed run on the whole set, ranked by cases that passed all {{k}} attempts. A run of more attempts per case is scored on {{k}} (estimated); one of fewer is not ranked.",
-  'lobeBench.benchmark.rank.anyRate': 'any of {{k}}: {{value}}',
-  'lobeBench.benchmark.rank.legend.rate': 'Passed all {{k}} attempts (ranked by this)',
-  'lobeBench.benchmark.rank.legend.reach': 'Passed at least 1 of {{k}}',
-  'lobeBench.benchmark.rank.estimated': 'estimated from {{attempts}} attempts',
-  'lobeBench.benchmark.rank.fewAttempts_one':
+  'northcxBench.benchmark.rank.anyRate': 'any of {{k}}: {{value}}',
+  'northcxBench.benchmark.rank.legend.rate': 'Passed all {{k}} attempts (ranked by this)',
+  'northcxBench.benchmark.rank.legend.reach': 'Passed at least 1 of {{k}}',
+  'northcxBench.benchmark.rank.estimated': 'estimated from {{attempts}} attempts',
+  'northcxBench.benchmark.rank.fewAttempts_one':
     '{{count}} run has no comparable score for {{k}} attempts and is not ranked',
-  'lobeBench.benchmark.rank.fewAttempts_other':
+  'northcxBench.benchmark.rank.fewAttempts_other':
     '{{count}} runs have no comparable score for {{k}} attempts and are not ranked',
-  'lobeBench.new.k.ranked': '{{k}}× (leaderboard)',
-  'lobeBench.new.k.hint': 'Leaderboards rank runs with at least {{k}} attempts per case.',
-  'lobeBench.benchmark.rank.cost': '${{cost}}/case',
-  'lobeBench.benchmark.rank.compare.all': 'Compare: all models',
-  'lobeBench.benchmark.rank.compare.reset': 'Show all models',
-  'lobeBench.benchmark.rank.compare.some_one': 'Compare: {{count}} model',
-  'lobeBench.benchmark.rank.compare.some_other': 'Compare: {{count}} models',
-  'lobeBench.benchmark.rank.setOption_one': '{{name}} · {{count}} contender',
-  'lobeBench.benchmark.rank.setOption_other': '{{name}} · {{count}} contenders',
-  'lobeBench.benchmark.rank.summary_one': '{{count}} contender · {{runs}} completed full runs',
-  'lobeBench.benchmark.rank.summary_other': '{{count}} contenders · {{runs}} completed full runs',
-  'lobeBench.benchmark.rank.active_one': '{{count}} run in progress',
-  'lobeBench.benchmark.rank.active_other': '{{count}} runs in progress',
-  'lobeBench.benchmark.rank.unjudged_one': '{{count}} completed run awaiting judging',
-  'lobeBench.benchmark.rank.unjudged_other': '{{count}} completed runs awaiting judging',
-  'lobeBench.benchmark.rank.outdated_one':
+  'northcxBench.new.k.ranked': '{{k}}× (leaderboard)',
+  'northcxBench.new.k.hint': 'Leaderboards rank runs with at least {{k}} attempts per case.',
+  'northcxBench.benchmark.rank.cost': '${{cost}}/case',
+  'northcxBench.benchmark.rank.compare.all': 'Compare: all models',
+  'northcxBench.benchmark.rank.compare.reset': 'Show all models',
+  'northcxBench.benchmark.rank.compare.some_one': 'Compare: {{count}} model',
+  'northcxBench.benchmark.rank.compare.some_other': 'Compare: {{count}} models',
+  'northcxBench.benchmark.rank.setOption_one': '{{name}} · {{count}} contender',
+  'northcxBench.benchmark.rank.setOption_other': '{{name}} · {{count}} contenders',
+  'northcxBench.benchmark.rank.summary_one': '{{count}} contender · {{runs}} completed full runs',
+  'northcxBench.benchmark.rank.summary_other':
+    '{{count}} contenders · {{runs}} completed full runs',
+  'northcxBench.benchmark.rank.active_one': '{{count}} run in progress',
+  'northcxBench.benchmark.rank.active_other': '{{count}} runs in progress',
+  'northcxBench.benchmark.rank.unjudged_one': '{{count}} completed run awaiting judging',
+  'northcxBench.benchmark.rank.unjudged_other': '{{count}} completed runs awaiting judging',
+  'northcxBench.benchmark.rank.outdated_one':
     '{{count}} run on an earlier version of the cases is not ranked',
-  'lobeBench.benchmark.rank.outdated_other':
+  'northcxBench.benchmark.rank.outdated_other':
     '{{count}} runs on an earlier version of the cases are not ranked',
-  'lobeBench.benchmark.outdatedRun': 'Earlier case version · not ranked',
-  'lobeBench.experiment.outdated': 'Earlier case version: not on any leaderboard',
-  'lobeBench.benchmark.rank.broken_one':
+  'northcxBench.benchmark.outdatedRun': 'Earlier case version · not ranked',
+  'northcxBench.experiment.outdated': 'Earlier case version: not on any leaderboard',
+  'northcxBench.benchmark.rank.broken_one':
     '{{count}} run has incomplete or errored attempts and is not ranked',
-  'lobeBench.benchmark.rank.broken_other':
+  'northcxBench.benchmark.rank.broken_other':
     '{{count}} runs have incomplete or errored attempts and are not ranked',
-  'lobeBench.benchmark.rank.empty':
+  'northcxBench.benchmark.rank.empty':
     'No completed run on all of {{set}} yet. Start an experiment on it and the models rank here.',
-  'lobeBench.benchmark.datasets': 'Datasets',
-  'lobeBench.benchmark.datasets.hint':
+  'northcxBench.benchmark.datasets': 'Datasets',
+  'northcxBench.benchmark.datasets.hint':
     "The datasets this benchmark is made of. A run counts on the leaderboard when it ran all of a dataset's cases.",
-  'lobeBench.benchmark.standard.title': 'Grading and run rules',
-  'lobeBench.benchmark.standard.hint':
+  'northcxBench.benchmark.standard.title': 'Grading and run rules',
+  'northcxBench.benchmark.standard.hint':
     'Every run on this benchmark uses this judge model and these rules, so its scores stay comparable. They cannot be changed later or per experiment.',
-  'lobeBench.benchmark.standard.k': 'Attempts per case',
-  'lobeBench.new.standard.missing':
+  'northcxBench.benchmark.standard.k': 'Attempts per case',
+  'northcxBench.new.standard.missing':
     '{{name}} has no judge model or run rules, so it cannot be run.',
-  'lobeBench.new.standard.mixed':
+  'northcxBench.new.standard.mixed':
     'The chosen benchmarks use different run rules (attempts, steps or timeout). Start a separate experiment for each.',
-  'lobeBench.new.confirm.standardOf':
+  'northcxBench.new.confirm.standardOf':
     '{{benchmark}}: judged by {{model}}, {{k}} attempts per case, up to {{maxSteps}} steps, {{timeout}} min per attempt',
-  'lobeBench.benchmark.create.judge': 'Judge model',
-  'lobeBench.benchmark.create.judge.hint':
+  'northcxBench.benchmark.create.judge': 'Judge model',
+  'northcxBench.benchmark.create.judge.hint':
     'Every run on this benchmark is graded by this model, so its scores stay comparable. It cannot be changed later.',
-  'lobeBench.benchmark.create.judge.placeholder': 'Choose the judge model',
-  'lobeBench.benchmark.create.datasets': 'Datasets',
-  'lobeBench.benchmark.create.datasets.empty':
+  'northcxBench.benchmark.create.judge.placeholder': 'Choose the judge model',
+  'northcxBench.benchmark.create.datasets': 'Datasets',
+  'northcxBench.benchmark.create.datasets.empty':
     'No dataset to build it from yet. Import a dataset ZIP first; it stays on its own until a benchmark is made of it.',
-  'lobeBench.benchmark.create.datasets.hint':
+  'northcxBench.benchmark.create.datasets.hint':
     'A benchmark runs the datasets it is made of. Choose at least one.',
-  'lobeBench.benchmark.create.datasets.placeholder': 'Choose datasets',
-  'lobeBench.benchmark.create.description': 'Description',
-  'lobeBench.benchmark.create.description.placeholder': 'Optional: what this benchmark measures',
-  'lobeBench.benchmark.create.failed': 'Could not create the benchmark',
-  'lobeBench.benchmark.create.name': 'Name',
-  'lobeBench.benchmark.create.name.placeholder': 'e.g. Finance assistants',
-  'lobeBench.benchmark.create.submit': 'Create benchmark',
-  'lobeBench.benchmark.create.title': 'New benchmark',
-  'lobeBench.benchmark.datasets.add': 'Add dataset',
-  'lobeBench.benchmark.datasets.empty':
+  'northcxBench.benchmark.create.datasets.placeholder': 'Choose datasets',
+  'northcxBench.benchmark.create.description': 'Description',
+  'northcxBench.benchmark.create.description.placeholder': 'Optional: what this benchmark measures',
+  'northcxBench.benchmark.create.failed': 'Could not create the benchmark',
+  'northcxBench.benchmark.create.name': 'Name',
+  'northcxBench.benchmark.create.name.placeholder': 'e.g. Finance assistants',
+  'northcxBench.benchmark.create.submit': 'Create benchmark',
+  'northcxBench.benchmark.create.title': 'New benchmark',
+  'northcxBench.benchmark.datasets.add': 'Add dataset',
+  'northcxBench.benchmark.datasets.empty':
     "No datasets. A benchmark's datasets are chosen when it is created; to use others, create a new benchmark.",
-  'lobeBench.benchmark.datasets.remove': 'Remove from this benchmark',
-  'lobeBench.benchmark.delete.confirm':
+  'northcxBench.benchmark.datasets.remove': 'Remove from this benchmark',
+  'northcxBench.benchmark.delete.confirm':
     'Delete {{name}}? Its runs and results are deleted with it. Its datasets are kept, free to make another benchmark of.',
-  'lobeBench.benchmark.runs': 'Runs',
-  'lobeBench.benchmark.runCount_one': '{{count}} evaluation run on this benchmark',
-  'lobeBench.benchmark.runCount_other': '{{count}} evaluation runs on this benchmark',
-  'lobeBench.benchmark.noRunsYet':
+  'northcxBench.benchmark.runs': 'Runs',
+  'northcxBench.benchmark.runCount_one': '{{count}} evaluation run on this benchmark',
+  'northcxBench.benchmark.runCount_other': '{{count}} evaluation runs on this benchmark',
+  'northcxBench.benchmark.noRunsYet':
     'No run on this benchmark yet. Start an experiment to compare contenders on a case set.',
-  'lobeBench.benchmark.newExperiment': 'New experiment',
-  'lobeBench.benchmark.custom': 'My cases',
-  'lobeBench.benchmark.cases': '{{count}} cases',
-  'lobeBench.benchmark.best': 'best {{value}} over {{count}} full runs',
-  'lobeBench.benchmark.noRuns': 'No full run yet',
-  'lobeBench.dataset.deleteInBenchmark':
+  'northcxBench.benchmark.newExperiment': 'New experiment',
+  'northcxBench.benchmark.custom': 'My cases',
+  'northcxBench.benchmark.cases': '{{count}} cases',
+  'northcxBench.benchmark.best': 'best {{value}} over {{count}} full runs',
+  'northcxBench.benchmark.noRuns': 'No full run yet',
+  'northcxBench.dataset.deleteInBenchmark':
     'This dataset is part of a benchmark. Delete the benchmark first; its datasets are kept.',
-  'lobeBench.dataset.noRuns': 'No run on this dataset yet. Run an experiment on it.',
-  'lobeBench.dataset.own.subtitle_one':
+  'northcxBench.dataset.noRuns': 'No run on this dataset yet. Run an experiment on it.',
+  'northcxBench.dataset.own.subtitle_one':
     '{{count}} case. The cases are fixed; import an updated package as a new dataset.',
-  'lobeBench.dataset.own.subtitle_other':
+  'northcxBench.dataset.own.subtitle_other':
     '{{count}} cases. The cases are fixed; import an updated package as a new dataset.',
-  'lobeBench.dataset.runCount_one': '{{count}} run on this dataset',
-  'lobeBench.dataset.runCount_other': '{{count}} runs on this dataset',
-  'lobeBench.dataset.notFound': 'Case set not found',
-  'lobeBench.dataset.custom': 'My dataset',
-  'lobeBench.dataset.release': 'Release {{release}}',
-  'lobeBench.topicCase.title': 'Case from a conversation',
-  'lobeBench.topicCase.intro':
+  'northcxBench.dataset.runCount_one': '{{count}} run on this dataset',
+  'northcxBench.dataset.runCount_other': '{{count}} runs on this dataset',
+  'northcxBench.dataset.notFound': 'Case set not found',
+  'northcxBench.dataset.custom': 'My dataset',
+  'northcxBench.dataset.release': 'Release {{release}}',
+  'northcxBench.topicCase.title': 'Case from a conversation',
+  'northcxBench.topicCase.intro':
     'Paste a conversation id. Its last request becomes the case, the earlier messages replay as context, and the assistant that answered it (persona, tools) is kept with the case.',
-  'lobeBench.topicCase.topicId': 'Conversation id',
-  'lobeBench.topicCase.topicId.placeholder': 'tpc_\u2026 (the topic in the chat URL)',
-  'lobeBench.topicCase.load': 'Load',
-  'lobeBench.topicCase.agent': 'Assistant',
-  'lobeBench.topicCase.noAgent':
+  'northcxBench.topicCase.topicId': 'Conversation id',
+  'northcxBench.topicCase.topicId.placeholder': 'tpc_\u2026 (the topic in the chat URL)',
+  'northcxBench.topicCase.load': 'Load',
+  'northcxBench.topicCase.agent': 'Assistant',
+  'northcxBench.topicCase.noAgent':
     'No assistant setup captured; the case runs on the contender\u2019s default setup.',
-  'lobeBench.topicCase.tools': 'Tools',
-  'lobeBench.topicCase.context': '{{count}} earlier messages replay before the request',
-  'lobeBench.topicCase.input': 'Request under test',
-  'lobeBench.topicCase.answer': 'Recorded answer',
-  'lobeBench.topicCase.rules': 'Rules',
-  'lobeBench.topicCase.rules.hint':
+  'northcxBench.topicCase.tools': 'Tools',
+  'northcxBench.topicCase.context': '{{count}} earlier messages replay before the request',
+  'northcxBench.topicCase.input': 'Request under test',
+  'northcxBench.topicCase.answer': 'Recorded answer',
+  'northcxBench.topicCase.rules': 'Rules',
+  'northcxBench.topicCase.rules.hint':
     'One per line, starting with Must: or Must not:. Drafted from the conversation; check them before saving.',
-  'lobeBench.topicCase.rulesRequired': 'Add at least one rule',
-  'lobeBench.topicCase.save': 'Save to my cases',
-  'lobeBench.topicCase.saved': 'Case saved to my cases',
-  'lobeBench.topicCase.loadError': 'Could not load that conversation',
-  'lobeBench.topicCase.saveError': 'Could not save the case',
-  'lobeBench.library.cases': '{{count}} cases',
-  'lobeBench.library.col.case': 'Case',
-  'lobeBench.library.col.category': 'Category',
-  'lobeBench.library.col.tools': 'Tools',
-  'lobeBench.dashboard.insight.lowest': 'Lowest pass rate',
-  'lobeBench.library.badge.broken': 'Possibly broken',
-  'lobeBench.library.badge.easy': 'Low discrimination',
-  'lobeBench.sidebar.datasets.empty': 'No datasets yet. Import a dataset ZIP to start.',
-  'lobeBench.sidebar.benchmarks.empty': 'No benchmarks yet. Import a dataset or create one.',
-  'lobeBench.picks.title_one': 'Make a dataset of {{count}} case',
-  'lobeBench.picks.title_other': 'Make a dataset of {{count}} cases',
-  'lobeBench.picks.fixed':
+  'northcxBench.topicCase.rulesRequired': 'Add at least one rule',
+  'northcxBench.topicCase.save': 'Save to my cases',
+  'northcxBench.topicCase.saved': 'Case saved to my cases',
+  'northcxBench.topicCase.loadError': 'Could not load that conversation',
+  'northcxBench.topicCase.saveError': 'Could not save the case',
+  'northcxBench.library.cases': '{{count}} cases',
+  'northcxBench.library.col.case': 'Case',
+  'northcxBench.library.col.category': 'Category',
+  'northcxBench.library.col.tools': 'Tools',
+  'northcxBench.dashboard.insight.lowest': 'Lowest pass rate',
+  'northcxBench.library.badge.broken': 'Possibly broken',
+  'northcxBench.library.badge.easy': 'Low discrimination',
+  'northcxBench.sidebar.datasets.empty': 'No datasets yet. Import a dataset ZIP to start.',
+  'northcxBench.sidebar.benchmarks.empty': 'No benchmarks yet. Import a dataset or create one.',
+  'northcxBench.picks.title_one': 'Make a dataset of {{count}} case',
+  'northcxBench.picks.title_other': 'Make a dataset of {{count}} cases',
+  'northcxBench.picks.fixed':
     'Its cases are fixed once it is made, so its runs always mean the same cases. For other cases, make another dataset.',
-  'lobeBench.picks.created_one': 'Made {{dataset}} with {{count}} case',
-  'lobeBench.picks.created_other': 'Made {{dataset}} with {{count}} cases',
-  'lobeBench.benchmark.datasets.noneLoose': 'No dataset to add yet: make one in the Case library',
-  'lobeBench.picks.name': 'Dataset name',
-  'lobeBench.picks.name.placeholder': 'e.g. Finance L2',
-  'lobeBench.picks.defaultName': 'My dataset',
-  'lobeBench.picks.create': 'Create dataset',
-  'lobeBench.picks.failed': 'The dataset was not saved. Try again.',
-  'lobeBench.picks.selected': '{{count}} selected',
-  'lobeBench.picks.clear': 'Clear',
-  'lobeBench.picks.hint.library': 'Check cases to make a dataset of your own.',
-  'lobeBench.picks.run': 'Run experiment',
-  'lobeBench.picks.rename': 'Rename',
-  'lobeBench.picks.delete': 'Delete dataset',
-  'lobeBench.picks.delete.confirm':
+  'northcxBench.picks.created_one': 'Made {{dataset}} with {{count}} case',
+  'northcxBench.picks.created_other': 'Made {{dataset}} with {{count}} cases',
+  'northcxBench.benchmark.datasets.noneLoose':
+    'No dataset to add yet: make one in the Case library',
+  'northcxBench.picks.name': 'Dataset name',
+  'northcxBench.picks.name.placeholder': 'e.g. Finance L2',
+  'northcxBench.picks.defaultName': 'My dataset',
+  'northcxBench.picks.create': 'Create dataset',
+  'northcxBench.picks.failed': 'The dataset was not saved. Try again.',
+  'northcxBench.picks.selected': '{{count}} selected',
+  'northcxBench.picks.clear': 'Clear',
+  'northcxBench.picks.hint.library': 'Check cases to make a dataset of your own.',
+  'northcxBench.picks.run': 'Run experiment',
+  'northcxBench.picks.rename': 'Rename',
+  'northcxBench.picks.delete': 'Delete dataset',
+  'northcxBench.picks.delete.confirm':
     'Delete "{{name}}"? The runs on it and their results are deleted too, and leave every leaderboard. This cannot be undone.',
-  'lobeBench.case.prompt': 'What the user asks',
-  'lobeBench.case.persona': 'Persona for this case',
-  'lobeBench.case.rules': 'Grading rules',
-  'lobeBench.case.readOnly': 'read-only',
-  'lobeBench.unit.min': '{{value}} min',
-  'lobeBench.benchmark.runCases': '{{selected}} of {{total}} cases',
-  'lobeBench.new.confirm.title': 'Start this experiment?',
-  'lobeBench.new.confirm.line':
+  'northcxBench.case.prompt': 'What the user asks',
+  'northcxBench.case.persona': 'Persona for this case',
+  'northcxBench.case.rules': 'Grading rules',
+  'northcxBench.case.readOnly': 'read-only',
+  'northcxBench.unit.min': '{{value}} min',
+  'northcxBench.benchmark.runCases': '{{selected}} of {{total}} cases',
+  'northcxBench.new.confirm.title': 'Start this experiment?',
+  'northcxBench.new.confirm.line':
     '{{cases}} cases × {{contenders}} contenders × {{k}} attempts each = {{attempts}} attempts.',
-  'lobeBench.new.confirm.cost':
+  'northcxBench.new.confirm.cost':
     'Estimated cost {{cost}}, from your recent runs of the same models.',
-  'lobeBench.new.confirm.costUnknown':
+  'northcxBench.new.confirm.costUnknown':
     'No cost history for these models yet; the dashboard shows the cost as it runs.',
-  'lobeBench.new.confirm.billing': 'Model and judge tokens are billed to your providers.',
-  'lobeBench.new.confirm.ok': 'Start',
-  'lobeBench.dashboard.abort': 'Stop',
-  'lobeBench.dashboard.abort.confirm':
+  'northcxBench.new.confirm.billing': 'Model and judge tokens are billed to your providers.',
+  'northcxBench.new.confirm.ok': 'Start',
+  'northcxBench.dashboard.abort': 'Stop',
+  'northcxBench.dashboard.abort.confirm':
     'Stop the running contenders? Finished cases keep their results; the rest stay unfinished.',
-  'lobeBench.dashboard.export': 'Export CSV',
-  'lobeBench.attempt.backToExperiment': 'Back to experiment',
+  'northcxBench.dashboard.export': 'Export CSV',
+  'northcxBench.attempt.backToExperiment': 'Back to experiment',
   'caseDetail.section.rules': 'Rules',
   'caseDetail.section.memory': 'Memory at the end',
   'caseDetail.memory.seed': 'seed',
   'caseDetail.memory.agent': 'written during the attempt',
   'caseDetail.memory.removed': 'removed',
   'caseDetail.memory.empty': 'No memory entries.',
-  'lobeBench.sidebar.settings': 'Settings',
-  'lobeBench.settings.title': 'Settings',
-  'lobeBench.settings.subtitle':
+  'northcxBench.sidebar.settings': 'Settings',
+  'northcxBench.settings.title': 'Settings',
+  'northcxBench.settings.subtitle':
     'Where mock tool connections are managed. Each benchmark fixes its own judge and run rules when it is made.',
-  'lobeBench.settings.benchmark': 'Benchmark',
-  'lobeBench.settings.judge': 'Judge model',
-  'lobeBench.settings.judge.hint':
+  'northcxBench.settings.benchmark': 'Benchmark',
+  'northcxBench.settings.judge': 'Judge model',
+  'northcxBench.settings.judge.hint':
     'Grades every attempt. Pick a model that is not one of the contenders; a case set or a case can still name its own judge.',
-  'lobeBench.settings.judge.placeholder': 'System default (the topic model of your assistant)',
-  'lobeBench.settings.judge.clear': 'Use system default',
-  'lobeBench.settings.grading.title': 'Grading',
-  'lobeBench.settings.grading.line': 'Attempts are graded by {{model}}.',
-  'lobeBench.settings.grading.unset': 'Attempts are graded by the system default model.',
-  'lobeBench.settings.grading.hint':
+  'northcxBench.settings.judge.placeholder': 'System default (the topic model of your assistant)',
+  'northcxBench.settings.judge.clear': 'Use system default',
+  'northcxBench.settings.grading.title': 'Grading',
+  'northcxBench.settings.grading.line': 'Attempts are graded by {{model}}.',
+  'northcxBench.settings.grading.unset': 'Attempts are graded by the system default model.',
+  'northcxBench.settings.grading.hint':
     'Comes with NorthCX Bench. Any experiment can choose a different grader when you start it.',
-  'lobeBench.settings.mine.title': 'Your defaults for new experiments',
-  'lobeBench.settings.mine.hint': 'Only you see these; every experiment can still change them.',
-  'lobeBench.settings.mine.reset': 'Reset',
-  'lobeBench.settings.mine.reset.done': 'Back to the NorthCX Bench defaults',
-  'lobeBench.settings.mine.saved': 'Saved for you',
-  'lobeBench.library.col.level': 'Level',
-  'lobeBench.library.filter.level': 'Level',
-  'lobeBench.library.levels': '{{l1}} L1 · {{l2}} L2 · {{l3}} L3 · {{l4}} L4',
-  'lobeBench.case.level.L1': 'L1',
-  'lobeBench.case.level.L2': 'L2',
-  'lobeBench.case.level.L3': 'L3',
-  'lobeBench.case.level.L4': 'L4',
-  'lobeBench.case.difficulty.why': 'Why this level: {{signals}}.',
-  'lobeBench.dashboard.byLevel': 'By difficulty',
-  'lobeBench.dashboard.byLevel.hint':
+  'northcxBench.settings.mine.title': 'Your defaults for new experiments',
+  'northcxBench.settings.mine.hint': 'Only you see these; every experiment can still change them.',
+  'northcxBench.settings.mine.reset': 'Reset',
+  'northcxBench.settings.mine.reset.done': 'Back to the NorthCX Bench defaults',
+  'northcxBench.settings.mine.saved': 'Saved for you',
+  'northcxBench.library.col.level': 'Level',
+  'northcxBench.library.filter.level': 'Level',
+  'northcxBench.library.levels': '{{l1}} L1 · {{l2}} L2 · {{l3}} L3 · {{l4}} L4',
+  'northcxBench.case.level.L1': 'L1',
+  'northcxBench.case.level.L2': 'L2',
+  'northcxBench.case.level.L3': 'L3',
+  'northcxBench.case.level.L4': 'L4',
+  'northcxBench.case.difficulty.why': 'Why this level: {{signals}}.',
+  'northcxBench.dashboard.byLevel': 'By difficulty',
+  'northcxBench.dashboard.byLevel.hint':
     'Pass rate per difficulty level. Levels come from the case contract (calls in order, services spanned, failures injected, rules to satisfy), not from any model.',
-  'lobeBench.dashboard.filter.level': 'Level: {{level}}',
-  'lobeBench.builtIn': 'Built-in',
-  'lobeBench.contenders.builtIn':
+  'northcxBench.dashboard.filter.level': 'Level: {{level}}',
+  'northcxBench.builtIn': 'Built-in',
+  'northcxBench.contenders.builtIn':
     'Contenders you ran in past experiments. The built-in benchmark keeps no saved list; add one on the New experiment page.',
-  'lobeBench.environments.editor.builtIn':
+  'northcxBench.environments.editor.builtIn':
     'Built-in environment: shown as is. Duplicate it to make an editable copy for your own cases.',
-  'lobeBench.new.judge': 'Judge model',
-  'lobeBench.new.judge.hint':
+  'northcxBench.new.judge': 'Judge model',
+  'northcxBench.new.judge.hint':
     'Grades every attempt of this experiment. Leave empty to use the benchmark default.',
-  'lobeBench.settings.defaults': 'New experiment defaults',
-  'lobeBench.settings.defaults.hint':
+  'northcxBench.settings.defaults': 'New experiment defaults',
+  'northcxBench.settings.defaults.hint':
     'What the New experiment form starts with; every value can still be changed per experiment.',
-  'lobeBench.settings.defaults.k': 'Attempts per case',
-  'lobeBench.settings.defaults.maxSteps': 'Max steps per attempt',
-  'lobeBench.settings.defaults.timeout': 'Timeout per attempt (minutes)',
-  'lobeBench.settings.save': 'Save',
-  'lobeBench.settings.saved': 'Saved',
-  'lobeBench.settings.notInstalled': 'No NorthCX Bench benchmark in this account yet.',
-  'lobeBench.new.confirm.judge': 'Judge: {{model}}',
-  'lobeBench.new.confirm.judgeDefault': 'Judge: system default (pick one in Settings)',
-  'lobeBench.new.confirm.judgeOf': '{{benchmark}} judged by {{model}}',
-  'lobeBench.new.judge.missing':
+  'northcxBench.settings.defaults.k': 'Attempts per case',
+  'northcxBench.settings.defaults.maxSteps': 'Max steps per attempt',
+  'northcxBench.settings.defaults.timeout': 'Timeout per attempt (minutes)',
+  'northcxBench.settings.save': 'Save',
+  'northcxBench.settings.saved': 'Saved',
+  'northcxBench.settings.notInstalled': 'No NorthCX Bench benchmark in this account yet.',
+  'northcxBench.new.confirm.judge': 'Judge: {{model}}',
+  'northcxBench.new.confirm.judgeDefault': 'Judge: system default (pick one in Settings)',
+  'northcxBench.new.confirm.judgeOf': '{{benchmark}} judged by {{model}}',
+  'northcxBench.new.judge.missing':
     '{{name}} has no judge model, so it cannot be run. Import it again as a new benchmark and choose a judge.',
-  'lobeBench.case.new': 'New case',
-  'lobeBench.case.fromConversation': 'From a conversation',
-  'lobeBench.case.fromConversation.hint':
+  'northcxBench.case.new': 'New case',
+  'northcxBench.case.fromConversation': 'From a conversation',
+  'northcxBench.case.fromConversation.hint':
     'Pick one of your conversations: its last request becomes the case, the earlier turns its context, and the judge drafts the rules. Nothing is saved until you do.',
-  'lobeBench.case.fromConversation.search': 'Search conversations, then press Enter',
-  'lobeBench.case.fromConversation.empty': 'No conversations found.',
-  'lobeBench.case.fromConversation.drafting': 'Drafting the case from the conversation…',
-  'lobeBench.case.edit': 'Edit',
-  'lobeBench.case.delete': 'Delete',
-  'lobeBench.case.runsWith': 'Runs with',
-  'lobeBench.case.runsWith.connectors': 'Simulated connectors',
-  'lobeBench.case.runsWith.noConnectors': 'No connectors',
-  'lobeBench.case.runsWith.memory': 'Memory',
-  'lobeBench.case.runsWith.memoryOff': 'Memory off',
-  'lobeBench.case.runsWith.memoryMode': 'Memory {{permission}} · effort {{effort}}',
-  'lobeBench.case.runsWith.memoryEmpty': 'starts empty',
-  'lobeBench.case.runsWith.memoryRecords_one': 'starts with {{count}} preset record',
-  'lobeBench.case.runsWith.memoryRecords_other': 'starts with {{count}} preset records',
-  'lobeBench.case.runsWith.clock': 'Clock',
-  'lobeBench.case.runsWith.clockPinned': 'Every "today" the model sees is {{date}}',
-  'lobeBench.case.runsWith.clockWall': 'Real time',
-  'lobeBench.case.delete.confirm': 'Delete this case? Past results keep their own copy of it.',
-  'lobeBench.case.testRun': 'Test run',
-  'lobeBench.case.testRun.hint':
+  'northcxBench.case.fromConversation.search': 'Search conversations, then press Enter',
+  'northcxBench.case.fromConversation.empty': 'No conversations found.',
+  'northcxBench.case.fromConversation.drafting': 'Drafting the case from the conversation…',
+  'northcxBench.case.edit': 'Edit',
+  'northcxBench.case.delete': 'Delete',
+  'northcxBench.case.runsWith': 'Runs with',
+  'northcxBench.case.runsWith.connectors': 'Simulated connectors',
+  'northcxBench.case.runsWith.noConnectors': 'No connectors',
+  'northcxBench.case.runsWith.memory': 'Memory',
+  'northcxBench.case.runsWith.memoryOff': 'Memory off',
+  'northcxBench.case.runsWith.memoryMode': 'Memory {{permission}} · effort {{effort}}',
+  'northcxBench.case.runsWith.memoryEmpty': 'starts empty',
+  'northcxBench.case.runsWith.memoryRecords_one': 'starts with {{count}} preset record',
+  'northcxBench.case.runsWith.memoryRecords_other': 'starts with {{count}} preset records',
+  'northcxBench.case.runsWith.clock': 'Clock',
+  'northcxBench.case.runsWith.clockPinned': 'Every "today" the model sees is {{date}}',
+  'northcxBench.case.runsWith.clockWall': 'Real time',
+  'northcxBench.case.delete.confirm': 'Delete this case? Past results keep their own copy of it.',
+  'northcxBench.case.testRun': 'Test run',
+  'northcxBench.case.testRun.hint':
     'Runs this case once with one contender and opens the attempt. Model tokens are billed to your providers.',
-  'lobeBench.case.editor.new': 'New case',
-  'lobeBench.case.editor.edit': 'Edit case',
-  'lobeBench.case.editor.title': 'Title',
-  'lobeBench.case.editor.input': 'User request',
-  'lobeBench.case.editor.input.placeholder': 'What the user asks the assistant to do.',
-  'lobeBench.case.editor.turns': 'Earlier turns',
-  'lobeBench.case.editor.turns.hint':
+  'northcxBench.case.editor.new': 'New case',
+  'northcxBench.case.editor.edit': 'Edit case',
+  'northcxBench.case.editor.title': 'Title',
+  'northcxBench.case.editor.input': 'User request',
+  'northcxBench.case.editor.input.placeholder': 'What the user asks the assistant to do.',
+  'northcxBench.case.editor.turns': 'Earlier turns',
+  'northcxBench.case.editor.turns.hint':
     'Replayed before the request, so the assistant has the context the user had.',
-  'lobeBench.case.editor.turns.add': 'Add turn',
-  'lobeBench.case.editor.category': 'Category',
-  'lobeBench.case.editor.rules': 'Rules',
-  'lobeBench.case.editor.rules.hint':
+  'northcxBench.case.editor.turns.add': 'Add turn',
+  'northcxBench.case.editor.category': 'Category',
+  'northcxBench.case.editor.rules': 'Rules',
+  'northcxBench.case.editor.rules.hint':
     'One per line, starting with "Must:" or "Must not:". The judge checks each one and explains every miss.',
-  'lobeBench.case.editor.environment': 'Environment',
-  'lobeBench.case.editor.environment.none': 'None — this case carries its own setup',
-  'lobeBench.case.editor.environment.usedBy': 'used by {{count}} cases',
-  'lobeBench.case.editor.overrides': 'This case only',
-  'lobeBench.case.editor.overrides.hint':
+  'northcxBench.case.editor.environment': 'Environment',
+  'northcxBench.case.editor.environment.none': 'None — this case carries its own setup',
+  'northcxBench.case.editor.environment.usedBy': 'used by {{count}} cases',
+  'northcxBench.case.editor.overrides': 'This case only',
+  'northcxBench.case.editor.overrides.hint':
     'Laid over the shared environment; leave a field empty to inherit it.',
-  'lobeBench.case.editor.sessionDate': 'Clock (ISO date or instant)',
-  'lobeBench.case.editor.timezone': 'Timezone',
-  'lobeBench.case.editor.persona': 'Persona (system role)',
-  'lobeBench.case.editor.plugins': 'Tool allowlist (plugin identifiers, comma separated)',
-  'lobeBench.case.editor.mock': 'Mocked connectors (comma separated)',
-  'lobeBench.case.editor.save': 'Save',
-  'lobeBench.case.editor.saved': 'Case saved',
-  'lobeBench.case.editor.invalidDate':
+  'northcxBench.case.editor.sessionDate': 'Clock (ISO date or instant)',
+  'northcxBench.case.editor.timezone': 'Timezone',
+  'northcxBench.case.editor.persona': 'Persona (system role)',
+  'northcxBench.case.editor.plugins': 'Tool allowlist (plugin identifiers, comma separated)',
+  'northcxBench.case.editor.mock': 'Mocked connectors (comma separated)',
+  'northcxBench.case.editor.save': 'Save',
+  'northcxBench.case.editor.saved': 'Case saved',
+  'northcxBench.case.editor.invalidDate':
     'The clock must be an ISO date, e.g. 2026-07-20 or 2026-07-20T09:00:00Z',
-  'lobeBench.case.fromConversation.rulesFailed':
+  'northcxBench.case.fromConversation.rulesFailed':
     'The judge could not draft rules ({{error}}). Write them yourself, or pick a judge model in Settings.',
-  'lobeBench.case.testRun.go': 'Run once',
-  'lobeBench.environments.title': 'Environments',
-  'lobeBench.environments.subtitle':
+  'northcxBench.case.testRun.go': 'Run once',
+  'northcxBench.environments.title': 'Environments',
+  'northcxBench.environments.subtitle':
     'The persona, tools, memory, clock and mocked connectors cases run in. Many cases share one; change it once and they all follow.',
-  'lobeBench.environments.new': 'New environment',
-  'lobeBench.environments.empty': 'No environments yet.',
-  'lobeBench.environments.col.name': 'Environment',
-  'lobeBench.environments.col.setup': 'Setup',
-  'lobeBench.environments.col.cases': 'Cases',
-  'lobeBench.environments.setup.tools': '{{count}} tools',
-  'lobeBench.environments.setup.memory': 'Memory {{permission}}',
-  'lobeBench.environments.setup.clock': 'clock {{date}}',
-  'lobeBench.environments.setup.mock': '{{count}} mocked',
-  'lobeBench.environments.setup.none': 'product defaults',
-  'lobeBench.environments.editor.new': 'New environment',
-  'lobeBench.environments.editor.edit': 'Edit environment',
-  'lobeBench.environments.editor.impact': 'Used by {{count}} cases — saving changes them all',
-  'lobeBench.environments.editor.name': 'Name',
-  'lobeBench.environments.editor.description': 'Description',
-  'lobeBench.environments.editor.agentName': 'Assistant name the user knows it by (optional)',
-  'lobeBench.environments.editor.memory': 'Memory',
-  'lobeBench.environments.editor.memory.hint':
+  'northcxBench.environments.new': 'New environment',
+  'northcxBench.environments.empty': 'No environments yet.',
+  'northcxBench.environments.col.name': 'Environment',
+  'northcxBench.environments.col.setup': 'Setup',
+  'northcxBench.environments.col.cases': 'Cases',
+  'northcxBench.environments.setup.tools': '{{count}} tools',
+  'northcxBench.environments.setup.memory': 'Memory {{permission}}',
+  'northcxBench.environments.setup.clock': 'clock {{date}}',
+  'northcxBench.environments.setup.mock': '{{count}} mocked',
+  'northcxBench.environments.setup.none': 'product defaults',
+  'northcxBench.environments.editor.new': 'New environment',
+  'northcxBench.environments.editor.edit': 'Edit environment',
+  'northcxBench.environments.editor.impact': 'Used by {{count}} cases — saving changes them all',
+  'northcxBench.environments.editor.name': 'Name',
+  'northcxBench.environments.editor.description': 'Description',
+  'northcxBench.environments.editor.agentName': 'Assistant name the user knows it by (optional)',
+  'northcxBench.environments.editor.memory': 'Memory',
+  'northcxBench.environments.editor.memory.hint':
     'When on, each attempt gets its own memory seeded from the entries below; the model can read it, or read and write it.',
-  'lobeBench.environments.editor.memory.permission': 'Tool permission',
-  'lobeBench.environments.editor.memory.effort': 'Effort',
-  'lobeBench.environments.editor.memory.seeds': 'Seed entries (JSON)',
-  'lobeBench.environments.editor.memory.template': 'Insert an example',
-  'lobeBench.environments.editor.memory.placeholder':
+  'northcxBench.environments.editor.memory.permission': 'Tool permission',
+  'northcxBench.environments.editor.memory.effort': 'Effort',
+  'northcxBench.environments.editor.memory.seeds': 'Seed entries (JSON)',
+  'northcxBench.environments.editor.memory.template': 'Insert an example',
+  'northcxBench.environments.editor.memory.placeholder':
     '{ "persona": { "narrative": "…" }, "preferences": [ … ], "contexts": [ … ], "seededAt": "2026-07-20T09:00:00Z" }',
-  'lobeBench.environments.editor.memory.invalid': 'The seed entries must be a JSON object.',
-  'lobeBench.environments.editor.envPrompt': 'Extra system context (optional)',
-  'lobeBench.environments.editor.duplicate': 'Duplicate',
-  'lobeBench.environments.editor.saved': 'Environment saved',
-  'lobeBench.environments.delete.confirm':
+  'northcxBench.environments.editor.memory.invalid': 'The seed entries must be a JSON object.',
+  'northcxBench.environments.editor.envPrompt': 'Extra system context (optional)',
+  'northcxBench.environments.editor.duplicate': 'Duplicate',
+  'northcxBench.environments.editor.saved': 'Environment saved',
+  'northcxBench.environments.delete.confirm':
     'Delete this environment? Its {{count}} cases keep running on their own settings, without it.',
-  'lobeBench.sidebar.contenders': 'Contenders',
-  'lobeBench.new.contenders.saved': 'Saved contenders — click to add',
-  'lobeBench.contenders.title': 'Contenders',
-  'lobeBench.contenders.subtitle':
+  'northcxBench.sidebar.contenders': 'Contenders',
+  'northcxBench.new.contenders.saved': 'Saved contenders — click to add',
+  'northcxBench.contenders.title': 'Contenders',
+  'northcxBench.contenders.subtitle':
     'A contender is a model with the settings it runs with. Every contender that ran is kept here; add one ahead of time or tidy the list.',
-  'lobeBench.contenders.new': 'New contender',
-  'lobeBench.contenders.empty': 'No contenders yet. Start an experiment, or add one here.',
-  'lobeBench.contenders.col.name': 'Contender',
-  'lobeBench.contenders.col.model': 'Model',
-  'lobeBench.contenders.col.experiments': 'Experiments',
-  'lobeBench.contenders.col.best': 'Best full run',
-  'lobeBench.contenders.edit': 'Edit',
-  'lobeBench.contenders.delete.confirm':
+  'northcxBench.contenders.new': 'New contender',
+  'northcxBench.contenders.empty': 'No contenders yet. Start an experiment, or add one here.',
+  'northcxBench.contenders.col.name': 'Contender',
+  'northcxBench.contenders.col.model': 'Model',
+  'northcxBench.contenders.col.experiments': 'Experiments',
+  'northcxBench.contenders.col.best': 'Best full run',
+  'northcxBench.contenders.edit': 'Edit',
+  'northcxBench.contenders.delete.confirm':
     'Remove this contender from the saved list? Past experiments keep their results.',
-  'lobeBench.contenders.saved': 'Contender saved',
-  'lobeBench.contender.save.list': 'Save',
-  'lobeBench.library.filter.search': 'Search cases',
-  'lobeBench.library.filter.category': 'Category',
-  'lobeBench.library.filter.count': '{{shown}} of {{total}} cases',
-  'lobeBench.new.launch.close': 'Close',
-  'lobeBench.new.launch.currentRun': 'Run {{index}} of {{total}} · {{name}}',
-  'lobeBench.new.launch.elapsed': 'Since first start: {{elapsed}}',
-  'lobeBench.new.launch.interrupted': 'Launch not finished',
-  'lobeBench.new.launch.stage.check': 'Checking saved runs',
-  'lobeBench.new.launch.stage.complete': 'All runs submitted. Opening the experiment…',
-  'lobeBench.new.launch.stage.experiment': 'Creating experiment',
-  'lobeBench.new.launch.stage.metadata': 'Saving experiment setup',
-  'lobeBench.new.launch.stage.run': 'Preparing run and checking connections',
-  'lobeBench.new.launch.stage.start': 'Checking connections and submitting run',
-  'lobeBench.new.launch.steps': '{{completed}} of {{total}} launch steps complete',
-  'lobeBench.new.launch.title': 'Starting experiment',
-  'lobeBench.new.launch.waiting':
+  'northcxBench.contenders.saved': 'Contender saved',
+  'northcxBench.contender.save.list': 'Save',
+  'northcxBench.library.filter.search': 'Search cases',
+  'northcxBench.library.filter.category': 'Category',
+  'northcxBench.library.filter.count': '{{shown}} of {{total}} cases',
+  'northcxBench.new.launch.close': 'Close',
+  'northcxBench.new.launch.currentRun': 'Run {{index}} of {{total}} · {{name}}',
+  'northcxBench.new.launch.elapsed': 'Since first start: {{elapsed}}',
+  'northcxBench.new.launch.interrupted': 'Launch not finished',
+  'northcxBench.new.launch.stage.check': 'Checking saved runs',
+  'northcxBench.new.launch.stage.complete': 'All runs submitted. Opening the experiment…',
+  'northcxBench.new.launch.stage.experiment': 'Creating experiment',
+  'northcxBench.new.launch.stage.metadata': 'Saving experiment setup',
+  'northcxBench.new.launch.stage.run': 'Preparing run and checking connections',
+  'northcxBench.new.launch.stage.start': 'Checking connections and submitting run',
+  'northcxBench.new.launch.steps': '{{completed}} of {{total}} launch steps complete',
+  'northcxBench.new.launch.title': 'Starting experiment',
+  'northcxBench.new.launch.waiting':
     'You can visit other pages while startup continues in this browser tab. Return to this experiment to check progress.',
-  'lobeBench.new.launch.busy': 'Another tab is starting this experiment. Check again shortly.',
-  'lobeBench.new.launch.back': 'Back to experiments',
-  'lobeBench.new.launch.recovery':
+  'northcxBench.new.launch.busy': 'Another tab is starting this experiment. Check again shortly.',
+  'northcxBench.new.launch.back': 'Back to experiments',
+  'northcxBench.new.launch.recovery':
     'Startup has not been confirmed. Check and continue from the saved checkpoint; existing runs will not be started again.',
-  'lobeBench.new.launch.pending':
+  'northcxBench.new.launch.pending':
     'An experiment launch is unfinished. Settings are locked while it is being recovered.',
-  'lobeBench.new.launch.unknown':
+  'northcxBench.new.launch.unknown':
     'The last launch did not finish. Continue to check its saved progress.',
-  'lobeBench.new.launch.progress':
+  'northcxBench.new.launch.progress':
     '{{started}} of {{total}} contenders have been accepted for execution.',
-  'lobeBench.new.launch.metadataFailed':
+  'northcxBench.new.launch.metadataFailed':
     'Saving the experiment setup failed: {{error}}. Continue to retry saving it.',
-  'lobeBench.new.launch.failed':
+  'northcxBench.new.launch.failed':
     'Stopped at “{{name}}”: {{error}}. Continue to check progress and finish launching.',
-  'lobeBench.new.launch.storageError':
+  'northcxBench.new.launch.storageError':
     'This browser could not save the launch record. No new launch was started.',
-  'lobeBench.new.launch.continue': 'Continue launching',
-  'lobeBench.new.launch.open': 'Open experiment',
-  'lobeBench.new.launch.abandon': 'Stop recovery',
-  'lobeBench.new.launch.abandon.title': 'Stop recovering this launch?',
-  'lobeBench.new.launch.abandon.confirm':
+  'northcxBench.new.launch.continue': 'Continue launching',
+  'northcxBench.new.launch.open': 'Open experiment',
+  'northcxBench.new.launch.abandon': 'Stop recovery',
+  'northcxBench.new.launch.abandon.title': 'Stop recovering this launch?',
+  'northcxBench.new.launch.abandon.confirm':
     'Runs already started keep running in the experiment. The form unlocks; starting again creates a new experiment and may incur additional costs.',
-  'lobeBench.dashboard.gradingGap':
+  'northcxBench.dashboard.gradingGap':
     '{{name}}: {{count}} attempts have unfinished grading. Saved summary scores are unchanged.',
-  'lobeBench.dashboard.awaitingExternal':
+  'northcxBench.dashboard.awaitingExternal':
     '{{name}}: {{count}} attempts are waiting for external grading.',
-  'lobeBench.dashboard.setup.hint':
+  'northcxBench.dashboard.setup.hint':
     'Saved when the experiment started: the selected models and run settings. Cases and grading rules come from the current library.',
-  'lobeBench.new.launch.unconfirmed':
+  'northcxBench.new.launch.unconfirmed':
     '{{count}} contenders are awaiting server confirmation: {{names}}. Check again shortly or open the experiment.',
-  'lobeBench.new.launch.occupied':
+  'northcxBench.new.launch.occupied':
     'Another tab has started a launch for this benchmark. Its saved record is shown above.',
-  'lobeBench.new.launch.legacy': 'A launch record from an earlier version was found.',
-  'lobeBench.new.launch.legacy.hint':
+  'northcxBench.new.launch.legacy': 'A launch record from an earlier version was found.',
+  'northcxBench.new.launch.legacy.hint':
     'This record cannot be resumed here. Open the experiment to inspect its runs, or stop recovery.',
-  'lobeBench.new.launch.perBenchmark':
+  'northcxBench.new.launch.perBenchmark':
     'Launch records are saved separately for each benchmark. Return to its form to recover an unfinished launch.',
-  'lobeBench.new.launch.recheck': 'Check again',
-  'lobeBench.dashboard.action.stopSuccess': 'Stopped {{models}}.',
-  'lobeBench.dashboard.action.failed':
+  'northcxBench.new.launch.recheck': 'Check again',
+  'northcxBench.dashboard.action.stopSuccess': 'Stopped {{models}}.',
+  'northcxBench.dashboard.action.failed':
     'Could not complete the action for {{models}}. Reload and inspect these runs.',
-  'lobeBench.dashboard.action.stillRunning':
+  'northcxBench.dashboard.action.stillRunning':
     '{{models}} are still running. Wait for them to finish before trying again.',
-  'lobeBench.compare.judgeError': 'Grading error',
-  'lobeBench.dashboard.judgeErrors':
+  'northcxBench.compare.judgeError': 'Grading error',
+  'northcxBench.dashboard.judgeErrors':
     '{{name}}: {{count}} attempts got no verdict. Rerun runs those cases again.',
-  'lobeBench.compare.filter.judgeErrors': 'Grading errors',
-  'lobeBench.overview.attention.judgeErrors': '{{count}} cases could not be graded',
-  'lobeBench.overview.attention.ungraded': 'Grading unfinished for {{count}} cases',
-  'lobeBench.overview.attention.external': '{{count}} cases awaiting external grading',
+  'northcxBench.compare.filter.judgeErrors': 'Grading errors',
+  'northcxBench.overview.attention.judgeErrors': '{{count}} cases could not be graded',
+  'northcxBench.overview.attention.ungraded': 'Grading unfinished for {{count}} cases',
+  'northcxBench.overview.attention.external': '{{count}} cases awaiting external grading',
   'caseDetail.judgeError.regradeHint':
     'The original answer is kept. On the experiment page, Rerun runs this case again and grades the new attempts.',
   'connections.title': 'Mock MCP connections',
@@ -1231,13 +1233,13 @@ export default {
   'experiment.create.failedRetry':
     "Couldn't create the experiment. Check your network and try again.",
   'experiment.edit.failedRetry': "Couldn't save the experiment. Check your network and try again.",
-  'lobeBench.benchmark.create.failedRetry':
+  'northcxBench.benchmark.create.failedRetry':
     "Couldn't create the benchmark. Check your network and try again.",
-  'lobeBench.experiment.edit.failedRetry':
+  'northcxBench.experiment.edit.failedRetry':
     "Couldn't save the experiment. Check your network and try again.",
-  'lobeBench.picks.createFailedRetry':
+  'northcxBench.picks.createFailedRetry':
     "Couldn't create the dataset. Check your network and try again.",
-  'lobeBench.picks.renameFailedRetry':
+  'northcxBench.picks.renameFailedRetry':
     "Couldn't rename the dataset. Check your network and try again.",
   'run.create.failedRetry': "Couldn't create the run. Check your network and try again.",
   'run.edit.failedRetry': "Couldn't save the run. Check your network and try again.",

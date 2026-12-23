@@ -8,14 +8,14 @@ import {
 
 describe('getIntegrationEndpoints', () => {
   it('gives a web app the authorization-code endpoints', () => {
-    expect(getIntegrationEndpoints('https://app.lobehub.com/oidc', 'web')).toEqual([
-      { key: 'issuer', url: 'https://app.lobehub.com/oidc' },
+    expect(getIntegrationEndpoints('https://app.example.com/oidc', 'web')).toEqual([
+      { key: 'issuer', url: 'https://app.example.com/oidc' },
       {
         key: 'discovery',
-        url: 'https://app.lobehub.com/oidc/.well-known/openid-configuration',
+        url: 'https://app.example.com/oidc/.well-known/openid-configuration',
       },
-      { key: 'authorization', url: 'https://app.lobehub.com/oidc/auth' },
-      { key: 'token', url: 'https://app.lobehub.com/oidc/token' },
+      { key: 'authorization', url: 'https://app.example.com/oidc/auth' },
+      { key: 'token', url: 'https://app.example.com/oidc/token' },
     ]);
   });
 
@@ -33,27 +33,29 @@ describe('getIntegrationEndpoints', () => {
   });
 
   it('keeps the configured issuer verbatim, including a reverse-proxy path prefix', () => {
-    const endpoints = getIntegrationEndpoints('https://example.com/lobe/oidc', 'web');
+    const endpoints = getIntegrationEndpoints('https://example.com/northcx/oidc', 'web');
 
-    expect(endpoints[0].url).toBe('https://example.com/lobe/oidc');
-    expect(endpoints[1].url).toBe('https://example.com/lobe/oidc/.well-known/openid-configuration');
-    expect(endpoints[3].url).toBe('https://example.com/lobe/oidc/token');
+    expect(endpoints[0].url).toBe('https://example.com/northcx/oidc');
+    expect(endpoints[1].url).toBe(
+      'https://example.com/northcx/oidc/.well-known/openid-configuration',
+    );
+    expect(endpoints[3].url).toBe('https://example.com/northcx/oidc/token');
   });
 });
 
 describe('resolveIssuer', () => {
   it("prefers the server's configured issuer", () => {
-    expect(resolveIssuer('https://auth.example.com/lobe/oidc', 'app://renderer')).toBe(
-      'https://auth.example.com/lobe/oidc',
+    expect(resolveIssuer('https://auth.example.com/northcx/oidc', 'app://renderer')).toBe(
+      'https://auth.example.com/northcx/oidc',
     );
   });
 
   it('falls back to the app origin (the connected server on desktop) for an older server', () => {
-    expect(resolveIssuer(undefined, 'https://my-lobehub.example.com')).toBe(
-      'https://my-lobehub.example.com/oidc',
+    expect(resolveIssuer(undefined, 'https://my-northcx.example.com')).toBe(
+      'https://my-northcx.example.com/oidc',
     );
-    expect(resolveIssuer(undefined, 'https://my-lobehub.example.com/')).toBe(
-      'https://my-lobehub.example.com/oidc',
+    expect(resolveIssuer(undefined, 'https://my-northcx.example.com/')).toBe(
+      'https://my-northcx.example.com/oidc',
     );
   });
 });

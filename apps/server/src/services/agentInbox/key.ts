@@ -1,5 +1,5 @@
 import { agentInboxScope } from '@northcx/const/apiKeyScope';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { TRPCError } from '@trpc/server';
 import { eq } from 'drizzle-orm';
 
@@ -17,7 +17,7 @@ export const AGENT_INBOX_KEY_MAX_DAYS = 365;
  * inbox scope, expires, and is listed and revoked with the caller's other API keys.
  */
 export const createAgentInboxKey = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   params: { agentId: string; expiresInDays?: number; userId: string; workspaceId?: string },
 ) => {
   const { agentId, userId, workspaceId } = params;

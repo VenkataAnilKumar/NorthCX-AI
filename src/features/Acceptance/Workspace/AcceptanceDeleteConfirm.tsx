@@ -34,7 +34,7 @@ const styles = stylex.create({
     columnGap: '14px',
     margin: 0,
     paddingBlock: '10px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderRadius: cssVar.borderRadiusLG,
     fontSize: '13px',
     fontVariantNumeric: 'tabular-nums',

@@ -413,11 +413,11 @@ describe('aiModelRouter', () => {
       const caller = aiModelRouter.createCaller(mockCtx);
       await caller.updateAiModel({
         id: 'some-model',
-        providerId: 'lobehub',
+        providerId: 'northcx',
         value: { settings: { extendParams: ['gpt5ReasoningEffort', 'textVerbosity'] } as any },
       });
 
-      expect(mockUpdate).toHaveBeenCalledWith('some-model', 'lobehub', {
+      expect(mockUpdate).toHaveBeenCalledWith('some-model', 'northcx', {
         settings: { extendParams: ['textVerbosity'] },
       });
     });

@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { agents, documents, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import type { AgentDocument } from '../types';
 import {
   AgentDocumentModel,
@@ -20,7 +20,7 @@ const agentId = 'agent-document-edits-agent';
 /** A well-formed binding id that no row uses (`agent_documents.id` is a uuid column). */
 const missingBindingId = '00000000-0000-4000-8000-000000000000';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 /** The builders under test read no scope column, so the ctx is a typed stand-in. */
 const ctx = { db: serverDB, userId } as unknown as AgentDocumentContext;

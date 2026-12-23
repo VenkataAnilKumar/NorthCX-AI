@@ -161,10 +161,10 @@ describe('userRouter', () => {
         userRouter.createCaller(scopedCtx).getSupportedUnderstandingProviders(),
       ).resolves.toEqual({
         connectionSources: {
-          github: 'lobehub',
+          github: 'northcx',
           gmail: 'composio',
           notion: 'composio',
-          twitter: 'lobehub',
+          twitter: 'northcx',
         },
         providerIds: ['github', 'gmail', 'notion', 'twitter'],
         sourceProviderIds: ['github'],

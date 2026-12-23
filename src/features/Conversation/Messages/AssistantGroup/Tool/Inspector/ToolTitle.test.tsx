@@ -16,7 +16,7 @@ describe('ToolTitle', () => {
   describe('lh goal steps from a CLI agent', () => {
     const createArgs = {
       command: 'lh goal create "Fog report" --conversation --criterion "Four lines" --json',
-      description: 'Create LobeHub goal bound to conversation',
+      description: 'Create NorthCX goal bound to conversation',
     };
 
     it('reads a running goal create as the goal being created, with its title', () => {

@@ -1,4 +1,4 @@
-import type * as LobeChatConst from '@northcx/const';
+import type * as NorthCXConst from '@northcx/const';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type * as LucideReact from 'lucide-react';
 import type { CSSProperties, PropsWithChildren, ReactNode } from 'react';
@@ -14,7 +14,7 @@ const mocks = vi.hoisted(() => ({
     authorId: undefined as string | undefined,
     config: {
       model: 'gpt-4o',
-      plugins: ['lobe-web-browsing'],
+      plugins: ['northcx-web-browsing'],
       provider: 'openai',
     },
     isInbox: false,
@@ -67,7 +67,7 @@ vi.mock('@/business/client/useAgentShareSupported', () => ({
 }));
 
 vi.mock('@northcx/const', async (importOriginal) => ({
-  ...(await importOriginal<typeof LobeChatConst>()),
+  ...(await importOriginal<typeof NorthCXConst>()),
   isDesktop: false,
 }));
 
@@ -453,7 +453,7 @@ describe('Agent profile Header', () => {
     expect(screen.queryByRole('button', { name: 'permission.page.agentEntry' })).toBeNull();
   });
 
-  it('shows workspace resource permission controls for the LobeAI inbox agent', () => {
+  it('shows workspace resource permission controls for the NorthCXAI inbox agent', () => {
     vi.stubGlobal('__MOBILE__', true);
     mocks.agentState.isInbox = true;
 

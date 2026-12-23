@@ -318,11 +318,11 @@ describe('working directory topic helpers', () => {
     // ROOT CAUSE:
     //
     // groupTopicsByProject used only the final path segment for each title.
-    // Separate IDs therefore rendered as the same "lobehub" in GroupedAccordion.
+    // Separate IDs therefore rendered as the same "northcx" in GroupedAccordion.
     // Expanding colliding names to a unique path suffix fixes the visible labels
     // while preserving the source-path IDs and topic sorting.
-    const gitPath = '/Users/me/Git/lobehub/lobehub';
-    const workPath = '/Users/me/work/lobehub/lobehub';
+    const gitPath = '/Users/me/Git/northcx/northcx';
+    const workPath = '/Users/me/work/northcx/northcx';
     const topics = [
       createTopic('git-old', { workingDirectory: gitPath }, 1),
       createTopic('work', { workingDirectory: workPath }, 3),
@@ -335,8 +335,8 @@ describe('working directory topic helpers', () => {
 
     /** @example The user's two checkouts keep their IDs, sorted children, and private ancestors hidden. */
     expect(result).toEqual([
-      { children: [topics[2], topics[0]], id: `project:${gitPath}`, title: 'Git/lobehub/lobehub' },
-      { children: [topics[1]], id: `project:${workPath}`, title: 'work/lobehub/lobehub' },
+      { children: [topics[2], topics[0]], id: `project:${gitPath}`, title: 'Git/northcx/northcx' },
+      { children: [topics[1]], id: `project:${workPath}`, title: 'work/northcx/northcx' },
       { children: [topics[3]], id: 'project:/Users/me/private/other', title: 'other' },
       { children: [topics[4]], id: 'no-project', title: undefined },
     ]);
@@ -370,11 +370,11 @@ describe('working directory topic helpers', () => {
 
   /** @example A lone checkout keeps its basename even after a collision disappears. */
   it('keeps a unique project name compact', () => {
-    const topics = [createTopic('single', { workingDirectory: '/Users/me/Git/lobehub/lobehub' })];
+    const topics = [createTopic('single', { workingDirectory: '/Users/me/Git/northcx/northcx' })];
 
     /** @example No parent path is exposed without another same-name project. */
     expect(groupTopicsByProject(topics, 'createdAt')).toEqual([
-      { children: topics, id: 'project:/Users/me/Git/lobehub/lobehub', title: 'lobehub' },
+      { children: topics, id: 'project:/Users/me/Git/northcx/northcx', title: 'northcx' },
     ]);
   });
 
@@ -718,7 +718,7 @@ describe('groupTopicsByProject project merging', () => {
         id: 'recent',
         projectId: 'project-1',
         projectWorkingDirectoryId: 'directory-a',
-        metadata: { workingDirectory: '/work/lobehub' },
+        metadata: { workingDirectory: '/work/northcx' },
       },
       {
         ...base,
@@ -727,7 +727,7 @@ describe('groupTopicsByProject project merging', () => {
         id: 'older',
         projectId: 'project-1',
         projectWorkingDirectoryId: 'directory-b',
-        metadata: { workingDirectory: '/home/lobehub' },
+        metadata: { workingDirectory: '/home/northcx' },
       },
     ];
 
@@ -737,7 +737,7 @@ describe('groupTopicsByProject project merging', () => {
         id: 'project-id:project-1',
         // Same-basename directories collide, so the label expands to the
         // distinguishing parent of the most recently active directory.
-        title: 'work/lobehub',
+        title: 'work/northcx',
       },
     ]);
   });
@@ -752,7 +752,7 @@ describe('groupTopicsByProject project merging', () => {
         id: 'with-directory',
         projectId: 'project-1',
         projectWorkingDirectoryId: 'directory-a',
-        metadata: { workingDirectory: '/work/lobehub' },
+        metadata: { workingDirectory: '/work/northcx' },
       },
       { ...base, createdAt: 1, updatedAt: 1, id: 'conversation-only', projectId: 'project-1' },
     ];
@@ -761,7 +761,7 @@ describe('groupTopicsByProject project merging', () => {
       {
         children: [topics[0], topics[1]],
         id: 'project-id:project-1',
-        title: 'lobehub',
+        title: 'northcx',
       },
     ]);
   });
@@ -807,7 +807,7 @@ describe('groupTopicsByProject project merging', () => {
         updatedAt: 2,
         id: 'mobile',
         projectId: 'project-2',
-        metadata: { workingDirectory: '/home/lobehub_mobile' },
+        metadata: { workingDirectory: '/home/northcx_mobile' },
       },
       {
         ...base,
@@ -815,7 +815,7 @@ describe('groupTopicsByProject project merging', () => {
         updatedAt: 3,
         id: 'main',
         projectId: 'project-1',
-        metadata: { workingDirectory: '/home/lobehub' },
+        metadata: { workingDirectory: '/home/northcx' },
       },
     ];
 
@@ -841,7 +841,7 @@ describe('groupTopicsByProject project merging', () => {
         updatedAt: 1,
         id: 'bound-stale',
         projectId: 'project-1',
-        metadata: { workingDirectory: '/home/lobehub' },
+        metadata: { workingDirectory: '/home/northcx' },
       },
       {
         ...base,
@@ -893,14 +893,14 @@ describe('groupTopicsByAgent', () => {
 
   it('groups topics by agent with titles from agent metadata', () => {
     const topics = [
-      createRow('a1', 2, { agentId: 'agent-x', agentTitle: 'LobeHub' }),
-      createRow('a2', 1, { agentId: 'agent-x', agentTitle: 'LobeHub' }),
-      createRow('b1', 3, { agentId: 'agent-y', agentName: 'lobehub_mobile' }),
+      createRow('a1', 2, { agentId: 'agent-x', agentTitle: 'NorthCX' }),
+      createRow('a2', 1, { agentId: 'agent-x', agentTitle: 'NorthCX' }),
+      createRow('b1', 3, { agentId: 'agent-y', agentName: 'northcx_mobile' }),
     ];
 
     expect(groupTopicsByAgent(topics, 'updatedAt')).toEqual([
-      { children: [topics[2]], id: 'agent:agent-y', title: 'lobehub_mobile' },
-      { children: [topics[0], topics[1]], id: 'agent:agent-x', title: 'LobeHub' },
+      { children: [topics[2]], id: 'agent:agent-y', title: 'northcx_mobile' },
+      { children: [topics[0], topics[1]], id: 'agent:agent-x', title: 'NorthCX' },
     ]);
   });
 
@@ -922,10 +922,10 @@ describe('groupTopicsByAgent', () => {
 
   it('falls back to agentTitle when agentName is blank', () => {
     const topics = [
-      createRow('a1', 1, { agentId: 'agent-x', agentName: ' ', agentTitle: 'LobeHub' }),
+      createRow('a1', 1, { agentId: 'agent-x', agentName: ' ', agentTitle: 'NorthCX' }),
     ];
 
-    expect(groupTopicsByAgent(topics, 'updatedAt')[0].title).toBe('LobeHub');
+    expect(groupTopicsByAgent(topics, 'updatedAt')[0].title).toBe('NorthCX');
   });
 
   it('buckets rows without agent attribution as a title-less no-agent group', () => {

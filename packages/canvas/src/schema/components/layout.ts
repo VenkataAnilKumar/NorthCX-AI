@@ -21,8 +21,8 @@ export const CANVAS_LAYOUT_COMPONENTS: readonly CanvasComponentSpec[] = [
     category: 'layout',
     children: 'content',
     description: 'Flex container. Vertical by default.',
-    example: '<lobe-flex horizontal gap="12" align="center">…</lobe-flex>',
-    tag: 'lobe-flex',
+    example: '<northcx-flex horizontal gap="12" align="center">…</northcx-flex>',
+    tag: 'northcx-flex',
   },
   {
     attributes: {
@@ -41,8 +41,8 @@ export const CANVAS_LAYOUT_COMPONENTS: readonly CanvasComponentSpec[] = [
     category: 'layout',
     children: 'content',
     description: 'Responsive grid. Use for stat rows and card grids.',
-    example: '<lobe-grid columns="3" gap="12">…</lobe-grid>',
-    tag: 'lobe-grid',
+    example: '<northcx-grid columns="3" gap="12">…</northcx-grid>',
+    tag: 'northcx-grid',
   },
   {
     attributes: {
@@ -57,8 +57,8 @@ export const CANVAS_LAYOUT_COMPONENTS: readonly CanvasComponentSpec[] = [
     category: 'layout',
     children: 'content',
     description: 'Card surface that groups related content.',
-    example: '<lobe-card title="By model">…</lobe-card>',
-    tag: 'lobe-card',
+    example: '<northcx-card title="By model">…</northcx-card>',
+    tag: 'northcx-card',
   },
   {
     attributes: {
@@ -67,8 +67,8 @@ export const CANVAS_LAYOUT_COMPONENTS: readonly CanvasComponentSpec[] = [
     category: 'layout',
     children: 'none',
     description: 'Horizontal divider between sections.',
-    example: '<lobe-divider></lobe-divider>',
-    tag: 'lobe-divider',
+    example: '<northcx-divider></northcx-divider>',
+    tag: 'northcx-divider',
   },
   {
     attributes: {
@@ -76,10 +76,10 @@ export const CANVAS_LAYOUT_COMPONENTS: readonly CanvasComponentSpec[] = [
     },
     category: 'layout',
     children: 'options',
-    description: 'Tabs. Each <lobe-tab> child is one panel.',
+    description: 'Tabs. Each <northcx-tab> child is one panel.',
     example:
-      '<lobe-tabs value="model"><lobe-tab value="model" label="By model">…</lobe-tab><lobe-tab value="team" label="By team">…</lobe-tab></lobe-tabs>',
-    tag: 'lobe-tabs',
+      '<northcx-tabs value="model"><northcx-tab value="model" label="By model">…</northcx-tab><northcx-tab value="team" label="By team">…</northcx-tab></northcx-tabs>',
+    tag: 'northcx-tabs',
   },
   {
     attributes: {
@@ -88,19 +88,19 @@ export const CANVAS_LAYOUT_COMPONENTS: readonly CanvasComponentSpec[] = [
     },
     category: 'layout',
     children: 'content',
-    description: 'One tab panel inside <lobe-tabs>.',
-    example: '<lobe-tab value="model" label="By model">…</lobe-tab>',
-    parents: ['lobe-tabs'],
-    tag: 'lobe-tab',
+    description: 'One tab panel inside <northcx-tabs>.',
+    example: '<northcx-tab value="model" label="By model">…</northcx-tab>',
+    parents: ['northcx-tabs'],
+    tag: 'northcx-tab',
   },
   {
     attributes: {},
     category: 'layout',
     children: 'options',
-    description: 'Collapsible sections. Each <lobe-accordion-item> child is one section.',
+    description: 'Collapsible sections. Each <northcx-accordion-item> child is one section.',
     example:
-      '<lobe-accordion><lobe-accordion-item title="Method">…</lobe-accordion-item></lobe-accordion>',
-    tag: 'lobe-accordion',
+      '<northcx-accordion><northcx-accordion-item title="Method">…</northcx-accordion-item></northcx-accordion>',
+    tag: 'northcx-accordion',
   },
   {
     attributes: {
@@ -109,10 +109,10 @@ export const CANVAS_LAYOUT_COMPONENTS: readonly CanvasComponentSpec[] = [
     },
     category: 'layout',
     children: 'content',
-    description: 'One collapsible section inside <lobe-accordion>.',
-    example: '<lobe-accordion-item title="Method" open>…</lobe-accordion-item>',
-    parents: ['lobe-accordion'],
-    tag: 'lobe-accordion-item',
+    description: 'One collapsible section inside <northcx-accordion>.',
+    example: '<northcx-accordion-item title="Method" open>…</northcx-accordion-item>',
+    parents: ['northcx-accordion'],
+    tag: 'northcx-accordion-item',
   },
   {
     attributes: {
@@ -129,7 +129,7 @@ export const CANVAS_LAYOUT_COMPONENTS: readonly CanvasComponentSpec[] = [
     description:
       'A titled section of the page with its content. Use it for the main parts of a long page, not around every block.',
     example:
-      '<lobe-section eyebrow="October" title="Cost by team" description="All teams, USD">…</lobe-section>',
-    tag: 'lobe-section',
+      '<northcx-section eyebrow="October" title="Cost by team" description="All teams, USD">…</northcx-section>',
+    tag: 'northcx-section',
   },
 ];

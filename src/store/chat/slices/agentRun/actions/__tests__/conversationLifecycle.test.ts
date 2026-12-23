@@ -1,4 +1,4 @@
-import type * as LobechatConstModule from '@northcx/const';
+import type * as NorthCXConstModule from '@northcx/const';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { TRPCClientError } from '@trpc/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -42,7 +42,7 @@ const mockLocalFileService = vi.hoisted(() => ({
 }));
 
 vi.mock('@northcx/const', async (importOriginal) => {
-  const actual = await importOriginal<typeof LobechatConstModule>();
+  const actual = await importOriginal<typeof NorthCXConstModule>();
   return {
     ...actual,
     get isDesktop() {
@@ -111,7 +111,7 @@ afterEach(() => {
   // so a cwd test that seeds a device (or a desktop path) would otherwise leak
   // a working directory into every later send in this file.
   useDeviceStore.setState({ deviceListMap: {} });
-  delete window.__LOBE_GLOBAL_AGENT_CONTEXT__;
+  delete window.__NORTHCX_GLOBAL_AGENT_CONTEXT__;
   vi.restoreAllMocks();
 });
 
@@ -2252,7 +2252,7 @@ describe('ConversationLifecycle actions', () => {
         const { result } = renderHook(() => useChatStore());
         const agentId = TEST_IDS.SESSION_ID;
         const topicKey = topicMapKey({ agentId });
-        const selectedRepo = 'https://github.com/lobehub/lobehub';
+        const selectedRepo = 'https://github.com/northcx/northcx';
         let resolveGateway!: () => void;
         const gatewayPromise = new Promise<any>((resolve) => {
           resolveGateway = () =>
@@ -2331,8 +2331,8 @@ describe('ConversationLifecycle actions', () => {
       it('should bind a new gateway topic to a native agent device working directory', async () => {
         mockConstEnv.isDesktop = true;
         const deviceId = 'device-1';
-        const sourcePath = '/repo/lobehub';
-        const worktreePath = '/repo/lobehub/.worktrees/feat';
+        const sourcePath = '/repo/northcx';
+        const worktreePath = '/repo/northcx/.worktrees/feat';
         setupMockSelectors({
           agentConfig: {
             agencyConfig: {
@@ -2478,7 +2478,7 @@ describe('ConversationLifecycle actions', () => {
             agencyConfig: {
               boundDeviceId: deviceId,
               executionTarget: 'local',
-              workingDirByDevice: { [deviceId]: { path: '/repo/lobehub' } },
+              workingDirByDevice: { [deviceId]: { path: '/repo/northcx' } },
             },
           },
         });
@@ -2504,8 +2504,8 @@ describe('ConversationLifecycle actions', () => {
             newTopic: expect.objectContaining({
               metadata: {
                 boundDeviceId: deviceId,
-                workingDirectory: '/repo/lobehub',
-                workingDirectoryConfig: { path: '/repo/lobehub' },
+                workingDirectory: '/repo/northcx',
+                workingDirectoryConfig: { path: '/repo/northcx' },
               },
             }),
           }),
@@ -2557,7 +2557,7 @@ describe('ConversationLifecycle actions', () => {
             agencyConfig: {
               boundDeviceId: deviceId,
               executionTarget: 'local',
-              workingDirByDevice: { [deviceId]: { path: '/repo/lobehub' } },
+              workingDirByDevice: { [deviceId]: { path: '/repo/northcx' } },
             },
             chatConfig: { ...createMockAgentConfig().chatConfig, enableAgentMode: false },
           },
@@ -2591,7 +2591,7 @@ describe('ConversationLifecycle actions', () => {
         expect(executeGatewayAgentSpy).toHaveBeenCalledWith(
           expect.objectContaining({
             optimisticTopic: expect.objectContaining({
-              metadata: expect.objectContaining({ workingDirectory: '/repo/lobehub' }),
+              metadata: expect.objectContaining({ workingDirectory: '/repo/northcx' }),
             }),
           }),
         );
@@ -2641,7 +2641,7 @@ describe('ConversationLifecycle actions', () => {
         beforeEach(() => {
           // The desktop/home fallback is always available for a hetero CLI, so
           // every case below has something to lose to.
-          window.__LOBE_GLOBAL_AGENT_CONTEXT__ = { desktopPath: DESKTOP_PATH };
+          window.__NORTHCX_GLOBAL_AGENT_CONTEXT__ = { desktopPath: DESKTOP_PATH };
         });
 
         it('snapshots the heterogeneous effort and speed into the first-send topic', async () => {
@@ -3063,13 +3063,13 @@ describe('ConversationLifecycle actions', () => {
                       {
                         actionCategory: 'tool',
                         actionLabel: 'Notebook',
-                        actionType: 'lobe-notebook',
+                        actionType: 'northcx-notebook',
                         type: 'action-tag',
                       },
                       {
                         actionCategory: 'tool',
                         actionLabel: 'Artifacts',
-                        actionType: 'lobe-artifacts',
+                        actionType: 'northcx-artifacts',
                         type: 'action-tag',
                       },
                     ],
@@ -3087,9 +3087,9 @@ describe('ConversationLifecycle actions', () => {
 
         expect(requestPayload?.newUserMessage.content).toContain(TEST_CONTENT.USER_MESSAGE);
         expect(requestPayload?.newUserMessage.content).toContain('<selected_tool_context>');
-        expect(requestPayload?.newUserMessage.content).toContain('identifier="lobe-notebook"');
+        expect(requestPayload?.newUserMessage.content).toContain('identifier="northcx-notebook"');
         expect(requestPayload?.newUserMessage.content).toContain('name="Notebook"');
-        expect(requestPayload?.newUserMessage.content).toContain('identifier="lobe-artifacts"');
+        expect(requestPayload?.newUserMessage.content).toContain('identifier="northcx-artifacts"');
         expect(requestPayload?.newUserMessage.content).toContain('name="Artifacts"');
         expect(result.current.executeClientAgent).toHaveBeenCalled();
       });
@@ -3243,7 +3243,7 @@ describe('ConversationLifecycle actions', () => {
                   {
                     actionCategory: 'tool',
                     actionLabel: 'Notebook',
-                    actionType: 'lobe-notebook',
+                    actionType: 'northcx-notebook',
                     type: 'action-tag',
                   },
                   { text: ' queued message', type: 'text' },
@@ -4823,7 +4823,7 @@ describe('ConversationLifecycle actions', () => {
             apiName: 'readFile',
             arguments: { path: '/Users/me/project/foo.ts' },
             content: expect.stringContaining('export const x = 1;'),
-            identifier: 'lobe-local-system',
+            identifier: 'northcx-local-system',
             success: true,
           },
         ]);
@@ -4833,7 +4833,7 @@ describe('ConversationLifecycle actions', () => {
         mockConstEnv.isDesktop = true;
         setupMockSelectors({
           agentConfig: {
-            plugins: ['lobe-local-system'],
+            plugins: ['northcx-local-system'],
           },
         });
         mockLocalFileService.readLocalFile.mockResolvedValue({
@@ -4895,7 +4895,7 @@ describe('ConversationLifecycle actions', () => {
             apiName: 'readFile',
             arguments: { path: '/Users/me/project/foo.ts' },
             content: expect.stringContaining('export const x = 1;'),
-            identifier: 'lobe-local-system',
+            identifier: 'northcx-local-system',
             success: true,
           },
         ]);
@@ -5620,7 +5620,7 @@ describe('ConversationLifecycle actions', () => {
                   apiName: 'askUserQuestion',
                   arguments: '{}',
                   id: 'tool-call-1',
-                  identifier: 'lobe-user-interaction',
+                  identifier: 'northcx-user-interaction',
                   intervention: { status: 'pending' },
                   result_msg_id: 'tool-result-1',
                 },

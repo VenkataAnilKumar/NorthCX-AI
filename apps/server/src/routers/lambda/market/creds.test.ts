@@ -357,7 +357,7 @@ describe('credsRouter inject routes to the topic sandbox', () => {
     const { credsRouter } = await import('./creds');
     const caller = credsRouter.createCaller({ userId: 'user-1' } as any);
     await expect(
-      caller.inject({ keys: ['FOO', 'lobehub-device-unlock-mac-1'], topicId: 'topic-1' }),
+      caller.inject({ keys: ['FOO', 'northcx-device-unlock-mac-1'], topicId: 'topic-1' }),
     ).rejects.toMatchObject({ code: 'FORBIDDEN' });
     expect(mockResolveSandboxSessionConfig).not.toHaveBeenCalled();
     expect(mockCredsInject).not.toHaveBeenCalled();

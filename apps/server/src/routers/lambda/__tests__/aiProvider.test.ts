@@ -46,9 +46,9 @@ vi.mock('@northcx/business-const', async () => {
 
   return {
     ...actual,
-    BRANDING_PROVIDER: 'lobehub',
+    BRANDING_PROVIDER: 'northcx',
     ENABLE_BUSINESS_FEATURES: true,
-    isOfficialProvider: (id: string) => id === 'lobehub',
+    isOfficialProvider: (id: string) => id === 'northcx',
   };
 });
 
@@ -378,7 +378,7 @@ describe('aiProviderRouter', () => {
 
     it('should append user-scoped hidden builtin models without changing runtime state loading', async () => {
       const mockGetState = vi.fn().mockResolvedValue(mockRuntimeState);
-      const hiddenBuiltinModels = [{ id: 'hidden-model', providerId: 'lobehub' }];
+      const hiddenBuiltinModels = [{ id: 'hidden-model', providerId: 'northcx' }];
       vi.mocked(AiInfraRepos).prototype.getAiProviderRuntimeState = mockGetState;
       mockGetHiddenBuiltinModelsForUser.mockResolvedValue(hiddenBuiltinModels);
 
@@ -430,20 +430,20 @@ describe('aiProviderRouter', () => {
     });
 
     it('should remove hidden models and providers from the runtime state', async () => {
-      const lobehubProvider = { id: 'lobehub', source: 'builtin' as const };
+      const northcxProvider = { id: 'northcx', source: 'builtin' as const };
       const openaiProvider = { id: 'openai', source: 'builtin' as const };
       const hiddenImageModel = {
         abilities: {},
         enabled: true,
         id: 'hidden-image',
-        providerId: 'lobehub',
+        providerId: 'northcx',
         type: 'image' as const,
       };
       const visibleChatModel = {
         abilities: {},
         enabled: true,
         id: 'visible-chat',
-        providerId: 'lobehub',
+        providerId: 'northcx',
         type: 'chat' as const,
       };
       const visibleImageModel = {
@@ -455,9 +455,9 @@ describe('aiProviderRouter', () => {
       };
       const runtimeState: AiProviderRuntimeState = {
         enabledAiModels: [hiddenImageModel, visibleChatModel, visibleImageModel],
-        enabledAiProviders: [lobehubProvider, openaiProvider],
-        enabledChatAiProviders: [lobehubProvider],
-        enabledImageAiProviders: [lobehubProvider, openaiProvider],
+        enabledAiProviders: [northcxProvider, openaiProvider],
+        enabledChatAiProviders: [northcxProvider],
+        enabledImageAiProviders: [northcxProvider, openaiProvider],
         enabledVideoAiProviders: [],
         runtimeConfig: {},
       };
@@ -465,14 +465,14 @@ describe('aiProviderRouter', () => {
         .fn()
         .mockResolvedValue(runtimeState);
       mockGetHiddenBuiltinModelsForUser.mockResolvedValue([
-        { id: 'hidden-image', providerId: 'lobehub' },
+        { id: 'hidden-image', providerId: 'northcx' },
       ]);
 
       const caller = aiProviderRouter.createCaller(createMockContext());
       const result = await caller.getAiProviderRuntimeState({});
 
       expect(result.enabledAiModels).toEqual([visibleChatModel, visibleImageModel]);
-      expect(result.enabledChatAiProviders).toEqual([lobehubProvider]);
+      expect(result.enabledChatAiProviders).toEqual([northcxProvider]);
       expect(result.enabledImageAiProviders).toEqual([openaiProvider]);
     });
   });
@@ -592,7 +592,7 @@ describe('aiProviderRouter', () => {
       await expect(
         caller.toggleProviderEnabled({
           enabled: false,
-          id: 'lobehub',
+          id: 'northcx',
         }),
       ).rejects.toMatchObject({
         code: 'BAD_REQUEST',

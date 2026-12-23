@@ -20,7 +20,7 @@ const styles = stylex.create({
   },
   head: {
     alignItems: 'flex-start',
-    columnGap: densityTokens['--lobe-density-content-gap'],
+    columnGap: densityTokens['--northcx-density-content-gap'],
     display: 'flex',
     justifyContent: 'space-between',
   },
@@ -28,7 +28,7 @@ const styles = stylex.create({
     display: 'flex',
     flexDirection: 'column',
     paddingBlock: 14,
-    rowGap: densityTokens['--lobe-density-content-gap'],
+    rowGap: densityTokens['--northcx-density-content-gap'],
   },
   // Lines up with the step's text, past its number.
   fields: {

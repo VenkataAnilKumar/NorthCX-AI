@@ -11,7 +11,7 @@ import {
   projects,
   tasks,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import {
   collectBoundDeviceIds,
   sanitizeAgencyConfigsForWorkspace,
@@ -63,7 +63,7 @@ export interface MemberTransferManifest {
  * Read-only; authorization is the caller's responsibility.
  */
 export const buildMemberTransferManifest = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   params: {
     recipientId: string;
     resourceId: string;

@@ -8,14 +8,14 @@ import {
   signalDecisions,
   topics,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { notTrashed } from '../../utils/softDelete';
 
 /** `topics.trigger` of a topic an external bot platform (Discord, Slack, …) started. */
 export const BOT_TOPIC_TRIGGER = 'bot';
 
-/** Identifier and api name of the `lobe-agent` vent tool call; the call row is the vent record. */
-const VENT_IDENTIFIER = 'lobe-agent';
+/** Identifier and api name of the `northcx-agent` vent tool call; the call row is the vent record. */
+const VENT_IDENTIFIER = 'northcx-agent';
 const VENT_API_NAME = 'vent';
 
 /** `signal_decision_labels.source` of the owner's own mark on a wake decision. */
@@ -88,10 +88,10 @@ export interface BotRetroWakeMarkRow {
  * agents are not reviewed. Everything is bounded by the caller's `limit`.
  */
 export class AgentBotRetroModel {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
 
-  constructor(db: LobeChatDatabase, userId: string) {
+  constructor(db: NorthCXDatabase, userId: string) {
     this.db = db;
     this.userId = userId;
   }

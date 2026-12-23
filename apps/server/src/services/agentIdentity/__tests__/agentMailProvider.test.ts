@@ -24,7 +24,7 @@ const mailDetail = (overrides: Partial<EmailMessageDetail> = {}): EmailMessageDe
   cc: [],
   codes: [],
   direction: 'inbound',
-  envelope: { from: 'human@example.com', to: 'agent-7@lobe.id' },
+  envelope: { from: 'human@example.com', to: 'agent-7@mail.example.com' },
   error: null,
   from: { address: 'human@example.com', name: 'Human' },
   html: null,
@@ -42,7 +42,7 @@ const mailDetail = (overrides: Partial<EmailMessageDetail> = {}): EmailMessageDe
   status: 'received',
   subject: 'Hello',
   text: 'the answer',
-  to: [{ address: 'agent-7@lobe.id' }],
+  to: [{ address: 'agent-7@mail.example.com' }],
   ...overrides,
 });
 
@@ -63,10 +63,15 @@ const createMailFetch = (
     });
 
     if (method === 'POST' && pathname === '/v1/inboxes') {
-      return json({ address: 'agent-7@lobe.id', clientId: 'cli_1', id: 'inb_1', metadata: {} });
+      return json({
+        address: 'agent-7@mail.example.com',
+        clientId: 'cli_1',
+        id: 'inb_1',
+        metadata: {},
+      });
     }
     if (method === 'POST' && pathname === '/v1/webhooks') {
-      return json({ id: 'wh_1', secret: SECRET, url: 'https://app.lobehub.com/hook' });
+      return json({ id: 'wh_1', secret: SECRET, url: 'https://app.example.com/hook' });
     }
     if (method === 'DELETE' && pathname === '/v1/inboxes/inb_1') {
       return new Response(null, { status: 204 });
@@ -91,7 +96,7 @@ const createMailFetch = (
   return { calls, fetchImpl };
 };
 
-const inboundBody = (address = 'agent-7@lobe.id', messageId = 'msg_in_1') =>
+const inboundBody = (address = 'agent-7@mail.example.com', messageId = 'msg_in_1') =>
   JSON.stringify({
     createdAt: '2026-10-02T00:00:00.000Z',
     data: {
@@ -105,7 +110,7 @@ const inboundBody = (address = 'agent-7@lobe.id', messageId = 'msg_in_1') =>
 const ref = (overrides: Partial<AgentAccountRef> = {}): AgentAccountRef => ({
   credential: { webhookSecret: SECRET },
   id: 'acc_1',
-  identifier: 'agent-7@lobe.id',
+  identifier: 'agent-7@mail.example.com',
   kind: 'mail',
   metadata: { inboxId: 'inb_1' },
   provider: 'agent-mail',
@@ -119,7 +124,7 @@ const webhookProviderOptions = (
   apiBaseUrl: 'https://mail.example.com',
   apiKey: 'am_test',
   fetchImpl,
-  webhookUrl: 'https://app.lobehub.com/hook',
+  webhookUrl: 'https://app.example.com/hook',
 });
 
 const replyInput = (): Parameters<ReturnType<typeof createAgentMailProvider>['send']>[1] => ({
@@ -150,7 +155,12 @@ describe('agent-mail provider — provisioning', () => {
       const method = init?.method ?? 'GET';
       calls.push({ method, path: pathname });
       if (method === 'POST' && pathname === '/v1/inboxes')
-        return json({ address: 'agent-7@lobe.id', clientId: 'cli_1', id: 'inb_1', metadata: {} });
+        return json({
+          address: 'agent-7@mail.example.com',
+          clientId: 'cli_1',
+          id: 'inb_1',
+          metadata: {},
+        });
       if (method === 'POST' && pathname === '/v1/webhooks')
         return json({ error: { message: 'upstream unavailable' } }, 503);
       if (method === 'DELETE' && pathname === '/v1/inboxes/inb_1')
@@ -175,7 +185,12 @@ describe('agent-mail provider — provisioning', () => {
       const method = init?.method ?? 'GET';
       calls.push({ method, path: pathname });
       if (method === 'POST' && pathname === '/v1/inboxes')
-        return json({ address: 'agent-7@lobe.id', clientId: 'cli_1', id: 'inb_1', metadata: {} });
+        return json({
+          address: 'agent-7@mail.example.com',
+          clientId: 'cli_1',
+          id: 'inb_1',
+          metadata: {},
+        });
       if (method === 'POST' && pathname === '/v1/webhooks')
         return json({ error: { message: 'upstream unavailable' } }, 503);
       throw new Error(`unexpected ${method} ${pathname}`);
@@ -210,7 +225,7 @@ describe('agent-mail provider — provisioning', () => {
 
     const result = await provider.provision({ agentId: 'agent_7', userId: 'user_1' });
 
-    expect(result.identifier).toBe('agent-7@lobe.id');
+    expect(result.identifier).toBe('agent-7@mail.example.com');
     expect(result.metadata).toEqual({ clientId: 'cli_1', inboxId: 'inb_1' });
     expect(calls.some((c) => c.method === 'POST' && c.path === '/v1/inboxes')).toBe(true);
   });
@@ -238,7 +253,10 @@ describe('agent-mail provider — provisioning', () => {
     // A released address, or one another agent holds, is a state refusal — never a failed
     // provision, which is what a generic 500 would say.
     const fetchImpl: typeof fetch = async () =>
-      json({ error: { code: 'address_reserved', message: 'sales@lobe.id was released' } }, 409);
+      json(
+        { error: { code: 'address_reserved', message: 'sales@mail.example.com was released' } },
+        409,
+      );
     const provider = createAgentMailProvider({
       apiBaseUrl: 'https://mail.example.com',
       ...isolated(),
@@ -251,7 +269,7 @@ describe('agent-mail provider — provisioning', () => {
       .catch((e) => e);
 
     expect(error).toBeInstanceOf(AgentAccountError);
-    expect(error.message).toBe('sales@lobe.id was released');
+    expect(error.message).toBe('sales@mail.example.com was released');
   });
 
   it('registers the webhook and returns its one-time secret as the credential', async () => {
@@ -260,7 +278,7 @@ describe('agent-mail provider — provisioning', () => {
       apiBaseUrl: 'https://mail.example.com',
       apiKey: 'am_test',
       fetchImpl,
-      webhookUrl: 'https://app.lobehub.com/hook',
+      webhookUrl: 'https://app.example.com/hook',
     });
 
     const result = await provider.provision({ agentId: 'agent_7', userId: 'user_1' });
@@ -313,12 +331,12 @@ describe('agent-mail provider — provisioning', () => {
     // with a secret nothing stores.
     const result = await provider.provision({
       agentId: 'agent_7',
-      isIdentifierHeld: async (identifier) => identifier === 'agent-7@lobe.id',
+      isIdentifierHeld: async (identifier) => identifier === 'agent-7@mail.example.com',
       userId: 'user_1',
     });
 
     expect(result).toEqual({
-      identifier: 'agent-7@lobe.id',
+      identifier: 'agent-7@mail.example.com',
       metadata: { clientId: 'cli_1', inboxId: 'inb_1' },
     });
     expect(calls.some((c) => c.path === '/v1/webhooks')).toBe(false);
@@ -375,7 +393,7 @@ describe('agent-mail provider — inbound', () => {
     });
 
     expect(provider.resolveInboundIdentifier({ body: inboundBody(), headers: {} })).toBe(
-      'agent-7@lobe.id',
+      'agent-7@mail.example.com',
     );
     expect(provider.resolveInboundIdentifier({ body: 'not json', headers: {} })).toBeUndefined();
   });
@@ -439,7 +457,10 @@ describe('agent-mail provider — inbound', () => {
   });
 
   it('remembers an accepted event across provider instances, as each webhook request builds one', async () => {
-    const body = inboundBody('agent-7@lobe.id', 'msg_in_1').replace('evt_1', 'evt_cross_instance');
+    const body = inboundBody('agent-7@mail.example.com', 'msg_in_1').replace(
+      'evt_1',
+      'evt_cross_instance',
+    );
     const headers = {
       'x-agentmail-signature': computeAgentMailSignature(
         SECRET,
@@ -543,7 +564,7 @@ describe('agent-mail provider — inbound', () => {
       providerMessageId: 'msg_in_1',
       subject: 'Hello',
       threadKey: '<root@example.com>',
-      to: 'agent-7@lobe.id',
+      to: 'agent-7@mail.example.com',
     });
     expect(message!.text).toContain('the answer');
   });
@@ -642,7 +663,7 @@ describe('agent-mail provider — inbound', () => {
       messageId: '<m1@example.com>',
       references: ['<root@example.com>', '<prev@example.com>'],
       replyTo: [{ address: 'reply@example.com', name: 'Desk' }],
-      to: [{ address: 'agent-7@lobe.id' }],
+      to: [{ address: 'agent-7@mail.example.com' }],
     });
   });
 
@@ -767,17 +788,17 @@ describe('agent-mail provider — outbound', () => {
 
     await provider.send(ref(), {
       subject: 'Brief',
-      text: '**Done.** See [the docs](https://lobehub.com/docs)\n\n1. one\n2. two',
+      text: '**Done.** See [the docs](https://example.com/docs)\n\n1. one\n2. two',
       to: 'human@example.com',
     });
 
     const send = calls.find((c) => c.method === 'POST' && c.path === '/v1/inboxes/inb_1/messages');
     const body = send?.body as undefined | { html?: string; text?: string };
     expect(body?.html).toContain('<strong>Done.</strong>');
-    expect(body?.html).toContain('<a href="https://lobehub.com/docs"');
+    expect(body?.html).toContain('<a href="https://example.com/docs"');
     expect(body?.html).toContain('<ol><li>one</li><li>two</li></ol>');
     expect(body?.html).not.toContain('**');
-    expect(body?.text).toBe('Done. See the docs (https://lobehub.com/docs)\n\n- one\n- two');
+    expect(body?.text).toBe('Done. See the docs (https://example.com/docs)\n\n- one\n- two');
     expect(body?.text).not.toContain('**');
   });
 });

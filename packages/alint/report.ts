@@ -111,7 +111,7 @@ export const toFindings = (output: AlintOutput, rootDir: string): Finding[] =>
         file: path.relative(rootDir, diagnostic.filePath),
         line: diagnostic.loc?.start?.line ?? 1,
         message: message.trim(),
-        rule: diagnostic.ruleId.replace(/^lobehub\//, ''),
+        rule: diagnostic.ruleId.replace(/^northcx\//, ''),
         severity: diagnostic.severity === 'error' ? ('error' as const) : ('warning' as const),
         suggestion: suggestion || undefined,
       };
@@ -343,12 +343,7 @@ const findFindingComments = async (repo: string, pr: number) => {
  * A line that is not part of the PR diff cannot carry a comment; the summary
  * table and the check annotation still carry that finding.
  */
-const syncFindingComments = async (
-  repo: string,
-  pr: number,
-  sha: string,
-  findings: Finding[],
-) => {
+const syncFindingComments = async (repo: string, pr: number, sha: string, findings: Finding[]) => {
   const existing = await findFindingComments(repo, pr);
   const wanted = toFindingComments(findings);
   const target = new Set(wanted.map((comment) => comment.key));

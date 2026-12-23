@@ -21,7 +21,7 @@ export const ImageGenerationManifest: BuiltinToolManifest = {
           },
           provider: {
             description:
-              'Optional provider id to inspect, for example "lobehub", "openai", or "fal".',
+              'Optional provider id to inspect, for example "northcx", "openai", or "fal".',
             type: 'string',
           },
         },

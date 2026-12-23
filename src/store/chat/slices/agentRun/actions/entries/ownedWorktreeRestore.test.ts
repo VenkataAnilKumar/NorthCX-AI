@@ -38,7 +38,7 @@ vi.mock('@/store/chat', () => ({
   getChatStoreState: () => ({ internal_dispatchTopic: mocks.dispatch }),
 }));
 
-const WT = '/Users/me/.lobehub/worktrees/repo-1a2b3c4d/quiet-hill';
+const WT = '/Users/me/.northcx/worktrees/repo-1a2b3c4d/quiet-hill';
 
 const topic = (metadata: ChatTopicMetadata): ChatTopic =>
   ({ createdAt: 0, favorite: false, id: 'tpc_1', metadata, title: 't', updatedAt: 0 }) as ChatTopic;
@@ -49,7 +49,7 @@ const restoredTopic = () =>
     boundDeviceId: 'dev-1',
     ownedWorktrees: [
       {
-        branch: 'lobehub/quiet-hill',
+        branch: 'northcx/quiet-hill',
         cleanup: { at: 'x', state: 'removed', trigger: 'archived' },
         createdAt: 'y',
         deviceId: 'dev-1',
@@ -59,7 +59,7 @@ const restoredTopic = () =>
     ],
     workingDirectory: WT,
     workingDirectoryConfig: {
-      git: { activeWorktree: WT, branch: 'lobehub/quiet-hill' },
+      git: { activeWorktree: WT, branch: 'northcx/quiet-hill' },
       path: '/code/repo',
       repoType: 'github',
       sessionPath: WT,
@@ -84,7 +84,7 @@ describe('ensureOwnedWorktreeForRun', () => {
     await expect(ensureOwnedWorktreeForRun(subject)).resolves.toBe(subject);
     expect(mocks.restore).toHaveBeenCalledWith(
       'tpc_1',
-      expect.objectContaining({ branch: 'lobehub/quiet-hill', path: WT }),
+      expect.objectContaining({ branch: 'northcx/quiet-hill', path: WT }),
     );
     expect(subject.metadata?.workingDirectoryConfig?.sessionPath).toBe(WT);
   });

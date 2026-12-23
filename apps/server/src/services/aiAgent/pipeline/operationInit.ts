@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { AgentRunInitRequest, RequestTrigger } from '@northcx/types';
 import pMap from 'p-map';
 
@@ -38,7 +38,7 @@ export interface OperationInitDeps {
   composioService: ComposioService;
   connectorModel: ConnectorModel;
   connectorToolModel: ConnectorToolModel;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   getMarketService: () => Promise<MarketService>;
   /** Shared lazy loader — tool discovery probes media availability, prep assembles messages. */
   loadHistoryMessages: () => Promise<any[]>;

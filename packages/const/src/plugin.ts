@@ -25,8 +25,8 @@ export const parseToolNameMaxLength = (raw: string | undefined): number | undefi
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : undefined;
 };
 
-export const ARTIFACT_TAG = 'lobeArtifact';
-export const ARTIFACT_THINKING_TAG = 'lobeThinking';
+export const ARTIFACT_TAG = 'northcxArtifact';
+export const ARTIFACT_THINKING_TAG = 'northcxThinking';
 export const MENTION_TAG = 'mention';
 export const THINKING_TAG = 'think';
 export const LOCAL_FILE_TAG = 'localFile';
@@ -41,20 +41,22 @@ export const TOOL_TAG = 'tool';
 export const CREDENTIAL_TAG = 'credential';
 export const USER_FEEDBACK_TAG = 'user_feedback';
 // https://regex101.com/r/TwzTkf/2
-export const ARTIFACT_TAG_REGEX = /<lobeArtifact\b[^>]*>(?<content>[\S\s]*?)(?:<\/lobeArtifact>|$)/;
+export const ARTIFACT_TAG_REGEX =
+  /<northcxArtifact\b[^>]*>(?<content>[\S\s]*?)(?:<\/northcxArtifact>|$)/;
 
 // https://regex101.com/r/r9gqGg/1
-export const ARTIFACT_TAG_CLOSED_REGEX = /<lobeArtifact\b[^>]*>([\S\s]*?)<\/lobeArtifact>/;
+export const ARTIFACT_TAG_CLOSED_REGEX = /<northcxArtifact\b[^>]*>([\S\s]*?)<\/northcxArtifact>/;
 
 // https://regex101.com/r/AvPA2g/1
-export const ARTIFACT_THINKING_TAG_REGEX = /<lobeThinking\b[^>]*>([\S\s]*?)(?:<\/lobeThinking>|$)/;
+export const ARTIFACT_THINKING_TAG_REGEX =
+  /<northcxThinking\b[^>]*>([\S\s]*?)(?:<\/northcxThinking>|$)/;
 
 export const THINKING_TAG_REGEX = /<think\b[^>]*>([\S\s]*?)(?:<\/think>|$)/;
 
 export const MENTION_TAG_REGEX = /<mention\b[^>]*>([\S\s]*?)(?:<\/mention>|$)/;
 
-export const AGENTS_TAG = 'lobeAgents';
-export const AGENTS_TAG_REGEX = /<lobeAgents\b[^>]*(?:\/>|>([\S\s]*?)(?:<\/lobeAgents>|$))/;
+export const AGENTS_TAG = 'northcxAgents';
+export const AGENTS_TAG_REGEX = /<northcxAgents\b[^>]*(?:\/>|>([\S\s]*?)(?:<\/northcxAgents>|$))/;
 
 /**
  * `user_connectors.metadata` key a marketplace MCP install sets once it has
@@ -169,7 +171,7 @@ const isMigratedFromCustomPlugin = (connector: {
 
 /**
  * A user-defined MCP in the library: a connector the user wrote the server for.
- * Unlike the catalog's connections (Composio, LobeHub, marketplace installs, a
+ * Unlike the catalog's connections (Composio, NorthCX, marketplace installs, a
  * vendor's official server), an agent uses one only once it is turned on for
  * that agent; having no `plugins` entry means off. A legacy custom plugin
  * (`type: 'customPlugin'`) follows the same rule ({@link isOptInCustomPlugin}).

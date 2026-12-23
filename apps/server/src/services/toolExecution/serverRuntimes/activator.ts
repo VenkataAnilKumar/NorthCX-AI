@@ -1,4 +1,4 @@
-import { LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
+import { NorthCXActivatorIdentifier } from '@northcx/builtin-tool-activator';
 import {
   ActivatorExecutionRuntime,
   type ActivatorRuntimeService,
@@ -63,7 +63,7 @@ export const activatorRuntime: ServerRuntimeRegistration = {
         context: { agentId: context.agentId, userId: context.userId },
         domainKey: isSkill ? 'skill:builtin-skill' : undefined,
         errorReason: input.errorReason,
-        identifier: LobeActivatorIdentifier,
+        identifier: NorthCXActivatorIdentifier,
         intentClass: 'tool_command',
         messageId: context.messageId,
         operationId: context.operationId,
@@ -201,5 +201,5 @@ export const activatorRuntime: ServerRuntimeRegistration = {
 
     return new ActivatorExecutionRuntime({ service });
   },
-  identifier: LobeActivatorIdentifier,
+  identifier: NorthCXActivatorIdentifier,
 };

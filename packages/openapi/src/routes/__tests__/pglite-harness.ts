@@ -3,7 +3,7 @@ import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 
 import { apiKeys, users } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { errorInitFromException, renderApiError } from '../../common/errors';
 import { userAuthMiddleware } from '../../middleware/auth';
@@ -60,7 +60,7 @@ export const apiKeyRow = (
 
 /** Insert users and one API key per `[key, userId, scopes]` entry. */
 export const seedUsersAndKeys = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userIds: string[],
   keys: [key: string, userId: string, scopes: string[] | null][],
 ) => {

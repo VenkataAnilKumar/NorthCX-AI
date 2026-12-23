@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { DocumentSourceType, type LobeDocument } from '@/types/document';
+import { DocumentSourceType, type NorthCXDocument } from '@/types/document';
 
 import { initialState, type PageState } from '../../initialState';
 import { PAGE_LIST_KEY } from '../../projection';
@@ -16,9 +16,9 @@ vi.mock('@/store/global', () => ({
 
 const doc = (
   id: string,
-  visibility: LobeDocument['visibility'],
-  overrides: Partial<LobeDocument> = {},
-): LobeDocument => ({
+  visibility: NorthCXDocument['visibility'],
+  overrides: Partial<NorthCXDocument> = {},
+): NorthCXDocument => ({
   content: null,
   createdAt: new Date(overrides.createdAt ?? '2026-01-01T00:00:00.000Z'),
   editorData: null,
@@ -37,7 +37,10 @@ const doc = (
   ...overrides,
 });
 
-const createState = (documents: LobeDocument[], overrides: Partial<PageState> = {}): PageState => ({
+const createState = (
+  documents: NorthCXDocument[],
+  overrides: Partial<PageState> = {},
+): PageState => ({
   ...initialState,
   pageListMap: {
     [PAGE_LIST_KEY]: {

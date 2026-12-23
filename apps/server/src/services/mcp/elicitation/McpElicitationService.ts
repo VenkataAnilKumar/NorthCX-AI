@@ -23,7 +23,7 @@ import { ConnectorModel } from '@/database/models/connector';
 import { McpInvocationModel } from '@/database/models/mcpInvocation';
 import { MessageModel } from '@/database/models/message';
 import { PluginModel } from '@/database/models/plugin';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { appEnv } from '@/envs/app';
 import { QueueService } from '@/server/services/queue';
 import { LocalQueueServiceImpl } from '@/server/services/queue/impls';
@@ -69,7 +69,7 @@ export class McpElicitationService {
   readonly operations: AgentOperationModel;
 
   constructor(
-    readonly db: LobeChatDatabase,
+    readonly db: NorthCXDatabase,
     readonly userId: string,
     readonly workspaceId?: string,
     private readonly onExpire?: McpElicitationExpiry,

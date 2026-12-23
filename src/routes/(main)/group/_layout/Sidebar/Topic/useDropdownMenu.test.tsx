@@ -97,10 +97,10 @@ vi.mock('@/services/work', () => ({
                   topic.id,
                   [
                     {
-                      identifier: 'lobehub/lobehub#1',
+                      identifier: 'northcx/northcx#1',
                       linkedAt: new Date('2026-11-20T00:00:00Z'),
                       number: 1,
-                      repoFullName: 'lobehub/lobehub',
+                      repoFullName: 'northcx/northcx',
                       scm: null,
                       source: 'created',
                       status: topic.prStatus,

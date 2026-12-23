@@ -4,7 +4,7 @@ import { ModalHost } from '@lobehub/ui';
 import { memo, type PropsWithChildren } from 'react';
 
 import BusinessAuthProvider from '@/business/client/BusinessAuthProvider';
-import { LobeAnalyticsProviderWrapper } from '@/components/Analytics/LobeAnalyticsProviderWrapper';
+import { NorthCXAnalyticsProviderWrapper } from '@/components/Analytics/NorthCXAnalyticsProviderWrapper';
 import { mapFeatureFlagsEnvToState } from '@/config/featureFlags';
 import type { AuthSPAServerConfig } from '@/types/spaServerConfig';
 
@@ -30,11 +30,11 @@ const AuthShell = memo<PropsWithChildren>(({ children }) => {
               : undefined
           }
         >
-          <LobeAnalyticsProviderWrapper>
+          <NorthCXAnalyticsProviderWrapper>
             <BusinessAuthProvider>
               <AuthContainer>{children}</AuthContainer>
             </BusinessAuthProvider>
-          </LobeAnalyticsProviderWrapper>
+          </NorthCXAnalyticsProviderWrapper>
         </AuthServerConfigProvider>
         <ModalHost />
       </AuthThemeLite>

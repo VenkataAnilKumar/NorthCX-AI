@@ -15,18 +15,20 @@
       }
     </style>
     <script>
-      window.__LOBE_BOOT_T_HTML__ = performance.now();
+      window.__NORTHCX_BOOT_T_HTML__ = performance.now();
     </script>
     <script>
-      (function(){
-        var O=globalThis.Worker;
-        globalThis.Worker=function(u,o){
-          var h=typeof u==='string'?u:u instanceof URL?u.href:'';
-          if(h.startsWith('http')&&!h.startsWith(location.origin)){
-            var b=new Blob(['import "'+h+'";'],{type:'application/javascript'});
-            return new O(URL.createObjectURL(b),Object.assign({},o,{type:'module'}));
-          }return new O(u,o)};
-        globalThis.Worker.prototype=O.prototype;
+      (function () {
+        var O = globalThis.Worker;
+        globalThis.Worker = function (u, o) {
+          var h = typeof u === 'string' ? u : u instanceof URL ? u.href : '';
+          if (h.startsWith('http') && !h.startsWith(location.origin)) {
+            var b = new Blob(['import "' + h + '";'], { type: 'application/javascript' });
+            return new O(URL.createObjectURL(b), Object.assign({}, o, { type: 'module' }));
+          }
+          return new O(u, o);
+        };
+        globalThis.Worker.prototype = O.prototype;
       })();
     </script>
     <script>
@@ -45,13 +47,13 @@
         }
 
         var hl = new URLSearchParams(location.search).get('hl');
-        var m = document.cookie.match(/(?:^|;\s*)LOBE_LOCALE=([^;]*)/);
+        var m = document.cookie.match(/(?:^|;\s*)NORTHCX_LOCALE=([^;]*)/);
         var cookie = m ? decodeURIComponent(m[1]) : '';
         var locale = hl || cookie || navigator.language || 'en-US';
         if (locale === 'auto') locale = navigator.language || 'en-US';
         if (hl && !cookie) {
           document.cookie =
-            'LOBE_LOCALE=' + encodeURIComponent(hl) + ';path=/;max-age=7776000;SameSite=Lax';
+            'NORTHCX_LOCALE=' + encodeURIComponent(hl) + ';path=/;max-age=7776000;SameSite=Lax';
         }
         document.documentElement.lang = locale;
         var rtl = ['ar', 'arc', 'dv', 'fa', 'ha', 'he', 'khw', 'ks', 'ku', 'ps', 'ur', 'yi'];

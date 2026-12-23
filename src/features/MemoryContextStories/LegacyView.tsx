@@ -20,9 +20,9 @@ const styles = stylex.create({
     flexShrink: 0,
     flexWrap: 'wrap',
     fontSize: '13px',
-    gap: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
     paddingBlock: '8px',
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
   body: { display: 'flex', flex: '1', minHeight: 0 },
 });

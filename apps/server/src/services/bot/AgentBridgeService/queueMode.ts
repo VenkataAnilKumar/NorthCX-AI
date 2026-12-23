@@ -11,7 +11,7 @@ import type { BotReplyLocale, PlatformClient } from '../platforms';
 import type { BridgeExecutionDeps, DiscordChannelContext, ThreadState } from './types';
 import { isTopicBusyError } from './utils';
 
-const log = debug('lobe-server:bot:agent-bridge');
+const log = debug('northcx-server:bot:agent-bridge');
 
 /**
  * Queue mode: register hooks with webhook config, start agent, return immediately.

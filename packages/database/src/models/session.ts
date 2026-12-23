@@ -1,5 +1,5 @@
 import { DEFAULT_AGENT_CONFIG, INBOX_SESSION_ID } from '@northcx/const';
-import type { LobeAgentConfig } from '@northcx/types';
+import type { NorthCXAgentConfig } from '@northcx/types';
 import { and, desc, eq, exists, inArray, not, notExists, or } from 'drizzle-orm';
 import type { PartialDeep } from 'type-fest';
 
@@ -7,7 +7,7 @@ import { merge } from '@/utils/merge';
 
 import type { AgentItem, NewAgent, NewSession, SessionItem } from '../schemas';
 import { agents, agentsToSessions, messages, sessionGroups, sessions, topics } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { idGenerator } from '../utils/idGenerator';
 import { isTrashed, notTrashed } from '../utils/softDelete';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
@@ -19,10 +19,10 @@ import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
  */
 export class SessionModel {
   private userId: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.userId = userId;
     this.db = db;
     this.workspaceId = workspaceId;
@@ -205,7 +205,7 @@ export class SessionModel {
         tags = [],
         avatar,
         backgroundColor,
-        // LobeAgentConfig fields
+        // NorthCXAgentConfig fields
         model,
         params,
         systemRole,
@@ -304,7 +304,7 @@ export class SessionModel {
     });
   };
 
-  createInbox = async (defaultAgentConfig: PartialDeep<LobeAgentConfig>) => {
+  createInbox = async (defaultAgentConfig: PartialDeep<NorthCXAgentConfig>) => {
     const item = await this.db.query.sessions.findFirst({
       where: and(this.ownership(), eq(sessions.slug, INBOX_SESSION_ID)),
     });

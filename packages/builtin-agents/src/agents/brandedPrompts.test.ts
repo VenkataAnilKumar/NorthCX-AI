@@ -65,7 +65,7 @@ describe('built-in agent prompts', () => {
     );
     for (const prompt of [prompts.inbox, prompts.agentBuilder, prompts.supervisor]) {
       expect(prompt).not.toMatch(
-        /You are Lobe\b|LobeAI|developed by LobeHub|integrated into LobeHub/,
+        /You are NorthCX\b|NorthCXAI|developed by NorthCX|integrated into NorthCX/,
       );
     }
   });

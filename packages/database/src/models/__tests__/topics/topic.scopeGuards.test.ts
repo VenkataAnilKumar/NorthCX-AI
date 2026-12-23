@@ -13,12 +13,12 @@ import {
   users,
   workspaces,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { TopicModel } from '../../topic';
 import { createTopicModelContext } from '../../topic/context';
 import { createProxyTestDB } from '../_proxyTestDB';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'topic-scope-guards-user';
 const teammateId = 'topic-scope-guards-teammate';

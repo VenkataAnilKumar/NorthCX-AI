@@ -34,7 +34,7 @@ import {
 import { z } from 'zod';
 
 import { inboundWebhooks, topics, users, workspaceMembers, workspaces } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { NorthCXDatabase, Transaction } from '../type';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 
 export interface InboundWebhookGateKeeper {
@@ -137,7 +137,7 @@ const VISIBLE_STATUSES: InboundWebhookStatus[] = ['active', 'error', 'terminated
 /** Workspace reads are shared; row-level mutation permission belongs to the resource router. */
 export class InboundWebhookModel {
   constructor(
-    private db: LobeChatDatabase,
+    private db: NorthCXDatabase,
     private userId: string,
     private workspaceId?: string,
     private gateKeeper?: InboundWebhookGateKeeper,
@@ -168,7 +168,7 @@ export class InboundWebhookModel {
   };
 
   private insert = async (
-    db: LobeChatDatabase | Transaction,
+    db: NorthCXDatabase | Transaction,
     payload: Awaited<ReturnType<InboundWebhookModel['prepare']>>,
   ) => {
     const [row] = await db.insert(inboundWebhooks).values(payload).returning();
@@ -210,7 +210,7 @@ export class InboundWebhookModel {
           .from(inboundWebhooks)
           .where(eq(inboundWebhooks.workspaceId, this.workspaceId));
         const members = await InboundWebhookModel.activeMemberCount(
-          tx as unknown as LobeChatDatabase,
+          tx as unknown as NorthCXDatabase,
           this.workspaceId,
         );
         if (workspaceCount.count >= limits.perMember * Math.max(1, members))
@@ -508,7 +508,7 @@ export class InboundWebhookModel {
 
   /** Inbound routing is intentionally unscoped, then secrets are explicitly decrypted. */
   static findForDelivery = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
     gateKeeper?: InboundWebhookGateKeeper | (() => Promise<InboundWebhookGateKeeper>),
   ): Promise<{ row: InboundWebhookView; secret: string | null } | undefined> => {
@@ -535,7 +535,7 @@ export class InboundWebhookModel {
    * page, so a caller that skips rows can still reach the ones behind them.
    */
   static queryMaintenance = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     limit = 100,
     after?: { id: string; nextMaintenanceAt: Date },
   ): Promise<InboundWebhookView[]> => {
@@ -568,7 +568,7 @@ export class InboundWebhookModel {
    * or one being deleted, is left alone.
    */
   static deferMaintenance = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     ids: string[],
     until: Date,
   ): Promise<void> => {
@@ -586,7 +586,7 @@ export class InboundWebhookModel {
   };
 
   /** Members of the workspace who have not left it. */
-  static activeMemberCount = async (db: LobeChatDatabase, workspaceId: string): Promise<number> => {
+  static activeMemberCount = async (db: NorthCXDatabase, workspaceId: string): Promise<number> => {
     const [row] = await db
       .select({ count: count() })
       .from(workspaceMembers)
@@ -596,7 +596,7 @@ export class InboundWebhookModel {
     return row?.count ?? 0;
   };
 
-  static queryStalePending = async (db: LobeChatDatabase): Promise<InboundWebhookView[]> => {
+  static queryStalePending = async (db: NorthCXDatabase): Promise<InboundWebhookView[]> => {
     const rows = await db
       .select(viewColumns)
       .from(inboundWebhooks)

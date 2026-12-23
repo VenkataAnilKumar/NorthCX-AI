@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { ssrfSafeFetch } from '@northcx/ssrf-safe-fetch';
 import {
   type CreateSkillInput,
@@ -57,7 +57,7 @@ const unchanged = (skill: SkillItem, parsed: ParsedZipSkill) =>
   skill.name === parsed.manifest.name &&
   skill.description === parsed.manifest.description;
 
-const log = debug('lobe-chat:service:skill-importer');
+const log = debug('northcx:service:skill-importer');
 
 /** Every package an import writes is published as a version of its skill. */
 const IMPORT_VERSION = { origin: { kind: 'import' as const } };
@@ -86,7 +86,7 @@ export class SkillImporter {
   private workspaceRole?: string;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     options?: {
@@ -100,7 +100,7 @@ export class SkillImporter {
     this.parser = new SkillParser();
     this.resourceService = new SkillResourceService(db, userId, workspaceId);
     this.fileService = new FileService(db, userId, workspaceId);
-    this.github = new GitHub({ userAgent: 'LobeHub-Skill-Importer' });
+    this.github = new GitHub({ userAgent: 'NorthCX-Skill-Importer' });
     this.repository = new GitHubSkillRepository(
       this.github,
       options?.githubProxy,

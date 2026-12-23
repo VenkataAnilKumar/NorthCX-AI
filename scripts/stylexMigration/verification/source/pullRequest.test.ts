@@ -3,23 +3,23 @@ import { describe, expect, it } from 'vitest';
 import { validatePullRequest } from './pullRequest';
 
 const response = () => ({
-  base: { ref: 'canary', repo: { full_name: 'lobehub/lobehub' }, sha: 'a'.repeat(40) },
-  head: { repo: { full_name: 'contributor/lobehub' }, sha: 'b'.repeat(40) },
+  base: { ref: 'canary', repo: { full_name: 'northcx/northcx' }, sha: 'a'.repeat(40) },
+  head: { repo: { full_name: 'contributor/northcx' }, sha: 'b'.repeat(40) },
   number: 21447,
 });
 
 describe('PR revision identity', () => {
   it('keeps a fork head separate from the target repository', () => {
-    expect(validatePullRequest(response(), 'lobehub/lobehub', 21447)).toMatchObject({
+    expect(validatePullRequest(response(), 'northcx/northcx', 21447)).toMatchObject({
       baseRef: 'canary',
-      headRepository: 'contributor/lobehub',
+      headRepository: 'contributor/northcx',
     });
   });
   it('rejects an identically numbered PR from a different target repository', () => {
-    expect(() => validatePullRequest(response(), 'other/lobehub', 21447)).toThrow(
+    expect(() => validatePullRequest(response(), 'other/northcx', 21447)).toThrow(
       'PR_REPOSITORY_IDENTITY_MISMATCH',
     );
-    expect(() => validatePullRequest(response(), 'lobehub/lobehub', 1)).toThrow(
+    expect(() => validatePullRequest(response(), 'northcx/northcx', 1)).toThrow(
       'PR_REPOSITORY_IDENTITY_MISMATCH',
     );
   });
@@ -27,14 +27,14 @@ describe('PR revision identity', () => {
     expect(() =>
       validatePullRequest(
         { ...response(), head: { repo: null, sha: 'b'.repeat(40) } },
-        'lobehub/lobehub',
+        'northcx/northcx',
         21447,
       ),
     ).toThrow('PR_HEAD_REPOSITORY_UNAVAILABLE');
     expect(() =>
       validatePullRequest(
         { ...response(), base: { ...response().base, sha: '--help' } },
-        'lobehub/lobehub',
+        'northcx/northcx',
         21447,
       ),
     ).toThrow();

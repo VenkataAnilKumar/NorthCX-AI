@@ -302,7 +302,7 @@ const EnvironmentEditor = memo(() => {
             {renderHeterogeneousPanel()}
           </>
         ) : (
-          // A LobeHub agent: the model runs here, its tools reach the environment picked here.
+          // A NorthCX agent: the model runs here, its tools reach the environment picked here.
           <AgentEnvironmentPanel
             agentId={agentId}
             deviceId={panelSelection.deviceId}

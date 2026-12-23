@@ -4,7 +4,7 @@ import type { CreateImageOptions } from '../../core/openaiCompatible';
 import type { CreateImagePayload, CreateImageResponse } from '../../types/image';
 import { AgentRuntimeError } from '../../utils/createError';
 
-const log = createDebug('lobe-image:wenxin');
+const log = createDebug('northcx-image:wenxin');
 
 interface WenxinImageResponse {
   created: number;

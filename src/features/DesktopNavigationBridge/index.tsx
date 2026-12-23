@@ -41,7 +41,7 @@ const DesktopNavigationBridge = memo(() => {
   );
 
   /**
-   * A shell launch (`lh app .`, `LobeHub ~/Code/app`, Finder's "Open With")
+   * A shell launch (`lh app .`, `NorthCX ~/Code/app`, Finder's "Open With")
    * arrives as a canonical directory. It lands here rather than in
    * `ProtocolUrlHandler` because that component only mounts inside the agent
    * and group layouts — a second `lh app` while the app sits on a project page

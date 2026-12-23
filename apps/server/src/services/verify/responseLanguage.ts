@@ -1,5 +1,5 @@
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 /**
  * The language verify text must be written in: the account's explicit
@@ -11,7 +11,7 @@ import type { LobeChatDatabase } from '@/database/type';
  * falls back to the goal's own language and a settings read never blocks a run.
  */
 export const resolveVerifyResponseLanguage = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
 ): Promise<string | undefined> => {
   try {

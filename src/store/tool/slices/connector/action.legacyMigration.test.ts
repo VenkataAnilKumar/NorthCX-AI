@@ -1,4 +1,4 @@
-import type { LobeToolCustomPlugin } from '@northcx/types';
+import type { NorthCXToolCustomPlugin } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { lambdaClient } from '@/libs/trpc/client';
@@ -39,7 +39,7 @@ const legacy = {
   customParams: { mcp: { type: 'http', url: 'https://example.com/mcp' } },
   identifier: 'legacy',
   type: 'customPlugin',
-} satisfies LobeToolCustomPlugin;
+} satisfies NorthCXToolCustomPlugin;
 
 describe('legacy MCP migration with the connector and plugin stores', () => {
   const { connector, plugin } = lambdaClient;
@@ -112,7 +112,7 @@ describe('legacy MCP migration with the connector and plugin stores', () => {
     const cloud = {
       ...legacy,
       customParams: { mcp: { type: 'cloud', url: 'https://example.com/mcp' } },
-    } satisfies LobeToolCustomPlugin;
+    } satisfies NorthCXToolCustomPlugin;
     await useToolStore.getState().migrateLegacyPlugin(cloud, cloud);
     expect(connector.syncToolsFromClientById.mutate).toHaveBeenCalledWith({
       id: 'created',

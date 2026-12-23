@@ -6,7 +6,7 @@ import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis'
 import { redisService } from '@/server/services/redis';
 import type { ConnectorOAuthCompletion } from '@/server/services/redis/connectorOAuth';
 
-const log = debug('lobe-server:connector:oauth-state');
+const log = debug('northcx-server:connector:oauth-state');
 
 const STATE_TTL_SECONDS = 600; // 10 minutes — interactive but quick
 
@@ -22,8 +22,8 @@ export interface ConnectorOAuthStatePayload {
   /** The connector being connected. */
   connectorId: string;
   linkTarget?: { kind: 'new' } | { kind: 'existing'; linkId: string };
-  /** LobeHub user who initiated the connect. */
-  lobeUserId: string;
+  /** NorthCX user who initiated the connect. */
+  northcxUserId: string;
   /** Where to send the user after the callback finishes (relative path). */
   returnTo?: string;
   /** Issuance timestamp (ms epoch) for diagnostics. */
@@ -57,7 +57,7 @@ export const saveConnectorOAuthState = async (
   await redis.set(stateKey(state), JSON.stringify(value), 'EX', STATE_TTL_SECONDS);
   log(
     'saved connector OAuth state for user=%s connector=%s',
-    payload.lobeUserId,
+    payload.northcxUserId,
     payload.connectorId,
   );
 };

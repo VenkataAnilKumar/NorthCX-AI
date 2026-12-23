@@ -5,7 +5,7 @@ import { topicService } from '@/services/topic';
 import { topicSelectors } from '@/store/chat/selectors';
 import type { ChatStore } from '@/store/chat/store';
 
-const log = debug('lobe-store:untracked-hetero-run');
+const log = debug('northcx-store:untracked-hetero-run');
 
 type Get = () => ChatStore;
 

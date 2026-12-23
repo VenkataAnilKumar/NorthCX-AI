@@ -17,10 +17,10 @@ import {
   widgets,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { TrashModel } from '../trash';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'trash-model-user';
 const otherUserId = 'trash-model-other';

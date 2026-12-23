@@ -7,7 +7,7 @@ import type { AgentMailAttachment } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { agentAccounts, agentInboxMessages, agents, users } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { RuntimeExecutorContext } from '@/server/modules/AgentRuntime/context';
 import { serverMessagesEngine } from '@/server/modules/Mecha/ContextEngineering';
 import { createServerContextFactProviders } from '@/server/modules/Mecha/ContextEngineering/providers';
@@ -25,7 +25,7 @@ import { AgentAccountProviderRegistry } from '@/server/services/agentIdentity/re
  * messages the engine would send.
  */
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 /**
  * Record one inbound mail the way the inbound edge does (mail row, then inbox
@@ -80,7 +80,7 @@ const factsRequest = (overrides: Record<string, unknown> = {}) => ({
   agentId,
   enabledToolIds: [] as string[],
   executionTarget: 'sandbox' as const,
-  features: { composio: false, lobehubSkill: false },
+  features: { composio: false, northcxSkill: false },
   messages: [{ content: 'hi', id: 'm1', role: 'user' }] as any[],
   ...overrides,
 });
@@ -110,7 +110,7 @@ describe('Agent identity as first-class runtime state', () => {
     }).create({
       agentId,
       capabilities: { receive: true, send: true },
-      identifier: 'toby-agent@lobe.id',
+      identifier: 'toby-agent@mail.example.com',
       kind: 'mail',
       provider: 'user',
     });
@@ -125,7 +125,7 @@ describe('Agent identity as first-class runtime state', () => {
       receivedAt: new Date('2026-10-02T12:00:00.000Z'),
       subject: 'Your verification code',
       text: 'Your verification code is 839201. It expires in 10 minutes.',
-      to: 'toby-agent@lobe.id',
+      to: 'toby-agent@mail.example.com',
     });
 
     // 1. The fact is gathered from the real DB through the real provider.
@@ -151,7 +151,7 @@ describe('Agent identity as first-class runtime state', () => {
     // Surface the exact block for the delivery report.
     console.log(`\n[identity-context-block]\n${system}\n[/identity-context-block]\n`);
     expect(system).toContain('<agent_identity>');
-    expect(system).toContain('mail toby-agent@lobe.id — user, can receive/send');
+    expect(system).toContain('mail toby-agent@mail.example.com — user, can receive/send');
     expect(system).toContain('<inbox unread="1" />');
     // Nothing a sender wrote may carry system authority: no sender, subject,
     // body or code reaches the system message.
@@ -171,14 +171,14 @@ describe('Agent identity as first-class runtime state', () => {
     const live = await service.create({
       agentId,
       capabilities: { receive: true, send: true },
-      identifier: 'toby-agent@lobe.id',
+      identifier: 'toby-agent@mail.example.com',
       kind: 'mail',
       provider: 'user',
     });
     const released = await service.create({
       agentId,
       capabilities: { receive: true, send: true },
-      identifier: 'old-toby@lobe.id',
+      identifier: 'old-toby@mail.example.com',
       kind: 'mail',
       provider: 'user',
     });
@@ -186,7 +186,7 @@ describe('Agent identity as first-class runtime state', () => {
 
     const facts = await gatherContextFacts(factsRequest(), providers());
     expect(facts.step.agentAccountContext?.accounts.map((a) => a.identifier)).toEqual([
-      'toby-agent@lobe.id',
+      'toby-agent@mail.example.com',
     ]);
 
     await service.revoke(live.id, { release: false });

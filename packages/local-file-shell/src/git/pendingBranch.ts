@@ -16,7 +16,7 @@ const execFileAsync = promisify(execFile);
  * else. Removed once the add completes, when the worktree's own receipt takes
  * over.
  */
-const RECEIPT_DIR = 'lobehub-pending-branches';
+const RECEIPT_DIR = 'northcx-pending-branches';
 
 const receiptFile = async (dirPath: string, branch: string) => {
   const { stdout } = await execFileAsync('git', ['rev-parse', '--git-common-dir'], {

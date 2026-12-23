@@ -8,11 +8,11 @@ import { buildAnchorRange } from './textAnchor';
  */
 export const HIGHLIGHT_REGISTRY = {
   /** Every resolved anchor on the page. */
-  all: 'lobe-document-comment',
+  all: 'northcx-document-comment',
   /** The thread the reader is pointing at, from either side. */
-  active: 'lobe-document-comment-active',
+  active: 'northcx-document-comment-active',
   /** The selection being composed, before it becomes a comment. */
-  pending: 'lobe-document-comment-pending',
+  pending: 'northcx-document-comment-pending',
 } as const;
 
 const PRIORITY = { active: 3, all: 1, pending: 2 } as const;

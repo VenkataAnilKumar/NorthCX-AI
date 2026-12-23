@@ -184,7 +184,7 @@ vi.mock('@/database/models/thread', () => ({
 vi.mock('@/server/services/market', () => ({
   MarketService: vi.fn().mockImplementation(function () {
     return {
-      getLobehubSkillManifests: vi.fn().mockResolvedValue([]),
+      getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
       market: {
         creds: {
           get: vi.fn(),

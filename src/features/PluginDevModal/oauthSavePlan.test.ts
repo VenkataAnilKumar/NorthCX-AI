@@ -1,4 +1,4 @@
-import type { LobeToolCustomPlugin } from '@northcx/types';
+import type { NorthCXToolCustomPlugin } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import { planOAuthSave } from './oauthSavePlan';
@@ -10,7 +10,7 @@ const valuesWith = (auth: Record<string, unknown>) =>
     customParams: { mcp: { auth, type: 'http', url: URL } },
     identifier: 'mail',
     type: 'customPlugin',
-  }) as LobeToolCustomPlugin;
+  }) as NorthCXToolCustomPlugin;
 
 /**
  * The save button opens the authorization window only when this says so; the

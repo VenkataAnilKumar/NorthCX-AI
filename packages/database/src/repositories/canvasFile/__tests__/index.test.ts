@@ -5,10 +5,10 @@ import { getTestDB } from '../../../core/getTestDB';
 import { CanvasFileModel } from '../../../models/canvasFile';
 import { FileModel } from '../../../models/file';
 import { users, works, workspaceMembers, workspaces } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { CanvasFileRepository } from '../index';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'canvas-file-user';
 const otherUserId = 'canvas-file-user-2';
 
@@ -116,7 +116,7 @@ describe('CanvasFileRepository', () => {
       resourceId: canvasId,
       resourceType: 'canvas' as const,
       title,
-      toolIdentifier: 'lobe-canvas',
+      toolIdentifier: 'northcx-canvas',
       toolName: 'saveCanvas',
       type: 'canvas' as const,
       userId,

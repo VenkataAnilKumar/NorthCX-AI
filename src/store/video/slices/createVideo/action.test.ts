@@ -26,8 +26,8 @@ const { isGenerationPromptModerationErrorMock } = vi.hoisted(() => ({
 vi.mock('@/business/client/isGenerationPromptModerationError', () => ({
   isGenerationPromptModerationError: isGenerationPromptModerationErrorMock,
 }));
-vi.mock('@/business/client/handleLobeHubModelDeprecatedError', () => ({
-  handleLobeHubModelDeprecatedError: vi.fn(),
+vi.mock('@/business/client/handleNorthCXModelDeprecatedError', () => ({
+  handleNorthCXModelDeprecatedError: vi.fn(),
 }));
 vi.mock('@/services/video', () => ({
   videoService: {

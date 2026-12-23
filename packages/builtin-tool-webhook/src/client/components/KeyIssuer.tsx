@@ -26,10 +26,10 @@ const KeyIssuer = ({ first, webhookId }: KeyIssuerProps) => {
 
   const issue = () =>
     confirmModal({
-      cancelText: t('builtins.lobe-webhook.key.cancel'),
-      content: t('builtins.lobe-webhook.key.confirmContent'),
+      cancelText: t('builtins.northcx-webhook.key.cancel'),
+      content: t('builtins.northcx-webhook.key.confirmContent'),
       okButtonProps: { danger: true },
-      okText: t('builtins.lobe-webhook.key.confirmOk'),
+      okText: t('builtins.northcx-webhook.key.confirmOk'),
       onOk: async () => {
         setIssuing(true);
         try {
@@ -37,12 +37,12 @@ const KeyIssuer = ({ first, webhookId }: KeyIssuerProps) => {
           if (rotated.item.endpoint)
             setIssued({ endpoint: rotated.item.endpoint, secret: rotated.secret });
         } catch {
-          toast.error(t('builtins.lobe-webhook.key.failed'));
+          toast.error(t('builtins.northcx-webhook.key.failed'));
         } finally {
           setIssuing(false);
         }
       },
-      title: t('builtins.lobe-webhook.key.confirmTitle'),
+      title: t('builtins.northcx-webhook.key.confirmTitle'),
     });
 
   if (issued)
@@ -54,7 +54,7 @@ const KeyIssuer = ({ first, webhookId }: KeyIssuerProps) => {
           style={{ alignSelf: 'flex-start' }}
           onClick={() => setIssued(undefined)}
         >
-          {t('builtins.lobe-webhook.key.hide')}
+          {t('builtins.northcx-webhook.key.hide')}
         </Button>
       </Flexbox>
     );
@@ -68,7 +68,9 @@ const KeyIssuer = ({ first, webhookId }: KeyIssuerProps) => {
       variant={first ? 'primary' : 'outline'}
       onClick={issue}
     >
-      {t(first ? 'builtins.lobe-webhook.key.generate' : 'builtins.lobe-webhook.key.regenerate')}
+      {t(
+        first ? 'builtins.northcx-webhook.key.generate' : 'builtins.northcx-webhook.key.regenerate',
+      )}
     </Button>
   );
 };

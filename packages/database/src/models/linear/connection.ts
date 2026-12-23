@@ -7,7 +7,7 @@ import { and, desc, eq, isNull } from 'drizzle-orm';
 
 import type { LinearConnectionItem } from '../../schemas';
 import { linearConnections } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 interface GateKeeper {
   decrypt: (ciphertext: string) => Promise<{ plaintext: string }>;
@@ -42,7 +42,7 @@ export type LinearDecryptedConnection = Omit<LinearConnectionItem, 'credentials'
  */
 export class LinearConnectionModel {
   static findById = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
   ): Promise<LinearConnectionItem | null> => {
     const [row] = await db.select().from(linearConnections).where(eq(linearConnections.id, id));
@@ -51,7 +51,7 @@ export class LinearConnectionModel {
 
   /** The row with its token decrypted, for the server code that calls Linear. */
   static findDecryptedById = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
     gateKeeper?: GateKeeper,
   ): Promise<LinearDecryptedConnection | null> => {
@@ -61,7 +61,7 @@ export class LinearConnectionModel {
 
   /** Active connections visible to a scope: the workspace's, or the user's personal ones. */
   static listByScope = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     scope: LinearConnectionScope,
   ): Promise<LinearConnectionItem[]> =>
     db
@@ -75,7 +75,7 @@ export class LinearConnectionModel {
    * same scope refreshes that row in place and clears an earlier disconnect.
    */
   static upsert = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     params: LinearUpsertConnectionParams,
     gateKeeper?: GateKeeper,
   ): Promise<LinearConnectionItem> => {
@@ -123,7 +123,7 @@ export class LinearConnectionModel {
 
   /** Replace the token after a refresh. A revoked row keeps its revocation. */
   static updateCredentials = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
     params: { credentials: LinearConnectionCredentials; tokenExpiresAt?: Date | null },
     gateKeeper?: GateKeeper,
@@ -139,7 +139,7 @@ export class LinearConnectionModel {
   };
 
   /** Disconnect: drop the token and hide the row. A reconnect reuses it. */
-  static revoke = async (db: LobeChatDatabase, id: string): Promise<void> => {
+  static revoke = async (db: NorthCXDatabase, id: string): Promise<void> => {
     await db
       .update(linearConnections)
       .set({

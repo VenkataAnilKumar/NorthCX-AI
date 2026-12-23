@@ -8,8 +8,8 @@ const getClient = () => getRedisServiceClient('integrations');
 
 const OAUTH_STATE_TTL_SECONDS = 600;
 export interface LinearOAuthStatePayload {
-  /** LobeHub user who clicked "Connect"; the connection belongs to them. */
-  lobeUserId: string;
+  /** NorthCX user who clicked "Connect"; the connection belongs to them. */
+  northcxUserId: string;
   /** Where to send the user after the callback (relative path). */
   returnTo?: string;
   ts: number;

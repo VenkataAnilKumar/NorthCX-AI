@@ -262,7 +262,7 @@ export const onboardingUnderstandingRouter = router({
     async ({
       ctx,
     }): Promise<{
-      connectionSources: Record<string, 'composio' | 'lobehub'>;
+      connectionSources: Record<string, 'composio' | 'northcx'>;
       providerIds: string[];
       sourceProviderIds: string[];
     }> => {

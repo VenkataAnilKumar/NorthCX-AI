@@ -12,8 +12,8 @@ import {
   getLlmCallCount,
   isParkedStatus,
 } from '@northcx/agent-runtime';
-import { LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
-import { LobeAgentManifest } from '@northcx/builtin-tool-lobe-agent';
+import { NorthCXActivatorIdentifier } from '@northcx/builtin-tool-activator';
+import { NorthCXAgentManifest } from '@northcx/builtin-tool-northcx-agent';
 import { PageAgentIdentifier } from '@northcx/builtin-tool-page-agent';
 import { getSubAgentChatConfigOverride, isDesktop, resolveSubAgentModel } from '@northcx/const';
 import { type ToolsEngine } from '@northcx/context-engine';
@@ -23,8 +23,8 @@ import {
   buildGoalOverviewContext,
   type ConversationContext,
   type ConversationMode,
-  type LobeAgentChatConfig,
   type MessageMetadata,
+  type NorthCXAgentChatConfig,
   type RunSubAgentResult,
   type RuntimeInitialContext,
   type UIChatMessage,
@@ -79,7 +79,7 @@ import { hydrateClientRunContext } from '.././hydrateClientRun';
 import { clientInterventionAudits } from '.././interventionAudits';
 import { resolveClientRunConfig } from './resolveClientRunConfig';
 
-const log = debug('lobe-store:streaming-executor');
+const log = debug('northcx-store:streaming-executor');
 
 const getMediaAvailability = (messages: UIChatMessage[]) => ({
   hasAudios: messages.some((message) => message.role === 'user' && !!message.audioList?.length),
@@ -158,7 +158,7 @@ export class StreamingExecutorActionImpl {
     /** Model/provider the run is forced onto, resolved by the caller that spawns it. */
     modelOverride?: { model: string; provider: string };
     /** chatConfig patch merged over the resolved chatConfig (sub-agent thinking overrides). */
-    chatConfigOverride?: Partial<LobeAgentChatConfig> | null;
+    chatConfigOverride?: Partial<NorthCXAgentChatConfig> | null;
     conversationMode?: ConversationMode;
   }): {
     state: AgentState;
@@ -183,8 +183,8 @@ export class StreamingExecutorActionImpl {
     const groupId = operation?.context.groupId;
 
     // Resolve agent config with builtin agent runtime config merged
-    // This ensures runtime plugins (e.g., 'lobe-agent-builder' for Agent Builder) are included
-    // - isSubAgent: filters out lobe-agent tool to prevent nested sub-agent creation
+    // This ensures runtime plugins (e.g., 'northcx-agent-builder' for Agent Builder) are included
+    // - isSubAgent: filters out northcx-agent tool to prevent nested sub-agent creation
     // - disableTools: clears all plugins for broadcast scenarios
     const agentConfig = resolveClientRunConfig({
       context: { agentId: effectiveAgentId || '', disableTools, groupId, isSubAgent, scope },
@@ -235,7 +235,7 @@ export class StreamingExecutorActionImpl {
     const runtimePluginIds = [
       ...new Set([
         ...(pluginIds || []),
-        ...(shouldEnableMultimodalUnderstanding ? [LobeAgentManifest.identifier] : []),
+        ...(shouldEnableMultimodalUnderstanding ? [NorthCXAgentManifest.identifier] : []),
       ]),
     ];
     const effectivePluginIds = runtimePluginIds.length > 0 ? runtimePluginIds : undefined;
@@ -262,7 +262,7 @@ export class StreamingExecutorActionImpl {
       // manifest included but be defaulted to disabled by the enable checker, so
       // no function tools are sent. `platformFilter` still gates availability.
       mergedToolIds,
-      // Context-aware builtin manifests: lobe-agent hides callSubAgent in group /
+      // Context-aware builtin manifests: northcx-agent hides callSubAgent in group /
       // sub-agent runs. Desktop client runs also need the local environment so
       // local-system can advertise IPC-only capabilities such as direct image reads.
       { executionEnv: isDesktop ? 'local' : undefined, isSubAgent, scope },
@@ -286,7 +286,7 @@ export class StreamingExecutorActionImpl {
     });
 
     // Use enabledManifests directly to avoid getEnabledPluginManifests adding default tools again
-    const toolManifestMap = enabledToolIds.includes(LobeActivatorIdentifier)
+    const toolManifestMap = enabledToolIds.includes(NorthCXActivatorIdentifier)
       ? buildRunManifestMap(
           getToolStoreState(),
           toolsEngine.getAllPluginManifests(),
@@ -489,7 +489,7 @@ export class StreamingExecutorActionImpl {
      * over the resolved chatConfig, skipping nulled keys. Passed by
      * `runClientSubAgent` from the parent's `agencyConfig.subagent.chatConfig`.
      */
-    chatConfigOverride?: Partial<LobeAgentChatConfig> | null;
+    chatConfigOverride?: Partial<NorthCXAgentChatConfig> | null;
     userMessageId?: string;
   }): Promise<{ cost?: Cost; model?: string; provider?: string; usage?: Usage } | void> => {
     const {
@@ -641,7 +641,7 @@ export class StreamingExecutorActionImpl {
       initialContext: params.initialContext,
       operationId,
       subAgentId, // Pass subAgentId for agent config retrieval (behavior depends on scope)
-      isSubAgent, // Pass isSubAgent to filter out lobe-agent tool in sub-agent context
+      isSubAgent, // Pass isSubAgent to filter out northcx-agent tool in sub-agent context
       modelOverride: params.modelOverride,
       chatConfigOverride: params.chatConfigOverride,
     });
@@ -750,7 +750,7 @@ export class StreamingExecutorActionImpl {
       const currentDBMessages = this.#get().dbMessagesMap[messageKey] || [];
       // Use selectTodosFromMessages selector (shared with UI display)
       const todos = selectTodosFromMessages(currentDBMessages);
-      // Accumulate activated tool IDs from lobe-activator messages
+      // Accumulate activated tool IDs from northcx-activator messages
       const activatedToolIds = selectActivatedToolIdsFromMessages(currentDBMessages)?.filter(
         (id) => scope === 'page' || id !== PageAgentIdentifier,
       );

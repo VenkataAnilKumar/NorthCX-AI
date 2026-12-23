@@ -1,7 +1,7 @@
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { router } from '@/libs/trpc/lambda';
 import { GoalObjectiveError, GoalObjectiveService } from '@/server/services/goal/objective';
 
@@ -35,7 +35,7 @@ const mapObjectiveError = (error: unknown, operation: string): never => {
 };
 
 const objectiveServiceFor = (ctx: {
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: string | null;
 }) => new GoalObjectiveService(ctx.serverDB, ctx.userId, ctx.workspaceId ?? undefined);

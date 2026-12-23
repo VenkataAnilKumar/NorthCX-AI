@@ -1,9 +1,9 @@
 /**
  * Wire-format identifier of the activation tool. Literal copy of
- * `LobeActivatorIdentifier` (@northcx/builtin-tool-activator): frozen, persisted in
+ * `NorthCXActivatorIdentifier` (@northcx/builtin-tool-activator): frozen, persisted in
  * message rows, and not importable here without a tool-package dependency.
  */
-const ACTIVATOR_IDENTIFIER = 'lobe-activator';
+const ACTIVATOR_IDENTIFIER = 'northcx-activator';
 const ACTIVATE_TOOLS_API = 'activateTools';
 
 export interface ActivateToolsState {

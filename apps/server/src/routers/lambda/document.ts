@@ -64,7 +64,7 @@ const getFreeDocumentHistorySince = () => {
  * where document Work is otherwise registered.
  *
  * Attribution is best effort and never fails the write: only an owned operation
- * that is still running can claim the document — a stale `LOBEHUB_OPERATION_ID`
+ * that is still running can claim the document — a stale `NORTHCX_OPERATION_ID`
  * left in a shell must not credit a finished run — and any provenance or
  * bookkeeping failure just leaves the document unattributed.
  */
@@ -90,7 +90,7 @@ const registerRunDocumentWork = async (
       changeType: params.changeType,
       documentId: params.documentId,
       rootOperationId: rootOperation.id,
-      toolIdentifier: 'lobehub-document',
+      toolIdentifier: 'northcx-document',
       toolName: params.toolName,
       topicId: operation.topicId,
     });
@@ -405,9 +405,9 @@ export const documentRouter = router({
     )
     .mutation(async ({ ctx, input }) => {
       await assertContentsNotInRestrictedKnowledgeBase(ctx, [input.id]);
-      const lobeDocument = await ctx.documentService.parseDocument(input.id);
+      const northcxDocument = await ctx.documentService.parseDocument(input.id);
 
-      return lobeDocument;
+      return northcxDocument;
     }),
 
   parseFileContent: documentProcedure
@@ -420,9 +420,9 @@ export const documentRouter = router({
     )
     .mutation(async ({ ctx, input }) => {
       await assertContentsNotInRestrictedKnowledgeBase(ctx, [input.id]);
-      const lobeDocument = await ctx.documentService.parseFile(input.id);
+      const northcxDocument = await ctx.documentService.parseFile(input.id);
 
-      return lobeDocument;
+      return northcxDocument;
     }),
 
   queryDocuments: documentProcedure

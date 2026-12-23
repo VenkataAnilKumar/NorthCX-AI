@@ -121,7 +121,7 @@ const FORWARDED_PREFIXES = [
   'CURSOR_',
   'DEEPSEEK_',
   'DSH_',
-  'LOBEHUB_',
+  'NORTHCX_',
   'OPENAI_',
 ];
 const FORWARDED_PROXY = /^(?:all|http|https|no)_proxy$/i;
@@ -218,9 +218,9 @@ const WSL_LIST_TIMEOUT_MS = 15_000;
 
 export const WSL_NOTIFY_COMMAND = 'lh';
 
-const PATH_MARKER = '__LOBEHUB_WSL_PATH__=';
-const COMMAND_MARKER = '__LOBEHUB_WSL_CMD__=';
-const SHELL_PATH_MARKER = '__LOBEHUB_WSL_SHELL_PATH__=';
+const PATH_MARKER = '__NORTHCX_WSL_PATH__=';
+const COMMAND_MARKER = '__NORTHCX_WSL_CMD__=';
+const SHELL_PATH_MARKER = '__NORTHCX_WSL_SHELL_PATH__=';
 
 /** Every command name detection may look for inside a distro. */
 const WSL_PROBED_COMMANDS = [

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { getPlanTagButtonProps } from './buttonProps';
 
-// lobe-design-ignore-file LOBE-RAW-COLOR: tier badge palettes are brand art that must stay identical in light and dark themes; no cssVar token carries them
+// northcx-design-ignore-file NORTHCX-RAW-COLOR: tier badge palettes are brand art that must stay identical in light and dark themes; no cssVar token carries them
 
 export interface PlanTheme {
   background?: string;
@@ -51,7 +51,7 @@ export const themes = {
   },
   [Plans.Plus]: {
     theme: {
-      // lobe-design-ignore LOBE-PURPLE-GRADIENT: categorical hue that tells the Plus tier apart from the other tier badges, not a decorative hero gradient
+      // northcx-design-ignore NORTHCX-PURPLE-GRADIENT: categorical hue that tells the Plus tier apart from the other tier badges, not a decorative hero gradient
       background: 'linear-gradient(45deg, #8B5CF6, #5B21B6)',
       color: '#EDE9FE',
     },

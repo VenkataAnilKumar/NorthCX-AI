@@ -35,7 +35,7 @@ import {
   getRuntimeSignatureScopeSource,
   type SignatureScopeKind,
 } from '../../utils/signatureScope';
-import type { LobeRuntimeAI } from '../BaseAI';
+import type { NorthCXRuntimeAI } from '../BaseAI';
 import { normalizeToolsParameters } from '../contextBuilders/normalizeToolSchema';
 import { chatViaChatCompletions } from '../protocols/openaiChatCompletions/chat';
 import { chatViaResponses } from '../protocols/openaiResponses/chat';
@@ -54,7 +54,7 @@ import { createDecision } from './decide';
 import { mapOpenAICompatibleError, resolveErrorTypes } from './errors';
 import type {
   ConstructorOptions,
-  LobeClientOptions,
+  NorthCXClientOptions,
   OpenAICompatibleFactoryOptions,
   ResponseCreateParamsWithPromptCacheKey,
 } from './factoryOptions';
@@ -96,7 +96,7 @@ export const createOpenAICompatibleRuntime = <T extends Record<string, any> = an
   } = factory;
   const ErrorType = resolveErrorTypes(factory);
 
-  return class LobeOpenAICompatibleAI implements LobeRuntimeAI {
+  return class NorthCXOpenAICompatibleAI implements NorthCXRuntimeAI {
     client!: OpenAI;
 
     private id: string;
@@ -105,7 +105,7 @@ export const createOpenAICompatibleRuntime = <T extends Record<string, any> = an
     private subscriptionChannelId?: Promise<string>;
 
     baseURL!: string;
-    decide?: LobeRuntimeAI['decide'];
+    decide?: NorthCXRuntimeAI['decide'];
     protected _options: ConstructorOptions<T>;
 
     getVideoGenerationCapabilities(model: string): VideoGenerationCapabilities {
@@ -116,8 +116,8 @@ export const createOpenAICompatibleRuntime = <T extends Record<string, any> = an
         : (videoGenerationCapabilities ?? { completionModes: ['polling'] });
     }
 
-    constructor(options: LobeClientOptions & Record<string, any> = {}) {
-      const { modelIdMapping, ...inputOptions } = options as LobeClientOptions &
+    constructor(options: NorthCXClientOptions & Record<string, any> = {}) {
+      const { modelIdMapping, ...inputOptions } = options as NorthCXClientOptions &
         Record<string, any> &
         ModelIdMappingOptions;
       const _options = {
@@ -149,7 +149,7 @@ export const createOpenAICompatibleRuntime = <T extends Record<string, any> = an
           inputOptions.chatgptAccountId,
         );
       }
-      this.logPrefix = `lobe-model-runtime:${this.id}`;
+      this.logPrefix = `northcx-model-runtime:${this.id}`;
 
       if (decideConfig) {
         this.decide = (payload, decideOptions) =>

@@ -15,7 +15,7 @@ import {
   workspaceMembers,
   workspaces,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { SkillRegistryService } from '../skillRegistry';
 import { skillRegistryStorage } from '../skillRegistry/storage';
@@ -27,7 +27,7 @@ import {
   SkillSourceDocumentRemovalError,
 } from './SkillManagementService';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'skill-management-service-user';
 const SELF_UPDATE_SECTION = String.raw`
 
@@ -190,7 +190,10 @@ describe('SkillManagementService', () => {
         'Run the release checklist.',
         {
           metadata: {
-            agentSignal: { hintIsSkill: true, hintedByTool: 'lobe-agent-documents.createDocument' },
+            agentSignal: {
+              hintIsSkill: true,
+              hintedByTool: 'northcx-agent-documents.createDocument',
+            },
           },
         },
       );
@@ -226,7 +229,7 @@ describe('SkillManagementService', () => {
         agentSignal: {
           convertedToSkillId: skill.bundle.agentDocumentId,
           hintIsSkill: false,
-          hintedByTool: 'lobe-agent-documents.createDocument',
+          hintedByTool: 'northcx-agent-documents.createDocument',
         },
       });
       expect(await listLegacyBundles()).toHaveLength(0);

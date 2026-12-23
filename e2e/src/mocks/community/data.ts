@@ -24,7 +24,7 @@ const UPDATED_AT = '2026-01-10T00:00:00.000Z';
 
 export const mockAssistantItems: DiscoverAssistantItem[] = [
   {
-    author: 'LobeHub',
+    author: 'NorthCX',
     avatar: '🤖',
     backgroundColor: '#1890ff',
     category: 'general',
@@ -47,10 +47,10 @@ export const mockAssistantItems: DiscoverAssistantItem[] = [
     tokenUsage: 4096,
     type: 'agent',
     updatedAt: UPDATED_AT,
-    userName: 'lobehub',
+    userName: 'northcx',
   },
   {
-    author: 'LobeHub',
+    author: 'NorthCX',
     avatar: '💻',
     backgroundColor: '#52c41a',
     category: 'programming',
@@ -73,10 +73,10 @@ export const mockAssistantItems: DiscoverAssistantItem[] = [
     tokenUsage: 8192,
     type: 'agent',
     updatedAt: UPDATED_AT,
-    userName: 'lobehub',
+    userName: 'northcx',
   },
   {
-    author: 'LobeHub',
+    author: 'NorthCX',
     avatar: '🎓',
     backgroundColor: '#faad14',
     category: 'academic',
@@ -99,10 +99,10 @@ export const mockAssistantItems: DiscoverAssistantItem[] = [
     tokenUsage: 4096,
     type: 'agent',
     updatedAt: UPDATED_AT,
-    userName: 'lobehub',
+    userName: 'northcx',
   },
   {
-    author: 'LobeHub',
+    author: 'NorthCX',
     avatar: '✍️',
     backgroundColor: '#722ed1',
     category: 'copywriting',
@@ -125,18 +125,18 @@ export const mockAssistantItems: DiscoverAssistantItem[] = [
     tokenUsage: 4096,
     type: 'agent',
     updatedAt: UPDATED_AT,
-    userName: 'lobehub',
+    userName: 'northcx',
   },
 ];
 
 /**
- * LobeHub's curated Agents (`market.agent.getOnboardingFull`), keyed by
+ * NorthCX's curated Agents (`market.agent.getOnboardingFull`), keyed by
  * category: the Agents page's "All" and "Verified" tabs.
  */
 export const mockOnboardingAgents = {
   'engineering': [
     {
-      author: { name: 'LobeHub' },
+      author: { name: 'NorthCX' },
       avatar: '🧑‍💻',
       description: 'Reviews pull requests and points out risky changes.',
       forkCount: 120,
@@ -147,7 +147,7 @@ export const mockOnboardingAgents = {
   ],
   'product-management': [
     {
-      author: { name: 'LobeHub' },
+      author: { name: 'NorthCX' },
       avatar: '📋',
       description: 'Turns rough ideas into a dated scope document.',
       forkCount: 300,
@@ -186,7 +186,7 @@ export const mockModelItems: DiscoverModelItem[] = [
     id: 'gpt-4o',
     identifier: 'gpt-4o',
     providerCount: 2,
-    providers: ['openai', 'lobehub'],
+    providers: ['openai', 'northcx'],
     releasedAt: CREATED_AT,
     type: 'chat',
   },
@@ -269,13 +269,13 @@ export const mockProviderList: ProviderListResponse = {
 
 export const mockMcpItems: DiscoverMcpItem[] = [
   {
-    author: 'LobeHub',
+    author: 'NorthCX',
     capabilities: { prompts: false, resources: false, tools: true },
     category: 'business',
     connectionType: 'stdio',
     createdAt: CREATED_AT,
     description: 'Business automation MCP tool fixture.',
-    github: { stars: 1200, url: 'https://github.com/lobehub/e2e-business-mcp' },
+    github: { stars: 1200, url: 'https://github.com/northcx/e2e-business-mcp' },
     icon: '📊',
     identifier: 'business-automation',
     installCount: 500,
@@ -290,13 +290,13 @@ export const mockMcpItems: DiscoverMcpItem[] = [
     updatedAt: UPDATED_AT,
   },
   {
-    author: 'LobeHub',
+    author: 'NorthCX',
     capabilities: { prompts: false, resources: true, tools: true },
     category: 'developer',
     connectionType: 'stdio',
     createdAt: CREATED_AT,
     description: 'Developer file-system MCP fixture.',
-    github: { stars: 900, url: 'https://github.com/lobehub/e2e-file-mcp' },
+    github: { stars: 900, url: 'https://github.com/northcx/e2e-file-mcp' },
     icon: '📁',
     identifier: 'file-manager',
     installCount: 300,
@@ -312,13 +312,13 @@ export const mockMcpItems: DiscoverMcpItem[] = [
     updatedAt: UPDATED_AT,
   },
   {
-    author: 'LobeHub',
+    author: 'NorthCX',
     capabilities: { prompts: true, resources: false, tools: true },
     category: 'productivity',
     connectionType: 'http',
     createdAt: CREATED_AT,
     description: 'Productivity search MCP fixture.',
-    github: { stars: 600, url: 'https://github.com/lobehub/e2e-search-mcp' },
+    github: { stars: 600, url: 'https://github.com/northcx/e2e-search-mcp' },
     icon: '🔍',
     identifier: 'web-search',
     installCount: 260,
@@ -385,7 +385,7 @@ export const mockAssistantDetails = mockAssistantItems.map((item) => ({
 
 export const mockMcpDetails = mockMcpItems.map((item) => ({
   ...item,
-  author: { name: item.author ?? 'LobeHub', url: 'https://lobehub.com' },
+  author: { name: item.author ?? 'NorthCX', url: 'https://example.com' },
   deploymentOptions: [
     {
       connection: { command: 'npx', type: item.connectionType ?? 'stdio' },

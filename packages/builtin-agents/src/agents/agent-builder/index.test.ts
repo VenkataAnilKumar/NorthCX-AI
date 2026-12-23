@@ -22,10 +22,10 @@ describe('AGENT_BUILDER runtime plugins', () => {
 
   it('strips conflicting agent-editing / orchestration tools', () => {
     const plugins = resolvePlugins([
-      'lobe-agent-management',
-      'lobe-group-management',
-      'lobe-group-agent-builder',
-      'lobe-agent',
+      'northcx-agent-management',
+      'northcx-group-management',
+      'northcx-group-agent-builder',
+      'northcx-agent',
     ]);
 
     expect(plugins).toEqual([AgentBuilderIdentifier]);
@@ -33,16 +33,16 @@ describe('AGENT_BUILDER runtime plugins', () => {
 
   it('keeps functional plugins (web browsing, Gmail/Composio, etc.)', () => {
     const plugins = resolvePlugins([
-      'lobe-web-browsing',
-      'lobe-image-generation',
+      'northcx-web-browsing',
+      'northcx-image-generation',
       'gmail',
-      'lobe-agent-management', // conflicting → removed
+      'northcx-agent-management', // conflicting → removed
     ]);
 
     expect(plugins).toEqual([
       AgentBuilderIdentifier,
-      'lobe-web-browsing',
-      'lobe-image-generation',
+      'northcx-web-browsing',
+      'northcx-image-generation',
       'gmail',
     ]);
   });

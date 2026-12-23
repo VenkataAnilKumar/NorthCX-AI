@@ -3,10 +3,10 @@ import { describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { userMemories } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { buildUserMemoryWhere } from '../where';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const toSql = (table: Parameters<typeof buildUserMemoryWhere>[2]) =>
   new PgDialect().sqlToQuery(buildUserMemoryWhere(serverDB, 'user-1', table)).sql;

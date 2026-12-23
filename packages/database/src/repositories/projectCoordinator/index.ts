@@ -24,7 +24,7 @@ import {
   works,
   workVersions,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import type { AgentStorageReleaseOptions } from '../agentStorageRelease';
 
 /**
@@ -35,7 +35,7 @@ import type { AgentStorageReleaseOptions } from '../agentStorageRelease';
  */
 export class ProjectCoordinatorRepository {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
     private readonly options: ProjectModelOptions = {},
@@ -54,7 +54,7 @@ export class ProjectCoordinatorRepository {
     options?: Pick<AgentStorageReleaseOptions, 'removeGlobalFile'>,
   ) {
     return this.db.transaction(async (trx) => {
-      const tx = trx as LobeChatDatabase;
+      const tx = trx as NorthCXDatabase;
       const projectModel = new ProjectModel(tx, this.userId, this.workspaceId, this.options);
       const assigned = await projectModel.assignCoordinator(projectId, agentId);
       if (!assigned) return null;
@@ -79,7 +79,7 @@ export class ProjectCoordinatorRepository {
    * Everything a deleted agent would take with it (`ON DELETE CASCADE`) or leave
    * unattributed (`SET NULL`) that belongs to the project's record of work.
    */
-  private async transferHistory(db: LobeChatDatabase, fromId: string, toId: string) {
+  private async transferHistory(db: NorthCXDatabase, fromId: string, toId: string) {
     await db.update(topics).set({ agentId: toId }).where(eq(topics.agentId, fromId));
     await db.update(threads).set({ agentId: toId }).where(eq(threads.agentId, fromId));
     await db.update(messages).set({ agentId: toId }).where(eq(messages.agentId, fromId));

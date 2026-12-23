@@ -63,7 +63,7 @@ interface PoolMetricsRegistry {
   observers?: PoolMetricsObservers;
 }
 
-const REGISTRY_KEY = Symbol.for('lobehub.dbPoolMetrics');
+const REGISTRY_KEY = Symbol.for('northcx.dbPoolMetrics');
 type RegistryGlobal = typeof globalThis & { [REGISTRY_KEY]?: PoolMetricsRegistry };
 
 /** pg and Neon both default to 10 connections when `max` is unset. */

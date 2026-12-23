@@ -2,7 +2,7 @@ import { ModelProvider } from 'model-bank';
 
 import { createOpenAICompatibleRuntime } from '../../core/openaiCompatible';
 
-export const LobeStreamLakeAI = createOpenAICompatibleRuntime({
+export const NorthCXStreamLakeAI = createOpenAICompatibleRuntime({
   baseURL: 'https://wanqing.streamlakeapi.com/api/gateway/v1/endpoints',
   chatCompletion: {
     handlePayload: (payload) => {

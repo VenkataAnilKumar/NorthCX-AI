@@ -24,7 +24,7 @@ import {
 } from '@northcx/types';
 import debug from 'debug';
 
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { ScmChangeRequestModel } from '../scm';
 import { createAgentWork, deleteAgentWork, fillAgentWorkCost, updateAgentWork } from './agentWork';
 import {
@@ -93,7 +93,7 @@ const SKILL_TOOL_RESULT_NORMALIZERS = {
   (input: SkillToolResultWorkInput) => ExternalToolWorkOperation | null
 >;
 
-const log = debug('lobe-database:work-model');
+const log = debug('northcx-database:work-model');
 
 /**
  * Facade over the per-type Work modules. Holds the `WorkContext` (db + owner
@@ -115,7 +115,7 @@ export class WorkModel {
    * reads stay confined to that visitor topic.
    */
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     accessScope?: WorkAccessScope,
@@ -228,7 +228,7 @@ export class WorkModel {
     userId: string;
   }): Promise<{ id: string } | null> => findFileWorkVersionByToolCall(this.ctx, params);
 
-  /** `lh work create` / `lobe-work`: register a file, link or collection the agent produced. See {@link createAgentWork}. */
+  /** `lh work create` / `northcx-work`: register a file, link or collection the agent produced. See {@link createAgentWork}. */
   createAgentWork = (run: AgentWorkRunContext, input: CreateAgentWorkInput) =>
     createAgentWork(this.ctx, run, input);
 
@@ -260,7 +260,7 @@ export class WorkModel {
 
   /**
    * Register a github Work from a heterogeneous / device SHELL tool result
-   * (codex `command_execution`, claude-code `Bash`, lobe-local-system
+   * (codex `command_execution`, claude-code `Bash`, northcx-local-system
    * `runCommand`) that ran `gh issue|pr create/edit`. Unlike
    * {@link handleSkillToolResult} the version keeps the REAL producing tool as
    * its identifier (codex / claude-code / …) instead of a skill provider —

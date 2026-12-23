@@ -2,7 +2,7 @@ import type { TrashResourceType, TrashRestoreErrorCode } from '@northcx/types';
 
 import type { TrashRegisterEntry } from '@/database/models/trash';
 import type { TrashItemRow } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { FileService } from '@/server/services/file';
 
 /**
@@ -12,7 +12,7 @@ import type { FileService } from '@/server/services/file';
  * rolls back both.
  */
 export interface TrashHandlerContext {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   fileService: FileService;
   userId: string;
   workspaceId?: string;

@@ -52,9 +52,9 @@ vi.mock('@/server/services/oidc', () => ({
 const createRequest = (fields: Record<string, string>) => {
   const body = new FormData();
   for (const [key, value] of Object.entries(fields)) body.set(key, value);
-  return new Request('https://lobehub-cloud-next-stable.vercel.app/oidc/consent', {
+  return new Request('https://northcx-cloud-next-stable.vercel.app/oidc/consent', {
     body,
-    headers: { origin: 'https://lobehub.com' },
+    headers: { origin: 'https://example.com' },
     method: 'POST',
   }) as unknown as RouteRequest;
 };
@@ -65,11 +65,11 @@ describe('POST /oidc/consent', () => {
     mocks.getUserAuth.mockResolvedValue({ userId: 'user-1' });
     mocks.authorizeOIDCClientAccess.mockResolvedValue({ allowed: true });
     mocks.getInteractionDetails.mockResolvedValue({
-      params: { client_id: 'lobehub-desktop' },
+      params: { client_id: 'northcx-desktop' },
       prompt: { details: {}, name: 'login' },
     });
     mocks.getInteractionResult.mockResolvedValue(
-      'https://app.lobehub.com/oidc/auth/uid-1?resume=1',
+      'https://app.example.com/oidc/auth/uid-1?resume=1',
     );
   });
 
@@ -184,11 +184,11 @@ describe('POST /oidc/consent', () => {
   });
 
   describe('acceptance review client', () => {
-    const RESOURCE = 'urn:lobehub:acceptance:7f0c9a7e-0000-4000-8000-000000000001';
+    const RESOURCE = 'urn:northcx:acceptance:7f0c9a7e-0000-4000-8000-000000000001';
 
     beforeEach(() => {
       mocks.getInteractionDetails.mockResolvedValue({
-        params: { client_id: 'lobehub-acceptance', resource: RESOURCE },
+        params: { client_id: 'northcx-acceptance', resource: RESOURCE },
         prompt: {
           details: { missingResourceScopes: { [RESOURCE]: ['acceptance:review'] } },
           name: 'consent',
@@ -214,7 +214,7 @@ describe('POST /oidc/consent', () => {
       mocks.latestPreviewOrigin.mockResolvedValue('https://pr-12.preview.app');
       mocks.getInteractionDetails.mockResolvedValue({
         params: {
-          client_id: 'lobehub-acceptance',
+          client_id: 'northcx-acceptance',
           resource: `${RESOURCE}:https%3A%2F%2Fevil.example`,
         },
         prompt: { details: {}, name: 'consent' },

@@ -52,7 +52,7 @@ const toModes = (rows: { agentId: string; mode: ExplicitMode }[]) =>
 
 const EMPTY_AGENTS: SidebarAgentItem[] = [];
 
-/** My own LobeHub assistants; external runtimes and other people's agents are left out. */
+/** My own NorthCX assistants; external runtimes and other people's agents are left out. */
 export const useMyAgentCandidates = (enabled: boolean) => {
   const isLogin = useUserStore(authSelectors.isLogin);
   const userId = useUserStore(userProfileSelectors.userId);
@@ -117,7 +117,7 @@ export const useSkillAgentStatus = (identifier: string, enabled: boolean) => {
  * A skill sits in an agent's `plugins` list: `pinned` is on, `disabled` is
  * off, and removing it drops the entry. The server answers which agents carry
  * it in one query and applies every write atomically on its side, so no agent's
- * full config is loaded here. Only my own LobeHub assistants count; external
+ * full config is loaded here. Only my own NorthCX assistants count; external
  * runtimes (Claude Code, Codex, …) do not run market skills.
  */
 export const useSkillAgents = (identifier: string, enabled: boolean) => {

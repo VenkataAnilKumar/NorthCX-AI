@@ -26,14 +26,14 @@ describe('matchGoalAgentFilterOptions', () => {
     { agentId: 'agt-a', count: 2 },
     { agentId: 'agt-b', count: 1 },
   ];
-  const titles = { 'agt-a': '目标验收助手', 'agt-b': 'Lobe AI' };
+  const titles = { 'agt-a': '目标验收助手', 'agt-b': 'NorthCX AI' };
 
   it('keeps every option for an empty search', () => {
     expect(matchGoalAgentFilterOptions(options, titles, '  ')).toEqual(options);
   });
 
   it('matches the agent name case-insensitively', () => {
-    expect(matchGoalAgentFilterOptions(options, titles, 'lobe')).toEqual([options[1]]);
+    expect(matchGoalAgentFilterOptions(options, titles, 'northcx')).toEqual([options[1]]);
     expect(matchGoalAgentFilterOptions(options, titles, '验收')).toEqual([options[0]]);
   });
 

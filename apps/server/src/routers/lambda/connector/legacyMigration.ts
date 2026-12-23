@@ -1,5 +1,5 @@
 import { MARKETPLACE_INSTALL_COMPLETED_KEY, MARKETPLACE_TOOL_POLICIES_KEY } from '@northcx/const';
-import type { LobeTool, UserConnectorMigrationPayload } from '@northcx/types';
+import type { NorthCXTool, UserConnectorMigrationPayload } from '@northcx/types';
 
 import {
   ConnectorMcpConnectionType,
@@ -9,7 +9,7 @@ import {
 import { buildCloudMcpManifest, cloudManifestTools } from '@/libs/mcp/cloudManifest';
 
 type LegacyPluginRow = Pick<
-  LobeTool,
+  NorthCXTool,
   'customParams' | 'identifier' | 'manifest' | 'settings' | 'type'
 >;
 
@@ -121,7 +121,7 @@ export const buildConnectorMigrationRow = (
   const settings = settingsRecord(plugin.settings);
   const headers = trimRecord(mcp.headers);
   // Legacy community rows often carry the market's flat manifest shape
-  // (`name` / `description` / `icon`) rather than LobeChat's `meta` object.
+  // (`name` / `description` / `icon`) rather than NorthCX's `meta` object.
   const manifest = plugin.manifest as
     | {
         description?: string;

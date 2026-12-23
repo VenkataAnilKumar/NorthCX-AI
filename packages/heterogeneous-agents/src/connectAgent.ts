@@ -27,7 +27,7 @@ export const getHeterogeneousAgentAvatar = (iconId: string) =>
 
 /**
  * One connectable agent. `kind` mirrors the domain split: `cli` agents use
- * stream adapters, `runtime` agents are LobeHub-shipped local runtimes, and
+ * stream adapters, `runtime` agents are NorthCX-shipped local runtimes, and
  * `external` agents bring their own runtime and run one turn at a time on a
  * device — the built-in presets (OpenClaw, Hermes) and the agents a person
  * registered on that device (`type: 'external'` plus `externalAgentId`).

@@ -41,41 +41,41 @@ const sandboxReadFileResult = (
   content: string,
   state: { endLine?: number; startLine?: number; totalLines?: number; truncated?: boolean } = {},
 ) =>
-  toolMessage('lobe-cloud-sandbox', 'readFile', content, {
+  toolMessage('northcx-cloud-sandbox', 'readFile', content, {
     plugin: {
       apiName: 'readFile',
       arguments: JSON.stringify({ path, ...state }),
-      identifier: 'lobe-cloud-sandbox',
+      identifier: 'northcx-cloud-sandbox',
     },
     pluginState: { path, ...state },
   });
 
 const sandboxWriteFileResult = (path: string) =>
-  toolMessage('lobe-cloud-sandbox', 'writeFile', `Successfully wrote to ${path}`, {
+  toolMessage('northcx-cloud-sandbox', 'writeFile', `Successfully wrote to ${path}`, {
     plugin: {
       apiName: 'writeFile',
       arguments: JSON.stringify({ path }),
-      identifier: 'lobe-cloud-sandbox',
+      identifier: 'northcx-cloud-sandbox',
     },
     pluginState: { path, success: true },
   });
 
 const localWriteFileResult = (path: string) =>
-  toolMessage('lobe-local-system', 'writeFile', `Successfully wrote to ${path}`, {
+  toolMessage('northcx-local-system', 'writeFile', `Successfully wrote to ${path}`, {
     plugin: {
       apiName: 'writeFile',
       arguments: JSON.stringify({ path }),
-      identifier: 'lobe-local-system',
+      identifier: 'northcx-local-system',
     },
     pluginState: { path, success: true },
   });
 
 const sandboxCommandResult = (apiName: 'executeCode' | 'runCommand', content: string) =>
-  toolMessage('lobe-cloud-sandbox', apiName, content, {
+  toolMessage('northcx-cloud-sandbox', apiName, content, {
     plugin: {
       apiName,
       arguments: JSON.stringify({ command: 'pnpm test' }),
-      identifier: 'lobe-cloud-sandbox',
+      identifier: 'northcx-cloud-sandbox',
     },
     pluginState: { success: true },
   });

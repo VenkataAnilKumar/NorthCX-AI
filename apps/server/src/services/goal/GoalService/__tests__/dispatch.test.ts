@@ -7,7 +7,7 @@ import { AcceptanceModel } from '@/database/models/acceptance';
 import { TaskModel } from '@/database/models/task';
 import { WorkModel } from '@/database/models/work';
 import { documents, goals, tasks, taskTopics } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { TaskService } from '../../../task';
 import { TaskRunnerService } from '../../../taskRunner';
@@ -42,7 +42,7 @@ const sharedBacklog = (userId: string): typeof documents.$inferInsert => ({
   userId,
 });
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'goal-service-test-user';
 
 registerGoalServiceTestCleanup(serverDB, userId);
@@ -437,11 +437,11 @@ describe('GoalService', () => {
     await workModel.registerExternal({
       changeType: 'created',
       identifier: 'ENG-7',
-      resourceId: 'lobehub/lobehub#7',
+      resourceId: 'northcx/northcx#7',
       resourceType: 'github_issue',
       rootOperationId: 'op-delivered',
       title: 'The delivered issue',
-      toolIdentifier: 'lobe-github',
+      toolIdentifier: 'northcx-github',
       toolName: 'createIssue',
     });
     await taskModel.updateStatus(created.taskId!, 'completed');
@@ -465,11 +465,11 @@ describe('GoalService', () => {
     await serverDB.insert(taskTopics).values(deliveredTopic(created.taskId!, userId));
     await workModel.registerExternal({
       changeType: 'created',
-      resourceId: 'lobehub/lobehub#8',
+      resourceId: 'northcx/northcx#8',
       resourceType: 'github_issue',
       rootOperationId: 'op-delivered',
       title: 'Delivered once',
-      toolIdentifier: 'lobe-github',
+      toolIdentifier: 'northcx-github',
       toolName: 'createIssue',
     });
     await taskModel.updateStatus(created.taskId!, 'completed');
@@ -511,7 +511,7 @@ describe('GoalService', () => {
       changeType: 'created',
       documentId: backlog.id,
       rootOperationId: 'op-wrote-it-first',
-      toolIdentifier: 'lobehub-notebook',
+      toolIdentifier: 'northcx-notebook',
       toolName: 'createDocument',
     });
     await serverDB.insert(taskTopics).values(deliveredTopic(created.taskId!, userId));
@@ -519,7 +519,7 @@ describe('GoalService', () => {
       changeType: 'updated',
       documentId: backlog.id,
       rootOperationId: 'op-delivered',
-      toolIdentifier: 'lobe-agent-documents',
+      toolIdentifier: 'northcx-agent-documents',
       toolName: 'modifyNodes',
     });
     await taskModel.updateStatus(created.taskId!, 'completed');
@@ -560,7 +560,7 @@ describe('GoalService', () => {
       changeType: 'created',
       documentId: backlog.id,
       rootOperationId: 'op-first',
-      toolIdentifier: 'lobe-agent-documents',
+      toolIdentifier: 'northcx-agent-documents',
       toolName: 'createDocument',
     });
     await taskModel.updateStatus(first.taskId!, 'completed');
@@ -582,7 +582,7 @@ describe('GoalService', () => {
       changeType: 'created',
       documentId: backlog.id,
       rootOperationId: 'op-second',
-      toolIdentifier: 'lobehub-notebook',
+      toolIdentifier: 'northcx-notebook',
       toolName: 'createDocument',
     });
     await taskModel.updateStatus(second.taskId!, 'completed');

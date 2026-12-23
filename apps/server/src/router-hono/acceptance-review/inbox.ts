@@ -13,7 +13,7 @@ import {
   verifyRuns,
   workspaces,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { resolveReviewAccess } from '@/server/services/acceptanceReview/access';
 import { projectReview } from '@/server/services/acceptanceReview/projection';
 
@@ -27,7 +27,7 @@ const FINISHED = new Set(['accepted', 'closed']);
 
 type InboxPhase = 'delivered' | 'failed' | 'running';
 
-const latestRunTime = async (db: LobeChatDatabase, acceptanceId: string) => {
+const latestRunTime = async (db: NorthCXDatabase, acceptanceId: string) => {
   const [run] = await db
     .select({ updatedAt: verifyRuns.updatedAt })
     .from(verifyRuns)
@@ -39,7 +39,7 @@ const latestRunTime = async (db: LobeChatDatabase, acceptanceId: string) => {
 
 // A send-back reruns the Task without recording a reject decision, so deliveries are counted from
 // the verify rounds that produced a result: every run of the Task opens one.
-const deliveryNumber = async (db: LobeChatDatabase, acceptanceId: string) => {
+const deliveryNumber = async (db: NorthCXDatabase, acceptanceId: string) => {
   const [row] = await db
     .select({ n: countDistinct(verifyRuns.id) })
     .from(verifyRuns)
@@ -48,7 +48,7 @@ const deliveryNumber = async (db: LobeChatDatabase, acceptanceId: string) => {
   return Math.max(Number(row?.n ?? 0), 1);
 };
 
-const taskLink = async (db: LobeChatDatabase, taskId: string) => {
+const taskLink = async (db: NorthCXDatabase, taskId: string) => {
   const [row] = await db
     .select({ identifier: tasks.identifier, slug: workspaces.slug })
     .from(tasks)
@@ -60,7 +60,7 @@ const taskLink = async (db: LobeChatDatabase, taskId: string) => {
   return { identifier: row.identifier, path: row.slug ? `/${row.slug}${path}` : path };
 };
 
-const createSiteLookup = (db: LobeChatDatabase, userId: string) => {
+const createSiteLookup = (db: NorthCXDatabase, userId: string) => {
   const model = new AcceptanceReviewModel(db);
   const sites = new Map<string, Promise<{ name: string; order: string[] } | undefined>>();
   const load = async (siteId: string) => {
@@ -86,7 +86,7 @@ const createSiteLookup = (db: LobeChatDatabase, userId: string) => {
 };
 
 const describeRound = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   row: AcceptanceReview,
   site: { name: string; order: string[] },
 ) => {

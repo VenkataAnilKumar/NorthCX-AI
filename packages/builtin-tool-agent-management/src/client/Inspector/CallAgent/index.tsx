@@ -42,7 +42,7 @@ export const CallAgentInspector = memo<BuiltinInspectorProps<CallAgentParams>>(
       return (
         <div className={styles.root}>
           <span className={shinyTextStyles.shinyText}>
-            {t('builtins.lobe-agent-management.apiName.callAgent')}
+            {t('builtins.northcx-agent-management.apiName.callAgent')}
           </span>
         </div>
       );
@@ -53,7 +53,7 @@ export const CallAgentInspector = memo<BuiltinInspectorProps<CallAgentParams>>(
     return (
       <Flexbox horizontal align={'center'} className={styles.root} gap={8}>
         <span className={cx(styles.title, isArgumentsStreaming && shinyTextStyles.shinyText)}>
-          {t('builtins.lobe-agent-management.inspector.callAgent.sync')}
+          {t('builtins.northcx-agent-management.inspector.callAgent.sync')}
         </span>
         {agentMeta && (
           <AgentAvatar

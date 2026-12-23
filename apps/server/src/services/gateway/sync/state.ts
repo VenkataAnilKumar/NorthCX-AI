@@ -30,7 +30,7 @@ import {
 } from '../runtimeStatus';
 import type { ActualConnectionsSnapshot, DesiredGatewayConnection } from './types';
 
-const log = debug('lobe-server:service:gateway');
+const log = debug('northcx-server:service:gateway');
 
 /** Slice of the desired set whose platforms route to `host`. */
 export function hostDesiredSlice(

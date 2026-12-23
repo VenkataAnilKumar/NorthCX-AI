@@ -11,7 +11,7 @@ const styles = stylex.create({
     flexDirection: 'column',
     gap,
     minWidth: 0,
-    padding: densityTokens['--lobe-density-card-padding'],
+    padding: densityTokens['--northcx-density-card-padding'],
   }),
 });
 

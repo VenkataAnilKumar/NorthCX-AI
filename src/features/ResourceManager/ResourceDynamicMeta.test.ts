@@ -4,17 +4,17 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { useFileStore } from '@/store/file';
 import { useKnowledgeBaseStore } from '@/store/library';
 import { usePageStore } from '@/store/page';
-import type { LobeDocument } from '@/types/document';
+import type { NorthCXDocument } from '@/types/document';
 import type { FileListItem } from '@/types/files';
 import type { KnowledgeBaseItem } from '@/types/knowledgeBase';
 
 import { useDocsItemTitle, useLibraryTitle } from './ResourceDynamicMeta';
 
 const seedPage = (id: string, title: string) =>
-  usePageStore.setState({ pageDetailMap: { [id]: { id, title } as LobeDocument } });
+  usePageStore.setState({ pageDetailMap: { [id]: { id, title } as NorthCXDocument } });
 
 const seedDocument = (id: string, title: string) =>
-  useFileStore.setState({ documentMap: { [id]: { document: { id, title } as LobeDocument } } });
+  useFileStore.setState({ documentMap: { [id]: { document: { id, title } as NorthCXDocument } } });
 
 describe('useDocsItemTitle', () => {
   afterEach(() => {

@@ -1,8 +1,8 @@
 'use client';
 
 import {
-  Avatar as LobeAvatar,
-  type AvatarProps as LobeAvatarProps,
+  Avatar as NorthCXAvatar,
+  type AvatarProps as NorthCXAvatarProps,
   parseAgentAvatar,
 } from '@lobehub/ui';
 import { memo, type ReactNode } from 'react';
@@ -13,7 +13,7 @@ import { pickDomProps } from '@/components/AgentAvatar/resolve';
 import { remoteAvatarSrc, resolveAvatar } from './fallback';
 import { useBrokenSrc } from './useBrokenSrc';
 
-export interface AvatarProps extends LobeAvatarProps {
+export interface AvatarProps extends NorthCXAvatarProps {
   /**
    * Rendered in place of the whole avatar when the image fails to load,
    * instead of the name's initials.
@@ -86,7 +86,7 @@ const Avatar = memo<AvatarProps>(
     });
 
     return (
-      <LobeAvatar
+      <NorthCXAvatar
         {...rest}
         alt={imgAlt}
         avatar={resolved.avatar}

@@ -116,7 +116,7 @@ const writeRow = (id: string, path: string) => ({
   arguments: JSON.stringify({ path }),
   createdAt: new Date(`2026-07-20T00:0${id.length}:00.000Z`),
   id,
-  identifier: 'lobe-cloud-sandbox',
+  identifier: 'northcx-cloud-sandbox',
   state: { path, success: true },
   toolCallId: `tc-${id}`,
 });
@@ -127,7 +127,7 @@ const exportRow = (id: string, path: string) => ({
   arguments: JSON.stringify({ path }),
   createdAt: new Date(`2026-07-20T00:0${id.length}:00.000Z`),
   id,
-  identifier: 'lobe-cloud-sandbox',
+  identifier: 'northcx-cloud-sandbox',
   state: { downloadUrl: `https://f/${id}`, filename: path.split('/').pop(), path },
   toolCallId: `tc-${id}`,
 });
@@ -353,7 +353,7 @@ describe('registerWorksForOperation', () => {
       title: 'deck.pptx',
       // Stable dedup key → one version per operation (DB enforces idempotency).
       toolCallId: 'op:op-1',
-      toolIdentifier: 'lobe-cloud-sandbox',
+      toolIdentifier: 'northcx-cloud-sandbox',
       toolName: 'writeFile',
       topicId: 'topic-1',
       userId: 'user-1',
@@ -377,7 +377,7 @@ describe('registerWorksForOperation', () => {
       arguments: JSON.stringify({ path }),
       createdAt: new Date('2026-07-20T00:01:00.000Z'),
       id,
-      identifier: 'lobe-cloud-sandbox',
+      identifier: 'northcx-cloud-sandbox',
       intervention: { status },
       state: undefined,
       toolCallId: `tc-${id}`,
@@ -405,7 +405,7 @@ describe('registerWorksForOperation', () => {
         arguments: JSON.stringify({ path: '/mnt/data/deck.pptx' }),
         createdAt: new Date('2026-07-20T00:02:00.000Z'),
         id: 'edit-2',
-        identifier: 'lobe-cloud-sandbox',
+        identifier: 'northcx-cloud-sandbox',
         state: { linesAdded: 3, linesDeleted: 1, path: '/mnt/data/deck.pptx' },
         toolCallId: 'tc-edit-2',
       },
@@ -588,7 +588,7 @@ describe('registerWorksForOperation', () => {
         arguments: JSON.stringify({ code: 'make_deck()' }),
         createdAt: new Date('2026-07-20T00:01:00.000Z'),
         id: 'exec-1',
-        identifier: 'lobe-cloud-sandbox',
+        identifier: 'northcx-cloud-sandbox',
         state: { success: true },
         toolCallId: 'tc-exec-1',
       },
@@ -604,7 +604,7 @@ describe('registerWorksForOperation', () => {
       filePath: '/workspace/deck.pptx',
       messageId: 'bb',
       title: 'deck.pptx',
-      toolIdentifier: 'lobe-cloud-sandbox',
+      toolIdentifier: 'northcx-cloud-sandbox',
       toolName: 'exportFile',
     });
   });
@@ -678,7 +678,7 @@ describe('registerWorksForOperation', () => {
 
     it.each([
       [
-        'lobe-cloud-sandbox',
+        'northcx-cloud-sandbox',
         {
           ...exportRow('bb', '/workspace/report.docx'),
           state: { ...exportRow('bb', '/workspace/report.docx').state, fileId: 'file-exported' },
@@ -1007,7 +1007,7 @@ describe('registerWorksForOperation · shell github works', () => {
       codexCommandRow(
         'a',
         `git push && gh pr create --title 'Fix tray' --body 'Body'`,
-        'https://github.com/lobehub/lobehub/pull/17654\n',
+        'https://github.com/northcx/northcx/pull/17654\n',
       ),
     ]);
 
@@ -1022,7 +1022,7 @@ describe('registerWorksForOperation · shell github works', () => {
         data: expect.objectContaining({
           command: `git push && gh pr create --title 'Fix tray' --body 'Body'`,
           exitCode: 0,
-          output: 'https://github.com/lobehub/lobehub/pull/17654\n',
+          output: 'https://github.com/northcx/northcx/pull/17654\n',
         }),
         messageId: 'a',
         rootOperationId: 'op-1',
@@ -1050,7 +1050,7 @@ describe('registerWorksForOperation · shell github works', () => {
       codexCommandRow(
         'a',
         `gh pr create --title 'Fix tray'`,
-        'https://github.com/lobehub/lobehub/pull/17654\n',
+        'https://github.com/northcx/northcx/pull/17654\n',
       ),
     ]);
 
@@ -1067,8 +1067,8 @@ describe('registerWorksForOperation · shell github works', () => {
     mockListPlugins.mockResolvedValue([
       claudeCodeBashRow(
         'b',
-        `gh issue edit 952 --repo lobehub/lobehub --title 'Better'`,
-        'https://github.com/lobehub/lobehub/issues/952',
+        `gh issue edit 952 --repo northcx/northcx --title 'Better'`,
+        'https://github.com/northcx/northcx/issues/952',
       ),
     ]);
 
@@ -1078,7 +1078,7 @@ describe('registerWorksForOperation · shell github works', () => {
       expect.objectContaining({
         data: expect.objectContaining({
           exitCode: undefined,
-          output: 'https://github.com/lobehub/lobehub/issues/952',
+          output: 'https://github.com/northcx/northcx/issues/952',
         }),
         toolIdentifier: 'claude-code',
         toolName: 'Bash',
@@ -1094,7 +1094,7 @@ describe('registerWorksForOperation · shell github works', () => {
       // exitCode rides the data blob; exclusion here is the state error signal.
       { ...codexCommandRow('c', `gh pr create --title 'x'`, 'boom', 1), state: { error: 'boom' } },
       // Passes the cheap `gh ` pre-filter but is read-only → normalizes to null.
-      claudeCodeBashRow('d', 'gh pr view 17654', 'https://github.com/lobehub/lobehub/pull/17654'),
+      claudeCodeBashRow('d', 'gh pr view 17654', 'https://github.com/northcx/northcx/pull/17654'),
       // No `gh ` in the command at all → dropped before the model is consulted.
       claudeCodeBashRow('e', 'ls -la', 'README.md'),
     ]);
@@ -1117,7 +1117,7 @@ describe('registerWorksForOperation · shell github works', () => {
       codexCommandRow(
         'e',
         `gh pr create --title 'Fix'`,
-        'https://github.com/lobehub/lobehub/pull/1',
+        'https://github.com/northcx/northcx/pull/1',
       ),
     ]);
 
@@ -1139,7 +1139,7 @@ describe('registerWorksForOperation · shell github works', () => {
       codexCommandRow(
         'f',
         `gh pr create --title 'Fix'`,
-        'https://github.com/lobehub/lobehub/pull/2',
+        'https://github.com/northcx/northcx/pull/2',
       ),
     ]);
 
@@ -1161,7 +1161,7 @@ describe('registerWorksForOperation · shell github works', () => {
       codexCommandRow(
         'g',
         `gh pr create --title 'Fix'`,
-        'https://github.com/lobehub/lobehub/pull/3',
+        'https://github.com/northcx/northcx/pull/3',
       ),
     ]);
 

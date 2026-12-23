@@ -27,12 +27,12 @@ import {
   topics,
   users,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { MessageModel, toVisitorMessage } from '../../message';
 import { WorkModel } from '../../work';
 import { codeEmbedding } from '../fixtures/embedding';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'message-query-test';
 const otherUserId = 'message-query-test-other';
@@ -691,7 +691,7 @@ describe('MessageModel Query Tests', () => {
       };
 
       it('keeps the newest turns (final answer) instead of the oldest when truncated', async () => {
-        const topicId = 't-lobe12011-newest';
+        const topicId = 't-northcx12011-newest';
         // 5 rounds x (1 user + 2 assistant) = 15 mainline messages; page size 4.
         const { lastId } = await seedRounds(topicId, 5, 2);
 
@@ -704,7 +704,7 @@ describe('MessageModel Query Tests', () => {
       });
 
       it('aligns the lower boundary to a round start (mainline user message)', async () => {
-        const topicId = 't-lobe12011-align';
+        const topicId = 't-northcx12011-align';
         const { lastId } = await seedRounds(topicId, 5, 2); // page boundary lands mid-round
 
         const result = await messageModel.query({ topicId, current: 0, pageSize: 4 });
@@ -719,7 +719,7 @@ describe('MessageModel Query Tests', () => {
       });
 
       it('keeps an oversized single round whole rather than trimming to empty', async () => {
-        const topicId = 't-lobe12011-huge';
+        const topicId = 't-northcx12011-huge';
         // One round of 1 user + 6 assistant steps = 7 messages; page size 4. The
         // newest page contains no user message, so the never-empty guard keeps it.
         const { lastId } = await seedRounds(topicId, 1, 6);
@@ -779,7 +779,7 @@ describe('MessageModel Query Tests', () => {
       });
 
       it('reproduces the amplified trim: a giant mid-topic round shrinks page 0 to the last round', async () => {
-        const topicId = 't-lobe13716-repro';
+        const topicId = 't-northcx13716-repro';
         // Rounds of 4 / 12 / 4 messages; page size 10. The newest 10 rows cut
         // into the giant round 2, and the round-start trim jumps all the way to
         // round 3 — page 0 keeps only 4 of the 20 messages.
@@ -793,7 +793,7 @@ describe('MessageModel Query Tests', () => {
       });
 
       it('walks the full history through before cursors with no gaps or duplicates', async () => {
-        const topicId = 't-lobe13716-walk';
+        const topicId = 't-northcx13716-walk';
         const { allIds } = await seedVariableRounds(topicId, [3, 11, 3]);
 
         const pageSize = 10;
@@ -835,7 +835,7 @@ describe('MessageModel Query Tests', () => {
       });
 
       it('breaks createdAt ties by id so equal-timestamp rows are neither skipped nor duplicated', async () => {
-        const topicId = 't-lobe13716-tie';
+        const topicId = 't-northcx13716-tie';
         await serverDB.insert(topics).values([{ id: topicId, userId }]);
         const createdAt = new Date(2023, 0, 1, 0, 0);
         await serverDB.insert(messages).values([
@@ -856,7 +856,7 @@ describe('MessageModel Query Tests', () => {
       });
 
       it('windows group nodes to the before page instead of refetching the whole topic', async () => {
-        const topicId = 't-lobe13716-group';
+        const topicId = 't-northcx13716-group';
         await seedVariableRounds(topicId, [3, 11, 3]);
 
         // One group inside the first before page's time window (minute 7.5) and
@@ -1891,7 +1891,7 @@ describe('MessageModel Query Tests', () => {
           rootOperationId,
           title: 'report.md',
           toolCallId: `op:${rootOperationId}`,
-          toolIdentifier: 'lobe-cloud-sandbox',
+          toolIdentifier: 'northcx-cloud-sandbox',
           toolName: 'writeFile',
           topicId: visitorTopicId,
           userId,

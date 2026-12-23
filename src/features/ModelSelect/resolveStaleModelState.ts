@@ -1,9 +1,9 @@
-import { type LobeDefaultAiModelListItem } from 'model-bank';
+import { type NorthCXDefaultAiModelListItem } from 'model-bank';
 
 import { type EnabledProviderWithModels } from '@/types/aiProvider';
 
 export interface StaleModelState {
-  meta?: LobeDefaultAiModelListItem;
+  meta?: NorthCXDefaultAiModelListItem;
   /**
    * `notEnabled`: the model exists in the builtin bank but is not enabled —
    * still routable server-side, so features using it keep working.
@@ -15,13 +15,13 @@ export interface StaleModelState {
    */
   status: 'notEnabled' | 'redirected' | 'removed' | 'restricted';
   /** The successor model's metadata; only set for `redirected`. */
-  successor?: LobeDefaultAiModelListItem;
+  successor?: NorthCXDefaultAiModelListItem;
   /** The successor model's id; only set for `redirected`. */
   successorId?: string;
 }
 
 export interface ResolveStaleModelStateContext {
-  builtinAiModelList: LobeDefaultAiModelListItem[];
+  builtinAiModelList: NorthCXDefaultAiModelListItem[];
   enabledList: EnabledProviderWithModels[];
   /** Business policy hiding models from this user; a hidden saved value is `restricted`. */
   isModelHidden?: (modelId: string, providerId: string) => boolean;
@@ -93,7 +93,7 @@ export const resolveStaleModelState = (
       displayName: enabledModel.displayName,
       id: enabledModel.id,
       providerId: value.provider,
-    } as LobeDefaultAiModelListItem;
+    } as NorthCXDefaultAiModelListItem;
     return { meta, status: 'restricted' };
   }
 

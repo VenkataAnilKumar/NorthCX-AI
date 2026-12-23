@@ -83,7 +83,7 @@ describe('getTargetSelectValue', () => {
     expect(getTargetSelectValue('auto', undefined)).toBeUndefined();
   });
 
-  it('selects "Auto" for a LobeHub agent, and never "No device"', () => {
+  it('selects "Auto" for a NorthCX agent, and never "No device"', () => {
     expect(getTargetSelectValue('none', undefined, { builtin: true })).toBeUndefined();
     expect(getTargetSelectValue('auto', undefined, { builtin: true })).toBe('target:auto');
     expect(getTargetSelectValue('device', undefined, { builtin: true })).toBeUndefined();

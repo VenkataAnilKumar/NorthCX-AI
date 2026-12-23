@@ -41,7 +41,7 @@ const createProject = async () => {
     .returning();
   const [project] = await serverDB
     .insert(projects)
-    .values({ coordinatorAgentId: coordinator.id, name: 'LobeHub Cloud', userId })
+    .values({ coordinatorAgentId: coordinator.id, name: 'NorthCX Cloud', userId })
     .returning();
   return project;
 };

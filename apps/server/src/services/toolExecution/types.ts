@@ -1,5 +1,5 @@
-import { type LobeToolManifest } from '@northcx/context-engine';
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXToolManifest } from '@northcx/context-engine';
+import { type NorthCXDatabase } from '@northcx/database';
 import type { McpElicitationContinuation } from '@northcx/mcp-elicitation';
 import {
   type AgentShareVisitorContext,
@@ -218,7 +218,7 @@ export interface ToolExecutionContext {
   agentId?: string;
   /**
    * Server-side "call agent member" runner, injected per tool call by the agent
-   * runtime for group orchestration. The `lobe-group-management` server tool
+   * runtime for group orchestration. The `northcx-group-management` server tool
    * calls `agentMember.run(...)` to fork member op(s) and returns a `deferred`
    * result; the member barrier backfills + resumes/finishes the parked supervisor.
    */
@@ -277,7 +277,7 @@ export interface ToolExecutionContext {
   /**
    * Todo items as of this tool call, reconstructed from the operation's message
    * history by the runtime executors — the tool-execution counterpart of what
-   * `serverCallLlmContextBuilder` feeds the prompt. The lobe-agent runtime needs
+   * `serverCallLlmContextBuilder` feeds the prompt. The northcx-agent runtime needs
    * it because its own store (the topic's plan document) only exists after
    * `createPlan`, so an agent that only ever calls `createTodos` would otherwise
    * read back an empty list on every subsequent call.
@@ -322,7 +322,7 @@ export interface ToolExecutionContext {
   /**
    * Legacy agent invocation callback forwarded from RuntimeExecutorContext.
    * Kept for tool runtimes that still dispatch through exec_sub_agent style
-   * flows; `lobe-agent.callSubAgent` uses the per-call `subAgent` runner below.
+   * flows; `northcx-agent.callSubAgent` uses the per-call `subAgent` runner below.
    */
   execSubAgent?: (params: ExecSubAgentParams) => Promise<unknown>;
   /**
@@ -372,7 +372,7 @@ export interface ToolExecutionContext {
   messageId?: string;
   /**
    * Model driving this run (`state.modelRuntimeConfig.model`). Device commands
-   * export it as `LOBEHUB_MODEL`.
+   * export it as `NORTHCX_MODEL`.
    */
   model?: string;
   /**
@@ -402,7 +402,7 @@ export interface ToolExecutionContext {
   }[];
   /**
    * Provider of {@link model} (`state.modelRuntimeConfig.provider`). Device
-   * commands export it as `LOBEHUB_PROVIDER`.
+   * commands export it as `NORTHCX_PROVIDER`.
    */
   provider?: string;
   /** Root AI runtime operation ID used to aggregate artifacts produced by one run. */
@@ -415,8 +415,8 @@ export interface ToolExecutionContext {
   runSkillIds?: string[];
   /** Conversation scope captured when the operation was created */
   scope?: string | null;
-  /** Server database for LobeHub Skills execution */
-  serverDB?: LobeChatDatabase;
+  /** Server database for NorthCX Skills execution */
+  serverDB?: NorthCXDatabase;
   /** Skip low-level result truncation so the AgentRuntime boundary can archive full content first. */
   skipResultTruncation?: boolean;
   /**
@@ -432,13 +432,13 @@ export interface ToolExecutionContext {
   threadId?: string | null;
   /**
    * Todo-mutating calls made right before this one with no other tool call in
-   * between, counted by the runtime executors. The lobe-agent todo APIs pause
+   * between, counted by the runtime executors. The northcx-agent todo APIs pause
    * once it reaches their limit.
    */
   todoCallStreak?: number;
   /** Stable LLM tool call ID for structured tool outcome identity. */
   toolCallId?: string;
-  toolManifestMap: Record<string, LobeToolManifest>;
+  toolManifestMap: Record<string, NorthCXToolManifest>;
   /** Source tool result message ID, when it already exists. */
   toolMessageId?: string;
   /**

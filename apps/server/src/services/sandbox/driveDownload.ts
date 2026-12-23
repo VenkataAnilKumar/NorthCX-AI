@@ -7,7 +7,7 @@ import type { PreSignedUpload } from '@/server/modules/S3';
 import { type SandboxStorageExportResult, SandboxStorageFilesError } from './storageFiles';
 import type { SandboxService } from './types';
 
-const log = debug('lobe-server:sandbox:drive-download');
+const log = debug('northcx-server:sandbox:drive-download');
 
 /**
  * Ceiling on what one download packs or carries: the bytes of the files it
@@ -55,7 +55,7 @@ export type DriveCopyPurpose = 'download' | 'preview';
 export const DRIVE_DOWNLOAD_PREFIX = 'sandbox-drive-downloads/';
 
 /** Marks the one line of the command's output that is its answer. */
-const RESULT_MARKER = 'LOBE_DRIVE_DOWNLOAD_RESULT ';
+const RESULT_MARKER = 'NORTHCX_DRIVE_DOWNLOAD_RESULT ';
 
 /**
  * Packs (a folder) or takes as it is (a file) one path on the drive and PUTs it
@@ -91,7 +91,7 @@ def done(**result):
     sys.stdout.flush()
     sys.exit(0)
 
-params = json.loads(base64.b64decode(os.environ["LOBE_DRIVE_DOWNLOAD"]).decode("utf-8"))
+params = json.loads(base64.b64decode(os.environ["NORTHCX_DRIVE_DOWNLOAD"]).decode("utf-8"))
 max_bytes = int(params["maxBytes"])
 max_files = int(params["maxFiles"])
 
@@ -317,7 +317,7 @@ export const buildDriveDownloadCommand = ({
     'utf8',
   ).toString('base64');
 
-  return `LOBE_DRIVE_DOWNLOAD='${payload}' python3 - <<'LOBE_DRIVE_DOWNLOAD_PY'\n${SCRIPT}\nLOBE_DRIVE_DOWNLOAD_PY`;
+  return `NORTHCX_DRIVE_DOWNLOAD='${payload}' python3 - <<'NORTHCX_DRIVE_DOWNLOAD_PY'\n${SCRIPT}\nNORTHCX_DRIVE_DOWNLOAD_PY`;
 };
 
 export type DriveDownloadOutcome =

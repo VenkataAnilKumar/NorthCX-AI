@@ -15,7 +15,7 @@ export interface TraeAcpImagePromptBlock {
 export type TraeAcpPromptBlock = TraeAcpImagePromptBlock | TraeAcpTextPromptBlock;
 
 /**
- * Convert a LobeHub prompt into standard ACP text/image content blocks.
+ * Convert a NorthCX prompt into standard ACP text/image content blocks.
  * Shared by every ACP harness that takes plain ACP prompts (TRAE, Devin, Copilot, Antigravity);
  * the `TraeAcp*` names are kept because `./spawn` already exports them.
  */

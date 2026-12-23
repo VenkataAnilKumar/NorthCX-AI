@@ -67,16 +67,16 @@ describe('toSandboxInitialization', () => {
       toSandboxInitialization({
         configuration: {
           sources: [
-            { kind: 'git', url: 'https://github.com/lobehub/lobehub' },
-            { kind: 'git', path: 'lobe-ui', url: 'https://github.com/lobehub/lobe-ui' },
+            { kind: 'git', url: 'https://github.com/northcx/northcx' },
+            { kind: 'git', path: 'northcx-ui', url: 'https://github.com/northcx/northcx-ui' },
           ],
         },
         id: 'env-1',
         name: 'Two',
       })?.sources,
     ).toEqual([
-      { path: 'lobehub', url: 'https://github.com/lobehub/lobehub' },
-      { path: 'lobe-ui', url: 'https://github.com/lobehub/lobe-ui' },
+      { path: 'northcx', url: 'https://github.com/northcx/northcx' },
+      { path: 'northcx-ui', url: 'https://github.com/northcx/northcx-ui' },
     ]);
   });
 
@@ -92,15 +92,15 @@ describe('toSandboxInitialization', () => {
 
   it('keeps an environment that only declares variables, with nothing to apply to the folder', () => {
     const init = toSandboxInitialization({
-      configuration: { env: { LOBEHUB_ADMIN_URL: 'https://admin.example.com' } },
+      configuration: { env: { NORTHCX_ADMIN_URL: 'https://admin.example.com' } },
       id: 'env_1',
-      name: 'lobe-admin',
+      name: 'northcx-admin',
     });
 
     expect(init).toEqual({
-      env: { LOBEHUB_ADMIN_URL: 'https://admin.example.com' },
+      env: { NORTHCX_ADMIN_URL: 'https://admin.example.com' },
       environmentId: 'env_1',
-      name: 'lobe-admin',
+      name: 'northcx-admin',
       sources: [],
     });
     expect(hasEnvironmentInitWork(init!)).toBe(false);
@@ -111,7 +111,7 @@ describe('withEnvironmentVariables', () => {
   let work: string;
 
   beforeEach(() => {
-    work = mkdtempSync(join(tmpdir(), 'lobe-env-vars-'));
+    work = mkdtempSync(join(tmpdir(), 'northcx-env-vars-'));
     sandbox.home = work;
     sandbox.tmp = work;
   });
@@ -122,9 +122,9 @@ describe('withEnvironmentVariables', () => {
 
   it('exports the variables into the command and whatever it starts', () => {
     const command = withEnvironmentVariables(
-      'bash -c "printenv LOBEHUB_ADMIN_URL"; echo "$REGION"',
+      'bash -c "printenv NORTHCX_ADMIN_URL"; echo "$REGION"',
       {
-        LOBEHUB_ADMIN_URL: 'https://admin.example.com',
+        NORTHCX_ADMIN_URL: 'https://admin.example.com',
         REGION: 'us',
       },
     );
@@ -158,7 +158,7 @@ describe('buildSandboxEnvironmentInitCommand', () => {
   let work: string;
 
   beforeEach(() => {
-    root = mkdtempSync(join(tmpdir(), 'lobe-env-init-'));
+    root = mkdtempSync(join(tmpdir(), 'northcx-env-init-'));
     repo = join(root, 'repo');
     work = join(root, 'work');
     mkdirSync(repo);

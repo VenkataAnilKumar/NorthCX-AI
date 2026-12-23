@@ -38,7 +38,7 @@ describe('MessagesEngine — agent-sent messages', () => {
     const content = await userContent({
       toolDiscoveryConfig: {
         availableTools: [
-          { description: 'Run shell commands', identifier: 'lobe-local-system', name: 'Local' },
+          { description: 'Run shell commands', identifier: 'northcx-local-system', name: 'Local' },
         ],
       },
     });

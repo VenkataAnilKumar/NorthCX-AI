@@ -13,12 +13,12 @@ import {
   workspaceMembers,
   workspaces,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { SkillRegistryError, SkillRegistryService } from './index';
 import { skillRegistryStorage } from './storage';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'skill-registry-service-user';
 const agentId = 'skill-registry-service-agent';
 

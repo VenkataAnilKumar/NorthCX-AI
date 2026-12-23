@@ -3,7 +3,7 @@ import debug from 'debug';
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm';
 
 import { agentOperations, agents, messages } from '@/database/schemas';
-import { type LobeChatDatabase } from '@/database/type';
+import { type NorthCXDatabase } from '@/database/type';
 import { notCopiedTranscript } from '@/database/utils/copiedTranscript';
 import { genRangeWhere, genWhere } from '@/database/utils/genWhere';
 import { hasLiveParentTopic } from '@/database/utils/topicVisibility';
@@ -23,13 +23,13 @@ import {
   mayBeHeterogeneousUsageRow,
 } from './agentUsage';
 
-const log = debug('lobe-usage:service');
+const log = debug('northcx-usage:service');
 
 export class UsageRecordService {
   private userId: string;
   private workspaceId?: string;
-  private db: LobeChatDatabase;
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  private db: NorthCXDatabase;
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.userId = userId;
     this.workspaceId = workspaceId;
     this.db = db;

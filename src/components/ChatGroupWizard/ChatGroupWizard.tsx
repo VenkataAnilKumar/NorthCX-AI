@@ -29,8 +29,8 @@ import ModelSelect from '@/features/ModelSelect';
 import { useSelectableChatModels } from '@/hooks/useSelectableChatModels';
 import { useSessionStore } from '@/store/session';
 import { sx } from '@/styles/sx';
-import { type LobeAgentSession } from '@/types/session';
-import { LobeSessionType } from '@/types/session';
+import { type NorthCXAgentSession } from '@/types/session';
+import { NorthCXSessionType } from '@/types/session';
 
 import { type GroupTemplate } from './templates';
 import { useGroupTemplates } from './templates';
@@ -148,7 +148,7 @@ const TemplateItem = memo<{
 });
 
 const ExistingMemberItem = memo<{
-  agent: LobeAgentSession;
+  agent: NorthCXAgentSession;
   isSelected: boolean;
   onToggle: (_agentId: string) => void;
 }>(({ agent, isSelected, onToggle }) => {
@@ -216,7 +216,7 @@ const ChatGroupWizard = memo<ChatGroupWizardProps>(
     const groupTemplates = useGroupTemplates();
     const enabledModels = useSelectableChatModels();
     const agentSessions = useSessionStore((s) =>
-      (s.sessions || []).filter((session) => session.type === LobeSessionType.Agent),
+      (s.sessions || []).filter((session) => session.type === NorthCXSessionType.Agent),
     );
 
     const visibleAgentSessions = useMemo(

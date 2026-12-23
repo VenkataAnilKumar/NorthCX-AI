@@ -31,13 +31,13 @@ describe('OIDC default clients', () => {
   it('carry the product name under default branding', async () => {
     const names = await loadClientNames();
 
-    expect(names['lobehub-desktop']).toBe('NorthCX Desktop');
+    expect(names['northcx-desktop']).toBe('NorthCX Desktop');
   });
 
   it("name the deployment's own desktop app under custom branding", async () => {
     const names = await loadClientNames({ BRANDING_NAME: 'Acme' });
 
-    expect(names['lobehub-desktop']).toBe('Acme Desktop');
+    expect(names['northcx-desktop']).toBe('Acme Desktop');
   });
 
   it('leave the Lobot clients to the distribution slot', async () => {
@@ -52,7 +52,7 @@ describe('OIDC default clients', () => {
   it('trust no mobile app, browser extension or marketplace until one is set up', async () => {
     const names = await loadClientNames();
 
-    expect(Object.keys(names)).toEqual(['lobehub-desktop', 'lobehub-cli', 'lobehub-acceptance']);
+    expect(Object.keys(names)).toEqual(['northcx-desktop', 'northcx-cli', 'northcx-acceptance']);
   });
 
   it('register the browser extension as a public PKCE client that can stay signed in', async () => {
@@ -63,7 +63,7 @@ describe('OIDC default clients', () => {
     }));
     await import('@northcx/const');
     const { defaultClients } = await import('./config');
-    const client = defaultClients.find((c) => c.client_id === 'lobehub-acceptance-extension');
+    const client = defaultClients.find((c) => c.client_id === 'northcx-acceptance-extension');
 
     expect(client).toMatchObject({
       grant_types: ['authorization_code', 'refresh_token'],
@@ -107,12 +107,12 @@ describe('distribution OIDC clients', () => {
     const { defaultClients } = await loadClients([nativeClient]);
 
     expect(defaultClients.at(-1)).toEqual(nativeClient);
-    expect(defaultClients[0].client_id).toBe('lobehub-desktop');
+    expect(defaultClients[0].client_id).toBe('northcx-desktop');
   });
 
   it('refuses a business client that reuses a built-in client id', async () => {
-    await expect(loadClients([{ ...nativeClient, client_id: 'lobehub-desktop' }])).rejects.toThrow(
-      'OIDC client "lobehub-desktop" is registered more than once',
+    await expect(loadClients([{ ...nativeClient, client_id: 'northcx-desktop' }])).rejects.toThrow(
+      'OIDC client "northcx-desktop" is registered more than once',
     );
   });
 });

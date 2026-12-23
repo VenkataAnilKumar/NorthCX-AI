@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type {
   ChatErrorDispatchContext,
   DeviceUnavailableErrorData,
@@ -15,11 +15,11 @@ import { hookDispatcher } from '@/server/services/agentRuntime/hooks';
 
 import type { DeviceDispatchRoute } from '../helpers/heteroErrors';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 /** The part of `HeteroDispatchDeps` that settling a dispatch failure needs. */
 export interface HeteroDispatchErrorDeps {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /**
    * A share visitor run: its topic and messages are visitor rows, which the
    * models hide unless opted in, so settling the run must opt in too.

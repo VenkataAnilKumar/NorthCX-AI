@@ -72,9 +72,9 @@ Given('用户在受限宽度下打开 Home 页面', async function (this: Custom
   // about the two-column layout, so store the Full preset (every widget shown)
   // and the rail preference and reload, as a user who opened them would.
   await this.page.evaluate(() => {
-    const status = JSON.parse(localStorage.getItem('LOBE_SYSTEM_STATUS') ?? '{}');
+    const status = JSON.parse(localStorage.getItem('NORTHCX_SYSTEM_STATUS') ?? '{}');
     localStorage.setItem(
-      'LOBE_SYSTEM_STATUS',
+      'NORTHCX_SYSTEM_STATUS',
       JSON.stringify({
         ...status,
         hiddenHomeWidgets: [],

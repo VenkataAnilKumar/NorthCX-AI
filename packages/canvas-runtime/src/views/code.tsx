@@ -17,15 +17,15 @@ const CodeBlock = memo<{ code: string; filename?: string; language?: string }>(
         .then((next) => {
           if (live) setHtml(next);
         })
-        .catch((error) => console.error('[lobe-canvas] code highlighting failed', error));
+        .catch((error) => console.error('[northcx-canvas] code highlighting failed', error));
       return () => {
         live = false;
       };
     }, [code, language]);
 
     return (
-      <div data-lobe-canvas-code="">
-        <div data-lobe-canvas-code-header="">
+      <div data-northcx-canvas-code="">
+        <div data-northcx-canvas-code-header="">
           <span>{filename || language || 'text'}</span>
           <CopyButton content={code} size={'small'} />
         </div>
@@ -44,7 +44,7 @@ const CodeBlock = memo<{ code: string; filename?: string; language?: string }>(
 CodeBlock.displayName = 'CanvasCodeBlock';
 
 export const codeViews: Record<string, CanvasView> = {
-  'lobe-code': ({ props, text }) => (
+  'northcx-code': ({ props, text }) => (
     <CodeBlock code={normalizeCodeText(text)} filename={props.filename} language={props.language} />
   ),
 };

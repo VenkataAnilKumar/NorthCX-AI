@@ -5,7 +5,7 @@ import { eq } from 'drizzle-orm';
 import { RbacModel } from '@/database/models/rbac';
 import { hasActiveWorkspaceMembership } from '@/database/models/workspace';
 import { agentOperations } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { assertOIDCUserActive } from '@/libs/oidc-provider/access-control';
 import type {
   HeteroOperationCapability,
@@ -49,7 +49,7 @@ export const resolveActiveHeteroOperationPrincipal = async (params: {
   allowTerminalOperation?: boolean;
   capability: HeteroOperationCapability;
   claims: HeteroOperationJwtClaims;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   operationId: string;
 }): Promise<ActiveHeteroOperationPrincipal> => {
   const { allowTerminalOperation, capability, claims, db, operationId } = params;

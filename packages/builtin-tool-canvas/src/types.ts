@@ -1,7 +1,7 @@
 import type { CanvasChangeSet, CanvasFileWrite, CanvasIssue } from '@northcx/canvas';
 import type { CanvasWorkVersionMetadata } from '@northcx/types';
 
-export const CanvasIdentifier = 'lobe-canvas';
+export const CanvasIdentifier = 'northcx-canvas';
 
 export const CanvasApiName = {
   createCanvas: 'createCanvas',

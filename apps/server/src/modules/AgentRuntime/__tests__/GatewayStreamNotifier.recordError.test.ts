@@ -45,7 +45,7 @@ describe('GatewayStreamNotifier recordError', () => {
     const data = await endEventData({
       finalState: {
         error: { message: '429', type: 'RateLimitExceeded' },
-        modelRuntimeConfig: { model: 'claude-opus-5', provider: 'lobehub' },
+        modelRuntimeConfig: { model: 'claude-opus-5', provider: 'northcx' },
       },
       reason: 'error',
     });
@@ -55,11 +55,11 @@ describe('GatewayStreamNotifier recordError', () => {
 
   it('classifies by the configured provider, not the upstream named in the error body', async () => {
     // On our provider the normalized error names the upstream the router
-    // reached, never `lobehub` — trusting it would hide our own rate limit.
+    // reached, never `northcx` — trusting it would hide our own rate limit.
     const data = await endEventData({
       finalState: {
         error: { body: { provider: 'azure' }, message: '429', type: 'RateLimitExceeded' },
-        modelRuntimeConfig: { model: 'gpt-5.6-sol', provider: 'lobehub' },
+        modelRuntimeConfig: { model: 'gpt-5.6-sol', provider: 'northcx' },
       },
       reason: 'error',
     });
@@ -78,7 +78,7 @@ describe('GatewayStreamNotifier recordError', () => {
           message: 'Request blocked.',
           type: 403,
         },
-        modelRuntimeConfig: { model: 'deepseek-flash', provider: 'lobehub' },
+        modelRuntimeConfig: { model: 'deepseek-flash', provider: 'northcx' },
       },
       reason: 'error',
     });

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { LobeZhipuAI, params } from './index';
+import { NorthCXZhipuAI, params } from './index';
 
 vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: vi.fn().mockResolvedValue([]),
@@ -10,10 +10,10 @@ vi.mock('@northcx/business-model-bank/model-config', () => ({
 // Mock the console.error to avoid polluting test output
 vi.spyOn(console, 'error').mockImplementation(() => {});
 
-let instance: InstanceType<typeof LobeZhipuAI>;
+let instance: InstanceType<typeof NorthCXZhipuAI>;
 
 beforeEach(() => {
-  instance = new LobeZhipuAI({ apiKey: 'test' });
+  instance = new NorthCXZhipuAI({ apiKey: 'test' });
 
   // Mock chat.completions.create
   vi.spyOn(instance['client'].chat.completions, 'create').mockResolvedValue(
@@ -25,7 +25,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-describe('LobeZhipuAI - custom features', () => {
+describe('NorthCXZhipuAI - custom features', () => {
   describe('Debug Configuration', () => {
     it('should disable debug by default', () => {
       delete process.env.DEBUG_ZHIPU_CHAT_COMPLETION;
@@ -43,7 +43,7 @@ describe('LobeZhipuAI - custom features', () => {
 
   describe('handlePayload', () => {
     it('should send mapped model id when modelIdMapping is configured', async () => {
-      const mappedInstance = new LobeZhipuAI({
+      const mappedInstance = new NorthCXZhipuAI({
         apiKey: 'test',
         modelIdMapping: { 'glm-4-alltools': 'upstream-glm-deployment' },
       });
@@ -830,8 +830,8 @@ describe('LobeZhipuAI - custom features', () => {
         {
           headers: {
             'Authorization': 'Bearer test_api_key',
-            'Bigmodel-Organization': 'lobehub',
-            'Bigmodel-Project': 'lobechat',
+            'Bigmodel-Organization': 'northcx',
+            'Bigmodel-Project': 'northcx',
           },
           method: 'GET',
         },
@@ -874,7 +874,7 @@ describe('LobeZhipuAI - custom features', () => {
       const mockClient = { apiKey: 'test_api_key' };
       const models = await params.models({ client: mockClient as any });
 
-      // processModelList will merge with LOBE_DEFAULT_MODEL_LIST
+      // processModelList will merge with NORTHCX_DEFAULT_MODEL_LIST
       // Check that fetch was called and data was processed
       expect(mockFetch).toHaveBeenCalled();
       expect(models).toBeDefined();

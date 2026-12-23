@@ -12,7 +12,7 @@ import { users } from './user';
 import { workspaces } from './workspace';
 
 /**
- * A LobeHub scope's OAuth connection to one Linear organization. Unlike a
+ * A NorthCX scope's OAuth connection to one Linear organization. Unlike a
  * GitHub App installation, a Linear OAuth token belongs to the person who
  * authorized it, so the row holds the (encrypted) token and every API call
  * made for the connection runs with it.
@@ -25,7 +25,7 @@ export const linearConnections = pgTable(
   {
     id: uuid('id').defaultRandom().primaryKey().notNull(),
 
-    /** LobeHub user who connected. */
+    /** NorthCX user who connected. */
     userId: text('user_id')
       .references(() => users.id, { onDelete: 'cascade' })
       .notNull(),
@@ -69,7 +69,7 @@ export type NewLinearConnection = typeof linearConnections.$inferInsert;
 export type LinearConnectionItem = typeof linearConnections.$inferSelect;
 
 /**
- * A LobeHub project's saved "sync this Linear team (or one of its projects)
+ * A NorthCX project's saved "sync this Linear team (or one of its projects)
  * into my tasks" rule, so the same filter can be re-run with one click.
  * Syncing is one way and manual: nothing here writes to Linear or runs on a
  * schedule.
@@ -78,7 +78,7 @@ export const linearSyncRules = pgTable(
   'linear_sync_rules',
   {
     id: uuid('id').defaultRandom().primaryKey().notNull(),
-    /** LobeHub project the rule belongs to; its new tasks land there. */
+    /** NorthCX project the rule belongs to; its new tasks land there. */
     projectId: text('project_id')
       .references(() => projects.id, { onDelete: 'cascade' })
       .notNull(),

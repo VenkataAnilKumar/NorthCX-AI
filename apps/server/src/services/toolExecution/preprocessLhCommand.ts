@@ -6,7 +6,7 @@ import { signHeteroOperationJWT, signUserJWT } from '@/libs/trpc/utils/internalJ
 
 import { buildCliShimCommand, shellSingleQuote } from './cliShim';
 
-const log = debug('lobe-server:lh-command');
+const log = debug('northcx-server:lh-command');
 
 /** Error surfaced when an Agent Share visitor's sandbox command tries to invoke the `lh` CLI. */
 export const SHARE_VISITOR_LH_BLOCKED_MESSAGE =
@@ -61,11 +61,11 @@ export const isDirectLhInvocation = (command: string): boolean =>
  * Env overrides for a run executing ON THE USER'S DEVICE rather than in the
  * sandbox.
  *
- * A device shell has its own `lh`, so the command is not rewritten — but without `LOBEHUB_WORKSPACE_ID` the CLI resolves
+ * A device shell has its own `lh`, so the command is not rewritten — but without `NORTHCX_WORKSPACE_ID` the CLI resolves
  * to personal scope, and a workspace agent asked to edit itself silently reads
  * and writes the wrong tenancy instead of failing.
  *
- * `LOBEHUB_OPERATION_ID` names the run the command belongs to, as every other
+ * `NORTHCX_OPERATION_ID` names the run the command belongs to, as every other
  * runtime already does. Without it the commands that act for the current run
  * cannot work on a device at all: `lh goal plan` / `lh goal report` refuse
  * outright ("Current manager operation ID required"), so a goal whose manager
@@ -89,11 +89,11 @@ export const isDirectLhInvocation = (command: string): boolean =>
  * at all). So the run gets its own sign-in instead — `runToken`, from
  * {@link signDeviceRunToken}: an operation token that acts as the caller only in
  * the run's workspace and only while the run lasts, the same token external
- * agents dispatched to a device already carry. `LOBEHUB_SERVER` travels with it
+ * agents dispatched to a device already carry. `NORTHCX_SERVER` travels with it
  * because the token is only valid against the server that signed it.
  *
- * The run's identity travels too — `LOBEHUB_TOPIC_ID`, `LOBEHUB_AGENT_ID`,
- * `LOBEHUB_DEVICE_ID`, `LOBEHUB_MODEL`, `LOBEHUB_PROVIDER` — so a tool the
+ * The run's identity travels too — `NORTHCX_TOPIC_ID`, `NORTHCX_AGENT_ID`,
+ * `NORTHCX_DEVICE_ID`, `NORTHCX_MODEL`, `NORTHCX_PROVIDER` — so a tool the
  * command starts can tell it was started by this conversation's agent: e.g.
  * Artideck records the topic and agent to wake later with `lh agent run`, and
  * the model as the author. Each is set only when the run has it.
@@ -119,14 +119,14 @@ export const buildDeviceLhEnv = ({
   workspaceId?: string;
 }): Record<string, string> | undefined => {
   const env: Record<string, string> = {
-    ...(runToken && { LOBEHUB_JWT: runToken, LOBEHUB_SERVER: resolveLhServerUrl() }),
-    ...(workspaceId && { LOBEHUB_WORKSPACE_ID: workspaceId }),
-    ...(operationId && { LOBEHUB_OPERATION_ID: operationId }),
-    ...(topicId && { LOBEHUB_TOPIC_ID: topicId }),
-    ...(agentId && { LOBEHUB_AGENT_ID: agentId }),
-    ...(deviceId && { LOBEHUB_DEVICE_ID: deviceId }),
-    ...(model && { LOBEHUB_MODEL: model }),
-    ...(provider && { LOBEHUB_PROVIDER: provider }),
+    ...(runToken && { NORTHCX_JWT: runToken, NORTHCX_SERVER: resolveLhServerUrl() }),
+    ...(workspaceId && { NORTHCX_WORKSPACE_ID: workspaceId }),
+    ...(operationId && { NORTHCX_OPERATION_ID: operationId }),
+    ...(topicId && { NORTHCX_TOPIC_ID: topicId }),
+    ...(agentId && { NORTHCX_AGENT_ID: agentId }),
+    ...(deviceId && { NORTHCX_DEVICE_ID: deviceId }),
+    ...(model && { NORTHCX_MODEL: model }),
+    ...(provider && { NORTHCX_PROVIDER: provider }),
   };
 
   return Object.keys(env).length > 0 ? env : undefined;
@@ -190,8 +190,8 @@ export const signDeviceRunToken = async ({
 };
 
 /** Shell variable holding the per-command directory the `lh` wrapper is written to. */
-const LH_SHIM_DIR_VAR = '__lobehub_lh_bin';
-const LH_SHIM_EOF = '__LOBEHUB_LH_SHIM__';
+const LH_SHIM_DIR_VAR = '__northcx_lh_bin';
+const LH_SHIM_EOF = '__NORTHCX_LH_SHIM__';
 
 /**
  * Longest the watcher keeps the wrapper for background jobs: the lifetime of
@@ -208,9 +208,9 @@ const LH_WRAPPER_MAX_SECONDS = 5 * 60;
  * of `PATH`:
  *
  * ```sh
- * __lobehub_lh_bin=$(mktemp -d) && trap 'rm -rf …' EXIT && … && cat > …/lh <<'…' && chmod 700 … && export PATH=…
+ * __northcx_lh_bin=$(mktemp -d) && trap 'rm -rf …' EXIT && … && cat > …/lh <<'…' && chmod 700 … && export PATH=…
  * #!/bin/sh
- * LOBEHUB_JWT='…' LOBEHUB_SERVER='…' LOBEHUB_WORKSPACE_ID='…' exec npx -y <BRANDING_CLI_PACKAGE> "$@"
+ * NORTHCX_JWT='…' NORTHCX_SERVER='…' NORTHCX_WORKSPACE_ID='…' exec npx -y <BRANDING_CLI_PACKAGE> "$@"
  * …
  * (
  * <original command>
@@ -227,7 +227,7 @@ const LH_WRAPPER_MAX_SECONDS = 5 * 60;
  * The credentials are assignment-prefixed to `npx` INSIDE the wrapper rather
  * than `export`ed around the script. Exporting would put a full user auth token
  * in the environment of every command the model wrote, where any later `env`,
- * `echo $LOBEHUB_JWT`, `curl` or child process could read it. Only `PATH` is
+ * `echo $NORTHCX_JWT`, `curl` or child process could read it. Only `PATH` is
  * exported; the token stays scoped to the `npx` process the wrapper execs.
  *
  * The sandbox session outlives the command, so the wrapper must not: the EXIT
@@ -243,7 +243,7 @@ const LH_WRAPPER_MAX_SECONDS = 5 * 60;
  * tracked and may lose the race. If the wrapper cannot be written, the script
  * exits before the command runs rather than letting `lh` fall through to an unauthenticated one.
  *
- * `LOBEHUB_WORKSPACE_ID` is what keeps a workspace run's CLI calls in the
+ * `NORTHCX_WORKSPACE_ID` is what keeps a workspace run's CLI calls in the
  * workspace: without it the CLI resolves to personal scope and a workspace
  * agent cannot even find itself.
  */
@@ -265,7 +265,7 @@ export const preprocessLhCommand = async (
   shareVisitorBlocked = false,
   /**
    * The run this command belongs to (`context.operationId`). Every other runtime
-   * hands its process its own `LOBEHUB_OPERATION_ID`; without it here, an agent
+   * hands its process its own `NORTHCX_OPERATION_ID`; without it here, an agent
    * running in the sandbox that reaches another agent through `lh agent run`
    * cannot be attributed as the sender, and the feature silently works only on
    * the device and heterogeneous runtimes.
@@ -302,10 +302,10 @@ export const preprocessLhCommand = async (
     const serverUrl = resolveLhServerUrl();
 
     const envAssignments = [
-      `LOBEHUB_JWT=${shellSingleQuote(jwt)}`,
-      `LOBEHUB_SERVER=${shellSingleQuote(serverUrl)}`,
-      ...(workspaceId ? [`LOBEHUB_WORKSPACE_ID=${shellSingleQuote(workspaceId)}`] : []),
-      ...(operationId ? [`LOBEHUB_OPERATION_ID=${shellSingleQuote(operationId)}`] : []),
+      `NORTHCX_JWT=${shellSingleQuote(jwt)}`,
+      `NORTHCX_SERVER=${shellSingleQuote(serverUrl)}`,
+      ...(workspaceId ? [`NORTHCX_WORKSPACE_ID=${shellSingleQuote(workspaceId)}`] : []),
+      ...(operationId ? [`NORTHCX_OPERATION_ID=${shellSingleQuote(operationId)}`] : []),
     ].join(' ');
 
     const finalCommand = buildCliShimCommand({

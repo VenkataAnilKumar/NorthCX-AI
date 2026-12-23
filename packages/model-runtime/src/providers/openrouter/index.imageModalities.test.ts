@@ -1,16 +1,16 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { LobeOpenRouterAI } from './index';
+import { NorthCXOpenRouterAI } from './index';
 
 vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: vi.fn().mockResolvedValue([]),
 }));
 
-let instance: InstanceType<typeof LobeOpenRouterAI>;
+let instance: InstanceType<typeof NorthCXOpenRouterAI>;
 
 beforeEach(() => {
-  instance = new LobeOpenRouterAI({ apiKey: 'test' });
+  instance = new NorthCXOpenRouterAI({ apiKey: 'test' });
   vi.spyOn(instance['client'].chat.completions, 'create').mockResolvedValue(
     new ReadableStream() as any,
   );
@@ -20,7 +20,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-describe('LobeOpenRouterAI image modalities', () => {
+describe('NorthCXOpenRouterAI image modalities', () => {
   it('requests image output for Nano Banana ids without an -image suffix', async () => {
     await instance.chat({
       imageResolution: '4K',

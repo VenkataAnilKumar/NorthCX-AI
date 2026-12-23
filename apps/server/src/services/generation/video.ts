@@ -5,7 +5,7 @@ import path from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { parseDataUri } from '@northcx/model-runtime';
 import { ssrfSafeFetch } from '@northcx/ssrf-safe-fetch';
 import debug from 'debug';
@@ -17,7 +17,7 @@ import { execFfmpeg } from '@/server/services/generation/ffmpeg';
 import { calculateThumbnailDimensions } from '@/utils/number';
 import { getYYYYmmddHHMMss } from '@/utils/time';
 
-const log = debug('lobe-video:generation-service');
+const log = debug('northcx-video:generation-service');
 
 interface VideoMetadata {
   duration: number;
@@ -42,7 +42,7 @@ export interface VideoProcessResult {
 export class VideoGenerationService {
   private fileService: FileService;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.fileService = new FileService(db, userId, workspaceId);
   }
 
@@ -170,7 +170,7 @@ export class VideoGenerationService {
     },
   ): Promise<string> {
     const { ext } = this.resolveVideoFormat(url);
-    const tempVideoPath = path.join(os.tmpdir(), `lobe-video-${nanoid()}${ext}`);
+    const tempVideoPath = path.join(os.tmpdir(), `northcx-video-${nanoid()}${ext}`);
     log('Downloading video to: %s', tempVideoPath);
 
     if (url.startsWith('data:')) {
@@ -316,7 +316,7 @@ export class VideoGenerationService {
     width: number,
     height: number,
   ): Promise<string> {
-    const outputPath = path.join(os.tmpdir(), `lobe-cover-${nanoid()}.jpg`);
+    const outputPath = path.join(os.tmpdir(), `northcx-cover-${nanoid()}.jpg`);
 
     log('Generating screenshot from video');
 

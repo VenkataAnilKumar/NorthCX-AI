@@ -6,9 +6,9 @@ import type {
   AiFullModelCard,
   BuiltinModelIdentifier,
   EnabledAiModel,
-  LobeDefaultAiModelListItem,
   ModelAbilities,
   ModelParamsSchema,
+  NorthCXDefaultAiModelListItem,
   Pricing,
 } from 'model-bank';
 import { isAiModelVisible } from 'model-bank/aiModel';
@@ -58,7 +58,7 @@ const AI_PROVIDER_LIST_PARAMS = {} as Record<string, never>;
 export { filterEnabledProvidersByModelType, filterHiddenBuiltinModels } from '@/utils/aiProvider';
 
 interface UserScopedBuiltinModelState {
-  builtinAiModelList: LobeDefaultAiModelListItem[];
+  builtinAiModelList: NorthCXDefaultAiModelListItem[];
   enabledAiModels: EnabledAiModel[];
   hiddenBuiltinModels?: BuiltinModelIdentifier[];
 }
@@ -69,7 +69,7 @@ interface UserScopedBuiltinModelState {
  * using the client default blocklist for backward compatibility.
  */
 export const resolveUserScopedBuiltinModelState = (
-  allBuiltinAiModels: LobeDefaultAiModelListItem[],
+  allBuiltinAiModels: NorthCXDefaultAiModelListItem[],
   runtimeState: AiProviderRuntimeState,
   defaultHiddenBuiltinModels: BuiltinModelIdentifier[] | undefined,
 ): UserScopedBuiltinModelState => {

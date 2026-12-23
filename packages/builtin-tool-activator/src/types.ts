@@ -1,4 +1,4 @@
-export const LobeActivatorIdentifier = 'lobe-activator';
+export const NorthCXActivatorIdentifier = 'northcx-activator';
 
 export const ActivatorApiName = {
   activateSkill: 'activateSkill',

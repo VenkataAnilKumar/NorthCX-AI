@@ -21,7 +21,7 @@ const styles = stylex.create({
   label: { fontSize: '12px', color: cssVar.colorTextSecondary },
   value: {
     paddingBlock: '2px',
-    paddingInlineStart: densityTokens['--lobe-density-content-gap'],
+    paddingInlineStart: densityTokens['--northcx-density-content-gap'],
     paddingInlineEnd: '2px',
     borderRadius: cssVar.borderRadius,
     fontFamily: cssVar.fontFamilyCode,

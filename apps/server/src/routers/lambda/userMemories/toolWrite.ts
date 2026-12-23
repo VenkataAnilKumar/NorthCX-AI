@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import {
   ActivityMemoryItemSchema,
   AddIdentityActionSchema,
@@ -85,7 +85,7 @@ const runLayerWrite = async (options: {
   }
 };
 
-const createToolEmbedder = async (ctx: { serverDB: LobeChatDatabase; userId: string }) => {
+const createToolEmbedder = async (ctx: { serverDB: NorthCXDatabase; userId: string }) => {
   const { agentRuntime, embeddingModel } = await getEmbeddingRuntime(ctx.serverDB, ctx.userId);
   return createEmbedder(agentRuntime, embeddingModel, ctx.userId);
 };

@@ -2,7 +2,7 @@ import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 
 import { MessageModel } from '@/database/models/message';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { TopicReferenceService } from '@/server/services/topicReference';
 
 export const topicTranscriptInput = z.object({
@@ -22,7 +22,7 @@ export type TopicTranscriptInput = z.infer<typeof topicTranscriptInput>;
  * may return is decided in one place for both callers.
  */
 export const readTopicTranscript = async (
-  scope: { db: LobeChatDatabase; userId: string; workspaceId?: string },
+  scope: { db: NorthCXDatabase; userId: string; workspaceId?: string },
   input: TopicTranscriptInput,
 ) => {
   // `lh topic view` from a workspace run may be given one of the user's personal topic ids.

@@ -1,4 +1,4 @@
-import type * as LobeConst from '@northcx/const';
+import type * as NorthCXConst from '@northcx/const';
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -9,7 +9,7 @@ import { useToolStore } from '../../store';
 import { initialConnectorState } from './initialState';
 
 vi.mock('@northcx/const', async (importOriginal) => ({
-  ...(await importOriginal<typeof LobeConst>()),
+  ...(await importOriginal<typeof NorthCXConst>()),
   isDesktop: true,
 }));
 

@@ -144,7 +144,7 @@ export const queryAgencyRoutingByIds = async (
  * user's agents, with optional keyword and tag filters.
  *
  * Virtual rows are infrastructure (group-built members, supervisors) and stay
- * excluded. That includes the inbox (Lobe AI): it is the product-owned
+ * excluded. That includes the inbox (NorthCX AI): it is the product-owned
  * assistant, so including it is a deliberate choice every caller makes with
  * `includeInbox: true` — never something a generic agent lookup inherits. The
  * default is therefore the long-standing behavior (real, user-created agents
@@ -208,10 +208,10 @@ export const buildQueryAgentsWhere = (
  * actions (e.g. transfer is creator/primary-owner only), a compact
  * `heteroType` derived from `agencyConfig` so callers can tell which results
  * are heterogeneous (external CLI/device) agents, and `isInbox` so callers can
- * recognize the product-owned inbox (Lobe AI) without re-deriving it from a
+ * recognize the product-owned inbox (NorthCX AI) without re-deriving it from a
  * slug the row shape no longer carries.
  * Excludes virtual agents (supervisors, group-built members) and, unless the
- * caller opts in with `includeInbox: true`, the product-owned inbox (Lobe AI).
+ * caller opts in with `includeInbox: true`, the product-owned inbox (NorthCX AI).
  * `tag` keeps only agents whose `tags` contain it. See `buildQueryAgentsWhere`.
  */
 export const queryAgents = async (
@@ -255,7 +255,7 @@ export const queryAgents = async (
     ),
     // When the caller opted in, the inbox is the only virtual row this query
     // keeps, and `slug` is consumed above rather than returned — so the flag
-    // is what lets callers pin or annotate Lobe AI without re-deriving it.
+    // is what lets callers pin or annotate NorthCX AI without re-deriving it.
     isInbox: slug === INBOX_SESSION_ID,
   }));
 };
@@ -303,7 +303,7 @@ export const countAgents = async (
 
 /**
  * Get minimal agent info (avatar, title, backgroundColor) by IDs.
- * For inbox agent (slug='inbox'), falls back to LobeAI defaults when avatar/title are missing.
+ * For inbox agent (slug='inbox'), falls back to NorthCXAI defaults when avatar/title are missing.
  */
 export const getAgentAvatarsByIds = async (ctx: AgentModelContext, ids: string[]) => {
   if (ids.length === 0) return [];
@@ -331,7 +331,7 @@ export const getAgentAvatarsByIds = async (ctx: AgentModelContext, ids: string[]
  * Returns `name` and `title` separately — resolving them into one label is the
  * caller's job (see `agentDisplayName`), since only the caller knows whether it
  * can render an i18n fallback. `title` is still normalized here for the inbox
- * (LobeAI default) and falls back to `options.fallbackTitle` when blank
+ * (NorthCXAI default) and falls back to `options.fallbackTitle` when blank
  * (default `null`, so a client caller can supply its own i18n default).
  */
 export const listMessengerBindableAgents = async (

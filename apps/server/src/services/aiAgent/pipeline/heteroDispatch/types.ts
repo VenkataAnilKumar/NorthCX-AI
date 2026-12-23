@@ -1,11 +1,11 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { HeterogeneousAgentType } from '@northcx/heterogeneous-agents';
 import type {
   HeteroBuiltinTools,
   HeteroCallerTool,
   HeterogeneousRuntimePinSources,
   HeterogeneousTopicPin,
-  LobeAgentAgencyConfig,
+  NorthCXAgentAgencyConfig,
   RequestTrigger,
   RuntimeAdditionalContextFragment,
 } from '@northcx/types';
@@ -21,7 +21,7 @@ import type { RunAttachments } from '../runAttachments';
 
 export interface HeteroDispatchDeps {
   bindTopicWorkingDirectory: (params: BindTopicWorkingDirectoryParams) => Promise<void>;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /**
    * With a `sandboxStorage` claim, a service whose trust token carries the
    * entitlement a persistent sandbox run needs — built for that run rather
@@ -52,7 +52,7 @@ export interface HeteroDispatchInput {
   effectiveRequestedDeviceId?: string;
   /** Not a plain composer send; see `shouldDeferHeteroDispatch`. */
   hasOrchestration?: boolean;
-  heterogeneousProvider?: LobeAgentAgencyConfig['heterogeneousProvider'];
+  heterogeneousProvider?: NorthCXAgentAgencyConfig['heterogeneousProvider'];
   heteroType: HeterogeneousAgentType;
   hooks?: AgentHook[];
   isPublicWorkspaceAgent: boolean;
@@ -60,7 +60,7 @@ export interface HeteroDispatchInput {
   /** Server-only topic-status opt-in, propagated by the event waker. */
   markTopicRunning?: boolean;
   maxSteps?: number;
-  memberDeviceOverride?: Pick<LobeAgentAgencyConfig, 'boundDeviceId' | 'executionTarget'>;
+  memberDeviceOverride?: Pick<NorthCXAgentAgencyConfig, 'boundDeviceId' | 'executionTarget'>;
   oauthClientId?: string;
   onOperationCreated?: InternalExecAgentParams['onOperationCreated'];
   operationTaskId?: string;

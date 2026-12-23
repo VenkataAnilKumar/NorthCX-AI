@@ -83,7 +83,7 @@ const styles = stylex.create({
     overflow: 'hidden',
     // No top padding: the retention note above already owns the gap, so the card
     // inset only pushed the filters down off the table's own row baseline.
-    paddingBlockEnd: densityTokens['--lobe-density-card-padding'],
+    paddingBlockEnd: densityTokens['--northcx-density-card-padding'],
     borderRadius: cssVar.borderRadius,
     backgroundColor: cssVar.colorBgContainer,
     backgroundImage: 'none',
@@ -91,10 +91,10 @@ const styles = stylex.create({
   header: {
     display: 'flex',
     flexWrap: 'wrap',
-    gap: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingBlockEnd: densityTokens['--lobe-density-card-padding'],
+    paddingBlockEnd: densityTokens['--northcx-density-card-padding'],
   },
   muted: {
     color: cssVar.colorTextSecondary,

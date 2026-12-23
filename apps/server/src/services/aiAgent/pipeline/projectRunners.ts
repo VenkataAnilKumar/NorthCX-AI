@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { ProjectContextEnvironment, ProjectContextRunner } from '@northcx/prompts';
 import type { EnvironmentConfiguration } from '@northcx/types';
 
@@ -81,7 +81,7 @@ export const describeProjectEnvironment = (
  * leaves devices as "presence unknown", a missing list leaves the part out.
  */
 export const readProjectRunnersContext = async (
-  deps: { db: LobeChatDatabase; userId: string; workspaceId?: string },
+  deps: { db: NorthCXDatabase; userId: string; workspaceId?: string },
   projectId: string,
 ): Promise<{ environment?: ProjectContextEnvironment; runners?: ProjectContextRunner[] }> => {
   const { db, userId, workspaceId } = deps;

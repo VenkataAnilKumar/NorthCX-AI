@@ -34,7 +34,7 @@ import {
   verifyCriteria,
   verifyEvidence,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { fileUnreferenced } from '../../utils/fileReferences';
 import { notAgentShareFile } from '../../utils/fileVisibility';
 import { notTrashed } from '../../utils/softDelete';
@@ -134,7 +134,7 @@ const AGENT_DOCUMENT_SOURCE_PATTERN = 'agent-document://%';
  * A document that still owns its upload: bound to an agent (bindings in the
  * bin included), or not an agent document at all.
  */
-const liveDocument = (db: LobeChatDatabase) =>
+const liveDocument = (db: NorthCXDatabase) =>
   or(
     exists(
       db
@@ -151,7 +151,7 @@ const liveDocument = (db: LobeChatDatabase) =>
  * a child document or file). Deleting the upload would change what those show,
  * so the file is left for a person to judge.
  */
-const strandedDocumentStillReferenced = (db: LobeChatDatabase) => {
+const strandedDocumentStillReferenced = (db: NorthCXDatabase) => {
   const childDocuments = alias(documents, 'child_documents');
   const childFiles = alias(files, 'child_files');
   const references = [
@@ -208,7 +208,7 @@ const strandedDocumentStillReferenced = (db: LobeChatDatabase) => {
   );
 };
 
-const missingShare = (db: LobeChatDatabase) =>
+const missingShare = (db: NorthCXDatabase) =>
   notExists(
     db
       .select({ id: agentShares.id })
@@ -218,11 +218,11 @@ const missingShare = (db: LobeChatDatabase) =>
 
 interface CategoryRule {
   /** Among unreferenced candidates, the ones a person has to judge. */
-  ambiguous?: (db: LobeChatDatabase) => SQL;
+  ambiguous?: (db: NorthCXDatabase) => SQL;
   /** Rows of this kind, before any reference check. */
-  candidate: (db: LobeChatDatabase) => SQL | undefined;
+  candidate: (db: NorthCXDatabase) => SQL | undefined;
   /** Which documents pointing at the file count as a reference; omitted, all do. */
-  documents?: (db: LobeChatDatabase) => SQL | undefined;
+  documents?: (db: NorthCXDatabase) => SQL | undefined;
 }
 
 const CATEGORY_RULES: Record<OrphanCategory, CategoryRule> = {
@@ -274,7 +274,7 @@ const CATEGORY_RULES: Record<OrphanCategory, CategoryRule> = {
  * call, Work version or file share link.
  */
 export class OrphanedStorageRepository {
-  constructor(private readonly db: LobeChatDatabase) {}
+  constructor(private readonly db: NorthCXDatabase) {}
 
   /** The rows of `category` in `status`, as a `files` predicate. */
   where = (

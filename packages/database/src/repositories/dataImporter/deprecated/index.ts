@@ -14,7 +14,7 @@ import {
   sessions,
   topics,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { buildWorkspaceWhere } from '../../../utils/workspace';
 
 interface ImportResult {
@@ -27,14 +27,14 @@ interface ImportResult {
 export class DeprecatedDataImporterRepos {
   private userId: string;
   private workspaceId?: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
 
   /**
    * The version of the importer that this module supports
    */
   supportVersion = 7;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.userId = userId;
     this.workspaceId = workspaceId;
     this.db = db;

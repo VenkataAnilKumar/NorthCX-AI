@@ -27,8 +27,8 @@ import type {
   ExpertiseContextSnapshot,
   FrozenCredentialFacts,
   FrozenModelFacts,
-  LobeAgentChatConfig,
-  LobeAgentConfig,
+  NorthCXAgentChatConfig,
+  NorthCXAgentConfig,
   RuntimeAdditionalContextFragment,
   SecurityBlacklistConfig,
   SerializedAgentHook,
@@ -311,7 +311,7 @@ export interface SearchDecisionSnapshot {
  * fields and the sub-agent override are run-level facts the host stamps on
  * top of the stored agent config.
  */
-export interface RunAgentSnapshot extends Partial<LobeAgentConfig> {
+export interface RunAgentSnapshot extends Partial<NorthCXAgentConfig> {
   /** Agent-row description; surfaces in tracing spans and skill placeholders. */
   description?: string | null;
   id?: string;
@@ -326,7 +326,7 @@ export interface RunAgentSnapshot extends Partial<LobeAgentConfig> {
    * chatConfig so explicit sub-agent reasoning choices can be re-applied over
    * the user's model-instance defaults.
    */
-  subAgentChatConfigOverride?: Partial<LobeAgentChatConfig>;
+  subAgentChatConfigOverride?: Partial<NorthCXAgentChatConfig>;
 }
 
 /**
@@ -380,7 +380,7 @@ export interface AgentWorldSnapshot {
    * deferred share auto-grant resolution respects legacy explicit Chat-mode
    * share boundaries.
    */
-  shareGrantChatConfig?: LobeAgentChatConfig;
+  shareGrantChatConfig?: NorthCXAgentChatConfig;
   /** User memory the model may recall from. */
   userMemory?: UserMemoryConfig;
   /** IANA timezone used to render "now" for the model. */

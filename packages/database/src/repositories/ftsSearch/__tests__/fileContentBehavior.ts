@@ -2,7 +2,7 @@ import { FileSource } from '@northcx/types';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { documents, files, knowledgeBaseFiles, knowledgeBases, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import type { FtsSearchRepo } from '../index';
 import type { FtsSearchFileResult, FtsSearchPageResult } from '../types';
 
@@ -10,8 +10,8 @@ const userId = 'file-content-search-user';
 const otherUserId = 'file-content-search-other-user';
 
 export interface FtsSearchFileContentBehaviorOptions {
-  createRepo: (db: LobeChatDatabase, userId: string) => FtsSearchRepo;
-  db: LobeChatDatabase;
+  createRepo: (db: NorthCXDatabase, userId: string) => FtsSearchRepo;
+  db: NorthCXDatabase;
 }
 
 const filler = 'Quarterly planning notes and unrelated paragraphs. '.repeat(12);

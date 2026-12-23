@@ -26,7 +26,7 @@ describe('getWorkspaceMemberName', () => {
   });
 
   it('can shorten an email and replace the id fallback', () => {
-    const emailOnly = { user: { email: 'kermit@lobehub.com' }, userId: 'u4' };
+    const emailOnly = { user: { email: 'kermit@example.com' }, userId: 'u4' };
     expect(getWorkspaceMemberName(emailOnly, { emailLocalPart: true })).toBe('kermit');
     expect(getWorkspaceMemberName({ userId: 'u5' }, { fallback: '' })).toBe('');
   });

@@ -17,12 +17,12 @@ const define = (tag: string, view: Parameters<typeof defineCanvasElement>[1]) =>
   customElements.define(tag, defineCanvasElement(CANVAS_COMPONENT_MAP.get(tag)!, view, getHosts));
 
 beforeAll(() => {
-  define('lobe-card', ({ props, slot }) => (
+  define('northcx-card', ({ props, slot }) => (
     <section data-title={props.title as string}>
-      <span data-lobe-canvas-slot="" ref={slot} />
+      <span data-northcx-canvas-slot="" ref={slot} />
     </section>
   ));
-  define('lobe-segmented', ({ change, items, value }) => (
+  define('northcx-segmented', ({ change, items, value }) => (
     <div data-value={String(value)}>
       {items.map((item) => (
         <button key={item.attrs.value} type="button" onClick={() => change(item.attrs.value)}>
@@ -31,9 +31,9 @@ beforeAll(() => {
       ))}
     </div>
   ));
-  define('lobe-tag', ({ props, slot }) => (
+  define('northcx-tag', ({ props, slot }) => (
     <em data-color={props.color as string}>
-      <span data-lobe-canvas-slot="" ref={slot} />
+      <span data-northcx-canvas-slot="" ref={slot} />
     </em>
   ));
 });
@@ -54,7 +54,7 @@ const mount = async (html: string) => {
 describe('canvas elements', () => {
   it('keeps business DOM addressable while component rendering is pending', async () => {
     const main = document.createElement('main');
-    main.innerHTML = '<lobe-card><button id="project-action">Run</button></lobe-card>';
+    main.innerHTML = '<northcx-card><button id="project-action">Run</button></northcx-card>';
     const button = main.querySelector('button')!;
     const listener = vi.fn();
     button.addEventListener('click', listener);
@@ -72,24 +72,26 @@ describe('canvas elements', () => {
 
   it('renders every element through one shared React root and keeps light-DOM children', async () => {
     const main = await mount(
-      '<lobe-card title="Cost"><p>Body <lobe-tag color="green">ok</lobe-tag></p></lobe-card><lobe-tag>second</lobe-tag>',
+      '<northcx-card title="Cost"><p>Body <northcx-tag color="green">ok</northcx-tag></p></northcx-card><northcx-tag>second</northcx-tag>',
     );
 
-    expect(document.querySelectorAll('[data-lobe-canvas-root]')).toHaveLength(1);
+    expect(document.querySelectorAll('[data-northcx-canvas-root]')).toHaveLength(1);
     expect(main.querySelector('section')?.dataset.title).toBe('Cost');
     expect(main.querySelector('section p')?.textContent).toBe('Body ok');
-    expect(main.querySelector('lobe-card lobe-tag em')?.getAttribute('data-color')).toBe('green');
+    expect(main.querySelector('northcx-card northcx-tag em')?.getAttribute('data-color')).toBe(
+      'green',
+    );
     expect(main.querySelectorAll('em')).toHaveLength(2);
   });
 
-  it('reads option children as data and fires lobe-change with the new value', async () => {
+  it('reads option children as data and fires northcx-change with the new value', async () => {
     const main = await mount(
-      '<lobe-segmented value="a"><lobe-option value="a">A</lobe-option><lobe-option value="b">B</lobe-option></lobe-segmented>',
+      '<northcx-segmented value="a"><northcx-option value="a">A</northcx-option><northcx-option value="b">B</northcx-option></northcx-segmented>',
     );
     const listener = vi.fn();
-    main.addEventListener('lobe-change', (event) => listener((event as CustomEvent).detail));
+    main.addEventListener('northcx-change', (event) => listener((event as CustomEvent).detail));
 
-    expect(main.querySelector('lobe-option')).toBeNull();
+    expect(main.querySelector('northcx-option')).toBeNull();
     await act(async () => {
       main.querySelectorAll('button')[1].click();
     });
@@ -99,8 +101,8 @@ describe('canvas elements', () => {
   });
 
   it('re-renders on attribute changes and stops rendering once removed', async () => {
-    const main = await mount('<lobe-card title="Old"></lobe-card>');
-    const card = main.querySelector('lobe-card')!;
+    const main = await mount('<northcx-card title="Old"></northcx-card>');
+    const card = main.querySelector('northcx-card')!;
 
     await act(async () => {
       card.setAttribute('title', 'New');

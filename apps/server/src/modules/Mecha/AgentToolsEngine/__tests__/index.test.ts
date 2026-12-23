@@ -5,9 +5,9 @@ import { GroupAgentBuilderManifest } from '@northcx/builtin-tool-group-agent-bui
 import { GroupManagementManifest } from '@northcx/builtin-tool-group-management';
 import { ImageGenerationManifest } from '@northcx/builtin-tool-image-generation';
 import { KnowledgeBaseManifest } from '@northcx/builtin-tool-knowledge-base';
-import { LobeAgentApiName, LobeAgentManifest } from '@northcx/builtin-tool-lobe-agent';
 import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
 import { MemoryManifest } from '@northcx/builtin-tool-memory';
+import { NorthCXAgentApiName, NorthCXAgentManifest } from '@northcx/builtin-tool-northcx-agent';
 import { RemoteDeviceManifest } from '@northcx/builtin-tool-remote-device';
 import { SkillsApiName, SkillsManifest } from '@northcx/builtin-tool-skills';
 import { VideoGenerationManifest } from '@northcx/builtin-tool-video-generation';
@@ -233,7 +233,7 @@ describe('createServerToolsEngine', () => {
 });
 
 describe('createServerAgentToolsEngine', () => {
-  // https://github.com/lobehub/lobehub/pull/19051
+  // https://github.com/northcx/northcx/pull/19051
   it('keeps Computer Use unloaded until activation on a supported device', () => {
     const engine = createServerAgentToolsEngine(createMockContext(), {
       agentConfig: { plugins: [] },
@@ -286,7 +286,7 @@ describe('createServerAgentToolsEngine', () => {
     ).toContain(AuvManifest.identifier);
   });
 
-  // https://github.com/lobehub/lobehub/pull/19051
+  // https://github.com/northcx/northcx/pull/19051
   it('cannot explicitly activate Computer Use on an older device', () => {
     const engine = createServerAgentToolsEngine(createMockContext(), {
       agentConfig: { plugins: [AuvManifest.identifier] },
@@ -604,7 +604,7 @@ describe('createServerAgentToolsEngine', () => {
   it('should enable MultimodalUnderstanding when injected into runtime plugins', () => {
     const context = createMockContext();
     const engine = createServerAgentToolsEngine(context, {
-      agentConfig: { plugins: [LobeAgentManifest.identifier] },
+      agentConfig: { plugins: [NorthCXAgentManifest.identifier] },
       model: 'deepseek-chat',
       provider: 'deepseek',
     });
@@ -612,13 +612,13 @@ describe('createServerAgentToolsEngine', () => {
     const result = engine.generateToolsDetailed({
       model: 'deepseek-chat',
       provider: 'deepseek',
-      toolIds: [LobeAgentManifest.identifier],
+      toolIds: [NorthCXAgentManifest.identifier],
     });
 
-    expect(result.enabledToolIds).toContain(LobeAgentManifest.identifier);
+    expect(result.enabledToolIds).toContain(NorthCXAgentManifest.identifier);
   });
 
-  it.each(['lobe-agent', 'lobe-skill-store'])(
+  it.each(['northcx-agent', 'northcx-skill-store'])(
     'exposes %s only after activation or pinning',
     (id) => {
       const options = {
@@ -671,11 +671,11 @@ describe('createServerAgentToolsEngine', () => {
         ...deepseekToolInput(),
         context: { isExplicitActivation: true },
         skipDefaultTools: true,
-        toolIds: [LobeAgentManifest.identifier],
+        toolIds: [NorthCXAgentManifest.identifier],
       });
       const names = enabledManifests[0].api.map((api) => api.name);
-      expect(names).toContain(LobeAgentApiName.createPlan);
-      expect(names).not.toContain(LobeAgentApiName.callSubAgent);
+      expect(names).toContain(NorthCXAgentApiName.createPlan);
+      expect(names).not.toContain(NorthCXAgentApiName.callSubAgent);
     },
   );
 
@@ -812,12 +812,12 @@ describe('createServerAgentToolsEngine', () => {
     const result = engine.generateToolsDetailed({
       model: 'gpt-4',
       provider: 'openai',
-      toolIds: ['test-plugin', LobeAgentManifest.identifier, WebBrowsingManifest.identifier],
+      toolIds: ['test-plugin', NorthCXAgentManifest.identifier, WebBrowsingManifest.identifier],
     });
 
     // Exactly the declared plugin — no default web/KB.
     expect(result.enabledToolIds).toContain('test-plugin');
-    expect(result.enabledToolIds).not.toContain(LobeAgentManifest.identifier);
+    expect(result.enabledToolIds).not.toContain(NorthCXAgentManifest.identifier);
     expect(result.enabledToolIds).not.toContain(WebBrowsingManifest.identifier);
     expect(result.enabledToolIds).not.toContain(KnowledgeBaseManifest.identifier);
   });

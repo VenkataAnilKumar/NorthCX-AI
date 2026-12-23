@@ -3,7 +3,7 @@ import { TRPCError } from '@trpc/server';
 import { and, eq, inArray } from 'drizzle-orm';
 
 import { agents, agentsToSessions, sessions } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { buildWorkspaceWhere } from '@/database/utils/workspace';
 
 export interface AgentReference {
@@ -17,7 +17,7 @@ export class InboxNotProvisionedError extends Error {}
 /** Resolves identity and scope only. Callers must still apply their operation's ACL. */
 export const resolveAgentReference = async (
   id: string,
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId?: string,
 ): Promise<AgentReference> => {
@@ -111,7 +111,7 @@ export const resolveAgentReference = async (
 /** Resolve database Session IDs in one scoped query, without choosing a group member. */
 export const batchResolveSessionAgentIds = async (
   sessionIds: string[],
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId?: string,
 ): Promise<Map<string, string>> => {

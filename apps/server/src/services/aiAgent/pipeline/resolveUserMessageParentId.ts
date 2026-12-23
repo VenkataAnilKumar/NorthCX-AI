@@ -5,7 +5,7 @@ import pMap from 'p-map';
 
 import type { MessageModel } from '@/database/models/message';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 /**
  * A row of the topic conversation as returned by `MessageModel.query`, the same

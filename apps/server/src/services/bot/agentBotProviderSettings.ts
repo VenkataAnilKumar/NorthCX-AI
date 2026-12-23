@@ -3,7 +3,7 @@ import { eq } from 'drizzle-orm';
 
 import { assertBotFeatureAccess } from '@/business/server/bot/featureAccess';
 import { agents } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import {
   BOT_WAKE_SETTING_KEYS,
   flattenBotWakeSettings,
@@ -23,7 +23,7 @@ import {
   validateAccessSettings,
 } from './platforms';
 
-const log = debug('lobe-server:bot:provider-settings');
+const log = debug('northcx-server:bot:provider-settings');
 
 /**
  * Merge schema defaults into incoming settings before persisting, so the DB
@@ -98,7 +98,7 @@ function withGatewayConnectionMode(
  *   owner turns it on.
  */
 export async function mergeBotSettingsForCreate(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   agentId: string,
   platform: string | undefined,
   settings: Record<string, unknown> | undefined,

@@ -69,7 +69,7 @@ const unresolvedToolContent = (names: string) =>
   `Tool call rejected: no available tool is named ${names}. Copy a name exactly as declared in the tools schema and call it again.`;
 
 /** The remote-device picker; walled off on device-locked runs. */
-const REMOTE_DEVICE_IDENTIFIER = 'lobe-remote-device';
+const REMOTE_DEVICE_IDENTIFIER = 'northcx-remote-device';
 const UNRESOLVED_TOOL_REASON = 'tool_name_unresolved';
 /**
  * How many consecutive LLM turns may be answered with a rejected tool result

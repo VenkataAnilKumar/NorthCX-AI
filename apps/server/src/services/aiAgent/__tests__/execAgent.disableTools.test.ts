@@ -17,7 +17,7 @@ const {
   mockCreateServerAgentToolsEngine,
   mockGetAgentConfig,
   mockGetComposioManifests,
-  mockGetLobehubSkillManifests,
+  mockGetNorthCXSkillManifests,
   mockMessageCreate,
   mockPluginQuery,
 } = vi.hoisted(() => ({
@@ -28,7 +28,7 @@ const {
   }),
   mockGetAgentConfig: vi.fn(),
   mockGetComposioManifests: vi.fn().mockResolvedValue([]),
-  mockGetLobehubSkillManifests: vi.fn().mockResolvedValue([]),
+  mockGetNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
   mockMessageCreate: vi.fn(),
   mockPluginQuery: vi.fn().mockResolvedValue([]),
 }));
@@ -128,7 +128,7 @@ vi.mock('@/server/services/agentRuntime', () => ({
 vi.mock('@/server/services/market', () => ({
   MarketService: vi.fn().mockImplementation(function () {
     return {
-      getLobehubSkillManifests: mockGetLobehubSkillManifests,
+      getNorthCXSkillManifests: mockGetNorthCXSkillManifests,
     };
   }),
 }));
@@ -169,7 +169,7 @@ vi.mock('model-bank', async (importOriginal) => {
   const actual = await importOriginal<typeof ModelBankModule>();
   return {
     ...actual,
-    LOBE_DEFAULT_MODEL_LIST: [
+    NORTHCX_DEFAULT_MODEL_LIST: [
       {
         abilities: { functionCall: true },
         id: 'gpt-4',
@@ -236,7 +236,7 @@ describe('AiAgentService.execAgent - disableTools', () => {
     expect(params.toolSet.enabledToolIds).toContain(WebhookDeliveryIdentifier);
     expect(params.toolSet.tools).toContainEqual(
       expect.objectContaining({
-        function: expect.objectContaining({ name: 'lobe-webhook-delivery____deliverToRoute' }),
+        function: expect.objectContaining({ name: 'northcx-webhook-delivery____deliverToRoute' }),
       }),
     );
   });
@@ -252,7 +252,7 @@ describe('AiAgentService.execAgent - disableTools', () => {
     expect(mockPluginQuery).not.toHaveBeenCalled();
 
     // Manifest fetches should NOT be called
-    expect(mockGetLobehubSkillManifests).not.toHaveBeenCalled();
+    expect(mockGetNorthCXSkillManifests).not.toHaveBeenCalled();
     expect(mockGetComposioManifests).not.toHaveBeenCalled();
 
     // ToolsEngine should NOT be created
@@ -272,7 +272,7 @@ describe('AiAgentService.execAgent - disableTools', () => {
 
     // All tool discovery steps should be called
     expect(mockPluginQuery).toHaveBeenCalledTimes(1);
-    expect(mockGetLobehubSkillManifests).toHaveBeenCalledTimes(1);
+    expect(mockGetNorthCXSkillManifests).toHaveBeenCalledTimes(1);
     expect(mockGetComposioManifests).toHaveBeenCalledTimes(1);
     expect(mockCreateServerAgentToolsEngine).toHaveBeenCalledTimes(1);
   });

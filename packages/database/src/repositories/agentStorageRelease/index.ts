@@ -2,7 +2,7 @@ import { FileSource } from '@northcx/types';
 
 import { FileModel } from '../../models/file';
 import type { FileItem } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AgentDocumentRepository } from '../agentDocument';
 import { FileDeletionRepository } from '../fileDeletion';
 
@@ -39,7 +39,7 @@ export interface AgentStorageRelease<T> {
  */
 export class AgentStorageReleaseRepository {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}

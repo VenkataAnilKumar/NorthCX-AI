@@ -357,5 +357,5 @@ export const getAuthConfig = () => {
 export const authEnv = getAuthConfig();
 
 // Auth headers and constants
-export const LOBE_CHAT_AUTH_HEADER = 'X-lobe-chat-auth';
-export const LOBE_CHAT_OIDC_AUTH_HEADER = 'Oidc-Auth';
+export const NORTHCX_AUTH_HEADER = 'X-northcx-auth';
+export const NORTHCX_OIDC_AUTH_HEADER = 'Oidc-Auth';

@@ -100,7 +100,7 @@ describe('isNotOnboardedError', () => {
       data: {
         code: 'FORBIDDEN',
         errorData: {
-          _responseBody: { provider: 'lobehub', reason: 'not_onboarded' },
+          _responseBody: { provider: 'northcx', reason: 'not_onboarded' },
           errorType: 403,
           message: 'Request blocked.',
         },
@@ -115,7 +115,7 @@ describe('isNotOnboardedError', () => {
   it('leaves other blocks and failures to the generic hint', () => {
     expect(
       isNotOnboardedError({
-        data: { errorData: { _responseBody: { provider: 'lobehub' }, errorType: 403 } },
+        data: { errorData: { _responseBody: { provider: 'northcx' }, errorType: 403 } },
       }),
     ).toBe(false);
     expect(isNotOnboardedError(new Error('No goal plan was generated.'))).toBe(false);

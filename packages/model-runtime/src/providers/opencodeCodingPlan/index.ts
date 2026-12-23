@@ -1,4 +1,4 @@
-import { LOBE_DEFAULT_MODEL_LIST, ModelProvider } from 'model-bank';
+import { ModelProvider, NORTHCX_DEFAULT_MODEL_LIST } from 'model-bank';
 import type OpenAI from 'openai';
 
 import { createOpenAICompatibleRuntime } from '../../core/openaiCompatible';
@@ -440,7 +440,7 @@ const buildOpenAIPayload = (
 // ============================================================================
 
 // OpenAI-compatible runtime for non-Anthropic models
-const LobeOpenCodeCodingPlanOpenAI = createOpenAICompatibleRuntime({
+const NorthCXOpenCodeCodingPlanOpenAI = createOpenAICompatibleRuntime({
   provider: ModelProvider.OpenCodeCodingPlan,
   baseURL: GO_BASE_URL,
   chatCompletion: { handlePayload: buildOpenAIPayload },
@@ -513,7 +513,7 @@ export const params = {
         apiType: 'deepseek',
         models: resolveProviderRouteModels(
           'deepseek',
-          LOBE_DEFAULT_MODEL_LIST,
+          NORTHCX_DEFAULT_MODEL_LIST,
           runtimeContext?.model,
         ),
         options: { ...options, baseURL, sdkType: 'openai' },
@@ -521,18 +521,18 @@ export const params = {
       // OpenAI-compatible fallback for all other models
       {
         apiType: 'openai',
-        runtime: LobeOpenCodeCodingPlanOpenAI as any,
+        runtime: NorthCXOpenCodeCodingPlanOpenAI as any,
         options: { ...options, baseURL },
       },
     ];
   },
 } satisfies CreateRouterRuntimeOptions;
 
-export class LobeOpenCodeCodingPlanAI extends createRouterRuntime(params) {
+export class NorthCXOpenCodeCodingPlanAI extends createRouterRuntime(params) {
   private getSessionHeaders(metadata?: Record<string, unknown>) {
     return {
-      'User-Agent': 'lobehub',
-      'x-opencode-client': 'lobehub',
+      'User-Agent': 'northcx',
+      'x-opencode-client': 'northcx',
       // Callers preserve topic identity or reuse a task ID across related calls.
       // Only requests without either identity receive a standalone session.
       'x-opencode-session':

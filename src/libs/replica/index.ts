@@ -23,7 +23,7 @@ import { notifyReplicaDevtools, registerReplicaDevtools } from './devtools';
 import { AppIndexedDBStorage, AppLocalStorage } from './storage';
 
 /**
- * LobeHub wiring of `local-replica`: replicas are partitioned like the SWR
+ * NorthCX wiring of `local-replica`: replicas are partitioned like the SWR
  * cache (`${userId}:${workspaceId}`), persist to IndexedDB by default and
  * fetch through the app's SWR hook (workspace-augmented keys, retry policy).
  */

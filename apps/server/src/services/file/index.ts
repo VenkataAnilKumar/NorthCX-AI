@@ -1,4 +1,4 @@
-import { type LobeChatDatabase, type Transaction } from '@northcx/database';
+import { type NorthCXDatabase, type Transaction } from '@northcx/database';
 import type { FileAccessScope, FileSource } from '@northcx/types';
 import { ordinaryFileAccessScope } from '@northcx/types';
 import { inferContentTypeFromImageUrl, nanoid } from '@northcx/utils';
@@ -17,11 +17,11 @@ import { createFileServiceModule } from './impls';
 import type { FileServiceImpl, PreSignedUpload } from './impls/type';
 
 /**
- * The public `/f/:id` link for a file. Built on `EDGE_URL` or `LOBEHUB_URL` when set (hosts
+ * The public `/f/:id` link for a file. Built on `EDGE_URL` or `NORTHCX_URL` when set (hosts
  * that answer `/f/:id` with the file itself), else on `APP_URL` (a 302 to signed storage).
  */
 export const getFileProxyUrl = (fileId: string): string =>
-  `${(appEnv.EDGE_URL || appEnv.LOBEHUB_URL || appEnv.APP_URL).replace(/\/+$/, '')}/f/${fileId}`;
+  `${(appEnv.EDGE_URL || appEnv.NORTHCX_URL || appEnv.APP_URL).replace(/\/+$/, '')}/f/${fileId}`;
 
 export interface FileAccessUrlItem {
   fileId?: string | null;
@@ -45,14 +45,14 @@ interface FileRecordParams {
  * Provides file operation services using a modular implementation approach
  */
 export class FileService {
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
 
   private userId: string;
   private fileModel: FileModel;
 
   private impl: FileServiceImpl;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.fileModel = new FileModel(db, userId, workspaceId);

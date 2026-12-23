@@ -17,7 +17,7 @@ import {
   userInstalledPlugins,
   users,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AgentDocumentVfsService } from '@/server/services/agentDocumentVfs';
 import { AgentRuntimeService } from '@/server/services/agentRuntime';
 
@@ -63,7 +63,7 @@ vi.mock('./localCallback', () => ({ postLocalMcpCallback: probes.localCallback }
 vi.mock('@/server/services/agentRuntime', () => ({
   AgentRuntimeService: class {
     constructor(
-      private db: LobeChatDatabase,
+      private db: NorthCXDatabase,
       private userId: string,
       private options: { workspaceId?: string },
     ) {}

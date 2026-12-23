@@ -64,7 +64,12 @@ describe('GeneralChatAgent — remembered tools in manual mode', () => {
     async (approvalMode) => {
       const tools = [
         { ...bash, apiName: 'renderUI', id: 'a2ui', identifier: 'lobe-a2ui' },
-        { ...bash, apiName: 'deliverToRoute', id: 'delivery', identifier: 'lobe-webhook-delivery' },
+        {
+          ...bash,
+          apiName: 'deliverToRoute',
+          id: 'delivery',
+          identifier: 'northcx-webhook-delivery',
+        },
         { ...bash, id: 'remembered', identifier: 'remembered' },
         bash,
         { ...bash, id: 'always', identifier: 'always' },
@@ -74,9 +79,9 @@ describe('GeneralChatAgent — remembered tools in manual mode', () => {
           'always': { humanIntervention: 'always', identifier: 'always' },
           'bash': { humanIntervention: 'required', identifier: 'bash' },
           'lobe-a2ui': { humanIntervention: 'never', identifier: 'lobe-a2ui' },
-          'lobe-webhook-delivery': {
+          'northcx-webhook-delivery': {
             humanIntervention: 'never',
-            identifier: 'lobe-webhook-delivery',
+            identifier: 'northcx-webhook-delivery',
           },
           'remembered': { humanIntervention: 'required', identifier: 'remembered' },
         },
@@ -86,7 +91,7 @@ describe('GeneralChatAgent — remembered tools in manual mode', () => {
               allowList: [
                 'remembered/bash',
                 'lobe-a2ui/renderUI',
-                'lobe-webhook-delivery/deliverToRoute',
+                'northcx-webhook-delivery/deliverToRoute',
               ],
               approvalMode,
               unattended: true,

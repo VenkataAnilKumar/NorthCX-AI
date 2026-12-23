@@ -1,10 +1,10 @@
 import { siteOriginMatches } from '@northcx/utils/siteOrigin';
 
 import { ProjectSiteModel } from '@/database/models/projectReview';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 export async function findSiteForOrigin(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   siteId: string,
   origin: string | null | undefined,
 ) {
@@ -14,6 +14,6 @@ export async function findSiteForOrigin(
   return site;
 }
 
-export async function findSiteByAcceptanceId(db: LobeChatDatabase, acceptanceId: string) {
+export async function findSiteByAcceptanceId(db: NorthCXDatabase, acceptanceId: string) {
   return new ProjectSiteModel(db).findByAcceptanceId(acceptanceId);
 }

@@ -12,7 +12,7 @@ export const timelineItems = (items: Record<string, any>[]) =>
 
 export const galleryImages = (items: CanvasChildItem[]) =>
   items
-    .filter((item) => item.tag === 'lobe-image' && item.attrs.src)
+    .filter((item) => item.tag === 'northcx-image' && item.attrs.src)
     .map((item) => ({ caption: item.attrs.caption, url: item.attrs.src }));
 
 const isOn = (attrs: Record<string, string>, name: string) =>
@@ -20,7 +20,7 @@ const isOn = (attrs: Record<string, string>, name: string) =>
 
 export const listItems = (items: CanvasChildItem[]) =>
   items
-    .filter((item) => item.tag === 'lobe-list-item')
+    .filter((item) => item.tag === 'northcx-list-item')
     .map((item, index) => {
       const { attrs } = item;
       const hasLabel = attrs.label !== undefined;

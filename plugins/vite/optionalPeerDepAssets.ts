@@ -6,7 +6,7 @@ import type { Plugin } from 'vite';
  */
 const VITE_OPTIONAL_PEER_DEP_PREFIX = '__vite-optional-peer-dep:';
 
-const STUB_PREFIX = '\0lobe-optional-peer-dep-asset:';
+const STUB_PREFIX = '\0northcx-optional-peer-dep-asset:';
 
 // The asset types Vite's dep optimizer externalizes instead of bundling.
 const ASSET_IMPORT_RE =
@@ -46,7 +46,7 @@ export function optionalPeerDepAssets(): Plugin {
         };
       },
     },
-    name: 'lobe-optional-peer-dep-assets',
+    name: 'northcx-optional-peer-dep-assets',
     resolveId: {
       filter: { id: ASSET_IMPORT_RE },
       async handler(source, importer, options) {

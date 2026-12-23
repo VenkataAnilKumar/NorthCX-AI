@@ -4,7 +4,7 @@ import { HTTPException } from 'hono/http-exception';
 import type { ApiKeyScope } from '@/const/apiKeyScope';
 import { hasApiKeyScope } from '@/const/apiKeyScope';
 import { RbacModel } from '@/database/models/rbac';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { ERROR_NAME_TO_STATUS, TRPC_CODE_TO_STATUS } from '../common/base.controller';
 
@@ -20,14 +20,14 @@ export interface McpCallContext {
    */
   apiKeyScopes: string[] | null | undefined;
   authType: string | null;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /** Aborts when the client disconnects. */
   signal?: AbortSignal;
   userId: string;
   workspaceId?: string;
 }
 
-export const mcpContextFromHono = (c: Context, db: LobeChatDatabase): McpCallContext => ({
+export const mcpContextFromHono = (c: Context, db: NorthCXDatabase): McpCallContext => ({
   apiKeyScopes: c.get('apiKeyScopes'),
   authType: c.get('authType') ?? null,
   db,

@@ -41,7 +41,7 @@ describe('icon-size/no-literal-size', () => {
     rmSync(dir, { force: true, recursive: true });
   });
 
-  it('reports hard-coded sizes on lobe-ui Icon and lucide components', () => {
+  it('reports hard-coded sizes on @lobehub/ui Icon and lucide components', () => {
     const lines = reportedLines(
       [
         "import { ICON_SIZE } from '@northcx/const/iconSize';",

@@ -29,13 +29,13 @@ export interface RenderProfileController {
 
 declare global {
   interface Window {
-    __LOBE_RENDER_PROFILE__?: RenderProfileController;
+    __NORTHCX_RENDER_PROFILE__?: RenderProfileController;
   }
 }
 
 /**
  * True when `<Profiler>` callbacks fire: development builds, or a production
- * build made with `LOBE_REACT_PROFILING=1`. Ordinary production bundles fold
+ * build made with `NORTHCX_REACT_PROFILING=1`. Ordinary production bundles fold
  * this to `false`, so the region wrappers render bare children and the
  * installer returns before creating anything.
  */
@@ -73,7 +73,7 @@ const observeLongAnimationFrames = (target: RenderProfileRecorder) => {
 };
 
 /**
- * Exposes `window.__LOBE_RENDER_PROFILE__` for render-budget E2E runs. A
+ * Exposes `window.__NORTHCX_RENDER_PROFILE__` for render-budget E2E runs. A
  * profiling build also starts the `boot` scenario immediately.
  */
 export const installRenderProfile = () => {
@@ -88,7 +88,7 @@ export const installRenderProfile = () => {
     startFrameLoop(target);
   };
 
-  window.__LOBE_RENDER_PROFILE__ = {
+  window.__NORTHCX_RENDER_PROFILE__ = {
     begin,
     buildMode: __DEV__ ? 'development' : 'profiling',
     end: () => target.end(),

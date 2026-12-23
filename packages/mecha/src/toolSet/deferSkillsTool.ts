@@ -4,7 +4,7 @@ import {
 } from '@northcx/agent-runtime';
 import {
   getSystemPrompt as getActivatorSystemPrompt,
-  LobeActivatorIdentifier,
+  NorthCXActivatorIdentifier,
   systemPrompt as activatorSystemPrompt,
 } from '@northcx/builtin-tool-activator';
 import {
@@ -13,13 +13,13 @@ import {
   SKILL_BOUND_API_NAMES,
   SkillsIdentifier,
 } from '@northcx/builtin-tool-skills';
-import { type LobeToolManifest, ToolNameResolver } from '@northcx/context-engine';
-import { type LobeAgentChatConfig, resolveToolMode, type UIChatMessage } from '@northcx/types';
+import { type NorthCXToolManifest, ToolNameResolver } from '@northcx/context-engine';
+import { type NorthCXAgentChatConfig, resolveToolMode, type UIChatMessage } from '@northcx/types';
 
 const toolNameResolver = new ToolNameResolver();
 
 export interface SkillsToolDeferralRequest {
-  chatConfig?: Pick<LobeAgentChatConfig, 'enableAgentMode' | 'toolMode'> | null;
+  chatConfig?: Pick<NorthCXAgentChatConfig, 'enableAgentMode' | 'toolMode'> | null;
   /**
    * Whether the run has a skill to offer. `undefined` means the host could not
    * establish it (its skill list failed to load), and the tool is left alone.
@@ -44,17 +44,17 @@ export const canDeferSkillsTool = ({
 }: SkillsToolDeferralRequest): boolean =>
   hasSkills === false &&
   resolveToolMode(chatConfig) === 'agent' &&
-  // History written before the rename calls the same APIs as `lobe-skills`.
+  // History written before the rename calls the same APIs as `northcx-skills`.
   ![SkillsIdentifier, LegacySkillsIdentifier].some((identifier) =>
     hasHistoricalToolInvocation(messages, identifier, SKILL_BOUND_API_NAMES),
   ) &&
   !extractActivatedSkillsFromMessages(messages)?.length;
 
 export interface SkillsToolDeferral {
-  /** `lobe-activator` without its `activateSkill` guidance; absent when its role is not the default one. */
-  activatorManifest?: LobeToolManifest;
+  /** `northcx-activator` without its `activateSkill` guidance; absent when its role is not the default one. */
+  activatorManifest?: NorthCXToolManifest;
   /** The manifest to restore once a skill arrives (`OperationToolSet.deferredManifestMap`). */
-  fullManifest: LobeToolManifest;
+  fullManifest: NorthCXToolManifest;
   /** Function-calling names that leave `tools[]`. */
   removedToolNames: ReadonlySet<string>;
   /**
@@ -62,7 +62,7 @@ export interface SkillsToolDeferral {
    * APIs. Absent when the resolved manifest offers none of them (Agent
    * Share), and the whole tool leaves the enabled set.
    */
-  shellManifest?: LobeToolManifest;
+  shellManifest?: NorthCXToolManifest;
 }
 
 /**
@@ -71,7 +71,7 @@ export interface SkillsToolDeferral {
  * and client runtimes cannot disagree on which APIs a run without skills keeps.
  */
 export const planSkillsToolDeferral = (
-  manifestMap: Record<string, LobeToolManifest>,
+  manifestMap: Record<string, NorthCXToolManifest>,
 ): SkillsToolDeferral | undefined => {
   const fullManifest = manifestMap[SkillsIdentifier];
   if (!fullManifest) return undefined;
@@ -84,7 +84,7 @@ export const planSkillsToolDeferral = (
       .map(({ name }) => toolNameResolver.generate(SkillsIdentifier, name, fullManifest.type)),
   );
 
-  const activatorManifest = manifestMap[LobeActivatorIdentifier];
+  const activatorManifest = manifestMap[NorthCXActivatorIdentifier];
 
   return {
     activatorManifest:
@@ -98,9 +98,9 @@ export const planSkillsToolDeferral = (
 };
 
 export interface SkillsDeferrableToolSet {
-  deferredManifestMap?: Record<string, LobeToolManifest>;
+  deferredManifestMap?: Record<string, NorthCXToolManifest>;
   enabledToolIds: string[];
-  manifestMap: Record<string, LobeToolManifest>;
+  manifestMap: Record<string, NorthCXToolManifest>;
   tools?: Array<{ function?: { name?: string } }>;
 }
 
@@ -137,5 +137,5 @@ export const applySkillsToolDeferral = (
     pruneInPlace(toolSet.tools, (tool) => !removedToolNames.has(tool?.function?.name ?? ''));
   }
 
-  if (activatorManifest) toolSet.manifestMap[LobeActivatorIdentifier] = activatorManifest;
+  if (activatorManifest) toolSet.manifestMap[NorthCXActivatorIdentifier] = activatorManifest;
 };

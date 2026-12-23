@@ -18,7 +18,8 @@ export function installCanvasBridge() {
   let disposed = false;
   let observer: ResizeObserver | undefined;
   const post = (message: Record<string, unknown>) => {
-    if (host !== window) host.postMessage({ ...message, instanceId, source: 'lobe-canvas' }, '*');
+    if (host !== window)
+      host.postMessage({ ...message, instanceId, source: 'northcx-canvas' }, '*');
   };
   const ready = () => post({ type: 'ready' });
   const error = (message: string) => post({ message, type: 'error' });
@@ -34,13 +35,13 @@ export function installCanvasBridge() {
   const dispose = () => {
     if (disposed) return;
     disposed = true;
-    window.dispatchEvent(new Event('lobe-canvas-dispose'));
+    window.dispatchEvent(new Event('northcx-canvas-dispose'));
     observer?.disconnect();
     for (const url of urls) URL.revokeObjectURL(url);
     urls.clear();
     for (const node of nodes) node.remove();
     nodes.clear();
-    Reflect.deleteProperty(window, '__LOBE_CANVAS_LOAD_ADDON__');
+    Reflect.deleteProperty(window, '__NORTHCX_CANVAS_LOAD_ADDON__');
     for (const request of pending.values()) request.reject(new Error('Canvas runtime disposed'));
     pending.clear();
     styles.clear();
@@ -57,12 +58,12 @@ export function installCanvasBridge() {
     }
     const added: Record<string, string> = {};
     for (const module of bundle.modules) {
-      if (imports[`lobe-canvas/${module.id}`]) continue;
+      if (imports[`northcx-canvas/${module.id}`]) continue;
       const edits = [
         ...module.imports.map(({ start, end, target }) => ({
           start,
           end,
-          text: JSON.stringify(`lobe-canvas/${target}`),
+          text: JSON.stringify(`northcx-canvas/${target}`),
         })),
         ...(module.meta ?? []).map(({ start, end }) => ({
           start,
@@ -72,7 +73,7 @@ export function installCanvasBridge() {
       ].sort((a, b) => b.start - a.start);
       let code = module.code;
       for (const edit of edits) code = code.slice(0, edit.start) + edit.text + code.slice(edit.end);
-      added[`lobe-canvas/${module.id}`] = objectUrl(code);
+      added[`northcx-canvas/${module.id}`] = objectUrl(code);
     }
     const map = document.createElement('script');
     map.type = 'importmap';
@@ -88,7 +89,7 @@ export function installCanvasBridge() {
       install(bundle);
       Reflect.set(
         window,
-        '__LOBE_CANVAS_LOAD_ADDON__',
+        '__NORTHCX_CANVAS_LOAD_ADDON__',
         (name: string) =>
           new Promise((resolve, reject) => {
             const id = ++requestId;
@@ -99,12 +100,12 @@ export function installCanvasBridge() {
       const script = document.createElement('script');
       script.type = 'module';
       const entries = Object.fromEntries(
-        Object.entries(bundle.entries).map(([name, id]) => [name, imports[`lobe-canvas/${id}`]]),
+        Object.entries(bundle.entries).map(([name, id]) => [name, imports[`northcx-canvas/${id}`]]),
       );
       script.src = objectUrl(`const entries = ${JSON.stringify(entries)};
-window.dispatchEvent(new CustomEvent("lobe-canvas-import", { detail: url => import(url) }));
+window.dispatchEvent(new CustomEvent("northcx-canvas-import", { detail: url => import(url) }));
 await import(entries.runtime);
-window.parent.postMessage({ source: 'lobe-canvas', type: 'runtime-loaded', instanceId: ${JSON.stringify(instanceId)} }, '*');`);
+window.parent.postMessage({ source: 'northcx-canvas', type: 'runtime-loaded', instanceId: ${JSON.stringify(instanceId)} }, '*');`);
       script.addEventListener(
         'error',
         () => {
@@ -120,7 +121,7 @@ window.parent.postMessage({ source: 'lobe-canvas', type: 'runtime-loaded', insta
     }
   };
   window.addEventListener(
-    'lobe-canvas-import',
+    'northcx-canvas-import',
     (event) => {
       importModule = (event as CustomEvent).detail;
     },
@@ -128,12 +129,12 @@ window.parent.postMessage({ source: 'lobe-canvas', type: 'runtime-loaded', insta
   );
   window.addEventListener('message', (event) => {
     if (disposed) return;
-    if (event.source !== host || event.data?.source !== 'lobe-canvas-host') return;
+    if (event.source !== host || event.data?.source !== 'northcx-canvas-host') return;
     const message = event.data;
     if (message.type === 'request-runtime') ready();
     if (message.type === 'theme') {
-      Reflect.set(window, '__LOBE_CANVAS_THEME__', message.theme);
-      window.dispatchEvent(new CustomEvent('lobe-canvas-theme', { detail: message.theme }));
+      Reflect.set(window, '__NORTHCX_CANVAS_THEME__', message.theme);
+      window.dispatchEvent(new CustomEvent('northcx-canvas-theme', { detail: message.theme }));
     }
     if (message.instanceId !== instanceId) return;
     if (message.type === 'runtime') start(message.bundle);
@@ -146,7 +147,7 @@ window.parent.postMessage({ source: 'lobe-canvas', type: 'runtime-loaded', insta
         try {
           install(message.bundle);
           request.resolve(
-            importModule!(imports[`lobe-canvas/${message.bundle.entries[message.name]}`]),
+            importModule!(imports[`northcx-canvas/${message.bundle.entries[message.name]}`]),
           );
         } catch (cause) {
           request.reject(cause instanceof Error ? cause : new Error(String(cause)));
@@ -161,7 +162,7 @@ window.parent.postMessage({ source: 'lobe-canvas', type: 'runtime-loaded', insta
   window.addEventListener('unhandledrejection', (event) =>
     error(String(event.reason?.message ?? event.reason)),
   );
-  window.addEventListener('lobe-canvas-component-error', (event) => {
+  window.addEventListener('northcx-canvas-component-error', (event) => {
     const detail = (event as CustomEvent).detail;
     post({ type: 'error', message: detail?.message, component: detail?.tag });
   });

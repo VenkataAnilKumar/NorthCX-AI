@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { randomUUID } from 'node:crypto';
 
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import {
   acceptances,
   users,
@@ -20,7 +20,7 @@ import {
 } from '@/server/routers/lambda/__tests__/integration/setup';
 import { ProjectReviewService } from '@/server/services/projectReview';
 
-let serverDB: LobeChatDatabase;
+let serverDB: NorthCXDatabase;
 
 vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: async () => serverDB }));
 vi.mock('@/libs/oidc-provider/jwt', () => ({
@@ -196,7 +196,7 @@ describe('extension endpoints', () => {
       expect(response.status).toBe(200);
       expect(await response.json()).toEqual({
         expiresAt: 2_000_000_000,
-        token: `minted|${ownerId}|urn:lobehub:site:${site.id}:${encodeURIComponent('https://docs.fieldnotes.app')}`,
+        token: `minted|${ownerId}|urn:northcx:site:${site.id}:${encodeURIComponent('https://docs.fieldnotes.app')}`,
       });
     });
 
@@ -205,7 +205,7 @@ describe('extension endpoints', () => {
       const response = await post(ownerId, { acceptanceId: openId, origin });
       expect(response.status).toBe(200);
       expect((await response.json()).token).toBe(
-        `minted|${ownerId}|urn:lobehub:acceptance:${openId}:${encodeURIComponent(origin)}`,
+        `minted|${ownerId}|urn:northcx:acceptance:${openId}:${encodeURIComponent(origin)}`,
       );
     });
 

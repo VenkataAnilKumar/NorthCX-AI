@@ -1,45 +1,45 @@
 import type { AiFullModelCard, AiModelType } from 'model-bank';
 import { loadModels as loadModelBankModels, ModelProvider } from 'model-bank';
 
-interface LobeHubModelConfig {
+interface NorthCXModelConfig {
   models: AiFullModelCard[];
   planCardModels: string[];
   updatedAt?: string;
   version: number;
 }
 
-export interface LobeHubModelPricingContext {
+export interface NorthCXModelPricingContext {
   plan: string;
   scope: 'personal';
 }
 
-export interface LobeHubModelPricingOptions {
-  pricingContext?: LobeHubModelPricingContext;
+export interface NorthCXModelPricingOptions {
+  pricingContext?: NorthCXModelPricingContext;
 }
 
-const getDefaultLobeHubModelConfig = (): LobeHubModelConfig => ({
+const getDefaultNorthCXModelConfig = (): NorthCXModelConfig => ({
   models: [],
   planCardModels: [],
   version: 1,
 });
 
-const loadLobeHubModelConfig = async (): Promise<LobeHubModelConfig> =>
-  getDefaultLobeHubModelConfig();
+const loadNorthCXModelConfig = async (): Promise<NorthCXModelConfig> =>
+  getDefaultNorthCXModelConfig();
 
-export const loadModels = async (_options?: LobeHubModelPricingOptions) =>
+export const loadModels = async (_options?: NorthCXModelPricingOptions) =>
   loadModelBankModels({
     providerLoaders: {
-      [ModelProvider.LobeHub]: loadLobeHubModels,
+      [ModelProvider.NorthCX]: loadNorthCXModels,
     },
   });
 
-const loadLobeHubModels = async (): Promise<AiFullModelCard[]> =>
-  (await loadLobeHubModelConfig()).models;
+const loadNorthCXModels = async (): Promise<AiFullModelCard[]> =>
+  (await loadNorthCXModelConfig()).models;
 
-export const loadLobeHubPlanCardModels = async (): Promise<string[]> =>
-  (await loadLobeHubModelConfig()).planCardModels;
+export const loadNorthCXPlanCardModels = async (): Promise<string[]> =>
+  (await loadNorthCXModelConfig()).planCardModels;
 
-export const isLobeHubModelAvailable = (
+export const isNorthCXModelAvailable = (
   _id: string,
   _expectedType: AiModelType,
   _options?: {

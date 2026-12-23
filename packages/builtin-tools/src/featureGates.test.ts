@@ -24,7 +24,7 @@ describe('feature-gated builtin tools', () => {
   it('only gates tools that declare a flag', () => {
     expect(isToolEnabledByFeatureFlags(DashboardIdentifier, {})).toBe(false);
     expect(isToolEnabledByFeatureFlags(DashboardIdentifier, { enableDashboard: true })).toBe(true);
-    expect(isToolEnabledByFeatureFlags('lobe-web-browsing', {})).toBe(true);
+    expect(isToolEnabledByFeatureFlags('northcx-web-browsing', {})).toBe(true);
   });
 
   it('drops the webhook tool unless the webhook flag is on', () => {

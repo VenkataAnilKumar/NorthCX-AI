@@ -3,10 +3,10 @@ import { ModelProvider } from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { testProvider } from '../../providerTestUtils';
-import { LobePerplexityAI } from './index';
+import { NorthCXPerplexityAI } from './index';
 
 testProvider({
-  Runtime: LobePerplexityAI,
+  Runtime: NorthCXPerplexityAI,
   provider: ModelProvider.Perplexity,
   defaultBaseURL: 'https://api.perplexity.ai',
   chatDebugEnv: 'DEBUG_PERPLEXITY_CHAT_COMPLETION',
@@ -16,10 +16,10 @@ testProvider({
 // Mock the console.error to avoid polluting test output
 vi.spyOn(console, 'error').mockImplementation(() => {});
 
-let instance: InstanceType<typeof LobePerplexityAI>;
+let instance: InstanceType<typeof NorthCXPerplexityAI>;
 
 beforeEach(() => {
-  instance = new LobePerplexityAI({ apiKey: 'test' });
+  instance = new NorthCXPerplexityAI({ apiKey: 'test' });
 
   // 使用 vi.spyOn 来模拟 chat.completions.create 方法
   vi.spyOn(instance['client'].chat.completions, 'create').mockResolvedValue(
@@ -27,7 +27,7 @@ beforeEach(() => {
   );
 });
 
-describe('LobePerplexityAI', () => {
+describe('NorthCXPerplexityAI', () => {
   describe('chat', () => {
     it('should call chat method with temperature', async () => {
       await instance.chat({

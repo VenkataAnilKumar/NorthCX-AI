@@ -27,7 +27,7 @@ import pg from 'pg';
 
 import { ProjectEnvironmentRepository } from '../../packages/database/src/repositories/projectEnvironment';
 import * as schema from '../../packages/database/src/schemas';
-import type { LobeChatDatabase } from '../../packages/database/src/type';
+import type { NorthCXDatabase } from '../../packages/database/src/type';
 
 /**
  * Projects not yet settled: no environment of their own, a link to it that is
@@ -83,7 +83,7 @@ export interface UnsettledProject {
 }
 
 export const backfillProjectEnvironments = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   query: (text: string, params: unknown[]) => Promise<{ rows: UnsettledProject[] }>,
   {
     apply,
@@ -132,7 +132,7 @@ const main = async () => {
 
   const pool = new pg.Pool({ connectionString });
   try {
-    const db = drizzle(pool, { schema }) as unknown as LobeChatDatabase;
+    const db = drizzle(pool, { schema }) as unknown as NorthCXDatabase;
     const progress = await backfillProjectEnvironments(
       db,
       (text, params) => pool.query(text, params),

@@ -242,7 +242,7 @@ export const LinearFileCard = memo<LinearFileCardProps>(({ node, uploadTracker }
           <div {...stylex.props(styles.size)}>{formatSize(size)}</div>
         ) : null}
       </div>
-      <div {...stylex.props(styles.download)} data-lobehub-file-download="">
+      <div {...stylex.props(styles.download)} data-northcx-file-download="">
         <ActionIcon
           aria-label="Download"
           icon={DownloadIcon}

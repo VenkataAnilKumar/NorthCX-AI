@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
-const SIGNATURE_HEADER = 'x-lobe-callback-signature';
+const SIGNATURE_HEADER = 'x-northcx-callback-signature';
 const MAX_AGE_MS = 5 * 60 * 1000;
 
 function signatureFor(
@@ -11,7 +11,7 @@ function signatureFor(
   timestamp: string,
 ) {
   // Separate callback authentication from other uses of the vault secret.
-  const key = createHmac('sha256', secret).update('lobehub:internal-callback:v1').digest();
+  const key = createHmac('sha256', secret).update('northcx:internal-callback:v1').digest();
   const { pathname, search } = new URL(url);
   return createHmac('sha256', key)
     .update(JSON.stringify([timestamp, method, pathname + search, body]))

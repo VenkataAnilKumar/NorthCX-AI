@@ -2,11 +2,11 @@ import type { BuiltinSkill } from '@northcx/types';
 
 import { AgentBrowserSkill } from './agent-browser';
 import { ArtifactsSkill } from './artifacts';
-import { LobeHubSkill } from './lobehub';
+import { NorthCXSkill } from './northcx';
 
 export { AgentBrowserIdentifier } from './agent-browser';
 export { ArtifactsIdentifier } from './artifacts';
-export { LobeHubIdentifier } from './lobehub';
+export { NorthCXIdentifier } from './northcx';
 export { SkillCurationIdentifier } from './skill-curation';
 export {
   buildReactArtifactProject,
@@ -29,6 +29,6 @@ export {
 export const builtinSkills: BuiltinSkill[] = [
   AgentBrowserSkill,
   ArtifactsSkill,
-  LobeHubSkill,
+  NorthCXSkill,
   // FindSkillsSkill
 ];

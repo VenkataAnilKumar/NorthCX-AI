@@ -253,7 +253,7 @@ export const agents = pgTable(
       .references(() => users.id, { onDelete: 'cascade' })
       .notNull(),
     clientId: text('client_id'),
-    chatConfig: jsonb('chat_config').$type<LobeAgentChatConfig>(),
+    chatConfig: jsonb('chat_config').$type<NorthCXAgentChatConfig>(),
     ...timestamps,
   },
   (t) => [uniqueIndex('client_id_user_id_unique').on(t.clientId, t.userId)],

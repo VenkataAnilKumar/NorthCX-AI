@@ -11,7 +11,7 @@ import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 import { z } from 'zod';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 
 import type { AgentSignalBudgetDecision } from '../../budget';
@@ -25,7 +25,7 @@ import {
 } from '../../services/judgedTurn';
 import type { AgentSignalFeedbackSatisfactionStagePayload } from '../types';
 
-const log = debug('lobe-server:agent-signal:feedback-satisfaction:agent');
+const log = debug('northcx-server:agent-signal:feedback-satisfaction:agent');
 
 const FeedbackEvidenceSchema = z.object({
   cue: z.string(),
@@ -108,7 +108,7 @@ export interface CreateFeedbackSatisfactionJudgePolicyOptions {
   classifierBudget?: () => Promise<AgentSignalBudgetDecision>;
   /** Optional diagnostics sink for malformed structured classifier output. */
   classifierDiagnostics?: ClassifierDiagnosticsService;
-  db?: LobeChatDatabase;
+  db?: NorthCXDatabase;
   judge?: FeedbackSatisfactionJudge;
   model?: string;
   provider?: string;
@@ -136,13 +136,13 @@ export interface CreateFeedbackSatisfactionJudgePolicyOptions {
  * - One validated satisfaction result parsed from structured model output
  */
 export class FeedbackSatisfactionJudgeAgentService implements FeedbackSatisfactionJudge {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly modelConfig: FeedbackSatisfactionJudgeAgentModelConfig;
   private readonly userId: string;
   private readonly workspaceId?: string;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     modelConfig: Partial<FeedbackSatisfactionJudgeAgentModelConfig> = {},
     workspaceId?: string,

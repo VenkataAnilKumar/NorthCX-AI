@@ -16,7 +16,7 @@ import { decodeJwt } from 'jose';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { oidcAccessTokens, oidcClients, users, workspaces } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 const OWNER_ID = 'user_open_platform_owner';
 const WORKSPACE_ID = 'ws_open_platform';
@@ -50,7 +50,7 @@ const { createOIDCProvider } = await import('./provider');
 const { issueRegistrationToken } = await import('./openPlatform');
 const { validateOIDCJWT } = await import('./jwt');
 
-let db: LobeChatDatabase;
+let db: NorthCXDatabase;
 let server: Server;
 let origin: string;
 
@@ -152,9 +152,9 @@ describe('dynamic client registration', () => {
     expect(client.client_secret).toMatch(/^lcs_/);
     expect(client).not.toHaveProperty('registration_access_token');
     // owner stamps are internal
-    expect(client).not.toHaveProperty('lobehub_owner_user_id');
-    expect(client).not.toHaveProperty('lobehub_owner_workspace_id');
-    expect(client).not.toHaveProperty('lobehub_pending_approval');
+    expect(client).not.toHaveProperty('northcx_owner_user_id');
+    expect(client).not.toHaveProperty('northcx_owner_workspace_id');
+    expect(client).not.toHaveProperty('northcx_pending_approval');
 
     const [row] = await db.select().from(oidcClients).where(eq(oidcClients.id, client.client_id));
     expect(row).toMatchObject({
@@ -178,7 +178,7 @@ describe('dynamic client registration', () => {
 
   it('ignores owner metadata a registrant sends itself', async () => {
     const response = await register(
-      { ...machineClient, lobehub_owner_user_id: 'someone_else', lobehub_pending_approval: false },
+      { ...machineClient, northcx_owner_user_id: 'someone_else', northcx_pending_approval: false },
       await ownerToken(),
     );
     const client = (await response.json()) as Record<string, any>;
@@ -293,10 +293,10 @@ describe('client_credentials', () => {
 
     const claims = decodeJwt(access_token);
     expect(claims).toMatchObject({
-      aud: 'urn:lobehub:chat',
+      aud: 'urn:northcx:chat',
       client_id,
-      lobehub_owner: OWNER_ID,
-      lobehub_workspace: WORKSPACE_ID,
+      northcx_owner: OWNER_ID,
+      northcx_workspace: WORKSPACE_ID,
       scope: 'agent:read',
       sub: client_id,
     });
@@ -318,8 +318,8 @@ describe('client_credentials', () => {
 
     // the public API narrows an unscoped machine token to nothing
     expect(claims).not.toHaveProperty('scope');
-    expect(claims).not.toHaveProperty('lobehub_workspace');
-    expect(claims.lobehub_owner).toBe(OWNER_ID);
+    expect(claims).not.toHaveProperty('northcx_workspace');
+    expect(claims.northcx_owner).toBe(OWNER_ID);
   });
 
   it('refuses a scope the client did not register', async () => {

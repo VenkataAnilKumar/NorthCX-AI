@@ -1,8 +1,8 @@
-export const ACCEPTANCE_CLIENT_ID = 'lobehub-acceptance';
+export const ACCEPTANCE_CLIENT_ID = 'northcx-acceptance';
 
-export const ACCEPTANCE_EXTENSION_CLIENT_ID = 'lobehub-acceptance-extension';
+export const ACCEPTANCE_EXTENSION_CLIENT_ID = 'northcx-acceptance-extension';
 
-export const ACCEPTANCE_EXTENSION_RESOURCE = 'urn:lobehub:acceptance-extension';
+export const ACCEPTANCE_EXTENSION_RESOURCE = 'urn:northcx:acceptance-extension';
 
 export const ACCEPTANCE_EXTENSION_SCOPE = 'acceptance:extension';
 
@@ -13,19 +13,19 @@ export const ACCEPTANCE_EXTENSION_TOKEN_TTL_SECONDS = 60 * 60;
 export const ACCEPTANCE_EXTENSION_IDS: readonly string[] = [];
 
 /**
- * URL parameter that activates the acceptance toolbar (`@lobehub/acceptance-sdk`). A
+ * URL parameter that activates the acceptance toolbar (`@example/acceptance-sdk`). A
  * page mounts the toolbar only when its URL carries this parameter; the SDK
  * persists the value in sessionStorage and strips the parameter afterwards.
  */
-export const ACCEPTANCE_REVIEW_ACTIVATION_PARAM = 'lh-acceptance';
+export const ACCEPTANCE_REVIEW_ACTIVATION_PARAM = 'ncx-acceptance';
 
 export const ACCEPTANCE_REVIEW_SCOPE = 'acceptance:review';
 
-export const ACCEPTANCE_REVIEW_RESOURCE_PREFIX = 'urn:lobehub:acceptance:';
+export const ACCEPTANCE_REVIEW_RESOURCE_PREFIX = 'urn:northcx:acceptance:';
 
 export const ACCEPTANCE_REVIEW_TOKEN_TTL_SECONDS = 8 * 60 * 60;
 
-const RESOURCE_PATTERN = /^urn:lobehub:acceptance:([\w-]{1,64})(?::([^:]+))?$/;
+const RESOURCE_PATTERN = /^urn:northcx:acceptance:([\w-]{1,64})(?::([^:]+))?$/;
 
 export const acceptanceReviewResource = (acceptanceId: string, origin: string) =>
   `${ACCEPTANCE_REVIEW_RESOURCE_PREFIX}${acceptanceId}:${encodeURIComponent(origin)}`;
@@ -47,9 +47,9 @@ export const acceptanceReviewFromResource = (
 export const acceptanceIdFromReviewResource = (resource: unknown): string | undefined =>
   acceptanceReviewFromResource(resource)?.acceptanceId;
 
-export const SITE_REVIEW_RESOURCE_PREFIX = 'urn:lobehub:site:';
+export const SITE_REVIEW_RESOURCE_PREFIX = 'urn:northcx:site:';
 
-const SITE_RESOURCE_PATTERN = /^urn:lobehub:site:(psite_\w{12}):([^:]+)$/;
+const SITE_RESOURCE_PATTERN = /^urn:northcx:site:(psite_\w{12}):([^:]+)$/;
 
 export const siteReviewResource = (siteId: string, origin: string) =>
   `${SITE_REVIEW_RESOURCE_PREFIX}${siteId}:${encodeURIComponent(origin)}`;

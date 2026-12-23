@@ -1,4 +1,4 @@
-import { type LobeToolCustomPlugin } from '@northcx/types';
+import { type NorthCXToolCustomPlugin } from '@northcx/types';
 import {
   afterEach,
   beforeEach,
@@ -22,13 +22,13 @@ import {
  * `memory/project_legacy_mcp_shapes.md` for the full distribution.
  */
 
-const plugin = (overrides: Partial<LobeToolCustomPlugin> = {}): LobeToolCustomPlugin =>
+const plugin = (overrides: Partial<NorthCXToolCustomPlugin> = {}): NorthCXToolCustomPlugin =>
   ({
     customParams: { mcp: { type: 'http', url: 'https://mcp.example.com' } },
     identifier: 'my-mcp',
     type: 'customPlugin',
     ...overrides,
-  }) as LobeToolCustomPlugin;
+  }) as NorthCXToolCustomPlugin;
 
 describe('buildConnectorPayloadFromLegacy', () => {
   describe('Shape #1 — stdio with command/args/env (1159 prod rows)', () => {
@@ -398,12 +398,12 @@ describe('buildConnectorPayloadFromLegacy', () => {
 });
 
 describe('executeLegacyMigrationSave', () => {
-  const legacy = (id = 'my-mcp'): LobeToolCustomPlugin =>
+  const legacy = (id = 'my-mcp'): NorthCXToolCustomPlugin =>
     ({
       customParams: { mcp: { type: 'http', url: 'https://mcp.example.com' } },
       identifier: id,
       type: 'customPlugin',
-    }) as LobeToolCustomPlugin;
+    }) as NorthCXToolCustomPlugin;
 
   let createConnector: Mock<MigrationSaveDeps['createConnector']>;
   let deleteConnector: Mock<MigrationSaveDeps['deleteConnector']>;
@@ -457,7 +457,7 @@ describe('executeLegacyMigrationSave', () => {
       },
       identifier: 'agent-x',
       type: 'customPlugin',
-    } as LobeToolCustomPlugin;
+    } as NorthCXToolCustomPlugin;
 
     await executeLegacyMigrationSave(legacy('agent-x'), value, getMigrationDeps());
 
@@ -492,7 +492,7 @@ describe('executeLegacyMigrationSave', () => {
       customParams: { mcp: {} as any },
       identifier: 'broken',
       type: 'customPlugin',
-    } as LobeToolCustomPlugin;
+    } as NorthCXToolCustomPlugin;
     const result = await executeLegacyMigrationSave(broken, broken, getMigrationDeps());
     expect(result.ok).toBe(false);
     if (result.ok) return;

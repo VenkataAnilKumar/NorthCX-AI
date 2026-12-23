@@ -4,7 +4,7 @@ import type { ChatResponse, Tool } from 'ollama/browser';
 import { Ollama } from 'ollama/browser';
 import type { ClientOptions } from 'openai';
 
-import type { LobeRuntimeAI } from '../../core/BaseAI';
+import type { NorthCXRuntimeAI } from '../../core/BaseAI';
 import {
   parseStructuredOutputText,
   parseStructuredToolArguments,
@@ -43,7 +43,7 @@ export const params = {
   provider: ModelProvider.Ollama,
 };
 
-export class LobeOllamaAI implements LobeRuntimeAI {
+export class NorthCXOllamaAI implements NorthCXRuntimeAI {
   private client: Ollama;
 
   baseURL?: string;
@@ -205,7 +205,7 @@ export class LobeOllamaAI implements LobeRuntimeAI {
   }
 
   async models() {
-    const { LOBE_DEFAULT_MODEL_LIST } = await import('model-bank');
+    const { NORTHCX_DEFAULT_MODEL_LIST } = await import('model-bank');
 
     const list = await this.client.list();
 
@@ -213,7 +213,7 @@ export class LobeOllamaAI implements LobeRuntimeAI {
 
     return modelList
       .map((model) => {
-        const knownModel = LOBE_DEFAULT_MODEL_LIST.find(
+        const knownModel = NORTHCX_DEFAULT_MODEL_LIST.find(
           (m) => model.name.toLowerCase() === m.id.toLowerCase(),
         );
 
@@ -386,4 +386,4 @@ export class LobeOllamaAI implements LobeRuntimeAI {
   }
 }
 
-export default LobeOllamaAI;
+export default NorthCXOllamaAI;

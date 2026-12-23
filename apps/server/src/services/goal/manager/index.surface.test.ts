@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { withoutGoalReport } from '../report';
 import * as managerModule from './index';
@@ -33,7 +33,7 @@ describe('goal manager public surface', () => {
   });
 
   it('exposes the same public members on the service', () => {
-    const service = new GoalManagerService({} as LobeChatDatabase, 'user');
+    const service = new GoalManagerService({} as NorthCXDatabase, 'user');
     const members = [
       'adoptConversationTurn',
       'admission',

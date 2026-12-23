@@ -17,10 +17,10 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { GenerationModel } from '../generation';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 // Keep the real FileService (and its storage dependencies) from loading
 const mockGetFileAccessUrl = vi.fn();

@@ -10,7 +10,7 @@ import { TRPCError } from '@trpc/server';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { GoalModel } from '@/database/models/goal';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { budgetFacts, reviewFeedback } from './planningInputs';
 import type { GoalPlan } from './planSchema';
@@ -137,7 +137,7 @@ export const rejectPlan = (code: PlanRejectionCode, opStatus?: string): PlanAdmi
  */
 export const evaluateAdmission = async (
   ctx: ManagerContext,
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   input: {
     goal: GoalItem;
     operationId?: string;

@@ -11,12 +11,12 @@ import {
   userMemoriesOperations,
   users,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { listConsolidatedUserIds, UserMemoryConsolidationModel } from '../consolidation';
 
 const userId = 'consolidation-pipeline-user';
 const otherUserId = 'consolidation-pipeline-other';
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 let model: UserMemoryConsolidationModel;
 

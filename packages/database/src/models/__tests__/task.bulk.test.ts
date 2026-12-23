@@ -3,12 +3,12 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { TaskModel } from '../task';
 import { TaskArchiveModel } from '../taskArchive';
 import { TaskTopicModel } from '../taskTopic';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'task-bulk-model-test-user-id';
 const otherUserId = 'task-bulk-model-test-other-user-id';
@@ -51,7 +51,7 @@ describe('task bulk model methods', () => {
       [a.id, b.id],
       { priority: 2 },
       new Map<string, unknown>([
-        [a.id, { repo: 'lobehub/lobehub' }],
+        [a.id, { repo: 'northcx/northcx' }],
         [b.id, null],
         // Not part of this edit: its config must not be rewritten.
         [foreign.id, { repo: 'elsewhere' }],
@@ -59,7 +59,7 @@ describe('task bulk model methods', () => {
     );
 
     expect(updated.map((task) => task.id).sort()).toEqual([a.id, b.id].sort());
-    expect((await mine.findById(a.id))?.config).toEqual({ repo: 'lobehub/lobehub' });
+    expect((await mine.findById(a.id))?.config).toEqual({ repo: 'northcx/northcx' });
     expect((await mine.findById(b.id))?.config).toBeNull();
     // Untouched: a config for an id outside `ids` never reaches the statement.
     expect((await theirs.findById(foreign.id))?.config).toEqual({});

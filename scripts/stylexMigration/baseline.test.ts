@@ -22,7 +22,10 @@ describe('measureBuild', () => {
     write('assets/entry.js', 'a'.repeat(100));
     write('vendor/react.js', 'b'.repeat(50));
     write('assets/lazy.js', 'c'.repeat(1000));
-    write('assets/entry.css', ':root{--lh-stylex:1}.lh1abcd{color:red}.lh2efgh:not(#\\#){top:0}');
+    write(
+      'assets/entry.css',
+      ':root{--ncx-stylex:1}.ncx1abcd{color:red}.ncx2efgh:not(#\\#){top:0}',
+    );
     write(
       'apps/desktop/index.html',
       [

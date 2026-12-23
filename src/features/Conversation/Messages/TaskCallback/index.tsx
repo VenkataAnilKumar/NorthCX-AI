@@ -16,8 +16,8 @@ import { dataSelectors, useConversationStore } from '../../store';
 const styles = stylex.create({
   card: {
     overflow: 'hidden',
-    paddingBlock: densityTokens['--lobe-density-content-gap'],
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingBlock: densityTokens['--northcx-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: cssVar.colorBorderSecondary,

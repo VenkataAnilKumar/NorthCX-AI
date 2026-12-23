@@ -59,15 +59,15 @@ describe('resolvePageRoute', () => {
 
   it('prefers hl over the cookie over Accept-Language', () => {
     expect(resolve('/', { 'accept-language': 'de-DE' }).locale).toBe('de-DE');
-    expect(resolve('/', { 'accept-language': 'de-DE', 'cookie': 'LOBE_LOCALE=fr-FR' }).locale).toBe(
-      'fr-FR',
-    );
-    expect(resolve('/?hl=ko-KR', { cookie: 'LOBE_LOCALE=fr-FR' }).locale).toBe('ko-KR');
+    expect(
+      resolve('/', { 'accept-language': 'de-DE', 'cookie': 'NORTHCX_LOCALE=fr-FR' }).locale,
+    ).toBe('fr-FR');
+    expect(resolve('/?hl=ko-KR', { cookie: 'NORTHCX_LOCALE=fr-FR' }).locale).toBe('ko-KR');
   });
 
   it('asks to persist hl only when the browser has no locale cookie yet', () => {
     expect(resolve('/?hl=ko-KR').persistLocale).toBe('ko-KR');
-    expect(resolve('/?hl=ko-KR', { cookie: 'LOBE_LOCALE=fr-FR' }).persistLocale).toBeUndefined();
+    expect(resolve('/?hl=ko-KR', { cookie: 'NORTHCX_LOCALE=fr-FR' }).persistLocale).toBeUndefined();
     expect(resolve('/?hl=../../x').persistLocale).toBe('en-US');
   });
 
@@ -84,7 +84,7 @@ describe('resolvePageRoute', () => {
 
   it('ignores a locale cookie that is not valid percent-encoding', () => {
     expect(
-      resolve('/', { 'accept-language': 'de-DE', 'cookie': 'LOBE_LOCALE=%E0%A4%A' }).locale,
+      resolve('/', { 'accept-language': 'de-DE', 'cookie': 'NORTHCX_LOCALE=%E0%A4%A' }).locale,
     ).toBe('de-DE');
   });
 

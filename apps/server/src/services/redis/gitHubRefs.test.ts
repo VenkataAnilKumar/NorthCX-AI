@@ -15,7 +15,7 @@ const memoryClient = {
   }),
 };
 
-const ref = { branch: 'main', owner: 'LobeHub', repo: 'Skills' };
+const ref = { branch: 'main', owner: 'NorthCX', repo: 'Skills' };
 const first = 'a'.repeat(40);
 const next = 'b'.repeat(40);
 
@@ -31,13 +31,13 @@ describe('redisService.gitHubRefs', () => {
 
     expect(await gitHubRefs.remember(ref, resolve)).toBe(first);
     await vi.waitFor(() => expect(store.size).toBe(1));
-    expect(await gitHubRefs.remember({ ...ref, owner: 'lobehub', repo: 'skills' }, resolve)).toBe(
+    expect(await gitHubRefs.remember({ ...ref, owner: 'northcx', repo: 'skills' }, resolve)).toBe(
       first,
     );
 
     expect(resolve).toHaveBeenCalledTimes(1);
     expect(memoryClient.set).toHaveBeenCalledWith(
-      'github_ref_commit:v1:lobehub/skills:main',
+      'github_ref_commit:v1:northcx/skills:main',
       JSON.stringify(first),
       { nx: true, px: 5 * 60 * 1000 },
     );

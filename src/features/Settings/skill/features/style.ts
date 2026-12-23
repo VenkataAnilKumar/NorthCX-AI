@@ -42,7 +42,7 @@ export const styles = stylex.create({
   },
   title: {
     cursor: 'pointer',
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     color: { 'default': cssVar.colorText, ':hover': cssVar.colorPrimary },
   },
 });

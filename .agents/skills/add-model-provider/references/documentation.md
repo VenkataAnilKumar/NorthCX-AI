@@ -14,7 +14,7 @@ Use a nearby provider with the same authentication method as the structural exam
 Explain:
 
 - Where the user obtains access and which account, API key, subscription, or OAuth login is required, with real public registration/dashboard links.
-- How to find the provider in LobeHub, authenticate or enter configuration, choose a supported model, and verify the connection.
+- How to find the provider in NorthCX, authenticate or enter configuration, choose a supported model, and verify the connection.
 - The implemented endpoint and API-mode restrictions that affect setup. Clearly distinguish an official API from a compatible third-party service.
 - Relevant availability, billing model, and a link to current authoritative pricing. Do not present subscription access as per-token API billing or copy volatile prices without a source/date.
 - Actionable setup errors and limitations that were actually verified.

@@ -1,6 +1,6 @@
 import type { InboundWebhookError } from '@northcx/types';
 
-export const McpEventsIdentifier = 'lobe-mcp-events';
+export const McpEventsIdentifier = 'northcx-mcp-events';
 
 export const McpEventsApiName = {
   checkSubscription: 'checkSubscription',

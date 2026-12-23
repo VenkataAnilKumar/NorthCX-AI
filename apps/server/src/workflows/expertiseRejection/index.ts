@@ -8,7 +8,7 @@ import { ExpertiseIngestionService } from '@/server/services/expertise/ingestion
 import { runExpertiseRejectionWorkflow } from './run';
 import type { ExpertiseRejectionWorkflowPayload } from './types';
 
-const log = debug('lobe-server:workflows:expertise-rejection');
+const log = debug('northcx-server:workflows:expertise-rejection');
 
 /**
  * In-flight local distillations, one chain per lesson catalog.

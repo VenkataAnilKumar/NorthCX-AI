@@ -3,7 +3,7 @@ import { and, eq, lt, or } from 'drizzle-orm';
 
 import type { ScmWebhookDeliveryItem } from '../../schemas';
 import { scmWebhookDeliveries } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 /**
  * The idempotency gate for inbound webhooks. `claim` inserts the delivery id
@@ -20,7 +20,7 @@ export class ScmWebhookDeliveryModel {
   static STALE_RECEIVED_MINUTES = 5;
 
   static claim = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     params: ScmClaimDeliveryParams,
   ): Promise<ScmWebhookDeliveryItem | null> => {
     const values = {
@@ -59,7 +59,7 @@ export class ScmWebhookDeliveryModel {
   };
 
   static settle = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     key: { deliveryId: string; provider: ScmProvider },
     outcome: { error?: string | null; status: Exclude<ScmWebhookDeliveryStatus, 'received'> },
   ): Promise<void> => {
@@ -79,7 +79,7 @@ export class ScmWebhookDeliveryModel {
 
   /** Retention sweep: drop rows older than the given instant. Returns the count removed. */
 
-  static pruneBefore = async (db: LobeChatDatabase, before: Date): Promise<number> => {
+  static pruneBefore = async (db: NorthCXDatabase, before: Date): Promise<number> => {
     const rows = await db
       .delete(scmWebhookDeliveries)
       .where(lt(scmWebhookDeliveries.receivedAt, before))

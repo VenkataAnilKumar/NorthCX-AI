@@ -32,13 +32,13 @@ export const DuplicateAgentRender = memo<
       <Flexbox gap={8}>
         <Flexbox gap={2}>
           <span {...stylex.props(styles.label)}>
-            {t('builtins.lobe-agent-management.render.duplicateAgent.sourceId')}
+            {t('builtins.northcx-agent-management.render.duplicateAgent.sourceId')}
           </span>
           <span {...stylex.props(styles.value)}>{pluginState.sourceAgentId}</span>
         </Flexbox>
         <Flexbox gap={2}>
           <span {...stylex.props(styles.label)}>
-            {t('builtins.lobe-agent-management.render.duplicateAgent.newId')}
+            {t('builtins.northcx-agent-management.render.duplicateAgent.newId')}
           </span>
           <span {...stylex.props(styles.value)}>{pluginState.newAgentId}</span>
         </Flexbox>

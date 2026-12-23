@@ -25,13 +25,13 @@ it('reads current policy on every call and blocks a previously permitted builtin
     userId,
     agentId: 'policy-agent',
     topicId: 'policy-topic',
-    identifier: 'lobe-web-browsing',
+    identifier: 'northcx-web-browsing',
     apiName: 'search',
   };
   await expect(assertCurrentToolDispatch(call)).resolves.toBeUndefined();
   await db
     .update(agents)
-    .set({ plugins: [{ identifier: 'lobe-web-browsing', mode: 'disabled' }] })
+    .set({ plugins: [{ identifier: 'northcx-web-browsing', mode: 'disabled' }] })
     .where(eq(agents.id, 'policy-agent'));
   await expect(assertCurrentToolDispatch(call)).rejects.toThrow(/enabled/i);
 });
@@ -44,7 +44,7 @@ it('checks the persisted agent opt-out even for calls from an earlier turn', asy
     apiName: 'injectCredsToSandbox',
     credentialKeys: ['infra'],
     db,
-    identifier: 'lobe-creds',
+    identifier: 'northcx-creds',
     userId,
   };
   await expect(assertCurrentToolDispatch(call)).resolves.toBeUndefined();
@@ -88,7 +88,7 @@ it('compares explicit live pins with the invocation binding despite a stale runn
     agentId: 'policy-agent',
     topicId: 'policy-topic',
     expectedBinding: { topicDeviceId: 'A', agentDeviceId: null },
-    identifier: 'lobe-local-system',
+    identifier: 'northcx-local-system',
     apiName: 'runCommand',
     expectedDeviceId: 'A',
   };
@@ -100,7 +100,7 @@ it('compares explicit live pins with the invocation binding despite a stale runn
       .where(eq(topics.id, 'policy-topic'));
     await expect(assertCurrentToolDispatch(call)).rejects.toThrow(/device/i);
     await expect(
-      assertCurrentToolDispatch({ ...call, identifier: 'lobe-web-browsing', apiName: 'search' }),
+      assertCurrentToolDispatch({ ...call, identifier: 'northcx-web-browsing', apiName: 'search' }),
     ).resolves.toBeUndefined();
   }
 });
@@ -172,7 +172,7 @@ it('bound device offline -> the run falls back to the cloud sandbox and its call
     await expect(
       assertCurrentToolDispatch({
         ...run,
-        identifier: 'lobe-local-system',
+        identifier: 'northcx-local-system',
         apiName,
         expectedDeviceId: undefined,
       }),
@@ -189,7 +189,7 @@ it('device reconnects or another device is picked -> the binding follows and cal
   await expect(
     assertCurrentToolDispatch({
       ...run,
-      identifier: 'lobe-local-system',
+      identifier: 'northcx-local-system',
       apiName: 'runCommand',
       expectedDeviceId: 'agent-pc',
     }),
@@ -204,7 +204,7 @@ it('device reconnects or another device is picked -> the binding follows and cal
   await expect(
     assertCurrentToolDispatch({
       ...nextRun,
-      identifier: 'lobe-local-system',
+      identifier: 'northcx-local-system',
       apiName: 'writeFile',
       expectedDeviceId: 'agent-pc',
     }),
@@ -214,7 +214,7 @@ it('device reconnects or another device is picked -> the binding follows and cal
   await expect(
     assertCurrentToolDispatch({
       ...run,
-      identifier: 'lobe-local-system',
+      identifier: 'northcx-local-system',
       apiName: 'runCommand',
       expectedDeviceId: 'stale-pc',
     }),
@@ -228,7 +228,11 @@ it('execution turned off mid-run refuses execution but not skill reads', async (
     .set({ agencyConfig: { executionTarget: 'none' } })
     .where(eq(agents.id, 'policy-agent'));
   await expect(
-    assertCurrentToolDispatch({ ...run, identifier: 'lobe-cloud-sandbox', apiName: 'runCommand' }),
+    assertCurrentToolDispatch({
+      ...run,
+      identifier: 'northcx-cloud-sandbox',
+      apiName: 'runCommand',
+    }),
   ).rejects.toThrow(/changed from "sandbox" to "none"/);
   await expect(
     assertCurrentToolDispatch({ ...run, identifier: 'builtin-skills', apiName: 'activateSkill' }),
@@ -246,7 +250,7 @@ it('an unset target switched to "none" mid-run refuses execution', async () => {
   await expect(
     assertCurrentToolDispatch({
       ...run,
-      identifier: 'lobe-local-system',
+      identifier: 'northcx-local-system',
       apiName: 'runCommand',
       expectedDeviceId: 'pc',
     }),

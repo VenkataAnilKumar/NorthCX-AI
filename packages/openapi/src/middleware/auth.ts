@@ -17,7 +17,7 @@ import { validateApiKeyFormat } from '@/utils/apiKey';
 import { extractBearerToken } from '@/utils/server/auth';
 
 // Create context logger namespace
-const log = debug('lobe-hono:auth-middleware');
+const log = debug('northcx-hono:auth-middleware');
 
 const AGENT_INBOX_PATH = '/api/v1/agent/inbox';
 
@@ -36,7 +36,7 @@ const isAgentInboxPath = (pathname: string) =>
  */
 export const userAuthMiddleware = async (c: Context, next: Next) => {
   // Development mode debug bypass
-  const isDebugApi = c.req.header('lobe-auth-dev-backend-api') === '1';
+  const isDebugApi = c.req.header('northcx-auth-dev-backend-api') === '1';
   const isMockUser = process.env.ENABLE_MOCK_DEV_USER === '1';
   if (process.env.NODE_ENV === 'development' && (isDebugApi || isMockUser)) {
     log('Development debug mode, using mock user ID');

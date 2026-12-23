@@ -21,7 +21,7 @@ import {
 import { ScmControlService } from '@/server/services/scm/ScmControlService';
 import { canWriteScmScope } from '@/server/services/scm/scope';
 
-const log = debug('lobe-server:router:scm');
+const log = debug('northcx-server:router:scm');
 
 /** Path the "Connect GitHub" button navigates to; the server route owns the redirect. */
 export const GITHUB_INSTALL_PATH = '/api/webhooks/github/install';
@@ -62,7 +62,7 @@ export const scmRouter = router({
       }
 
       const claim = await consumeScmInstallClaim(input.claim);
-      if (!claim || claim.lobeUserId !== ctx.userId) {
+      if (!claim || claim.northcxUserId !== ctx.userId) {
         throw new TRPCError({
           code: 'FORBIDDEN',
           message: 'this installation claim is expired or was issued for another user',

@@ -61,7 +61,7 @@ describe('hasIncompleteEditorAttachments', () => {
     expect(
       hasIncompleteEditorAttachments(
         editorWith([
-          { src: 'https://app.lobehub.com/f/file_1', status: 'uploaded', type: 'block-image' },
+          { src: 'https://app.example.com/f/file_1', status: 'uploaded', type: 'block-image' },
         ]),
       ),
     ).toBe(false);

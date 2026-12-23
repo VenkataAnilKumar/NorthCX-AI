@@ -72,7 +72,7 @@ export const resolveCaseDifficulty = (metadata: unknown): CaseDifficultyLabel | 
 };
 
 /** The translation key of a level's label (typed, so `t` accepts it). */
-export const levelLabelKey = (level: CaseLevel) => `lobeBench.case.level.${level}` as const;
+export const levelLabelKey = (level: CaseLevel) => `northcxBench.case.level.${level}` as const;
 
 export const levelTagColor = (level: CaseLevel) =>
   level === 'L1' ? 'success' : level === 'L2' ? 'processing' : level === 'L3' ? 'warning' : 'error';

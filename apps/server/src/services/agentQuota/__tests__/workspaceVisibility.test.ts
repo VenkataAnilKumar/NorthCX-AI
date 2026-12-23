@@ -3,11 +3,11 @@ import { getTestDB } from '@northcx/database/test-utils';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { users, workspaces } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { AgentQuotaService } from '../index';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const ownerId = 'agent-quota-visibility-owner';
 const teammateId = 'agent-quota-visibility-teammate';

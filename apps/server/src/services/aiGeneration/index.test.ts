@@ -183,12 +183,12 @@ describe('AiGenerationService.decide', () => {
 
     const ai = new AiGenerationService({} as any, 'user-1', 'ws-1');
     const result = await ai.decide(
-      { model: 'jev-1.14.0', provider: 'lobehub', questions, state: 'state' },
+      { model: 'jev-1.14.0', provider: 'northcx', questions, state: 'state' },
       { metadata: { trigger: RequestTrigger.Cli }, tracing: { scenario: 'replay' } },
     );
 
     expect(resolveProviderRelay).not.toHaveBeenCalled();
-    expect(initSpy).toHaveBeenCalledWith({}, 'user-1', 'lobehub', 'ws-1');
+    expect(initSpy).toHaveBeenCalledWith({}, 'user-1', 'northcx', 'ws-1');
     expect(decide).toHaveBeenCalledWith(
       { model: 'jev-1.14.0', questions, state: 'state' },
       {
@@ -242,13 +242,13 @@ describe('AiGenerationService.generateText', () => {
         maxTokens: 20,
         messages: [{ content: 'one word?', role: 'user' }],
         model: 'deepseek-flash',
-        provider: 'lobehub',
+        provider: 'northcx',
         temperature: 0,
       },
       { metadata: { trigger: RequestTrigger.Api } },
     );
 
-    expect(initSpy).toHaveBeenCalledWith({}, 'user-1', 'lobehub', 'ws-1');
+    expect(initSpy).toHaveBeenCalledWith({}, 'user-1', 'northcx', 'ws-1');
     expect(chat.mock.calls[0][0]).toEqual({
       max_tokens: 20,
       messages: [{ content: 'one word?', role: 'user' }],

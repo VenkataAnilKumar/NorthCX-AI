@@ -44,7 +44,7 @@ const createSearchToolCall = (): ChatToolPayload => ({
   apiName: 'search',
   arguments: '{"query":"test"}',
   id: 'call-1',
-  identifier: 'lobe-web-browsing',
+  identifier: 'northcx-web-browsing',
   type: 'default',
 });
 
@@ -297,7 +297,7 @@ describe('GeneralChatAgent', () => {
     });
 
     // Regression: when the LLM emits tool_calls whose names can't be resolved
-    // (e.g. `activateTools` instead of `lobe-activator____activateTools`), the
+    // (e.g. `activateTools` instead of `northcx-activator____activateTools`), the
     // agent used to finish with "completed without tool calls", writing an
     // empty assistant message while the requested work never ran. Reject the
     // calls instead so the model can retry with a real name.
@@ -318,7 +318,7 @@ describe('GeneralChatAgent', () => {
               id: 't1',
               type: 'function',
               function: {
-                name: 'lobe-remote-device____activateDevice',
+                name: 'northcx-remote-device____activateDevice',
                 arguments: '{"deviceId":"device-b"}',
               },
             },
@@ -330,7 +330,7 @@ describe('GeneralChatAgent', () => {
 
       expect(result.type).toBe('resolve_blocked_tools');
       expect(result.payload.blockedContent).toContain(
-        'lobe-remote-device____activateDevice is not available in this run',
+        'northcx-remote-device____activateDevice is not available in this run',
       );
       expect(result.payload.blockedContent).toContain('locked to device "device-a"');
       expect(result.payload.blockedContent).toContain('device selector');
@@ -353,7 +353,7 @@ describe('GeneralChatAgent', () => {
             {
               id: 't1',
               type: 'function',
-              function: { name: 'lobe-remote-device____activateDevice', arguments: '{}' },
+              function: { name: 'northcx-remote-device____activateDevice', arguments: '{}' },
             },
             { id: 't2', type: 'function', function: { name: 'activateTools', arguments: '{}' } },
           ],
@@ -363,7 +363,7 @@ describe('GeneralChatAgent', () => {
       const result = (await agent.runner(context, state)) as any;
 
       expect(result.payload.blockedContent).toBe(
-        'Tool call rejected: lobe-remote-device____activateDevice is not available in this run. Device switching is off for this run: it is locked to device "device-a", where the Local System tools already run. You cannot activate another device from here. If the user wants a different device, tell them to pick it in the device selector of the chat input and send the message again.' +
+        'Tool call rejected: northcx-remote-device____activateDevice is not available in this run. Device switching is off for this run: it is locked to device "device-a", where the Local System tools already run. You cannot activate another device from here. If the user wants a different device, tell them to pick it in the device selector of the chat input and send the message again.' +
           '\n\n' +
           'Tool call rejected: no available tool is named activateTools. Copy a name exactly as declared in the tools schema and call it again.',
       );
@@ -461,7 +461,7 @@ describe('GeneralChatAgent', () => {
         apiName: 'runCommand',
         arguments: '{}',
         id: 'call-1',
-        identifier: 'lobe-local-system',
+        identifier: 'northcx-local-system',
         type: 'builtin',
       };
 
@@ -491,7 +491,7 @@ describe('GeneralChatAgent', () => {
     it('should return a recoverable result for a stale dynamic tool call', async () => {
       const agent = new GeneralChatAgent({
         agentConfig: { maxSteps: 100 },
-        allowedToolNames: ['lobe-activator____activateTools'],
+        allowedToolNames: ['northcx-activator____activateTools'],
         operationId: 'test-session',
         modelRuntimeConfig: mockModelRuntimeConfig,
       });
@@ -499,7 +499,7 @@ describe('GeneralChatAgent', () => {
         apiName: 'listOnlineDevices',
         arguments: '{}',
         id: 'call-1',
-        identifier: 'lobe-remote-device',
+        identifier: 'northcx-remote-device',
         type: 'builtin',
       };
 
@@ -529,7 +529,10 @@ describe('GeneralChatAgent', () => {
     it('should execute allowed tools, resolve denied tools, then pause for approval', async () => {
       const agent = new GeneralChatAgent({
         agentConfig: { maxSteps: 100 },
-        allowedToolNames: ['lobe-local-system____readFile', 'lobe-local-system____deleteFile'],
+        allowedToolNames: [
+          'northcx-local-system____readFile',
+          'northcx-local-system____deleteFile',
+        ],
         operationId: 'test-session',
         modelRuntimeConfig: mockModelRuntimeConfig,
       });
@@ -537,21 +540,21 @@ describe('GeneralChatAgent', () => {
         apiName: 'readFile',
         arguments: '{}',
         id: 'call-read',
-        identifier: 'lobe-local-system',
+        identifier: 'northcx-local-system',
         type: 'builtin',
       };
       const deleteFile: ChatToolPayload = {
         apiName: 'deleteFile',
         arguments: '{}',
         id: 'call-delete',
-        identifier: 'lobe-local-system',
+        identifier: 'northcx-local-system',
         type: 'builtin',
       };
       const runCommand: ChatToolPayload = {
         apiName: 'runCommand',
         arguments: '{}',
         id: 'call-command',
-        identifier: 'lobe-local-system',
+        identifier: 'northcx-local-system',
         type: 'builtin',
       };
 
@@ -563,13 +566,13 @@ describe('GeneralChatAgent', () => {
         }),
         createMockState({
           toolManifestMap: {
-            'lobe-local-system': {
+            'northcx-local-system': {
               api: [
                 { name: 'readFile' },
                 { humanIntervention: 'require', name: 'deleteFile' },
                 { name: 'runCommand' },
               ],
-              identifier: 'lobe-local-system',
+              identifier: 'northcx-local-system',
               type: 'builtin',
             },
           },
@@ -741,14 +744,14 @@ describe('GeneralChatAgent', () => {
           apiName: 'search',
           arguments: '',
           id: 'call-1',
-          identifier: 'lobe-web-browsing',
+          identifier: 'northcx-web-browsing',
           type: 'builtin',
         },
         {
           apiName: 'search',
           arguments: '',
           id: 'call-2',
-          identifier: 'lobe-web-browsing',
+          identifier: 'northcx-web-browsing',
           type: 'builtin',
         },
       ];
@@ -783,14 +786,14 @@ describe('GeneralChatAgent', () => {
         apiName: 'search',
         arguments: '',
         id: 'call-1',
-        identifier: 'lobe-web-browsing',
+        identifier: 'northcx-web-browsing',
         type: 'builtin',
       };
       const healthyCall: ChatToolPayload = {
         apiName: 'readFile',
         arguments: '{"path":"/tmp/a.txt"}',
         id: 'call-2',
-        identifier: 'lobe-local-system',
+        identifier: 'northcx-local-system',
         type: 'builtin',
       };
 
@@ -803,8 +806,8 @@ describe('GeneralChatAgent', () => {
         // No humanIntervention config → the healthy call goes straight to the executor.
         createMockState({
           toolManifestMap: {
-            'lobe-web-browsing': { identifier: 'lobe-web-browsing' },
-            'lobe-local-system': { identifier: 'lobe-local-system' },
+            'northcx-web-browsing': { identifier: 'northcx-web-browsing' },
+            'northcx-local-system': { identifier: 'northcx-local-system' },
           },
         }),
       );
@@ -1546,7 +1549,7 @@ describe('GeneralChatAgent', () => {
                     apiName: 'createPlan',
                     arguments: '{}',
                     id: 'call-alpha',
-                    identifier: 'lobe-agent',
+                    identifier: 'northcx-agent',
                     intervention: { status: 'pending' },
                     result_msg_id: 'pending-msg-alpha',
                     type: 'builtin',
@@ -1555,7 +1558,7 @@ describe('GeneralChatAgent', () => {
                     apiName: 'createPlan',
                     arguments: '{}',
                     id: 'call-beta',
-                    identifier: 'lobe-agent',
+                    identifier: 'northcx-agent',
                     intervention: { status: 'pending' },
                     result_msg_id: 'pending-msg-beta',
                     type: 'builtin',
@@ -1612,7 +1615,7 @@ describe('GeneralChatAgent', () => {
       const state = createMockState({
         status: 'running', // Normal running state
         toolManifestMap: {
-          'lobe-web-browsing': { identifier: 'lobe-web-browsing' },
+          'northcx-web-browsing': { identifier: 'northcx-web-browsing' },
         },
       });
 
@@ -3201,7 +3204,7 @@ describe('GeneralChatAgent', () => {
         });
         const question: ChatToolPayload = {
           id: 'question-1',
-          identifier: 'lobe-user-interaction',
+          identifier: 'northcx-user-interaction',
           apiName: 'askUserQuestion',
           arguments: '{}',
           type: 'builtin',
@@ -3214,14 +3217,14 @@ describe('GeneralChatAgent', () => {
           }),
           createMockState({
             toolManifestMap: {
-              'lobe-user-interaction': {
-                identifier: 'lobe-user-interaction',
+              'northcx-user-interaction': {
+                identifier: 'northcx-user-interaction',
                 api: [{ name: 'askUserQuestion', humanIntervention: 'always' }],
               },
             },
             userInterventionConfig: {
               approvalMode,
-              allowList: ['lobe-user-interaction/askUserQuestion'],
+              allowList: ['northcx-user-interaction/askUserQuestion'],
             },
           }),
         );
@@ -3276,7 +3279,7 @@ describe('GeneralChatAgent', () => {
 
       const toolCall: ChatToolPayload = {
         id: 'call-1',
-        identifier: 'lobe-local-system',
+        identifier: 'northcx-local-system',
         apiName: 'runCommand',
         arguments: '{"command":"which R","description":"Locate the R executable"}',
         type: 'default',
@@ -3284,8 +3287,8 @@ describe('GeneralChatAgent', () => {
 
       const state = createMockState({
         toolManifestMap: {
-          'lobe-local-system': {
-            identifier: 'lobe-local-system',
+          'northcx-local-system': {
+            identifier: 'northcx-local-system',
             api: [
               {
                 name: 'runCommand',
@@ -3602,7 +3605,7 @@ describe('GeneralChatAgent', () => {
       apiName: 'calculate',
       arguments: `{"expression":"${id}"}`,
       id,
-      identifier: 'lobe-calculator',
+      identifier: 'northcx-calculator',
       intervention: { status },
       result: { content: '', id: `tool-msg-${id}` },
       result_msg_id: `tool-msg-${id}`,
@@ -3662,14 +3665,14 @@ describe('GeneralChatAgent', () => {
           apiName: 'calculate',
           arguments: '{"expression":"call-b"}',
           id: 'call-b',
-          identifier: 'lobe-calculator',
+          identifier: 'northcx-calculator',
           type: 'builtin',
         },
         {
           apiName: 'calculate',
           arguments: '{"expression":"call-c"}',
           id: 'call-c',
-          identifier: 'lobe-calculator',
+          identifier: 'northcx-calculator',
           type: 'builtin',
         },
       ]);
@@ -3778,7 +3781,7 @@ describe('GeneralChatAgent', () => {
         apiName: 'calculate',
         arguments: '{"expression":"1+1"}',
         id: 'call-b',
-        identifier: 'lobe-calculator',
+        identifier: 'northcx-calculator',
         type: 'builtin',
       };
 

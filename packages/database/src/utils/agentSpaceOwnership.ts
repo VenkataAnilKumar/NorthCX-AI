@@ -1,9 +1,9 @@
 import { and, eq, inArray, notInArray, sql } from 'drizzle-orm';
 
 import { documents, knowledgeBases } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { NorthCXDatabase, Transaction } from '../type';
 
-type Db = LobeChatDatabase | Transaction;
+type Db = NorthCXDatabase | Transaction;
 
 /** `knowledge_bases.type` of the library dedicated to one agent. */
 export const AGENT_SPACE_TYPE = 'agent';

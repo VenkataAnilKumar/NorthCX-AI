@@ -19,7 +19,7 @@ import {
   topics,
   users,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AgentRuntimeCoordinator } from '@/server/modules/AgentRuntime/AgentRuntimeCoordinator';
 import { AiAgentService } from '@/server/services/aiAgent';
 
@@ -28,7 +28,7 @@ import { TaskRunnerService } from '../../../taskRunner';
 import { VERIFY_SETTLE_GRACE_MS } from '../../recoveryPolicy';
 import { GoalService } from '../index';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'goal-verify-repair-test-user';
 
 beforeEach(async () => {

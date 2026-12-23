@@ -2,10 +2,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { DrizzleMigrationModel } from '../drizzleMigration';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -17,7 +17,7 @@ describe('DrizzleMigrationModel coverage', () => {
     // returns 0 for an empty public schema (e.g. before the first migration).
     vi.spyOn(serverDB, 'execute').mockResolvedValueOnce({
       rows: [{ table_count: 0 }],
-    } as unknown as Awaited<ReturnType<LobeChatDatabase['execute']>>);
+    } as unknown as Awaited<ReturnType<NorthCXDatabase['execute']>>);
 
     await expect(new DrizzleMigrationModel(serverDB).getTableCounts()).resolves.toBe(0);
   });

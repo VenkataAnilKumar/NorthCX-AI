@@ -36,7 +36,7 @@ export interface BetterAuthSignUpFormProps {
   renderProviders?: (continueWithAgreement: (action: () => void) => void) => ReactNode;
   /** Submit button label. Defaults to "Sign up". */
   submitText?: ReactNode;
-  /** Card title. Defaults to "Create a {{appName}} account" with the LobeHub brand. */
+  /** Card title. Defaults to "Create a {{appName}} account" with the NorthCX brand. */
   title?: ReactNode;
 }
 

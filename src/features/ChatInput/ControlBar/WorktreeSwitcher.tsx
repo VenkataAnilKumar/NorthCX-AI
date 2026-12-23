@@ -137,7 +137,7 @@ const styles = stylex.create({
     minWidth: '44px',
   },
   emptyState: {
-    paddingBlock: densityTokens['--lobe-density-card-padding'],
+    paddingBlock: densityTokens['--northcx-density-card-padding'],
     fontSize: '12px',
     color: cssVar.colorTextTertiary,
     textAlign: 'center',
@@ -224,7 +224,7 @@ const styles = stylex.create({
   },
   searchBar: {
     paddingBlock: '4px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderBlockEndWidth: '1px',
     borderBlockEndStyle: 'solid',
     borderBlockEndColor: cssVar.colorSplit,
@@ -544,7 +544,7 @@ const WorktreeSwitcher = memo<WorktreeSwitcherProps>(
       openCreateWorktreeModal({
         // The modal reads the repo's full local branch list itself and draws the
         // generated default from it, so a name is not handed out twice and does
-        // not collide with a ref on the `lobehub` namespace path (see
+        // not collide with a ref on the `northcx` namespace path (see
         // `generateWorktreeBranchName`). It lives there rather than here so the
         // list can be awaited: snapshotting an in-flight (empty) list would hand
         // out a name git is guaranteed to refuse.

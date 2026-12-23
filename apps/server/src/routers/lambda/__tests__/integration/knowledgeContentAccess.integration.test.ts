@@ -6,7 +6,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 
 import { createPGlite, readPGliteSnapshot } from '@/database/core/pgliteSnapshot';
 import * as schema from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { GET } from '@/server/routeHandlers/f/[id]/route';
 import { resolveEnterpriseContentScopes } from '@/server/services/enterpriseKnowledge/contentAccess';
 import { KnowledgeBaseSearchService } from '@/server/services/knowledgeBase';
@@ -17,7 +17,7 @@ import type * as workspacePermission from '@/server/services/workspacePermission
 import { chunkRouter } from '../../chunk';
 
 const boundary = vi.hoisted(() => ({
-  db: undefined as LobeChatDatabase | undefined,
+  db: undefined as NorthCXDatabase | undefined,
   identity: undefined as string | undefined,
   credential: {} as Record<string, unknown>,
   sign: vi.fn(async () => 'https://storage.example/temporary'),
@@ -51,7 +51,7 @@ vi.mock('@/server/services/workspacePermission', async (original) => ({
 }));
 
 let client: ReturnType<typeof createPGlite>;
-let db: LobeChatDatabase;
+let db: NorthCXDatabase;
 const owner = 'content-owner';
 const viewer = 'content-viewer';
 const outsider = 'content-outsider';
@@ -89,7 +89,7 @@ const enablePolicy = () => {
 
 beforeAll(async () => {
   client = createPGlite(readPGliteSnapshot());
-  db = drizzle({ client, schema }) as unknown as LobeChatDatabase;
+  db = drizzle({ client, schema }) as unknown as NorthCXDatabase;
   boundary.db = db;
   await db.insert(schema.users).values([owner, viewer, outsider].map((id) => ({ id })));
   await db.insert(schema.workspaces).values({

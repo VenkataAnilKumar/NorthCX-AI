@@ -18,7 +18,7 @@ import { agentsToSessions } from '../../schemas/relations';
 import { tasks } from '../../schemas/task';
 import { topics } from '../../schemas/topic';
 import { works } from '../../schemas/work';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { isUserKnowledgeBase } from '../../utils/knowledgeBaseType';
 import { topicRunStartedAtColumn } from '../../utils/topicRunStartedAt';
 import { notChannelTopic, topicParentsVisibleTo } from '../../utils/topicVisibility';
@@ -130,7 +130,7 @@ export interface ProjectWorkInput {
 
 export class ProjectModel {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
     private readonly options: ProjectModelOptions = {},
@@ -279,7 +279,7 @@ export class ProjectModel {
       db = this.db,
       exceptProjectId,
     }: {
-      db?: LobeChatDatabase;
+      db?: NorthCXDatabase;
       /** Ask before handing this project over: its own lead and membership do not count as "still used". */
       exceptProjectId?: string;
     } = {},
@@ -346,7 +346,7 @@ export class ProjectModel {
 
   /**
    * Fill each project's main agent. The column is cleared when that agent is
-   * deleted (`ON DELETE SET NULL`); such projects fall back to LobeAI.
+   * deleted (`ON DELETE SET NULL`); such projects fall back to NorthCXAI.
    */
   async resolveCoordinatorAgents<T extends { coordinatorAgentId: string | null }>(
     items: T[],
@@ -366,7 +366,7 @@ export class ProjectModel {
 
   /**
    * The projects this agent leads by name (`coordinatorAgentId` set to it), readable here and
-   * not archived. Projects falling back to LobeAI are left out: they never named a lead.
+   * not archived. Projects falling back to NorthCXAI are left out: they never named a lead.
    */
   async listCoordinatedBy(agentId: string, limit = 2) {
     return this.db
@@ -401,7 +401,7 @@ export class ProjectModel {
 
   /**
    * Resolve what a person or a repository config would write to name a
-   * project: its id, its slug, or its task identifier (`LOBE`, matched
+   * project: its id, its slug, or its task identifier (`NORTHCX`, matched
    * case-insensitively). An exact id beats a slug, and a slug beats an
    * identifier, so one project's identifier never shadows another's slug.
    */
@@ -593,7 +593,7 @@ export class ProjectModel {
   async listAgents(projectId: string) {
     const project = await this.findById(projectId);
     if (!project) return null;
-    // A cleared main agent (LobeAI fallback) has no member row to lead with. A
+    // A cleared main agent (NorthCXAI fallback) has no member row to lead with. A
     // bare constant would not do instead: Postgres reads `ORDER BY 0` as a column position.
     const coordinatorFirst = project.coordinatorAgentId
       ? [sql`CASE WHEN ${projectAgents.agentId} = ${project.coordinatorAgentId} THEN 0 ELSE 1 END`]
@@ -611,7 +611,7 @@ export class ProjectModel {
       .orderBy(...coordinatorFirst, asc(projectAgents.sortOrder), asc(projectAgents.createdAt));
   }
 
-  async findAccessibleAgent(db: LobeChatDatabase, agentId: string) {
+  async findAccessibleAgent(db: NorthCXDatabase, agentId: string) {
     const [agent] = await db
       .select({ id: agents.id, visibility: agents.visibility })
       .from(agents)

@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { goalRouter } from '@/server/routers/lambda/goal';
 import { graphForClient } from '@/server/services/goal/graphCompat';
 import { scheduleGoalAdvance } from '@/server/services/goal/scheduler';
@@ -44,7 +44,7 @@ export class GoalAdvancedRestService extends GoalRestService {
   private readonly workspaceRole?: string;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string | null,
     workspaceId?: string,
     workspaceRole?: string,

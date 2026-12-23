@@ -128,4 +128,4 @@ export const params = {
   provider: ModelProvider.HuggingFace,
 } satisfies OpenAICompatibleFactoryOptions;
 
-export const LobeHuggingFaceAI = createOpenAICompatibleRuntime(params);
+export const NorthCXHuggingFaceAI = createOpenAICompatibleRuntime(params);

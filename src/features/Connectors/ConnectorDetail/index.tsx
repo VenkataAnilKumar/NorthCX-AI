@@ -3,7 +3,7 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { BRANDING_NAME } from '@northcx/business-const';
 import {
   getComposioAppByIdentifier,
-  getLobehubSkillProviderById,
+  getNorthCXSkillProviderById,
   hasCallableMcpEndpoint,
 } from '@northcx/const';
 import * as stylex from '@stylexjs/stylex';
@@ -79,11 +79,11 @@ const styles = stylex.create({
     overflowY: 'auto',
     paddingBlockStart: 8,
     paddingBlockEnd: 24,
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
   description: {
     color: cssVar.colorText,
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     lineHeight: 1.6,
   },
   // Identity on the left (icon, name, who made it and what it is), the
@@ -93,11 +93,11 @@ const styles = stylex.create({
     flexWrap: 'wrap',
     paddingBlockStart: '8px',
     paddingBlockEnd: '24px',
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
   meta: {
     color: cssVar.colorTextSecondary,
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
   },
   root: {
     display: 'flex',
@@ -283,8 +283,8 @@ const ConnectorDetail = memo<ConnectorDetailProps>(
 
     if (!connector) return null;
 
-    const lobehubProvider = isMarketplace
-      ? getLobehubSkillProviderById(connector.identifier)
+    const northcxProvider = isMarketplace
+      ? getNorthCXSkillProviderById(connector.identifier)
       : undefined;
     const composioApp = isMarketplace
       ? getComposioAppByIdentifier(connector.identifier)
@@ -292,7 +292,7 @@ const ConnectorDetail = memo<ConnectorDetailProps>(
     const { name: connectorName, description: connectorDescription } = getLocalizedConnectorDetail({
       composioApp,
       connector,
-      lobehubProvider,
+      northcxProvider,
       t: ts,
     });
 
@@ -557,12 +557,12 @@ const ConnectorDetail = memo<ConnectorDetailProps>(
         </div>
       </Flexbox>
     ) : (
-      <div style={{ color: 'var(--lobe-colors-neutral-500)', fontSize: 14 }}>
+      <div style={{ color: 'var(--northcx-colors-neutral-500)', fontSize: 14 }}>
         {t('connector.noTools', 'No tool permissions to configure.')}
       </div>
     );
 
-    // Built-in tools ship with LobeHub; other sources name no single author.
+    // Built-in tools ship with NorthCX; other sources name no single author.
     const author = isBuiltin ? BRANDING_NAME : undefined;
 
     return (

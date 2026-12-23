@@ -7,7 +7,7 @@ import type {
 import type { AgentInboxEntry } from '@/database/models/agentInbox';
 import { AgentInboxModel } from '@/database/models/agentInbox';
 import { AgentMailModel } from '@/database/models/agentMail';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 /**
  * Pull the verification codes out of an inbound body.
@@ -61,13 +61,13 @@ export interface RecordInboundMailResult {
  * service's.
  */
 export class AgentInboxService {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly mail: AgentMailModel;
   private readonly model: AgentInboxModel;
   private readonly userId: string;
   private readonly workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;
@@ -169,7 +169,7 @@ export class AgentInboxService {
 
   /**
    * Record mail the agent sent, once the provider accepted it, so its thread
-   * reads whole from LobeHub's side. Sent mail is not an inbox item.
+   * reads whole from NorthCX's side. Sent mail is not an inbox item.
    */
   recordSentMail = (params: {
     account: { agentId: string; id: string; identifier: string; provider: string };
@@ -204,7 +204,7 @@ export class AgentInboxService {
    * else. Message content is attacker-controlled, so it reaches the model only
    * through the account tool's `readInbox`, fenced as untrusted input.
    */
-  static async summary(db: LobeChatDatabase, agentId: string): Promise<AgentInboxSummary> {
+  static async summary(db: NorthCXDatabase, agentId: string): Promise<AgentInboxSummary> {
     return { unreadCount: await AgentInboxModel.unreadCountForAgent(db, agentId) };
   }
 }

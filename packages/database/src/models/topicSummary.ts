@@ -20,7 +20,7 @@ import {
 } from 'drizzle-orm';
 
 import { messages, topics, userSettings } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { notShareVisitorTopic } from '../utils/shareVisitor';
 import { notTrashed } from '../utils/softDelete';
 import { CHANNEL_TOPIC_TRIGGER } from '../utils/topicVisibility';
@@ -75,7 +75,7 @@ const mergeAutoSummaryMetadata = (marker: NonNullable<ChatTopicMetadata['autoSum
 
 /** System-scoped queries used only by the authenticated background summary workflow. */
 export class TopicSummaryModel {
-  constructor(private readonly db: LobeChatDatabase) {}
+  constructor(private readonly db: NorthCXDatabase) {}
 
   /** An eligible message that arrived after the given snapshot. */
   private newerEligibleMessage = (input: {

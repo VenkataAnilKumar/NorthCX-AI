@@ -10,7 +10,7 @@ import {
   getMcpAppEntrypoints,
   resolveMcpUiToolMeta,
 } from '@northcx/const/mcpApp';
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { ConnectorErrorCode, needsConnectorReauthorization } from '@northcx/types';
 import {
   connectorConnectVia,
@@ -216,7 +216,7 @@ export const writeConnectorToolSyncInputs = async (
 const listOnDevice = async (
   connector: DecryptedConnector,
   mcpParams: ReturnType<typeof buildConnectorMcpParams>,
-  ctx: { serverDB?: LobeChatDatabase; userId?: string | null },
+  ctx: { serverDB?: NorthCXDatabase; userId?: string | null },
   mcpApps: boolean,
 ): Promise<McpTool[] | undefined> => {
   if (!deviceGateway.isConfigured) return undefined;
@@ -299,7 +299,7 @@ export const listConnectorToolSyncInputs = async (
    * `undefined` fails such a listing instead of tunneling it to a device.
    */
   ctx: ConnectorToolSyncContext & {
-    serverDB: LobeChatDatabase | undefined;
+    serverDB: NorthCXDatabase | undefined;
     userId?: string | null;
   },
   options: ConnectorToolListOptions & {
@@ -429,7 +429,7 @@ export const syncConnectorToolsById = async (
   connectorId: string,
   /** As {@link listConnectorToolSyncInputs} takes it. */
   ctx: ConnectorToolSyncContext & {
-    serverDB: LobeChatDatabase | undefined;
+    serverDB: NorthCXDatabase | undefined;
     userId?: string | null;
   },
   options: ConnectorToolSyncOptions & ConnectorToolListOptions = {},

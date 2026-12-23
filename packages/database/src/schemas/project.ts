@@ -50,9 +50,9 @@ export const projects = pgTable(
 
     /**
      * Main agent that coordinates the project's conversations and work. A
-     * reusable agent the user picked (LobeAI by default), so several projects
+     * reusable agent the user picked (NorthCXAI by default), so several projects
      * may share one. Cleared when that agent is deleted; readers fall back to
-     * LobeAI.
+     * NorthCXAI.
      */
     coordinatorAgentId: text('coordinator_agent_id').references(() => agents.id, {
       onDelete: 'set null',
@@ -133,7 +133,7 @@ export const projectWorkingDirectories = pgTable(
       onDelete: 'set null',
     }),
 
-    /** Absolute path on the bound device, for example /Users/name/Code/lobehub. */
+    /** Absolute path on the bound device, for example /Users/name/Code/northcx. */
     path: text('path').notNull(),
     /** User-facing label; defaults to the final path segment at the application boundary. */
     name: varchar('name', { length: 255 }).notNull(),

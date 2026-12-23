@@ -3,8 +3,8 @@
  * Integration test for the server `callSubAgent` async suspend/resume flow.
  *
  * Verifies the full deferred-tool lifecycle end-to-end on the in-memory runtime:
- *   1. Parent activates `lobe-agent` (loaded on demand), then emits a
- *      `lobe-agent____callSubAgent` tool call.
+ *   1. Parent activates `northcx-agent` (loaded on demand), then emits a
+ *      `northcx-agent____callSubAgent` tool call.
  *   2. The real server executor parks the parent (`waiting_for_async_tool`),
  *      creates a pending placeholder tool message, and forks a child op.
  *   3. The child op runs independently and completes.
@@ -12,8 +12,11 @@
  *      sub-agent's answer and resumes the parent.
  *   5. The parent op runs one more LLM step and reaches `done`.
  */
-import { LobeAgentIdentifier, stripSubAgentReference } from '@northcx/builtin-tool-lobe-agent';
-import { type LobeChatDatabase } from '@northcx/database';
+import {
+  NorthCXAgentIdentifier,
+  stripSubAgentReference,
+} from '@northcx/builtin-tool-northcx-agent';
+import { type NorthCXDatabase } from '@northcx/database';
 import { agentOperations, agents, messages } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { eq } from 'drizzle-orm';
@@ -30,7 +33,7 @@ import { createMockResponsesStream, waitForOperationComplete } from './helpers';
 
 process.env.OPENAI_API_KEY = 'sk-test-fake-api-key-for-testing';
 
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
@@ -48,7 +51,7 @@ vi.mock('@/server/services/file', () => ({
 }));
 
 let mockResponsesCreate: any;
-let serverDB: LobeChatDatabase;
+let serverDB: NorthCXDatabase;
 let userId: string;
 let testAgentId: string;
 
@@ -188,7 +191,7 @@ beforeEach(async () => {
       chatConfig: {},
       model: 'gpt-5-pro',
       // The scripted first response delegates immediately, before any activation step.
-      plugins: [LobeAgentIdentifier],
+      plugins: [NorthCXAgentIdentifier],
       provider: 'openai',
       systemRole: 'You are a supervisor that can delegate work to sub-agents.',
       title: 'Supervisor',
@@ -246,17 +249,17 @@ describe('Server callSubAgent suspend/resume', () => {
             : originalFetch(url, init),
         );
       }
-      // 1: parent activates lobe-agent  2: parent emits callSubAgent
+      // 1: parent activates northcx-agent  2: parent emits callSubAgent
       // 3: sub-op final answer  4: parent resume final
       mockResponsesCreate
         .mockResolvedValueOnce(
-          createToolCallResponse('activate_1', 'lobe-activator____activateTools', {
-            identifiers: [LobeAgentIdentifier],
+          createToolCallResponse('activate_1', 'northcx-activator____activateTools', {
+            identifiers: [NorthCXAgentIdentifier],
             reason: 'Delegate the research to a sub-agent.',
           }) as any,
         )
         .mockResolvedValueOnce(
-          createToolCallResponse('call_subagent_1', 'lobe-agent____callSubAgent', {
+          createToolCallResponse('call_subagent_1', 'northcx-agent____callSubAgent', {
             description: 'Research the answer',
             instruction: 'Find the answer to the ultimate question.',
           }) as any,
@@ -283,9 +286,9 @@ describe('Server callSubAgent suspend/resume', () => {
       expect(finalState.status).toBe('done');
       expect(finalState.pendingToolsCalling ?? []).toHaveLength(0);
 
-      // lobe-agent loads on demand: absent from the first step, offered once activated
+      // northcx-agent loads on demand: absent from the first step, offered once activated
       const callSubAgentTool = expect.objectContaining({
-        name: 'lobe-agent____callSubAgent',
+        name: 'northcx-agent____callSubAgent',
         type: 'function',
       });
       expect(mockResponsesCreate.mock.calls[0][0].tools).not.toContainEqual(callSubAgentTool);

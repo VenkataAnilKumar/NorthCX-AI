@@ -32,9 +32,9 @@ export const isMacOS = () => getPlatform() === 'Mac OS';
 export const getDarwinMajorVersion = (): number => {
   if (isOnServerSide || typeof window === 'undefined') return 0;
 
-  // In Electron environment, use window.lobeEnv.darwinMajorVersion if available
-  if (typeof (window as any)?.lobeEnv?.darwinMajorVersion === 'number') {
-    return (window as any).lobeEnv.darwinMajorVersion;
+  // In Electron environment, use window.northcxEnv.darwinMajorVersion if available
+  if (typeof (window as any)?.northcxEnv?.darwinMajorVersion === 'number') {
+    return (window as any).northcxEnv.darwinMajorVersion;
   }
 
   // In web environment, try to parse from userAgent
@@ -60,7 +60,7 @@ export const isMacOSWithLargeWindowBorders = () => {
   const isElectron =
     /Electron\//.test(navigator.userAgent) || Boolean((window as any)?.process?.type);
 
-  // In Electron environment, check darwinMajorVersion from window.lobeEnv
+  // In Electron environment, check darwinMajorVersion from window.northcxEnv
   if (isElectron) {
     const darwinMajorVersion = getDarwinMajorVersion();
     // macOS 25+ has large window borders

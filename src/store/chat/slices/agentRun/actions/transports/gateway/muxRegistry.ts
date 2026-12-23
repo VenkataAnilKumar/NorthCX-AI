@@ -10,7 +10,7 @@ export interface GatewayMuxIdentity {
    * with the owner-scoped socket of the same page.
    */
   agentShareId?: string;
-  /** Gateway URL base (e.g. https://agent-gateway.lobehub.com). */
+  /** Gateway URL base (e.g. https://agent-gateway.example.com). */
   gatewayUrl: string;
 }
 

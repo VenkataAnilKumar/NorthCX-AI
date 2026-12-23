@@ -4,12 +4,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { GoalModel } from '../goal';
 import { GoalGraphModel } from '../goalGraph';
 import { createProxyTestDB } from './_proxyTestDB';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'goal-coverage-user';
 const otherUserId = 'goal-coverage-other';
 
@@ -66,7 +66,7 @@ describe('GoalModel coverage', () => {
       });
 
       const locked = await serverDB.transaction((tx) =>
-        new GoalModel(tx as unknown as LobeChatDatabase, userId).lockUnfinishedBySubjectTopics([
+        new GoalModel(tx as unknown as NorthCXDatabase, userId).lockUnfinishedBySubjectTopics([
           'topic-a',
         ]),
       );
@@ -107,7 +107,7 @@ describe('GoalModel coverage', () => {
       // pg-proxy's `execute` hands back bare rows; the run-stats CTE reads `{ rows }`
       // from the real driver, so route raw SQL to the test database unchanged.
       vi.spyOn(proxyDB, 'execute').mockImplementation(((query: SQL) =>
-        serverDB.execute(query)) as unknown as LobeChatDatabase['execute']);
+        serverDB.execute(query)) as unknown as NorthCXDatabase['execute']);
       const proxied = new GoalModel(proxyDB, userId);
 
       const { goals, total } = await proxied.list();

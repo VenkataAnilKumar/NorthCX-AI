@@ -3,7 +3,7 @@ import { AsyncTaskStatus, AsyncTaskType } from '@northcx/types';
 import { and, desc, eq, inArray, isNull, sql } from 'drizzle-orm';
 
 import { asyncTasks } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import type { LinearConnectionScope } from './connection';
 
@@ -16,11 +16,11 @@ const ACTIVE_STATUSES = [AsyncTaskStatus.Pending, AsyncTaskStatus.Processing];
 /**
  * Background Linear issue syncs. They live in `async_tasks` (type
  * `linear_issue_sync`) with what to sync in `metadata`; these reads narrow
- * them to a scope and a LobeHub project.
+ * them to a scope and a NorthCX project.
  */
 export class LinearSyncJobModel {
   static listByProject = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     scope: LinearConnectionScope,
     projectId: string,
     limit = 10,
@@ -37,7 +37,7 @@ export class LinearSyncJobModel {
    * request never runs the same sync twice.
    */
   static claim = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     scope: LinearConnectionScope,
     taskId: string,
   ): Promise<LinearSyncJobRow | null> => {
@@ -64,7 +64,7 @@ export class LinearSyncJobModel {
    * for one that was cut off. A job that already finished is left as is.
    */
   static touch = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     scope: LinearConnectionScope,
     taskId: string,
   ): Promise<void> => {
@@ -90,7 +90,7 @@ export class LinearSyncJobModel {
    * Returns whether the job was updated.
    */
   static transition = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     scope: LinearConnectionScope,
     taskId: string,
     from: AsyncTaskStatus[],
@@ -117,7 +117,7 @@ export class LinearSyncJobModel {
    * what it was writing. Keeps the outcome so far.
    */
   static settleStopped = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     scope: LinearConnectionScope,
     taskId: string,
     set: Partial<Pick<typeof asyncTasks.$inferInsert, 'duration' | 'metadata'>>,
@@ -142,7 +142,7 @@ export class LinearSyncJobModel {
    * whether a job was stopped.
    */
   static cancel = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     scope: LinearConnectionScope,
     projectId: string,
     taskId: string,
@@ -172,7 +172,7 @@ export class LinearSyncJobModel {
 
   /** A run of this rule that has not finished yet, if any. */
   static findActiveForRule = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     scope: LinearConnectionScope,
     projectId: string,
     ruleId: string,

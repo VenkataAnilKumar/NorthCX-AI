@@ -7,7 +7,7 @@ import type {
 import { and, eq, sql } from 'drizzle-orm';
 
 import { operationAnalyses, type OperationAnalysisItem } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { buildWorkspaceWhere } from '../utils/workspace';
 
 /** The operation an analysis belongs to, with the scope copied onto the row. */
@@ -57,7 +57,7 @@ export interface SetOperationAnalysisReviewParams {
  */
 export class OperationAnalysisModel {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}
@@ -196,7 +196,7 @@ export class OperationAnalysisModel {
    * carries the values it judged. Leaves `updatedAt` alone: a review is not a re-analysis.
    */
   static setReview = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     { operationId, review, source }: SetOperationAnalysisReviewParams,
   ): Promise<OperationAnalysisItem | null> => {
     const next = review

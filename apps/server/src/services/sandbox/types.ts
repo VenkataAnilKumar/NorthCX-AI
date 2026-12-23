@@ -3,7 +3,7 @@ import type {
   SandboxExportFileResult,
   SandboxMode,
 } from '@northcx/builtin-tool-cloud-sandbox';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { AgentShareVisitorContext } from '@northcx/types';
 
 import type { FileService } from '@/server/services/file';
@@ -103,7 +103,7 @@ export interface SandboxServiceOptions extends SandboxSessionContext {
   fileService?: FileService;
   marketService: MarketService;
   /** Used to look up topic/session files when bootstrapping the sandbox. */
-  serverDB?: LobeChatDatabase;
+  serverDB?: NorthCXDatabase;
 }
 
 export interface SandboxProviderCapabilities {

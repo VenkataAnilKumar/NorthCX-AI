@@ -9,7 +9,7 @@ import { eq } from 'drizzle-orm';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { agentAccounts, agents, users } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 
 import { AgentAccountService } from '../index';
@@ -17,11 +17,11 @@ import { createAgentMailProvider } from '../providers/agentMail';
 import { AgentAccountProviderRegistry } from '../registry';
 
 /**
- * End-to-end evidence run for the **email** link: the whole path a lobe.id
+ * End-to-end evidence run for the **email** link: the whole path a mail.example.com
  * Agent Mail address travels, with nothing stubbed in-process.
  *
  * The service talks to the real `@northcx/agent-address-mail` REST client over
- * a loopback HTTP server (a stand-in for the lobe.id tenant operations has not
+ * a loopback HTTP server (a stand-in for the mail.example.com tenant operations has not
  * provisioned yet — that `am_` key and public webhook URL are the prerequisite
  * this task names as missing), against the real Drizzle model on the PGlite
  * test database and the real AES-GCM KeyVaults gatekeeper. Webhook deliveries
@@ -36,12 +36,12 @@ import { AgentAccountProviderRegistry } from '../registry';
  *                          stops routing even with a still-valid signature)
  */
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'mail-chain-user';
 const agentId = 'mail-chain-agent';
 
-const INBOX_ADDRESS = 'toby-mail@lobe.id';
+const INBOX_ADDRESS = 'toby-mail@mail.example.com';
 const INBOX_ID = 'inb_mail_1';
 const HUMAN = 'human@example.com';
 /** Per-inbox signing secret minted by the webhook registration (the account credential). */
@@ -87,7 +87,7 @@ const mailDetail = (overrides: Partial<EmailMessageDetail> = {}): EmailMessageDe
   ...overrides,
 });
 
-/** A loopback stand-in for the lobe.id Agent Mail tenant. */
+/** A loopback stand-in for the mail.example.com Agent Mail tenant. */
 const startMockAgentMail = async (options: { inboundText?: string } = {}) => {
   const calls: MailCall[] = [];
   const server = createServer((req, res) => {
@@ -179,7 +179,7 @@ beforeAll(async () => {
   gateKeeper = await KeyVaultsGateKeeper.initWithEnvKey();
   mock = await startMockAgentMail({
     inboundText:
-      'Yes, ship it.\n\nOn Mon, 1 Jan 2026 at 10:00, Toby <toby@lobe.id> wrote:\n> earlier question\n> and more',
+      'Yes, ship it.\n\nOn Mon, 1 Jan 2026 at 10:00, Toby <toby@mail.example.com> wrote:\n> earlier question\n> and more',
   });
 });
 
@@ -255,7 +255,7 @@ describe('Agent Mail chain — end to end over loopback', () => {
     // An agent emits Markdown; email is HTML. The provider renders both an
     // `text/html` part and its `text/plain` alternative, and the assertion is
     // on the bytes that go on the wire — not on a function's return value.
-    const markdown = '**Shipped.** See [the docs](https://lobehub.com/docs)\n\n1. one\n2. two';
+    const markdown = '**Shipped.** See [the docs](https://example.com/docs)\n\n1. one\n2. two';
     const sent = await service.send(mail.id, {
       subject: 'Re: Hello agent',
       text: markdown,
@@ -272,10 +272,10 @@ describe('Agent Mail chain — end to end over loopback', () => {
     transcript.push(`   plain text out: ${JSON.stringify(wireText)}`);
     expect(sent.providerMessageId).toBe('msg_out_1');
     expect(wireHtml).toContain('<strong>Shipped.</strong>');
-    expect(wireHtml).toContain('<a href="https://lobehub.com/docs"');
+    expect(wireHtml).toContain('<a href="https://example.com/docs"');
     expect(wireHtml).toContain('<ol><li>one</li><li>two</li></ol>');
     expect(wireHtml).not.toContain('**');
-    expect(wireText).toBe('Shipped. See the docs (https://lobehub.com/docs)\n\n- one\n- two');
+    expect(wireText).toBe('Shipped. See the docs (https://example.com/docs)\n\n- one\n- two');
     expect(wireText).not.toContain('**');
 
     // ------------------------------------------------ 3+4. 入站验签 + 引用剥离
@@ -308,7 +308,10 @@ describe('Agent Mail chain — end to end over loopback', () => {
     expect(forged.outcome).toBe('rejected');
 
     // ------------------ 6. 路由按地址：签名有效但不是本账号的收件箱 → 不投递
-    const foreignRaw = inboundBody({ address: 'someone-else@lobe.id', eventId: 'evt_mail_2' });
+    const foreignRaw = inboundBody({
+      address: 'someone-else@mail.example.com',
+      eventId: 'evt_mail_2',
+    });
     const foreign = await service.handleInbound(
       'agent-mail',
       signedInbound({ body: foreignRaw, secret: FALLBACK_SECRET }),

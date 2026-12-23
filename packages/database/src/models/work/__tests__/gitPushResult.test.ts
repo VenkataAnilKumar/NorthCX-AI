@@ -4,11 +4,11 @@ import { parseGithubRemoteUrl, parseGitPushResult } from '../gitPushResult';
 
 describe('parseGithubRemoteUrl', () => {
   it.each([
-    ['https://github.com/lobehub/lobehub.git', 'lobehub/lobehub'],
-    ['https://github.com/lobehub/lobehub', 'lobehub/lobehub'],
-    ['https://x-access-token:abc@github.com/lobehub/lobe-chat.git', 'lobehub/lobe-chat'],
-    ['git@github.com:lobehub/lobehub.git', 'lobehub/lobehub'],
-    ['ssh://git@github.com/lobehub/lobehub.git', 'lobehub/lobehub'],
+    ['https://github.com/northcx/northcx.git', 'northcx/northcx'],
+    ['https://github.com/northcx/northcx', 'northcx/northcx'],
+    ['https://x-access-token:abc@github.com/northcx/workspace.git', 'northcx/workspace'],
+    ['git@github.com:northcx/northcx.git', 'northcx/northcx'],
+    ['ssh://git@github.com/northcx/northcx.git', 'northcx/northcx'],
   ])('reads %s', (url, repo) => {
     expect(parseGithubRemoteUrl(url)).toBe(repo);
   });
@@ -26,12 +26,12 @@ describe('parseGitPushResult', () => {
         command: 'git push -u origin HEAD',
         output: [
           'remote: Resolving deltas: 100% (2/2)',
-          'To github.com:lobehub/lobehub.git',
+          'To github.com:northcx/northcx.git',
           ' * [new branch]      worktree-feat+x -> feat/x',
           "branch 'worktree-feat+x' set up to track 'origin/feat/x'.",
         ].join('\n'),
       }),
-    ).toEqual({ branches: ['feat/x'], repoFullName: 'lobehub/lobehub' });
+    ).toEqual({ branches: ['feat/x'], repoFullName: 'northcx/northcx' });
   });
 
   it('accepts fast-forward and forced updates', () => {
@@ -39,7 +39,7 @@ describe('parseGitPushResult', () => {
       parseGitPushResult({
         command: 'git add -A && git commit -m wip && git push --force-with-lease',
         output: [
-          'To https://github.com/lobehub/lobehub.git',
+          'To https://github.com/northcx/northcx.git',
           ' + 031bf96...f6b1c2a feat/y -> feat/y (forced update)',
           '   031bf96..f6b1c2a  feat/z -> refs/heads/feat/z',
         ].join('\n'),

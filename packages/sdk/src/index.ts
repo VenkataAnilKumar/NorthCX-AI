@@ -1,17 +1,17 @@
 export * from './auth';
 export type {
   FilesResource,
-  LobeHubOptions,
+  NorthCXOptions,
   ResponsesResource,
   ResponseStreamOptions,
-  ThrowingLobeHubClient,
+  ThrowingNorthCXClient,
   UploadRequestOptions,
 } from './client';
-export { createLobeHub, LobeHubClient, WORKSPACE_HEADER } from './client';
+export { createNorthCX, NorthCXClient, WORKSPACE_HEADER } from './client';
 export { DEFAULT_BASE_URL } from './constants';
-export { LobeHubAPIError, LobeHubConnectionError, LobeHubTimeoutError } from './errors';
+export { NorthCXAPIError, NorthCXConnectionError, NorthCXTimeoutError } from './errors';
 export type { Client, Config } from './generated/client';
-export { LobeHub } from './generated/sdk.gen';
+export { NorthCX } from './generated/sdk.gen';
 export type * from './generated/types.gen';
 export type { GenerationWaitOptions } from './generations';
 export {

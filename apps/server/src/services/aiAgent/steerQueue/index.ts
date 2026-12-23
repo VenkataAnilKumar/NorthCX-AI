@@ -34,7 +34,7 @@ import {
 } from './entryFollowUpMode';
 import { findOwnLiveRuns, isRunAlive } from './liveRuns';
 
-const log = debug('lobe-server:steer-queue');
+const log = debug('northcx-server:steer-queue');
 
 /**
  * The part of a composer send a queued follow-up keeps: a fresh message typed

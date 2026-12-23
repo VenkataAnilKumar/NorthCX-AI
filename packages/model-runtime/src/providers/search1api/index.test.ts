@@ -1,15 +1,15 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { LobeSearch1API, params } from './index';
+import { NorthCXSearch1API, params } from './index';
 
 // Mock the console.error to avoid polluting test output
 vi.spyOn(console, 'error').mockImplementation(() => {});
 
-let instance: InstanceType<typeof LobeSearch1API>;
+let instance: InstanceType<typeof NorthCXSearch1API>;
 
 beforeEach(() => {
-  instance = new LobeSearch1API({ apiKey: 'test' });
+  instance = new NorthCXSearch1API({ apiKey: 'test' });
 
   // Use vi.spyOn to mock chat.completions.create method
   vi.spyOn(instance['client'].chat.completions, 'create').mockResolvedValue(
@@ -21,7 +21,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-describe('LobeSearch1API - custom features', () => {
+describe('NorthCXSearch1API - custom features', () => {
   describe('Debug Configuration', () => {
     it('should disable debug by default', () => {
       delete process.env.DEBUG_SEARCH1API_CHAT_COMPLETION;
@@ -554,7 +554,7 @@ describe('LobeSearch1API - custom features', () => {
       const models = await params.models({ client: mockClient as any });
 
       expect(models).toHaveLength(1);
-      // Should have properties from LOBE_DEFAULT_MODEL_LIST
+      // Should have properties from NORTHCX_DEFAULT_MODEL_LIST
       expect(models[0].displayName).toBeDefined();
       expect(models[0].contextWindowTokens).toBeDefined();
       expect(models[0].functionCall).toBe(true);
@@ -572,7 +572,7 @@ describe('LobeSearch1API - custom features', () => {
 
       expect(models).toHaveLength(1);
       expect(models[0].id).toBe('GPT-4O-MINI');
-      // Should match with lowercase in LOBE_DEFAULT_MODEL_LIST
+      // Should match with lowercase in NORTHCX_DEFAULT_MODEL_LIST
       expect(models[0].displayName).toBeDefined();
       expect(models[0].enabled).toBeDefined();
     });
@@ -870,13 +870,13 @@ describe('LobeSearch1API - custom features', () => {
 
   describe('Runtime instantiation', () => {
     it('should create runtime instance with apiKey', () => {
-      const runtime = new LobeSearch1API({ apiKey: 'test-key' });
+      const runtime = new NorthCXSearch1API({ apiKey: 'test-key' });
       expect(runtime).toBeDefined();
-      expect(runtime).toBeInstanceOf(LobeSearch1API);
+      expect(runtime).toBeInstanceOf(NorthCXSearch1API);
     });
 
     it('should create runtime instance with baseURL', () => {
-      const runtime = new LobeSearch1API({
+      const runtime = new NorthCXSearch1API({
         apiKey: 'test-key',
         baseURL: 'https://custom.api.com/v1',
       });
@@ -884,7 +884,7 @@ describe('LobeSearch1API - custom features', () => {
     });
 
     it('should create runtime instance with all options', () => {
-      const runtime = new LobeSearch1API({
+      const runtime = new NorthCXSearch1API({
         apiKey: 'test-key',
         baseURL: 'https://custom.api.com/v1',
         dangerouslyAllowBrowser: true,

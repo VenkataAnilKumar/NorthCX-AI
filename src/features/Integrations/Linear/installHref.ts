@@ -4,7 +4,7 @@ import urlJoin from 'url-join';
 export const LINEAR_RETURN_TO = '/settings/integrations/linear';
 
 interface LinearInstallHrefParams {
-  /** Absolute origin of the LobeHub server that owns the install route. */
+  /** Absolute origin of the NorthCX server that owns the install route. */
   appOrigin?: string;
   /** `null` outside a workspace; the id the connection should belong to inside one. */
   workspaceId?: string | null;

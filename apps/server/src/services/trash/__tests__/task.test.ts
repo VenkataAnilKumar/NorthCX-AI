@@ -9,7 +9,7 @@ import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
 import { TopicModel } from '@/database/models/topic';
 import { tasks, topics, trashItems, users } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { TaskService } from '@/server/services/task';
 import { TaskBatchService } from '@/server/services/task/batch';
 
@@ -27,7 +27,7 @@ const userId = 'trash-task-user';
 
 // Module-level: the first call migrates a fresh database, which can outlast a
 // hook timeout on a loaded CI shard.
-const db: LobeChatDatabase = await getTestDB();
+const db: NorthCXDatabase = await getTestDB();
 
 describe('TrashService — tasks', () => {
   let taskModel: TaskModel;

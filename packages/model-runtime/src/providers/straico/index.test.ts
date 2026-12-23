@@ -4,7 +4,7 @@ import OpenAI from 'openai';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import * as debugStreamModule from '../../utils/debugStream';
-import { LobeStraicoAI } from './index';
+import { NorthCXStraicoAI } from './index';
 
 const loadModelsMock = vi.hoisted(() => vi.fn().mockResolvedValue([]));
 
@@ -14,7 +14,7 @@ vi.mock('@northcx/business-model-bank/model-config', () => ({
 
 const mockFetch = vi.fn();
 
-describe('LobeStraicoAI', () => {
+describe('NorthCXStraicoAI', () => {
   beforeEach(() => {
     mockFetch.mockReset();
     vi.stubGlobal('fetch', mockFetch);
@@ -31,14 +31,14 @@ describe('LobeStraicoAI', () => {
       [undefined, 'https://api.straico.com/v0'],
       ['https://proxy.example.com/straico/v0', 'https://proxy.example.com/straico/v0'],
     ])('uses the expected endpoint with baseURL=%s', (baseURL, expectedURL) => {
-      const instance = new LobeStraicoAI({ apiKey: 'test', baseURL });
+      const instance = new NorthCXStraicoAI({ apiKey: 'test', baseURL });
 
       expect(instance.baseURL).toBe(expectedURL);
       expect(instance.client.baseURL).toBe(expectedURL);
     });
 
     it('identifies Straico and its endpoint in API errors', async () => {
-      const instance = new LobeStraicoAI({ apiKey: 'test' });
+      const instance = new NorthCXStraicoAI({ apiKey: 'test' });
       vi.spyOn(instance.client.chat.completions, 'create').mockRejectedValue(
         new OpenAI.APIError(401, { message: 'Unauthorized' }, 'Unauthorized', new Headers()),
       );
@@ -63,7 +63,7 @@ describe('LobeStraicoAI', () => {
           .spyOn(debugStreamModule, 'debugResponse')
           .mockImplementation(() => {});
         vi.spyOn(debugStreamModule, 'debugPayload').mockImplementation(() => {});
-        const instance = new LobeStraicoAI({ apiKey: 'test' });
+        const instance = new NorthCXStraicoAI({ apiKey: 'test' });
         const completion: OpenAI.ChatCompletion = {
           choices: [
             {
@@ -100,7 +100,7 @@ describe('LobeStraicoAI', () => {
     it('should throw a regular Error when the API request fails', async () => {
       mockFetch.mockResolvedValueOnce(new Response('Unauthorized', { status: 401 }));
 
-      const instance = new LobeStraicoAI({ apiKey: 'test-api-key' });
+      const instance = new NorthCXStraicoAI({ apiKey: 'test-api-key' });
 
       await expect(instance.models()).rejects.toThrow('HTTP 401');
     });

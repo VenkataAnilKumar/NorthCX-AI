@@ -12,7 +12,7 @@ import ModelLabel from './ModelLabel';
 /** `vision` is the chat models that can read images. */
 export type ModelKind = 'asr' | 'chat' | 'decision' | 'embedding' | 'vision';
 
-// lobe-design-ignore DETAIL-NO-EMPTY: with no enabled model the picker still offers its follow item, so the list is never empty
+// northcx-design-ignore DETAIL-NO-EMPTY: with no enabled model the picker still offers its follow item, so the list is never empty
 export const toOptionValue = ({ model, provider }: ModelRef) => `${provider}/${model}`;
 
 /**

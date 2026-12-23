@@ -1,7 +1,7 @@
 import { nanoid } from 'nanoid';
 import { describe, expect, it } from 'vitest';
 
-import { type LobeSessions } from '@/types/session';
+import { type NorthCXSessions } from '@/types/session';
 
 import { type SessionDispatch } from './reducers';
 import { sessionsReducer } from './reducers';
@@ -19,7 +19,7 @@ describe('sessionsReducer', () => {
     },
   } as any;
 
-  const initialState: LobeSessions = [];
+  const initialState: NorthCXSessions = [];
 
   it('should add a new session', () => {
     const addAction: SessionDispatch = {
@@ -38,7 +38,7 @@ describe('sessionsReducer', () => {
   });
 
   it('should update an existing session', () => {
-    const state: LobeSessions = [mockSession];
+    const state: NorthCXSessions = [mockSession];
     const updateAction: SessionDispatch = {
       id: mockSession.id,
       type: 'updateSession',
@@ -56,7 +56,7 @@ describe('sessionsReducer', () => {
   });
 
   it('should return the same state for unknown action', () => {
-    const state: LobeSessions = [mockSession];
+    const state: NorthCXSessions = [mockSession];
     // @ts-ignore
     const unknownAction: SessionDispatch = { type: 'unknown' };
 

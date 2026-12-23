@@ -7,7 +7,7 @@ import {
 } from '@/business/server/trpc-middlewares/workspaceAuth';
 import { DashboardModel } from '@/database/models/dashboard';
 import { WidgetModel } from '@/database/models/widget';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { DashboardService } from '@/server/services/dashboard';
@@ -105,7 +105,7 @@ export const widgetRouter = router({
 
         const workspaceId = ctx.workspaceId ?? undefined;
         const data = await ctx.serverDB.transaction(async (tx) => {
-          const txDB = tx as LobeChatDatabase;
+          const txDB = tx as NorthCXDatabase;
           const widget = await new WidgetModel(txDB, ctx.userId, workspaceId).create(widgetInput);
           const item = await new DashboardService(txDB, ctx.userId, workspaceId).placeWidget(
             dashboardId,

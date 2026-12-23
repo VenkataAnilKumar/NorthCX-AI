@@ -1,7 +1,7 @@
 // @vitest-environment node
 import type * as BusinessConst from '@northcx/business-const';
 import { DEFAULT_MODEL } from '@northcx/const';
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import {
   agentOperations,
   agents,
@@ -34,13 +34,13 @@ vi.mock('../../selfIteration/dispatch/enqueueSelfIterationRun', () => ({
 }));
 
 const WORKFLOW = [
-  ['lobe-web-browsing', 'search'],
+  ['northcx-web-browsing', 'search'],
   ['excel', 'read'],
   ['excel', 'write'],
 ] as const;
 
 describe('SkillCaptureService', () => {
-  let db: LobeChatDatabase;
+  let db: NorthCXDatabase;
   let userId: string;
   let strangerId: string;
   let agentId: string;

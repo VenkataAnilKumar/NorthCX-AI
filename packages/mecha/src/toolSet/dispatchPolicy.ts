@@ -2,13 +2,13 @@ import { CredsApiName, CredsIdentifier } from '@northcx/builtin-tool-creds';
 import { LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
 import { isSkillsIdentifier } from '@northcx/builtin-tool-skills';
 import { getUserDisabledToolIds } from '@northcx/builtin-tools';
-import type { LobeToolManifest } from '@northcx/context-engine';
+import type { NorthCXToolManifest } from '@northcx/context-engine';
 import type {
   AgentPluginEntry,
   ChatToolPayload,
   ContextReplayExecutionBinding,
   ConversationMode,
-  LobeAgentChatConfig,
+  NorthCXAgentChatConfig,
 } from '@northcx/types';
 import {
   getOptedInPluginIds,
@@ -90,7 +90,7 @@ export const getToolCredentialKeys = (
 
 export const assertToolDispatchPolicy = (input: {
   apiName: string;
-  chatConfig?: LobeAgentChatConfig | null;
+  chatConfig?: NorthCXAgentChatConfig | null;
   conversationMode?: ConversationMode;
   credentialKeys?: string[];
   /** The persisted binding now (topic pin, agent device, agent target). */
@@ -109,7 +109,7 @@ export const assertToolDispatchPolicy = (input: {
   /** Tools the run itself granted beyond the agent's plugins; see `OperationToolSet.grantedToolIds`. */
   grantedToolIds?: string[];
   identifier: string;
-  manifest?: LobeToolManifest;
+  manifest?: NorthCXToolManifest;
   plugins?: AgentPluginEntry[];
 }) => {
   const disabled = input.chatConfig?.disabledCredentialKeys;
@@ -123,7 +123,7 @@ export const assertToolDispatchPolicy = (input: {
   const isSkillExec =
     isSkillsIdentifier(input.identifier) && SKILL_EXEC_API_NAMES.has(input.apiName);
   const needsExecutionEnvironment =
-    isDeviceTool || input.identifier === 'lobe-cloud-sandbox' || isSkillExec;
+    isDeviceTool || input.identifier === 'northcx-cloud-sandbox' || isSkillExec;
 
   // Only a target the user switched to `none` AFTER this run started revokes
   // its execution tools. A run that started under `none` already got exactly

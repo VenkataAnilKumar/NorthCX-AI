@@ -2,7 +2,7 @@
 import type { Mock } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { LobeMoonshotAnthropicAI } from './index';
+import { NorthCXMoonshotAnthropicAI } from './index';
 
 const { loadModelsMock } = vi.hoisted(() => ({
   loadModelsMock: vi.fn(),
@@ -12,8 +12,8 @@ vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: loadModelsMock,
 }));
 
-describe('LobeMoonshotAnthropicAI reasoning effort', () => {
-  let instance: InstanceType<typeof LobeMoonshotAnthropicAI>;
+describe('NorthCXMoonshotAnthropicAI reasoning effort', () => {
+  let instance: InstanceType<typeof NorthCXMoonshotAnthropicAI>;
 
   const getLastRequestPayload = () => {
     const calls = ((instance as any).client.messages.create as Mock).mock.calls;
@@ -22,7 +22,7 @@ describe('LobeMoonshotAnthropicAI reasoning effort', () => {
 
   beforeEach(() => {
     loadModelsMock.mockResolvedValue([]);
-    instance = new LobeMoonshotAnthropicAI({ apiKey: 'test' });
+    instance = new NorthCXMoonshotAnthropicAI({ apiKey: 'test' });
 
     vi.spyOn((instance as any).client.messages, 'create').mockResolvedValue(
       new ReadableStream() as any,

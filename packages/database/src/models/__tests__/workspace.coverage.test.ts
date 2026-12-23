@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { agentHistoryJobs, users, workspaceMembers, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AGENT_TRANSFER_PENDING_OWNER_DELETE } from '../agentTransferJob';
 import {
   getWorkspaceApiKeyMemberCreation,
@@ -13,7 +13,7 @@ import {
   WorkspaceModel,
 } from '../workspace';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const ownerId = 'workspace-coverage-owner';
 const adminId = 'workspace-coverage-admin';

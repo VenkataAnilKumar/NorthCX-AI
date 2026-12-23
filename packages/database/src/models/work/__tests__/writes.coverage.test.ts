@@ -5,12 +5,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { documents, users, works, workspaces, workVersions } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { createProxyTestDB } from '../../__tests__/_proxyTestDB';
 import { WorkModel } from '..';
 import { registerWorkVersion } from '../writes';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'work-writes-cov-user';
 const otherUserId = 'work-writes-cov-other';
@@ -149,10 +149,10 @@ describe('registerWorkVersion · rows that vanish mid-transaction', () => {
    * proxy over the real connection; the rewrite simulates a concurrent delete
    * landing between the identity upsert and the statement under test.
    */
-  const runTransactionOn = (proxyDB: LobeChatDatabase) =>
+  const runTransactionOn = (proxyDB: NorthCXDatabase) =>
     vi
       .spyOn(serverDB, 'transaction')
-      .mockImplementation(((callback: (tx: LobeChatDatabase) => unknown) =>
+      .mockImplementation(((callback: (tx: NorthCXDatabase) => unknown) =>
         callback(proxyDB)) as never);
 
   it('throws when the Work row is gone by the time it is locked', async () => {
@@ -201,7 +201,7 @@ describe('delete and visibility writes', () => {
     const work = await model.registerDocument({
       changeType: 'created',
       documentId: doc.id,
-      toolIdentifier: 'lobe-agent-documents',
+      toolIdentifier: 'northcx-agent-documents',
       toolName: 'createDocument',
     });
 

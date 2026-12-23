@@ -75,7 +75,7 @@ describe('useShowAgentIdentity', () => {
   it('stays reachable for an agent that already owns an address, even with no provider', async () => {
     mocks.userState.preference.lab.enableAgentIdentity = true;
     accountService.list.mockResolvedValueOnce([
-      { id: 'acc_1', identifier: 'toby@lobe.id', status: 'active' },
+      { id: 'acc_1', identifier: 'toby@mail.example.com', status: 'active' },
     ]);
 
     const { result } = renderHook(() => useShowAgentIdentity('agt_1'), { wrapper });

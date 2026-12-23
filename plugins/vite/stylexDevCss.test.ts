@@ -58,7 +58,7 @@ describe('stylexProxiedDevCssPlugin', () => {
 
   it('loads dev CSS from the Vite origin, not the proxied document origin', async () => {
     const fetchMock = vi.fn(
-      async () => new Response('.lh1{color:red}', { headers: { 'content-type': 'text/css' } }),
+      async () => new Response('.ncx1{color:red}', { headers: { 'content-type': 'text/css' } }),
     );
     vi.stubGlobal('fetch', fetchMock);
 
@@ -68,7 +68,7 @@ describe('stylexProxiedDevCssPlugin', () => {
     expect(String(fetchMock.mock.calls[0][0])).toMatch(
       new RegExp(`^${viteOrigin}${stylexDevCssPath}\\?t=\\d+$`),
     );
-    expect(document.querySelector('style')?.textContent).toBe('.lh1{color:red}');
+    expect(document.querySelector('style')?.textContent).toBe('.ncx1{color:red}');
   });
 
   it('keeps the stylesheet link when the response is not CSS', async () => {
@@ -86,14 +86,14 @@ describe('stylexProxiedDevCssPlugin', () => {
   });
 
   it('settles a module wait only after CSS of its rule version is applied', async () => {
-    const responses = [cssResponse(1, '.lh-old{}'), cssResponse(3, '.lh-old{}.lh-new{}')];
-    const fetchMock = vi.fn(async () => responses.shift() ?? cssResponse(3, '.lh-new{}'));
+    const responses = [cssResponse(1, '.ncx-old{}'), cssResponse(3, '.ncx-old{}.ncx-new{}')];
+    const fetchMock = vi.fn(async () => responses.shift() ?? cssResponse(3, '.ncx-new{}'));
     vi.stubGlobal('fetch', fetchMock);
 
     const { waitForStylexCss } = runShim();
     await waitForStylexCss(3);
 
-    expect(appliedCss()).toContain('.lh-new{}');
+    expect(appliedCss()).toContain('.ncx-new{}');
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
@@ -121,7 +121,7 @@ describe('stylexProxiedDevCssPlugin', () => {
   });
 
   it('does not wait again for rules already applied', async () => {
-    const fetchMock = vi.fn(async () => cssResponse(4, '.lh1{}'));
+    const fetchMock = vi.fn(async () => cssResponse(4, '.ncx1{}'));
     vi.stubGlobal('fetch', fetchMock);
 
     const { waitForStylexCss } = runShim();
@@ -136,15 +136,15 @@ describe('stylexProxiedDevCssPlugin', () => {
     const fetchMock = vi
       .fn()
       .mockImplementationOnce(() => new Promise<Response>((resolve) => (releaseOld = resolve)))
-      .mockImplementationOnce(async () => cssResponse(7, '.lh-new{}'));
+      .mockImplementationOnce(async () => cssResponse(7, '.ncx-new{}'));
     vi.stubGlobal('fetch', fetchMock);
 
     runShim();
     await runShim().waitForStylexCss(7);
-    releaseOld(cssResponse(2, '.lh-old{}'));
+    releaseOld(cssResponse(2, '.ncx-old{}'));
     await new Promise((resolve) => setTimeout(resolve, 0));
 
-    expect(appliedCss()).toBe(`/*${stylexDevCssVersionMarker}7*/\n.lh-new{}`);
+    expect(appliedCss()).toBe(`/*${stylexDevCssVersionMarker}7*/\n.ncx-new{}`);
   });
 
   it('serves dev CSS prefixed with the rule version it was collected at', () => {
@@ -152,7 +152,7 @@ describe('stylexProxiedDevCssPlugin', () => {
     const plugin = stylexProxiedDevCssPlugin({
       collectCss: () => {
         version += 1;
-        return '.lh1{}';
+        return '.ncx1{}';
       },
       getVersion: () => version,
     }) as Plugin & { configureServer: (server: unknown) => void };
@@ -164,7 +164,7 @@ describe('stylexProxiedDevCssPlugin', () => {
     const next = vi.fn();
     middleware({ url: '/src/main.tsx' }, res, next);
 
-    expect(res.end).toHaveBeenCalledWith(`/*${stylexDevCssVersionMarker}11*/\n.lh1{}`);
+    expect(res.end).toHaveBeenCalledWith(`/*${stylexDevCssVersionMarker}11*/\n.ncx1{}`);
     expect(res.setHeader).toHaveBeenCalledWith('Content-Type', 'text/css');
     expect(next).toHaveBeenCalledOnce();
   });

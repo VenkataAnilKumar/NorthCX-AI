@@ -39,7 +39,7 @@ const SETTLE_TIMEOUT_MS = 10_000;
 // Injected as source text: the tsx/esbuild transform wraps named inner
 // functions in a `__name` helper that does not exist in the page.
 const STATUS_SCRIPT = `(() => {
-  const profile = window.__LOBE_RENDER_PROFILE__;
+  const profile = window.__NORTHCX_RENDER_PROFILE__;
   if (!profile) return { active: false, now: performance.now() };
   return { ...profile.status(), buildMode: profile.buildMode, now: performance.now() };
 })()`;
@@ -47,7 +47,7 @@ const STATUS_SCRIPT = `(() => {
 const readStatus = (page: Page) => page.evaluate<ProfileStatus>(STATUS_SCRIPT);
 
 /**
- * Fails fast when the server is not a `LOBE_REACT_PROFILING=1` build: an
+ * Fails fast when the server is not a `NORTHCX_REACT_PROFILING=1` build: an
  * ordinary bundle never fires `<Profiler>` callbacks, so every count would be
  * zero and every budget would pass.
  */
@@ -55,14 +55,14 @@ export const assertProfilingBuild = async (page: Page) => {
   const status = await readStatus(page);
   if (status.buildMode !== 'profiling') {
     throw new Error(
-      `window.__LOBE_RENDER_PROFILE__ is ${status.buildMode ?? 'missing'}; ` +
-        'build the app with LOBE_REACT_PROFILING=1 before running @perf scenarios',
+      `window.__NORTHCX_RENDER_PROFILE__ is ${status.buildMode ?? 'missing'}; ` +
+        'build the app with NORTHCX_REACT_PROFILING=1 before running @perf scenarios',
     );
   }
 };
 
 export const beginProfile = (page: Page, label: string) =>
-  page.evaluate((name) => window.__LOBE_RENDER_PROFILE__!.begin(name), label);
+  page.evaluate((name) => window.__NORTHCX_RENDER_PROFILE__!.begin(name), label);
 
 /** Waits until no region has committed for `QUIET_MS`, then ends the scenario. */
 export const endProfileWhenSettled = async (page: Page): Promise<RenderReport> => {
@@ -78,12 +78,12 @@ export const endProfileWhenSettled = async (page: Page): Promise<RenderReport> =
     await page.waitForTimeout(100);
   }
 
-  return page.evaluate(() => window.__LOBE_RENDER_PROFILE__!.end() as RenderReport);
+  return page.evaluate(() => window.__NORTHCX_RENDER_PROFILE__!.end() as RenderReport);
 };
 
 declare global {
   interface Window {
-    __LOBE_RENDER_PROFILE__?: {
+    __NORTHCX_RENDER_PROFILE__?: {
       begin: (label: string) => void;
       buildMode: string;
       end: () => unknown;

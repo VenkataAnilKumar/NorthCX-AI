@@ -132,7 +132,7 @@ export const useCommandMenu = () => {
     [setTheme, onClose],
   );
 
-  const handleAskLobeAI = useCallback(() => {
+  const handleAskNorthCXAI = useCallback(() => {
     // Navigate to inbox agent with the message query parameter
     if (inboxAgentId && search.trim()) {
       navigate(buildAgentSendMessagePath(inboxAgentId, search.trim()));
@@ -230,7 +230,7 @@ export const useCommandMenu = () => {
   return {
     closeCommandMenu,
     handleAIPainting,
-    handleAskLobeAI,
+    handleAskNorthCXAI,
     handleBack,
     handleCreateAgentTeam,
     handleCreateLibrary,

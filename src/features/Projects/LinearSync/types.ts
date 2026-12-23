@@ -22,6 +22,6 @@ export interface LinearIssueImportModalOptions {
   connection: LinearConnectionView;
   /** Called after issues were imported or a sync rule was saved. */
   onSynced?: () => void;
-  /** LobeHub project the issues are synced into. */
+  /** NorthCX project the issues are synced into. */
   projectId: string;
 }

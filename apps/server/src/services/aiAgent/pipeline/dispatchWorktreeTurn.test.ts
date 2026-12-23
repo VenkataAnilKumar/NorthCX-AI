@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { WorktreeStartRun } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -78,7 +78,7 @@ const topic = {
 };
 const request = {
   baseBranch: 'release',
-  branch: 'lobehub/new',
+  branch: 'northcx/new',
   deviceId: 'dev_1',
   path: '/repo',
   repoType: 'git',
@@ -86,7 +86,7 @@ const request = {
 };
 const { branch: _branch, ...unassignedWorktree } = request;
 const checkout = {
-  git: { activeWorktree: '/checkout/new', branch: 'lobehub/new', isWorktree: true },
+  git: { activeWorktree: '/checkout/new', branch: 'northcx/new', isWorktree: true },
   path: '/repo',
   repoType: 'git',
   sessionPath: '/checkout/new',
@@ -105,7 +105,7 @@ const operation = {
   topicId: topic.id,
   userId: topic.userId,
 };
-const dispatch = () => dispatchWorktreeTurn(run, { db: {} as LobeChatDatabase, topic });
+const dispatch = () => dispatchWorktreeTurn(run, { db: {} as NorthCXDatabase, topic });
 
 beforeEach(() => {
   vi.resetAllMocks();
@@ -122,7 +122,7 @@ beforeEach(() => {
   mocks.recordDispatchFailure.mockResolvedValue(true);
   mocks.mergeMetadata.mockResolvedValue(true);
   mocks.updateMessage.mockResolvedValue(undefined);
-  mocks.listBranches.mockResolvedValue([{ name: 'lobehub' }]);
+  mocks.listBranches.mockResolvedValue([{ name: 'northcx' }]);
   mocks.createCheckout.mockResolvedValue(checkout);
   mocks.execAgent.mockResolvedValue({ success: true });
 });
@@ -146,11 +146,11 @@ describe('dispatchWorktreeTurn', () => {
     expect(mocks.mergeMetadata).toHaveBeenCalledBefore(mocks.createCheckout);
     const persisted = mocks.mergeMetadata.mock.calls[0][1];
     const selected = persisted.firstSendWorktree.worktree;
-    expect(selected.branch).toMatch(/^lobehub-/);
+    expect(selected.branch).toMatch(/^northcx-/);
     expect(mocks.createCheckout).toHaveBeenCalledWith(selected, expect.any(Object));
 
     mocks.operation.mockResolvedValue({ ...operation, metadata: persisted });
-    mocks.listBranches.mockResolvedValue([{ name: 'lobehub' }, { name: selected.branch }]);
+    mocks.listBranches.mockResolvedValue([{ name: 'northcx' }, { name: selected.branch }]);
     await expect(dispatch()).resolves.toEqual({ success: true });
     expect(mocks.listBranches).toHaveBeenCalledTimes(1);
     expect(mocks.createCheckout).toHaveBeenLastCalledWith(selected, expect.any(Object));
@@ -230,7 +230,7 @@ describe('dispatchWorktreeTurn', () => {
   });
 
   it('uses the saved device scope independently of the conversation workspace', async () => {
-    const db = {} as LobeChatDatabase;
+    const db = {} as NorthCXDatabase;
     const workspaceId = 'ws_1';
     await expect(dispatchWorktreeTurn(run, { db, topic, workspaceId })).resolves.toEqual({
       success: true,

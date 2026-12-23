@@ -5,7 +5,7 @@ import type {
   RuntimeAdditionalContextFragment,
 } from '@northcx/types';
 
-const LOBE_CC_TOOL_NAMES = new Set(['ask_user_question', 'lobehub_exec', 'lobehub_search']);
+const NORTHCX_CC_TOOL_NAMES = new Set(['ask_user_question', 'northcx_exec', 'northcx_search']);
 
 export interface HeteroCallerToolPlan {
   builtinTools?: HeteroBuiltinTools;
@@ -35,7 +35,9 @@ export const planHeteroCallerTools = (input: {
   const shadowed =
     builtinTools === 'none'
       ? []
-      : (callerTools ?? []).filter((tool) => LOBE_CC_TOOL_NAMES.has(tool.name)).map((t) => t.name);
+      : (callerTools ?? [])
+          .filter((tool) => NORTHCX_CC_TOOL_NAMES.has(tool.name))
+          .map((t) => t.name);
 
   return {
     ...(builtinTools && { builtinTools }),

@@ -86,7 +86,7 @@ const extractCopilotSessionFlags = (extraArgs: string[] = []): ExtractedCopilotS
 const COPILOT_FULL_ACCESS_FLAGS = new Set(['--allow-all', '--yolo']);
 
 /**
- * LobeHub runs local coding agents with full access (see `heteroAgent.fullAccess`), matching
+ * NorthCX runs local coding agents with full access (see `heteroAgent.fullAccess`), matching
  * Claude Code's `bypassPermissions` and Codex's `danger-full-access`. Copilot ignores its own
  * `defaultPermissionMode` under `--acp`, so the flag has to be passed explicitly.
  */
@@ -322,8 +322,8 @@ export class CopilotAcpSession extends AcpAgentSession<
     return {
       clientCapabilities: { fs: { readTextFile: false, writeTextFile: false }, terminal: false },
       clientInfo: {
-        name: 'lobehub',
-        title: 'LobeHub',
+        name: 'northcx',
+        title: 'NorthCX',
         version: this.options.clientVersion,
       },
       protocolVersion: ACP_PROTOCOL_VERSION,

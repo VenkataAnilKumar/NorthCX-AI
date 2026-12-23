@@ -4,7 +4,7 @@ import { RedisKeys } from '@/server/modules/Redis';
 
 import { getRedisServiceClient } from './client';
 
-const log = debug('lobe-server:redis:bot-deferred');
+const log = debug('northcx-server:redis:bot-deferred');
 
 const getClient = () => getRedisServiceClient('botDeferred');
 

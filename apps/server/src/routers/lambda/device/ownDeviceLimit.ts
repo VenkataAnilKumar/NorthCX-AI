@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { TRPCError } from '@trpc/server';
 import { sql } from 'drizzle-orm';
 
@@ -63,7 +63,7 @@ export const assertOwnDeviceSlot = async (
  * transaction and must do its writes through it.
  */
 export const withOwnDeviceSlot = async <T>(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   deviceId: string,
   scope: OwnDeviceScope,
   write: (model: DeviceModel) => Promise<T>,
@@ -76,7 +76,7 @@ export const withOwnDeviceSlot = async <T>(
     : `ownDevices:user:${scope.userId}`;
   return db.transaction(async (tx) => {
     await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${poolKey}))`);
-    const model = new DeviceModel(tx as LobeChatDatabase, scope.userId, scope.workspaceId);
+    const model = new DeviceModel(tx as NorthCXDatabase, scope.userId, scope.workspaceId);
     await assertRoom(model, deviceId, scope, limit);
     return write(model);
   });

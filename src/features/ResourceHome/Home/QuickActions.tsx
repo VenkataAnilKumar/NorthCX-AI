@@ -21,10 +21,10 @@ const styles = stylex.create({
   action: {
     cursor: { 'default': 'pointer', ':disabled': 'not-allowed' },
     display: 'flex',
-    gap: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
     alignItems: 'center',
     paddingBlock: '14px',
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: { 'default': cssVar.colorBorderSecondary, ':hover': cssVar.colorBorder },
@@ -43,7 +43,7 @@ const styles = stylex.create({
   grid: {
     display: 'grid',
     gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
-    gap: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
   },
   icon: {
     display: 'flex',
@@ -57,7 +57,7 @@ const styles = stylex.create({
     backgroundColor: cssVar.colorPrimaryBg,
   },
   title: {
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     fontWeight: 500,
     color: cssVar.colorText,
   },

@@ -11,7 +11,7 @@ import {
   topics,
   userConnectors,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { normalizeInboxAgentMeta } from '@/database/utils/inboxAgent';
 import { notTrashed } from '@/database/utils/softDelete';
 import { buildWorkspaceWhere } from '@/database/utils/workspace';
@@ -49,7 +49,7 @@ const THREAD_TITLE_LENGTH = 80;
  * of is left out, so its title and Threads stay private.
  */
 async function deliveryChannels(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   rows: InboundWebhookView[],
   actor: InboundWebhookActor,
 ) {
@@ -103,7 +103,7 @@ async function deliveryChannels(
 
 /** Select public projections only; credentials and opaque runtime state never cross this boundary. */
 export async function inboundWebhookItems(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   rows: InboundWebhookView[],
   actor: InboundWebhookActor,
 ): Promise<InboundWebhookItem[]> {

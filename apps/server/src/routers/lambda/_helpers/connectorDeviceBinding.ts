@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { ConnectorVisibility } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
@@ -8,7 +8,7 @@ import { DeviceModel } from '@/database/models/device';
 import { canOperateWorkspaceDevice } from '../deviceWorkspaceGuard';
 
 interface DeviceBindingCtx {
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: string | null;
   workspaceRole?: WorkspaceRole;

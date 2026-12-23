@@ -1,4 +1,4 @@
-import { LOBE_DEFAULT_MODEL_LIST } from 'model-bank';
+import { NORTHCX_DEFAULT_MODEL_LIST } from 'model-bank';
 import { describe, expect, it } from 'vitest';
 
 import image from '@/locales/default/image';
@@ -11,7 +11,7 @@ const localeByType: Record<string, Record<string, string>> = { image, video };
  * so every value a model declares needs a label in its generation namespace.
  */
 describe('promptExtend option labels', () => {
-  const cases = LOBE_DEFAULT_MODEL_LIST.flatMap((model) => {
+  const cases = NORTHCX_DEFAULT_MODEL_LIST.flatMap((model) => {
     const locale = localeByType[model.type];
     const values = (model as { parameters?: { promptExtend?: { enum?: string[] } } }).parameters
       ?.promptExtend?.enum;

@@ -4,7 +4,7 @@ import {
   GOAL_BATCH_TITLE,
   ROLLOUT_WAVE_SIZE_DEFAULT,
 } from '@northcx/const/goal';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type {
   GoalGraphSnapshot,
   GoalRolloutPlanSkill,
@@ -20,7 +20,7 @@ import type { GoalGraphModel } from '@/database/models/goalGraph';
 import { BatchPlanSkillService, PLAN_SKILL_BRIEF_LEAD, planUnitBrief } from './batchPlanSkill';
 import { unitsNamedByProbes } from './spec';
 
-const log = debug('lobe-server:goal-rollout');
+const log = debug('northcx-server:goal-rollout');
 
 /** Upper bound on a batch roster; a planner that over-lists cannot swamp the config. */
 export const MAX_ROLLOUT_ROSTER = 60;
@@ -263,7 +263,7 @@ export interface MaterializeRolloutBatchInput {
    * outline as before.
    */
   planSkillOwner?: {
-    db: LobeChatDatabase;
+    db: NorthCXDatabase;
     goalTitle: string;
     /** The planner's short slug for the plan; derived from the goal title when absent. */
     skillName?: string;
@@ -338,7 +338,7 @@ export const materializeRolloutBatch = async ({
     try {
       planSkill = await planSkillOwner.db.transaction((savepoint) =>
         new BatchPlanSkillService(
-          savepoint as unknown as LobeChatDatabase,
+          savepoint as unknown as NorthCXDatabase,
           planSkillOwner.userId,
           planSkillOwner.workspaceId,
         ).create({

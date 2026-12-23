@@ -14,7 +14,7 @@ import { type ReactNode } from 'react';
 import { memo, useEffect, useMemo, useState } from 'react';
 
 import Link from '@/components/Link';
-import { LOBE_THEME_NEUTRAL_COLOR, LOBE_THEME_PRIMARY_COLOR } from '@/const/theme';
+import { NORTHCX_THEME_NEUTRAL_COLOR, NORTHCX_THEME_PRIMARY_COLOR } from '@/const/theme';
 import { getUILocaleAndResources } from '@/libs/getUILocaleAndResources';
 import type { UILocaleResources } from '@/libs/getUILocaleAndResources.utils';
 import { resolveUILocale } from '@/libs/getUILocaleAndResources.utils';
@@ -106,7 +106,7 @@ const AppTheme = memo<AppThemeProps>(
     }, [language]);
 
     useEffect(() => {
-      setCookie(LOBE_THEME_PRIMARY_COLOR, primaryColor);
+      setCookie(NORTHCX_THEME_PRIMARY_COLOR, primaryColor);
     }, [primaryColor]);
 
     useEffect(() => {
@@ -125,7 +125,7 @@ const AppTheme = memo<AppThemeProps>(
     }, [fontFamily, fontFamilyCode]);
 
     useEffect(() => {
-      setCookie(LOBE_THEME_NEUTRAL_COLOR, neutralColor);
+      setCookie(NORTHCX_THEME_NEUTRAL_COLOR, neutralColor);
     }, [neutralColor]);
 
     useEffect(() => {

@@ -1,13 +1,13 @@
-import { type LobeTool, type Meta, type ToolManifest } from '@northcx/types';
+import { type Meta, type NorthCXTool, type ToolManifest } from '@northcx/types';
 
 import { isInstalledPluginAvailableInCurrentEnv } from '@/helpers/toolAvailability';
-import { type InstallPluginMeta, type LobeToolCustomPlugin } from '@/types/tool/plugin';
+import { type InstallPluginMeta, type NorthCXToolCustomPlugin } from '@/types/tool/plugin';
 
 import { type ToolStoreState } from '../../initialState';
 import { connectorSelectors } from '../connector/selectors';
 import { INSTALLED_PLUGINS_KEY } from './projection';
 
-const EMPTY_PLUGINS: LobeTool[] = [];
+const EMPTY_PLUGINS: NorthCXTool[] = [];
 
 /**
  * The installed-plugins list for display: identity, manifest and the runtime
@@ -66,7 +66,7 @@ interface MarketShapedManifest {
 /**
  * Resolve the display meta of an installed plugin manifest.
  *
- * Prefers the LobeChat `manifest.meta`; when it is absent, derive it from the
+ * Prefers the NorthCX `manifest.meta`; when it is absent, derive it from the
  * marketplace shape so the row still renders its real name instead of a blank
  * label.
  */
@@ -93,7 +93,7 @@ const getPluginMetaById = (id: string) => (s: ToolStoreState) => {
 
 const getCustomPluginById = (id: string) => (s: ToolStoreState) =>
   confirmedInstalledPlugins(s).find((i) => i.identifier === id && i.type === 'customPlugin') as
-    LobeToolCustomPlugin | undefined;
+    NorthCXToolCustomPlugin | undefined;
 
 const getToolManifestById = (id: string) => (s: ToolStoreState) =>
   installedPlugins(s).find((p) => p.identifier === id)?.manifest;

@@ -4,7 +4,7 @@ import { TRPCError } from '@trpc/server';
 import { AcceptanceReviewModel } from '@/database/models/acceptanceReview';
 import { ProjectModel } from '@/database/models/project';
 import { TaskModel } from '@/database/models/task';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { assertCanUseWorkspaceAgent } from '@/server/routers/lambda/_helpers/workspaceAgentGuard';
 import { taskRouter } from '@/server/routers/lambda/task';
 import { createTaskExecutionRouter } from '@/server/routers/lambda/task/execution';
@@ -26,7 +26,7 @@ const REVIEW_REQUIREMENT =
   'Fix every review mark and provide a verifiable preview with evidence for each mark.';
 
 export const submitReviewRound = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   actor: ReviewActor,
   reviewId: string,
   input: SubmitAcceptanceReviewInput,
@@ -125,7 +125,7 @@ export const buildSendBackPrompt = (
     .join('\n\n');
 
 export const sendReviewRoundBack = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   actor: ReviewActor,
   reviewId: string,
   input: { note?: string },

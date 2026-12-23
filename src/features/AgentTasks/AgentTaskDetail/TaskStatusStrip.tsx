@@ -42,7 +42,7 @@ const styles = stylex.create({
     borderWidth: 1,
     display: 'flex',
     flexWrap: 'wrap',
-    gap: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
     justifyContent: 'space-between',
     paddingBlock: 8,
     paddingInline: 12,

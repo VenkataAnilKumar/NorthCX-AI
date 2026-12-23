@@ -40,7 +40,7 @@ const sum = (sizes: AssetSize[]) =>
 export const measureBuild = (
   distDir: string,
   htmlFile = 'index.html',
-  classNamePrefix = 'lh',
+  classNamePrefix = 'ncx',
 ): BuildBaseline => {
   const html = readFileSync(path.join(distDir, htmlFile), 'utf8');
   // Web serves assets under its base (/_spa/assets/…), desktop from the root (/assets/…).

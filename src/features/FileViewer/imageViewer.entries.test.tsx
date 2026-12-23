@@ -61,13 +61,13 @@ describe('FileViewer image entry', () => {
   // blob download would only open the inline preview.
   it('downloads a proxied file through the attachment route', () => {
     const open = vi.spyOn(window, 'open').mockReturnValue(null);
-    render(<FileViewer {...baseFile} url={'https://app.lobehub.com/f/file_img'} />);
+    render(<FileViewer {...baseFile} url={'https://app.example.com/f/file_img'} />);
     loadImage();
 
     fireEvent.click(screen.getByRole('button', { name: 'imageViewer.download' }));
 
     expect(open).toHaveBeenCalledWith(
-      'https://app.lobehub.com/f/file_img?download=1',
+      'https://app.example.com/f/file_img?download=1',
       '_blank',
       'noopener,noreferrer',
     );

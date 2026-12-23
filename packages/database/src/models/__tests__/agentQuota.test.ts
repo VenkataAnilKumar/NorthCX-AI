@@ -6,7 +6,7 @@ import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 
 import { getTestDB } from '../../core/getTestDB';
 import { agentOperations, agentProviderAccounts, agents, topics, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import {
   AgentAccountBindingModel,
   AgentProviderAccountModel,
@@ -16,7 +16,7 @@ import {
   AgentQuotaWindowModel,
 } from '../agentQuota';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'agent-quota-test-user';
 const agentId = 'agent-quota-test-agent';

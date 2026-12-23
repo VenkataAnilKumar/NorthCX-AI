@@ -187,7 +187,7 @@ export const useCategory = () => {
     // Agent group — which models an agent uses and what it can do.
     const agentItems: CategoryItem[] = [
       // Provider settings should not depend on Advanced tools: new users may need
-      // non-LobeHub providers, and desktop users often bring their own API keys.
+      // non-NorthCX providers, and desktop users often bring their own API keys.
       showProvider && {
         icon: Brain,
         key: SettingsTabs.Provider,

@@ -1,4 +1,4 @@
-import { type LobeAgentChatConfig } from '@northcx/types';
+import { type NorthCXAgentChatConfig } from '@northcx/types';
 
 import { type AgentStoreState } from '@/store/agent/initialState';
 
@@ -6,7 +6,7 @@ import { chatConfigByIdSelectors } from './chatConfigByIdSelectors';
 
 // ============ Current Agent Selectors (reuses chatConfigByIdSelectors) ============ //
 
-const currentChatConfig = (s: AgentStoreState): LobeAgentChatConfig =>
+const currentChatConfig = (s: AgentStoreState): NorthCXAgentChatConfig =>
   chatConfigByIdSelectors.getChatConfigById(s.activeAgentId || '')(s);
 
 const agentSearchMode = (s: AgentStoreState) =>

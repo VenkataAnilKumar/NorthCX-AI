@@ -166,7 +166,7 @@ describe('parse', () => {
     it('should give each step its own result when a provider reuses one tool call id across the chain', () => {
       // Kimi via zeabur / nvidia / moonshot numbers tool calls per response, so
       // every step of one run stores `<tool>:0` — without `result_msg_id`.
-      const reusedId = 'lobe-local-system____runCommand:0';
+      const reusedId = 'northcx-local-system____runCommand:0';
       const step = (n: number, parentId: string): Message[] => [
         {
           agentId: 'agent-1',
@@ -180,7 +180,7 @@ describe('parse', () => {
               apiName: 'runCommand',
               arguments: `{"command":"echo ${n}"}`,
               id: reusedId,
-              identifier: 'lobe-local-system',
+              identifier: 'northcx-local-system',
               type: 'builtin',
             },
           ],
@@ -1519,7 +1519,7 @@ describe('parse', () => {
               apiName: 'search',
               arguments: '{}',
               id: 'tool-call-2',
-              identifier: 'lobe-web-browsing',
+              identifier: 'northcx-web-browsing',
               type: 'builtin',
             },
           ],

@@ -42,7 +42,7 @@ export const isShareBlockedDataToolCall = (
   apiName: string,
   args?: any,
 ): boolean => {
-  // A call persisted under a renamed tool's legacy id (`lobe-skills`) still
+  // A call persisted under a renamed tool's legacy id (`northcx-skills`) still
   // runs that tool's runtime, so it must meet that tool's rules, not fall
   // outside the builtin registry as an unknown identifier.
   const identifier = normalizeBuiltinToolIdentifier(calledIdentifier);
@@ -87,7 +87,7 @@ export const isShareBlockedDataToolCall = (
  *    run just because a call reached the executor;
  * 3. the per-API data-tool rules ({@link isShareBlockedDataToolCall}).
  *
- * Non-builtin identifiers (MCP/market/custom plugins, LobeHub skills) pass
+ * Non-builtin identifiers (MCP/market/custom plugins, NorthCX skills) pass
  * through untouched: their id namespace does not reliably match
  * `toolGrants` identifiers, so they remain governed by the assembly-time
  * `filterPluginsByShareGate` intersection only.

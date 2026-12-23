@@ -4,10 +4,10 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { scmChangeRequests, topics, users, workspaces } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { ScmChangeRequestModel } from '../changeRequest';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'scm-autofix-user';
 const otherUserId = 'scm-autofix-other';
@@ -18,9 +18,9 @@ const snapshot = {
   headSha: '4'.repeat(40),
   number: 11,
   provider: 'github' as const,
-  repoFullName: 'lobehub/lobehub',
+  repoFullName: 'northcx/northcx',
   state: 'open' as const,
-  url: 'https://github.com/lobehub/lobehub/pull/11',
+  url: 'https://github.com/northcx/northcx/pull/11',
   userId,
 };
 
@@ -49,7 +49,7 @@ describe('ScmChangeRequestModel.setAutoFix', () => {
     await ScmChangeRequestModel.reserveWake(serverDB, row.id, 3, 'ci_failed');
     await serverDB
       .update(scmChangeRequests)
-      .set({ metadata: { ...row.metadata, lobehubCommentId: 'c-1' } })
+      .set({ metadata: { ...row.metadata, northcxCommentId: 'c-1' } })
       .where(eq(scmChangeRequests.id, row.id));
 
     expect(await ScmChangeRequestModel.setAutoFix(serverDB, personal, row.id, false)).toEqual({
@@ -59,7 +59,7 @@ describe('ScmChangeRequestModel.setAutoFix', () => {
 
     const after = await ScmChangeRequestModel.findById(serverDB, row.id);
     expect(after?.metadata.autoFix).toBe(false);
-    expect(after?.metadata.lobehubCommentId).toBe('c-1');
+    expect(after?.metadata.northcxCommentId).toBe('c-1');
     // Turning it off is not a reset: the count only restarts when it comes back on.
     expect(after?.wakeCount).toBe(1);
   });

@@ -33,7 +33,7 @@ describe('prepareCanvasProject', () => {
     const result = prepareCanvasProject(
       project({
         'index.html':
-          '<link href="css/app.css" rel="stylesheet"><img src="img/a.svg#icon"><lobe-chart data-src="data/chart.json"></lobe-chart>',
+          '<link href="css/app.css" rel="stylesheet"><img src="img/a.svg#icon"><northcx-chart data-src="data/chart.json"></northcx-chart>',
         'css/app.css': '@import "theme.css"; .hero{background:url(../img/a.svg)}',
         'css/theme.css': 'body{color:inherit}',
         'img/a.svg': '<svg/>',
@@ -41,11 +41,11 @@ describe('prepareCanvasProject', () => {
       }),
     );
 
-    expect(result.files['index.html'].content).toContain('lobe-canvas-file/css%2Fapp.css');
-    expect(result.files['index.html'].content).toContain('lobe-canvas-file/img%2Fa.svg#icon');
-    expect(result.files['index.html'].content).toContain('lobe-canvas-file/data%2Fchart.json');
-    expect(result.files['css/app.css'].content).toContain('lobe-canvas-file/css%2Ftheme.css');
-    expect(result.files['css/app.css'].content).toContain('lobe-canvas-file/img%2Fa.svg');
+    expect(result.files['index.html'].content).toContain('northcx-canvas-file/css%2Fapp.css');
+    expect(result.files['index.html'].content).toContain('northcx-canvas-file/img%2Fa.svg#icon');
+    expect(result.files['index.html'].content).toContain('northcx-canvas-file/data%2Fchart.json');
+    expect(result.files['css/app.css'].content).toContain('northcx-canvas-file/css%2Ftheme.css');
+    expect(result.files['css/app.css'].content).toContain('northcx-canvas-file/img%2Fa.svg');
   });
 
   it('links cyclic modules, dynamic imports and import.meta resource URLs without changing text', () => {
@@ -59,13 +59,15 @@ describe('prepareCanvasProject', () => {
       }),
     );
 
-    expect(result.files['js/main.js'].content).toContain('"lobe-canvas-project/js/other.js"');
+    expect(result.files['js/main.js'].content).toContain('"northcx-canvas-project/js/other.js"');
     expect(result.files['js/main.js'].content).toContain('text="import ./other.js"');
-    expect(result.files['js/main.js'].content).toContain('__LOBE_CANVAS_IMPORT__("js/main.js",p)');
     expect(result.files['js/main.js'].content).toContain(
-      '__LOBE_CANVAS_URL__("js/main.js","../img/a.svg")',
+      '__NORTHCX_CANVAS_IMPORT__("js/main.js",p)',
     );
-    expect(result.files['js/other.js'].content).toContain('"lobe-canvas-project/js/main.js"');
+    expect(result.files['js/main.js'].content).toContain(
+      '__NORTHCX_CANVAS_URL__("js/main.js","../img/a.svg")',
+    );
+    expect(result.files['js/other.js'].content).toContain('"northcx-canvas-project/js/main.js"');
   });
 
   it('keeps anchors and external links while routing project pages inside the preview', () => {
@@ -77,7 +79,7 @@ describe('prepareCanvasProject', () => {
       }),
     );
     expect(result.files['index.html'].content).toContain(
-      'lobe-canvas-page/pages%2Fdetail.html#title',
+      'northcx-canvas-page/pages%2Fdetail.html#title',
     );
     expect(result.files['index.html'].content).toContain('href="#here"');
     expect(result.files['index.html'].content).toContain('href="https://example.com"');
@@ -101,6 +103,6 @@ describe('prepareCanvasProject', () => {
       }),
     );
     expect(result.files['index.html'].content).toContain('data:image/png;base64,aGVsbG8= 1x');
-    expect(result.files['index.html'].content).toContain('lobe-canvas-file/image.png 2x');
+    expect(result.files['index.html'].content).toContain('northcx-canvas-file/image.png 2x');
   });
 });

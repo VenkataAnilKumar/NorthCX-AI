@@ -11,7 +11,7 @@ import { useIsMobile } from '@/hooks/useIsMobile';
 
 import type { ChatInputNotice } from './useChatInputNotice';
 
-// The `!important`s of the emotion version are gone: lobe-ui's Alert and Button styles
+// The `!important`s of the emotion version are gone: @lobehub/ui's Alert and Button styles
 // live in a CSS layer, so these unlayered StyleX rules win without them.
 const summaryWarning = `color-mix(in srgb, ${cssVar.colorWarning} 12%, ${cssVar.colorBgContainer})`;
 const summaryWarningActive = `color-mix(in srgb, ${cssVar.colorWarning} 18%, ${cssVar.colorBgContainer})`;

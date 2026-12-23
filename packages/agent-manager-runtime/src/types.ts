@@ -2,8 +2,8 @@ import type {
   AssistantMarketSource,
   DiscoverAssistantDetail,
   HeterogeneousProviderConfig,
-  LobeAgentConfig,
   MetaData,
+  NorthCXAgentConfig,
 } from '@northcx/types';
 import type { PartialDeep } from 'type-fest';
 
@@ -19,7 +19,7 @@ export interface IAgentService {
     agentId?: string;
   }>;
   duplicateAgent: (agentId: string, newTitle?: string) => Promise<{ agentId: string } | null>;
-  getAgentConfigById: (agentId: string) => Promise<LobeAgentConfig | null>;
+  getAgentConfigById: (agentId: string) => Promise<NorthCXAgentConfig | null>;
   queryAgents: (params: {
     includeInbox?: boolean;
     keyword?: string;
@@ -113,7 +113,7 @@ export interface CreateAgentState {
 }
 
 export interface UpdateAgentConfigParams {
-  config?: PartialDeep<LobeAgentConfig>;
+  config?: PartialDeep<NorthCXAgentConfig>;
   meta?: Partial<MetaData>;
   togglePlugin?: {
     enabled?: boolean;
@@ -263,7 +263,7 @@ export interface InstallPluginState {
   error?: string;
   installed: boolean;
   isComposio?: boolean;
-  isLobehubSkill?: boolean;
+  isNorthCXSkill?: boolean;
   pluginId: string;
   pluginName?: string;
   redirectUrl?: string;

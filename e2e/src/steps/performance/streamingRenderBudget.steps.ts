@@ -1,6 +1,6 @@
 /**
  * Render and memory budgets while a reply streams. They need a server built
- * with `LOBE_REACT_PROFILING=1` and run only under `E2E_PERF=1`; see
+ * with `NORTHCX_REACT_PROFILING=1` and run only under `E2E_PERF=1`; see
  * `e2e/src/features/performance/streaming-render-budget.feature`.
  */
 import fs from 'node:fs';

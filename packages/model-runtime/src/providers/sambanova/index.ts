@@ -2,7 +2,7 @@ import { ModelProvider } from 'model-bank';
 
 import { createOpenAICompatibleRuntime } from '../../core/openaiCompatible';
 
-export const LobeSambaNovaAI = createOpenAICompatibleRuntime({
+export const NorthCXSambaNovaAI = createOpenAICompatibleRuntime({
   baseURL: 'https://api.sambanova.ai/v1',
   debug: {
     chatCompletion: () => process.env.DEBUG_SAMBANOVA_CHAT_COMPLETION === '1',

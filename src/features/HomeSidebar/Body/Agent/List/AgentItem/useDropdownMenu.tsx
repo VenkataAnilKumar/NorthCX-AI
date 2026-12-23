@@ -141,7 +141,7 @@ export const useAgentDropdownMenu = ({
   // Delete also opens to a workspace Admin on another member's shared agent
   // (server `canManage`); the confirmation then warns that someone else created
   // it, and the server only accepts the delete with that acknowledgment.
-  // Lobe AI (the inbox) is listed like any Agent, but it is the scope's
+  // NorthCX AI (the inbox) is listed like any Agent, but it is the scope's
   // built-in default: it cannot be deleted, handed over or moved elsewhere.
   const isInbox = slug === INBOX_SESSION_ID;
   const canDelete = !isInbox && (canManage || canManageResource);
@@ -239,7 +239,7 @@ export const useAgentDropdownMenu = ({
               },
             ]
           : []),
-        // A copy of Lobe AI would come out nameless: its stored title is blank.
+        // A copy of NorthCX AI would come out nameless: its stored title is blank.
         ...(canCreate && !isInbox
           ? [
               {

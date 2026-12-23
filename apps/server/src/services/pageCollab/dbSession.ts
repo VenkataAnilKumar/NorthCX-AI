@@ -1,6 +1,6 @@
 import isEqual from 'fast-deep-equal';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { createDocumentHeadlessEditor } from '@/server/services/agentDocuments/headlessEditor';
 import { DocumentService } from '@/server/services/document';
 
@@ -27,7 +27,7 @@ export class DbPageSessions implements PageSessions {
   private readonly documentService: DocumentService;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     private readonly writer: PageWriter,
   ) {
     this.documentService = new DocumentService(db, writer.userId, writer.workspaceId);

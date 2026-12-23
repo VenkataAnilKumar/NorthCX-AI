@@ -4,7 +4,7 @@ description: 'Use for Zustand stores: state shapes and type sources, state-only 
 user-invocable: false
 ---
 
-# LobeHub Zustand State Management
+# NorthCX Zustand State Management
 
 ## State Shapes and Types
 
@@ -33,7 +33,7 @@ Actions stay out of the Zustand state. Reference: `src/store/page`.
 
 ## Replica-Backed Server Data
 
-Server lists and details the UI paints go through `@/libs/replica`, not a hand-written SWR `onSuccess` + reducer. The engine owns hydration from IndexedDB, head revalidation, paging, optimistic overlays with rollback, and scope (user + workspace) isolation. API reference: the [`local-replica` README](https://github.com/lobehub/local-replica#readme). The engine is maintained in [lobehub/local-replica](https://github.com/lobehub/local-replica): fix it there, publish, then bump the dependency here.
+Server lists and details the UI paints go through `@/libs/replica`, not a hand-written SWR `onSuccess` + reducer. The engine owns hydration from IndexedDB, head revalidation, paging, optimistic overlays with rollback, and scope (user + workspace) isolation. API reference: the [`local-replica` README](https://github.com/northcx/local-replica#readme). The engine is maintained in [northcx/local-replica](https://github.com/northcx/local-replica): fix it there, publish, then bump the dependency here.
 
 1. Define the resource (`defineReplica` / `definePagedReplica`) in the store's `projection.ts`, converting server rows at the boundary.
 2. Add two state fields per replica: the view (`xxxMap: Record<key, TData>`) and its bookkeeping (`xxxReplica: createReplicaState()`).

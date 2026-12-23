@@ -11,7 +11,7 @@ import type { AddressInfo } from 'node:net';
 
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-const CLI_CLIENT_ID = 'lobehub-cli';
+const CLI_CLIENT_ID = 'northcx-cli';
 const DEVICE_GRANT = 'urn:ietf:params:oauth:grant-type:device_code';
 const USER_ID = 'user_cli';
 
@@ -127,7 +127,7 @@ describe('CLI pairing code', () => {
       Buffer.from(tokens.access_token.split('.')[1]!, 'base64url').toString(),
     ) as { aud: string; client_id: string; sub: string };
     expect(claims).toMatchObject({
-      aud: 'urn:lobehub:chat',
+      aud: 'urn:northcx:chat',
       client_id: CLI_CLIENT_ID,
       sub: USER_ID,
     });

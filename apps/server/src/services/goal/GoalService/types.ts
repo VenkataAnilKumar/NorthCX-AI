@@ -12,7 +12,7 @@ import type { GoalGraphModel } from '@/database/models/goalGraph';
 import type { TaskModel } from '@/database/models/task';
 import type { TaskTopicModel } from '@/database/models/taskTopic';
 import type { WorkModel } from '@/database/models/work';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import type { TaskService } from '../../task';
 import type { AcceptanceService } from '../../verify/acceptanceService';
@@ -214,7 +214,7 @@ export interface GoalServiceContext {
   create: Bound<typeof create>;
   createFromConversation: Bound<typeof createFromConversation>;
   createResponsibleTask: Bound<typeof createResponsibleTask>;
-  readonly db: LobeChatDatabase;
+  readonly db: NorthCXDatabase;
   decide: Bound<typeof decide>;
   delete: Bound<typeof deleteGoal>;
   dispatchGoalReport: Bound<typeof dispatchGoalReport>;
@@ -233,7 +233,7 @@ export interface GoalServiceContext {
   holdForMachineFailure: Bound<typeof holdForMachineFailure>;
   holdForOfflineDevice: Bound<typeof holdForOfflineDevice>;
   /** The same service, its reads and writes bound to `tx`. */
-  inTransaction: (tx: LobeChatDatabase) => GoalServiceContext;
+  inTransaction: (tx: NorthCXDatabase) => GoalServiceContext;
   isBatchMember: Bound<typeof isBatchMember>;
   isParkedOnMeasuredGate: Bound<typeof isParkedOnMeasuredGate>;
   listEvents: Bound<typeof listEvents>;

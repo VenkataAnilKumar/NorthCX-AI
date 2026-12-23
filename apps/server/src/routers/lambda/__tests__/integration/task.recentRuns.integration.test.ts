@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { getTestDB } from '@northcx/database/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -9,7 +9,7 @@ import { TaskTopicModel } from '@/database/models/taskTopic';
 import { taskRouter } from '../../task';
 import { cleanupTestUser, createTestContext, createTestTopic, createTestUser } from './setup';
 
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
@@ -21,7 +21,7 @@ vi.mock('@/server/modules/ModelRuntime', () => ({
 }));
 
 describe('Task Router list recentRuns', () => {
-  let serverDB: LobeChatDatabase;
+  let serverDB: NorthCXDatabase;
   let userId: string;
   let caller: ReturnType<typeof taskRouter.createCaller>;
 

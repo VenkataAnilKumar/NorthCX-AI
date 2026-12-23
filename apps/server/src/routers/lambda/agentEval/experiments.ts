@@ -82,7 +82,7 @@ export const experimentRouter = router({
     .input(
       z.object({
         id: z.string(),
-        // Lobe Bench: an experiment owns its runs, so deleting it deletes them too (results,
+        // NorthCX Bench: an experiment owns its runs, so deleting it deletes them too (results,
         // topics and case Agents go with each run) instead of detaching them like the Lab does.
         withRuns: z.boolean().optional(),
       }),

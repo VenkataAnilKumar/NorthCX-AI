@@ -395,7 +395,7 @@ export interface ArtboardWorkListItem extends WorkListBaseItem {
 }
 
 /**
- * A set of images an agent collected into one Work (the `lobe-work` tool). Its
+ * A set of images an agent collected into one Work (the `northcx-work` tool). Its
  * resource id is a generated `col_` id, so every create is a new collection. The
  * `works.url` column holds the cover image URL for list rows; the image list
  * lives in {@link CollectionWorkVersionMetadata}.
@@ -699,7 +699,7 @@ export interface RegisterExternalWorkParams {
 }
 
 /**
- * LobeHub Skill providers whose tool results are adapted into the Work
+ * NorthCX Skill providers whose tool results are adapted into the Work
  * registry. Single source of truth: it gates `handleSkillToolResult` (client
  * executors + server BuiltinToolsExecutor), keys the DB normalizer registry
  * (`SKILL_TOOL_RESULT_NORMALIZERS`), keys `WORK_PROVIDER_RESOURCE_TYPES`, and
@@ -968,7 +968,7 @@ export interface TopicPullRequestItem extends TopicPullRequestWork {
 }
 
 /** Tool identity stamped on Work versions written by `lh work create|update`. */
-export const AGENT_WORK_CLI_TOOL_IDENTIFIER = 'lobehub-cli';
+export const AGENT_WORK_CLI_TOOL_IDENTIFIER = 'northcx-cli';
 
 /**
  * What an agent registers itself as a Work: a file it produced (already

@@ -1,6 +1,6 @@
 'use client';
 
-import { Center, createStaticStyles, cx, Flexbox, Icon as LobeIcon, Text } from '@lobehub/ui';
+import { Center, createStaticStyles, cx, Flexbox, Icon as NorthCXIcon, Text } from '@lobehub/ui';
 import type { WorkSummaryItem } from '@northcx/types';
 import { formatUsageValue } from '@northcx/utils';
 import { CircleDollarSignIcon, CoinsIcon, GitBranchIcon } from 'lucide-react';
@@ -279,7 +279,7 @@ const WorkMetaLine = ({
           gap={3}
           title={branch.base ? `${branch.head} → ${branch.base}` : branch.head}
         >
-          <LobeIcon icon={GitBranchIcon} />
+          <NorthCXIcon icon={GitBranchIcon} />
           <Text ellipsis className={styles.metaText}>
             {branch.head}
           </Text>
@@ -477,7 +477,7 @@ const WorkSummaryCard = memo<WorkSummaryCardProps>(
               />
               {usage && (
                 <Center horizontal className={styles.cost} gap={2} title={usageTitle}>
-                  <LobeIcon icon={usage.icon} />
+                  <NorthCXIcon icon={usage.icon} />
                   {usage.value}
                 </Center>
               )}
@@ -506,7 +506,7 @@ const WorkSummaryCard = memo<WorkSummaryCardProps>(
               </Text>
               {usage && (
                 <Center horizontal className={styles.inlineCost} gap={2} title={usageTitle}>
-                  <LobeIcon icon={usage.icon} />
+                  <NorthCXIcon icon={usage.icon} />
                   {usage.value}
                 </Center>
               )}
@@ -549,7 +549,7 @@ const WorkSummaryCard = memo<WorkSummaryCardProps>(
             </Text>
             {usage && (
               <Center horizontal className={styles.cost} gap={2} title={usageTitle}>
-                <LobeIcon icon={usage.icon} />
+                <NorthCXIcon icon={usage.icon} />
                 {usage.value}
               </Center>
             )}

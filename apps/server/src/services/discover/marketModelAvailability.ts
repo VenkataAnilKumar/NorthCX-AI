@@ -1,5 +1,5 @@
 import { BRANDING_PROVIDER, ENABLE_BUSINESS_FEATURES } from '@northcx/business-const';
-import { isLobeHubModelAvailable } from '@northcx/business-model-bank/model-config';
+import { isNorthCXModelAvailable } from '@northcx/business-model-bank/model-config';
 
 type MarketModel =
   string | { model?: string; parameters?: Record<string, unknown>; provider?: string };
@@ -29,7 +29,7 @@ export const withoutUnavailableModel = async <T extends MarketModelCarrier>(
   const id = typeof model === 'string' ? model : model.model;
   const provider = (typeof model === 'object' ? model.provider : undefined) ?? config.provider;
   if (!id || (provider && provider !== BRANDING_PROVIDER)) return config;
-  if (await isLobeHubModelAvailable(id, 'chat', { userEmail })) return config;
+  if (await isNorthCXModelAvailable(id, 'chat', { userEmail })) return config;
 
   const { model: _model, provider: _provider, ...rest } = config;
   const parameters = typeof model === 'object' ? model.parameters : undefined;

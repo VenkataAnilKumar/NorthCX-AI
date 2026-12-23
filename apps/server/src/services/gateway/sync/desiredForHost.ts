@@ -30,7 +30,7 @@ import {
   hostRefusesPlatform,
 } from './state';
 
-const log = debug('lobe-server:service:gateway');
+const log = debug('northcx-server:service:gateway');
 
 /**
  * The connect payloads one host should currently be holding.

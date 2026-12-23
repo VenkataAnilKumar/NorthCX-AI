@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { createTimingHelpers } from '@northcx/utils';
 
 import { MessageModel } from '@/database/models/message';
@@ -7,7 +7,7 @@ import type { WorkTypeOptIn } from '@/database/models/work/registry';
 import { FileService } from '@/server/services/file';
 
 const { createPrefixedTimingContext, runTimedStage, toTimingContext } = createTimingHelpers(
-  'lobe-server:chat:lobehub:timing',
+  'northcx-server:chat:northcx:timing',
 );
 
 interface GetMessagesAndTopicsParams {
@@ -37,7 +37,7 @@ export class AiChatService {
   private workTypeOptIn: WorkTypeOptIn;
 
   constructor(
-    serverDB: LobeChatDatabase,
+    serverDB: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     options: { workTypeOptIn?: WorkTypeOptIn } = {},

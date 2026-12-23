@@ -11,7 +11,7 @@ const { WIDGET_SANDBOX_DEFAULT_TIMEOUT_MS, WIDGET_SANDBOX_MAX_TIMEOUT_MS } =
 
 const request = {
   actor: { userId: 'user-1', workspaceId: 'ws-1' },
-  env: { REPO: 'lobehub/lobehub' },
+  env: { REPO: 'northcx/northcx' },
   network: { allow: ['api.github.com'] },
   runtime: 'node' as const,
   script: 'console.log("ok")',
@@ -61,7 +61,7 @@ describe('MarketWidgetSandboxRunner', () => {
     expect(sandbox.run).toHaveBeenCalledWith(
       {
         egress: { allow: ['api.github.com'] },
-        env: { REPO: 'lobehub/lobehub' },
+        env: { REPO: 'northcx/northcx' },
         runtime: 'node',
         script: 'console.log("ok")',
         subject: { id: 'widget-1', kind: 'widget' },

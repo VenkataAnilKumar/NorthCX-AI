@@ -3,7 +3,7 @@
 import type {
   AgentModelSelectionPolicy,
   AgentTopicSharePolicy,
-  LobeAgentAgencyConfig,
+  NorthCXAgentAgencyConfig,
 } from '@northcx/types';
 import { isWorkingDirectorySelectionFixed } from '@northcx/types';
 import { useCallback, useMemo } from 'react';
@@ -103,7 +103,7 @@ export const useAgentSelectionPolicies = (agentId: string): AgentSelectionPolici
       isHeterogeneousSandboxExecutionAvailable(heterogeneousType));
 
   const saveAgencyConfig = useCallback(
-    (patch: Partial<LobeAgentAgencyConfig>) =>
+    (patch: Partial<NorthCXAgentAgencyConfig>) =>
       updateAgentConfigById(agentId, { agencyConfig: patch }),
     [agentId, updateAgentConfigById],
   );

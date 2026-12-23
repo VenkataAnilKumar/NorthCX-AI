@@ -9,7 +9,7 @@ import {
 } from './AgentStateManager';
 import { type IAgentStateManager } from './types';
 
-const log = debug('lobe-server:agent-runtime:in-memory-state-manager');
+const log = debug('northcx-server:agent-runtime:in-memory-state-manager');
 
 /**
  * In-Memory Agent State Manager

@@ -6,7 +6,7 @@ import { getServerDB } from '@/database/server';
 import type { SignalRetentionConfig } from '@/server/services/agentSignal/persistence/retention';
 import { sweepSignals } from '@/server/services/agentSignal/persistence/retention';
 
-const log = debug('lobe-server:workflows:agent-signal:prune-signals');
+const log = debug('northcx-server:workflows:agent-signal:prune-signals');
 
 /**
  * Periodic retention sweep over the `signals` log — see {@link sweepSignals}.

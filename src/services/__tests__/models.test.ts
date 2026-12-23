@@ -50,7 +50,10 @@ vi.mock('@/business/client/trpc-headers', () => ({ getBusinessTrpcHeaders }));
 
 const RELAY = {
   channel: 'llmcall:user-1:abcdefgh',
-  headers: { 'x-lobe-client-id': 'tab-1', 'x-lobe-llm-relay-channel': 'llmcall:user-1:abcdefgh' },
+  headers: {
+    'x-northcx-client-id': 'tab-1',
+    'x-northcx-llm-relay-channel': 'llmcall:user-1:abcdefgh',
+  },
 };
 
 vi.mock('@/store/aiInfra', () => ({

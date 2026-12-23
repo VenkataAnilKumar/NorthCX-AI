@@ -75,12 +75,12 @@ const AGENT = 'agt_r7_conn_owner';
 const STRANGER_AGENT = 'agt_r7_conn_stranger';
 
 const KEYS = {
-  agentOnly: 'sk-lh-r7connagentonly1',
-  mcpWrite: 'sk-lh-r7connmcpwrite01',
-  ownerRead: 'sk-lh-r7connownerread1',
-  ownerWrite: 'sk-lh-r7connownerwrit1',
-  stranger: 'sk-lh-r7connstranger01',
-  workspace: 'sk-lh-r7connworkspace1',
+  agentOnly: 'sk-ncx-r7connagentonly1',
+  mcpWrite: 'sk-ncx-r7connmcpwrite01',
+  ownerRead: 'sk-ncx-r7connownerread1',
+  ownerWrite: 'sk-ncx-r7connownerwrit1',
+  stranger: 'sk-ncx-r7connstranger01',
+  workspace: 'sk-ncx-r7connworkspace1',
 } as const;
 
 const call = (
@@ -333,7 +333,7 @@ describe('writes through the shared connector procedures', () => {
     expect(typeof data.flowId).toBe('string');
     expect(network.saveConnectorOAuthState).toHaveBeenCalledWith(
       data.flowId,
-      expect.objectContaining({ connectorId: connector.id, lobeUserId: OWNER }),
+      expect.objectContaining({ connectorId: connector.id, northcxUserId: OWNER }),
     );
   });
 

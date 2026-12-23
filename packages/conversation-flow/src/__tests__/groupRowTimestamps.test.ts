@@ -17,7 +17,7 @@ const toolCall = (id: string) => ({
   apiName: 'runCommand',
   arguments: '{"command":"dir"}',
   id,
-  identifier: 'lobe-local-system',
+  identifier: 'northcx-local-system',
   type: 'builtin' as const,
 });
 

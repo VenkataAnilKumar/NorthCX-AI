@@ -177,4 +177,4 @@ export const params = {
   provider: ModelProvider.VercelAIGateway,
 } satisfies OpenAICompatibleFactoryOptions;
 
-export const LobeVercelAIGatewayAI = createOpenAICompatibleRuntime(params);
+export const NorthCXVercelAIGatewayAI = createOpenAICompatibleRuntime(params);

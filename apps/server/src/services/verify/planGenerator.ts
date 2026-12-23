@@ -17,14 +17,14 @@ import { VerifyCriterionModel } from '@/database/models/verifyCriterion';
 import { VerifyRubricModel } from '@/database/models/verifyRubric';
 import { VerifyRunModel } from '@/database/models/verifyRun';
 import type { VerifyCriterionItem } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AiGenerationService } from '@/server/services/aiGeneration';
 
 import { VERIFY_PLAN_MODEL_CONFIG } from './modelConfig';
 import { resolveVerifyResponseLanguage } from './responseLanguage';
 import { RawGeneratedCriteriaSchema } from './schema';
 
-const log = debug('lobe-server:verify-plan-generator');
+const log = debug('northcx-server:verify-plan-generator');
 
 const DEFAULT_MAX_AI_CRITERIA = 4;
 
@@ -132,7 +132,7 @@ const criterionToCheckItem = (
 });
 
 export class VerifyPlanGeneratorService {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
   private readonly workspaceId?: string;
   private readonly criterionModel: VerifyCriterionModel;
@@ -148,7 +148,7 @@ export class VerifyPlanGeneratorService {
   private readonly callerAgentVisibility?: 'private' | 'public' | null;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     callerAgentVisibility?: 'private' | 'public' | null,

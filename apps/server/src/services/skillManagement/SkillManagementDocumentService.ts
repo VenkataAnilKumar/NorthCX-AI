@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { sha256 } from 'js-sha256';
 
 import { AgentDocumentModel, PolicyLoad } from '@/database/models/agentDocuments';
@@ -134,7 +134,7 @@ export class SkillManagementDocumentService {
   >;
 
   constructor(
-    private db: LobeChatDatabase,
+    private db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     deps?: SkillManagementDocumentServiceDeps,

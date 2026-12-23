@@ -70,7 +70,7 @@ const styles = stylex.create({
   popover: { padding: '0' },
   popoverContent: { width: '240px', padding: '8px' },
   popoverEmpty: {
-    paddingBlock: densityTokens['--lobe-density-card-padding'],
+    paddingBlock: densityTokens['--northcx-density-card-padding'],
     paddingInline: '8px',
     color: cssVar.colorTextTertiary,
     textAlign: 'center',

@@ -4,16 +4,16 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { messagePlugins, messages, topics, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { MessageModel } from '../../message';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'background-sub-agent-user';
 const otherUserId = 'background-sub-agent-other';
 const messageModel = new MessageModel(serverDB, userId);
 
-const identifier = 'lobe-agent';
+const identifier = 'northcx-agent';
 const apiName = 'callSubAgent';
 const query = { topicId: 'bsa-topic' };
 

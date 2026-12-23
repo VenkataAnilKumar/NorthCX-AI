@@ -6,7 +6,7 @@ import {
   agentSkillsSelectors,
   builtinToolSelectors,
   composioStoreSelectors,
-  lobehubSkillStoreSelectors,
+  northcxSkillStoreSelectors,
   pluginSelectors,
 } from '@/store/tool/selectors';
 import { connectorSelectors } from '@/store/tool/slices/connector';
@@ -19,8 +19,8 @@ interface InstalledSources {
   composioServers: ReturnType<typeof composioStoreSelectors.getServers>;
   customConnectors: ReturnType<typeof connectorSelectors.userMcpConnectors>;
   installedPlugins: ReturnType<typeof pluginSelectors.installedPluginMetaList>;
-  lobehubSkillServers: ReturnType<typeof lobehubSkillStoreSelectors.getServers>;
   marketAgentSkills: ReturnType<typeof agentSkillsSelectors.getMarketAgentSkills>;
+  northcxSkillServers: ReturnType<typeof northcxSkillStoreSelectors.getServers>;
   userAgentSkills: ReturnType<typeof agentSkillsSelectors.getUserAgentSkills>;
 }
 
@@ -30,13 +30,13 @@ const selectInstalledSources = (s: ToolStore): InstalledSources => ({
   // Custom connectors and marketplace MCPs installed as connectors
   customConnectors: connectorSelectors.userMcpConnectors(s),
   installedPlugins: pluginSelectors.installedPluginMetaList(s),
-  lobehubSkillServers: lobehubSkillStoreSelectors.getServers(s),
+  northcxSkillServers: northcxSkillStoreSelectors.getServers(s),
   marketAgentSkills: agentSkillsSelectors.getMarketAgentSkills(s),
   userAgentSkills: agentSkillsSelectors.getUserAgentSkills(s),
 });
 
 /**
- * Skills: builtinSkills, lobehubSkillServers, marketAgentSkills, userAgentSkills
+ * Skills: builtinSkills, northcxSkillServers, marketAgentSkills, userAgentSkills
  * Tools:  installedPlugins (excluding skill-type entries), composioServers
  */
 const buildInstalledSkillsAndTools = ({
@@ -44,7 +44,7 @@ const buildInstalledSkillsAndTools = ({
   composioServers,
   customConnectors,
   installedPlugins,
-  lobehubSkillServers,
+  northcxSkillServers,
   marketAgentSkills,
   userAgentSkills,
 }: InstalledSources): ActionTagData[] => {
@@ -60,7 +60,7 @@ const buildInstalledSkillsAndTools = ({
       label: item.title || item.name || item.identifier,
     });
   }
-  for (const item of lobehubSkillServers) {
+  for (const item of northcxSkillServers) {
     if (!skillMap.has(item.identifier)) {
       skillMap.set(item.identifier, { icon: item.icon, label: item.name || item.identifier });
     }
@@ -99,7 +99,7 @@ const buildInstalledSkillsAndTools = ({
   }
 
   for (const item of installedPlugins) {
-    // Skip entries that are actually skills (lobehub skill, agent skill, builtin skill)
+    // Skip entries that are actually skills (northcx skill, agent skill, builtin skill)
     if (skillMap.has(item.identifier)) continue;
     if (!toolMap.has(item.identifier)) {
       toolMap.set(item.identifier, { icon: item.avatar, label: item.title || item.identifier });

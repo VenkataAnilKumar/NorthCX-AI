@@ -14,10 +14,10 @@ import { workspaces } from './workspace';
  *
  * Everything mail-specific lives here: addressing, subject, body, the RFC
  * threading headers and attachment descriptors. Attachments are descriptors
- * only: the bytes stay with the mail provider (lobe.id) and are fetched
- * through it, never stored in LobeHub.
+ * only: the bytes stay with the mail provider (mail.example.com) and are fetched
+ * through it, never stored in NorthCX.
  *
- * Sent mail is kept too, so a thread reads whole from LobeHub's side and the
+ * Sent mail is kept too, so a thread reads whole from NorthCX's side and the
  * reply checks do not depend on the provider. `(account_id,
  * provider_message_id)` is unique, so recording the same message twice is
  * idempotent.

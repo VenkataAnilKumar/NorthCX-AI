@@ -67,11 +67,11 @@ const STRANGER = 'r7-skills-stranger';
 const WORKSPACE = 'r7-skills-ws';
 
 const KEYS = {
-  chatOnly: 'sk-lh-r7skillschatonl1',
-  ownerRead: 'sk-lh-r7skillsownerre1',
-  ownerWrite: 'sk-lh-r7skillsownerwr1',
-  stranger: 'sk-lh-r7skillsstrange1',
-  workspace: 'sk-lh-r7skillsworkspa1',
+  chatOnly: 'sk-ncx-r7skillschatonl1',
+  ownerRead: 'sk-ncx-r7skillsownerre1',
+  ownerWrite: 'sk-ncx-r7skillsownerwr1',
+  stranger: 'sk-ncx-r7skillsstrange1',
+  workspace: 'sk-ncx-r7skillsworkspa1',
 } as const;
 
 const call = (

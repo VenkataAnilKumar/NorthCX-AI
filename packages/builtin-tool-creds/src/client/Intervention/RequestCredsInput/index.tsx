@@ -41,7 +41,7 @@ const useScopedCredsClient = () => {
 };
 
 /**
- * Secure form for `lobe-creds/requestCredsInput`.
+ * Secure form for `northcx-creds/requestCredsInput`.
  *
  * The plaintext goes from the form straight to the credential store. Only then
  * does the card approve the tool call, with no payload: the host maps submit

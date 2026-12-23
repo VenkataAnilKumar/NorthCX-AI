@@ -14,7 +14,7 @@ import { managedDeviceProvider } from '@/business/server/managedDevice';
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { DeviceModel } from '@/database/models/device';
 import { agentOperations, messages, topics } from '@/database/schemas';
-import type { LobeChatDatabase, Transaction } from '@/database/type';
+import type { NorthCXDatabase, Transaction } from '@/database/type';
 import { notTrashed } from '@/database/utils/softDelete';
 import { CHANNEL_TOPIC_TRIGGER } from '@/database/utils/topicVisibility';
 import type { HeteroOperationJwtClaims } from '@/libs/trpc/utils/internalJwt';
@@ -156,7 +156,7 @@ const NOT_DELIVERABLE =
  * be allowed for nothing.
  */
 const assertDeliverable = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   metadata: Record<string, unknown> | null | undefined,
 ) => {
@@ -176,7 +176,7 @@ const assertDeliverable = async (
  * own reply in this conversation, otherwise the run's reply on the topic's running marker.
  */
 const resolveCardMessageId = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   run: { operationId: string; topic: TopicRow; userId: string },
   named?: string,
 ) => {
@@ -205,7 +205,7 @@ export interface RequestTopicCredentialInput {
   claims: HeteroOperationJwtClaims;
   key?: string;
   keys?: string[];
-  /** The run's reply the card goes under (`LOBEHUB_ASSISTANT_MESSAGE_ID`); checked, never trusted. */
+  /** The run's reply the card goes under (`NORTHCX_ASSISTANT_MESSAGE_ID`); checked, never trusted. */
   messageId?: string;
   reason?: string;
   requestKey: string;
@@ -219,7 +219,7 @@ export interface RequestTopicCredentialInput {
  * same `requestKey` from the same run returns the card already posted.
  */
 export const requestTopicCredential = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   input: RequestTopicCredentialInput,
 ): Promise<TopicCredentialRequestResult> => {
   const principal = await resolveActiveHeteroOperationPrincipal({
@@ -319,7 +319,7 @@ export interface TopicCredentialState {
 
 /** Their own topic, or nothing: a workspace member viewing it sees no card. */
 const readOwnTopic = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: { topicId: string; userId: string; workspaceId?: string | null },
 ) => {
   const [topic] = await db
@@ -349,7 +349,7 @@ const stateOf = (topic: TopicRow | undefined, userId: string): TopicCredentialSt
 };
 
 export const listTopicCredentialRequests = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: { topicId: string; userId: string; workspaceId?: string | null },
 ): Promise<TopicCredentialState> => stateOf(await readOwnTopic(db, scope), scope.userId);
 
@@ -417,7 +417,7 @@ export interface DecideTopicCredentialInput {
  * Taking it back ends every allowance of those keys for that agent here, whichever card gave it.
  */
 export const decideTopicCredentialRequest = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   input: DecideTopicCredentialInput,
 ): Promise<TopicCredentialState> => {
   const { allow, userId } = input;
@@ -511,7 +511,7 @@ export const decideTopicCredentialRequest = async (
 
 /** The person a card asked closes it without answering, or opens it again. */
 export const dismissTopicCredentialRequest = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   input: Omit<DecideTopicCredentialInput, 'allow'> & { dismiss: boolean },
 ): Promise<TopicCredentialState> =>
   db.transaction(async (tx) => {
@@ -576,7 +576,7 @@ export const topicAllowedCredentialKeys = (
  * them.
  */
 export const recordTopicRunCredentials = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   run: {
     disabledKeys?: string[];
     operationId: string;

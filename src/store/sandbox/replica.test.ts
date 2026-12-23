@@ -56,13 +56,13 @@ const rawEnvironment = {
   configuration: {
     env: { API_TOKEN: 'secret-value' },
     sources: [
-      { kind: 'git', url: 'https://x-access-token:ghp_secret@github.com/lobehub/lobehub.git' },
+      { kind: 'git', url: 'https://x-access-token:ghp_secret@github.com/northcx/northcx.git' },
     ],
   },
   createdAt: new Date('2026-10-01'),
   description: null,
   id: 'env-1',
-  name: 'Lobehub Dev',
+  name: 'NorthCX Dev',
   updatedAt: new Date('2026-10-01'),
   userId: 'user-1',
   visibility: 'private',
@@ -83,7 +83,7 @@ const rawInstance = (overrides: Record<string, unknown> = {}) => ({
   name: 'main-checkout',
   snapshot: null,
   status: 'ready',
-  workingDirectory: 'lobehub-main',
+  workingDirectory: 'northcx-main',
   ...overrides,
 });
 
@@ -99,7 +99,7 @@ const pickerInstance = (overrides: Partial<SandboxPickerInstance> = {}): Sandbox
   isDefault: true,
   name: 'main-checkout',
   status: 'ready',
-  workingDirectory: 'lobehub-main',
+  workingDirectory: 'northcx-main',
   ...overrides,
 });
 
@@ -164,7 +164,7 @@ describe('sandbox replicas', () => {
             description: null,
             id: 'env-1',
             kind: 'code',
-            name: 'Lobehub Dev',
+            name: 'NorthCX Dev',
             userId: 'user-1',
             visibility: 'private',
             workspaceId: 'ws-1',
@@ -179,7 +179,7 @@ describe('sandbox replicas', () => {
     );
     await sandboxInstanceDirectoryResource.storage!.set(
       { queryKey: 'inst-1', scope },
-      { data: { workingDirectory: 'lobehub-main' }, updatedAt: 1 },
+      { data: { workingDirectory: 'northcx-main' }, updatedAt: 1 },
     );
     vi.spyOn(sandboxStorageService, 'getEntitlement').mockImplementation(pending);
     vi.spyOn(environmentService, 'listEnvironments').mockImplementation(pending);
@@ -198,13 +198,13 @@ describe('sandbox replicas', () => {
 
     await waitFor(() => expect(sandboxSelectors.entitlement(state())?.entitled).toBe(true));
     await waitFor(() =>
-      expect(sandboxSelectors.pickerEnvironments(state())?.[0].name).toBe('Lobehub Dev'),
+      expect(sandboxSelectors.pickerEnvironments(state())?.[0].name).toBe('NorthCX Dev'),
     );
     await waitFor(() =>
       expect(sandboxSelectors.pickerInstances('topic-1')(state())?.[0].name).toBe('main-checkout'),
     );
     await waitFor(() =>
-      expect(sandboxSelectors.instanceDirectory('inst-1')(state())).toBe('lobehub-main'),
+      expect(sandboxSelectors.instanceDirectory('inst-1')(state())).toBe('northcx-main'),
     );
   });
 
@@ -241,14 +241,14 @@ describe('sandbox replicas', () => {
         description: null,
         id: 'env-1',
         kind: 'code',
-        name: 'Lobehub Dev',
+        name: 'NorthCX Dev',
         userId: 'user-1',
         visibility: 'private',
         workspaceId: 'ws-1',
       },
     ]);
     expect(await stored(sandboxInstanceDirectoryResource, 'inst-1')).toEqual({
-      workingDirectory: 'lobehub-main',
+      workingDirectory: 'northcx-main',
     });
 
     const payload = JSON.stringify([

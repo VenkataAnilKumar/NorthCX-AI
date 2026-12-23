@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { isManagedCloudDevice } from '@northcx/types';
 import pMap from 'p-map';
 
@@ -21,7 +21,7 @@ import { credentialSource } from './source';
  * redemption, so text that joined the run in between ends it.
  */
 const runCredentials = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   input: ManagedCredentialRunInput,
 ): Promise<{ keys: string[]; metadata?: Record<string, unknown> | null }> => {
   const { deviceId, operationId, runWorkspaceId, userId, workspaceId } = input;
@@ -63,7 +63,7 @@ const runCredentials = async (
  * Nothing is decrypted here, and a failure only leaves the run without them.
  */
 export const issueRunCredentialTicket = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   input: ManagedCredentialRunInput,
 ): Promise<string | undefined> => {
   try {

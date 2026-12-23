@@ -67,7 +67,10 @@ describe('createDefaultAgentAccountRegistry', () => {
     const provider = createDefaultAgentAccountRegistry().get('agent-mail');
     const body = JSON.stringify({
       createdAt: '2026-10-02T00:00:00.000Z',
-      data: { inbox: { address: 'a@lobe.id', clientId: null, id: 'inb_1' }, message: { id: 'm' } },
+      data: {
+        inbox: { address: 'a@mail.example.com', clientId: null, id: 'inb_1' },
+        message: { id: 'm' },
+      },
       id: 'evt_shared',
       type: 'message.received',
     });
@@ -84,7 +87,7 @@ describe('createDefaultAgentAccountRegistry', () => {
     const ref = {
       credential: { webhookSecret: 'whsec' },
       id: 'acc_1',
-      identifier: 'a@lobe.id',
+      identifier: 'a@mail.example.com',
       kind: 'mail' as const,
       metadata: { inboxId: 'inb_1' },
       provider: 'agent-mail',

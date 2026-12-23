@@ -26,16 +26,16 @@ describe('readTaskExecutionConfig', () => {
       readTaskExecutionConfig({
         execution: {
           boundDeviceId: 'device-a',
-          repos: ['lobehub/lobehub'],
-          workingDirectory: '/Users/me/Code/lobehub',
-          workingDirectoryConfig: { path: '/Users/me/Code/lobehub', repoType: 'github' },
+          repos: ['northcx/northcx'],
+          workingDirectory: '/Users/me/Code/northcx',
+          workingDirectoryConfig: { path: '/Users/me/Code/northcx', repoType: 'github' },
         },
       }),
     ).toEqual({
       boundDeviceId: 'device-a',
-      repos: ['lobehub/lobehub'],
-      workingDirectory: '/Users/me/Code/lobehub',
-      workingDirectoryConfig: { path: '/Users/me/Code/lobehub', repoType: 'github' },
+      repos: ['northcx/northcx'],
+      workingDirectory: '/Users/me/Code/northcx',
+      workingDirectoryConfig: { path: '/Users/me/Code/northcx', repoType: 'github' },
     });
   });
 
@@ -50,9 +50,9 @@ describe('readTaskExecutionConfig', () => {
     expect(readTaskExecutionConfig({ execution: ['device-a'] })).toBeUndefined();
     expect(readTaskExecutionConfig({ execution: { boundDeviceId: '' } })).toBeUndefined();
     expect(readTaskExecutionConfig({ execution: { boundDeviceId: 42 } })).toBeUndefined();
-    expect(readTaskExecutionConfig({ execution: { repos: 'lobehub/lobehub' } })).toBeUndefined();
-    expect(readTaskExecutionConfig({ execution: { repos: ['', 'lobehub/lobehub'] } })).toEqual({
-      repos: ['lobehub/lobehub'],
+    expect(readTaskExecutionConfig({ execution: { repos: 'northcx/northcx' } })).toBeUndefined();
+    expect(readTaskExecutionConfig({ execution: { repos: ['', 'northcx/northcx'] } })).toEqual({
+      repos: ['northcx/northcx'],
     });
     // A working-directory config without a path cannot describe a directory.
     expect(
@@ -70,7 +70,7 @@ describe('hasTaskExecutionSelection', () => {
 
   it('is true as soon as one axis is set', () => {
     expect(hasTaskExecutionSelection({ boundDeviceId: 'device-a' })).toBe(true);
-    expect(hasTaskExecutionSelection({ repos: ['lobehub/lobehub'] })).toBe(true);
+    expect(hasTaskExecutionSelection({ repos: ['northcx/northcx'] })).toBe(true);
   });
 });
 
@@ -87,7 +87,7 @@ describe('toTaskExecutionConfigPatch', () => {
   });
 
   it('round-trips a selection through the reader', () => {
-    const execution = { boundDeviceId: 'device-a', repos: ['lobehub/lobehub'] };
+    const execution = { boundDeviceId: 'device-a', repos: ['northcx/northcx'] };
     expect(readTaskExecutionConfig({ execution: toTaskExecutionConfigPatch(execution) })).toEqual(
       execution,
     );
@@ -96,11 +96,11 @@ describe('toTaskExecutionConfigPatch', () => {
 
 describe('directory axis', () => {
   it('a repo selection writes the directory as a github repo', () => {
-    expect(applyTaskReposSelection({ boundDeviceId: 'device-a' }, ['lobehub/lobehub'])).toEqual({
+    expect(applyTaskReposSelection({ boundDeviceId: 'device-a' }, ['northcx/northcx'])).toEqual({
       boundDeviceId: 'device-a',
-      repos: ['lobehub/lobehub'],
-      workingDirectory: 'lobehub/lobehub',
-      workingDirectoryConfig: { path: 'lobehub/lobehub', repoType: 'github' },
+      repos: ['northcx/northcx'],
+      workingDirectory: 'northcx/northcx',
+      workingDirectoryConfig: { path: 'northcx/northcx', repoType: 'github' },
     });
   });
 
@@ -109,7 +109,7 @@ describe('directory axis', () => {
     // stores a repo identifier as the run's directory on that machine.
     expect(
       applyTaskDirectorySelection(
-        { boundDeviceId: 'device-a', repos: ['lobehub/lobehub'] },
+        { boundDeviceId: 'device-a', repos: ['northcx/northcx'] },
         { path: '/srv/app' },
       ),
     ).toEqual({
@@ -144,8 +144,8 @@ describe('directory axis', () => {
     expect(
       clearTaskDirectorySelection({
         boundDeviceId: 'device-a',
-        repos: ['lobehub/lobehub'],
-        workingDirectory: 'lobehub/lobehub',
+        repos: ['northcx/northcx'],
+        workingDirectory: 'northcx/northcx',
       }),
     ).toEqual({
       boundDeviceId: 'device-a',
@@ -158,7 +158,7 @@ describe('directory axis', () => {
 
 describe('applyTaskTargetSelection', () => {
   it('clears the directory when the target really changes', () => {
-    const pinnedA = applyTaskReposSelection({ boundDeviceId: 'device-a' }, ['lobehub/lobehub']);
+    const pinnedA = applyTaskReposSelection({ boundDeviceId: 'device-a' }, ['northcx/northcx']);
 
     expect(applyTaskTargetSelection(pinnedA, 'device-b')).toEqual({
       boundDeviceId: 'device-b',
@@ -205,7 +205,7 @@ describe('clearTaskReposSelection', () => {
     // agent's runs — the identifier is resolved by that agent's provider env.
     expect(
       clearTaskReposSelection(
-        applyTaskReposSelection({ boundDeviceId: 'device-a' }, ['lobehub/lobehub']),
+        applyTaskReposSelection({ boundDeviceId: 'device-a' }, ['northcx/northcx']),
       ),
     ).toEqual({
       boundDeviceId: 'device-a',
@@ -245,8 +245,8 @@ describe('withoutTaskExecutionSelection', () => {
       withoutTaskExecutionSelection({
         execution: {
           boundDeviceId: 'device-a',
-          repos: ['lobehub/lobehub'],
-          workingDirectory: '/Users/me/Code/lobehub',
+          repos: ['northcx/northcx'],
+          workingDirectory: '/Users/me/Code/northcx',
         },
         model: 'gpt-4',
         review: { enabled: true },

@@ -13,11 +13,11 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ICON_SIZE } from '@/const/iconSize';
-import { benchmarkDatasetPath } from '@/features/LobeBench/experimentNavigation';
-import { useIsLobeBenchBenchmark } from '@/features/LobeBench/useIsLobeBenchBenchmark';
 import NavItem from '@/features/NavPanel/components/NavItem';
 import SectionTitle, { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { benchmarkDatasetPath } from '@/features/NorthCXBench/experimentNavigation';
+import { useIsNorthCXBenchBenchmark } from '@/features/NorthCXBench/useIsNorthCXBenchBenchmark';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
 import { datasetSelectors, useEvalStore } from '@/store/eval';
@@ -34,7 +34,7 @@ const DatasetList = memo<DatasetListProps>(({ activeKey, benchmarkId, itemKey })
   const navigate = useWorkspaceAwareNavigate();
   const datasetList = useEvalStore(datasetSelectors.datasetList(benchmarkId));
   const isLoading = useEvalStore(datasetSelectors.isLoadingDatasetList(benchmarkId));
-  const lobeBench = useIsLobeBenchBenchmark(benchmarkId);
+  const northcxBench = useIsNorthCXBenchBenchmark(benchmarkId);
 
   return (
     <AccordionItem value={itemKey}>
@@ -58,10 +58,10 @@ const DatasetList = memo<DatasetListProps>(({ activeKey, benchmarkId, itemKey })
             datasetList.map((ds: any) => (
               <WorkspaceLink
                 key={ds.id}
-                to={benchmarkDatasetPath(ds.id, lobeBench)}
+                to={benchmarkDatasetPath(ds.id, northcxBench)}
                 onClick={(e) => {
                   e.preventDefault();
-                  navigate(benchmarkDatasetPath(ds.id, lobeBench));
+                  navigate(benchmarkDatasetPath(ds.id, northcxBench));
                 }}
               >
                 <NavItem

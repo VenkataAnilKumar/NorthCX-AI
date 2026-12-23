@@ -2,7 +2,7 @@ import { and, eq, inArray, or, type SQL, sql } from 'drizzle-orm';
 
 import { MAX_DOCUMENT_PARENT_WALK_DEPTH } from '../../models/document';
 import { documents, files, knowledgeBaseFiles, nextDocumentUpdatedAt } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 export interface KnowledgeTreeHealth {
   cycle: { id: string; name: string }[];
@@ -40,7 +40,7 @@ interface TreeHealthParams {
  * `rows × 512`.
  */
 export const inspectDocumentTree = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   { knowledgeBaseId, scope }: TreeHealthParams,
 ): Promise<KnowledgeTreeHealth> => {
   const result = await db.execute(sql`
@@ -160,7 +160,7 @@ export const inspectDocumentTree = async (
  * their parent and come back with it.
  */
 export const reRootUnreachableDocuments = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   params: TreeHealthParams,
 ): Promise<{ repaired: number }> => {
   const { cycle, orphan } = await inspectDocumentTree(db, params);

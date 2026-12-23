@@ -27,7 +27,7 @@ process.send(name === 'unsupported.zip'
   : { type: 'result', value: { content: 'ok', metadata: {}, totalCharCount: 2, totalLineCount: 1 } });
 `;
 
-const SHARED_RUNNER_KEY = Symbol.for('lobehub.fileParse.sharedRunner');
+const SHARED_RUNNER_KEY = Symbol.for('northcx.fileParse.sharedRunner');
 
 let dir: string;
 let workerPath: string;

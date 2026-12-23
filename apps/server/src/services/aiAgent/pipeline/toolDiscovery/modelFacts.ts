@@ -16,7 +16,7 @@ import type { ExecRunContext } from '../../types';
 import { markDegradedStage, traceDiscoveryStage } from '../discoveryTracing';
 import type { ToolDiscoveryDeps } from './types';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 type BuiltinModels = Awaited<ReturnType<typeof loadModels>>;
 

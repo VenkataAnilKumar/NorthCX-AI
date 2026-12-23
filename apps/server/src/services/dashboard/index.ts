@@ -5,7 +5,7 @@ import {
   type DashboardItemLayoutPatch,
   DashboardModel,
 } from '@/database/models/dashboard';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 /** Grid bounds a placed item must stay within. */
 export const DASHBOARD_GRID = {
@@ -40,7 +40,7 @@ export class DashboardService {
   private readonly model: DashboardModel;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     private readonly userId: string,
     workspaceId?: string,
   ) {

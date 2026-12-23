@@ -5,7 +5,7 @@
  * Verifies that agent-level memory config takes priority over user-level setting,
  * and falls back to user setting when agent config is absent.
  */
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { agents, userSettings } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { eq } from 'drizzle-orm';
@@ -27,7 +27,7 @@ import { aiAgentRouter } from '../../../routers/lambda/aiAgent';
 
 process.env.OPENAI_API_KEY = 'sk-test-fake-api-key-for-testing';
 
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
@@ -43,7 +43,7 @@ vi.mock('@/server/services/file', () => ({
 }));
 
 let mockResponsesCreate: any;
-let serverDB: LobeChatDatabase;
+let serverDB: NorthCXDatabase;
 let userId: string;
 
 const createTestContext = () => ({
@@ -58,13 +58,13 @@ const expectMemoryDiscovery = async (agentId: string, available: boolean) => {
 
   expect(state.status).toBe('done');
   expect(state.operationToolSet).toBeDefined();
-  expect(Object.keys(state.operationToolSet!.manifestMap).includes('lobe-user-memory')).toBe(
+  expect(Object.keys(state.operationToolSet!.manifestMap).includes('northcx-user-memory')).toBe(
     available,
   );
   const { tools } = mockResponsesCreate.mock.calls[0][0];
   expect(tools).not.toEqual(
     expect.arrayContaining([
-      expect.objectContaining({ name: expect.stringContaining('lobe-user-memory') }),
+      expect.objectContaining({ name: expect.stringContaining('northcx-user-memory') }),
     ]),
   );
 };

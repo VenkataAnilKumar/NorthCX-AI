@@ -13,7 +13,7 @@ const processed = (raw: RawMcpToolCallResult) => MCPService.processToolCallResul
 
 describe('toMcpModelContent', () => {
   it('gives the model the text of a result once, not again from its raw MCP state', async () => {
-    const text = '[{"name":"lobehub","stars":1}]';
+    const text = '[{"name":"northcx","stars":1}]';
     const result = await processed({ content: [{ text, type: 'text' }] });
 
     const content = toMcpModelContent(result);

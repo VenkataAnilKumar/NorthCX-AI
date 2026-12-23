@@ -47,12 +47,12 @@ export interface ProjectContextEnvironment {
 
 export interface ProjectContextPromptInput {
   /**
-   * Whether the run can message Agents in other Channels (`lobe-channel`, only injected into
+   * Whether the run can message Agents in other Channels (`northcx-channel`, only injected into
    * Channel runs and not discoverable elsewhere), so the rules may point hand-offs there.
    */
   channelMessaging?: boolean;
   /**
-   * Whether the coordinator gets the delegation rules. They name LobeHub task
+   * Whether the coordinator gets the delegation rules. They name NorthCX task
    * tools, so a runtime without them (a CLI agent) leaves them out.
    */
   coordinationRules?: boolean;
@@ -270,19 +270,19 @@ export const buildCoordinatorHandoffPrompt = ({ project }: CoordinatorHandoffPro
  * For an external (CLI) agent working inside a project: design work goes on the
  * project's artboard, where the person comments and picks, not on whatever
  * canvas the agent's own harness offers (a claude.ai Artifact, a local HTML
- * file nobody else can open). A LobeHub agent has the builtin artboard tool and
+ * file nobody else can open). A NorthCX agent has the builtin artboard tool and
  * its own instructions; a CLI agent only learns of `lh artboard` from here,
- * since the `lobehub-artboard` skill exists only in repositories that ran
+ * since the `northcx-artboard` skill exists only in repositories that ran
  * `lh artboard skill init`.
  *
  * In the run's context rather than the `lh` guide: as a Claude Code skill the
- * guide is read only when a request is about LobeHub, and "design the sign-up
+ * guide is read only when a request is about NorthCX, and "design the sign-up
  * flow" is not.
  */
 export const HETERO_ARTBOARD_RULES = [
   '<artboard_rules>',
-  "- This project has an artboard: a canvas in NorthCX where the person sees the screens you lay out, comments on them and picks between options. When the person asks you to design, sketch or mock up screens, a page flow or a UI change, or to settle a requirement's open choices before it is built, lay it out on the artboard with the preinstalled `lh` CLI (or the executable in `LOBEHUB_CLI` when it is set). Do not use another canvas or design tool for it, a claude.ai Artifact or design canvas included, and do not leave it as local HTML files nobody else can open.",
-  '- `lh artboard list` shows the artboards that exist; one requirement gets one artboard. Otherwise `lh artboard create --title <title> --ops @ops.json` lays out the whole structure at once (pages, groups, edges, and boards whose source is `{"kind":"file","path":"pages/<name>.html"}`), then write each screen as a plain HTML page with `lh artboard files write <id> <path> --from <file>`, one board at a time. `lh man artboard` gives the flags and `lh artboard ops` the shape of every op; when the repository has the `lobehub-artboard` skill, follow it.',
+  "- This project has an artboard: a canvas in NorthCX where the person sees the screens you lay out, comments on them and picks between options. When the person asks you to design, sketch or mock up screens, a page flow or a UI change, or to settle a requirement's open choices before it is built, lay it out on the artboard with the preinstalled `lh` CLI (or the executable in `NORTHCX_CLI` when it is set). Do not use another canvas or design tool for it, a claude.ai Artifact or design canvas included, and do not leave it as local HTML files nobody else can open.",
+  '- `lh artboard list` shows the artboards that exist; one requirement gets one artboard. Otherwise `lh artboard create --title <title> --ops @ops.json` lays out the whole structure at once (pages, groups, edges, and boards whose source is `{"kind":"file","path":"pages/<name>.html"}`), then write each screen as a plain HTML page with `lh artboard files write <id> <path> --from <file>`, one board at a time. `lh man artboard` gives the flags and `lh artboard ops` the shape of every op; when the repository has the `northcx-artboard` skill, follow it.',
   '- Put the choices you are unsure of on the artboard as rounds with one board per option, and a question about one screen as `lh artboard ask`, instead of asking in chat. Read the comments the person leaves with `lh artboard comments <id>` and answer each with `lh artboard reply`.',
   "- In your reply, put the artboard's link (the `url` that `lh artboard create` or `lh artboard read` prints) on a line of its own, as the bare URL: the person's app shows it as the artboard they open, and without it they have nothing to click. Say what waits for the person there. This link is the exception to writing a place's name instead of its url. Bug fixes and small, already specified changes need no artboard.",
   '</artboard_rules>',

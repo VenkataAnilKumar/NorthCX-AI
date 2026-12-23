@@ -73,7 +73,7 @@ export const CreateTaskInspector = memo<BuiltinInspectorProps<CreateTaskParams, 
       return (
         <div className={inspectorTextStyles.root}>
           <span className={shinyTextStyles.shinyText}>
-            {t('builtins.lobe-task.apiName.createTask')}
+            {t('builtins.northcx-task.apiName.createTask')}
           </span>
         </div>
       );
@@ -82,7 +82,7 @@ export const CreateTaskInspector = memo<BuiltinInspectorProps<CreateTaskParams, 
     return (
       <div className={inspectorTextStyles.root} style={{ flexWrap: 'wrap', gap: 4 }}>
         <span className={cx((isArgumentsStreaming || isLoading) && shinyTextStyles.shinyText)}>
-          {t('builtins.lobe-task.apiName.createTask')}
+          {t('builtins.northcx-task.apiName.createTask')}
         </span>
         {identifier && (
           <span
@@ -98,7 +98,9 @@ export const CreateTaskInspector = memo<BuiltinInspectorProps<CreateTaskParams, 
           </span>
         )}
         {parentIdentifier && (
-          <Tooltip title={t('builtins.lobe-task.create.subtaskOf', { parent: parentIdentifier })}>
+          <Tooltip
+            title={t('builtins.northcx-task.create.subtaskOf', { parent: parentIdentifier })}
+          >
             <span {...stylex.props(styles.subtaskTag)}>
               <Icon icon={CornerDownRight} />
               {parentIdentifier}

@@ -311,7 +311,7 @@ describe('skillsRuntime prompt/runtime consistency', () => {
       expect((await runtime.activateSkill({ name: 'guide' })).success).toBe(false);
     }, 20_000);
 
-    it('activates through lobe-activator without opt-in', async () => {
+    it('activates through northcx-activator without opt-in', async () => {
       const { createSkillActivationRuntime } = await import('../skillActivation');
       const runtime = await createSkillActivationRuntime(context);
 

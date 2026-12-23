@@ -722,14 +722,14 @@ describe('drive usage', () => {
 describe('downloading from the drive', () => {
   const answer = (result: object) =>
     downloads.callTool.mockResolvedValue({
-      result: { exitCode: 0, stdout: `LOBE_DRIVE_DOWNLOAD_RESULT ${JSON.stringify(result)}\n` },
+      result: { exitCode: 0, stdout: `NORTHCX_DRIVE_DOWNLOAD_RESULT ${JSON.stringify(result)}\n` },
       success: true,
     });
 
   /** What the packing command was told to read, decoded from the command. */
   const packed = () => {
     const [, params] = downloads.callTool.mock.calls[0] as [string, { command: string }];
-    const payload = /LOBE_DRIVE_DOWNLOAD='([^']+)'/.exec(params.command)![1];
+    const payload = /NORTHCX_DRIVE_DOWNLOAD='([^']+)'/.exec(params.command)![1];
     return JSON.parse(Buffer.from(payload, 'base64').toString('utf8'));
   };
 

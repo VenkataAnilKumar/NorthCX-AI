@@ -66,7 +66,7 @@ const styles = stylex.create({
     paddingInline: '0',
     borderStyle: 'none',
     // Follow the interface density like the neighbouring step rows (13px in compact).
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     color: { 'default': cssVar.colorTextDescription, ':hover': cssVar.colorTextSecondary },
     backgroundColor: 'transparent',
     backgroundImage: 'none',

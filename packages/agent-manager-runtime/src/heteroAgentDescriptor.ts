@@ -1,7 +1,7 @@
 /**
  * Heterogeneous-agent descriptor.
  *
- * `getAgentDetail` is called by an orchestrator agent (e.g. LobeAI) to decide
+ * `getAgentDetail` is called by an orchestrator agent (e.g. NorthCXAI) to decide
  * whether a target agent is fit for a job — typically "can this agent fix a bug
  * in a real codebase?". For a normal model-backed agent the answer lives in
  * `model` / `provider` / `plugins`. For a **heterogeneous** agent (an external
@@ -10,13 +10,13 @@
  * the plugin list, so we must instead
  * describe what the external runtime is and what it can do.
  *
- * This module maps a `LobeAgentAgencyConfig` into a compact, LLM-facing runtime
+ * This module maps a `NorthCXAgentAgencyConfig` into a compact, LLM-facing runtime
  * descriptor plus a few human-readable lines for the tool `content`.
  */
 import type {
   DeviceExecutionTarget,
   HeterogeneousProviderConfig,
-  LobeAgentAgencyConfig,
+  NorthCXAgentAgencyConfig,
 } from '@northcx/types';
 
 type HeteroType = HeterogeneousProviderConfig['type'];
@@ -210,7 +210,7 @@ export interface HeteroAgentRuntimeDescriptor {
  * agent is a normal model-backed chat agent (no `heterogeneousProvider`).
  */
 export const describeHeterogeneousAgent = (
-  agencyConfig: LobeAgentAgencyConfig | undefined,
+  agencyConfig: NorthCXAgentAgencyConfig | undefined,
 ): HeteroAgentRuntimeDescriptor | undefined => {
   const provider = agencyConfig?.heterogeneousProvider;
   if (!provider?.type) return undefined;

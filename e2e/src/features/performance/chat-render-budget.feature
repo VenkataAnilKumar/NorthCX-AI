@@ -2,7 +2,7 @@
 Feature: 打开与切换 chat 的渲染预算
   作为用户，我希望打开 chat 页面和在话题之间切换时界面不卡顿：
   侧栏、会话区、消息区各自的渲染次数和渲染耗时，以及最长帧间隔都不超过预算。
-  只在 LOBE_REACT_PROFILING=1 构建上运行（E2E_PERF=1），预算在 e2e/src/performance/chatRenderBudgets.ts。
+  只在 NORTHCX_REACT_PROFILING=1 构建上运行（E2E_PERF=1），预算在 e2e/src/performance/chatRenderBudgets.ts。
 
   Background:
     Given 用户已登录系统

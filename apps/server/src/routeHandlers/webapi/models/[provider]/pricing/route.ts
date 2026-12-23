@@ -8,7 +8,7 @@ import { checkAuth } from '@/server/routeHandlers/middleware/auth';
 import { withNoStore } from '@/server/routeHandlers/middleware/cacheControl';
 import { createErrorResponse } from '@/utils/errorResponse';
 
-const log = debug('lobe-server:models:pricing');
+const log = debug('northcx-server:models:pricing');
 
 interface NewApiPricingKeyVaults {
   apiKey?: string;

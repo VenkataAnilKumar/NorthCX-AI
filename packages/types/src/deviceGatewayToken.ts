@@ -1,6 +1,6 @@
 /**
  * `purpose` claims of tokens that only the device gateway accepts. They are
- * signed with the same key as access tokens, so every LobeHub server login
+ * signed with the same key as access tokens, so every NorthCX server login
  * verifier must reject them.
  */
 

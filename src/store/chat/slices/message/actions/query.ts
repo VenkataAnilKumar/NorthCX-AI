@@ -27,7 +27,7 @@ import { reconcileAssistantToolLinks } from '../utils/reconcileTools';
  * Handles fetching, refreshing, and replacing message data
  */
 
-const log = debug('lobe-client:message-query');
+const log = debug('northcx-client:message-query');
 
 type Setter = StoreSetter<ChatStore>;
 export const messageQuery = (set: Setter, get: () => ChatStore, _api?: unknown) =>

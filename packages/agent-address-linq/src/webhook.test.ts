@@ -15,7 +15,7 @@ import {
  */
 const encodeSecret = (raw: string) => `whsec_${Buffer.from(raw).toString('base64')}`;
 
-const SECRET = encodeSecret('lobe-linq-webhook-test-secret');
+const SECRET = encodeSecret('northcx-linq-webhook-test-secret');
 
 const BODY = JSON.stringify({
   data: {
@@ -38,7 +38,7 @@ const buildRequest = (params: {
   headers?: Record<string, string>;
   method?: string;
 }): Request =>
-  new Request('https://app.lobehub.com/api/webhooks/messenger/linq', {
+  new Request('https://app.example.com/api/webhooks/messenger/linq', {
     body: params.method === 'GET' ? undefined : params.body,
     headers: params.headers,
     method: params.method ?? 'POST',
@@ -163,7 +163,7 @@ describe('verifyLinqWebhookSignature', () => {
   it('accepts a bare base64 secret without the whsec_ prefix', () => {
     const id = 'wh_bare';
     const timestamp = nowSeconds();
-    const bare = Buffer.from('lobe-linq-webhook-test-secret').toString('base64');
+    const bare = Buffer.from('northcx-linq-webhook-test-secret').toString('base64');
     const signature = signLinqWebhookPayload({ body: BODY, id, secret: bare, timestamp });
 
     expect(

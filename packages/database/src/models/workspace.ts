@@ -9,13 +9,13 @@ import {
   workspaceTeamMembers,
   workspaceTeams,
 } from '../schemas/workspace';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { AGENT_TRANSFER_PENDING_OWNER_DELETE, AgentTransferJobModel } from './agentTransferJob';
 import { countOf } from './utils/rows';
 import { DEFAULT_TEAM_IDENTIFIER, deriveTeamIdentifier } from './workspaceTeam';
 
 export const getActiveWorkspaceMembershipRole = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   params: { userId: string; workspaceId: string },
 ): Promise<string | null> => {
   const [row] = await db
@@ -44,7 +44,7 @@ export const getActiveWorkspaceMembershipRole = async (
  * and lambda TRPC surfaces.
  */
 export const hasWorkspaceOwnerAccess = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   params: { userId: string; workspaceId: string },
 ): Promise<boolean> => {
   return (await getActiveWorkspaceMembershipRole(db, params)) === 'owner';
@@ -55,7 +55,7 @@ export const hasWorkspaceOwnerAccess = async (
  * and Admin pass; Member and Viewer do not.
  */
 export const hasWorkspaceAdminAccess = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   params: { userId: string; workspaceId: string },
 ): Promise<boolean> => {
   const role = await getActiveWorkspaceMembershipRole(db, params);
@@ -63,7 +63,7 @@ export const hasWorkspaceAdminAccess = async (
 };
 
 export const hasActiveWorkspaceMembership = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   params: { userId: string; workspaceId: string },
 ): Promise<boolean> => {
   return (await getActiveWorkspaceMembershipRole(db, params)) !== null;
@@ -96,10 +96,10 @@ export const getWorkspaceConnectorMemberManage = (
 };
 
 export class WorkspaceModel {
-  protected readonly db: LobeChatDatabase;
+  protected readonly db: NorthCXDatabase;
   protected readonly userId: string;
 
-  constructor(db: LobeChatDatabase, userId: string) {
+  constructor(db: NorthCXDatabase, userId: string) {
     this.db = db;
     this.userId = userId;
   }

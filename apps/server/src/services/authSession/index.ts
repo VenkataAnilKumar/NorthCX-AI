@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { session as authSessions, users } from '@northcx/database/schemas';
 import { and, desc, eq, gt } from 'drizzle-orm';
 import { UAParser } from 'ua-parser-js';
@@ -61,7 +61,7 @@ const getBetterAuthSessionStore = async (): Promise<SessionStore> =>
  *      signed `session_data` cookie cache can still pass for at most its `maxAge` (2 minutes)
  */
 export const signOutAllDevices = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   options: { getSessionStore?: () => Promise<SessionStore>; now?: Date } = {},
 ) => {
@@ -81,7 +81,7 @@ export const signOutAllDevices = async (
  * Tokens never leave the server; a session is addressed by its id.
  */
 export const listUserSessions = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   currentSessionId?: string,
 ): Promise<UserSessionItem[]> => {
@@ -118,7 +118,7 @@ export const listUserSessions = async (
  * - `false` when no such session belongs to the user, so another user's id is never revealed
  */
 export const revokeUserSession = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   sessionId: string,
   options: { getSessionStore?: () => Promise<SessionStore> } = {},

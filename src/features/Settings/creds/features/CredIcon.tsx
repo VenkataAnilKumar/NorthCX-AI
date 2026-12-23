@@ -3,7 +3,7 @@
 import { type IconType } from '@icons-pack/react-simple-icons';
 import { Avatar, Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
-import { COMPOSIO_APP_TYPES, LOBEHUB_SKILL_PROVIDERS } from '@northcx/const';
+import { COMPOSIO_APP_TYPES, NORTHCX_SKILL_PROVIDERS } from '@northcx/const';
 import { type UserCredSummary } from '@northcx/types';
 import { memo } from 'react';
 
@@ -14,11 +14,11 @@ import { CRED_TYPE_ICONS } from './credTypes';
 /** Lowercase letters and digits only, so `GitHub`, `GITHUB` and `google-calendar` meet. */
 const slug = (value?: string) => value?.toLowerCase().replaceAll(/[^\da-z]/g, '') ?? '';
 
-/** Every site with a known logo, by slug; a LobeHub connector wins over a Composio app. */
+/** Every site with a known logo, by slug; a NorthCX connector wins over a Composio app. */
 const SITE_ICONS = new Map<string, string | IconType>([
   ...COMPOSIO_APP_TYPES.map((app) => [slug(app.identifier), app.icon] as const),
-  ...LOBEHUB_SKILL_PROVIDERS.map((provider) => [slug(provider.id), provider.icon] as const),
-  ['x', LOBEHUB_SKILL_PROVIDERS.find((provider) => provider.id === 'twitter')!.icon],
+  ...NORTHCX_SKILL_PROVIDERS.map((provider) => [slug(provider.id), provider.icon] as const),
+  ['x', NORTHCX_SKILL_PROVIDERS.find((provider) => provider.id === 'twitter')!.icon],
 ]);
 
 const findSite = (value?: string) => SITE_ICONS.get(slug(value));

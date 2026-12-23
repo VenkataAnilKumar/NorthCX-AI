@@ -15,7 +15,7 @@ import {
 } from '../detail/optimisticActivity';
 import { taskGroupKeyByStatus } from '../list/projection';
 
-const log = debug('lobe-store:task-lifecycle');
+const log = debug('northcx-store:task-lifecycle');
 
 type Setter = StoreSetter<TaskStore>;
 

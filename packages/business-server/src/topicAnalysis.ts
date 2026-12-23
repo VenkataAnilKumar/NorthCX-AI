@@ -1,8 +1,8 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { TopicAnalysisResult } from '@northcx/types';
 
 export interface AnalyzeTopicParams {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /** Model and provider the user assigned to the topic auto summary. */
   model: string;
   provider: string;

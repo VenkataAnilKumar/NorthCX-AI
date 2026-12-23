@@ -4,11 +4,11 @@ import { z } from 'zod';
 import type { FileItem } from '../files';
 import type { KnowledgeBaseItem } from '../knowledgeBase';
 import type { FewShots } from '../llm';
-import type { LobeAgentAgencyConfig } from './agencyConfig';
-import { AgentChatConfigSchema, type LobeAgentChatConfig } from './chatConfig';
+import type { NorthCXAgentAgencyConfig } from './agencyConfig';
+import { AgentChatConfigSchema, type NorthCXAgentChatConfig } from './chatConfig';
 import { type AgentPluginEntry, AgentPluginEntrySchema } from './pluginConfig';
 import type { AgentProfile } from './profile';
-import type { LobeAgentTTSConfig } from './tts';
+import type { NorthCXAgentTTSConfig } from './tts';
 
 /**
  * A single entry in the agent usage ranking (by topic count). `id` is the
@@ -58,16 +58,16 @@ export interface DeviceFixedAgentBindingItem extends DeviceBoundAgentItem {
   creator: AgentCreatorInfo;
 }
 
-export interface LobeAgentConfig {
+export interface NorthCXAgentConfig {
   /**
    * Agency configuration: device binding, heterogeneous agent provider, etc.
    */
-  agencyConfig?: LobeAgentAgencyConfig;
+  agencyConfig?: NorthCXAgentAgencyConfig;
 
   avatar?: string;
   backgroundColor?: string;
 
-  chatConfig: LobeAgentChatConfig;
+  chatConfig: NorthCXAgentChatConfig;
 
   /**
    * Editor content (JSON format)
@@ -90,7 +90,7 @@ export interface LobeAgentConfig {
   model: string;
   /**
    * The agent's personal name (e.g. "Alice", "小艾") — the identity it is
-   * addressed by. Distinct from {@link LobeAgentConfig.title}, which describes
+   * addressed by. Distinct from {@link NorthCXAgentConfig.title}, which describes
    * the role it plays ("Health Assistant" / "健康助手"). Optional: agents
    * created before this field existed have no name.
    */
@@ -133,14 +133,14 @@ export interface LobeAgentConfig {
 
   /**
    * The role the agent plays, shown as its display label across the app
-   * (see {@link LobeAgentConfig.name} for the personal name).
+   * (see {@link NorthCXAgentConfig.name} for the personal name).
    */
   title?: string;
 
   /**
    * Text-to-speech service
    */
-  tts: LobeAgentTTSConfig;
+  tts: NorthCXAgentTTSConfig;
 
   /**
    * Flag for assistants generated automatically (e.g., from templates)
@@ -148,15 +148,15 @@ export interface LobeAgentConfig {
   virtual?: boolean;
 }
 
-export type LobeAgentConfigKeys =
-  keyof LobeAgentConfig | ['params', keyof LobeAgentConfig['params']];
+export type NorthCXAgentConfigKeys =
+  keyof NorthCXAgentConfig | ['params', keyof NorthCXAgentConfig['params']];
 
 /**
  * Zod schema for creating a new agent.
  * Covers all user-configurable fields; system fields (id, userId, timestamps) are excluded.
  */
 export const CreateAgentSchema = z.object({
-  agencyConfig: z.custom<LobeAgentAgencyConfig>().optional(),
+  agencyConfig: z.custom<NorthCXAgentAgencyConfig>().optional(),
   avatar: z.string().nullish(),
   backgroundColor: z.string().nullish(),
   chatConfig: AgentChatConfigSchema.optional(),
@@ -176,7 +176,7 @@ export const CreateAgentSchema = z.object({
   systemRole: z.string().nullish(),
   tags: z.array(z.string()).optional(),
   title: z.string().nullish(),
-  tts: z.custom<LobeAgentTTSConfig>().optional(),
+  tts: z.custom<NorthCXAgentTTSConfig>().optional(),
   virtual: z.boolean().nullish(),
   /**
    * `private` keeps the agent visible only to its creator within the workspace;
@@ -190,10 +190,10 @@ export type CreateAgentConfig = z.infer<typeof CreateAgentSchema>;
 
 // Agent database item type (independent from schema)
 export interface AgentItem {
-  agencyConfig?: LobeAgentAgencyConfig | null;
+  agencyConfig?: NorthCXAgentAgencyConfig | null;
   avatar?: string | null;
   backgroundColor?: string | null;
-  chatConfig?: LobeAgentChatConfig | null;
+  chatConfig?: NorthCXAgentChatConfig | null;
   clientId?: string | null;
   createdAt: Date;
   description?: string | null;
@@ -205,7 +205,7 @@ export interface AgentItem {
   /** Default extension bag for values with no column and no home in `profile`. */
   metadata?: Record<string, unknown> | null;
   model?: string | null;
-  /** Personal name of the agent — see {@link LobeAgentConfig.name}. */
+  /** Personal name of the agent — see {@link NorthCXAgentConfig.name}. */
   name?: string | null;
   openingMessage?: string | null;
   openingQuestions?: string[];
@@ -226,7 +226,7 @@ export interface AgentItem {
   systemRole?: string | null;
   tags?: string[];
   title?: string | null;
-  tts?: LobeAgentTTSConfig | null;
+  tts?: NorthCXAgentTTSConfig | null;
   updatedAt: Date;
   userId: string;
   virtual?: boolean | null;

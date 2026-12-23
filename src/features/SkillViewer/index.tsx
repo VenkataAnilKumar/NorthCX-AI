@@ -60,7 +60,7 @@ const styles = stylex.create({
     paddingInlineStart: 8,
   },
   index: {
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
 });
 

@@ -81,9 +81,9 @@ export const RedisKeyNamespace = {
    */
   INTEGRATIONS: 'integrations',
   /**
-   * Core LOBEHUB application keys (sessions, cache, etc.)
+   * Core NORTHCX application keys (sessions, cache, etc.)
    */
-  LOBEHUB: 'lobechat',
+  NORTHCX: 'northcx',
   /**
    * Public REST API (`packages/openapi`): per-API-key rate-limit windows and
    * the first response stored for each `Idempotency-Key`.
@@ -306,7 +306,7 @@ export const RedisKeys = {
     followUps: (userId: string, topicId: string, threadId?: string | null): string =>
       `follow_ups:v1:${userId}:${topicId}:${threadId || 'main'}`,
     /**
-     * Set when a Channel Thread watch (`lobe-channel.watchThreads`) is stopped, so its next
+     * Set when a Channel Thread watch (`northcx-channel.watchThreads`) is stopped, so its next
      * scheduled report is dropped. Full key: agentSteer:channel_watch_stopped:v1:{watchId}
      */
     channelWatchStopped: (watchId: string): string => `channel_watch_stopped:v1:${watchId}`,
@@ -411,40 +411,40 @@ export const RedisKeys = {
     tweet: (tweetId: string): string => `tweet:v1:${tweetId}`,
   },
   /**
-   * Lobechat core scope - for application-level caching
+   * NorthCX core scope - for application-level caching
    */
-  lobechat: {
+  northcx: {
     /**
      * The agent-document index snapshot one conversation renders from, and its change notes.
-     * Full key: lobechat:agent_document_index:v1:{topicId}:{threadId|main}:{agentId}
+     * Full key: northcx:agent_document_index:v1:{topicId}:{threadId|main}:{agentId}
      */
     agentDocumentIndex: (topicId: string, threadId: string | undefined, agentId: string): string =>
       `agent_document_index:v1:${topicId}:${threadId ?? 'main'}:${agentId}`,
     /**
      * The skill-index snapshot one conversation renders `<available_skills>` from, and its change notes.
-     * Full key: lobechat:skill_index:v1:{topicId}:{threadId|main}:{agentId}
+     * Full key: northcx:skill_index:v1:{topicId}:{threadId|main}:{agentId}
      */
     skillIndex: (topicId: string, threadId: string | undefined, agentId: string): string =>
       `skill_index:v1:${topicId}:${threadId ?? 'main'}:${agentId}`,
     /**
      * The cloud-sandbox facts (placement, uploaded files) one conversation's system prompt renders from, and their change notes.
-     * Full key: lobechat:sandbox_context:v1:{topicId}:{threadId|main}:{agentId}
+     * Full key: northcx:sandbox_context:v1:{topicId}:{threadId|main}:{agentId}
      */
     sandboxContext: (topicId: string, threadId: string | undefined, agentId: string): string =>
       `sandbox_context:v1:${topicId}:${threadId ?? 'main'}:${agentId}`,
     /**
      * Digest of the body the last projection of a page's collaboration room wrote.
-     * Full key: lobechat:page_projection:v1:{documentId}
+     * Full key: northcx:page_projection:v1:{documentId}
      */
     pageProjection: (documentId: string): string => `page_projection:v1:${documentId}`,
     /**
      * Yjs state vector of the room state a page's stored body was last written from.
-     * Full key: lobechat:page_room_state:v1:{documentId}
+     * Full key: northcx:page_room_state:v1:{documentId}
      */
     pageRoomState: (documentId: string): string => `page_room_state:v1:${documentId}`,
     /**
      * When one conversation's temporary cloud sandbox was last used, seen alive, and found recycled.
-     * Full key: lobechat:ephemeral_sandbox:v1:{userId}:{topicId}
+     * Full key: northcx:ephemeral_sandbox:v1:{userId}:{topicId}
      */
     ephemeralSandbox: (userId: string, topicId: string): string =>
       `ephemeral_sandbox:v1:${userId}:${topicId}`,
@@ -478,11 +478,11 @@ export const RedisKeys = {
     mcpRelayTarget: (userId: string, pool: string, connectorId: string, deviceId: string): string =>
       `mcp_relay_target:v1:${userId}:${pool}:${connectorId}:${deviceId}`,
     /**
-     * One connected LobeHub skill's live tool list, per connection identity.
-     * Full key: sendPathCache:lobehub_skill_tools:v1:{userId}:{providerId}:{identity}
+     * One connected NorthCX skill's live tool list, per connection identity.
+     * Full key: sendPathCache:northcx_skill_tools:v1:{userId}:{providerId}:{identity}
      */
-    lobehubSkillTools: (userId: string, providerId: string, identity: string): string =>
-      `lobehub_skill_tools:v1:${userId}:${providerId}:${identity}`,
+    northcxSkillTools: (userId: string, providerId: string, identity: string): string =>
+      `northcx_skill_tools:v1:${userId}:${providerId}:${identity}`,
     /**
      * Claim held by the one background rescan of a bound directory.
      * Full key: sendPathCache:workspace_rescan_claim:v1:{userId}:{pool}:{deviceId}:{cwd}
@@ -545,7 +545,7 @@ export const RedisKeyScopeNamespace = {
   botReply: RedisKeyNamespace.BOT_REPLY,
   botWake: RedisKeyNamespace.BOT_WAKE,
   integrations: RedisKeyNamespace.INTEGRATIONS,
-  lobechat: RedisKeyNamespace.LOBEHUB,
+  northcx: RedisKeyNamespace.NORTHCX,
   openapi: RedisKeyNamespace.OPENAPI,
   qqPassive: RedisKeyNamespace.QQ_PASSIVE,
   sendPathCache: RedisKeyNamespace.SEND_PATH_CACHE,

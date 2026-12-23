@@ -86,7 +86,7 @@ describe('linearInstall', () => {
     expect(res.status).toBe(302);
     expect(res.headers.get('location')).toBe('https://linear.app/oauth/authorize?state=state-1');
     expect(mocks.issueOAuthState).toHaveBeenCalledWith({
-      lobeUserId: userId,
+      northcxUserId: userId,
       returnTo: '/settings/integrations/linear',
       workspaceId: null,
     });
@@ -128,7 +128,7 @@ describe('linearInstall', () => {
 describe('linearCallback', () => {
   it('stores the connection for the user named by the state and returns to settings', async () => {
     mocks.consumeOAuthState.mockResolvedValue({
-      lobeUserId: userId,
+      northcxUserId: userId,
       returnTo: '/settings/integrations/linear',
       ts: Date.now(),
     });
@@ -160,7 +160,7 @@ describe('linearCallback', () => {
   });
 
   it('reports a declined consent and a failed exchange', async () => {
-    mocks.consumeOAuthState.mockResolvedValue({ lobeUserId: userId, ts: Date.now() });
+    mocks.consumeOAuthState.mockResolvedValue({ northcxUserId: userId, ts: Date.now() });
     const declined = await request('/callback', { error: 'access_denied', state: 's' });
     expect(location(declined).searchParams.get('error')).toBe('access_denied');
 
@@ -171,7 +171,7 @@ describe('linearCallback', () => {
   });
 
   it('refuses a state finished by a different signed-in user', async () => {
-    mocks.consumeOAuthState.mockResolvedValue({ lobeUserId: userId, ts: Date.now() });
+    mocks.consumeOAuthState.mockResolvedValue({ northcxUserId: userId, ts: Date.now() });
     mocks.getSession.mockResolvedValue({ user: { id: 'someone-else' } });
 
     const res = await request('/callback', { code: 'victim-code', state: 'forwarded' });
@@ -182,7 +182,7 @@ describe('linearCallback', () => {
   });
 
   it('refuses a state finished without a session', async () => {
-    mocks.consumeOAuthState.mockResolvedValue({ lobeUserId: userId, ts: Date.now() });
+    mocks.consumeOAuthState.mockResolvedValue({ northcxUserId: userId, ts: Date.now() });
     mocks.getSession.mockResolvedValue(null);
 
     const res = await request('/callback', { code: 'code', state: 'state' });
@@ -192,7 +192,7 @@ describe('linearCallback', () => {
   });
 
   it('hands the token back when the viewer cannot be read', async () => {
-    mocks.consumeOAuthState.mockResolvedValue({ lobeUserId: userId, ts: Date.now() });
+    mocks.consumeOAuthState.mockResolvedValue({ northcxUserId: userId, ts: Date.now() });
     mocks.fetchLinearViewer.mockRejectedValue(new Error('graphql down'));
 
     const res = await request('/callback', { code: 'code', state: 'state' });
@@ -206,7 +206,7 @@ describe('linearCallback', () => {
 
   it('returns to settings and hands the token back when the connection cannot be saved', async () => {
     mocks.consumeOAuthState.mockResolvedValue({
-      lobeUserId: userId,
+      northcxUserId: userId,
       returnTo: '/settings/integrations/linear',
       ts: Date.now(),
     });

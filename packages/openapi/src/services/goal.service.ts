@@ -1,5 +1,5 @@
 import { GoalModel } from '@/database/models/goal';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { CreateGoalGraphInput } from '@/server/services/goal';
 import { GoalService } from '@/server/services/goal';
 import { advanceGoal } from '@/server/services/goal/advanceGoal';
@@ -33,7 +33,7 @@ export class GoalRestService extends BaseService {
   protected readonly goalModel: GoalModel;
   protected readonly goalService: GoalService;
 
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
     this.goalModel = new GoalModel(db, userId ?? '', workspaceId);
     this.goalService = new GoalService(db, userId ?? '', workspaceId);

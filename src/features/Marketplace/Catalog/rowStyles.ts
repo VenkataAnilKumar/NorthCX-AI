@@ -15,7 +15,7 @@ export const catalogRowStyles = stylex.create({
     alignItems: 'center',
     gap: 12,
     minWidth: 0,
-    paddingBlock: densityTokens['--lobe-density-space-sm'],
+    paddingBlock: densityTokens['--northcx-density-space-sm'],
     paddingInline: 8,
     borderRadius: cssVar.borderRadiusLG,
     cursor: 'pointer',

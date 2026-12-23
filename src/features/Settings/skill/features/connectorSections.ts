@@ -1,14 +1,14 @@
-import type { ComposioAppType, LobehubSkillProviderType } from '@northcx/const';
+import type { ComposioAppType, NorthCXSkillProviderType } from '@northcx/const';
 import {
   getConnectorCatalog,
-  getLobehubSkillProviderById,
+  getNorthCXSkillProviderById,
   RECOMMENDED_SKILLS,
   RecommendedSkillType,
 } from '@northcx/const';
 import type { TFunction } from 'i18next';
 
 export type IntegrationItem =
-  | { provider: LobehubSkillProviderType; type: 'lobehub' }
+  | { provider: NorthCXSkillProviderType; type: 'northcx' }
   | { serverType: ComposioAppType; type: 'composio' };
 
 export const countConnectorTabItems = (items: {
@@ -22,11 +22,11 @@ export const countConnectorTabItems = (items: {
 export const SECTION_PREVIEW_LIMIT = 6;
 
 export interface BuildIntegrationItemsParams {
-  connectorAvailability: { composio: boolean; lobehub: boolean };
+  connectorAvailability: { composio: boolean; northcx: boolean };
   isComposioActive: (identifier: string) => boolean;
-  isLobehubConnected: (providerId: string) => boolean;
+  isNorthCXConnected: (providerId: string) => boolean;
   /**
-   * Providers listed even where LobeHub connectors are off, because their page
+   * Providers listed even where NorthCX connectors are off, because their page
    * also manages an integration the deployment may have configured on its own.
    */
   pageOnlyProviderIds?: readonly string[];
@@ -36,11 +36,11 @@ export interface BuildIntegrationItemsParams {
 
 export const isIntegrationConnected = (
   item: IntegrationItem,
-  params: Pick<BuildIntegrationItemsParams, 'isComposioActive' | 'isLobehubConnected'>,
+  params: Pick<BuildIntegrationItemsParams, 'isComposioActive' | 'isNorthCXConnected'>,
 ): boolean => {
   switch (item.type) {
-    case 'lobehub': {
-      return params.isLobehubConnected(item.provider.id);
+    case 'northcx': {
+      return params.isNorthCXConnected(item.provider.id);
     }
     case 'composio': {
       return params.isComposioActive(item.serverType.identifier);
@@ -60,15 +60,15 @@ export const buildIntegrationItems = (params: BuildIntegrationItemsParams): Inte
     .filter((s) => s.type !== RecommendedSkillType.Builtin)
     .map((s) => s.id);
   const rank = (item: IntegrationItem) => {
-    const id = item.type === 'lobehub' ? item.provider.id : item.serverType.identifier;
+    const id = item.type === 'northcx' ? item.provider.id : item.serverType.identifier;
     const index = recommended.indexOf(id);
     return index < 0 ? recommended.length : index;
   };
-  const pageOnlyItems: IntegrationItem[] = connectorAvailability.lobehub
+  const pageOnlyItems: IntegrationItem[] = connectorAvailability.northcx
     ? []
     : pageOnlyProviderIds.flatMap((id) => {
-        const provider = getLobehubSkillProviderById(id);
-        return provider ? [{ provider, type: 'lobehub' as const }] : [];
+        const provider = getNorthCXSkillProviderById(id);
+        return provider ? [{ provider, type: 'northcx' as const }] : [];
       });
   return [...getConnectorCatalog(connectorAvailability), ...pageOnlyItems]
     .filter(
@@ -100,12 +100,12 @@ export const matchesIntegrationKeyword = (
   t: TFunction<'setting'>,
 ): boolean => {
   switch (item.type) {
-    case 'lobehub': {
+    case 'northcx': {
       return matchesConnectorKeyword(keyword, [
         item.provider.label,
         item.provider.id,
         item.provider.description,
-        t(`tools.lobehubSkill.providers.${item.provider.id}.description`, {
+        t(`tools.northcxSkill.providers.${item.provider.id}.description`, {
           defaultValue: item.provider.description,
         }),
       ]);

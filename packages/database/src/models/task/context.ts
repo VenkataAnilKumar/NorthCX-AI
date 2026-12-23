@@ -9,7 +9,7 @@ import {
   tasks,
   taskTopics,
 } from '../../schemas/task';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 
 /**
@@ -18,7 +18,7 @@ import { buildWorkspaceWhere } from '../../utils/workspace';
  * modules never import the `TaskModel` class.
  */
 export interface TaskModelContext {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   userId: string;
   workspaceId?: string;
 }

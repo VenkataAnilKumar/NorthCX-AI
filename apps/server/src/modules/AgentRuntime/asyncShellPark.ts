@@ -10,7 +10,7 @@ import {
 
 import type { RuntimeExecutorContext } from './context';
 
-const log = debug('lobe-server:agent-runtime:async-shell');
+const log = debug('northcx-server:agent-runtime:async-shell');
 
 /**
  * A device shell command may outlive the tool call that started it. Rather
@@ -58,7 +58,7 @@ const runningShellId = (state: unknown): string | undefined => {
  * arrives with no step context, so the park records it for the completion.
  */
 export interface AsyncShellResultLimit {
-  /** Whether the run can page an archived result (`lobe-agent-documents`). */
+  /** Whether the run can page an archived result (`northcx-agent-documents`). */
   canReadArchive: boolean;
   /** The run's `toolResultMaxLength`; unset → the default limit. */
   maxLength?: number;

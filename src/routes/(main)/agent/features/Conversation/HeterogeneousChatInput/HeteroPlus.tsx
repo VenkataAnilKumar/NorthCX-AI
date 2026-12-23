@@ -110,7 +110,7 @@ const HeteroPlus = memo<HeteroPlusProps>(({ providerType }) => {
           onClick: () => armSchedule(hours),
         })),
         // Trailing chevron (replaces base-ui's default triangle submenu arrow,
-        // which ActionDropdown hides via the .lobe-submenu-chevron rule).
+        // which ActionDropdown hides via the .northcx-submenu-chevron rule).
         extra: <SubmenuChevron />,
         icon: CalendarClockIcon,
         key: 'scheduleSend',

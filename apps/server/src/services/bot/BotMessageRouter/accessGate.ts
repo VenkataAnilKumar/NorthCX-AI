@@ -29,7 +29,7 @@ import {
 } from '../replyTemplate';
 import type { BotAccessGate } from './types';
 
-const log = debug('lobe-server:bot:message-router');
+const log = debug('northcx-server:bot:message-router');
 const WECHAT_PRO_FEATURE_NOTICE =
   '提示：由于 WeChat 渠道通信成本过高，NorthCX 微信渠道能力将于近期调整为付费功能。预告期内已有连接可继续使用，但新建或重新连接微信渠道需要升级到个人付费 Plan。';
 const WECHAT_PRO_FEATURE_NOTICE_WORKSPACE =

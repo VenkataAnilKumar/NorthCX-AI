@@ -70,28 +70,28 @@ const advanceOnOrigin = async (branch: string) => {
 describe('isInvalidBranchRef', () => {
   it('rejects reflog / upstream syntax', () => {
     expect(isInvalidBranchRef('main@{upstream}')).toBe(true);
-    expect(isInvalidBranchRef('lobehub/quiet-hill')).toBe(false);
+    expect(isInvalidBranchRef('northcx/quiet-hill')).toBe(false);
   });
 });
 
 describe('checkoutGitBranch with a start point', () => {
   it('cuts the new branch from the start point, not HEAD, and echoes it', async () => {
     const result = await checkoutGitBranch({
-      branch: 'lobehub/x',
+      branch: 'northcx/x',
       create: true,
       path: repo,
       startPoint: 'feature',
     });
 
     expect(result).toEqual({ startPoint: 'feature', success: true });
-    expect(await getGitBranch(repo)).toMatchObject({ branch: 'lobehub/x' });
+    expect(await getGitBranch(repo)).toMatchObject({ branch: 'northcx/x' });
     expect(git(repo, 'rev-parse', 'HEAD')).toBe(git(repo, 'rev-parse', 'feature'));
   });
 
   it('carries uncommitted changes across, like a plain git checkout', async () => {
     await writeFile(path.join(repo, 'a.txt'), 'dirty\n');
     const result = await checkoutGitBranch({
-      branch: 'lobehub/y',
+      branch: 'northcx/y',
       create: true,
       path: repo,
       startPoint: 'feature',
@@ -127,7 +127,7 @@ describe('a start point sharing its name with a tag', () => {
     git(repo, 'checkout', 'main');
     const worktreePath = path.join(await tempDir('lfs-wt-'), 'tagged');
     const result = await addGitWorktree({
-      branch: 'lobehub/tagged',
+      branch: 'northcx/tagged',
       path: repo,
       startPoint: 'feature',
       worktreePath,
@@ -150,7 +150,7 @@ describe('addGitWorktree with a start point', () => {
   it('forks the worktree branch from the start point and echoes it', async () => {
     const worktreePath = path.join(await tempDir('lfs-wt-'), 'quiet-hill');
     const result = await addGitWorktree({
-      branch: 'lobehub/quiet-hill',
+      branch: 'northcx/quiet-hill',
       path: repo,
       startPoint: 'feature',
       worktreePath,

@@ -31,8 +31,8 @@ export const buildHostContext = (
   platform: 'web',
   theme: isDark ? 'dark' : 'light',
   timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-  ...(link && { 'lobehub/link': link }),
-  ...(topicId && { 'lobehub/conversation': { id: topicId } }),
+  ...(link && { 'northcx/link': link }),
+  ...(topicId && { 'northcx/conversation': { id: topicId } }),
 });
 
 export interface McpAppBridgeHost {
@@ -76,7 +76,7 @@ export interface McpAppBridgeHost {
 }
 
 /**
- * Connect LobeHub to an MCP Apps view living in `target` (the sandboxed
+ * Connect NorthCX to an MCP Apps view living in `target` (the sandboxed
  * iframe's window). `dispose` closes the session at once; `teardown` first
  * lets the view finish, as MCP Apps asks before a view is removed.
  */

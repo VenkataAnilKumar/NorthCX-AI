@@ -50,7 +50,7 @@ describe('buildMoveTargets', () => {
   });
 
   it('prepends the inbox agent to the workspace bucket only when missing', () => {
-    const inbox = agent('inbox', 'LobeAI');
+    const inbox = agent('inbox', 'NorthCXAI');
     expect(
       buildMoveTargets({ ...empty, inbox, ungroupedAgents: [agent('w1')] }).workspaceAgents.map(
         (a) => a.id,

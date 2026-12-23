@@ -13,7 +13,7 @@ import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwar
 
 import { useNav } from '../../../../(main)/community/features/useNav';
 
-const SCROLL_CONTAINER_ID = 'lobe-mobile-scroll-container';
+const SCROLL_CONTAINER_ID = 'northcx-mobile-scroll-container';
 
 const scrollToTop = () => {
   const scrollableElement = document?.querySelector(`#${SCROLL_CONTAINER_ID}`);

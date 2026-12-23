@@ -23,7 +23,7 @@ const readKnowledgeMessage = (fileIds: string[], overrides?: Record<string, unkn
   plugin: {
     apiName: 'readKnowledge',
     arguments: JSON.stringify({ fileIds }),
-    identifier: 'lobe-knowledge-base',
+    identifier: 'northcx-knowledge-base',
   },
   pluginState: { files: fileIds.map((fileId) => ({ fileId, filename: 'rules.md' })) },
   role: 'tool',
@@ -37,7 +37,7 @@ const readDocumentMessage = (id: string) => ({
   plugin: {
     apiName: 'readDocument',
     arguments: JSON.stringify({ id }),
-    identifier: 'lobe-agent-documents',
+    identifier: 'northcx-agent-documents',
   },
   pluginState: { content: RULE, id, title: 'rules.md' },
   role: 'tool',
@@ -96,7 +96,7 @@ describe('RevokedDocumentResultFilter', () => {
       {
         content: RULE,
         id: 'tool-search',
-        plugin: { apiName: 'search', arguments: '{}', identifier: 'lobe-web-browsing' },
+        plugin: { apiName: 'search', arguments: '{}', identifier: 'northcx-web-browsing' },
         role: 'tool',
         tool_call_id: 'call-search',
       },
@@ -120,7 +120,7 @@ describe('RevokedDocumentResultFilter', () => {
     const result = await run(
       [
         readKnowledgeMessage(['docs_deleted'], {
-          plugin: { apiName: 'readKnowledge', identifier: 'lobe-knowledge-base' },
+          plugin: { apiName: 'readKnowledge', identifier: 'northcx-knowledge-base' },
         }),
       ],
       ['docs_deleted'],
@@ -161,7 +161,7 @@ describe('RevokedDocumentResultFilter — group topics', () => {
       content: '',
       id: 'a-call',
       role: 'assistant',
-      tools: [{ apiName: 'readKnowledge', id: 'call-a', identifier: 'lobe-knowledge-base' }],
+      tools: [{ apiName: 'readKnowledge', id: 'call-a', identifier: 'northcx-knowledge-base' }],
     },
     {
       ...readKnowledgeMessage(['docs_rule']),
@@ -176,7 +176,7 @@ describe('RevokedDocumentResultFilter — group topics', () => {
       content: '',
       id: 'c-call',
       role: 'assistant',
-      tools: [{ apiName: 'readKnowledge', id: 'call-c', identifier: 'lobe-knowledge-base' }],
+      tools: [{ apiName: 'readKnowledge', id: 'call-c', identifier: 'northcx-knowledge-base' }],
     },
     { ...readKnowledgeMessage(['docs_rule']), id: 'c-tool', tool_call_id: 'call-c' },
   ];
@@ -214,7 +214,7 @@ describe('collectDocumentReads', () => {
       {
         agentId: 'agt_a',
         role: 'assistant',
-        tools: [{ apiName: 'readKnowledge', id: 'call-a', identifier: 'lobe-knowledge-base' }],
+        tools: [{ apiName: 'readKnowledge', id: 'call-a', identifier: 'northcx-knowledge-base' }],
       },
       { ...readKnowledgeMessage(['docs_a']), tool_call_id: 'call-a' },
       { ...readKnowledgeMessage(['docs_b']), agentId: 'agt_b', tool_call_id: 'call-b' },
@@ -226,7 +226,7 @@ describe('collectDocumentReads', () => {
               {
                 apiName: 'readDocument',
                 arguments: JSON.stringify({ id: 'docs_g' }),
-                identifier: 'lobe-agent-documents',
+                identifier: 'northcx-agent-documents',
               },
             ],
           },
@@ -252,7 +252,7 @@ describe('collectDocumentReads', () => {
       apiName: 'readKnowledge',
       arguments: JSON.stringify({ fileIds: [id] }),
       id: `call-${id}`,
-      identifier: 'lobe-knowledge-base',
+      identifier: 'northcx-knowledge-base',
       result: { content: RULE, id: `res-${id}` },
     });
     const reads = collectDocumentReads([
@@ -287,13 +287,13 @@ describe('collectDocumentReads', () => {
               {
                 apiName: 'readKnowledge',
                 arguments: JSON.stringify({ fileIds: ['docs_c'] }),
-                identifier: 'lobe-knowledge-base',
+                identifier: 'northcx-knowledge-base',
                 result: { state: { files: [{ fileId: 'docs_d' }] } },
               },
               {
                 apiName: 'search',
                 arguments: JSON.stringify({ fileIds: ['docs_ignored'] }),
-                identifier: 'lobe-web-browsing',
+                identifier: 'northcx-web-browsing',
               },
             ],
           },
@@ -305,7 +305,7 @@ describe('collectDocumentReads', () => {
         plugin: {
           apiName: 'readKnowledge',
           arguments: 'not json',
-          identifier: 'lobe-knowledge-base',
+          identifier: 'northcx-knowledge-base',
         },
       }),
     ]);

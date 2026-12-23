@@ -7,8 +7,8 @@ import type {
   ProviderBindingPlan,
 } from '../runtimeTypes';
 
-const HOST_API_KEY_ENV = 'LOBEHUB_TRAE_API_KEY';
-const HOST_PROVIDER_ID = 'lobehub';
+const HOST_API_KEY_ENV = 'NORTHCX_TRAE_API_KEY';
+const HOST_PROVIDER_ID = 'northcx';
 
 const isConflictingConfigOverride = (value: string): boolean => {
   const key = value.split('=', 1)[0]?.trim();
@@ -68,7 +68,7 @@ const buildTraeProviderArgs = (params: { baseURL: string; model: string }): stri
   [
     ['model', tomlString(params.model)],
     ['model_provider', tomlString(HOST_PROVIDER_ID)],
-    [`model_providers.${HOST_PROVIDER_ID}.name`, tomlString('LobeHub Provider')],
+    [`model_providers.${HOST_PROVIDER_ID}.name`, tomlString('NorthCX Provider')],
     [`model_providers.${HOST_PROVIDER_ID}.base_url`, tomlString(params.baseURL)],
     [`model_providers.${HOST_PROVIDER_ID}.env_key`, tomlString(HOST_API_KEY_ENV)],
     [`model_providers.${HOST_PROVIDER_ID}.wire_api`, tomlString('responses')],

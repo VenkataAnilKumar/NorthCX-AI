@@ -4,7 +4,7 @@ import type {
   InboundWebhookError,
 } from '@northcx/types';
 
-export const WebhookIdentifier = 'lobe-webhook';
+export const WebhookIdentifier = 'northcx-webhook';
 
 export const WebhookApiName = {
   createWebhook: 'createWebhook',

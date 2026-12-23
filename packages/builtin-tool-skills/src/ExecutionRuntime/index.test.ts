@@ -310,7 +310,7 @@ describe('SkillsExecutionRuntime', () => {
           encoding: 'utf8',
           fileHash: 'hash-1',
           fileType: 'text/x-python',
-          fullPath: '/Users/test/lobehub/file-storage/skills/extracted/hash-1/bazi.py',
+          fullPath: '/Users/test/northcx/file-storage/skills/extracted/hash-1/bazi.py',
           path: 'bazi.py',
           size: 14,
         }),
@@ -323,7 +323,7 @@ describe('SkillsExecutionRuntime', () => {
       expect(result.state).toEqual({
         encoding: 'utf8',
         fileType: 'text/x-python',
-        fullPath: '/Users/test/lobehub/file-storage/skills/extracted/hash-1/bazi.py',
+        fullPath: '/Users/test/northcx/file-storage/skills/extracted/hash-1/bazi.py',
         path: 'bazi.py',
         size: 14,
       });
@@ -378,8 +378,8 @@ describe('SkillsExecutionRuntime', () => {
           {
             content: 'main',
             description: 'desc',
-            identifier: 'lobe-lobehub',
-            name: 'LobeHub',
+            identifier: 'northcx-northcx',
+            name: 'NorthCX',
             resources: { 'references/kb.md': { content: 'kb body', fileHash: 'h', size: 7 } },
             source: 'builtin',
           },
@@ -388,7 +388,7 @@ describe('SkillsExecutionRuntime', () => {
       });
 
       const result = await runtime.readReference({
-        id: 'lobe-lobehub',
+        id: 'northcx-northcx',
         path: './references/kb.md',
       });
 
@@ -630,7 +630,7 @@ describe('SkillsExecutionRuntime', () => {
           {
             content: 'browser content',
             description: 'browser',
-            identifier: 'lobe-agent-browser',
+            identifier: 'northcx-agent-browser',
             name: 'agent-browser',
             source: 'builtin',
           },
@@ -665,8 +665,8 @@ describe('SkillsExecutionRuntime', () => {
           {
             content: 'main',
             description: '',
-            identifier: 'lobehub',
-            name: 'lobehub',
+            identifier: 'northcx',
+            name: 'northcx',
             resources: { 'references/kb': { content: 'kb body', fileHash: 'h', size: 7 } },
             source: 'builtin',
           },
@@ -674,7 +674,7 @@ describe('SkillsExecutionRuntime', () => {
         service: createMockService(),
       });
 
-      const result = await runtime.readReference({ id: 'LobeHub', path: 'references/kb' });
+      const result = await runtime.readReference({ id: 'NorthCX', path: 'references/kb' });
       expect(result.success).toBe(true);
       expect(result.content).toBe('kb body');
     });

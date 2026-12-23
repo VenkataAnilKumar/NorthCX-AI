@@ -20,7 +20,7 @@ const styles = stylex.create({
   body: { blockSize: '460px' },
   context: {
     flex: '1',
-    padding: densityTokens['--lobe-density-content-gap'],
+    padding: densityTokens['--northcx-density-content-gap'],
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: cssVar.colorBorderSecondary,

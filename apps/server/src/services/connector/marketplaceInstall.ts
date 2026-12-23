@@ -19,7 +19,7 @@ import {
   ConnectorSourceType,
   ConnectorStatus,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { buildCloudMcpManifest, cloudManifestTools } from '@/libs/mcp/cloudManifest';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { toClientToolSyncInputs } from '@/server/routers/lambda/_helpers/clientToolSyncInputs';
@@ -32,7 +32,7 @@ import {
   writeConnectorToolSyncInputs,
 } from './sync';
 
-const log = debug('lobe-server:connector:marketplace-install');
+const log = debug('northcx-server:connector:marketplace-install');
 
 interface MarketConnection {
   auth?: { token?: string; type?: string };
@@ -94,7 +94,7 @@ export type MarketplaceInstallOutcome =
   | { blocker: MarketplaceInstallBlocker; status: 'blocked' };
 
 export interface MarketplaceInstallScope {
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: string;
 }
@@ -426,7 +426,7 @@ export const installMarketplaceMcpConnector = async (
     // before, leaves this install nothing to write over its metadata (headers
     // its user entered…), tools or status.
     const finished = await serverDB.transaction(async (tx) => {
-      const txDB = tx as unknown as LobeChatDatabase;
+      const txDB = tx as unknown as NorthCXDatabase;
       const txConnectorModel = new ConnectorModel(txDB, userId, workspaceId);
       const marked = await txConnectorModel.updateMetadataIfContains(created.id, attempt, {
         ...withEventsCapability(metadata, 'events' in listing ? listing.events : undefined),

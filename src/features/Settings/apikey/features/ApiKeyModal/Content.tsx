@@ -19,7 +19,7 @@ import { CheckCircle2 } from 'lucide-react';
 import { type FC, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { API_KEY_FULL_ACCESS_SCOPE, type ApiKeyScope } from '@/const/apiKeyScope';
+import { type ApiKeyScope } from '@/const/apiKeyScope';
 import { densityTokens } from '@/styles/density.stylex';
 import { type CreateApiKeyParams } from '@/types/apiKey';
 
@@ -29,7 +29,7 @@ import ScopeSelector, { toStoredScopes } from './ScopeSelector';
 const styles = stylex.create({
   keyBlock: {
     paddingBlock: '10px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: cssVar.colorBorderSecondary,

@@ -32,7 +32,7 @@ const protocolStream = (events: Array<{ data: unknown; id?: string; type: string
   });
 };
 
-const RESPONSES_STREAM_MODEL = 'lobehub/gpt-5.4';
+const RESPONSES_STREAM_MODEL = 'northcx/gpt-5.4';
 
 const readText = async (stream: ReadableStream<Uint8Array>) => new Response(stream).text();
 
@@ -164,7 +164,7 @@ describe('heterogeneous direct tool protocols', () => {
     const chat = vi.fn().mockResolvedValue(new Response('stream'));
     vi.mocked(resolveServerDefaultHeterogeneousModel).mockResolvedValue({
       model: 'claude-sonnet-4-6',
-      provider: 'lobehub',
+      provider: 'northcx',
       supportsAdaptiveThinking: false,
     });
     vi.mocked(initModelRuntimeFromServerConfig).mockResolvedValue({ chat } as any);
@@ -175,7 +175,7 @@ describe('heterogeneous direct tool protocols', () => {
     };
     const payload = normalizeResponsesRequest(
       { input: 'Read the file.', tools: [{ type: 'function', name: 'read', parameters: schema }] },
-      'lobehub-default',
+      'northcx-default',
     );
     await invokeServerDefaultModel({
       agentType: 'grok-build',

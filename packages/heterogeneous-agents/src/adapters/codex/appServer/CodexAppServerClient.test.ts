@@ -158,10 +158,10 @@ describe('CodexAppServerClient', () => {
     spawnMock.mockReturnValue(proc.child);
     const env = Object.freeze({
       ...process.env,
-      LOBEHUB_AGENT_ID: 'agent-a',
-      LOBEHUB_JWT: 'test-token',
-      LOBEHUB_OPERATION_ID: 'op-a',
-      LOBEHUB_TOPIC_ID: 'topic-a',
+      NORTHCX_AGENT_ID: 'agent-a',
+      NORTHCX_JWT: 'test-token',
+      NORTHCX_OPERATION_ID: 'op-a',
+      NORTHCX_TOPIC_ID: 'topic-a',
     });
     const client = new CodexAppServerClient({
       clientVersion: 'test',
@@ -173,10 +173,10 @@ describe('CodexAppServerClient', () => {
     try {
       await client.connect();
       const spawnedEnv = spawnMock.mock.calls[0][2].env;
-      expect(spawnedEnv).toMatchObject({ LOBEHUB_JWT: 'test-token' });
-      expect(spawnedEnv).not.toHaveProperty('LOBEHUB_AGENT_ID');
-      expect(spawnedEnv).not.toHaveProperty('LOBEHUB_OPERATION_ID');
-      expect(spawnedEnv).not.toHaveProperty('LOBEHUB_TOPIC_ID');
+      expect(spawnedEnv).toMatchObject({ NORTHCX_JWT: 'test-token' });
+      expect(spawnedEnv).not.toHaveProperty('NORTHCX_AGENT_ID');
+      expect(spawnedEnv).not.toHaveProperty('NORTHCX_OPERATION_ID');
+      expect(spawnedEnv).not.toHaveProperty('NORTHCX_TOPIC_ID');
     } finally {
       client.close();
     }
@@ -219,26 +219,26 @@ describe('CodexAppServerClient', () => {
   );
 
   it('reuses a process across runs whose environments differ only in provenance', () => {
-    const baseEnv = { ...process.env, CODEX_HOME: '/codex', LOBEHUB_JWT: 'token-a' };
+    const baseEnv = { ...process.env, CODEX_HOME: '/codex', NORTHCX_JWT: 'token-a' };
     const options = { clientVersion: '1.0.0', commandPath: 'codex', cwd: '/workspace' };
     const client = new CodexAppServerClient({
       ...options,
-      env: { ...baseEnv, LOBEHUB_AGENT_ID: 'a', LOBEHUB_OPERATION_ID: 'o', LOBEHUB_TOPIC_ID: 't' },
+      env: { ...baseEnv, NORTHCX_AGENT_ID: 'a', NORTHCX_OPERATION_ID: 'o', NORTHCX_TOPIC_ID: 't' },
     });
     const reuse = (env: NodeJS.ProcessEnv) => client.canReuseFor({ ...options, env });
 
     expect(
       reuse({
         ...baseEnv,
-        LOBEHUB_AGENT_ID: 'b',
-        LOBEHUB_OPERATION_ID: 'p',
-        LOBEHUB_TOPIC_ID: 'u',
+        NORTHCX_AGENT_ID: 'b',
+        NORTHCX_OPERATION_ID: 'p',
+        NORTHCX_TOPIC_ID: 'u',
       }),
     ).toBe(true);
-    expect(reuse({ ...baseEnv, LOBEHUB_OPERATION_ID: undefined })).toBe(true);
-    expect(reuse({ ...baseEnv, LOBEHUB_JWT: 'token-b' })).toBe(false);
+    expect(reuse({ ...baseEnv, NORTHCX_OPERATION_ID: undefined })).toBe(true);
+    expect(reuse({ ...baseEnv, NORTHCX_JWT: 'token-b' })).toBe(false);
     expect(reuse({ ...baseEnv, CODEX_HOME: undefined })).toBe(false);
-    expect(reuse({ ...baseEnv, LOBEHUB_OPERATION_ID_EXTRA: 'setting' })).toBe(false);
+    expect(reuse({ ...baseEnv, NORTHCX_OPERATION_ID_EXTRA: 'setting' })).toBe(false);
     client.close();
   });
 

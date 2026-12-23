@@ -6,7 +6,7 @@ import { t } from 'i18next';
 import { BuiltinAgentSkillDetailContent } from './BuiltinAgentSkillDetailContent';
 import { BuiltinSkillDetailContent } from './BuiltinSkillDetailContent';
 import { ComposioSkillDetailContent } from './ComposioSkillDetailContent';
-import { LobehubSkillDetailContent } from './LobehubSkillDetailContent';
+import { NorthCXSkillDetailContent } from './NorthCXSkillDetailContent';
 
 export interface CreateBuiltinAgentSkillDetailModalOptions {
   identifier: string;
@@ -52,15 +52,15 @@ export const createComposioSkillDetailModal = ({
     width: 800,
   });
 
-export interface CreateLobehubSkillDetailModalOptions {
+export interface CreateNorthCXSkillDetailModalOptions {
   identifier: string;
 }
 
-export const createLobehubSkillDetailModal = ({
+export const createNorthCXSkillDetailModal = ({
   identifier,
-}: CreateLobehubSkillDetailModalOptions) =>
+}: CreateNorthCXSkillDetailModalOptions) =>
   createModal({
-    content: <LobehubSkillDetailContent identifier={identifier} />,
+    content: <NorthCXSkillDetailContent identifier={identifier} />,
     footer: null,
     title: t('dev.title.skillDetails', { ns: 'plugin' }),
     width: 800,

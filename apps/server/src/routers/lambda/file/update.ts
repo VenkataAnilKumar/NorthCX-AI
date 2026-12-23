@@ -1,4 +1,4 @@
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 
@@ -58,7 +58,7 @@ export const updateRouter = router({
       if (Object.keys(updates).length > 0) {
         const wsId = ctx.workspaceId ?? undefined;
         await ctx.serverDB.transaction(async (tx) => {
-          const trx = tx as unknown as LobeChatDatabase;
+          const trx = tx as unknown as NorthCXDatabase;
           // The knowledge-base tree reads `documents.parent_id`, so the file's
           // backing document row(s) must move (and rename) together with it.
           // Documents are written before the file, matching updateDocument's

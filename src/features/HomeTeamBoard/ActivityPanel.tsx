@@ -28,8 +28,8 @@ const styles = stylex.create({
     paddingInline: 20,
   },
   cardCompact: {
-    paddingBlock: densityTokens['--lobe-density-card-padding'],
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingBlock: densityTokens['--northcx-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
   label: { color: cssVar.colorTextSecondary, fontSize: 13 },
   value: {

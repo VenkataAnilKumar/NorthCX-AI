@@ -1,13 +1,13 @@
 import { DeviceModel } from '@/database/models/device';
 import { hasActiveWorkspaceMembership } from '@/database/models/workspace';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { validateMcpDeviceGrant } from '@/libs/trpc/utils/internalJwt';
 
 import type { McpCallIdentity } from './McpElicitationService';
 
 /** The login authenticates the device owner; the ticket authorizes only this initiator's invocation. */
 export async function resolveMcpProducerUser(
-  ctx: { serverDB: LobeChatDatabase; userId: string; workspaceId?: string | null },
+  ctx: { serverDB: NorthCXDatabase; userId: string; workspaceId?: string | null },
   identity: McpCallIdentity,
   delegation?: string,
   deadline?: number,

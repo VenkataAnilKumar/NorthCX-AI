@@ -3,7 +3,7 @@ import type { BuiltinToolManifest } from '@northcx/types';
 import { systemPrompt } from './systemRole';
 import { VerifyToolApiName } from './types';
 
-export const VerifyToolIdentifier = 'lobe-verify';
+export const VerifyToolIdentifier = 'northcx-verify';
 
 export const VerifyToolManifest: BuiltinToolManifest = {
   api: [

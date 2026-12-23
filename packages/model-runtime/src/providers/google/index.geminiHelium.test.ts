@@ -1,18 +1,18 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { LobeGoogleAI } from './index';
+import { NorthCXGoogleAI } from './index';
 
 const createEmptyStream = () =>
   (async function* () {
     yield { candidates: [{ content: { parts: [{ text: 'ok' }], role: 'model' } }] };
   })();
 
-describe('LobeGoogleAI Gemini Helium compatibility', () => {
-  let instance: LobeGoogleAI;
+describe('NorthCXGoogleAI Gemini Helium compatibility', () => {
+  let instance: NorthCXGoogleAI;
 
   beforeEach(() => {
-    instance = new LobeGoogleAI({ apiKey: 'test-key' });
+    instance = new NorthCXGoogleAI({ apiKey: 'test-key' });
     vi.spyOn(instance['client'].models, 'generateContentStream').mockResolvedValue(
       createEmptyStream() as any,
     );

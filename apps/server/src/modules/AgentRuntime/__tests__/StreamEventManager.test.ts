@@ -803,7 +803,7 @@ describe('StreamEventManager', () => {
         error: {
           error: { message: 'Budget exceeded' },
           errorType: 'InsufficientBudgetForModel',
-          provider: 'lobehub',
+          provider: 'northcx',
         },
       };
       expect(getDefaultReasonDetail(state, 'error')).toBe('Budget exceeded');

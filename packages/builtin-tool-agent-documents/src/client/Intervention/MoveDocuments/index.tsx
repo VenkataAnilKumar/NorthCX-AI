@@ -20,7 +20,7 @@ const MoveDocumentsIntervention = memo<BuiltinInterventionProps<MoveDocumentsArg
   const { lookup } = useAgentDocumentLookup();
   const ids = Array.isArray(args?.ids) ? args.ids : [];
   const parentLabel = (view: DocumentRefView) => {
-    if (view.kind === 'root') return t('builtins.lobe-agent-documents.ref.root');
+    if (view.kind === 'root') return t('builtins.northcx-agent-documents.ref.root');
     return view.kind === 'unknown' ? view.id : view.title;
   };
 
@@ -28,12 +28,12 @@ const MoveDocumentsIntervention = memo<BuiltinInterventionProps<MoveDocumentsArg
     <Flexbox gap={8}>
       <Flexbox horizontal align={'center'} className={cardStyles.card} gap={8}>
         <Text className={cardStyles.label}>
-          {t('builtins.lobe-agent-documents.moveDocuments.destination')}
+          {t('builtins.northcx-agent-documents.moveDocuments.destination')}
         </Text>
         <DocumentRef strong lookup={lookup} refId={args?.parentId} />
       </Flexbox>
       <Text type={'secondary'}>
-        {t('builtins.lobe-agent-documents.moveDocuments.itemsToMove', { count: ids.length })}
+        {t('builtins.northcx-agent-documents.moveDocuments.itemsToMove', { count: ids.length })}
       </Text>
       <Flexbox gap={2}>
         {ids.map((id) => (
@@ -43,7 +43,7 @@ const MoveDocumentsIntervention = memo<BuiltinInterventionProps<MoveDocumentsArg
             </Flexbox>
             <Flexbox align={'flex-end'} flex={1} style={{ minWidth: 0 }}>
               <Text ellipsis type={'secondary'}>
-                {t('builtins.lobe-agent-documents.moveDocuments.from', {
+                {t('builtins.northcx-agent-documents.moveDocuments.from', {
                   parent: parentLabel(describeCurrentParent(lookup, id)),
                 })}
               </Text>

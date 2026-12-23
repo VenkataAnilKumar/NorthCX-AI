@@ -6,7 +6,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
 
-import { ProviderIcon } from '@/components/LobeIcons';
+import { ProviderIcon } from '@/components/NorthCXIcons';
 import { ICON_DISPLAY_SIZE } from '@/const/iconSize';
 import BaseErrorForm from '@/features/Conversation/Error/BaseErrorForm';
 import ProviderWebsiteButton from '@/features/Conversation/Error/ProviderWebsiteButton';

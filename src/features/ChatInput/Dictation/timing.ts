@@ -7,12 +7,12 @@ export interface RealtimeDictationTiming {
 }
 
 export const REALTIME_DICTATION_PERFORMANCE_MARKS = {
-  admission: 'lobe:voice-dictation:admission',
-  admission_refresh: 'lobe:voice-dictation:admission_refresh',
-  capture: 'lobe:voice-dictation:capture',
-  permission: 'lobe:voice-dictation:permission',
-  start: 'lobe:voice-dictation:start',
-  ws_ready: 'lobe:voice-dictation:ws_ready',
+  admission: 'northcx:voice-dictation:admission',
+  admission_refresh: 'northcx:voice-dictation:admission_refresh',
+  capture: 'northcx:voice-dictation:capture',
+  permission: 'northcx:voice-dictation:permission',
+  start: 'northcx:voice-dictation:start',
+  ws_ready: 'northcx:voice-dictation:ws_ready',
 } as const;
 
 export const getMonotonicNow = () =>

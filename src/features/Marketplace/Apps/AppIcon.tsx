@@ -13,7 +13,7 @@ export const AppIcon = ({ app, size = ICON_SIZE.xxl }: { app: MarketplaceApp; si
   if (app.cliConnector) return <Avatar alt={app.name} avatar={app.cliConnector.icon} size={size} />;
   if (app.officialMcp) return <Avatar alt={app.name} avatar={app.officialMcp.icon} size={size} />;
   const BrandIcon =
-    app.tool?.type === 'lobehub' ? app.tool.provider.icon : app.tool?.serverType.icon;
+    app.tool?.type === 'northcx' ? app.tool.provider.icon : app.tool?.serverType.icon;
   if (!BrandIcon) return null;
   if (typeof BrandIcon === 'string')
     return <Avatar alt={app.name} avatar={BrandIcon} size={size} />;

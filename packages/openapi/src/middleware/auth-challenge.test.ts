@@ -2,12 +2,12 @@ import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'https://app.lobehub.com' } }));
+vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'https://app.example.com' } }));
 
 const { authChallenge, WWW_AUTHENTICATE_HEADER } = await import('./auth-challenge');
 
 const CHALLENGE =
-  'Bearer realm="NorthCX API", resource_metadata="https://app.lobehub.com/.well-known/oauth-protected-resource/api/v1"';
+  'Bearer realm="NorthCX API", resource_metadata="https://app.example.com/.well-known/oauth-protected-resource/api/v1"';
 
 const createApp = () => {
   const app = new Hono();

@@ -8,8 +8,8 @@ import type { Page } from '@playwright/test';
  * (see `probes/scrollTrace.ts`).
  */
 
-const FIRST_READABLE_KEY = '__lobehubE2EFirstReadable';
-const WINDOW_KEY = '__lobehubE2ERenderWindow';
+const FIRST_READABLE_KEY = '__northcxE2EFirstReadable';
+const WINDOW_KEY = '__northcxE2ERenderWindow';
 
 /** The virtua scroller of the conversation (`VLIST_CLASS_NAME`). */
 export const SCROLLER_SELECTOR = '.conversation-vlist';

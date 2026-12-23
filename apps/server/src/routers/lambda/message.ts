@@ -54,7 +54,7 @@ import {
 import { readTopicPreviews, topicPreviewsInputSchema } from './_helpers/topicPreviews';
 import { basicContextSchema } from './_schema/context';
 
-const { logTiming, runTimedStage } = createTimingHelpers('lobe-server:chat:lobehub:timing');
+const { logTiming, runTimedStage } = createTimingHelpers('northcx-server:chat:northcx:timing');
 
 /** Ctx slice consumed by the conversation General-access guards. */
 const guardCtx = (ctx: {

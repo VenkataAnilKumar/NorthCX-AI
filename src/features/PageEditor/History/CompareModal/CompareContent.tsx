@@ -53,7 +53,7 @@ const styles = stylex.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingBlock: '10px',
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
     borderBlockEndWidth: '1px',
     borderBlockEndStyle: 'solid',
     borderBlockEndColor: cssVar.colorBorderSecondary,

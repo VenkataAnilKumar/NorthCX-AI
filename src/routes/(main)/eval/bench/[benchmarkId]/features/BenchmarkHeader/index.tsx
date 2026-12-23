@@ -75,7 +75,7 @@ const BenchmarkHeader = memo<BenchmarkHeaderProps>(
     const hasDatasets = datasets.length > 0;
     const hasCompletedRuns = completedRuns.length > 0;
 
-    // Top performers: an Agent's runs, or a model contender's runs (Lobe Bench), by average pass rate.
+    // Top performers: an Agent's runs, or a model contender's runs (NorthCX Bench), by average pass rate.
     const topAgents = useMemo(
       () => (hasCompletedRuns ? topPerformersOf(completedRuns) : []),
       [completedRuns, hasCompletedRuns],

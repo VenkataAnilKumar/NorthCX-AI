@@ -1,7 +1,7 @@
 import { and, eq, sql } from 'drizzle-orm';
 
 import { agentInterventionResolutions, agentInterventions } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { HASH_PATTERN, UUID_PATTERN } from './constants';
 import { familyFilter } from './context';
 import type {
@@ -15,7 +15,7 @@ import type {
  * render content, action capability, token hash, or resolution payload.
  */
 export const locateByReviewTokenHash = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   reviewTokenHash: string,
 ): Promise<StandardIntervention<AgentInterventionLocator> | undefined> => {
   if (!HASH_PATTERN.test(reviewTokenHash)) return undefined;
@@ -61,7 +61,7 @@ export const locateByReviewTokenHash = async (
  * - Never substitutes a newer pending batch for an older client action.
  */
 export const locateByOperationAndToolCall = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   operationId: string,
   toolCallId: string,
   callback?: { batchId?: string; interventionId?: string },
@@ -102,7 +102,7 @@ export const locateByOperationAndToolCall = async (
 
 /** System-only owner/workspace recovery for post-claim delivery callbacks. */
 export const locateByResolutionRequestId = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   resolutionRequestId: string,
 ): Promise<StandardIntervention<AgentInterventionResolutionLocator> | undefined> => {
   if (!UUID_PATTERN.test(resolutionRequestId)) return undefined;

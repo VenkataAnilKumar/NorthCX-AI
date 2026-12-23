@@ -91,10 +91,10 @@ describe('githubSetup', () => {
     expect(mocks.consumeState).not.toHaveBeenCalled();
   });
 
-  it('refuses a state that was issued to another LobeHub user', async () => {
+  it('refuses a state that was issued to another NorthCX user', async () => {
     // A forwarded install link carries the sender's state; the browser that
     // finishes it belongs to someone else.
-    mocks.consumeState.mockResolvedValue({ lobeUserId: 'scm-setup-other', ts: 1 });
+    mocks.consumeState.mockResolvedValue({ northcxUserId: 'scm-setup-other', ts: 1 });
 
     const res = await setup({ code: 'c', installation_id: '777', state: 's' });
     expect(queryOf(res)).toEqual({ error: 'session_mismatch' });
@@ -106,7 +106,7 @@ describe('githubSetup', () => {
   });
 
   it('binds the installation and identity on the code leg using the state user', async () => {
-    mocks.consumeState.mockResolvedValue({ lobeUserId: userId, ts: 1 });
+    mocks.consumeState.mockResolvedValue({ northcxUserId: userId, ts: 1 });
 
     const res = await setup({ code: 'c', installation_id: '777', state: 's' });
     expect(res.status).toBe(302);
@@ -147,7 +147,7 @@ describe('githubSetup', () => {
     expect(mocks.canAccessInstallation).toHaveBeenCalledWith('ghu_token', '777');
     expect(mocks.issueClaim).toHaveBeenCalledWith({
       installationId: '777',
-      lobeUserId: userId,
+      northcxUserId: userId,
       provider: 'github',
     });
     expect(await ScmIdentityModel.findByExternalUser(serverDB, 'github', '42')).toBeNull();
@@ -165,7 +165,7 @@ describe('githubSetup', () => {
     );
     expect(mocks.issueState).toHaveBeenCalledWith({
       installationId: '777',
-      lobeUserId: userId,
+      northcxUserId: userId,
       pendingConfirmation: true,
     });
     expect(mocks.issueClaim).not.toHaveBeenCalled();
@@ -199,7 +199,7 @@ describe('githubSetup', () => {
   it('turns a confirmed authorization of a github.com install into a pending claim', async () => {
     mocks.consumeState.mockResolvedValue({
       installationId: '777',
-      lobeUserId: userId,
+      northcxUserId: userId,
       pendingConfirmation: true,
       ts: 1,
     });
@@ -216,7 +216,7 @@ describe('githubSetup', () => {
 
   it('refuses to bind when the deployment cannot check access', async () => {
     mocks.scmEnv.ENABLED_GITHUB_APP_OAUTH = false;
-    mocks.consumeState.mockResolvedValue({ lobeUserId: userId, ts: 1 });
+    mocks.consumeState.mockResolvedValue({ northcxUserId: userId, ts: 1 });
 
     // Without OAuth credentials nothing shows that this user can see the
     // installation, so the code is ignored and nothing is bound.
@@ -236,7 +236,7 @@ describe('githubSetup', () => {
   it('still refreshes an installation the scope already holds when no code came back', async () => {
     mocks.scmEnv.ENABLED_GITHUB_APP_OAUTH = false;
     await ScmInstallationModel.bind(serverDB, { ...snapshot, userId });
-    mocks.consumeState.mockResolvedValue({ lobeUserId: userId, ts: 1 });
+    mocks.consumeState.mockResolvedValue({ northcxUserId: userId, ts: 1 });
     mocks.fetchInstallation.mockResolvedValue({ ...snapshot, repositories: [] });
 
     const res = await setup({ installation_id: '777', setup_action: 'update', state: 's' });
@@ -249,7 +249,7 @@ describe('githubSetup', () => {
 
   it('sends a state without a code through authorization, then binds once access is shown', async () => {
     mocks.consumeState.mockResolvedValue({
-      lobeUserId: userId,
+      northcxUserId: userId,
       returnTo: '/settings/back',
       ts: 1,
       workspaceId: null,
@@ -261,7 +261,7 @@ describe('githubSetup', () => {
     );
     expect(mocks.issueState).toHaveBeenCalledWith({
       installationId: '777',
-      lobeUserId: userId,
+      northcxUserId: userId,
       pendingConfirmation: undefined,
       returnTo: '/settings/back',
       workspaceId: null,
@@ -274,7 +274,7 @@ describe('githubSetup', () => {
     // Back from GitHub: the pinned installation wins over anything in the query.
     mocks.consumeState.mockResolvedValue({
       installationId: '777',
-      lobeUserId: userId,
+      northcxUserId: userId,
       returnTo: '/settings/back',
       ts: 1,
       workspaceId: null,
@@ -292,7 +292,7 @@ describe('githubSetup', () => {
   });
 
   it('stops after one authorization trip that came back without a code', async () => {
-    mocks.consumeState.mockResolvedValue({ installationId: '777', lobeUserId: userId, ts: 1 });
+    mocks.consumeState.mockResolvedValue({ installationId: '777', northcxUserId: userId, ts: 1 });
 
     // e.g. the user declined: GitHub returns `error=access_denied&state=…`.
     const res = await setup({ error: 'access_denied', state: 'authorize-state' });
@@ -307,7 +307,7 @@ describe('githubSetup', () => {
     await ScmInstallationModel.bind(serverDB, { ...snapshot, userId: 'scm-setup-other' });
     const row = await ScmInstallationModel.findByProviderInstallationId(serverDB, 'github', '777');
     await ScmInstallationModel.markRevoked(serverDB, row!.id);
-    mocks.consumeState.mockResolvedValue({ lobeUserId: userId, ts: 1 });
+    mocks.consumeState.mockResolvedValue({ northcxUserId: userId, ts: 1 });
 
     // A revoked row is not this scope's to refresh: no code means no bind.
     const res = await setup({ installation_id: '777', setup_action: 'install', state: 's' });
@@ -327,7 +327,7 @@ describe('githubSetup', () => {
 
   it('only follows same-origin return destinations from the state', async () => {
     mocks.consumeState.mockResolvedValue({
-      lobeUserId: userId,
+      northcxUserId: userId,
       returnTo: 'https://evil.example/phish',
       ts: 1,
     });
@@ -337,7 +337,7 @@ describe('githubSetup', () => {
   });
 
   it('refuses an installation the authorizing GitHub user cannot see', async () => {
-    mocks.consumeState.mockResolvedValue({ lobeUserId: userId, ts: 1 });
+    mocks.consumeState.mockResolvedValue({ northcxUserId: userId, ts: 1 });
     mocks.canAccessInstallation.mockResolvedValue(false);
 
     // A valid state of one's own plus a guessed installation id would
@@ -354,7 +354,7 @@ describe('githubSetup', () => {
   it('never rebinds an installation that is connected elsewhere', async () => {
     await serverDB.insert(users).values({ id: 'scm-setup-owner' });
     await ScmInstallationModel.bind(serverDB, { ...snapshot, userId: 'scm-setup-owner' });
-    mocks.consumeState.mockResolvedValue({ lobeUserId: userId, ts: 1 });
+    mocks.consumeState.mockResolvedValue({ northcxUserId: userId, ts: 1 });
 
     const res = await setup({ code: 'c', installation_id: '777', state: 's' });
     expect(
@@ -365,19 +365,19 @@ describe('githubSetup', () => {
     ).toBe('scm-setup-owner');
   });
 
-  it('refuses to move a GitHub identity to a second LobeHub account', async () => {
+  it('refuses to move a GitHub identity to a second NorthCX account', async () => {
     await serverDB.insert(users).values({ id: 'scm-setup-first' });
     signedInAs('scm-setup-first');
-    mocks.consumeState.mockResolvedValue({ lobeUserId: 'scm-setup-first', ts: 1 });
+    mocks.consumeState.mockResolvedValue({ northcxUserId: 'scm-setup-first', ts: 1 });
     await setup({ code: 'c', installation_id: '777', state: 's' });
     expect(await ScmIdentityModel.findByExternalUser(serverDB, 'github', '42')).toMatchObject({
       userId: 'scm-setup-first',
     });
 
-    // The same GitHub account authorizing from another LobeHub account must
+    // The same GitHub account authorizing from another NorthCX account must
     // not carry the stored token across; the row keeps its owner.
     signedInAs(userId);
-    mocks.consumeState.mockResolvedValue({ lobeUserId: userId, ts: 1 });
+    mocks.consumeState.mockResolvedValue({ northcxUserId: userId, ts: 1 });
     const res = await setup({ code: 'c', installation_id: '778', state: 's' });
     expect(
       new URL(res.headers.get('location')!, 'http://localhost').searchParams.get('error'),
@@ -388,7 +388,7 @@ describe('githubSetup', () => {
   });
 
   it('reports a failed code exchange instead of binding', async () => {
-    mocks.consumeState.mockResolvedValue({ lobeUserId: userId, ts: 1 });
+    mocks.consumeState.mockResolvedValue({ northcxUserId: userId, ts: 1 });
     mocks.exchangeCode.mockRejectedValue(new Error('bad_verification_code'));
 
     const res = await setup({ code: 'expired', installation_id: '777', state: 's' });

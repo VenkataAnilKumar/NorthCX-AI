@@ -19,7 +19,7 @@ import type { TwitterConnectorClient } from '@northcx/connector-data/twitter';
 import { createTwitterMarketConnectorClient } from '@northcx/connector-data/twitter';
 
 import { ConnectorModel } from '@/database/models/connector';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { getComposioClient, isComposioConnectedAccountLookupNotFoundError } from '@/libs/composio';
 import { MarketService } from '@/server/services/market';
 
@@ -73,11 +73,11 @@ const isActiveComposioReference = (
  * - The database and user scope come from an authenticated server context
  *
  * Returns:
- * - Provider clients backed by Composio or LobeHub Market
+ * - Provider clients backed by Composio or NorthCX Market
  */
 export class ConnectorDataService {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}
@@ -131,7 +131,7 @@ export class ConnectorDataService {
   };
 
   /**
-   * Resolves the current user's LobeHub Market GitHub connection.
+   * Resolves the current user's NorthCX Market GitHub connection.
    *
    * Use when:
    * - A server workflow needs GitHub REST or GraphQL data without handling OAuth credentials
@@ -154,7 +154,7 @@ export class ConnectorDataService {
   };
 
   /**
-   * Resolves the current user's LobeHub Market Linear connection.
+   * Resolves the current user's NorthCX Market Linear connection.
    *
    * Use when:
    * - A server workflow needs read-only Linear teams, projects or issues
@@ -295,7 +295,7 @@ export class ConnectorDataService {
     createConfluenceConnectorClient(await this.resolveComposioAccount('confluence'));
 
   /**
-   * Resolves the current user's LobeHub Market X connection.
+   * Resolves the current user's NorthCX Market X connection.
    *
    * Use when:
    * - An onboarding collector needs read-only public X profile and recent-post evidence

@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router';
 /**
  * Query parameter that asks the MCP detail page to install the server and open
  * a chat with it, e.g. `/marketplace/mcp/<identifier>?install=1`. The website's
- * "Use in LobeHub" button links here, so a visitor does not have to find and
+ * "Use in NorthCX" button links here, so a visitor does not have to find and
  * press Install and then "Use in chat" themselves.
  */
 export const MCP_INSTALL_QUERY = 'install';

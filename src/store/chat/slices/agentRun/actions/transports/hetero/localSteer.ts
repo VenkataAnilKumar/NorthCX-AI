@@ -12,7 +12,7 @@ import { leadingSteerCount } from '../../lifecycle/queuedFollowUpMode';
 import { watchSteerRestart } from '../../lifecycle/steerRestart';
 import { canSteerClientRun } from '../client/clientSteer';
 
-const log = debug('lobe-store:local-steer');
+const log = debug('northcx-store:local-steer');
 
 /** How often a message waiting for the runtime to come up checks again. */
 const STARTUP_RETRY_MS = 500;

@@ -14,7 +14,7 @@ import type { MessageModel } from '@/database/models/message';
 import { ScmChangeRequestModel } from '@/database/models/scm';
 import type { TopicModel } from '@/database/models/topic';
 import { parseGitPushResult, type WorkModel } from '@/database/models/work';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import {
   createConversationViewFilter,
   type TopicAccessRow,
@@ -26,7 +26,7 @@ import { createShellPullRequestLinking } from './pullRequestLinking';
 import { readShellCommandRecord } from './shellWorkRegistration';
 import { parsePullRequestUrl } from './topicPullRequestLinks';
 
-const log = debug('lobe-server:topic-pull-requests');
+const log = debug('northcx-server:topic-pull-requests');
 
 const identityKey = (repoFullName: string, number: number) =>
   `${repoFullName.toLowerCase()}#${number}`;
@@ -86,7 +86,7 @@ const toLinkItem = (link: TopicPullRequestLinkMeta): TopicPullRequestWork | null
 };
 
 type TopicPullRequestsParams = {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   topicModel: TopicModel;
   userId: string;
   workModel: WorkModel;
@@ -253,7 +253,7 @@ const PULL_URL_RE = /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/pull\/(\d+)\/
  *    register by running `gh pr edit <n>` in the conversation.
  */
 export const linkPushedPullRequests = async (params: {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   devicePullRequests: DeviceReportedPullRequest[];
   messageModel: MessageModel;
   toolCallId: string;

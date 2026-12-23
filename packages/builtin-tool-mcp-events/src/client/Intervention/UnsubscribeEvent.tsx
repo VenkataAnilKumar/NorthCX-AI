@@ -10,7 +10,7 @@ import { inboundWebhookService } from '@/services/inboundWebhook';
 import type { UnsubscribeEventArgs } from '../../types';
 
 /** SWR key of the subscription an approval card is about; the workspace is added by the hook. */
-const SUBSCRIPTION_TARGET_SWR_KEY = 'lobe-mcp-events-target';
+const SUBSCRIPTION_TARGET_SWR_KEY = 'northcx-mcp-events-target';
 
 /**
  * Approval for ending a subscription. It can be in any topic of the agent, so the card names it
@@ -43,8 +43,8 @@ const UnsubscribeEventIntervention = ({ args }: BuiltinInterventionProps<Unsubsc
       )}
       <Alert
         showIcon
-        description={t('builtins.lobe-mcp-events.intervention.unsubscribeDesc')}
-        title={t('builtins.lobe-mcp-events.intervention.unsubscribeTitle')}
+        description={t('builtins.northcx-mcp-events.intervention.unsubscribeDesc')}
+        title={t('builtins.northcx-mcp-events.intervention.unsubscribeTitle')}
         type={'warning'}
         variant={'borderless'}
       />

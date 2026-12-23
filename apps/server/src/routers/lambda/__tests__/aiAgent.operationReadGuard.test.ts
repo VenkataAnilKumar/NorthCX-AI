@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { agentOperations, topics } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { eq } from 'drizzle-orm';
@@ -18,7 +18,7 @@ vi.mock('@/server/modules/AgentRuntime/factory', async (importOriginal) => ({
   createAgentStateManager: () => ({ getOperationMetadata: mockRuntimeMetadata }),
 }));
 
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
@@ -55,7 +55,7 @@ vi.mock('@/server/services/aiChat', () => ({
  * from the coordinator, so the id alone must never be enough to read them.
  */
 describe('aiAgentRouter operation read guard', () => {
-  let serverDB: LobeChatDatabase;
+  let serverDB: NorthCXDatabase;
   let ownerId: string;
   let visitorId: string;
   let operationId: string;

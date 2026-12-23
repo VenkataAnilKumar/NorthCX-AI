@@ -11,7 +11,7 @@ import {
   topics,
   userMemories,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { visibleMemoryState } from '../../utils/memoryVisibility';
 import { notShareVisitorMessage } from '../../utils/shareVisitor';
 import { notTrashed } from '../../utils/softDelete';
@@ -102,11 +102,11 @@ export interface AgentSignalDocumentActivityRow {
 
 /** Database-backed context queries for Agent Signal self-review policies. */
 export class AgentSignalReviewContextModel {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
   private readonly workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;
@@ -117,7 +117,7 @@ export class AgentSignalReviewContextModel {
 
   /**
    * Checks agent ownership and virtual status. There is no per-agent switch: every owned agent
-   * (plus the Lobe AI inbox) may self-iterate once the user's Labs → Self-evolving switch is on.
+   * (plus the NorthCX AI inbox) may self-iterate once the user's Labs → Self-evolving switch is on.
    */
   canAgentRunSelfIteration = async (agentId: string) => {
     const [agent] = await this.db

@@ -16,7 +16,7 @@ import {
   resolveMessageGatewayHost,
 } from '@/server/services/gateway/MessageGatewayClient';
 
-const log = debug('lobe-server:messenger:config');
+const log = debug('northcx-server:messenger:config');
 
 /**
  * Messenger bot configuration — DB-backed.
@@ -27,7 +27,7 @@ const log = debug('lobe-server:messenger:config');
  *
  * Two distribution models still apply downstream:
  *
- * - **Global-token platforms (Telegram, Discord)**: a single LobeHub-owned
+ * - **Global-token platforms (Telegram, Discord)**: a single NorthCX-owned
  *   bot serves every user. The full credential bundle for the bot lives in
  *   the row.
  *
@@ -40,10 +40,10 @@ export const getMessengerConfig = () => {
   return createEnv({
     client: {},
     runtimeEnv: {
-      LOBE_LINK_TOKEN_TTL_SECONDS: process.env.LOBE_LINK_TOKEN_TTL_SECONDS,
+      NORTHCX_LINK_TOKEN_TTL_SECONDS: process.env.NORTHCX_LINK_TOKEN_TTL_SECONDS,
     },
     server: {
-      LOBE_LINK_TOKEN_TTL_SECONDS: z.coerce.number().int().positive().default(1800),
+      NORTHCX_LINK_TOKEN_TTL_SECONDS: z.coerce.number().int().positive().default(1800),
     },
   });
 };
@@ -87,7 +87,7 @@ export interface MessengerWechatConfig {
 }
 
 /**
- * Linq (iMessage / SMS) — a pool of LobeHub-owned numbers shared by every
+ * Linq (iMessage / SMS) — a pool of NorthCX-owned numbers shared by every
  * user. No number belongs to a user or an agent: inbound routes by the
  * sender's handle, and a person links their phone by texting a one-time code
  * to any pool number.
@@ -280,4 +280,4 @@ export const getEnabledMessengerPlatforms = async (): Promise<MessengerPlatform[
   return checks.filter((p): p is MessengerPlatform => p !== null);
 };
 
-export const getMessengerLinkTokenTtl = (): number => messengerEnv.LOBE_LINK_TOKEN_TTL_SECONDS;
+export const getMessengerLinkTokenTtl = (): number => messengerEnv.NORTHCX_LINK_TOKEN_TTL_SECONDS;

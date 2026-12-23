@@ -1,5 +1,5 @@
 import type { AgentState } from '@northcx/agent-runtime';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { isExternalAgentType, isLocalHeterogeneousType } from '@northcx/heterogeneous-agents';
 import type { FollowUpBehavior } from '@northcx/types';
 import { isAgentOperationInFlight, ThreadStatus } from '@northcx/types';
@@ -28,7 +28,7 @@ import {
   StopPendingApprovalRejectedError,
 } from './errors';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 /**
  * What a device CLI released before the process-table lookup answers when it
@@ -48,7 +48,7 @@ const isLegacyNotFoundAnswer = (state: unknown): boolean =>
 interface InterventionControllerDeps {
   agentOperationModel: AgentOperationModel;
   agentRuntimeService: AgentRuntimeService;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   messageModel: MessageModel;
   resolveDeviceWorkspaceId: (deviceId: string | undefined) => Promise<string | undefined>;
   threadModel: ThreadModel;

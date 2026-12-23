@@ -6,7 +6,7 @@ import {
   agentEvalTestCases,
   userConnectors,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { buildWorkspaceWhere, normalizeWorkspaceId } from '../../utils/workspace';
 
 /**
@@ -18,7 +18,7 @@ export class AgentEvalDatasetDeletionRepo {
   private readonly scope: { userId: string; workspaceId?: string };
 
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
   ) {

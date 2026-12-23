@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { LOBE_DEFAULT_MODEL_LIST } from '../aiModels';
+import { NORTHCX_DEFAULT_MODEL_LIST } from '../aiModels';
 import { ModelProvider } from '../const/modelProvider';
 import ElevenLabsProviderCard from './elevenlabs';
 import {
@@ -40,7 +40,7 @@ describe('ElevenLabs provider', () => {
   });
 
   it('contributes only TTS cards to the default model list', () => {
-    const cards = LOBE_DEFAULT_MODEL_LIST.filter((card) => card.providerId === 'elevenlabs');
+    const cards = NORTHCX_DEFAULT_MODEL_LIST.filter((card) => card.providerId === 'elevenlabs');
 
     expect(cards.length).toBeGreaterThanOrEqual(3);
     expect(

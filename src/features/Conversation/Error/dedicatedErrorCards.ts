@@ -13,7 +13,7 @@ export const DEDICATED_ERROR_CARD_TYPES = [
   ChatErrorType.FreePlanLimit,
   ChatErrorType.SubscriptionPlanLimit,
   ChatErrorType.InsufficientBudgetForModel,
-  ChatErrorType.LobeHubModelDeprecated,
+  ChatErrorType.NorthCXModelDeprecated,
   AgentRuntimeErrorType.QuotaLimitReached,
   AgentRuntimeErrorType.RateLimitExceeded,
   AgentRuntimeErrorType.OllamaServiceUnavailable,

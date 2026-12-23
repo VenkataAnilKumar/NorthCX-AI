@@ -5,10 +5,10 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { topics, users, workspaces } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { TopicModel } from '../../topic';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'topic-inflight-user';
 const memberId = 'topic-inflight-member';
@@ -50,11 +50,11 @@ describe('TopicModel.countInFlightInDirectory', () => {
   const personal = () => new TopicModel(serverDB, userId);
 
   it('counts running topics in the same directory, however the path is spelled', async () => {
-    await insert('t-1', inRepo('/code/lobehub'));
-    await insert('t-2', { boundDeviceId: 'dev-1', workingDirectory: '/code/lobehub/' });
+    await insert('t-1', inRepo('/code/northcx'));
+    await insert('t-2', { boundDeviceId: 'dev-1', workingDirectory: '/code/northcx/' });
 
     expect(
-      await personal().countInFlightInDirectory({ deviceId: 'dev-1', path: '/code/lobehub/' }),
+      await personal().countInFlightInDirectory({ deviceId: 'dev-1', path: '/code/northcx/' }),
     ).toBe(2);
   });
 
@@ -63,22 +63,22 @@ describe('TopicModel.countInFlightInDirectory', () => {
     // the source repository.
     await insert(
       't-wt',
-      inRepo('/code/lobehub', {
+      inRepo('/code/northcx', {
         workingDirectoryConfig: {
-          git: { activeWorktree: '/home/.lobehub/worktrees/x' },
-          path: '/code/lobehub',
+          git: { activeWorktree: '/home/.northcx/worktrees/x' },
+          path: '/code/northcx',
         },
       }),
     );
 
     const model = personal();
-    expect(await model.countInFlightInDirectory({ deviceId: 'dev-1', path: '/code/lobehub' })).toBe(
+    expect(await model.countInFlightInDirectory({ deviceId: 'dev-1', path: '/code/northcx' })).toBe(
       1,
     );
     expect(
       await model.countInFlightInDirectory({
         deviceId: 'dev-1',
-        path: '/home/.lobehub/worktrees/x',
+        path: '/home/.northcx/worktrees/x',
       }),
     ).toBe(1);
   });
@@ -86,23 +86,23 @@ describe('TopicModel.countInFlightInDirectory', () => {
   it('counts a worktree made on the first send only against itself', async () => {
     await insert(
       't-auto',
-      inRepo('/code/lobehub', {
+      inRepo('/code/northcx', {
         workingDirectoryConfig: {
-          git: { activeWorktree: '/home/.lobehub/worktrees/y', autoCreated: true },
-          path: '/code/lobehub',
-          sessionPath: '/home/.lobehub/worktrees/y',
+          git: { activeWorktree: '/home/.northcx/worktrees/y', autoCreated: true },
+          path: '/code/northcx',
+          sessionPath: '/home/.northcx/worktrees/y',
         },
       }),
     );
 
     const model = personal();
-    expect(await model.countInFlightInDirectory({ deviceId: 'dev-1', path: '/code/lobehub' })).toBe(
+    expect(await model.countInFlightInDirectory({ deviceId: 'dev-1', path: '/code/northcx' })).toBe(
       0,
     );
     expect(
       await model.countInFlightInDirectory({
         deviceId: 'dev-1',
-        path: '/home/.lobehub/worktrees/y',
+        path: '/home/.northcx/worktrees/y',
       }),
     ).toBe(1);
   });
@@ -110,31 +110,31 @@ describe('TopicModel.countInFlightInDirectory', () => {
   it('counts a live run marker even when the status is not running', async () => {
     await insert(
       't-op',
-      inRepo('/code/lobehub', {
+      inRepo('/code/northcx', {
         runningOperation: { assistantMessageId: 'm', operationId: 'op', threadId: null },
       }),
       { status: 'active' },
     );
 
     expect(
-      await personal().countInFlightInDirectory({ deviceId: 'dev-1', path: '/code/lobehub' }),
+      await personal().countInFlightInDirectory({ deviceId: 'dev-1', path: '/code/northcx' }),
     ).toBe(1);
   });
 
   it('ignores idle topics, other devices and other directories', async () => {
-    await insert('t-idle', inRepo('/code/lobehub'), { status: 'active' });
-    await insert('t-dev', { ...inRepo('/code/lobehub'), boundDeviceId: 'dev-2' });
+    await insert('t-idle', inRepo('/code/northcx'), { status: 'active' });
+    await insert('t-dev', { ...inRepo('/code/northcx'), boundDeviceId: 'dev-2' });
     await insert('t-dir', inRepo('/code/other'));
 
     expect(
-      await personal().countInFlightInDirectory({ deviceId: 'dev-1', path: '/code/lobehub' }),
+      await personal().countInFlightInDirectory({ deviceId: 'dev-1', path: '/code/northcx' }),
     ).toBe(0);
   });
 
   it('follows the device a run was dispatched to over the pin', async () => {
     await insert(
       't-moved',
-      inRepo('/code/lobehub', {
+      inRepo('/code/northcx', {
         boundDeviceId: 'dev-2',
         runningOperation: {
           assistantMessageId: 'm',
@@ -146,22 +146,22 @@ describe('TopicModel.countInFlightInDirectory', () => {
     );
 
     expect(
-      await personal().countInFlightInDirectory({ deviceId: 'dev-1', path: '/code/lobehub' }),
+      await personal().countInFlightInDirectory({ deviceId: 'dev-1', path: '/code/northcx' }),
     ).toBe(1);
   });
 
   it('spans every member in a workspace but nothing outside it', async () => {
-    await insert('t-me', inRepo('/code/lobehub'), { workspaceId });
-    await insert('t-member', inRepo('/code/lobehub'), { userId: memberId, workspaceId });
-    await insert('t-personal', inRepo('/code/lobehub'));
-    await insert('t-stranger', inRepo('/code/lobehub'), { userId: strangerId });
+    await insert('t-me', inRepo('/code/northcx'), { workspaceId });
+    await insert('t-member', inRepo('/code/northcx'), { userId: memberId, workspaceId });
+    await insert('t-personal', inRepo('/code/northcx'));
+    await insert('t-stranger', inRepo('/code/northcx'), { userId: strangerId });
 
     const inWorkspace = new TopicModel(serverDB, userId, workspaceId);
     expect(
-      await inWorkspace.countInFlightInDirectory({ deviceId: 'dev-1', path: '/code/lobehub' }),
+      await inWorkspace.countInFlightInDirectory({ deviceId: 'dev-1', path: '/code/northcx' }),
     ).toBe(2);
     expect(
-      await personal().countInFlightInDirectory({ deviceId: 'dev-1', path: '/code/lobehub' }),
+      await personal().countInFlightInDirectory({ deviceId: 'dev-1', path: '/code/northcx' }),
     ).toBe(1);
   });
 });

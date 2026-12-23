@@ -8,7 +8,7 @@ import { ConnectorLinkModel } from '@/database/models/connectorLink';
 import { ConnectorToolModel } from '@/database/models/connectorTool';
 import { serverDB } from '@/database/server';
 import { appEnv } from '@/envs/app';
-import { LOBE_CHAT_OIDC_AUTH_HEADER } from '@/envs/auth';
+import { NORTHCX_OIDC_AUTH_HEADER } from '@/envs/auth';
 import {
   assertOIDCUserActive,
   isOIDCUserInactiveError,
@@ -34,7 +34,7 @@ import { tokensToCredentials } from '@/server/services/connector/tokens';
 import { scheduleRefreshByConnector } from '@/server/services/inboundWebhook/lifecycle';
 import type { RouteRequest } from '@/server/utils/routeRequest';
 
-const log = debug('lobe-server:connector:oauth-callback');
+const log = debug('northcx-server:connector:oauth-callback');
 
 const targetOrigins = (): string[] => {
   try {
@@ -78,7 +78,7 @@ const renderResultPage = (result: {
   linkId?: string;
   outcome?: 'created' | 'reauthorized' | 'matchedExisting';
 }): Response => {
-  const payload = jsonForScript({ type: 'lobe-connector-oauth', ...result });
+  const payload = jsonForScript({ type: 'northcx-connector-oauth', ...result });
   const html = `<!doctype html>
 <html>
   <head><meta charset="utf-8" /><title>Connector authorization</title></head>
@@ -113,13 +113,13 @@ const renderFailure = (error: string, cause?: unknown): Response => {
 };
 
 /**
- * The LobeHub user finishing the authorization: the browser's session, or the
+ * The NorthCX user finishing the authorization: the browser's session, or the
  * desktop app's access token, which it adds to the callback request because its
  * authorization window does not share the app's cookies. `null` when neither is
  * present or valid; server-side failures while checking them still throw.
  */
 const resolveCallbackUserId = async (req: RouteRequest): Promise<string | null> => {
-  const accessToken = req.headers.get(LOBE_CHAT_OIDC_AUTH_HEADER);
+  const accessToken = req.headers.get(NORTHCX_OIDC_AUTH_HEADER);
   if (accessToken) {
     try {
       const { tokenData, userId } = await validateOIDCJWT(accessToken, {
@@ -172,8 +172,8 @@ const connectorOAuthCallback = async (req: RouteRequest) => {
     if (!payload) {
       return renderFailure('invalid_or_expired_state');
     }
-    if (payload.lobeUserId !== userId) {
-      log('state for user=%s finished by another account', payload.lobeUserId);
+    if (payload.northcxUserId !== userId) {
+      log('state for user=%s finished by another account', payload.northcxUserId);
       return renderFailure(
         'This authorization was started by another NorthCX account. Start it again from your own account.',
       );
@@ -184,7 +184,7 @@ const connectorOAuthCallback = async (req: RouteRequest) => {
     // is looked up as a personal one and never found.
     const connectorModel = new ConnectorModel(
       serverDB,
-      payload.lobeUserId,
+      payload.northcxUserId,
       payload.workspaceId,
       gateKeeper,
     );
@@ -242,7 +242,7 @@ const connectorOAuthCallback = async (req: RouteRequest) => {
       });
     const connectorLinkModel = new ConnectorLinkModel(
       serverDB,
-      payload.lobeUserId,
+      payload.northcxUserId,
       payload.workspaceId,
       gateKeeper,
     );
@@ -256,7 +256,7 @@ const connectorOAuthCallback = async (req: RouteRequest) => {
         (earliestLink ? { kind: 'existing', linkId: earliestLink.id } : { kind: 'new' }),
       identity: await resolveLinkIdentity({ tokens, metadata }),
       credentials,
-      authorizerId: payload.lobeUserId,
+      authorizerId: payload.northcxUserId,
     });
 
     // Sync the tool list server-side so the connector is immediately usable —
@@ -264,7 +264,7 @@ const connectorOAuthCallback = async (req: RouteRequest) => {
     // connector status (connected on success, error on failure).
     const connectorToolModel = new ConnectorToolModel(
       serverDB,
-      payload.lobeUserId,
+      payload.northcxUserId,
       payload.workspaceId,
     );
     let synced = false;
@@ -277,7 +277,7 @@ const connectorOAuthCallback = async (req: RouteRequest) => {
           connectorToolModel,
           // A connector set to connect through the device lists on the user's device
           serverDB,
-          userId: payload.lobeUserId,
+          userId: payload.northcxUserId,
         },
         { linkId: authorization.linkId },
       );
@@ -294,7 +294,7 @@ const connectorOAuthCallback = async (req: RouteRequest) => {
     // is stored, so failing to record how the flow ended must not fail it.
     await saveConnectorOAuthCompletion(state, {
       connectorId: payload.connectorId,
-      lobeUserId: payload.lobeUserId,
+      northcxUserId: payload.northcxUserId,
       workspaceId: payload.workspaceId,
       ...authorization,
     }).catch((err) => {
@@ -303,7 +303,7 @@ const connectorOAuthCallback = async (req: RouteRequest) => {
     // After the response: the popup must not wait on renewing this connector's subscriptions.
     scheduleRefreshByConnector(
       serverDB,
-      { userId: payload.lobeUserId, workspaceId: payload.workspaceId },
+      { userId: payload.northcxUserId, workspaceId: payload.workspaceId },
       payload.connectorId,
     );
     return renderResultPage({

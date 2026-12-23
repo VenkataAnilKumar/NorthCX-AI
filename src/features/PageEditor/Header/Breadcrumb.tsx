@@ -12,7 +12,7 @@ import { usePageEditorStore } from '../store';
 
 const styles = stylex.create({
   breadcrumb: {
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     color: cssVar.colorTextSecondary,
   },
   breadcrumbItem: {

@@ -53,7 +53,7 @@ export const agentAccounts = pgTable(
     kind: text('kind').$type<AgentAccountKind>().notNull(),
 
     /**
-     * The handle itself: `xx@lobe.id`, `+1...`, `agent@github`, `0x...`.
+     * The handle itself: `xx@mail.example.com`, `+1...`, `agent@github`, `0x...`.
      * Together with `provider` it is the inbound routing key.
      */
     identifier: text('identifier').notNull(),

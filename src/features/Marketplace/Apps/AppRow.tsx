@@ -23,7 +23,7 @@ const AppRow = memo<{
   const { fontSize, listIconSize } = useDensityTokens();
 
   return (
-    // lobe-design-ignore LOBE-DIV-CLICK: the row is a pointer shortcut; its action and the app name link stay keyboard reachable on the detail page
+    // northcx-design-ignore NORTHCX-DIV-CLICK: the row is a pointer shortcut; its action and the app name link stay keyboard reachable on the detail page
     <div {...stylex.props(styles.row)} onClick={onOpen}>
       <AppTile app={app} size={listIconSize} />
       <span {...stylex.props(styles.text)}>
@@ -37,7 +37,7 @@ const AppRow = memo<{
         )}
       </span>
       {action && (
-        // lobe-design-ignore LOBE-DIV-CLICK: not a control; only stops propagation to the row
+        // northcx-design-ignore NORTHCX-DIV-CLICK: not a control; only stops propagation to the row
         <span {...stylex.props(styles.action)} onClick={(event) => event.stopPropagation()}>
           {action}
         </span>

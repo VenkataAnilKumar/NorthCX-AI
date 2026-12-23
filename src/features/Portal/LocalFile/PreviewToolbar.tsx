@@ -38,7 +38,7 @@ const styles = stylex.create({
     containerType: 'inline-size',
     flexShrink: 0,
     height: '40px',
-    paddingInlineStart: densityTokens['--lobe-density-content-gap'],
+    paddingInlineStart: densityTokens['--northcx-density-content-gap'],
     paddingInlineEnd: '8px',
     borderBlockEndWidth: '1px',
     borderBlockEndStyle: 'solid',

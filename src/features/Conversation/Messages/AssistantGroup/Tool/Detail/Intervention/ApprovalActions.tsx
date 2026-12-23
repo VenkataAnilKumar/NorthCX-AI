@@ -92,7 +92,7 @@ const styles = stylex.create({
     alignItems: 'center',
     minHeight: '40px',
     paddingBlock: '7px',
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
     borderRadius: `calc(${cssVar.borderRadiusLG} - 2px)`,
     color: { 'default': cssVar.colorTextSecondary, ':hover': cssVar.colorText },
     backgroundColor: { 'default': null, ':hover': cssVar.colorFillTertiary },

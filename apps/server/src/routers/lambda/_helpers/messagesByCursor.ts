@@ -5,7 +5,7 @@ import { z } from 'zod';
 
 import { MessageModel } from '@/database/models/message';
 import { TopicShareModel } from '@/database/models/topicShare';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { FileService } from '@/server/services/file';
 
 import {
@@ -54,7 +54,7 @@ export const messagesByCursorInputSchema = z.object({
 });
 
 interface MessagesByCursorContext {
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId?: string | null;
   workspaceId?: string | null;
 }

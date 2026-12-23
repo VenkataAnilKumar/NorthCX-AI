@@ -29,7 +29,7 @@ import type {
 } from './types';
 import { resolveCurrentChannel, safeSideEffect } from './utils';
 
-const log = debug('lobe-server:bot:agent-bridge');
+const log = debug('northcx-server:bot:agent-bridge');
 
 /**
  * Format user message into agent prompt.
@@ -99,7 +99,7 @@ export async function executeWithCallback(
     opts.botContext?.platform,
     opts.botContext?.platformThreadId,
   )?.includes(MessageApiName.readMessages);
-  // The `channelId` the model must pass to `lobe-message` to act on THIS
+  // The `channelId` the model must pass to `northcx-message` to act on THIS
   // conversation. `extractChatId` is the same decoder each platform client
   // already uses for its own outbound calls, so the injected value is exactly
   // what the message service expects (Feishu `oc_…`, Discord channel/thread
@@ -228,7 +228,7 @@ export async function executeWithCallback(
         const platform = platformFromThreadId(botContext.platformThreadId);
         try {
           if (botContext.messengerInstallationKey) {
-            // Messenger run: shard typing by `(platform, lobeUserId)` so each
+            // Messenger run: shard typing by `(platform, northcxUserId)` so each
             // user gets their own DO. Solves both the cross-conversation
             // TypingState overwrite bug (single shared DO) and the 200K-MAU
             // single-DO hot-spot. The connectionId is registered lazily and
@@ -341,7 +341,7 @@ export async function executeWithCallback(
       channelContext?.thread?.name && /^Thread \d/.test(channelContext.thread.name)
         ? undefined
         : channelContext?.thread?.name,
-    // Forward the lobe userId so messenger callbacks can rebuild the same
+    // Forward the northcx userId so messenger callbacks can rebuild the same
     // per-user gateway connectionId (`messenger:<platform>[:<tenant>]:user-<userId>`)
     // that we used to start typing here. Without it, `BotCallbackService`
     // falls back to `connectionId: ''` and `stopGatewayTyping` becomes a

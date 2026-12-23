@@ -1,7 +1,7 @@
 import {
   getSystemPrompt as getActivatorSystemPrompt,
-  LobeActivatorIdentifier,
-  LobeActivatorManifest,
+  NorthCXActivatorIdentifier,
+  NorthCXActivatorManifest,
 } from '@northcx/builtin-tool-activator';
 import {
   AGENT_SHARE_SKILL_API_NAMES,
@@ -12,7 +12,7 @@ import {
   SkillsIdentifier,
   SkillsManifest,
 } from '@northcx/builtin-tool-skills';
-import { generateToolsFromManifest, type LobeToolManifest } from '@northcx/context-engine';
+import { generateToolsFromManifest, type NorthCXToolManifest } from '@northcx/context-engine';
 import type { UIChatMessage } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
@@ -31,14 +31,14 @@ const authoringApis = [
   SkillsApiName.updateSkill,
 ];
 
-const buildToolSet = (skillsManifest = SkillsManifest as LobeToolManifest) => {
-  const manifestMap: Record<string, LobeToolManifest> = {
-    [LobeActivatorIdentifier]: { ...LobeActivatorManifest },
+const buildToolSet = (skillsManifest = SkillsManifest as NorthCXToolManifest) => {
+  const manifestMap: Record<string, NorthCXToolManifest> = {
+    [NorthCXActivatorIdentifier]: { ...NorthCXActivatorManifest },
     [SkillsIdentifier]: skillsManifest,
   };
 
   return {
-    enabledToolIds: [LobeActivatorIdentifier, SkillsIdentifier],
+    enabledToolIds: [NorthCXActivatorIdentifier, SkillsIdentifier],
     manifestMap,
     tools: Object.values(manifestMap).flatMap((manifest) => generateToolsFromManifest(manifest)),
   };
@@ -106,7 +106,7 @@ describe('canDeferSkillsTool', () => {
     const activation = {
       content: 'Skill loaded',
       id: 't-1',
-      plugin: { apiName: 'activateTools', identifier: LobeActivatorIdentifier },
+      plugin: { apiName: 'activateTools', identifier: NorthCXActivatorIdentifier },
       pluginState: { activatedSkills: [{ name: 'pptx' }], activatedTools: [] },
       role: 'tool',
     } as unknown as UIChatMessage;
@@ -141,7 +141,7 @@ describe('planSkillsToolDeferral', () => {
 
   it('keeps only the file hand-off on a routed device', () => {
     const { manifestMap } = buildToolSet(
-      resolveSkillsManifest({ executionEnv: 'device' }) as LobeToolManifest,
+      resolveSkillsManifest({ executionEnv: 'device' }) as NorthCXToolManifest,
     );
     const deferral = planSkillsToolDeferral(manifestMap)!;
 
@@ -156,7 +156,10 @@ describe('planSkillsToolDeferral', () => {
 
   it('leaves a customised activator role alone', () => {
     const { manifestMap } = buildToolSet();
-    manifestMap[LobeActivatorIdentifier] = { ...LobeActivatorManifest, systemRole: 'custom role' };
+    manifestMap[NorthCXActivatorIdentifier] = {
+      ...NorthCXActivatorManifest,
+      systemRole: 'custom role',
+    };
 
     expect(planSkillsToolDeferral(manifestMap)?.activatorManifest).toBeUndefined();
   });
@@ -169,7 +172,7 @@ describe('planSkillsToolDeferral', () => {
 describe('applySkillsToolDeferral', () => {
   it('narrows the enabled tool in place and stores the full manifest', () => {
     const toolSet: ReturnType<typeof buildToolSet> & {
-      deferredManifestMap?: Record<string, LobeToolManifest>;
+      deferredManifestMap?: Record<string, NorthCXToolManifest>;
     } = buildToolSet();
     const { enabledToolIds, tools } = toolSet;
     const deferral = planSkillsToolDeferral(toolSet.manifestMap)!;
@@ -179,7 +182,7 @@ describe('applySkillsToolDeferral', () => {
     // Same arrays the host already handed out.
     expect(toolSet.enabledToolIds).toBe(enabledToolIds);
     expect(toolSet.tools).toBe(tools);
-    expect(enabledToolIds).toEqual([LobeActivatorIdentifier, SkillsIdentifier]);
+    expect(enabledToolIds).toEqual([NorthCXActivatorIdentifier, SkillsIdentifier]);
     expect(
       tools.map((tool) => tool.function.name).filter((name) => name.startsWith(SkillsIdentifier)),
     ).toEqual([
@@ -194,18 +197,18 @@ describe('applySkillsToolDeferral', () => {
 
   it('takes the tool out of the enabled set when there is no shell to keep', () => {
     const toolSet: ReturnType<typeof buildToolSet> & {
-      deferredManifestMap?: Record<string, LobeToolManifest>;
+      deferredManifestMap?: Record<string, NorthCXToolManifest>;
     } = buildToolSet(
       resolveSkillsRestrictedManifest({
         allowedApiNames: [...AGENT_SHARE_SKILL_API_NAMES],
         restriction: 'agentShare',
-      }) as LobeToolManifest,
+      }) as NorthCXToolManifest,
     );
     const deferral = planSkillsToolDeferral(toolSet.manifestMap)!;
 
     applySkillsToolDeferral(toolSet, deferral);
 
-    expect(toolSet.enabledToolIds).toEqual([LobeActivatorIdentifier]);
+    expect(toolSet.enabledToolIds).toEqual([NorthCXActivatorIdentifier]);
     expect(toolSet.manifestMap[SkillsIdentifier]).toBeUndefined();
     expect(toolSet.tools.some((tool) => tool.function.name.startsWith(SkillsIdentifier))).toBe(
       false,

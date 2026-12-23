@@ -3,7 +3,7 @@ import type { SlashCommandEvent } from 'chat';
 
 import type { MessengerPlatform } from '@/config/messenger';
 import { WorkspaceModel } from '@/database/models/workspace';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import type { CommandMatch } from './types';
 
@@ -70,7 +70,7 @@ export const reconstructRequest = (req: Request, rawBody: string): Request =>
  * re-check before running that workspace's agent.
  */
 export const userIsWorkspaceMember = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId: string,
 ): Promise<boolean> => {

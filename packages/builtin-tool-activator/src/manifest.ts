@@ -2,9 +2,9 @@ import type { BuiltinToolManifest } from '@northcx/types';
 
 import { ACTIVATE_TOOLS_AUDIT } from './interventionAudit';
 import { systemPrompt } from './systemRole';
-import { ActivatorApiName, LobeActivatorIdentifier } from './types';
+import { ActivatorApiName, NorthCXActivatorIdentifier } from './types';
 
-export const LobeActivatorManifest: BuiltinToolManifest = {
+export const NorthCXActivatorManifest: BuiltinToolManifest = {
   api: [
     {
       description:
@@ -34,7 +34,7 @@ export const LobeActivatorManifest: BuiltinToolManifest = {
       },
     },
   ],
-  identifier: LobeActivatorIdentifier,
+  identifier: NorthCXActivatorIdentifier,
   meta: {
     avatar: '🔧',
     description: 'Discover and activate tools',

@@ -1,4 +1,4 @@
-import { type LobeToolCustomPlugin } from '@northcx/types';
+import { type NorthCXToolCustomPlugin } from '@northcx/types';
 
 import { type OAuthNotice } from './MCPManifestForm';
 
@@ -18,12 +18,12 @@ export interface DevModalOAuthPlan {
 /** Without a caller-supplied plan every OAuth save authorizes (creating has nothing to keep). */
 export const AUTHORIZE_ALWAYS: DevModalOAuthPlan = { authorize: true };
 
-const readMcp = (values: LobeToolCustomPlugin) =>
+const readMcp = (values: NorthCXToolCustomPlugin) =>
   values.customParams?.mcp as
     | { auth?: { clientId?: string; clientSecret?: string; type?: string }; url?: string }
     | undefined;
 
-export const readOAuthFields = (values: LobeToolCustomPlugin): DevModalOAuthFields => {
+export const readOAuthFields = (values: NorthCXToolCustomPlugin): DevModalOAuthFields => {
   const mcp = readMcp(values);
   return { clientId: mcp?.auth?.clientId, clientSecret: mcp?.auth?.clientSecret, url: mcp?.url };
 };
@@ -40,7 +40,7 @@ export const planOAuthSave = ({
 }: {
   enableOAuth?: boolean;
   getOAuthPlan?: (fields: DevModalOAuthFields) => DevModalOAuthPlan;
-  values: LobeToolCustomPlugin;
+  values: NorthCXToolCustomPlugin;
 }): DevModalOAuthPlan => {
   if (!enableOAuth || readMcp(values)?.auth?.type !== 'oauth2') return { authorize: false };
   return getOAuthPlan?.(readOAuthFields(values)) ?? AUTHORIZE_ALWAYS;

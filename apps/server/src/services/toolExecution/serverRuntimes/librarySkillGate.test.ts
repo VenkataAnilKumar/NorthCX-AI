@@ -50,7 +50,7 @@ describe('requiresLibraryOptIn', () => {
 
 describe('createLibrarySkillGate', () => {
   it('refuses a library skill the agent never turned on', () => {
-    const isEnabled = createLibrarySkillGate(['lobe-web-browsing'], []);
+    const isEnabled = createLibrarySkillGate(['northcx-web-browsing'], []);
 
     expect(isEnabled('excalidraw')).toBe(false);
   });
@@ -106,7 +106,7 @@ describe('resolveAgentSkillGates', () => {
     mocks.getPlatformAgentDefinition.mockResolvedValue({
       avatar: '🧭',
       description: '',
-      skills: ['lobe-artifacts'],
+      skills: ['northcx-artifacts'],
       systemRole: '',
       title: 'Advisor',
     });
@@ -114,7 +114,7 @@ describe('resolveAgentSkillGates', () => {
     const { isLibrarySkillEnabled } = await resolveAgentSkillGates(context);
 
     expect(mocks.getPlatformAgentDefinition).toHaveBeenCalledWith('advisor');
-    expect(isLibrarySkillEnabled?.('lobe-artifacts')).toBe(true);
+    expect(isLibrarySkillEnabled?.('northcx-artifacts')).toBe(true);
     expect(isLibrarySkillEnabled?.('stale')).toBe(false);
   });
 
@@ -137,7 +137,7 @@ describe('resolveAgentSkillGates', () => {
   });
 
   it('honors the workspace uninstall until the running agent explicitly opts in again', async () => {
-    const id = 'lobe-artifacts';
+    const id = 'northcx-artifacts';
     mocks.getUserSettings.mockResolvedValue({
       tool: { uninstalledBuiltinToolsByWorkspace: { ws: [id] } },
     });

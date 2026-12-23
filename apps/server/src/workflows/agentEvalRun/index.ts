@@ -2,10 +2,10 @@ import type { EvalCaseEnvironment } from '@northcx/types';
 import debug from 'debug';
 
 import { AgentEvalRunTopicModel } from '@/database/models/agentEval';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { workflowClient } from '@/libs/qstash';
 
-const log = debug('lobe-server:workflows:agent-eval-run');
+const log = debug('northcx-server:workflows:agent-eval-run');
 
 // Workflow paths
 export const WORKFLOW_PATHS = {
@@ -245,7 +245,7 @@ export class AgentEvalRunWorkflow {
    * @returns Test case IDs that need execution
    */
   static async filterTestCasesNeedingExecution(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     params: { runId: string; testCaseIds: string[]; userId: string; workspaceId?: string },
   ): Promise<string[]> {
     const { runId, testCaseIds, userId, workspaceId } = params;

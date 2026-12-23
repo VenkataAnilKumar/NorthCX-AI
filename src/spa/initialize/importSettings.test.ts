@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@/const/url', () => ({
-  LOBE_URL_IMPORT_NAME: 'settings',
+  NORTHCX_URL_IMPORT_NAME: 'settings',
 }));
 
 vi.mock('@/store/user', () => ({

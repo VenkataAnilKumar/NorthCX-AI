@@ -13,7 +13,7 @@ import { type ParsedUserFeedbackComment, parseUserFeedback } from './parseUserFe
 
 const styles = stylex.create({
   body: {
-    paddingBlockStart: densityTokens['--lobe-density-content-gap'],
+    paddingBlockStart: densityTokens['--northcx-density-content-gap'],
     paddingInlineStart: '44px',
   },
   comment: {
@@ -44,7 +44,7 @@ const styles = stylex.create({
   },
   // Override @lobehub/ui Markdown's default <details> card chrome (bg + padding +
   // box-shadow). The lib targets it via `.parent details`, but its rules sit in
-  // the layered lobe-ui sheet, so these unlayered rules win without !important.
+  // the layered @lobehub/ui sheet, so these unlayered rules win without !important.
   // paddingBlockEnd puts a 12px gap above the divider; marginBlockEnd puts a 12px
   // gap below it, matching the symmetric 12px the task card uses around its own
   // internal divider.
@@ -52,7 +52,7 @@ const styles = stylex.create({
     marginBlockStart: 0,
     marginBlockEnd: '12px',
     paddingBlockStart: 0,
-    paddingBlockEnd: densityTokens['--lobe-density-content-gap'],
+    paddingBlockEnd: densityTokens['--northcx-density-content-gap'],
     paddingInline: 0,
     borderBlockEndWidth: '1px',
     borderBlockEndStyle: 'solid',

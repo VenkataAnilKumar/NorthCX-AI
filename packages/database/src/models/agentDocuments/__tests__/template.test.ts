@@ -132,9 +132,9 @@ describe('DocumentTemplateManager', () => {
     it('should replace all matching placeholders and leave missing values unchanged', () => {
       expect(
         DocumentTemplateManager.replaceVariables('Hi {{name}} and {{name}} from {{team}}', {
-          name: 'Lobe',
+          name: 'NorthCX',
         }),
-      ).toBe('Hi Lobe and Lobe from {{team}}');
+      ).toBe('Hi NorthCX and NorthCX from {{team}}');
     });
   });
 

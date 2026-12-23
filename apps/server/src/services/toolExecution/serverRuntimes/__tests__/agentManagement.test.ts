@@ -163,7 +163,7 @@ describe('agentManagementRuntime', () => {
   });
 
   it('does not persist a model change rejected by the shared-agent policy', async () => {
-    mockGetAgentConfigById.mockResolvedValue({ id: 'agent-1', provider: 'lobehub' });
+    mockGetAgentConfigById.mockResolvedValue({ id: 'agent-1', provider: 'northcx' });
     mockServiceUpdateConfig.mockRejectedValueOnce(new Error('Shared agent provider is restricted'));
     const result = await createRuntime().updateAgent({
       agentId: 'agent-1',
@@ -175,7 +175,7 @@ describe('agentManagementRuntime', () => {
   });
 
   it('declares the agent management runtime identifier', () => {
-    expect(agentManagementRuntime.identifier).toBe('lobe-agent-management');
+    expect(agentManagementRuntime.identifier).toBe('northcx-agent-management');
   });
 
   it('throws if required server context is missing', () => {
@@ -305,7 +305,7 @@ describe('agentManagementRuntime', () => {
 
       const result = await createWorkspaceRuntime().installPlugin({
         agentId: 'agent-shared',
-        identifier: 'lobe-web-browsing',
+        identifier: 'northcx-web-browsing',
         source: 'official',
       });
 
@@ -319,7 +319,7 @@ describe('agentManagementRuntime', () => {
       mockGetAgentConfigById.mockResolvedValueOnce({
         description: 'Shared helper',
         model: 'gpt-4o',
-        plugins: ['lobe-web-browsing'],
+        plugins: ['northcx-web-browsing'],
         provider: 'openai',
         systemRole: 'Secret instructions',
         title: 'Helper',
@@ -330,7 +330,7 @@ describe('agentManagementRuntime', () => {
       expect(result.success).toBe(true);
       expect(result.content).toContain('Helper');
       expect(result.content).not.toContain('Secret instructions');
-      expect(result.content).not.toContain('lobe-web-browsing');
+      expect(result.content).not.toContain('northcx-web-browsing');
       expect(result.state.config.systemRole).toBeUndefined();
       expect(result.state.config.plugins).toBeUndefined();
     });
@@ -584,15 +584,15 @@ describe('agentManagementRuntime', () => {
       mockCountAgents.mockResolvedValue(1);
 
       const runtime = createRuntime();
-      await runtime.searchAgent({ keyword: 'lobe', source: 'user' });
+      await runtime.searchAgent({ keyword: 'northcx', source: 'user' });
 
       expect(mockQueryAgents).toHaveBeenCalledWith({
         includeInbox: false,
-        keyword: 'lobe',
+        keyword: 'northcx',
         limit: 10,
         offset: 0,
       });
-      expect(mockCountAgents).toHaveBeenCalledWith({ includeInbox: false, keyword: 'lobe' });
+      expect(mockCountAgents).toHaveBeenCalledWith({ includeInbox: false, keyword: 'northcx' });
     });
 
     it('returns no agents found when nothing matches', async () => {
@@ -911,7 +911,7 @@ describe('agentManagementRuntime', () => {
 
       const result = await createRuntime().installPlugin({
         agentId: 'agent-1',
-        identifier: 'lobe-web-browsing',
+        identifier: 'northcx-web-browsing',
         source: 'official',
       });
 
@@ -919,7 +919,7 @@ describe('agentManagementRuntime', () => {
       expect(result.content).not.toContain('next run');
       expect(mockCreatePlugin).not.toHaveBeenCalled();
       expect(mockUpdateConfig).toHaveBeenCalledWith('agent-1', {
-        plugins: [{ identifier: 'lobe-web-browsing', mode: 'auto' }],
+        plugins: [{ identifier: 'northcx-web-browsing', mode: 'auto' }],
       });
     });
 
@@ -1047,7 +1047,7 @@ describe('agentManagementRuntime', () => {
     });
 
     it('does not hit the market for a local agent', async () => {
-      mockGetAgentConfigById.mockResolvedValue({ id: 'agent-1', provider: 'lobehub' });
+      mockGetAgentConfigById.mockResolvedValue({ id: 'agent-1', provider: 'northcx' });
 
       const runtime = createRuntime();
       const result = await runtime.getAgentDetail({ agentId: 'agent-1' });

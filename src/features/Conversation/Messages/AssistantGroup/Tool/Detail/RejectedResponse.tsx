@@ -11,7 +11,7 @@ import { resolveRejectedCopyKey } from './resolveRejectedCopyKey';
 
 const styles = stylex.create({
   container: { paddingBlock: '8px', paddingInline: '6px' },
-  header: { fontSize: densityTokens['--lobe-density-font-size'] },
+  header: { fontSize: densityTokens['--northcx-density-font-size'] },
   title: { color: cssVar.colorTextSecondary },
 });
 

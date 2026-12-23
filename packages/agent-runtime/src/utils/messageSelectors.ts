@@ -5,26 +5,26 @@ import { isNonEmptyString, isPlainRecord } from './object';
 /**
  * Wire-format tool identifiers that carry skill activations in their
  * pluginState. Literal copies of `SkillsIdentifier` / `LegacySkillsIdentifier`
- * (@northcx/builtin-tool-skills) and `LobeActivatorIdentifier`
+ * (@northcx/builtin-tool-skills) and `NorthCXActivatorIdentifier`
  * (@northcx/builtin-tool-activator) — persisted in DB message rows, and not
  * importable here without adding tool-package deps to the runtime core. Rows
- * written before the skills tool's rename carry `lobe-skills`.
+ * written before the skills tool's rename carry `northcx-skills`.
  */
 const SKILLS_IDENTIFIERS: ReadonlySet<string | undefined> = new Set([
   'builtin-skills',
-  'lobe-skills',
+  'northcx-skills',
 ]);
-const ACTIVATOR_IDENTIFIER = 'lobe-activator';
+const ACTIVATOR_IDENTIFIER = 'northcx-activator';
 
 /**
- * Literal copies of `LobeAgentIdentifier` and its todo-mutating API names
- * (@northcx/builtin-tool-lobe-agent), frozen for the same reason as above.
+ * Literal copies of `NorthCXAgentIdentifier` and its todo-mutating API names
+ * (@northcx/builtin-tool-northcx-agent), frozen for the same reason as above.
  */
-const LOBE_AGENT_IDENTIFIER = 'lobe-agent';
+const NORTHCX_AGENT_IDENTIFIER = 'northcx-agent';
 const TODO_MUTATION_APIS = new Set(['clearTodos', 'createTodos', 'updateTodos']);
 
 export const isTodoMutationCall = (identifier?: string, apiName?: string) =>
-  identifier === LOBE_AGENT_IDENTIFIER && !!apiName && TODO_MUTATION_APIS.has(apiName);
+  identifier === NORTHCX_AGENT_IDENTIFIER && !!apiName && TODO_MUTATION_APIS.has(apiName);
 
 /**
  * Options for message visitor traversal
@@ -51,9 +51,9 @@ export interface MessageVisitorOptions {
  *   if (id) return { activeDeviceId: id };
  * }, { role: 'tool' });
  *
- * // Find latest lobe-agent todos
+ * // Find latest northcx-agent todos
  * const todos = findInMessages(messages, (msg) => {
- *   if (msg.plugin?.identifier === LobeAgentIdentifier) return msg.pluginState?.todos;
+ *   if (msg.plugin?.identifier === NorthCXAgentIdentifier) return msg.pluginState?.todos;
  * }, { role: 'tool' });
  * ```
  */
@@ -84,7 +84,7 @@ export const findInMessages = <T>(
  * ```typescript
  * // Accumulate activated tool identifiers
  * const tools = collectFromMessages(messages, (msg) => {
- *   if (msg.plugin?.identifier === LobeActivatorIdentifier) {
+ *   if (msg.plugin?.identifier === NorthCXActivatorIdentifier) {
  *     return msg.pluginState?.activatedTools;
  *   }
  * }, { role: 'tool' });
@@ -329,7 +329,7 @@ export const extractActivatedSkillsFromMessages = (
 };
 
 /**
- * Accumulate tool identifiers activated by lobe-activator across conversation
+ * Accumulate tool identifiers activated by northcx-activator across conversation
  * turns. A new operation uses these identifiers to restore its step-level tool
  * state, keeping discovered tools callable after the operation boundary.
  */

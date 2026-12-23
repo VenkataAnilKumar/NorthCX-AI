@@ -1,7 +1,7 @@
 import { and, eq } from 'drizzle-orm';
 
 import { messages, messageTranslates } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { BaseService } from '../common/base.service';
 import { removeSystemContext } from '../helpers/translate';
@@ -16,7 +16,7 @@ import type {
 import { ChatService } from './chat.service';
 
 export class MessageTranslateService extends BaseService {
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
   }
 

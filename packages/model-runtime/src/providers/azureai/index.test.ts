@@ -3,28 +3,28 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AgentRuntimeErrorType } from '../../types/error';
 import type { ModelRuntimeDiagnostics } from '../../types/providerDiagnostics';
-import { LobeAzureAI } from './index';
+import { NorthCXAzureAI } from './index';
 
-describe('LobeAzureAI', () => {
+describe('NorthCXAzureAI', () => {
   describe('constructor', () => {
     it('should throw error when apiKey is missing', () => {
-      expect(() => new LobeAzureAI({ baseURL: 'https://test.azure.com' })).toThrow();
+      expect(() => new NorthCXAzureAI({ baseURL: 'https://test.azure.com' })).toThrow();
     });
 
     it('should throw error when baseURL is missing', () => {
-      expect(() => new LobeAzureAI({ apiKey: 'test-key' })).toThrow();
+      expect(() => new NorthCXAzureAI({ apiKey: 'test-key' })).toThrow();
     });
 
     it('should throw InvalidProviderAPIKey error when both apiKey and baseURL are missing', () => {
       try {
-        new LobeAzureAI();
+        new NorthCXAzureAI();
       } catch (error: any) {
         expect(error.errorType).toBe(AgentRuntimeErrorType.InvalidProviderAPIKey);
       }
     });
 
     it('should initialize successfully with valid params', () => {
-      const instance = new LobeAzureAI({
+      const instance = new NorthCXAzureAI({
         apiKey: 'test-key',
         baseURL: 'https://test.cognitiveservices.azure.com/openai',
       });
@@ -35,10 +35,10 @@ describe('LobeAzureAI', () => {
   });
 
   describe('chat', () => {
-    let instance: LobeAzureAI;
+    let instance: NorthCXAzureAI;
 
     beforeEach(() => {
-      instance = new LobeAzureAI({
+      instance = new NorthCXAzureAI({
         apiKey: 'test-key',
         baseURL: 'https://test.cognitiveservices.azure.com/openai',
       });
@@ -108,7 +108,7 @@ describe('LobeAzureAI', () => {
 
   describe('maskSensitiveUrl', () => {
     it('should mask subdomain in Azure URL', () => {
-      const instance = new LobeAzureAI({
+      const instance = new NorthCXAzureAI({
         apiKey: 'test-key',
         baseURL: 'https://myresource.cognitiveservices.azure.com/openai',
       });

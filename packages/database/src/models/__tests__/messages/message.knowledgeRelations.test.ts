@@ -11,10 +11,10 @@ import {
   messages,
   users,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { MessageRelationQueries } from '../../message/relations';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'message-knowledge-relations-test';
 
 beforeEach(async () => {

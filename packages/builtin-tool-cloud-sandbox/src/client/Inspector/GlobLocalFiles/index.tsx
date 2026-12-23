@@ -3,5 +3,5 @@
 import { createGlobLocalFilesInspector } from '@northcx/shared-tool-ui/inspectors';
 
 export const GlobLocalFilesInspector = createGlobLocalFilesInspector(
-  'builtins.lobe-cloud-sandbox.apiName.globLocalFiles',
+  'builtins.northcx-cloud-sandbox.apiName.globLocalFiles',
 );

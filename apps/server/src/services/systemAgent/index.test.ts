@@ -2,7 +2,7 @@
 import type { ModelRuntime } from '@northcx/model-runtime';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import * as ModelRuntimeModule from '@/server/modules/ModelRuntime';
 
 import { SystemAgentService } from './index';
@@ -38,7 +38,7 @@ describe('SystemAgentService.generateTopicTitle', () => {
     vi.spyOn(ModelRuntimeModule, 'initModelRuntimeFromDB').mockResolvedValue({
       generateObject,
     } as unknown as ModelRuntime);
-    const service = new SystemAgentService({} as LobeChatDatabase, 'user-1');
+    const service = new SystemAgentService({} as NorthCXDatabase, 'user-1');
 
     for (const topicId of ['topic-a', 'topic-b', 'topic-a']) {
       expect(
@@ -72,7 +72,7 @@ describe('SystemAgentService with a device-only system agent model', () => {
     resolveProviderRelay.mockResolvedValue({ runtimeProvider: 'ollama' });
     const init = vi.spyOn(ModelRuntimeModule, 'initModelRuntimeFromDB');
     vi.spyOn(console, 'error').mockImplementation(() => {});
-    const service = new SystemAgentService({} as LobeChatDatabase, 'user-1');
+    const service = new SystemAgentService({} as NorthCXDatabase, 'user-1');
 
     const title = await service.generateTopicTitle({
       lastAssistantContent: 'Here is the answer.',

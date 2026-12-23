@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { useShare } from './useShare';
 
-const url = 'https://lobehub.com/community/agent/abc';
+const url = 'https://example.com/community/agent/abc';
 
 describe('useShare', () => {
   const links = useShare({ desc: 'Writes code', title: 'Coder', url });

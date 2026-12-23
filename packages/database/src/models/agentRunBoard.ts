@@ -11,7 +11,7 @@ import {
   taskTopics,
   topics,
 } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { notTrashed } from '../utils/softDelete';
 import { notChannelTopic } from '../utils/topicVisibility';
 
@@ -66,10 +66,10 @@ export interface AgentRunBoardInterventionRow {
  * what the workspace can see together, matching the team inbox.
  */
 export class AgentRunBoardModel {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly workspaceId: string;
 
-  constructor(db: LobeChatDatabase, workspaceId: string) {
+  constructor(db: NorthCXDatabase, workspaceId: string) {
     this.db = db;
     this.workspaceId = workspaceId;
   }

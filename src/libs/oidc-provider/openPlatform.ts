@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto';
 
 import { apiScopesFromOAuthScope, OAUTH_API_SCOPES } from '@northcx/const';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { MAX_OAUTH_REDIRECT_URIS, validateRedirectUri } from '@northcx/utils/oauthApp';
 import debug from 'debug';
 import { and, eq, sql } from 'drizzle-orm';
@@ -11,7 +11,7 @@ import { errors } from 'oidc-provider';
 import { oidcAccessTokens, oidcClients } from '@/database/schemas';
 import { authEnv } from '@/envs/auth';
 
-const log = debug('lobe-oidc:open-platform');
+const log = debug('northcx-oidc:open-platform');
 
 /**
  * OAuth open platform: dynamic client registration (RFC 7591), the
@@ -57,16 +57,16 @@ export const generateDynamicClientId = () => `${DYNAMIC_CLIENT_ID_PREFIX}${rando
 export const generateDynamicClientSecret = () => `lcs_${randomToken(32)}`;
 
 /** The registration policy every initial access token carries. */
-export const REGISTRATION_OWNER_POLICY = 'lobehub-owner';
+export const REGISTRATION_OWNER_POLICY = 'northcx-owner';
 
 /**
  * Client metadata the owner policy stamps onto a registration. They are
  * overwritten unconditionally, so a registrant sending them gains nothing; the
  * adapter turns them into the row's owner and enabled columns.
  */
-export const CLIENT_OWNER_USER_METADATA = 'lobehub_owner_user_id';
-export const CLIENT_OWNER_WORKSPACE_METADATA = 'lobehub_owner_workspace_id';
-export const CLIENT_PENDING_APPROVAL_METADATA = 'lobehub_pending_approval';
+export const CLIENT_OWNER_USER_METADATA = 'northcx_owner_user_id';
+export const CLIENT_OWNER_WORKSPACE_METADATA = 'northcx_owner_workspace_id';
+export const CLIENT_PENDING_APPROVAL_METADATA = 'northcx_pending_approval';
 
 export const OPEN_PLATFORM_CLIENT_METADATA = [
   CLIENT_OWNER_USER_METADATA,
@@ -75,11 +75,11 @@ export const OPEN_PLATFORM_CLIENT_METADATA = [
 ];
 
 /** `client_id` column value of initial access token rows (the column is NOT NULL). */
-export const REGISTRATION_TOKEN_CLIENT_ID = 'urn:lobehub:registration';
+export const REGISTRATION_TOKEN_CLIENT_ID = 'urn:northcx:registration';
 
 /** Access token claims naming who a `client_credentials` token acts as. */
-export const CLIENT_CREDENTIALS_OWNER_CLAIM = 'lobehub_owner';
-export const CLIENT_CREDENTIALS_WORKSPACE_CLAIM = 'lobehub_workspace';
+export const CLIENT_CREDENTIALS_OWNER_CLAIM = 'northcx_owner';
+export const CLIENT_CREDENTIALS_WORKSPACE_CLAIM = 'northcx_workspace';
 
 // ---------------------------------------------------------------------------
 // Initial access tokens
@@ -97,7 +97,7 @@ export const REGISTRATION_TOKEN_TTL_SECONDS = 24 * 60 * 60;
  * policy reads back when the token is presented.
  */
 export const issueRegistrationToken = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   {
     expiresIn = REGISTRATION_TOKEN_TTL_SECONDS,
     userId,
@@ -115,7 +115,7 @@ export const issueRegistrationToken = async (
       iat,
       jti: token,
       kind: 'InitialAccessToken',
-      lobehubWorkspaceId: workspaceId ?? null,
+      northcxWorkspaceId: workspaceId ?? null,
       policies: [REGISTRATION_OWNER_POLICY],
     },
     expiresAt: new Date(exp * 1000),
@@ -130,7 +130,7 @@ export const issueRegistrationToken = async (
  * Burns an initial access token and returns its owner. The delete is the
  * check, so two registrations racing on one token cannot both get an owner.
  */
-export const consumeRegistrationToken = async (db: LobeChatDatabase, token: string) => {
+export const consumeRegistrationToken = async (db: NorthCXDatabase, token: string) => {
   const [row] = await db
     .delete(oidcAccessTokens)
     .where(
@@ -144,7 +144,7 @@ export const consumeRegistrationToken = async (db: LobeChatDatabase, token: stri
 
   if (!row) return undefined;
 
-  const workspaceId = (row.data as { lobehubWorkspaceId?: string | null }).lobehubWorkspaceId;
+  const workspaceId = (row.data as { northcxWorkspaceId?: string | null }).northcxWorkspaceId;
 
   return { userId: row.userId, workspaceId: workspaceId ?? null };
 };
@@ -289,7 +289,7 @@ export const assertRegistrationMetadata = (properties: Metadata, flags: OpenPlat
  * the token's owner, applies the registration rules, and burns the token.
  */
 export const createRegistrationOwnerPolicy =
-  (db: LobeChatDatabase, flags: OpenPlatformFlags) =>
+  (db: NorthCXDatabase, flags: OpenPlatformFlags) =>
   async (ctx: KoaContextWithOIDC, properties: Metadata) => {
     // Without a registered scope oidc-provider lets the client ask for any
     // scope in the catalog, and the consent page would list API capabilities
@@ -314,7 +314,7 @@ export const createRegistrationOwnerPolicy =
   };
 
 export const createRegistrationFeature = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   flags: OpenPlatformFlags,
 ): NonNullable<Configuration['features']>['registration'] => ({
   enabled: flags.dynamicRegistration,
@@ -350,7 +350,7 @@ export const stripOpenPlatformMetadata = async (
 // client_credentials
 // ---------------------------------------------------------------------------
 
-export const findClientOwner = async (db: LobeChatDatabase, clientId: string) => {
+export const findClientOwner = async (db: NorthCXDatabase, clientId: string) => {
   const [client] = await db
     .select({
       enabled: oidcClients.enabled,
@@ -372,7 +372,7 @@ export const findClientOwner = async (db: LobeChatDatabase, clientId: string) =>
  * so the owner is resolved when the token is minted and signed into it.
  */
 export const createExtraTokenClaims =
-  (db: LobeChatDatabase): NonNullable<Configuration['extraTokenClaims']> =>
+  (db: NorthCXDatabase): NonNullable<Configuration['extraTokenClaims']> =>
   async (_ctx, token) => {
     if (token.kind !== 'ClientCredentials') return undefined;
 

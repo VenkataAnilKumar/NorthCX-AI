@@ -1,8 +1,8 @@
 /** bun examples/upload.ts ./path/to/file — upload from a path, bytes and a Blob. */
 /* eslint-disable no-console -- examples print their results */
-import { lobehub } from './client';
+import { northcx } from './client';
 
-const client = lobehub();
+const client = northcx();
 const path = process.argv[2] ?? new URL('../README.md', import.meta.url).pathname;
 
 const fromPath = await client.files.upload(path, { throwOnError: true });

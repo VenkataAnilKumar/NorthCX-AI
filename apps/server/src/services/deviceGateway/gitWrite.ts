@@ -20,7 +20,7 @@ import debug from 'debug';
 import { gitPullRequestDetail } from './gitRead';
 import type { DeviceClientGetter } from './types';
 
-const log = debug('lobe-server:device-gateway');
+const log = debug('northcx-server:device-gateway');
 
 /**
  * How long the server waits for `addGitWorktree`. The device gives

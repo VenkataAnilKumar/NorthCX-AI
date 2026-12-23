@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { LOBE_DEFAULT_MODEL_LIST } from './index';
+import { NORTHCX_DEFAULT_MODEL_LIST } from './index';
 
 describe('isOfficial model cards', () => {
-  const officialCards = LOBE_DEFAULT_MODEL_LIST.filter((card) => card.isOfficial);
+  const officialCards = NORTHCX_DEFAULT_MODEL_LIST.filter((card) => card.isOfficial);
 
   it('carry a list price, since callers use them to price usage', () => {
     expect(

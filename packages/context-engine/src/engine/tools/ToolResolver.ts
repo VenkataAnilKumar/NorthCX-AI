@@ -1,7 +1,7 @@
 import { ToolNameResolver } from './ToolNameResolver';
 import type {
   ActivatedStepTool,
-  LobeToolManifest,
+  NorthCXToolManifest,
   OperationToolSet,
   ResolvedToolSet,
   StepToolDelta,
@@ -18,8 +18,8 @@ import { generateToolsFromManifest } from './utils';
  * headless run guessing credential keys. The function schemas still decide what is callable.
  */
 const narrowSystemRole = (
-  manifest: LobeToolManifest,
-  offered: LobeToolManifest['api'],
+  manifest: NorthCXToolManifest,
+  offered: NorthCXToolManifest['api'],
 ): string | undefined => {
   if (!manifest.systemRole) return manifest.systemRole;
   const offeredNames = new Set(offered.map(({ name }) => name));
@@ -59,7 +59,7 @@ export class ToolResolver {
 
     // Only include manifests for enabled tools to prevent injecting
     // systemRole for disabled tools (e.g. web-browsing when search is off)
-    const manifestMap: Record<string, LobeToolManifest> = {};
+    const manifestMap: Record<string, NorthCXToolManifest> = {};
     for (const id of enabledToolIds) {
       if (operationToolSet.manifestMap[id]) {
         manifestMap[id] = operationToolSet.manifestMap[id];
@@ -154,12 +154,12 @@ export class ToolResolver {
   }
 
   private applyActivation(
-    activation: { id: string; manifest?: LobeToolManifest; source?: string },
+    activation: { id: string; manifest?: NorthCXToolManifest; source?: string },
     tools: UniformTool[],
-    manifestMap: Record<string, LobeToolManifest>,
+    manifestMap: Record<string, NorthCXToolManifest>,
     sourceMap: Record<string, ToolSource>,
     enabledToolIds: string[],
-    deferredManifestMap: Record<string, LobeToolManifest>,
+    deferredManifestMap: Record<string, NorthCXToolManifest>,
   ): void {
     // A tool the operation deferred is promoted to its full manifest, even when
     // a narrowed one is already enabled. The schemas both manifests share are
@@ -176,7 +176,7 @@ export class ToolResolver {
       enabledToolIds.push(activation.id);
 
       // Only set source if not already present — the operation-level sourceMap
-      // may already have the correct routing source (e.g., 'lobehubSkill', 'composio')
+      // may already have the correct routing source (e.g., 'northcxSkill', 'composio')
       // and the activation source ('discovery') should not overwrite it.
       if (activation.source && !sourceMap[activation.id]) {
         sourceMap[activation.id] = this.mapSource(activation.source);

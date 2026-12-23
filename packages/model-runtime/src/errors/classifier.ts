@@ -1,9 +1,9 @@
-import type { ILobeAgentRuntimeErrorType } from '@northcx/types';
+import type { INorthCXAgentRuntimeErrorType } from '@northcx/types';
 import { AgentRuntimeErrorType } from '@northcx/types';
 
 import { matchErrorPattern } from './match';
 
-const matches = (message: string | undefined, code: ILobeAgentRuntimeErrorType): boolean => {
+const matches = (message: string | undefined, code: INorthCXAgentRuntimeErrorType): boolean => {
   if (!message) return false;
   return matchErrorPattern({ message })?.code === code;
 };

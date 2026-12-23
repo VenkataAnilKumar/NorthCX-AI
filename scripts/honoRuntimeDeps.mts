@@ -107,7 +107,7 @@ if (isMain) {
   writeFileSync(
     path.join(outDir, 'package.json'),
     JSON.stringify(
-      { name: 'lobe-hono-runtime', private: true, type: 'module', packageManager, dependencies },
+      { name: 'northcx-hono-runtime', private: true, type: 'module', packageManager, dependencies },
       null,
       2,
     ) + '\n',

@@ -1,4 +1,4 @@
-import type { LobeAgentChatConfig } from '@northcx/types';
+import type { NorthCXAgentChatConfig } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -11,11 +11,13 @@ describe('hasConnectorActivator', () => {
   it('has the activator in agent mode, the default', () => {
     expect(hasConnectorActivator(undefined)).toBe(true);
     expect(hasConnectorActivator({})).toBe(true);
-    expect(hasConnectorActivator({ skillActivateMode: 'auto' } as LobeAgentChatConfig)).toBe(true);
+    expect(hasConnectorActivator({ skillActivateMode: 'auto' } as NorthCXAgentChatConfig)).toBe(
+      true,
+    );
   });
 
   it('ignores the retired tool discovery switch', () => {
-    expect(hasConnectorActivator({ skillActivateMode: 'manual' } as LobeAgentChatConfig)).toBe(
+    expect(hasConnectorActivator({ skillActivateMode: 'manual' } as NorthCXAgentChatConfig)).toBe(
       true,
     );
   });
@@ -79,12 +81,16 @@ describe('applyConnectorActivation', () => {
   it('drops a pinned connector from the invocation set and keeps other tools', () => {
     const activation = resolveConnectorActivation({
       hasActivator: true,
-      optedInIds: ['gmail', 'lobe-image-generation'],
+      optedInIds: ['gmail', 'northcx-image-generation'],
     });
 
     expect(
-      applyConnectorActivation(['lobe-image-generation', 'gmail'], ['gmail', 'slack'], activation),
-    ).toEqual(['lobe-image-generation']);
+      applyConnectorActivation(
+        ['northcx-image-generation', 'gmail'],
+        ['gmail', 'slack'],
+        activation,
+      ),
+    ).toEqual(['northcx-image-generation']);
   });
 
   it('adds a connector that is on to the invocation set without the activator', () => {

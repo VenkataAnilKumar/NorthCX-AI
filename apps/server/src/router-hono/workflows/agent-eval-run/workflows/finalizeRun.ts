@@ -8,7 +8,7 @@ import { type FinalizeRunPayload } from '@/server/workflows/agentEvalRun';
 import { resolveAgentEvalRunWorkspace } from '@/server/workflows/agentEvalRun/utils';
 import { runStep } from '@/server/workflows/step';
 
-const log = debug('lobe-server:workflows:finalize-run');
+const log = debug('northcx-server:workflows:finalize-run');
 
 /**
  * Finalize run workflow - aggregates per-case evaluation results and updates run metrics

@@ -78,7 +78,9 @@ describe.each([184, 187, 188])(
     let original: Awaited<ReturnType<typeof seedThread>>;
 
     beforeAll(async () => {
-      historicalFolder = await mkdtemp(path.join(tmpdir(), 'lobe-channel-thread-trash-migration-'));
+      historicalFolder = await mkdtemp(
+        path.join(tmpdir(), 'northcx-channel-thread-trash-migration-'),
+      );
       await mkdir(path.join(historicalFolder, 'meta'));
       const entries = journal.entries.filter((entry) => entry.idx <= lastMigration);
       await Promise.all([

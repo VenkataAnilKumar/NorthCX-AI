@@ -37,7 +37,7 @@ import type {
 } from './types';
 import { extractErrorMessage, hookEventAttachmentsToChatSdk } from './utils';
 
-const log = debug('lobe-server:bot:agent-bridge');
+const log = debug('northcx-server:bot:agent-bridge');
 
 const EXECUTION_TIMEOUT = 30 * 60 * 1000; // 30 minutes
 

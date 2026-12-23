@@ -9,7 +9,7 @@ import debug from 'debug';
 
 import type { IStreamEventManager } from '../types';
 
-const log = debug('lobe-server:agent-runtime:llm-relay:request');
+const log = debug('northcx-server:agent-runtime:llm-relay:request');
 
 /**
  * Request side of the one-shot relay (see `oneShot.ts`): which tab a request

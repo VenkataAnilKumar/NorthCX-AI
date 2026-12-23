@@ -39,7 +39,7 @@ describe('fillVideoPricingDefaults', () => {
     const result = await fillVideoPricingDefaults({
       model: 'minimax/h3-max',
       params: { prompt: 'a cat' },
-      provider: 'lobehub',
+      provider: 'northcx',
     });
 
     expect(result).toEqual({ duration: 5, prompt: 'a cat', resolution: '768P' });
@@ -49,7 +49,7 @@ describe('fillVideoPricingDefaults', () => {
     const result = await fillVideoPricingDefaults({
       model: 'minimax/h3-max',
       params: { duration: 10, prompt: 'a cat', resolution: '480P' },
-      provider: 'lobehub',
+      provider: 'northcx',
     });
 
     expect(result).toEqual({ duration: 10, prompt: 'a cat', resolution: '480P' });
@@ -62,7 +62,7 @@ describe('fillVideoPricingDefaults', () => {
     const result = await fillVideoPricingDefaults({
       model: 'other',
       params,
-      provider: 'lobehub',
+      provider: 'northcx',
     });
 
     expect(result).toBe(params);
@@ -85,7 +85,7 @@ describe('fillVideoPricingDefaults for output-token models', () => {
     const result = await fillVideoPricingDefaults({
       model: 'bytedance/seedance-2.5',
       params: { prompt: 'a kite', resolution: '480p' },
-      provider: 'lobehub',
+      provider: 'northcx',
     });
 
     expect(result).toEqual({

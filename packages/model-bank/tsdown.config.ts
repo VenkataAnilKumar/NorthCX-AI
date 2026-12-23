@@ -9,7 +9,7 @@ export default defineConfig({
   entry: [
     'src/index.ts',
     'src/modelProviders/index.ts',
-    'src/modelProviders/lobehub.ts',
+    'src/modelProviders/northcx.ts',
     'src/types/index.ts',
     'src/aiModels/*.ts',
     // Providers split into a directory (`openai/`, `google/`, …) export their `index.ts`.

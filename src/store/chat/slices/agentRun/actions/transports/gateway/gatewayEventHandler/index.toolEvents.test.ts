@@ -223,7 +223,7 @@ describe('createGatewayEventHandler — tool and step events', () => {
               apiName: 'deleteTask',
               arguments: JSON.stringify({ identifier: 'T-3' }),
               id: 'tc-1',
-              identifier: 'lobe-task',
+              identifier: 'northcx-task',
             },
           },
           result: { content: 'Task deleted', success: true },
@@ -231,10 +231,10 @@ describe('createGatewayEventHandler — tool and step events', () => {
       );
       await flush();
 
-      expect(getExecutorMock).toHaveBeenCalledWith('lobe-task');
+      expect(getExecutorMock).toHaveBeenCalledWith('northcx-task');
       expect(onAfterCall).toHaveBeenCalledWith({
         apiName: 'deleteTask',
-        identifier: 'lobe-task',
+        identifier: 'northcx-task',
         params: { identifier: 'T-3' },
         result: { content: 'Task deleted', success: true },
         toolCallId: 'tc-1',
@@ -255,7 +255,7 @@ describe('createGatewayEventHandler — tool and step events', () => {
             apiName: 'createTask',
             arguments: JSON.stringify({ name: 'New', instruction: 'do thing' }),
             id: 'tc-2',
-            identifier: 'lobe-task',
+            identifier: 'northcx-task',
           },
           result: { success: true },
         }),
@@ -265,7 +265,7 @@ describe('createGatewayEventHandler — tool and step events', () => {
       expect(onAfterCall).toHaveBeenCalledWith(
         expect.objectContaining({
           apiName: 'createTask',
-          identifier: 'lobe-task',
+          identifier: 'northcx-task',
           toolCallId: 'tc-2',
         }),
       );
@@ -337,7 +337,7 @@ describe('createGatewayEventHandler — tool and step events', () => {
             apiName: 'editTask',
             arguments: JSON.stringify({ identifier: 'T-5', name: 'renamed' }),
             id: 'tc-3',
-            identifier: 'lobe-task',
+            identifier: 'northcx-task',
           },
         }),
       );
@@ -345,7 +345,7 @@ describe('createGatewayEventHandler — tool and step events', () => {
 
       expect(onBeforeCall).toHaveBeenCalledWith({
         apiName: 'editTask',
-        identifier: 'lobe-task',
+        identifier: 'northcx-task',
         params: { identifier: 'T-5', name: 'renamed' },
         toolCallId: 'tc-3',
         topicId: 'topic-1',

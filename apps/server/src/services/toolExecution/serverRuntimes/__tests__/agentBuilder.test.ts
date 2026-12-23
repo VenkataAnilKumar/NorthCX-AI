@@ -135,7 +135,7 @@ describe('agentBuilderRuntime', () => {
   });
 
   it('does not persist a model change rejected by the shared-agent policy', async () => {
-    mockGetAgentConfigById.mockResolvedValue({ id: 'agent-1', provider: 'lobehub' });
+    mockGetAgentConfigById.mockResolvedValue({ id: 'agent-1', provider: 'northcx' });
     mockServiceUpdateConfig.mockRejectedValueOnce(new Error('Shared agent provider is restricted'));
     const result = await createRuntime().updateConfig(
       { config: { model: 'gpt-4o', provider: 'openai' } },
@@ -148,7 +148,7 @@ describe('agentBuilderRuntime', () => {
 
   describe('getAvailableModels', () => {
     it('does not query or expose models when access cannot be resolved', async () => {
-      mockGetAiProviderList.mockResolvedValue([{ enabled: true, id: 'lobehub', name: 'LobeHub' }]);
+      mockGetAiProviderList.mockResolvedValue([{ enabled: true, id: 'northcx', name: 'NorthCX' }]);
 
       const result = await createRuntime().getAvailableModels({});
 
@@ -160,13 +160,13 @@ describe('agentBuilderRuntime', () => {
     });
 
     it('does not expose models hidden for the current user', async () => {
-      mockGetAiProviderList.mockResolvedValue([{ enabled: true, id: 'lobehub', name: 'LobeHub' }]);
+      mockGetAiProviderList.mockResolvedValue([{ enabled: true, id: 'northcx', name: 'NorthCX' }]);
       mockGetAiProviderModelList.mockResolvedValue([
         { displayName: 'Hidden Chat', id: 'hidden-chat' },
         { displayName: 'Visible Chat', id: 'visible-chat' },
       ]);
       mockGetHiddenBuiltinModelsForUser.mockResolvedValue([
-        { id: 'hidden-chat', providerId: 'lobehub' },
+        { id: 'hidden-chat', providerId: 'northcx' },
       ]);
 
       const result = await createRuntime().getAvailableModels({});
@@ -175,7 +175,7 @@ describe('agentBuilderRuntime', () => {
         state: {
           providers: [
             {
-              id: 'lobehub',
+              id: 'northcx',
               models: [{ id: 'visible-chat', name: 'Visible Chat' }],
             },
           ],
@@ -245,7 +245,7 @@ describe('agentBuilderRuntime', () => {
     // Vent msg_3TSVUmdD8G68gRPPKH: `tg_mcp` was reported enabled while the
     // user's connector is `tg-mcp`, so the agent pinned an id that loads nothing.
     it('refuses to enable an id that resolves to nothing and suggests the near match', async () => {
-      mockGetAgentConfigById.mockResolvedValue({ id: 'agent-1', plugins: ['lobe-message'] });
+      mockGetAgentConfigById.mockResolvedValue({ id: 'agent-1', plugins: ['northcx-message'] });
       mockResolveConnectors.mockResolvedValue([
         { identifier: 'tg-mcp', isEnabled: true, status: 'connected' },
       ]);
@@ -382,7 +382,7 @@ describe('agentBuilderRuntime', () => {
       const results = await Promise.all([
         runtime.updateConfig({ config: { model: 'gpt-4o' } }, ctx),
         runtime.updatePrompt({ prompt: 'new prompt' }, ctx),
-        runtime.installPlugin({ identifier: 'lobe-web-browsing', source: 'official' }, ctx),
+        runtime.installPlugin({ identifier: 'northcx-web-browsing', source: 'official' }, ctx),
       ]);
 
       for (const result of results) {
@@ -473,19 +473,19 @@ describe('agentBuilderRuntime', () => {
     it('flips an existing disabled builtin-tool entry back to auto, without duplicating it', async () => {
       mockGetAgentConfigById.mockResolvedValue({
         id: 'agent-1',
-        plugins: [{ identifier: 'lobe-web-browsing', mode: 'disabled' }],
+        plugins: [{ identifier: 'northcx-web-browsing', mode: 'disabled' }],
       });
 
       const runtime = createRuntime();
       const result = await runtime.installPlugin(
-        { identifier: 'lobe-web-browsing', source: 'official' },
+        { identifier: 'northcx-web-browsing', source: 'official' },
         { editingAgentId: 'agent-1', toolManifestMap: {} },
       );
 
       expect(result.success).toBe(true);
       expect(result.state).toMatchObject({ agentId: 'agent-1' });
       expect(mockUpdateConfig).toHaveBeenCalledWith('agent-1', {
-        plugins: [{ identifier: 'lobe-web-browsing', mode: 'auto' }],
+        plugins: [{ identifier: 'northcx-web-browsing', mode: 'auto' }],
       });
     });
 
@@ -497,25 +497,25 @@ describe('agentBuilderRuntime', () => {
 
       const runtime = createRuntime();
       const result = await runtime.installPlugin(
-        { identifier: 'lobe-calculator', source: 'official' },
+        { identifier: 'northcx-calculator', source: 'official' },
         { editingAgentId: 'agent-1', toolManifestMap: {} },
       );
 
       expect(result.success).toBe(true);
       expect(mockUpdateConfig).toHaveBeenCalledWith('agent-1', {
-        plugins: [{ builtinOverride: true, identifier: 'lobe-calculator', mode: 'auto' }],
+        plugins: [{ builtinOverride: true, identifier: 'northcx-calculator', mode: 'auto' }],
       });
     });
 
     it('is a no-op write when the builtin-tool identifier is already enabled', async () => {
       mockGetAgentConfigById.mockResolvedValue({
         id: 'agent-1',
-        plugins: ['lobe-web-browsing'],
+        plugins: ['northcx-web-browsing'],
       });
 
       const runtime = createRuntime();
       const result = await runtime.installPlugin(
-        { identifier: 'lobe-web-browsing', source: 'official' },
+        { identifier: 'northcx-web-browsing', source: 'official' },
         { editingAgentId: 'agent-1', toolManifestMap: {} },
       );
 
@@ -774,7 +774,7 @@ describe('agentBuilderRuntime without an editing target', () => {
   it('installPlugin refuses instead of writing to the builder itself', async () => {
     const runtime = agentBuilderRuntime.factory(builderRunCtx);
     const result = await runtime.installPlugin(
-      { identifier: 'lobe-web-browsing', source: 'official' },
+      { identifier: 'northcx-web-browsing', source: 'official' },
       builderRunCtx,
     );
 

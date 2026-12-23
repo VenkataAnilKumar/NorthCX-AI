@@ -14,7 +14,7 @@ import {
   userMemoriesContexts,
   userMemoriesDossiers,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { visibleMemoryState } from '../../utils/memoryVisibility';
 import { notTrashed } from '../../utils/softDelete';
 
@@ -38,10 +38,10 @@ const toStatus = (value: string | null | undefined): UserMemoryDossierStatus =>
  * existing list.
  */
 export class UserMemoryContextStoryModel {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
 
-  constructor(db: LobeChatDatabase, userId: string) {
+  constructor(db: NorthCXDatabase, userId: string) {
     this.db = db;
     this.userId = userId;
   }

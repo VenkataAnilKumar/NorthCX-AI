@@ -14,11 +14,11 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { DOCUMENT_TRANSFER_FOREIGN_ROWS, DocumentModel } from '../document';
 import { DocumentHistoryModel } from '../documentHistory';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'doc-transfer-test-user';
 const otherUserId = 'doc-transfer-test-other-user';

@@ -18,7 +18,7 @@ vi.mock('@/database/models/agent', () => ({
 }));
 
 vi.mock('@northcx/builtin-tool-skill-store', () => ({
-  SkillStoreIdentifier: 'lobe-skill-store',
+  SkillStoreIdentifier: 'northcx-skill-store',
 }));
 
 vi.mock('@northcx/builtin-tool-skill-store/executionRuntime', () => ({
@@ -154,7 +154,7 @@ describe('skillStoreRuntime', () => {
   // insert failed on the per-user name index with a raw "Failed query" error.
   it('imports a market skill under its market identifier', async () => {
     const downloadUrl =
-      'https://market.lobehub.com/api/v1/skills/openclaw-skills-memory-setup/download';
+      'https://market.example.com/api/v1/skills/openclaw-skills-memory-setup/download';
     mocks.getSkillDownloadUrl.mockReturnValue(downloadUrl);
     mocks.importFromUrl.mockResolvedValue({
       skill: { description: 'Configure memory storage', id: 'skl_memory', name: 'memory-setup' },
@@ -199,12 +199,12 @@ describe('skillStoreRuntime', () => {
     };
 
     it('sets the skill to auto for the agent that imported it', async () => {
-      mocks.getAgentConfigById.mockResolvedValue({ plugins: ['lobe-web-browsing'] });
+      mocks.getAgentConfigById.mockResolvedValue({ plugins: ['northcx-web-browsing'] });
 
       await importAs('agent-1');
 
       expect(mocks.updateConfig).toHaveBeenCalledWith('agent-1', {
-        plugins: ['lobe-web-browsing', { identifier: 'excalidraw', mode: 'auto' }],
+        plugins: ['northcx-web-browsing', { identifier: 'excalidraw', mode: 'auto' }],
       });
     });
 

@@ -152,7 +152,7 @@ export interface WidgetEnvRequirement {
    */
   field?: string;
   /**
-   * Where the platform sends a LobeHub Market connector's token, overriding
+   * Where the platform sends a NorthCX Market connector's token, overriding
    * the provider default (e.g. GitHub → `Authorization: Bearer …` on
    * api.github.com). Market connectors never put the real token in the
    * environment: the variable holds a placeholder and the sandbox's egress

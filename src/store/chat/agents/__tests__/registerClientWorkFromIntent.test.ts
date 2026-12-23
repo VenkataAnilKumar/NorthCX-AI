@@ -42,7 +42,7 @@ const base = {
   rootOperationId: 'op-root',
   sourceMessageId: 'msg-tool-1',
   sourceToolCallId: 'tool-call-1',
-  sourceToolIdentifier: 'lobe-task',
+  sourceToolIdentifier: 'northcx-task',
   sourceToolName: 'createTask',
   state,
   threadId: 'thread-1',
@@ -81,7 +81,7 @@ describe('registerClientWorkFromIntent', () => {
           },
           type: 'canvas',
         },
-        sourceToolIdentifier: 'lobe-canvas',
+        sourceToolIdentifier: 'northcx-canvas',
         sourceToolName: 'createCanvas',
       });
 
@@ -92,7 +92,7 @@ describe('registerClientWorkFromIntent', () => {
           metadata,
           title: 'Cost',
           toolCallId: 'tool-call-1',
-          toolIdentifier: 'lobe-canvas',
+          toolIdentifier: 'northcx-canvas',
           topicId: 'topic-1',
         }),
       );

@@ -863,7 +863,7 @@ describe('ClaudeCodeAdapter', () => {
       expect(toolStart).toBeDefined();
     });
 
-    it('rewrites mcp__lobe_cc__ask_user_question to apiName=askUserQuestion', () => {
+    it('rewrites mcp__northcx_cc__ask_user_question to apiName=askUserQuestion', () => {
       const adapter = new ClaudeCodeAdapter();
       adapter.adapt({ subtype: 'init', type: 'system' });
 
@@ -881,7 +881,7 @@ describe('ClaudeCodeAdapter', () => {
       };
 
       const events = adapter.adapt(
-        createToolUseEvent('msg_1', 'tu_aq_1', 'mcp__lobe_cc__ask_user_question', askInput),
+        createToolUseEvent('msg_1', 'tu_aq_1', 'mcp__northcx_cc__ask_user_question', askInput),
       );
 
       const chunk = events.find(
@@ -2992,7 +2992,7 @@ describe('ClaudeCodeAdapter', () => {
         mainAssistant('msg_main', {
           id: 'toolu_agent',
           input: {
-            description: 'Find git remote url lobe-chat',
+            description: 'Find git remote url northcx',
             prompt: 'locate the remote',
             subagent_type: 'Explore',
           },
@@ -3009,7 +3009,7 @@ describe('ClaudeCodeAdapter', () => {
         (e) => e.type === 'stream_chunk' && e.data.chunkType === 'reasoning',
       );
       expect(reasoningChunk!.data.subagent.spawnMetadata).toEqual({
-        description: 'Find git remote url lobe-chat',
+        description: 'Find git remote url northcx',
         prompt: 'locate the remote',
         subagentType: 'Explore',
       });
@@ -3041,7 +3041,7 @@ describe('ClaudeCodeAdapter', () => {
         mainAssistant('msg_main', {
           id: 'toolu_agent',
           input: {
-            description: 'Find git remote url lobe-chat',
+            description: 'Find git remote url northcx',
             prompt: 'locate the remote',
             subagent_type: 'Explore',
           },
@@ -3066,7 +3066,7 @@ describe('ClaudeCodeAdapter', () => {
         (e) => e.type === 'stream_chunk' && e.data.chunkType === 'reasoning',
       );
       expect(reasoningChunk!.data.subagent.spawnMetadata).toEqual({
-        description: 'Find git remote url lobe-chat',
+        description: 'Find git remote url northcx',
         prompt: 'locate the remote',
         subagentType: 'Explore',
       });

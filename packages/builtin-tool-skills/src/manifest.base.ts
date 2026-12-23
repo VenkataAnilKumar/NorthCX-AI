@@ -1,8 +1,8 @@
-import type { LobeChatPluginApi } from '@northcx/types';
+import type { NorthCXPluginApi } from '@northcx/types';
 
 import { SKILL_CHANGE_TYPES, SkillsApiName } from './types';
 
-export const activateSkillApi: LobeChatPluginApi = {
+export const activateSkillApi: NorthCXPluginApi = {
   description:
     'Activate a skill by name to load its instructions. Skills are reusable instruction packages that extend your capabilities. Returns the skill content that you should follow to complete the task. If the skill is not found, returns a list of available skills.',
   name: SkillsApiName.activateSkill,
@@ -18,7 +18,7 @@ export const activateSkillApi: LobeChatPluginApi = {
   },
 };
 
-export const readReferenceApi: LobeChatPluginApi = {
+export const readReferenceApi: NorthCXPluginApi = {
   description:
     "Read a reference file attached to a skill. Use this to load additional context files mentioned in a skill's content. Requires the id returned by activateSkill and the file path.",
   name: SkillsApiName.readReference,
@@ -39,7 +39,7 @@ export const readReferenceApi: LobeChatPluginApi = {
   },
 };
 
-export const exportFileApi: LobeChatPluginApi = {
+export const exportFileApi: NorthCXPluginApi = {
   description:
     'Export a file generated during skill execution to cloud storage. Use this to save outputs, results, or generated files for the user to download. The file will be uploaded and a permanent download URL will be returned.',
   name: SkillsApiName.exportFile,
@@ -60,7 +60,7 @@ export const exportFileApi: LobeChatPluginApi = {
   },
 };
 
-export const runCommandApi: LobeChatPluginApi = {
+export const runCommandApi: NorthCXPluginApi = {
   description:
     'Execute a shell command. Returns the command output, stderr, and exit code. Note: Default shell is /bin/sh (dash/ash), not bash. The `source` command may not work; use `bash -c "source file && cmd"` if needed.',
   humanIntervention: 'required',
@@ -88,7 +88,7 @@ export const runCommandApi: LobeChatPluginApi = {
   },
 };
 
-export const getCommandOutputApi: LobeChatPluginApi = {
+export const getCommandOutputApi: NorthCXPluginApi = {
   description:
     'Read the output of a `runCommand` or `execScript` command that was still running when its call returned (the result named its `shell_id`). Returns the output produced since the last read and, once the command has finished, its exit code. Call it again later if the command is still running.',
   name: SkillsApiName.getCommandOutput,
@@ -171,7 +171,7 @@ const requiredNoteProperty = {
  * skills. Offered wherever a normal agent run sees the skills tool, never in
  * the Agent Share projection (`AGENT_SHARE_SKILL_API_NAMES`).
  */
-export const skillAuthoringApis: LobeChatPluginApi[] = [
+export const skillAuthoringApis: NorthCXPluginApi[] = [
   {
     description:
       "List this agent's own skills: name, id, latest version and description. Check it before creating a skill so you update an existing one instead of adding a near-duplicate.",

@@ -15,7 +15,7 @@ import type { AgentRuntimeServiceContext, InterventionLifecycleCheckpoint } from
 import { publishStepMessagePatch, stepMessagesScopeKey } from './messagePatch';
 import type { PreparedStepInput } from './prepare';
 
-const log = debug('lobe-server:agent-runtime-service');
+const log = debug('northcx-server:agent-runtime-service');
 
 /** What this module reads off the service. */
 export type StepRunStepDeps = Pick<

@@ -4,9 +4,9 @@ import type { FeishuCliAuth } from '@/server/services/connector/feishuCli';
 
 import { buildCliShimCommand, shellSingleQuote } from './cliShim';
 
-const log = debug('lobe-server:lark-cli-command');
+const log = debug('northcx-server:lark-cli-command');
 
-/** Pinned so a CLI release cannot change what agents run without a LobeHub change. */
+/** Pinned so a CLI release cannot change what agents run without a NorthCX change. */
 export const LARK_CLI_VERSION = '1.0.100';
 export const LARK_CLI_PACKAGE = `@larksuite/cli@${LARK_CLI_VERSION}`;
 
@@ -31,8 +31,8 @@ const LARK_CLI_COMMAND_PATTERN = /(?<![\w./~-])lark-cli(?![\w./-])/;
 export const isLarkCliCommand = (command: string): boolean =>
   LARK_CLI_COMMAND_PATTERN.test(command);
 
-const LARK_CLI_SHIM_DIR_VAR = '__lobehub_lark_cli_bin';
-const LARK_CLI_SHIM_EOF = '__LOBEHUB_LARK_CLI_SHIM__';
+const LARK_CLI_SHIM_DIR_VAR = '__northcx_lark_cli_bin';
+const LARK_CLI_SHIM_EOF = '__NORTHCX_LARK_CLI_SHIM__';
 
 /**
  * How long the wrapper may outlive the command for background jobs. The token

@@ -5,7 +5,7 @@ import {
 } from '@northcx/const';
 import {
   type DeviceExecutionTarget,
-  type LobeAgentChatConfig,
+  type NorthCXAgentChatConfig,
   type RuntimeEnvMode,
 } from '@northcx/types';
 
@@ -26,12 +26,12 @@ import { agentSelectors } from './selectors';
 
 const getStoredChatConfigById =
   (agentId: string) =>
-  (s: AgentStoreState): LobeAgentChatConfig =>
+  (s: AgentStoreState): NorthCXAgentChatConfig =>
     agentSelectors.getAgentConfigById(agentId)(s)?.chatConfig || {};
 
 const getChatConfigById =
   (agentId: string) =>
-  (s: AgentStoreState): LobeAgentChatConfig =>
+  (s: AgentStoreState): NorthCXAgentChatConfig =>
     getStoredChatConfigById(agentId)(s);
 
 const getEnableHistoryCountById = (agentId: string) => (s: AgentStoreState) =>

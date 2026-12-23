@@ -10,22 +10,22 @@ declare global {
   interface Window {
     __DEBUG_PROXY__: boolean | undefined;
     __editor?: IEditor;
-    __LOBE_BOOT_T_HTML__?: number;
-    /**
-     * Zustand store snapshots via `getState()` keyed by store name. Registered in dev, and in
-     * Desktop builds while remote debugging is on (`lobeEnv.exposeStores`).
-     */
-    __LOBE_STORES?: Record<string, () => unknown>;
     /** Chat input editor of the main composer, mounted by MainChatInput while it is on screen */
     __mainEditor?: ChatInputEditor;
+    __NORTHCX_BOOT_T_HTML__?: number;
+    /**
+     * Zustand store snapshots via `getState()` keyed by store name. Registered in dev, and in
+     * Desktop builds while remote debugging is on (`northcxEnv.exposeStores`).
+     */
+    __NORTHCX_STORES?: Record<string, () => unknown>;
     __SERVER_CONFIG__: SPAServerConfig | undefined;
     /** Signed-in user's bootstrap, rendered into the main shell; read via `@/libs/spaBootstrap`. */
     __SPA_BOOTSTRAP__?: SPABootstrap;
-    lobeEnv?: {
+    northcxEnv?: {
       chromeVersion?: string;
       darwinMajorVersion?: number;
       electronVersion?: string;
-      /** Desktop remote debugging (CDP) is on, so stores register on `window.__LOBE_STORES` */
+      /** Desktop remote debugging (CDP) is on, so stores register on `window.__NORTHCX_STORES` */
       exposeStores?: boolean;
       isMacTahoe?: boolean;
       nodeVersion?: string;
@@ -43,7 +43,7 @@ declare global {
   /** Vite define: running under Vitest */
   const __TEST__: boolean;
 
-  /** Vite define: renderer built against react-dom/profiling (LOBE_REACT_PROFILING=1) */
+  /** Vite define: renderer built against react-dom/profiling (NORTHCX_REACT_PROFILING=1) */
   const __REACT_PROFILING__: boolean;
 
   /** Vite define: enable react-scan diagnostic runtime */

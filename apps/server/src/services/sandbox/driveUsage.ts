@@ -3,7 +3,7 @@ import {
   type SandboxDrive,
   type SandboxStorageClaim,
 } from '@northcx/builtin-tool-cloud-sandbox';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { and, eq, isNull } from 'drizzle-orm';
 import pMap from 'p-map';
 
@@ -28,7 +28,7 @@ interface ReadDriveUsageInput {
   claim: SandboxStorageClaim;
   drives: DriveAccess;
   role?: string;
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: string;
 }

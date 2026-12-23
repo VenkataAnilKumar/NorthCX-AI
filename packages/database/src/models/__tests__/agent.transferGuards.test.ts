@@ -16,11 +16,11 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AGENT_OWNERSHIP_STALE, AgentModel } from '../agent';
 import { AGENT_COPY_IN_PROGRESS } from '../agentCopyJob';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const ownerId = 'agtg-owner';
 const teammateId = 'agtg-teammate';

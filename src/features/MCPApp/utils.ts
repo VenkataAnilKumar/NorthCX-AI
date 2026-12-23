@@ -69,7 +69,7 @@ export const buildAppCsp = (csp: McpUiResourceCsp | undefined): string => {
  * The view iframe's `allow` policy: these features stay off whatever the
  * resource's `_meta.ui.permissions` declares. Nothing asks the user before a
  * view would use them (desktop grants any request in the main window, and on
- * the web a grant to LobeHub covers every later view), so a server's
+ * the web a grant to NorthCX covers every later view), so a server's
  * declaration alone must not reach the camera, microphone, location or
  * clipboard.
  */
@@ -107,7 +107,7 @@ export const toAppMessage = (
   metadata: { mcpAppSource: { identifier } },
 });
 
-/** Map LobeHub's tool call envelope back to the MCP `CallToolResult` a view expects. */
+/** Map NorthCX's tool call envelope back to the MCP `CallToolResult` a view expects. */
 export const toCallToolResult = (
   result:
     | (Pick<MCPToolCallResult, 'content' | 'success'> & { state?: MCPToolCallResult['state'] })

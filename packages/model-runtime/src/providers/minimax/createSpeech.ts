@@ -3,12 +3,12 @@ import createDebug from 'debug';
 import type { TTSAudioFormat } from 'model-bank';
 import { DEFAULT_TTS_AUDIO_FORMAT } from 'model-bank';
 
-import type { LobeRuntimeAI } from '../../core/BaseAI';
+import type { NorthCXRuntimeAI } from '../../core/BaseAI';
 import {
   convertTextToSpeechUsage,
   countMiniMaxSpeechCharacters,
 } from '../../core/usageConverters/tts';
-import type { ILobeAgentRuntimeErrorType } from '../../types/error';
+import type { INorthCXAgentRuntimeErrorType } from '../../types/error';
 import type {
   TextToSpeechOptions,
   TextToSpeechPayload,
@@ -21,7 +21,7 @@ import { getModelPricing } from '../../utils/getModelPricing';
 import type { ModelIdMappingOptions } from '../../utils/modelIdMapping';
 import { resolveMappedModelId } from '../../utils/modelIdMapping';
 
-const log = createDebug('lobe-tts:minimax');
+const log = createDebug('northcx-tts:minimax');
 
 export interface MiniMaxSpeechOptions extends ModelIdMappingOptions, TextToSpeechOptions {
   apiKey: string;
@@ -47,7 +47,7 @@ const HEX_PATTERN = /^(?:[\da-f]{2})+$/i;
  * else is a provider business error.
  * @see https://platform.minimaxi.com/docs/api-reference/errorcode
  */
-const MINIMAX_ERROR_TYPES: Record<number, ILobeAgentRuntimeErrorType> = {
+const MINIMAX_ERROR_TYPES: Record<number, INorthCXAgentRuntimeErrorType> = {
   1002: AgentRuntimeErrorType.RateLimitExceeded, // rate limit
   1004: AgentRuntimeErrorType.InvalidProviderAPIKey, // not authorized
   1008: AgentRuntimeErrorType.InsufficientQuota, // insufficient balance
@@ -60,7 +60,7 @@ const MINIMAX_ERROR_TYPES: Record<number, ILobeAgentRuntimeErrorType> = {
   2067: AgentRuntimeErrorType.InsufficientQuota, // usage limit reached, auto credit off
 };
 
-const HTTP_ERROR_TYPES: Record<number, ILobeAgentRuntimeErrorType> = {
+const HTTP_ERROR_TYPES: Record<number, INorthCXAgentRuntimeErrorType> = {
   401: AgentRuntimeErrorType.InvalidProviderAPIKey,
   403: AgentRuntimeErrorType.PermissionDenied,
   429: AgentRuntimeErrorType.RateLimitExceeded,
@@ -90,14 +90,14 @@ interface MiniMaxSpeechResponse {
 class MiniMaxSpeechError extends Error {
   constructor(
     message: string,
-    readonly errorType: ILobeAgentRuntimeErrorType,
+    readonly errorType: INorthCXAgentRuntimeErrorType,
     readonly detail?: Record<string, unknown>,
   ) {
     super(message);
   }
 }
 
-export const getMiniMaxSpeechErrorType = (statusCode: number): ILobeAgentRuntimeErrorType =>
+export const getMiniMaxSpeechErrorType = (statusCode: number): INorthCXAgentRuntimeErrorType =>
   MINIMAX_ERROR_TYPES[statusCode] ?? AgentRuntimeErrorType.ProviderBizError;
 
 /**
@@ -271,7 +271,7 @@ export async function createMiniMaxSpeech(
  * Speech-only runtime the MiniMax router uses for `speech-*` models, so synthesis never
  * goes through the OpenAI-compatible `/audio/speech` or the Anthropic-compatible runtime.
  */
-export class LobeMinimaxSpeechAI implements LobeRuntimeAI {
+export class NorthCXMinimaxSpeechAI implements NorthCXRuntimeAI {
   baseURL: string;
   private apiKey: string;
   private id: string;

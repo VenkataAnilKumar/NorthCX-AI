@@ -5,12 +5,12 @@ import { getTestDB } from '../../core/getTestDB';
 import { ProjectRepository } from '../../repositories/project';
 import { ProjectEnvironmentRepository } from '../../repositories/projectEnvironment';
 import { environments, projectEnvironments, projects, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { EnvironmentModel } from '../environment';
 import type { CreateProjectInput } from '../project';
 import { ProjectModel } from '../project';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'project-repository-user';
 const workspaceId = 'project-repository-workspace';
 let projectIdentifierSequence = 0;
@@ -56,11 +56,11 @@ describe('a project created from a GitHub repository', () => {
 
   it('creates a project from a GitHub repository with its own environment checking it out', async () => {
     const project = await createProject(repo, {
-      name: 'lobehub',
+      name: 'northcx',
       repository: {
         defaultBranch: 'canary',
-        name: 'lobehub/lobehub',
-        url: 'https://github.com/lobehub/lobehub.git',
+        name: 'northcx/northcx',
+        url: 'https://github.com/northcx/northcx.git',
       },
     });
 
@@ -69,17 +69,17 @@ describe('a project created from a GitHub repository', () => {
       expect.objectContaining({
         configuration: expect.objectContaining({
           kind: 'code',
-          sources: [{ kind: 'git', ref: 'canary', url: 'https://github.com/lobehub/lobehub' }],
+          sources: [{ kind: 'git', ref: 'canary', url: 'https://github.com/northcx/northcx' }],
         }),
-        name: 'lobehub',
+        name: 'northcx',
         projectId: project.id,
       }),
     );
 
     // A second project on the same repository gets an environment of its own.
     const second = await createProject(repo, {
-      name: 'lobehub again',
-      repository: { name: 'lobehub/lobehub', url: 'git@github.com:lobehub/lobehub.git' },
+      name: 'northcx again',
+      repository: { name: 'northcx/northcx', url: 'git@github.com:northcx/northcx.git' },
     });
     const secondEnvironment = await environmentOf(serverDB, second.id);
     expect(secondEnvironment.id).not.toBe(environment.id);
@@ -89,27 +89,27 @@ describe('a project created from a GitHub repository', () => {
   it('checks out more repositories beside the main one, side by side', async () => {
     const project = await createProject(repo, {
       additionalRepositories: [
-        { url: 'https://github.com/lobehub/lobe-ui' },
+        { url: 'https://github.com/northcx/northcx-ui' },
         // The main one again is not checked out twice.
-        { url: 'git@github.com:lobehub/lobehub.git' },
-        { defaultBranch: 'main', url: 'https://github.com/lobehub/lobe-icons.git' },
+        { url: 'git@github.com:northcx/northcx.git' },
+        { defaultBranch: 'main', url: 'https://github.com/northcx/northcx-icons.git' },
       ],
       name: 'Monorepo and friends',
       repository: {
         defaultBranch: 'canary',
-        name: 'lobehub/lobehub',
-        url: 'https://github.com/lobehub/lobehub',
+        name: 'northcx/northcx',
+        url: 'https://github.com/northcx/northcx',
       },
     });
 
     expect((await environmentOf(serverDB, project.id)).configuration.sources).toEqual([
-      { kind: 'git', path: 'lobehub', ref: 'canary', url: 'https://github.com/lobehub/lobehub' },
-      { kind: 'git', path: 'lobe-ui', url: 'https://github.com/lobehub/lobe-ui' },
+      { kind: 'git', path: 'northcx', ref: 'canary', url: 'https://github.com/northcx/northcx' },
+      { kind: 'git', path: 'northcx-ui', url: 'https://github.com/northcx/northcx-ui' },
       {
         kind: 'git',
-        path: 'lobe-icons',
+        path: 'northcx-icons',
         ref: 'main',
-        url: 'https://github.com/lobehub/lobe-icons',
+        url: 'https://github.com/northcx/northcx-icons',
       },
     ]);
   });
@@ -138,7 +138,7 @@ describe('a project created from a GitHub repository', () => {
       primaryOwnerId: userId,
       slug: workspaceId,
     });
-    const repository = { name: 'lobehub/lobehub', url: 'https://github.com/lobehub/lobehub' };
+    const repository = { name: 'northcx/northcx', url: 'https://github.com/northcx/northcx' };
     const workspaceRepo = new ProjectRepository(serverDB, userId, workspaceId);
 
     const shared = await createProject(workspaceRepo, {

@@ -10,7 +10,7 @@ import {
 import { resolveAgentEvalRunWorkspace } from '@/server/workflows/agentEvalRun/utils';
 import { runStep } from '@/server/workflows/step';
 
-const log = debug('lobe-server:workflows:run-agent-trajectory');
+const log = debug('northcx-server:workflows:run-agent-trajectory');
 
 /**
  * Run agent trajectory workflow - executes a single agent runtime call

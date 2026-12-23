@@ -119,7 +119,7 @@ vi.mock('@/server/services/agentRuntime', () => ({
 vi.mock('@/server/services/market', () => ({
   MarketService: vi.fn().mockImplementation(function () {
     return {
-      getLobehubSkillManifests: vi.fn().mockResolvedValue([]),
+      getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
     };
   }),
 }));
@@ -227,7 +227,7 @@ describe('AiAgentService.execGroupMember', () => {
     },
   );
 
-  // lobehub#17284: a member without a step budget could run unbounded while
+  // northcx#17284: a member without a step budget could run unbounded while
   // the supervisor waited on it.
   it.each(['in_group', 'isolated'] as const)(
     'caps a %s member at the default sub-agent step budget',

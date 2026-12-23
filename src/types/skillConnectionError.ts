@@ -1,9 +1,9 @@
 /**
- * Machine-readable discriminator for a LobeHub Skill provider whose connection
+ * Machine-readable discriminator for a NorthCX Skill provider whose connection
  * is missing or expired. Sent as the tRPC error's `cause.data.code` (surfaced
  * to clients as `error.data.errorData.code`) next to `PRECONDITION_FAILED`.
  *
- * Deliberately not `UNAUTHORIZED`: that code drives the LobeHub / Market
+ * Deliberately not `UNAUTHORIZED`: that code drives the NorthCX / Market
  * re-login flows, and a provider connection is neither.
  */
 export const SkillConnectionErrorCode = {

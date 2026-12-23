@@ -3,7 +3,7 @@ import type { TaskTopicHandoff } from '@northcx/types';
 import { AgentModel } from '@/database/models/agent';
 import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { EditLockService } from '@/server/services/editLock';
 import { TaskService } from '@/server/services/task';
 import { notifyAssignedBestEffort } from '@/server/services/task/assignmentNotification';
@@ -70,7 +70,7 @@ export class TaskRestService extends BaseService {
   private readonly taskService: TaskService;
   private readonly taskTopicModel: TaskTopicModel;
 
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
     this.taskModel = new TaskModel(db, userId ?? '', workspaceId);
     this.taskService = new TaskService(db, userId ?? '', workspaceId);

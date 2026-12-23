@@ -1,18 +1,18 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { InboundWebhookChannelDelivery, InboundWebhookDeliveryTargets } from '@northcx/types';
 
 import type { ChannelDeliveryScope } from './runDelivery';
 
 /** The creator's default direct delivery, when the deployment supports it. */
 export const resolveDefaultChannelDelivery = async (
-  _db: LobeChatDatabase,
+  _db: NorthCXDatabase,
   _scope: ChannelDeliveryScope,
   _agentId: string,
 ): Promise<InboundWebhookChannelDelivery | undefined> => undefined;
 
 /** The caller's available delivery targets for this Agent. */
 export const listAgentDeliveryTargets = async (
-  _db: LobeChatDatabase,
+  _db: NorthCXDatabase,
   _scope: ChannelDeliveryScope,
   _agentId: string,
 ): Promise<InboundWebhookDeliveryTargets> => ({

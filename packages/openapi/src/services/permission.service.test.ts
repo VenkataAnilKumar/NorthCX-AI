@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { DeletedResourceSchema } from '../types/common.type';
 import { PermissionListSchema, PermissionSchema } from '../types/permission.type';
@@ -47,7 +47,7 @@ describe('PermissionService response payloads', () => {
     };
   });
 
-  const service = () => new PermissionService(db as LobeChatDatabase, 'user-1');
+  const service = () => new PermissionService(db as NorthCXDatabase, 'user-1');
 
   it('returns permissions in the documented shapes', async () => {
     const list = await service().getPermissions({});

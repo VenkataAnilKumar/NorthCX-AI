@@ -1,4 +1,4 @@
-import { type LobeToolManifest, ToolNameResolver } from '@northcx/context-engine';
+import { type NorthCXToolManifest, ToolNameResolver } from '@northcx/context-engine';
 import { describe, expect, it, vi } from 'vitest';
 
 import { buildToolDiscoveryConfig } from '@/server/modules/AgentRuntime/executorHelpers';
@@ -124,7 +124,7 @@ const run = (options: RunOptions = {}) => {
       },
       db: {} as never,
       getMarketService: vi.fn().mockResolvedValue({
-        getLobehubSkillManifests: vi.fn().mockResolvedValue([]),
+        getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
       }),
       messageModel: { update: vi.fn() },
       pluginModel: {
@@ -166,7 +166,7 @@ const run = (options: RunOptions = {}) => {
 
 /** Exactly what the model reads in `<available_tools>`. */
 const availableToolIds = (
-  manifestMap: Record<string, LobeToolManifest>,
+  manifestMap: Record<string, NorthCXToolManifest>,
   enabledToolIds: string[],
 ): string[] =>
   (buildToolDiscoveryConfig({ manifestMap } as never, enabledToolIds)?.availableTools ?? []).map(
@@ -404,7 +404,7 @@ describe('discoverTools — custom MCP connector discovery', () => {
     async ({ options }) => {
       const result = await run({ ...options, chatConfig: { skillActivateMode: 'manual' } });
 
-      expect(result.toolsResult.enabledToolIds).toContain('lobe-activator');
+      expect(result.toolsResult.enabledToolIds).toContain('northcx-activator');
       expect(result.toolsResult.enabledToolIds).not.toContain(YINGMI);
       expect(availableToolIds(result.toolManifestMap, result.toolsResult.enabledToolIds)).toContain(
         YINGMI,
@@ -417,7 +417,7 @@ describe('discoverTools — custom MCP connector discovery', () => {
     async (options) => {
       const result = await run({ ...options, chatConfig: { toolMode: 'custom' } });
 
-      expect(result.toolsResult.enabledToolIds).not.toContain('lobe-activator');
+      expect(result.toolsResult.enabledToolIds).not.toContain('northcx-activator');
       expect(offeredToolNames(result)).toContain(`${YINGMI}____BatchGetFundNavHistory____mcp`);
     },
   );
@@ -426,10 +426,10 @@ describe('discoverTools — custom MCP connector discovery', () => {
     const result = await run({
       ...ON,
       chatConfig: { toolMode: 'custom' },
-      plugins: ['lobe-activator'],
+      plugins: ['northcx-activator'],
     });
 
-    expect(result.toolsResult.enabledToolIds).toContain('lobe-activator');
+    expect(result.toolsResult.enabledToolIds).toContain('northcx-activator');
     expect(result.toolsResult.enabledToolIds).not.toContain(YINGMI);
     const activated = result.toolsEngine!.generateToolsDetailed(explicitConnectorInput(YINGMI));
     expect(offeredToolNames(activated)).toContain(`${YINGMI}____BatchGetFundNavHistory____mcp`);
@@ -509,7 +509,10 @@ describe('discoverTools — custom MCP connector discovery', () => {
       vi.mocked(scheduleStaleConnectorToolsRefresh).mockClear();
 
       const result = await run({
-        shareGate: shareGateFor([{ identifier: 'lobe-calculator' }, { identifier: 'other-mcp' }]),
+        shareGate: shareGateFor([
+          { identifier: 'northcx-calculator' },
+          { identifier: 'other-mcp' },
+        ]),
       });
 
       expect(result.toolManifestMap[YINGMI]).toBeUndefined();

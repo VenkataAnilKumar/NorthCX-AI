@@ -22,7 +22,7 @@ describe('runCommand', () => {
   });
 
   beforeEach(() => {
-    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lobehub-shell-runner-'));
+    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'northcx-shell-runner-'));
     processManager = new ShellProcessManager(tmpDir);
   });
 
@@ -42,7 +42,7 @@ describe('runCommand', () => {
   };
 
   const fallbackDirsIn = (root: string): string[] =>
-    fs.readdirSync(root).filter((name) => name.startsWith('lobehub-cwd-fallback-'));
+    fs.readdirSync(root).filter((name) => name.startsWith('northcx-cwd-fallback-'));
 
   describe('foreground observation mode', () => {
     it('should execute a simple command and finish immediately', async () => {
@@ -186,7 +186,7 @@ describe('runCommand', () => {
       expect(result.stdout).toContain('Falling back to');
       // The fallback is an isolated directory under the temp root — never the
       // user's home — so project-relative commands cannot damage real files.
-      expect(result.stdout).toContain('lobehub-cwd-fallback-');
+      expect(result.stdout).toContain('northcx-cwd-fallback-');
       // The command actually ran from the fallback directory.
       expect(result.stdout).toContain('reachable');
     });
@@ -208,7 +208,7 @@ describe('runCommand', () => {
       // root, it is empty, and the run reported it by path.
       const created = fs
         .readdirSync(tmpDir)
-        .filter((name) => name.startsWith('lobehub-cwd-fallback-'));
+        .filter((name) => name.startsWith('northcx-cwd-fallback-'));
       expect(created).toHaveLength(1);
       const fallbackDir = path.join(tmpDir, created[0]);
       expect(fs.readdirSync(fallbackDir)).toEqual([]);

@@ -4,7 +4,7 @@ import { produce } from 'immer';
 import {
   type AiFullModelCard,
   type AiModelType,
-  type LobeDefaultAiModelListItem,
+  type NorthCXDefaultAiModelListItem,
 } from 'model-bank';
 
 /**
@@ -14,7 +14,7 @@ export const parseModelString = async (
   providerId: string,
   modelString: string = '',
   withDeploymentName = false,
-  builtinModels?: LobeDefaultAiModelListItem[],
+  builtinModels?: NorthCXDefaultAiModelListItem[],
 ) => {
   const models: AiFullModelCard[] = [];
   let removeAll = false;
@@ -134,7 +134,7 @@ export const transformToAiModelList = async ({
   providerId,
   withDeploymentName = false,
 }: {
-  builtinModels?: LobeDefaultAiModelListItem[];
+  builtinModels?: NorthCXDefaultAiModelListItem[];
   defaultModels: AiFullModelCard[];
   modelString?: string;
   providerId: string;
@@ -218,7 +218,7 @@ export const extractEnabledModels = async (
   providerId: string,
   modelString: string = '',
   withDeploymentName = false,
-  builtinModels?: LobeDefaultAiModelListItem[],
+  builtinModels?: NorthCXDefaultAiModelListItem[],
 ) => {
   const modelConfig = await parseModelString(
     providerId,

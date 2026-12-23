@@ -5,7 +5,7 @@ import debug from 'debug';
 
 import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 
-const log = debug('lobe-server:scm:oauth-state');
+const log = debug('northcx-server:scm:oauth-state');
 
 const STATE_TTL_SECONDS = 600;
 const KEY_PREFIX = 'scm:install-state:';
@@ -23,8 +23,8 @@ export interface ScmInstallStatePayload {
    * let the caller swap in another installation.
    */
   installationId?: string;
-  /** LobeHub user who clicked "Connect"; the installation binds to them. */
-  lobeUserId: string;
+  /** NorthCX user who clicked "Connect"; the installation binds to them. */
+  northcxUserId: string;
   /**
    * The flow started on github.com: once access is proven, hand the user a
    * claim to confirm in the app instead of binding straight away.
@@ -52,7 +52,7 @@ export const issueScmInstallState = async (
   const value: ScmInstallStatePayload = { ...payload, ts: Date.now() };
 
   await redis.set(stateKey(state), JSON.stringify(value), 'EX', STATE_TTL_SECONDS);
-  log('issued state for user=%s workspace=%s', payload.lobeUserId, payload.workspaceId ?? '-');
+  log('issued state for user=%s workspace=%s', payload.northcxUserId, payload.workspaceId ?? '-');
   return state;
 };
 
@@ -75,8 +75,8 @@ export const consumeScmInstallState = async (
 
 export interface ScmInstallClaimPayload {
   installationId: string;
-  /** LobeHub user the callback resolved from the session; only they may redeem it. */
-  lobeUserId: string;
+  /** NorthCX user the callback resolved from the session; only they may redeem it. */
+  northcxUserId: string;
   provider: ScmProvider;
   ts: number;
 }
@@ -101,7 +101,7 @@ export const issueScmInstallClaim = async (
   await redis.set(claimKey(claim), JSON.stringify(value), 'EX', CLAIM_TTL_SECONDS);
   log(
     'issued install claim for user=%s installation=%s',
-    payload.lobeUserId,
+    payload.northcxUserId,
     payload.installationId,
   );
   return claim;

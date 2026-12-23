@@ -68,16 +68,16 @@ vi.mock('@/server/services/heterogeneousAgent/operationPrincipal', async (import
 }));
 
 /**
- * A device run's own `LOBEHUB_JWT`: `caller:act`, started by `member-a` in
+ * A device run's own `NORTHCX_JWT`: `caller:act`, started by `member-a` in
  * `ws-1`, running on a machine (`device_id`) that `member-b` enrolled.
  */
 const runToken = {
-  aud: 'urn:lobehub:hetero-operation',
+  aud: 'urn:northcx:hetero-operation',
   capabilities: ['caller:act', 'hetero:ingest', 'hetero:finish'],
   device_id: 'private-of-b',
   exp: 2,
   iat: 1,
-  iss: 'urn:lobehub:internal',
+  iss: 'urn:northcx:internal',
   jti: 'jti-1',
   operation_id: 'op-1',
   purpose: 'hetero-operation',

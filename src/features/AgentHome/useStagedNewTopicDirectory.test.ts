@@ -14,9 +14,9 @@ const directories = vi.hoisted(() => [
     deviceId: 'device-b',
     deviceName: 'Main MBP',
     id: 'dir-b',
-    path: '/Users/me/Code/lobehub',
+    path: '/Users/me/Code/northcx',
     projectId: 'project-1',
-    projectName: 'LobeHub',
+    projectName: 'NorthCX',
   },
 ]);
 

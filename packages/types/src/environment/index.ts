@@ -181,7 +181,7 @@ const isRootPath = (path: string | undefined) => {
  *
  * One repository is checked out at the top of the working directory, as it
  * always was. Several are laid out side by side, each in a folder of its own
- * named after it (`lobehub/`, `lobe-ui/`), and the working directory itself is
+ * named after it (`northcx/`, `northcx-ui/`), and the working directory itself is
  * none of them. Nesting one checkout inside another would put the second
  * repository in the first one's working tree — untracked in its `git status`,
  * one `git add -A` away from being committed into it as an embedded repository,

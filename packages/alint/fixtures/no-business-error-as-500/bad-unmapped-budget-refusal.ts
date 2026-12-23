@@ -2,7 +2,7 @@
 // reader has no credits the runtime throws `{ errorType: 'InsufficientBudgetForModel' }`,
 // a plain object, and tRPC answers an empty-message 500
 // (production logs 2026-12-11: channel.createAwayDigest, 17 × 500 in one hour).
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 
 import { DEFAULT_MINI_MODEL, DEFAULT_MINI_PROVIDER } from '@/const/settings';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
@@ -14,7 +14,7 @@ import { AWAY_DIGEST_SCHEMA, buildAwayDigestPrompt, type MissedChannel } from '.
  * the app (`channel.createAwayDigest`) and paid from the reader's own quota.
  */
 export const writeAwayDigest = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   {
     channels,
     userId,

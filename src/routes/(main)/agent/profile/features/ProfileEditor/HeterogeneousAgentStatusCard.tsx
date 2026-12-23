@@ -58,9 +58,9 @@ const USER_PROVIDER_VALUE_PREFIX = 'provider:';
 
 const styles = stylex.create({
   card: {
-    paddingBlockStart: densityTokens['--lobe-density-card-padding'],
+    paddingBlockStart: densityTokens['--northcx-density-card-padding'],
     paddingBlockEnd: '4px',
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: cssVar.colorBorderSecondary,
@@ -70,7 +70,7 @@ const styles = stylex.create({
   },
   cardHeader: {
     display: 'flex',
-    gap: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
     alignItems: 'flex-start',
     justifyContent: 'space-between',
   },
@@ -113,7 +113,7 @@ const styles = stylex.create({
   // Every child of a detail list is a row, so "not the first child" is "a row after a row".
   detailRow: {
     display: 'flex',
-    gap: densityTokens['--lobe-density-section-gap'],
+    gap: densityTokens['--northcx-density-section-gap'],
     alignItems: 'center',
     minHeight: '48px',
     paddingBlock: '8px',
@@ -147,7 +147,7 @@ const styles = stylex.create({
     height: `${COMMAND_LINE_HEIGHT}px`,
     borderRadius: '999px',
     fontFamily: cssVar.fontFamilyCode,
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
   },
   commandInputWrap: {
     display: 'flex',
@@ -163,7 +163,7 @@ const styles = stylex.create({
     maxWidth: '100%',
     height: `${COMMAND_LINE_HEIGHT}px`,
     paddingBlock: 0,
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: cssVar.colorBorderSecondary,
@@ -185,7 +185,7 @@ const styles = stylex.create({
   commandText: {
     minWidth: 0,
     fontFamily: cssVar.fontFamilyCode,
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     lineHeight: '20px',
     color: cssVar.colorText,
   },
@@ -339,7 +339,7 @@ const CliHeterogeneousAgentStatusCard = memo<HeterogeneousAgentStatusCardProps>(
           label: (
             <ProviderItemRender
               name={t('heterogeneousStatus.apiMode.defaultProvider')}
-              provider="lobehub"
+              provider="northcx"
             />
           ),
           value: SERVER_DEFAULT_PROVIDER_VALUE,

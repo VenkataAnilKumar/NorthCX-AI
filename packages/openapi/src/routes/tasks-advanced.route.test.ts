@@ -62,14 +62,14 @@ const MEMBER = 'r10-task-member';
 const STRANGER = 'r10-task-stranger';
 const WORKSPACE = 'r10-task-ws';
 
-/** `sk-lh-` + 16 lowercase alphanumerics — the format the auth middleware checks. */
+/** `sk-ncx-` + 16 lowercase alphanumerics — the format the auth middleware checks. */
 const KEYS = {
-  chatOnly: 'sk-lh-r10taskchatonly1',
-  member: 'sk-lh-r10taskmember001',
-  ownerRead: 'sk-lh-r10taskownerrd01',
-  ownerWrite: 'sk-lh-r10taskownerwr01',
-  stranger: 'sk-lh-r10taskstranger1',
-  workspaceOwner: 'sk-lh-r10taskwsowner01',
+  chatOnly: 'sk-ncx-r10taskchatonly1',
+  member: 'sk-ncx-r10taskmember001',
+  ownerRead: 'sk-ncx-r10taskownerrd01',
+  ownerWrite: 'sk-ncx-r10taskownerwr01',
+  stranger: 'sk-ncx-r10taskstranger1',
+  workspaceOwner: 'sk-ncx-r10taskwsowner01',
 } as const;
 
 const call = (

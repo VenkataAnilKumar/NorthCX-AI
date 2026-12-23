@@ -1,7 +1,7 @@
 import { sql } from 'drizzle-orm';
 
 import { userMemoriesContexts } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 /**
  * The memory ids in a context's legacy `user_memory_ids` list, one row each, for a lateral join.
@@ -11,7 +11,7 @@ import type { LobeChatDatabase } from '../../type';
  * the user with every context: 40 million pairs for 10,000 memories and 4,000 contexts.
  * Distinct, because an id repeated in the list is still one parent.
  */
-export const contextMemoryIds = (db: LobeChatDatabase) =>
+export const contextMemoryIds = (db: NorthCXDatabase) =>
   db
     .selectDistinct({ memoryId: sql<string>`listed.id`.as('memory_id') })
     .from(

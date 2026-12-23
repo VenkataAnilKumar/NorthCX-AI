@@ -58,7 +58,7 @@ export const listLinearTeams = async (accessToken: string): Promise<LinearTeamSu
   do {
     const data = await linearGraphql<{ teams: Connection<LinearTeamSummary> }>(
       accessToken,
-      `query LobeTeams($first: Int!, $after: String) {
+      `query NorthCXTeams($first: Int!, $after: String) {
         teams(first: $first, after: $after) {
           nodes { id key name }
           pageInfo { hasNextPage endCursor }
@@ -83,7 +83,7 @@ export const listLinearProjects = async (
   do {
     const data = await linearGraphql<{ team: { projects: Connection<LinearProjectSummary> } }>(
       accessToken,
-      `query LobeTeamProjects($teamId: String!, $first: Int!, $after: String) {
+      `query NorthCXTeamProjects($teamId: String!, $first: Int!, $after: String) {
         team(id: $teamId) {
           projects(first: $first, after: $after) {
             nodes { id name }
@@ -138,7 +138,7 @@ export const getLinearProjectTeamIds = async (
       project: { teams: Connection<{ id: string }> } | null;
     }>(
       accessToken,
-      `query LobeProjectTeams($projectId: String!, $first: Int!, $after: String) {
+      `query NorthCXProjectTeams($projectId: String!, $first: Int!, $after: String) {
         project(id: $projectId) {
           teams(first: $first, after: $after) {
             nodes { id }
@@ -164,7 +164,7 @@ export const listLinearIssues = async (
 ): Promise<{ cursor?: string; hasMore: boolean; issues: LinearIssue[] }> => {
   const data = await linearGraphql<{ issues: Connection<LinearIssue> }>(
     accessToken,
-    `query LobeIssues($first: Int!, $after: String, $filter: IssueFilter, $includeArchived: Boolean) {
+    `query NorthCXIssues($first: Int!, $after: String, $filter: IssueFilter, $includeArchived: Boolean) {
       issues(first: $first, after: $after, orderBy: updatedAt, filter: $filter, includeArchived: $includeArchived) {
         nodes { ${ISSUE_FIELDS} }
         pageInfo { hasNextPage endCursor }
@@ -203,7 +203,7 @@ export const countLinearIssues = async (
   do {
     const data = await linearGraphql<{ issues: Connection<{ id: string }> }>(
       accessToken,
-      `query LobeIssueCount($first: Int!, $after: String, $filter: IssueFilter, $includeArchived: Boolean) {
+      `query NorthCXIssueCount($first: Int!, $after: String, $filter: IssueFilter, $includeArchived: Boolean) {
         issues(first: $first, after: $after, filter: $filter, includeArchived: $includeArchived) {
           nodes { id }
           pageInfo { hasNextPage endCursor }
@@ -234,7 +234,7 @@ const fetchLinearIssuesByIds = async (
     const batch = ids.slice(start, start + LINEAR_PAGE_SIZE);
     const data = await linearGraphql<{ issues: Connection<LinearIssue> }>(
       accessToken,
-      `query LobeIssuesById($first: Int!, $filter: IssueFilter) {
+      `query NorthCXIssuesById($first: Int!, $filter: IssueFilter) {
         issues(first: $first, filter: $filter, includeArchived: true) {
           nodes { ${ISSUE_FIELDS} }
           pageInfo { hasNextPage endCursor }
@@ -299,7 +299,7 @@ export const listLinearIssueComments = async (
     do {
       const data = await linearGraphql<{ comments: Connection<LinearIssueComment> }>(
         accessToken,
-        `query LobeIssueComments($first: Int!, $after: String, $filter: CommentFilter) {
+        `query NorthCXIssueComments($first: Int!, $after: String, $filter: CommentFilter) {
           comments(first: $first, after: $after, filter: $filter, orderBy: createdAt) {
             nodes {
               id body url createdAt issueId parentId

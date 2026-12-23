@@ -10,7 +10,7 @@ import {
 } from '@/business/server/agent-run/heteroInterventionReview';
 import { createStreamEventManager } from '@/server/modules/AgentRuntime/factory';
 
-const log = debug('lobe-server:ai-agent-hetero-intervention');
+const log = debug('northcx-server:ai-agent-hetero-intervention');
 
 /**
  * Schema for `aiAgent.submitHeteroIntervention` — the browser leg of remote

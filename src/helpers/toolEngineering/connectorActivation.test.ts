@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { ToolStoreState } from '@/store/tool/initialState';
-import type { LobeAgentChatConfig } from '@/types/agent';
+import type { NorthCXAgentChatConfig } from '@/types/agent';
 
 import {
   applyAgentConnectorActivation,
@@ -24,14 +24,14 @@ const toolState = {
   },
   agentSkillListMap: { all: [{ identifier: 'library-skill' }] },
   builtinSkills: [{ identifier: 'builtin-skill' }],
-  builtinTools: [{ identifier: 'lobe-image-generation' }],
+  builtinTools: [{ identifier: 'northcx-image-generation' }],
   composioServers: [{ identifier: 'gmail', status: 'active' }],
   connectors: [
     { identifier: 'custom-mcp', sourceType: 'custom', isEnabled: true, status: 'connected' },
-    { identifier: 'lobe-image-generation' },
+    { identifier: 'northcx-image-generation' },
   ],
   installedPlugins: [{ identifier: 'community-mcp' }, { identifier: 'library-skill' }],
-  lobehubSkillServers: [{ identifier: 'linear', status: 'connected' }],
+  northcxSkillServers: [{ identifier: 'linear', status: 'connected' }],
 } as unknown as ToolStoreState;
 
 describe('getConnectorIdentifiers', () => {
@@ -199,21 +199,21 @@ describe('resolveAgentConnectorActivation', () => {
 describe('applyAgentConnectorActivation', () => {
   it('leaves a connector that is on to the activator and keeps pinned tools and skills', () => {
     const connectors = resolveAgentConnectorActivation(
-      { plugins: ['gmail', 'lobe-image-generation', 'library-skill'] },
+      { plugins: ['gmail', 'northcx-image-generation', 'library-skill'] },
       [],
       toolState,
     );
 
     expect(
       applyAgentConnectorActivation(
-        ['gmail', 'lobe-image-generation', 'library-skill'],
+        ['gmail', 'northcx-image-generation', 'library-skill'],
         connectors,
       ),
-    ).toEqual(['lobe-image-generation', 'library-skill']);
+    ).toEqual(['northcx-image-generation', 'library-skill']);
   });
 
   it('keeps an opted-in connector discoverable despite a legacy manual preference', () => {
-    const chatConfig: LobeAgentChatConfig = { skillActivateMode: 'manual' };
+    const chatConfig: NorthCXAgentChatConfig = { skillActivateMode: 'manual' };
     const connectors = resolveAgentConnectorActivation(
       {
         chatConfig,

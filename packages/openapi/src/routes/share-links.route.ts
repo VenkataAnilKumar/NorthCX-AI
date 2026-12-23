@@ -57,7 +57,7 @@ const SHARE_LINK_EXAMPLE = {
   resourceId: 'tpc_abc123',
   resourceType: 'topic',
   shareId: 'b3c1f6e2-7f1d-4a59-9d0b-1f6c2a8e4d11',
-  url: 'https://app.lobehub.com/share/t/b3c1f6e2-7f1d-4a59-9d0b-1f6c2a8e4d11',
+  url: 'https://app.example.com/share/t/b3c1f6e2-7f1d-4a59-9d0b-1f6c2a8e4d11',
   viewCount: null,
 } as const;
 

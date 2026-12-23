@@ -32,7 +32,7 @@ export const selectBindableAgents = (
  * Where to take the user right after binding an existing agent to a device:
  * - External CLI runtimes (`claude-code`, `codex`, …) open on `/agent/:id/environment`
  *   so the CLI availability probe and install instructions run on the target machine.
- * - Regular LobeHub agents open directly on their conversation `/agent/:id`.
+ * - Regular NorthCX agents open directly on their conversation `/agent/:id`.
  */
 export const resolvePostBindAgentUrl = (
   agent: Pick<SidebarAgentItem, 'heterogeneousType' | 'id'>,

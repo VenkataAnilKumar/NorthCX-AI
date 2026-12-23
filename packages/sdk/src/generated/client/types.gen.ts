@@ -14,12 +14,12 @@ export interface Config<T extends ClientOptions = ClientOptions>
   extends Omit<RequestInit, 'body' | 'headers' | 'method'>, CoreConfig {
   /**
    * Retries on 408/429/5xx and network errors, for idempotent methods or a
-   * POST with an `idempotencyKey` only. Applied by `createLobeHub`; default 2.
+   * POST with an `idempotencyKey` only. Applied by `createNorthCX`; default 2.
    */
   maxRetries?: number;
   /**
    * Milliseconds to wait for the response headers, per attempt; `0` disables.
-   * Applied by `createLobeHub`; default 600000 (10 minutes).
+   * Applied by `createNorthCX`; default 600000 (10 minutes).
    */
   timeout?: number;
   /**

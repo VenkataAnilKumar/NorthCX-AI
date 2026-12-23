@@ -124,7 +124,7 @@ const resolveWorkingDirectory = async (
   // reaches the model. An empty directory cannot be damaged that way, and the
   // notice plus the visible `pwd` make the move impossible to miss.
   try {
-    const fallback = await mkdtemp(path.join(fallbackRoot ?? os.tmpdir(), 'lobehub-cwd-fallback-'));
+    const fallback = await mkdtemp(path.join(fallbackRoot ?? os.tmpdir(), 'northcx-cwd-fallback-'));
     return {
       cwd: fallback,
       notice: `${reason}. Falling back to ${fallback}.`,

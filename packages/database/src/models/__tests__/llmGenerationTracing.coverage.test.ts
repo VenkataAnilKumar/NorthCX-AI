@@ -4,10 +4,10 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { llmGenerationTracing, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { LlmGenerationTracingModel } from '../llmGenerationTracing';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 't863-llm-trace-cov-user';
 const tracingId = '8f6b2c1e-4d3a-4b5c-9e7f-0a1b2c3d4e5f';

@@ -11,7 +11,7 @@ export interface ProjectComposerAgent {
 
 /**
  * Who the project home composer can hand a message to: the project's main
- * agent first, then its enabled members. A main agent that fell back to LobeAI
+ * agent first, then its enabled members. A main agent that fell back to NorthCXAI
  * has no member row, so it is listed by id alone and the caller fills in its
  * meta.
  */

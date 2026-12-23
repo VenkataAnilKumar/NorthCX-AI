@@ -3,12 +3,12 @@ import {
   GroupAgentBuilderApiName,
   GroupAgentBuilderIdentifier,
 } from '@northcx/builtin-tool-group-agent-builder';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 
 import { MessageModel } from '@/database/models/message';
 
 interface ResolveBuilderGroupIdParams {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /** The group the run was opened on (`state.origin.editingGroupId`). */
   editingGroupId?: string;
   /** The branch the run is on; `null`/absent means the main conversation. */
@@ -53,7 +53,7 @@ export const resolveBuilderGroupId = async ({
 interface AwaitingSiblingCreateGroupParams {
   /** The assistant message that issued this tool call (and its siblings). */
   assistantMessageId?: string;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   toolCallId?: string;
   userId: string;
   workspaceId?: string;

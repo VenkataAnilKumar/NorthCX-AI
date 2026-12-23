@@ -1,4 +1,4 @@
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DocumentModel } from '@/database/models/document';
@@ -38,7 +38,7 @@ describe('DocumentService.assertCanWriteBody', () => {
     });
   });
 
-  const service = () => new DocumentService({} as LobeChatDatabase, 'user-1', 'ws-1');
+  const service = () => new DocumentService({} as NorthCXDatabase, 'user-1', 'ws-1');
 
   it('refuses a workspace page whose lock another session holds', async () => {
     lock.canWrite.mockResolvedValue(false);

@@ -79,16 +79,16 @@ export const composioExecutor: RemoteToolExecutor = async (p, context) => {
   return createFailedResult('Composio tool returned empty result');
 };
 
-export const lobehubSkillExecutor: RemoteToolExecutor = async (p, context) => {
+export const northcxSkillExecutor: RemoteToolExecutor = async (p, context) => {
   // payload.identifier is the provider id (e.g., 'linear', 'microsoft')
   const provider = p.identifier;
 
   // Parse arguments
   const args = safeParseJSON(p.arguments) || {};
 
-  // Call LobeHub Skill tool via store action
+  // Call NorthCX Skill tool via store action
   // topicId comes from message context, not global active state
-  const result = await useToolStore.getState().callLobehubSkillTool({
+  const result = await useToolStore.getState().callNorthCXSkillTool({
     agentId: context?.agentId,
     args,
     provider,

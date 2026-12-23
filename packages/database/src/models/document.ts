@@ -40,7 +40,7 @@ import {
   nextDocumentUpdatedAt,
   works,
 } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { documentMatchesAccessScope } from '../utils/documentVisibility';
 import { notFileBackedPlaceholder } from '../utils/fileBackedPlaceholder';
 import {
@@ -108,7 +108,7 @@ export const DOCUMENT_TRANSFER_FOREIGN_ROWS =
 
 export class DocumentModel {
   private userId: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private workspaceId?: string;
   private documentAccessScope: DocumentAccessScope;
   /**
@@ -123,7 +123,7 @@ export class DocumentModel {
   private callerAgentVisibility?: 'private' | 'public' | null;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     callerAgentVisibility?: 'private' | 'public' | null,
@@ -632,7 +632,7 @@ export class DocumentModel {
     visibility: 'private' | 'public',
   ): Promise<{ documentIds: string[] }> => {
     return this.db.transaction(async (trx) => {
-      const result = await (trx as LobeChatDatabase)
+      const result = await (trx as NorthCXDatabase)
         .update(documents)
         .set({ visibility })
         .where(and(eq(documents.id, rootId), this.ownership(), eq(documents.userId, this.userId)))
@@ -658,7 +658,7 @@ export class DocumentModel {
       // The paired row this mirrors is always the caller's own.
       const fileId = result[0].fileId;
       if (fileId) {
-        await (trx as LobeChatDatabase)
+        await (trx as NorthCXDatabase)
           .update(files)
           .set({ visibility })
           .where(
@@ -676,7 +676,7 @@ export class DocumentModel {
       // Mirror visibility onto existing Work projections in the same
       // transaction. Scope without works.visibility so a promotion can
       // update rows that are currently private.
-      await (trx as LobeChatDatabase)
+      await (trx as NorthCXDatabase)
         .update(works)
         .set({ visibility })
         .where(
@@ -700,7 +700,7 @@ export class DocumentModel {
    */
   private collectSubtree = async (
     rootId: string,
-    runner: LobeChatDatabase = this.db,
+    runner: NorthCXDatabase = this.db,
   ): Promise<DocumentItem[]> => {
     const root = await runner.query.documents.findFirst({
       where: and(this.ownership(), eq(documents.id, rootId)),
@@ -724,7 +724,7 @@ export class DocumentModel {
 
   countFileUsageInSubtree = async (
     rootId: string,
-    runner: LobeChatDatabase = this.db,
+    runner: NorthCXDatabase = this.db,
   ): Promise<number> => {
     const subtree = await this.collectSubtree(rootId, runner);
     if (subtree.length === 0) return 0;
@@ -768,7 +768,7 @@ export class DocumentModel {
    */
   private hasForeignRows = async (
     subtree: { id: string; userId: string }[],
-    runner: LobeChatDatabase,
+    runner: NorthCXDatabase,
   ): Promise<boolean> => {
     if (subtree.some((doc) => doc.userId !== this.userId)) return true;
 
@@ -817,8 +817,8 @@ export class DocumentModel {
     },
   ): Promise<{ documentIds: string[] }> => {
     return this.db.transaction(async (trx) => {
-      const scopedTrx = new DocumentModel(trx as LobeChatDatabase, this.userId, this.workspaceId);
-      const subtree = await scopedTrx.collectSubtree(documentId, trx as LobeChatDatabase);
+      const scopedTrx = new DocumentModel(trx as NorthCXDatabase, this.userId, this.workspaceId);
+      const subtree = await scopedTrx.collectSubtree(documentId, trx as NorthCXDatabase);
       if (subtree.length === 0) throw new Error('Document not found');
 
       const ids = subtree.map((d) => d.id);
@@ -827,7 +827,7 @@ export class DocumentModel {
       // take FOR UPDATE on the document row before stamping a workspace, so
       // they either commit before this point (and are seen by the recheck
       // below) or block until this transfer commits and then re-validate.
-      await (trx as LobeChatDatabase)
+      await (trx as NorthCXDatabase)
         .select({ id: documents.id })
         .from(documents)
         .where(inArray(documents.id, ids))
@@ -835,7 +835,7 @@ export class DocumentModel {
 
       if (
         options?.forbidForeignRows &&
-        (await scopedTrx.hasForeignRows(subtree, trx as LobeChatDatabase))
+        (await scopedTrx.hasForeignRows(subtree, trx as NorthCXDatabase))
       ) {
         throw new Error(DOCUMENT_TRANSFER_FOREIGN_ROWS);
       }
@@ -850,66 +850,66 @@ export class DocumentModel {
       for (const doc of subtree) {
         if (!doc.slug) continue;
         const slug = await this.findAvailableSlug(
-          trx as LobeChatDatabase,
+          trx as NorthCXDatabase,
           doc.slug,
           targetWorkspaceId,
           targetUserId,
           doc.id,
         );
         if (slug !== doc.slug) {
-          await (trx as LobeChatDatabase)
+          await (trx as NorthCXDatabase)
             .update(documents)
             .set({ slug })
             .where(eq(documents.id, doc.id));
         }
       }
 
-      await (trx as LobeChatDatabase)
+      await (trx as NorthCXDatabase)
         .update(documents)
         .set({ ...ownershipUpdate, ...visibilityUpdate })
         .where(inArray(documents.id, ids));
 
       if (targetWorkspaceId) {
-        await (trx as LobeChatDatabase)
+        await (trx as NorthCXDatabase)
           .update(documentComments)
           // A scope transfer is not an author edit. Preserve updatedAt to bypass
           // the schema's Drizzle $onUpdate hook.
           .set({ updatedAt: documentComments.updatedAt, workspaceId: targetWorkspaceId })
           .where(inArray(documentComments.documentId, ids));
 
-        await (trx as LobeChatDatabase)
+        await (trx as NorthCXDatabase)
           .update(documentCommentMentions)
           .set({ workspaceId: targetWorkspaceId })
           .where(
             inArray(
               documentCommentMentions.commentId,
-              (trx as LobeChatDatabase)
+              (trx as NorthCXDatabase)
                 .select({ id: documentComments.id })
                 .from(documentComments)
                 .where(inArray(documentComments.documentId, ids)),
             ),
           );
 
-        await (trx as LobeChatDatabase)
+        await (trx as NorthCXDatabase)
           .update(documentLikes)
           .set({ workspaceId: targetWorkspaceId })
           .where(inArray(documentLikes.documentId, ids));
       } else {
         // Comments are Workspace assets and cannot follow a document into personal scope.
         // Mention rows are removed by the comment FK cascade.
-        await (trx as LobeChatDatabase)
+        await (trx as NorthCXDatabase)
           .delete(documentComments)
           .where(inArray(documentComments.documentId, ids));
 
         // Likes are Workspace reactions too; a personal document has no like surface.
-        await (trx as LobeChatDatabase)
+        await (trx as NorthCXDatabase)
           .delete(documentLikes)
           .where(inArray(documentLikes.documentId, ids));
       }
 
       // Move files anchored to these documents; their visibility mirrors the
       // document subtree in workspace scope.
-      await (trx as LobeChatDatabase)
+      await (trx as NorthCXDatabase)
         .update(files)
         .set({ ...ownershipUpdate, ...visibilityUpdate })
         .where(inArray(files.parentId, ids));
@@ -917,7 +917,7 @@ export class DocumentModel {
       // History reads filter on the denormalized scope. A workspace target
       // filters on `workspace_id` alone, so authors keep their attribution; a
       // personal target reads `user_id = owner`, so the new owner takes every version.
-      await (trx as LobeChatDatabase)
+      await (trx as NorthCXDatabase)
         .update(documentHistories)
         .set(
           targetWorkspaceId
@@ -941,8 +941,8 @@ export class DocumentModel {
     targetVisibility?: 'private' | 'public',
   ): Promise<{ rootId: string }> => {
     return this.db.transaction(async (trx) => {
-      const scopedTrx = new DocumentModel(trx as LobeChatDatabase, this.userId, this.workspaceId);
-      const subtree = await scopedTrx.collectSubtree(documentId, trx as LobeChatDatabase);
+      const scopedTrx = new DocumentModel(trx as NorthCXDatabase, this.userId, this.workspaceId);
+      const subtree = await scopedTrx.collectSubtree(documentId, trx as NorthCXDatabase);
       if (subtree.length === 0) throw new Error('Document not found');
 
       // Visibility only applies when landing in a workspace.
@@ -971,14 +971,14 @@ export class DocumentModel {
         let newSlug = original.slug;
         if (newSlug) {
           newSlug = await this.findAvailableSlug(
-            trx as LobeChatDatabase,
+            trx as NorthCXDatabase,
             newSlug,
             targetWorkspaceId,
             targetUserId,
           );
         }
 
-        const inserted = (await (trx as LobeChatDatabase)
+        const inserted = (await (trx as NorthCXDatabase)
           .insert(documents)
           .values({
             accessedAt: original.accessedAt,
@@ -1020,7 +1020,7 @@ export class DocumentModel {
    * Tries `slug`, `slug-1`, …, `slug-99`. Mirrors the agent transfer behavior.
    */
   private findAvailableSlug = async (
-    runner: LobeChatDatabase,
+    runner: NorthCXDatabase,
     baseSlug: string,
     targetWorkspaceId: string | null,
     targetUserId: string,

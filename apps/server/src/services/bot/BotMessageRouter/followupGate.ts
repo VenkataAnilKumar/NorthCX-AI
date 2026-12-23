@@ -9,7 +9,7 @@ import { getOriginMessageId } from '../mergeMessages';
 import { resolveChannelKeys } from '../wake/platformFacts';
 import type { BotWakeEntryPoint, BotWakeRecorder } from './wakeDecision';
 
-const log = debug('lobe-server:bot:followup-gate');
+const log = debug('northcx-server:bot:followup-gate');
 
 export interface FollowupGateDeps {
   applicationId: string;

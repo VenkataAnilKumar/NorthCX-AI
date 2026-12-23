@@ -3,7 +3,7 @@ import { isRecord } from '@northcx/utils/object';
 import type { PartialDeep } from 'type-fest';
 
 import { AppLocalStorage } from '@/libs/replica/storage';
-import type { LobeUser, UserPreference } from '@/types/user';
+import type { NorthCXUser, UserPreference } from '@/types/user';
 import type { UserSettings } from '@/types/user/settings';
 
 export interface UserDisplaySnapshot {
@@ -26,7 +26,7 @@ export interface UserDisplaySnapshot {
  * server passes unknown sections through.
  */
 const storage = new AppLocalStorage<UserDisplaySnapshot>({
-  namespace: 'lobehub:user-display-snapshot:v1',
+  namespace: 'northcx:user-display-snapshot:v1',
 });
 const snapshotKey = (userId: string) => ({ queryKey: 'display', scope: userId });
 
@@ -90,8 +90,8 @@ const sanitizeSnapshot = (value: unknown): UserDisplaySnapshot | undefined => {
 
 export const userFromDisplaySnapshot = (
   snapshot: UserDisplaySnapshot | undefined,
-  identity: LobeUser,
-): LobeUser => ({
+  identity: NorthCXUser,
+): NorthCXUser => ({
   ...(snapshot && {
     avatar: snapshot.avatar,
     email: snapshot.email,

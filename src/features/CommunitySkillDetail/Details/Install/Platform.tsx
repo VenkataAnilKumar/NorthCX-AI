@@ -125,16 +125,16 @@ const Platform = memo<PlatformProps>(
 
     const agentPrompt = `Curl ${getSkillInstructionsUrl(identifier || '<skill-identifier>')}, then follow the instructions to set up the skills marketplace and install the skill. Once installed, read the SKILL.md file in the installed directory and follow its instructions to complete the task.`;
 
-    const handleUseOnLobeAI = useCallback(() => {
+    const handleUseOnNorthCXAI = useCallback(() => {
       if (!inboxAgentId) return;
 
-      // Send message to LobeAI
+      // Send message to NorthCXAI
       sendMessage({
         context: { agentId: inboxAgentId },
         message: agentPrompt,
       });
 
-      // Navigate to LobeAI chat session; in the modal the host outlives the
+      // Navigate to NorthCXAI chat session; in the modal the host outlives the
       // router, so dismiss the detail alongside the navigation
       navigate(AGENT_CHAT_URL(inboxAgentId, mobile));
       close?.();
@@ -191,9 +191,9 @@ const Platform = memo<PlatformProps>(
                 icon={<Avatar avatar={DEFAULT_INBOX_AVATAR} size={18} />}
                 size={'large'}
                 variant={'primary'}
-                onClick={handleUseOnLobeAI}
+                onClick={handleUseOnNorthCXAI}
               >
-                {t('skills.details.sidebar.agent.useOnLobeAI')}
+                {t('skills.details.sidebar.agent.useOnNorthCXAI')}
               </Button>
             </Flexbox>
           </Flexbox>

@@ -62,7 +62,7 @@ describe('@lobehub/ui StyleX tokens', () => {
     expect(readFileSync(mediaFile, 'utf8')).toContain('export const media = stylex.defineConsts(');
 
     const options = {
-      classNamePrefix: 'lh',
+      classNamePrefix: 'ncx',
       dev: false,
       runtimeInjection: false,
       test: false,
@@ -90,7 +90,7 @@ describe('@lobehub/ui StyleX tokens', () => {
 
     expect(css).toContain('color:var(--lobe-color-text)');
     expect(css).toContain('@media (max-width: 575.98px)');
-    expect(css).toMatch(/\.lh/);
+    expect(css).toMatch(/\.ncx/);
     expect(css.match(/var\(--(?!lobe-)[^)]+\)/g)).toBeNull();
   });
 });
@@ -134,7 +134,7 @@ export const overlay = stylex.defineConsts({ ring: '3px solid rgb(1, 2, 3)' });
             plugin,
             {
               aliases,
-              classNamePrefix: 'lh',
+              classNamePrefix: 'ncx',
               dev: false,
               runtimeInjection: false,
               test: false,

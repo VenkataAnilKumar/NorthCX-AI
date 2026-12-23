@@ -1,7 +1,7 @@
 import type { DashboardItemLayout } from '@northcx/types';
 
 import type { DashboardItemRow, DashboardRow } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { dashboardRouter } from '@/server/routers/lambda/dashboard';
 
 import { BaseService } from '../common/base.service';
@@ -60,7 +60,7 @@ const toItem = (row: DashboardItemRow): DashboardItemResponse => ({
 export class DashboardRestService extends BaseService {
   private readonly caller: ReturnType<typeof dashboardRouter.createCaller>;
 
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
     this.caller = dashboardRouter.createCaller({ userId: this.userId, workspaceId });
   }

@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ModelRuntime } from '../../core/ModelRuntime';
 import { providerRuntimeMap } from '../../runtimeMap';
 import { getModelPricing } from '../../utils/getModelPricing';
-import { LobeDoubaoSpeechAI } from './index';
+import { NorthCXDoubaoSpeechAI } from './index';
 
 vi.mock('../../utils/getModelPricing', () => ({ getModelPricing: vi.fn() }));
 
@@ -19,7 +19,7 @@ const streamResponse = () =>
     ].join('\n'),
   );
 
-describe('LobeDoubaoSpeechAI', () => {
+describe('NorthCXDoubaoSpeechAI', () => {
   let fetchMock: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
@@ -43,28 +43,28 @@ describe('LobeDoubaoSpeechAI', () => {
       ['an App ID without its Access Token', { appId: 'app' }],
       ['an Access Token without its App ID', { accessToken: 'token' }],
     ])('throws InvalidProviderAPIKey with %s', (_, params) => {
-      expect(() => new LobeDoubaoSpeechAI(params)).toThrow(
+      expect(() => new NorthCXDoubaoSpeechAI(params)).toThrow(
         expect.objectContaining({ errorType: AgentRuntimeErrorType.InvalidProviderAPIKey }),
       );
     });
 
     it('accepts either console credentials', () => {
-      expect(() => new LobeDoubaoSpeechAI({ apiKey: 'k' })).not.toThrow();
-      expect(() => new LobeDoubaoSpeechAI({ accessToken: 't', appId: 'a' })).not.toThrow();
+      expect(() => new NorthCXDoubaoSpeechAI({ apiKey: 'k' })).not.toThrow();
+      expect(() => new NorthCXDoubaoSpeechAI({ accessToken: 't', appId: 'a' })).not.toThrow();
     });
 
     it('defaults to the openspeech host and accepts an override', () => {
-      expect(new LobeDoubaoSpeechAI({ apiKey: 'k' }).baseURL).toBe(
+      expect(new NorthCXDoubaoSpeechAI({ apiKey: 'k' }).baseURL).toBe(
         'https://openspeech.bytedance.com',
       );
       expect(
-        new LobeDoubaoSpeechAI({ apiKey: 'k', baseURL: 'https://proxy.example.com/' }).baseURL,
+        new NorthCXDoubaoSpeechAI({ apiKey: 'k', baseURL: 'https://proxy.example.com/' }).baseURL,
       ).toBe('https://proxy.example.com');
     });
   });
 
   it('synthesizes with the legacy credentials through the configured host', async () => {
-    const runtime = new LobeDoubaoSpeechAI({
+    const runtime = new NorthCXDoubaoSpeechAI({
       accessToken: 'token',
       appId: 'app',
       baseURL: 'https://proxy.example.com',
@@ -85,7 +85,7 @@ describe('LobeDoubaoSpeechAI', () => {
   });
 
   it('uses its provider id for pricing, overridable for custom providers', async () => {
-    await new LobeDoubaoSpeechAI({ apiKey: 'k', id: 'my-doubao' }).textToSpeech({
+    await new NorthCXDoubaoSpeechAI({ apiKey: 'k', id: 'my-doubao' }).textToSpeech({
       input: 'Hi',
       model: 'seed-tts-2.0',
       voice: VOICE,
@@ -96,13 +96,13 @@ describe('LobeDoubaoSpeechAI', () => {
 
   describe('via ModelRuntime', () => {
     it("is registered in the runtime map under 'doubaospeech'", () => {
-      expect(providerRuntimeMap.doubaospeech).toBe(LobeDoubaoSpeechAI);
+      expect(providerRuntimeMap.doubaospeech).toBe(NorthCXDoubaoSpeechAI);
     });
 
     it("initializes from the provider id 'doubaospeech' instead of falling back to OpenAI", () => {
       const runtime = ModelRuntime.initializeWithProvider('doubaospeech', { apiKey: 'k' });
 
-      expect(runtime['_runtime']).toBeInstanceOf(LobeDoubaoSpeechAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXDoubaoSpeechAI);
     });
 
     it('rejects initialization without credentials', () => {

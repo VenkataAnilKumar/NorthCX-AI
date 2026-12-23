@@ -1,4 +1,4 @@
-import type { ILobeAgentRuntimeErrorType } from './error';
+import type { INorthCXAgentRuntimeErrorType } from './error';
 
 /**
  * Provider-neutral music generation params. Each provider maps the fields it supports and
@@ -42,7 +42,7 @@ export interface MusicGenerationParams {
 }
 
 export interface CreateMusicPayload {
-  /** LobeHub model id */
+  /** NorthCX model id */
   model: string;
   params: MusicGenerationParams;
 }
@@ -112,7 +112,7 @@ export type MusicTaskStatus = 'failed' | 'pending' | 'success';
 export type PollMusicStatusResult =
   | { status: 'pending' }
   | { status: 'success'; tracks: MusicTrack[] }
-  | { error: string; errorType: ILobeAgentRuntimeErrorType; status: 'failed' };
+  | { error: string; errorType: INorthCXAgentRuntimeErrorType; status: 'failed' };
 
 /**
  * `success` carries playable tracks; `pending` carries the provider task id to pass to

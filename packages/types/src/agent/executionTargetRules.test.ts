@@ -42,7 +42,7 @@ describe('describeLockedDevicePicker', () => {
     const hint = describeLockedDevicePicker(offlineBoundDevice);
 
     expect(hint).toContain('Tell the user to reconnect it (Acme desktop app or `lh connect`).');
-    expect(hint).not.toContain('LobeHub');
+    expect(hint).not.toContain('NorthCX');
   });
 
   it('tells the model to retry while a managed device starts', async () => {

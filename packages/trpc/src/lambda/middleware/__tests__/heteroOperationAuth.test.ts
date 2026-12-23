@@ -35,7 +35,7 @@ vi.mock('@/database/models/workspace', () => ({
 }));
 
 vi.mock('@/envs/auth', () => ({
-  LOBE_CHAT_OIDC_AUTH_HEADER: 'Oidc-Auth',
+  NORTHCX_OIDC_AUTH_HEADER: 'Oidc-Auth',
   authEnv: mockAuthEnv,
 }));
 
@@ -91,7 +91,7 @@ describe('heteroOperationAuth middleware', () => {
       kind: 'operation',
       operation: expect.objectContaining({
         capabilities: ['model:invoke'],
-        iss: 'urn:lobehub:internal',
+        iss: 'urn:northcx:internal',
         model: 'gpt-server',
         operation_id: 'op-1',
         provider_id: 'openai',

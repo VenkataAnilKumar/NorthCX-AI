@@ -14,7 +14,7 @@ import type { JSONSchema7 } from 'json-schema';
 import { systemPrompt } from './systemRole';
 import { MemoryApiName } from './types';
 
-export const MemoryIdentifier = 'lobe-user-memory';
+export const MemoryIdentifier = 'northcx-user-memory';
 
 const timeIntentSelectorEnum = [
   'today',
@@ -1160,7 +1160,7 @@ export const MemoryManifest: BuiltinToolManifest = {
       parameters: removeLayerParameters,
     },
   ],
-  identifier: 'lobe-user-memory',
+  identifier: 'northcx-user-memory',
   meta: {
     avatar: '🧠',
     description:

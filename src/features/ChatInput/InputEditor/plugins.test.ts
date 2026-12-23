@@ -54,7 +54,7 @@ describe('createChatInputRichPlugins math', () => {
   });
 
   it('keeps shell variables in a pasted command as plain text', () => {
-    const command = 'echo "LOBEHUB_CLI=$LOBEHUB_CLI"; ls -la /proc/1/exe /proc/$PPID/exe 2>&1';
+    const command = 'echo "NORTHCX_CLI=$NORTHCX_CLI"; ls -la /proc/1/exe /proc/$PPID/exe 2>&1';
     const snapshot = importMessage(command);
 
     expect(hasNodeType(snapshot.editorData, 'math')).toBe(false);

@@ -21,7 +21,7 @@ import type { DecisionWireAdapter } from './shared';
 import { InvalidDecisionResponseError } from './shared';
 import { systemOneDecisionAdapter } from './systemOne';
 
-const log = createDebug('lobe-model-runtime:decide');
+const log = createDebug('northcx-model-runtime:decide');
 
 const adapters = {
   openai: openaiDecisionAdapter,

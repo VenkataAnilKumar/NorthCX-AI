@@ -27,7 +27,7 @@ const UPSTREAM_FAULT_STATUS = 470;
 /**
  * What a criteria / goal-plan draft procedure throws for a failed model call.
  *
- * A model-runtime refusal the caller can act on (the `lobehub` provider's 403
+ * A model-runtime refusal the caller can act on (the `northcx` provider's 403
  * usage block for a user who has not finished onboarding, a budget or plan
  * limit, an invalid key, a BYOK provider 4xx) maps to its spec's 4xx, marked
  * silent: it is an expected outcome, not a server fault, and its cause holds no

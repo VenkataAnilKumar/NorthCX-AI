@@ -27,11 +27,11 @@ export const AuthorizeDeviceCredential = ({
     onApprovalBlockedChange?.(!complete);
   }, [complete, onApprovalBlockedChange]);
 
-  if (!complete) return <Text>{t('builtins.lobe-creds.consent.incomplete')}</Text>;
+  if (!complete) return <Text>{t('builtins.northcx-creds.consent.incomplete')}</Text>;
 
   return (
     <Flexbox gap={8} paddingInline={10}>
-      <Text weight={600}>{t('builtins.lobe-creds.apiName.authorizeDeviceCredential')}</Text>
+      <Text weight={600}>{t('builtins.northcx-creds.apiName.authorizeDeviceCredential')}</Text>
       <Descriptions
         styles={{ content: { overflowWrap: 'anywhere' } }}
         items={[
@@ -41,19 +41,19 @@ export const AuthorizeDeviceCredential = ({
                 <bdi>{key}</bdi> (#{credentialId})
               </>
             ),
-            label: t('builtins.lobe-creds.consent.credential'),
+            label: t('builtins.northcx-creds.consent.credential'),
           },
-          { children: <bdi>{deviceId}</bdi>, label: t('builtins.lobe-creds.consent.device') },
+          { children: <bdi>{deviceId}</bdi>, label: t('builtins.northcx-creds.consent.device') },
           {
             children:
               workspaceId === null
-                ? t('builtins.lobe-remote-device.render.scope.personal')
-                : t('builtins.lobe-creds.consent.workspace', { id: workspaceId }),
-            label: t('builtins.lobe-creds.consent.scope'),
+                ? t('builtins.northcx-remote-device.render.scope.personal')
+                : t('builtins.northcx-creds.consent.workspace', { id: workspaceId }),
+            label: t('builtins.northcx-creds.consent.scope'),
           },
         ]}
       />
-      <Text>{t('builtins.lobe-creds.consent.limit')}</Text>
+      <Text>{t('builtins.northcx-creds.consent.limit')}</Text>
     </Flexbox>
   );
 };

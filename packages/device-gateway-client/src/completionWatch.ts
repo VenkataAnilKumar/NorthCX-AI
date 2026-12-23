@@ -7,7 +7,7 @@ import type {
 
 type ToolResult = ToolCallResponseMessage['result'];
 
-const LOCAL_SYSTEM_IDENTIFIER = 'lobe-local-system';
+const LOCAL_SYSTEM_IDENTIFIER = 'northcx-local-system';
 
 /** Longest a device keeps a finished result it could not deliver. */
 export const DEFAULT_COMPLETION_MAX_AGE_MS = 2 * 60 * 60 * 1000;

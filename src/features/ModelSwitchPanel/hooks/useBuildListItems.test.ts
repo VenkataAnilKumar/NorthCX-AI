@@ -49,16 +49,16 @@ describe('buildListItems providers', () => {
   const catalog = [
     provider('openai', [model('gpt-6-sol', 'GPT-6 Sol'), model('gpt-6-terra', 'GPT-6 Terra')]),
     provider('githubcopilot', [model('gpt-6-sol', 'GPT-6 Sol')]),
-    provider('lobehub', [
+    provider('northcx', [
       model('claude-sonnet-5', 'Claude Sonnet 5'),
       model('gpt-6-sol', 'GPT-6 Sol'),
     ]),
   ];
 
-  it('lists one rail entry per provider, lobehub first, then the user order', () => {
+  it('lists one rail entry per provider, northcx first, then the user order', () => {
     const view = buildListItems(catalog);
 
-    expect(providerIds(view)).toEqual(['lobehub', 'openai', 'githubcopilot']);
+    expect(providerIds(view)).toEqual(['northcx', 'openai', 'githubcopilot']);
     expect(view.providers[1]).toEqual({ id: 'openai', name: 'openai', source: 'builtin' });
   });
 
@@ -79,13 +79,13 @@ describe('buildListItems providers', () => {
   it('opens on the first provider when the current one is not listed', () => {
     const view = buildListItems(catalog, { currentProvider: 'gone' });
 
-    expect(view.activeProvider).toBe('lobehub');
+    expect(view.activeProvider).toBe('northcx');
     expect(listedIds(view)).toEqual(['claude-sonnet-5', 'gpt-6-sol']);
   });
 
   it('lists only the picked provider, and ignores a pick that no longer exists', () => {
     expect(
-      listedIds(buildListItems(catalog, { currentProvider: 'lobehub', provider: 'openai' })),
+      listedIds(buildListItems(catalog, { currentProvider: 'northcx', provider: 'openai' })),
     ).toEqual(['gpt-6-sol', 'gpt-6-terra']);
     expect(
       buildListItems(catalog, { currentProvider: 'githubcopilot', provider: 'gone' })
@@ -103,7 +103,7 @@ describe('buildListItems providers', () => {
     const view = buildListItems(catalog, { provider: 'openai', searchKeyword: 'sonnet' });
 
     expect(view.activeProvider).toBeUndefined();
-    expect(providerIds(view)).toEqual(['lobehub', 'openai', 'githubcopilot']);
+    expect(providerIds(view)).toEqual(['northcx', 'openai', 'githubcopilot']);
     expect(listedIds(view)).toEqual(['claude-sonnet-5']);
   });
 
@@ -114,7 +114,7 @@ describe('buildListItems providers', () => {
       expect.objectContaining({
         data: expect.objectContaining({
           providers: [
-            expect.objectContaining({ id: 'lobehub' }),
+            expect.objectContaining({ id: 'northcx' }),
             expect.objectContaining({ id: 'openai' }),
             expect.objectContaining({ id: 'githubcopilot' }),
           ],
@@ -181,10 +181,10 @@ describe('buildListItems providers', () => {
 describe('buildListItems ordering', () => {
   it('should stably move matching models after other models within a provider', () => {
     const view = buildListItems(
-      [provider('lobehub', [model('pro-a'), model('normal-a'), model('pro-b'), model('normal-b')])],
+      [provider('northcx', [model('pro-a'), model('normal-a'), model('pro-b'), model('normal-b')])],
       {
         sortModelLast: (modelId, providerId) =>
-          providerId === 'lobehub' && modelId.startsWith('pro-'),
+          providerId === 'northcx' && modelId.startsWith('pro-'),
       },
     );
 
@@ -193,11 +193,11 @@ describe('buildListItems ordering', () => {
 
   it('should judge a model as last per provider', () => {
     const catalog = [
-      provider('lobehub', [model('mixed-pro', 'Mixed'), model('normal')]),
+      provider('northcx', [model('mixed-pro', 'Mixed'), model('normal')]),
       provider('openai', [model('mixed-pro', 'Mixed'), model('other')]),
     ];
     const sortModelLast = (modelId: string, providerId: string) =>
-      providerId === 'lobehub' && modelId.includes('pro');
+      providerId === 'northcx' && modelId.includes('pro');
 
     expect(listedIds(buildListItems(catalog, { sortModelLast }))).toEqual(['normal', 'mixed-pro']);
     expect(listedIds(buildListItems(catalog, { provider: 'openai', sortModelLast }))).toEqual([
@@ -210,7 +210,7 @@ describe('buildListItems ordering', () => {
     expect(MAX_PINNED_NEW_MODELS).toBe(4);
 
     const view = buildListItems([
-      provider('lobehub', [
+      provider('northcx', [
         model('deepseek-v4.1-flash', 'DeepSeek V4.1 Flash', daysAgo(200)),
         model('claude-sonnet-5.5', 'Claude Sonnet 5.5', daysAgo(6)),
         model('claude-sonnet-5', 'Claude Sonnet 5', daysAgo(100)),
@@ -236,7 +236,7 @@ describe('buildListItems ordering', () => {
   it('should not spend pinned slots on models sorted last', () => {
     const view = buildListItems(
       [
-        provider('lobehub', [
+        provider('northcx', [
           model('legacy', 'Legacy', daysAgo(400)),
           model('pro-a', 'Pro A', daysAgo(1)),
           model('pro-b', 'Pro B', daysAgo(1)),
@@ -253,14 +253,14 @@ describe('buildListItems ordering', () => {
 });
 
 describe('buildListItems featured models', () => {
-  const featuredModels = [{ badge: 'Own quota', modelId: 'auto', providerId: 'lobehub' }];
+  const featuredModels = [{ badge: 'Own quota', modelId: 'auto', providerId: 'northcx' }];
   const catalog = [
-    provider('lobehub', [model('gpt-6-sol', 'GPT-6 Sol', daysAgo(1)), model('auto')]),
+    provider('northcx', [model('gpt-6-sol', 'GPT-6 Sol', daysAgo(1)), model('auto')]),
     provider('openai', [model('gpt-6-sol', 'GPT-6 Sol')]),
   ];
 
   it('lists a featured model first in its own provider, ahead of the pinned new models', () => {
-    const view = buildListItems(catalog, { currentProvider: 'lobehub', featuredModels });
+    const view = buildListItems(catalog, { currentProvider: 'northcx', featuredModels });
 
     expect(view.items[0]).toEqual(
       expect.objectContaining({
@@ -282,7 +282,7 @@ describe('buildListItems featured models', () => {
   });
 
   it('skips a featured model that is not enabled', () => {
-    const view = buildListItems([provider('lobehub', [model('gpt-6-sol')])], { featuredModels });
+    const view = buildListItems([provider('northcx', [model('gpt-6-sol')])], { featuredModels });
 
     expect(view.items.some((item) => item.type === 'featured-model-item')).toBe(false);
   });
@@ -291,7 +291,7 @@ describe('buildListItems featured models', () => {
 describe('buildListItems favorites', () => {
   const catalog = [
     provider('openai', [model('gpt-6-sol', 'GPT-6 Sol'), model('gpt-6-luna', 'GPT-6 Luna')]),
-    provider('lobehub', [
+    provider('northcx', [
       model('claude-sonnet-5', 'Claude Sonnet 5'),
       model('claude-haiku-5', 'Claude Haiku 5'),
       model('gpt-6-sol', 'GPT-6 Sol'),
@@ -299,7 +299,7 @@ describe('buildListItems favorites', () => {
   ];
   const favoriteModels = [
     { model: 'gpt-6-luna', provider: 'openai' },
-    { model: 'gpt-6-sol', provider: 'lobehub' },
+    { model: 'gpt-6-sol', provider: 'northcx' },
   ];
 
   it('offers no Favorites tab when the host passes no favorites', () => {
@@ -315,7 +315,7 @@ describe('buildListItems favorites', () => {
     expect(view.hasFavoritesTab).toBe(true);
     expect(view.activeProvider).toBe(FAVORITES_TAB);
     expect(listedIds(view)).toEqual(['gpt-6-sol', 'gpt-6-luna']);
-    expect(view.items[0]).toMatchObject({ data: { providers: [{ id: 'lobehub' }] } });
+    expect(view.items[0]).toMatchObject({ data: { providers: [{ id: 'northcx' }] } });
   });
 
   it('keys a star by provider: the same model from another provider stays unstarred', () => {
@@ -342,7 +342,7 @@ describe('buildListItems favorites', () => {
   it('hides the Favorites tab and opens on the current provider when no star is listed', () => {
     const view = buildListItems(catalog, {
       currentProvider: 'openai',
-      favoriteModels: [{ model: 'gone', provider: 'lobehub' }],
+      favoriteModels: [{ model: 'gone', provider: 'northcx' }],
     });
 
     expect(view.hasFavoritesTab).toBe(false);
@@ -359,10 +359,10 @@ describe('buildListItems favorites', () => {
   it('lists starred models first in their provider tab, keeping sunk models last', () => {
     const view = buildListItems(catalog, {
       favoriteModels: [
-        { model: 'gpt-6-sol', provider: 'lobehub' },
-        { model: 'claude-sonnet-5', provider: 'lobehub' },
+        { model: 'gpt-6-sol', provider: 'northcx' },
+        { model: 'claude-sonnet-5', provider: 'northcx' },
       ],
-      provider: 'lobehub',
+      provider: 'northcx',
       sortModelLast: (id) => id === 'claude-sonnet-5',
     });
 
@@ -370,10 +370,10 @@ describe('buildListItems favorites', () => {
   });
 
   it('keeps a featured model above starred ones', () => {
-    const view = buildListItems([provider('lobehub', [model('claude-haiku-5'), model('auto')])], {
-      favoriteModels: [{ model: 'claude-haiku-5', provider: 'lobehub' }],
-      featuredModels: [{ modelId: 'auto', providerId: 'lobehub' }],
-      provider: 'lobehub',
+    const view = buildListItems([provider('northcx', [model('claude-haiku-5'), model('auto')])], {
+      favoriteModels: [{ model: 'claude-haiku-5', provider: 'northcx' }],
+      featuredModels: [{ modelId: 'auto', providerId: 'northcx' }],
+      provider: 'northcx',
     });
 
     expect(listedIds(view)).toEqual(['auto', 'claude-haiku-5']);
@@ -381,17 +381,17 @@ describe('buildListItems favorites', () => {
 
   it('keeps pinned new models above starred ones in a provider tab', () => {
     const view = buildListItems(
-      [provider('lobehub', [model('old'), model('starred'), model('fresh', 'Fresh', daysAgo(1))])],
-      { favoriteModels: [{ model: 'starred', provider: 'lobehub' }], provider: 'lobehub' },
+      [provider('northcx', [model('old'), model('starred'), model('fresh', 'Fresh', daysAgo(1))])],
+      { favoriteModels: [{ model: 'starred', provider: 'northcx' }], provider: 'northcx' },
     );
 
     expect(listedIds(view)).toEqual(['fresh', 'starred', 'old']);
   });
 
   describe('Favorites tab contents', () => {
-    const featuredModels = [{ badge: 'Own quota', modelId: 'auto', providerId: 'lobehub' }];
+    const featuredModels = [{ badge: 'Own quota', modelId: 'auto', providerId: 'northcx' }];
     const freshCatalog = [
-      provider('lobehub', [model('auto'), model('old'), model('fresh', 'Fresh', daysAgo(1))]),
+      provider('northcx', [model('auto'), model('old'), model('fresh', 'Fresh', daysAgo(1))]),
       provider('openai', [model('starred-old')]),
     ];
 
@@ -407,7 +407,7 @@ describe('buildListItems favorites', () => {
 
     it('lists a featured model the user starred', () => {
       const view = buildListItems(freshCatalog, {
-        favoriteModels: [{ model: 'auto', provider: 'lobehub' }],
+        favoriteModels: [{ model: 'auto', provider: 'northcx' }],
         featuredModels,
       });
 
@@ -474,7 +474,7 @@ describe('buildListItems favorites', () => {
   });
 
   it('ranks a search row first when the provider it picks is starred', () => {
-    // GPT-6 Sol merges lobehub (picked on click) and openai; only openai's star must not lift it.
+    // GPT-6 Sol merges northcx (picked on click) and openai; only openai's star must not lift it.
     const view = buildListItems(catalog, {
       favoriteModels: [
         { model: 'gpt-6-sol', provider: 'openai' },
@@ -490,7 +490,7 @@ describe('buildListItems favorites', () => {
 
 describe('buildListView', () => {
   const catalog = [
-    provider('lobehub', [model('claude-sonnet-5', 'Claude Sonnet 5')]),
+    provider('northcx', [model('claude-sonnet-5', 'Claude Sonnet 5')]),
     provider('openai', [model('gpt-6-sol', 'GPT-6 Sol'), model('gpt-6-terra', 'GPT-6 Terra')]),
   ];
 
@@ -499,11 +499,11 @@ describe('buildListView', () => {
     const built = buildProviderCatalog(catalog, { sortModelLast })!;
     sortModelLast.mockClear();
 
-    const lobehub = buildListView(built, { provider: 'lobehub' });
+    const northcx = buildListView(built, { provider: 'northcx' });
     const openai = buildListView(built, { provider: 'openai' });
 
     expect(sortModelLast).not.toHaveBeenCalled();
-    expect(lobehub.items).toBe(built.lists.get('lobehub'));
+    expect(northcx.items).toBe(built.lists.get('northcx'));
     expect(openai.items).toBe(built.lists.get('openai'));
   });
 
@@ -520,7 +520,7 @@ describe('buildListView', () => {
 });
 
 describe('resolveListGuardOptions', () => {
-  const featuredModels = [{ modelId: 'auto', providerId: 'lobehub' }];
+  const featuredModels = [{ modelId: 'auto', providerId: 'northcx' }];
 
   it('applies the guard to chat lists, including a list the host narrowed', () => {
     expect(resolveListGuardOptions(false, featuredModels)).toEqual(featuredModels);

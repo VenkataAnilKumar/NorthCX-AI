@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { HeteroOperationJwtClaims } from '@/libs/trpc/utils/internalJwt';
 
 import { authorizeHeteroCallerToken, HeteroCallerTokenError } from './callerToken';
@@ -15,11 +15,11 @@ vi.mock('./operationPrincipal', async (importOriginal) => ({
 }));
 
 const claims = (overrides: Partial<HeteroOperationJwtClaims> = {}): HeteroOperationJwtClaims => ({
-  aud: 'urn:lobehub:hetero-operation',
+  aud: 'urn:northcx:hetero-operation',
   capabilities: ['caller:act', 'hetero:ingest', 'hetero:finish'],
   exp: 2,
   iat: 1,
-  iss: 'urn:lobehub:internal',
+  iss: 'urn:northcx:internal',
   jti: 'jti-1',
   operation_id: 'op-1',
   purpose: 'hetero-operation',
@@ -28,7 +28,7 @@ const claims = (overrides: Partial<HeteroOperationJwtClaims> = {}): HeteroOperat
   ...overrides,
 });
 
-const db = {} as LobeChatDatabase;
+const db = {} as NorthCXDatabase;
 
 const rejection = async (promise: Promise<unknown>) => {
   const error = await promise.catch((e: unknown) => e);

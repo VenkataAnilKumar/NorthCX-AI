@@ -22,7 +22,7 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { FileModel } from '../file';
 
 const queryFiles = (): (typeof files.$inferInsert)[] => [
@@ -64,7 +64,7 @@ const newFileInput = (): Parameters<FileModel['create']>[0] => ({
   fileType: 'text/plain',
 });
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'file-model-test-user-id';
 const fileModel = new FileModel(serverDB, userId);

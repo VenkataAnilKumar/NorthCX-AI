@@ -8,6 +8,6 @@ export const vaultStyles = stylex.create({
     overflow: 'hidden',
     width: '100%',
     paddingBlock: '4px',
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
 });

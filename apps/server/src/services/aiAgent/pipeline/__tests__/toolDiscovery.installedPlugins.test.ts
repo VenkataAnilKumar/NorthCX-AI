@@ -1,7 +1,7 @@
 import { AuvManifest } from '@northcx/builtin-tool-auv';
 import { onDemandBuiltinToolIds } from '@northcx/builtin-tools';
 import { isToolEnabledByFeatureFlags } from '@northcx/builtin-tools/featureGates';
-import { type LobeToolManifest, ToolResolver } from '@northcx/context-engine';
+import { type NorthCXToolManifest, ToolResolver } from '@northcx/context-engine';
 import { describe, expect, it, vi } from 'vitest';
 
 import { buildToolDiscoveryConfig } from '@/server/modules/AgentRuntime/executorHelpers';
@@ -97,7 +97,7 @@ const run = (options: RunOptions = {}) => {
       },
       db: {} as never,
       getMarketService: vi.fn().mockResolvedValue({
-        getLobehubSkillManifests: vi.fn().mockResolvedValue([]),
+        getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
       }),
       messageModel: { update: vi.fn() },
       pluginModel: {
@@ -134,7 +134,7 @@ const run = (options: RunOptions = {}) => {
 
 /** Exactly what the model reads in `<available_tools>`. */
 const availableToolIds = (
-  manifestMap: Record<string, LobeToolManifest>,
+  manifestMap: Record<string, NorthCXToolManifest>,
   enabledToolIds: string[],
 ): string[] =>
   (buildToolDiscoveryConfig({ manifestMap } as never, enabledToolIds)?.availableTools ?? []).map(
@@ -151,33 +151,37 @@ const MANUAL = { chatConfig: { skillActivateMode: 'manual' } };
 describe('Agent first-turn tool payload', () => {
   it.each([
     {
-      discoverable: ['lobe-user-memory'],
-      enabled: ['builtin-skills', 'lobe-activator', 'lobe-web-browsing'],
-      explicitlyActivatable: ['lobe-knowledge-base', 'lobe-user-memory', 'lobe-web-browsing'],
+      discoverable: ['northcx-user-memory'],
+      enabled: ['builtin-skills', 'northcx-activator', 'northcx-web-browsing'],
+      explicitlyActivatable: [
+        'northcx-knowledge-base',
+        'northcx-user-memory',
+        'northcx-web-browsing',
+      ],
       memory: true,
       offeredCount: 14,
       search: true,
     },
     {
-      discoverable: ['lobe-user-memory'],
-      enabled: ['builtin-skills', 'lobe-activator'],
-      explicitlyActivatable: ['lobe-knowledge-base', 'lobe-user-memory'],
+      discoverable: ['northcx-user-memory'],
+      enabled: ['builtin-skills', 'northcx-activator'],
+      explicitlyActivatable: ['northcx-knowledge-base', 'northcx-user-memory'],
       memory: true,
       offeredCount: 11,
       search: false,
     },
     {
       discoverable: [],
-      enabled: ['builtin-skills', 'lobe-activator', 'lobe-web-browsing'],
-      explicitlyActivatable: ['lobe-knowledge-base', 'lobe-web-browsing'],
+      enabled: ['builtin-skills', 'northcx-activator', 'northcx-web-browsing'],
+      explicitlyActivatable: ['northcx-knowledge-base', 'northcx-web-browsing'],
       memory: false,
       offeredCount: 14,
       search: true,
     },
     {
       discoverable: [],
-      enabled: ['builtin-skills', 'lobe-activator'],
-      explicitlyActivatable: ['lobe-knowledge-base'],
+      enabled: ['builtin-skills', 'northcx-activator'],
+      explicitlyActivatable: ['northcx-knowledge-base'],
       memory: false,
       offeredCount: 11,
       search: false,
@@ -189,7 +193,7 @@ describe('Agent first-turn tool payload', () => {
         chatConfig: { searchMode: search ? 'auto' : 'off' },
         memoryEnabled: memory,
       });
-      const capabilities = ['lobe-user-memory', 'lobe-web-browsing'];
+      const capabilities = ['northcx-user-memory', 'northcx-web-browsing'];
       expect(result.toolsResult.enabledToolIds.toSorted()).toEqual(enabled);
       expect(offeredToolNames(result)).toHaveLength(offeredCount);
       expect(
@@ -204,11 +208,11 @@ describe('Agent first-turn tool payload', () => {
         skipDefaultTools: true,
         toolIds: [
           ...capabilities,
-          'lobe-attachments',
+          'northcx-attachments',
           'builtin-agent-mail',
-          'lobe-browser',
-          'lobe-knowledge-base',
-          'lobe-mcp-events',
+          'northcx-browser',
+          'northcx-knowledge-base',
+          'northcx-mcp-events',
         ],
       });
       expect(activated.enabledToolIds.toSorted()).toEqual(explicitlyActivatable);

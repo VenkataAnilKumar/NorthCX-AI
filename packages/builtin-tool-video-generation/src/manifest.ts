@@ -21,7 +21,7 @@ export const VideoGenerationManifest: BuiltinToolManifest = {
           },
           provider: {
             description:
-              'Optional provider id to inspect, for example "lobehub", "volcengine", or "google".',
+              'Optional provider id to inspect, for example "northcx", "volcengine", or "google".',
             type: 'string',
           },
         },

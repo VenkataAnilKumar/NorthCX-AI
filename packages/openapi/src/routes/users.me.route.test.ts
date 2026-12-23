@@ -62,14 +62,14 @@ const OTHER = 'r12-me-other';
 const MEMBER = 'r12-me-member';
 const WORKSPACE = 'r12-me-ws';
 
-/** `sk-lh-` + 16 lowercase alphanumerics — the format the auth middleware checks. */
+/** `sk-ncx-` + 16 lowercase alphanumerics — the format the auth middleware checks. */
 const KEYS = {
-  chatOnly: 'sk-lh-r12mechatonly000',
-  member: 'sk-lh-r12mememberkey00',
-  memberWs: 'sk-lh-r12mememberws000',
-  other: 'sk-lh-r12meotherkey000',
-  read: 'sk-lh-r12mereadkey0000',
-  write: 'sk-lh-r12mewritekey000',
+  chatOnly: 'sk-ncx-r12mechatonly000',
+  member: 'sk-ncx-r12mememberkey00',
+  memberWs: 'sk-ncx-r12mememberws000',
+  other: 'sk-ncx-r12meotherkey000',
+  read: 'sk-ncx-r12mereadkey0000',
+  write: 'sk-ncx-r12mewritekey000',
 } as const;
 
 const call = (

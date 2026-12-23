@@ -7,7 +7,7 @@ import { lambdaClient } from '@/libs/trpc/client';
 import { type VersionResponseData } from '@/server/routeHandlers/api/version/route';
 import { getElectronStoreState } from '@/store/electron';
 import { electronSyncSelectors } from '@/store/electron/selectors';
-import { type LobeAgentConfig } from '@/types/agent';
+import { type NorthCXAgentConfig } from '@/types/agent';
 import { type GlobalRuntimeConfig } from '@/types/serverConfig';
 
 const SERVER_VERSION_URL = '/api/version';
@@ -60,7 +60,7 @@ class GlobalService extends BusinessGlobalService {
     return takeSpaBootstrap('globalConfig') ?? lambdaClient.config.getGlobalConfig.query();
   };
 
-  getDefaultAgentConfig = async (): Promise<PartialDeep<LobeAgentConfig>> => {
+  getDefaultAgentConfig = async (): Promise<PartialDeep<NorthCXAgentConfig>> => {
     return lambdaClient.config.getDefaultAgentConfig.query();
   };
 }

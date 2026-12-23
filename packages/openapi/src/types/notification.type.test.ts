@@ -24,7 +24,7 @@ describe('notification response schemas', () => {
       id: 'ntf-1',
       isArchived: false,
       isRead: false,
-      metadata: { agent: { id: 'agt-1', name: 'Lobe' } },
+      metadata: { agent: { id: 'agt-1', name: 'NorthCX' } },
       title: 'Task finished',
       type: 'task_completed',
       updatedAt: now,

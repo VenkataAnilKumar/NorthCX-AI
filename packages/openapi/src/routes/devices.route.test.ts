@@ -78,18 +78,18 @@ const DEVICE = {
   wsPublic: 'dev-r13-ws-public',
 } as const;
 
-// `sk-lh-` + exactly 16 lowercase alphanumerics, or the format check rejects the key
+// `sk-ncx-` + exactly 16 lowercase alphanumerics, or the format check rejects the key
 const KEYS = {
-  chatOnly: 'sk-lh-r13devchatonly01',
-  full: 'sk-lh-r13devfullacc001',
-  fullOperate: 'sk-lh-r13devfullop0001',
-  legacy: 'sk-lh-r13devlegacy0001',
-  operate: 'sk-lh-r13devoperate001',
-  read: 'sk-lh-r13devread000001',
-  stranger: 'sk-lh-r13devstranger01',
-  wsMember: 'sk-lh-r13devwsmember01',
-  wsOwner: 'sk-lh-r13devwsowner001',
-  wsViewer: 'sk-lh-r13devwsviewer01',
+  chatOnly: 'sk-ncx-r13devchatonly01',
+  full: 'sk-ncx-r13devfullacc001',
+  fullOperate: 'sk-ncx-r13devfullop0001',
+  legacy: 'sk-ncx-r13devlegacy0001',
+  operate: 'sk-ncx-r13devoperate001',
+  read: 'sk-ncx-r13devread000001',
+  stranger: 'sk-ncx-r13devstranger01',
+  wsMember: 'sk-ncx-r13devwsmember01',
+  wsOwner: 'sk-ncx-r13devwsowner001',
+  wsViewer: 'sk-ncx-r13devwsviewer01',
 } as const;
 
 const REPO = '/Users/owner/repo';
@@ -327,7 +327,7 @@ describe('reading devices', () => {
       desktopPath: '/Users/owner/Desktop',
       documentsPath: '/Users/owner/Documents',
       homePath: '/Users/owner',
-      userDataPath: '/Users/owner/.lobehub',
+      userDataPath: '/Users/owner/.northcx',
       workingDirectory: REPO,
     });
     gateway.queryDeviceMetrics.mockResolvedValue([
@@ -572,7 +572,7 @@ describe('git', () => {
     // one fixed command built by the server, sent over the device gateway path
     const [params, toolCall] = gateway.executeToolCall.mock.calls[0];
     expect(params).toMatchObject({ deviceId: DEVICE.ownerPersonal, userId: OWNER });
-    expect(toolCall).toMatchObject({ apiName: 'runCommand', identifier: 'lobe-local-system' });
+    expect(toolCall).toMatchObject({ apiName: 'runCommand', identifier: 'northcx-local-system' });
     expect(JSON.parse(toolCall.arguments).command).toBe(
       `git -C "${REPO}" log --max-count=5 --format=%H%x1f%h%x1f%an%x1f%ae%x1f%aI%x1f%s HEAD --`,
     );
@@ -810,7 +810,7 @@ describe('commands', () => {
       userId: OWNER,
       workspaceId: undefined,
     });
-    expect(toolCall).toMatchObject({ apiName: 'runCommand', identifier: 'lobe-local-system' });
+    expect(toolCall).toMatchObject({ apiName: 'runCommand', identifier: 'northcx-local-system' });
     expect(JSON.parse(toolCall.arguments)).toMatchObject({ command: 'echo hello', timeout: 5000 });
     expect(timeout).toBe(20_000);
 

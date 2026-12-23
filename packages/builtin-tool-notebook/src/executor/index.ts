@@ -1,5 +1,5 @@
 /**
- * Lobe Notebook Executor
+ * NorthCX Notebook Executor
  *
  * Handles notebook document operations.
  * The NotebookService is injected via constructor so both client and server can provide their own implementation.

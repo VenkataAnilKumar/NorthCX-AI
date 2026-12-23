@@ -483,7 +483,7 @@ export default {
   'mcp.details.deployment.platform.steps.cursor':
     '- Navigate to **Settings**, then select Cursor settings\n- Choose **MCP** on the left\n- Click **Add New Global MCP Server** at the top right\n- Copy and paste the server configuration into the existing file, then save',
 
-  'mcp.details.deployment.platform.steps.lobeChat':
+  'mcp.details.deployment.platform.steps.northcxChat':
     '- Open the **NorthCX Desktop** app\n- Go to **Settings** - **Default agent**\n- Then select **Connector settings** - **Custom connectors**\n- Click **Quick Import JSON Configuration**\n- Copy and paste the server configuration into the text box, then install',
 
   'mcp.details.deployment.platform.steps.openai':
@@ -1215,7 +1215,7 @@ export default {
 
   'skills.details.sidebar.agent.title': 'Send this prompt to your assistant to install this skill',
 
-  'skills.details.sidebar.agent.useOnLobeAI': 'Use on NorthCX AI',
+  'skills.details.sidebar.agent.useOnNorthCXAI': 'Use on NorthCX AI',
 
   'skills.details.sidebar.directoryLayout': 'Directory layout',
 

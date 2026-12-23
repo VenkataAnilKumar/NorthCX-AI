@@ -31,21 +31,21 @@ describe('CodexRuntime provider binding', () => {
     const plan = await runtime.prepareServerDefaultBinding({
       args: [],
       endpoint: 'https://app.example.com',
-      env: { LOBEHUB_HETERO_TOKEN: 'stale' },
+      env: { NORTHCX_HETERO_TOKEN: 'stale' },
       model: 'gpt-5.4',
       profileDir: '/tmp/profile',
     });
     const config = plan.profileFiles?.[0]?.content ?? '';
 
-    expect(plan.args).toEqual(['--model', 'lobehub/gpt-5.4']);
-    expect(config).toContain('model = "lobehub/gpt-5.4"');
+    expect(plan.args).toEqual(['--model', 'northcx/gpt-5.4']);
+    expect(config).toContain('model = "northcx/gpt-5.4"');
     expect(config).toContain('base_url = "https://app.example.com/api/v1/openai/v1"');
-    expect(config).toContain('env_key = "LOBEHUB_HETERO_TOKEN"');
+    expect(config).toContain('env_key = "NORTHCX_HETERO_TOKEN"');
     expect(config).not.toContain('model_catalog_json');
     expect(plan.profileFiles).toHaveLength(1);
     expect(config).not.toContain('stale');
-    expect(plan.operationTokenEnvKey).toBe('LOBEHUB_HETERO_TOKEN');
-    expect(plan.env.LOBEHUB_HETERO_TOKEN).toBeUndefined();
+    expect(plan.operationTokenEnvKey).toBe('NORTHCX_HETERO_TOKEN');
+    expect(plan.env.NORTHCX_HETERO_TOKEN).toBeUndefined();
   });
 
   it.each([
@@ -68,7 +68,7 @@ describe('CodexRuntime provider binding', () => {
       const catalog = JSON.parse(catalogContent ?? '{}');
       const model = catalog.models?.[0];
 
-      expect(plan.args).toEqual(['--model', `lobehub/${selectedModel}`]);
+      expect(plan.args).toEqual(['--model', `northcx/${selectedModel}`]);
       expect(config).toContain(
         `model_catalog_json = ${JSON.stringify(path.join(profileDir, 'models.json'))}`,
       );
@@ -79,7 +79,7 @@ describe('CodexRuntime provider binding', () => {
         default_reasoning_level: defaultReasoningLevel,
         max_context_window: 1_048_576,
         shell_type: 'unified_exec',
-        slug: `lobehub/${selectedModel}`,
+        slug: `northcx/${selectedModel}`,
         supports_parallel_tool_calls: true,
         supports_reasoning_summary_parameter: false,
         truncation_policy: { limit: 10_000, mode: truncationMode },
@@ -152,7 +152,7 @@ describe('CodexRuntime provider binding', () => {
       display_name: 'Kimi K3',
       input_modalities: ['text', 'image'],
       max_context_window: 262_144,
-      slug: 'lobehub/kimi-k3',
+      slug: 'northcx/kimi-k3',
       supports_parallel_tool_calls: true,
       truncation_policy: { limit: 10_000, mode: 'tokens' },
     });
@@ -178,7 +178,7 @@ describe('CodexRuntime provider binding', () => {
       default_reasoning_level: null,
       display_name: 'claude-sonnet-4-6',
       input_modalities: ['text'],
-      slug: 'lobehub/claude-sonnet-4-6',
+      slug: 'northcx/claude-sonnet-4-6',
       supported_reasoning_levels: [],
     });
   });
@@ -209,11 +209,11 @@ describe('CodexRuntime provider binding', () => {
     expect(plan.env).toEqual({
       CODEX_HOME: '/managed/codex',
       KEEP_ME: 'yes',
-      LOBEHUB_CODEX_API_KEY: 'bound-key',
+      NORTHCX_CODEX_API_KEY: 'bound-key',
     });
-    expect(config).toContain('model_provider = "lobehub"');
+    expect(config).toContain('model_provider = "northcx"');
     expect(config).toContain('base_url = "https://responses.example.com/v1"');
-    expect(config).toContain('env_key = "LOBEHUB_CODEX_API_KEY"');
+    expect(config).toContain('env_key = "NORTHCX_CODEX_API_KEY"');
     expect(config).toContain('wire_api = "responses"');
     expect(config).not.toContain('bound-key');
   });

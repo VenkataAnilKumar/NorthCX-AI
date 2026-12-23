@@ -5,7 +5,7 @@ import { VerifyCheckResultModel } from '@/database/models/verifyCheckResult';
 import { VerifyEvidenceModel } from '@/database/models/verifyEvidence';
 import { VerifyRunModel } from '@/database/models/verifyRun';
 import type { AgentOperationItem } from '@/database/schemas/agentOperations';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { AgentHook } from '@/server/services/agentRuntime/hooks/types';
 import { AiAgentService } from '@/server/services/aiAgent';
 
@@ -46,7 +46,7 @@ Call submitEvidence once for each criterion. This is evidence collection only: d
  * verifier as the deliverable.
  */
 export const recordHeterogeneousDeliverableEvidence = async (params: {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   deliverable: string;
   operation: AgentOperationItem;
   plan: VerifyCheckItem[];
@@ -91,7 +91,7 @@ export const recordHeterogeneousDeliverableEvidence = async (params: {
 };
 
 export const startEvidenceSubmission = async (params: {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   deliverable: string;
   goal: string;
   operation: AgentOperationItem;

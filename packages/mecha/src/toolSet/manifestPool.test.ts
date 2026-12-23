@@ -165,17 +165,17 @@ describe('assembleManifestPool', () => {
   it('lets a connector manifest replace the same-named plugin and orders the sources', () => {
     const pool = assembleManifestPool({
       additional: [manifest('extra')],
-      builtinTools: [{ identifier: 'lobe-x', manifest: manifest('lobe-x') as never }],
+      builtinTools: [{ identifier: 'northcx-x', manifest: manifest('northcx-x') as never }],
       composio: [manifest('gmail')],
       connectors: [manifest('notion', { type: 'mcp' })],
       installedPlugins: [manifest('notion'), manifest('plain-plugin')],
-      lobehubSkills: [manifest('linear')],
+      northcxSkills: [manifest('linear')],
     });
 
     expect(pool.connectorIdentifiers).toEqual(new Set(['notion']));
     expect(pool.manifests.map((m) => m.identifier)).toEqual([
       'plain-plugin',
-      'lobe-x',
+      'northcx-x',
       'gmail',
       'linear',
       'notion',
@@ -189,7 +189,7 @@ describe('assembleManifestPool', () => {
       {
         composio: [manifest('gmail')],
         installedPlugins: [manifest('community-mcp')],
-        lobehubSkills: [manifest('linear')],
+        northcxSkills: [manifest('linear')],
       },
       {
         connectorPermissions: new Map([
@@ -209,10 +209,14 @@ describe('assembleManifestPool', () => {
     const resolveManifest = vi.fn((ctx: { isSubAgent?: boolean }) =>
       ctx.isSubAgent
         ? null
-        : manifest('lobe-agent', { api: [{ name: 'trimmed', parameters: {} }] }),
+        : manifest('northcx-agent', { api: [{ name: 'trimmed', parameters: {} }] }),
     );
     const builtinTools = [
-      { identifier: 'lobe-agent', manifest: manifest('lobe-agent') as never, resolveManifest },
+      {
+        identifier: 'northcx-agent',
+        manifest: manifest('northcx-agent') as never,
+        resolveManifest,
+      },
     ] as never;
 
     const contextFree = assembleManifestPool({ builtinTools });
@@ -233,11 +237,11 @@ describe('assembleManifestPool', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const pool = assembleManifestPool(
       {
-        additional: [manifest('lobe-remote-device')],
+        additional: [manifest('northcx-remote-device')],
         composio: [{ identifier: 'broken', meta: {} } as never],
         installedPlugins: [manifest('gone'), manifest('kept'), undefined],
       },
-      { excludedIdentifiers: ['gone', 'lobe-remote-device'] },
+      { excludedIdentifiers: ['gone', 'northcx-remote-device'] },
     );
     expect(pool.manifests.map((m) => m.identifier)).toEqual(['kept']);
     // Counts what the exclusion actually removed: both `gone` and the

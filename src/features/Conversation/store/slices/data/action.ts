@@ -22,7 +22,7 @@ import { messagesReducer } from './reducer';
 import { dataSelectors } from './selectors';
 import { stabilizeReferences } from './stabilizeReferences';
 
-const log = debug('lobe-render:features:Conversation');
+const log = debug('northcx-render:features:Conversation');
 
 type PageSide = 'earlier' | 'later';
 

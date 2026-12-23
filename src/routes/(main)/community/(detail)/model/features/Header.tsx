@@ -7,8 +7,8 @@ import { DotIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ModelIcon } from '@/components/LobeIcons';
 import { ModelInfoTags } from '@/components/ModelSelect';
+import { ModelIcon } from '@/components/NorthCXIcons';
 import PublishedTime from '@/components/PublishedTime';
 import { ICON_DISPLAY_SIZE } from '@/const/iconSize';
 import ModelTypeIcon from '@/routes/(main)/community/(list)/model/features/List/ModelTypeIcon';

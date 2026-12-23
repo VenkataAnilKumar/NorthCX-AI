@@ -103,8 +103,8 @@ it.each([
       {
         apiName: 'activateTools',
         id: memberId(4),
-        identifier: 'lobe-activator',
-        state: { activatedTools: [{ identifier: 'lobe-calculator' }] },
+        identifier: 'northcx-activator',
+        state: { activatedTools: [{ identifier: 'northcx-calculator' }] },
         userId,
       },
       {
@@ -123,7 +123,7 @@ it.each([
     if (hasBranch) expect(group?.compressedOmittedIds).toContain(abandonedId);
     expect(group?.compressedMessages?.some((message) => message.id === memberId(0))).toBe(false);
     expect(JSON.stringify(group)).not.toContain('Original member content 0');
-    expect(extractActivatedToolIdsFromMessages(history)).toEqual(['lobe-calculator']);
+    expect(extractActivatedToolIdsFromMessages(history)).toEqual(['northcx-calculator']);
     expect(extractActivatedSkillsFromMessages(history)).toMatchObject([
       { id: 'skill-1', name: 'Test Skill' },
     ]);

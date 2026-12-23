@@ -1,7 +1,7 @@
 import { TopicModel } from '@/database/models/topic';
 import { TopicDocumentModel } from '@/database/models/topicDocument';
 import type { DocumentItem } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { documentRouter } from '@/server/routers/lambda/document';
 import { notebookRouter } from '@/server/routers/lambda/notebook';
 
@@ -60,7 +60,7 @@ const toNotebookDocument = (row: NotebookRow): NotebookDocumentResponse => ({
 export class NotebookRestService extends BaseService {
   private readonly ctx: { userId: string; workspaceId?: string };
 
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
     this.ctx = { userId: this.userId, workspaceId };
   }

@@ -10,8 +10,8 @@ const base = {
   agentId: 'agent-1',
   currentBranch: 'main',
   isGithub: true,
-  path: '/code/lobehub',
-  sourcePath: '/code/lobehub',
+  path: '/code/northcx',
+  sourcePath: '/code/northcx',
 };
 
 beforeEach(() => {
@@ -37,7 +37,7 @@ describe('useDraftBranch', () => {
     expect(getDraftGitTarget('agent-1')).toMatchObject({
       deviceId: undefined,
       keyDeviceId: 'this-mac',
-      path: '/code/lobehub',
+      path: '/code/northcx',
     });
 
     unmount();
@@ -54,7 +54,7 @@ describe('useDraftBranch', () => {
     expect(result.current.selectedBranch).toBe('main');
     expect(
       useDraftGitStore.getState().selections[
-        draftBranchKey({ agentId: 'agent-1', keyDeviceId: 'this-mac', path: '/code/lobehub' })
+        draftBranchKey({ agentId: 'agent-1', keyDeviceId: 'this-mac', path: '/code/northcx' })
       ],
     ).toBe('feat');
   });

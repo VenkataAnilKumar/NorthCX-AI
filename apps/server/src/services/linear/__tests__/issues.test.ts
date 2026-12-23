@@ -130,7 +130,7 @@ describe('getLinearProjectTeamIds', () => {
         reply({
           project: {
             teams: {
-              nodes: [{ id: 'team-pkg' }, { id: 'team-lobe' }],
+              nodes: [{ id: 'team-pkg' }, { id: 'team-northcx' }],
               pageInfo: { endCursor: 'cursor-1', hasNextPage: true },
             },
           },
@@ -149,7 +149,7 @@ describe('getLinearProjectTeamIds', () => {
 
     const ids = await getLinearProjectTeamIds('token', 'project-1');
 
-    expect(ids).toEqual(['team-pkg', 'team-lobe', 'team-ops']);
+    expect(ids).toEqual(['team-pkg', 'team-northcx', 'team-ops']);
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(requestBody(fetchMock.mock.calls[0]).variables).toMatchObject({
       projectId: 'project-1',

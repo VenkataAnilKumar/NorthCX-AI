@@ -80,7 +80,7 @@
   "cmdk.askAIHeadingEmpty": "Choose an AI feature",
   "cmdk.askAgentHeading": "Ask assistant",
   "cmdk.askAgentPlaceholder": "Ask {{agent}} something...",
-  "cmdk.askLobeAI": "Ask NorthCX AI",
+  "cmdk.askNorthCXAI": "Ask NorthCX AI",
   "cmdk.communitySupport": "Community support",
   "cmdk.contactUs": "Contact us",
   "cmdk.context.agent": "Assistant",

@@ -13,7 +13,7 @@ import { useStoryFormat } from '../format';
 
 const styles = stylex.create({
   row: {
-    columnGap: densityTokens['--lobe-density-section-gap'],
+    columnGap: densityTokens['--northcx-density-section-gap'],
     display: 'grid',
     gridTemplateColumns: '88px 1fr',
   },
@@ -25,7 +25,7 @@ const styles = stylex.create({
   },
   body: { display: 'flex', flexDirection: 'column', gap: '2px', minWidth: 0 },
   title: {
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     fontWeight: 500,
     lineHeight: '22px',
     margin: 0,

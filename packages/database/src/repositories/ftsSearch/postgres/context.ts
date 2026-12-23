@@ -2,7 +2,7 @@ import type { SQL, SQLWrapper } from 'drizzle-orm';
 import { and, eq, isNull } from 'drizzle-orm';
 import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { notTrashed } from '../../../utils/softDelete';
 import { buildWorkspaceWhere } from '../../../utils/workspace';
 import type { FtsSearchBackendScope } from '../types';
@@ -20,7 +20,7 @@ export interface PostgresFtsSearchWorkspaceScopedColumns {
  * Shared state and query-shaping helpers used by the PostgreSQL provider modules.
  */
 export interface PostgresFtsSearchContext {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   dialect: PostgresFtsSearchDialect;
   liftedScopeWhere: (workspaceIdColumn: SQLWrapper) => SQL | undefined;
   liftsAgentFilter: boolean;
@@ -70,7 +70,7 @@ const AGENT_SCOPE_CANDIDATE_POOL = 20_000;
 const WORKSPACE_ID_IN_BM25_INDEX = false;
 
 export function createPostgresFtsSearchContext(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: FtsSearchBackendScope,
   dialect: PostgresFtsSearchDialect,
 ): PostgresFtsSearchContext {

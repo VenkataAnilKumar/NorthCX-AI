@@ -1,28 +1,28 @@
 // @vitest-environment node
 import { SERVER_DEFAULT_HETEROGENEOUS_AGENT_TYPES } from '@northcx/heterogeneous-agents';
 import {
-  LobeAnthropicAI,
-  LobeAzureOpenAI,
-  LobeBedrockAI,
-  LobeComfyUI,
-  LobeDeepSeekAI,
-  LobeGoogleAI,
-  LobeGroq,
-  LobeMinimaxAI,
-  LobeMistralAI,
-  LobeMoonshotAI,
-  LobeOllamaAI,
-  LobeOpenAI,
-  LobeOpenRouterAI,
-  LobePerplexityAI,
-  LobeQwenAI,
-  LobeStepfunAI,
-  LobeTogetherAI,
-  LobeZeroOneAI,
-  LobeZhipuAI,
   ModelRuntime,
+  NorthCXAnthropicAI,
+  NorthCXAzureOpenAI,
+  NorthCXBedrockAI,
+  NorthCXComfyUI,
+  NorthCXDeepSeekAI,
+  NorthCXGoogleAI,
+  NorthCXGroq,
+  NorthCXMinimaxAI,
+  NorthCXMistralAI,
+  NorthCXMoonshotAI,
+  NorthCXOllamaAI,
+  NorthCXOpenAI,
+  NorthCXOpenRouterAI,
+  NorthCXPerplexityAI,
+  NorthCXQwenAI,
+  NorthCXStepfunAI,
+  NorthCXTogetherAI,
+  NorthCXZeroOneAI,
+  NorthCXZhipuAI,
 } from '@northcx/model-runtime';
-import { LobeVertexAI } from '@northcx/model-runtime/vertexai';
+import { NorthCXVertexAI } from '@northcx/model-runtime/vertexai';
 import { ChatErrorType, type ClientSecretPayload } from '@northcx/types';
 import { ModelProvider } from 'model-bank';
 import { describe, expect, it, vi } from 'vitest';
@@ -135,7 +135,7 @@ describe('getServerDefaultHeterogeneousModels', () => {
   it('discovers and resolves new tool-capable models without a deployment opt-in', async () => {
     getServerGlobalConfig.mockResolvedValue({
       aiProvider: {
-        lobehub: {
+        northcx: {
           enabled: true,
           serverModelLists: [
             {
@@ -161,7 +161,7 @@ describe('getServerDefaultHeterogeneousModels', () => {
     const ids = ['minimax-m3', 'zai-org/GLM-5.2', 'doubao-seed-2-1-pro', 'qwen3.7-plus'];
     getServerGlobalConfig.mockResolvedValue({
       aiProvider: {
-        lobehub: {
+        northcx: {
           enabled: true,
           serverModelLists: ids.map((id) => ({
             abilities: { functionCall: true },
@@ -179,7 +179,7 @@ describe('getServerDefaultHeterogeneousModels', () => {
     ).resolves.toMatchObject({ model: ids[0] });
   });
 
-  it('returns enabled chat models only from the LobeHub relay provider', async () => {
+  it('returns enabled chat models only from the NorthCX relay provider', async () => {
     getServerGlobalConfig.mockResolvedValue({
       aiProvider: {
         anthropic: {
@@ -190,7 +190,7 @@ describe('getServerDefaultHeterogeneousModels', () => {
           enabled: true,
           serverModelLists: [{ enabled: true, id: 'gemini-server', type: 'chat' }],
         },
-        lobehub: {
+        northcx: {
           enabled: true,
           serverModelLists: [
             { enabled: true, id: 'claude-sonnet-4-6', type: 'chat' },
@@ -222,7 +222,7 @@ describe('getServerDefaultHeterogeneousModels', () => {
   it('offers every enabled chat relay model to every agent, Codex included', async () => {
     getServerGlobalConfig.mockResolvedValue({
       aiProvider: {
-        lobehub: {
+        northcx: {
           enabled: true,
           serverModelLists: [
             { abilities: { functionCall: true }, enabled: true, id: 'kimi-k2.6', type: 'chat' },
@@ -285,7 +285,7 @@ describe('getServerDefaultHeterogeneousModels', () => {
     ];
     getServerGlobalConfig.mockResolvedValue({
       aiProvider: {
-        lobehub: {
+        northcx: {
           enabled: true,
           serverModelLists: toolCapableModels.map((id) => ({
             abilities: { functionCall: true },
@@ -306,7 +306,7 @@ describe('getServerDefaultHeterogeneousModels', () => {
   it('excludes explicit tool incompatibility regardless of legacy deployment profile metadata', async () => {
     getServerGlobalConfig.mockResolvedValue({
       aiProvider: {
-        lobehub: {
+        northcx: {
           enabled: true,
           serverModelLists: [
             {
@@ -347,7 +347,7 @@ describe('getServerDefaultHeterogeneousModels', () => {
   it('does not advertise hidden runtime-only models', async () => {
     getServerGlobalConfig.mockResolvedValue({
       aiProvider: {
-        lobehub: {
+        northcx: {
           enabled: true,
           serverModelLists: [
             { abilities: { functionCall: true }, enabled: true, id: 'kimi-k3', type: 'chat' },
@@ -372,7 +372,7 @@ describe('getServerDefaultHeterogeneousModels', () => {
   it('accepts arbitrary chat model ids when the relay catalog declares no abilities', async () => {
     getServerGlobalConfig.mockResolvedValue({
       aiProvider: {
-        lobehub: {
+        northcx: {
           enabled: true,
           serverModelLists: [
             { enabled: true, id: 'claude-sonnet-4-6', type: 'chat' },
@@ -400,7 +400,7 @@ describe('describeServerDefaultHeterogeneousModel', () => {
   it('describes a compatible model from its card and marks native Responses models', async () => {
     getServerGlobalConfig.mockResolvedValue({
       aiProvider: {
-        lobehub: {
+        northcx: {
           enabled: true,
           serverModelLists: [
             {
@@ -459,7 +459,7 @@ describe('resolveServerDefaultHeterogeneousModel', () => {
     async ({ supported, ...model }) => {
       getServerGlobalConfig.mockResolvedValue({
         aiProvider: {
-          lobehub: {
+          northcx: {
             enabled: true,
             serverModelLists: [{ enabled: true, type: 'chat', ...model }],
           },
@@ -475,7 +475,7 @@ describe('resolveServerDefaultHeterogeneousModel', () => {
             resolveServerDefaultHeterogeneousModel(agentType, model.id),
           ).resolves.toMatchObject({
             model: model.id,
-            provider: 'lobehub',
+            provider: 'northcx',
           });
           await expect(
             describeServerDefaultHeterogeneousModel(agentType, model.id),
@@ -494,14 +494,14 @@ describe('resolveServerDefaultHeterogeneousModel', () => {
     },
   );
 
-  it('accepts chat models from the LobeHub relay provider regardless of ingress protocol', async () => {
+  it('accepts chat models from the NorthCX relay provider regardless of ingress protocol', async () => {
     getServerGlobalConfig.mockResolvedValue({
       aiProvider: {
         anthropic: {
           enabled: true,
           serverModelLists: [{ enabled: true, id: 'claude-sonnet-4-6', type: 'chat' }],
         },
-        lobehub: {
+        northcx: {
           enabled: true,
           serverModelLists: [
             { enabled: true, id: 'claude-sonnet-4-6', type: 'chat' },
@@ -518,30 +518,30 @@ describe('resolveServerDefaultHeterogeneousModel', () => {
 
     await expect(
       resolveServerDefaultHeterogeneousModel('claude-code', 'claude-sonnet-4-6'),
-    ).resolves.toMatchObject({ model: 'claude-sonnet-4-6', provider: 'lobehub' });
+    ).resolves.toMatchObject({ model: 'claude-sonnet-4-6', provider: 'northcx' });
     await expect(resolveServerDefaultHeterogeneousModel('codex', 'gpt-5.4')).resolves.toMatchObject(
-      { model: 'gpt-5.4', provider: 'lobehub' },
+      { model: 'gpt-5.4', provider: 'northcx' },
     );
     await expect(
       resolveServerDefaultHeterogeneousModel('codex', 'claude-sonnet-4-6'),
-    ).resolves.toMatchObject({ model: 'claude-sonnet-4-6', provider: 'lobehub' });
+    ).resolves.toMatchObject({ model: 'claude-sonnet-4-6', provider: 'northcx' });
 
     await expect(
       resolveServerDefaultHeterogeneousModel('claude-code', 'gpt-5.4'),
-    ).resolves.toMatchObject({ model: 'gpt-5.4', provider: 'lobehub' });
+    ).resolves.toMatchObject({ model: 'gpt-5.4', provider: 'northcx' });
     await expect(
       resolveServerDefaultHeterogeneousModel('kimi-code', 'gpt-5.4'),
-    ).resolves.toMatchObject({ model: 'gpt-5.4', provider: 'lobehub' });
+    ).resolves.toMatchObject({ model: 'gpt-5.4', provider: 'northcx' });
     await expect(resolveServerDefaultHeterogeneousModel('codex', 'gpt-4o')).resolves.toMatchObject({
       model: 'gpt-4o',
-      provider: 'lobehub',
+      provider: 'northcx',
     });
   });
 
   it('accepts a tool-capable third-party relay model for Kimi without attestation', async () => {
     getServerGlobalConfig.mockResolvedValue({
       aiProvider: {
-        lobehub: {
+        northcx: {
           enabled: true,
           serverModelLists: [
             {
@@ -562,38 +562,38 @@ describe('resolveServerDefaultHeterogeneousModel', () => {
     ).resolves.toEqual({
       maxOutput: 65_536,
       model: 'kimi-k2.6',
-      provider: 'lobehub',
+      provider: 'northcx',
       supportsAdaptiveThinking: false,
     });
     await expect(
       resolveServerDefaultHeterogeneousModel('kimi-code', 'kimi-k2.6'),
-    ).resolves.toMatchObject({ maxOutput: 65_536, model: 'kimi-k2.6', provider: 'lobehub' });
+    ).resolves.toMatchObject({ maxOutput: 65_536, model: 'kimi-k2.6', provider: 'northcx' });
     await expect(resolveServerDefaultHeterogeneousModel('pi', 'kimi-k2.6')).resolves.toMatchObject({
       model: 'kimi-k2.6',
-      provider: 'lobehub',
+      provider: 'northcx',
     });
     await expect(
       resolveServerDefaultHeterogeneousModel('grok-build', 'kimi-k2.6'),
-    ).resolves.toMatchObject({ model: 'kimi-k2.6', provider: 'lobehub' });
+    ).resolves.toMatchObject({ model: 'kimi-k2.6', provider: 'northcx' });
     await expect(
       resolveServerDefaultHeterogeneousModel('trae', 'kimi-k2.6'),
-    ).resolves.toMatchObject({ model: 'kimi-k2.6', provider: 'lobehub' });
+    ).resolves.toMatchObject({ model: 'kimi-k2.6', provider: 'northcx' });
 
     await expect(
       resolveServerDefaultHeterogeneousModel('codex', 'kimi-k2.6'),
-    ).resolves.toMatchObject({ model: 'kimi-k2.6', provider: 'lobehub' });
+    ).resolves.toMatchObject({ model: 'kimi-k2.6', provider: 'northcx' });
     await expect(
       resolveServerDefaultHeterogeneousModel('codex', 'no-tools-model'),
-    ).resolves.toMatchObject({ model: 'no-tools-model', provider: 'lobehub' });
+    ).resolves.toMatchObject({ model: 'no-tools-model', provider: 'northcx' });
     await expect(
       resolveServerDefaultHeterogeneousModel('claude-code', 'no-tools-model'),
-    ).resolves.toMatchObject({ model: 'no-tools-model', provider: 'lobehub' });
+    ).resolves.toMatchObject({ model: 'no-tools-model', provider: 'northcx' });
   });
 
   it('keeps hidden runtime aliases resolvable but rejects them for heterogeneous agents', async () => {
     getServerGlobalConfig.mockResolvedValue({
       aiProvider: {
-        lobehub: {
+        northcx: {
           enabled: true,
           serverModelLists: [
             {
@@ -608,9 +608,9 @@ describe('resolveServerDefaultHeterogeneousModel', () => {
       },
     });
 
-    await expect(resolveServerModel('lobehub', 'hidden-chat-model')).resolves.toEqual({
+    await expect(resolveServerModel('northcx', 'hidden-chat-model')).resolves.toEqual({
       model: 'hidden-chat-model',
-      provider: 'lobehub',
+      provider: 'northcx',
     });
     await expect(
       resolveServerDefaultHeterogeneousModel('claude-code', 'hidden-chat-model'),
@@ -620,7 +620,7 @@ describe('resolveServerDefaultHeterogeneousModel', () => {
   it('preserves the deployment model mapping for a relay selection', async () => {
     getServerGlobalConfig.mockResolvedValue({
       aiProvider: {
-        lobehub: {
+        northcx: {
           enabled: true,
           serverModelLists: [
             {
@@ -640,14 +640,14 @@ describe('resolveServerDefaultHeterogeneousModel', () => {
     ).resolves.toEqual({
       deploymentName: 'kimi-prod',
       model: 'kimi-k2.6',
-      provider: 'lobehub',
+      provider: 'northcx',
       supportsAdaptiveThinking: false,
     });
   });
 });
 
 describe('initModelRuntimeFromServerConfig', () => {
-  it('initializes the LobeHub router directly without protocol-provider credentials', async () => {
+  it('initializes the NorthCX router directly without protocol-provider credentials', async () => {
     const runtime = {} as ModelRuntime;
     const initialize = vi.spyOn(ModelRuntime, 'initializeWithProvider').mockReturnValue(runtime);
 
@@ -656,7 +656,7 @@ describe('initModelRuntimeFromServerConfig', () => {
     ).resolves.toBe(runtime);
 
     expect(initialize).toHaveBeenCalledWith(
-      ModelProvider.LobeHub,
+      ModelProvider.NorthCX,
       { userId: 'user-1', workspaceId: 'workspace-1' },
       expect.anything(),
     );
@@ -679,7 +679,7 @@ describe('initModelRuntimeWithUserPayload method', () => {
       };
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.OpenAI, jwtPayload);
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeOpenAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXOpenAI);
       expect(runtime['_runtime'].baseURL).toBe(jwtPayload.baseURL);
     });
 
@@ -709,7 +709,7 @@ describe('initModelRuntimeWithUserPayload method', () => {
       };
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Azure, jwtPayload);
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeAzureOpenAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXAzureOpenAI);
       expect(runtime['_runtime'].baseURL).toBe('https://user-azure.openai.azure.com/openai/v1');
     });
 
@@ -722,7 +722,7 @@ describe('initModelRuntimeWithUserPayload method', () => {
       };
       const runtime = await initModelRuntimeWithUserPayload('custom-provider', jwtPayload);
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeAzureOpenAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXAzureOpenAI);
       expect(runtime['_runtime'].baseURL).toBe('https://user-azure.openai.azure.com/openai/v1');
     });
 
@@ -730,28 +730,28 @@ describe('initModelRuntimeWithUserPayload method', () => {
       const jwtPayload: ClientSecretPayload = { apiKey: 'zhipu.user-key' };
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.ZhiPu, jwtPayload);
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeZhipuAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXZhipuAI);
     });
 
     it('Google provider: with apikey', async () => {
       const jwtPayload: ClientSecretPayload = { apiKey: 'user-google-key' };
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Google, jwtPayload);
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeGoogleAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXGoogleAI);
     });
 
     it('Moonshot AI provider: with apikey', async () => {
       const jwtPayload: ClientSecretPayload = { apiKey: 'user-moonshot-key' };
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Moonshot, jwtPayload);
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeMoonshotAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXMoonshotAI);
     });
 
     it('Qwen AI provider: with apikey and default endpoint', async () => {
       const jwtPayload: ClientSecretPayload = { apiKey: 'user-qwen-key' };
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Qwen, jwtPayload);
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeQwenAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXQwenAI);
       expect(runtime['_runtime'].baseURL).toBe('https://dashscope.aliyuncs.com/compatible-mode/v1');
     });
 
@@ -764,12 +764,12 @@ describe('initModelRuntimeWithUserPayload method', () => {
       };
       const payload: ClientSecretPayload = { apiKey: JSON.stringify(credentials) };
       const initSpy = vi
-        .spyOn(LobeVertexAI, 'initFromVertexAI')
+        .spyOn(NorthCXVertexAI, 'initFromVertexAI')
         .mockImplementation((options: any) => {
           expect(options.project).toBe('test-project');
           expect(options.googleAuthOptions?.credentials?.private_key).toContain('TEST');
 
-          return new LobeGoogleAI({
+          return new NorthCXGoogleAI({
             apiKey: 'avoid-error',
             client: {} as any,
             isVertexAi: true,
@@ -780,7 +780,7 @@ describe('initModelRuntimeWithUserPayload method', () => {
 
       expect(initSpy).toHaveBeenCalledTimes(1);
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeGoogleAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXGoogleAI);
 
       initSpy.mockRestore();
     });
@@ -794,7 +794,7 @@ describe('initModelRuntimeWithUserPayload method', () => {
       };
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Bedrock, jwtPayload);
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeBedrockAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXBedrockAI);
     });
 
     it('Bedrock AI provider: with API key only', async () => {
@@ -805,7 +805,7 @@ describe('initModelRuntimeWithUserPayload method', () => {
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Bedrock, jwtPayload);
 
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeBedrockAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXBedrockAI);
     });
 
     it('Bedrock AI provider: picks one API key with server key selection', async () => {
@@ -830,7 +830,7 @@ describe('initModelRuntimeWithUserPayload method', () => {
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Bedrock, jwtPayload);
 
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeBedrockAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXBedrockAI);
     });
 
     it('Bedrock AI provider: falls back to env credentials when only region is provided', async () => {
@@ -840,7 +840,7 @@ describe('initModelRuntimeWithUserPayload method', () => {
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Bedrock, jwtPayload);
 
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeBedrockAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXBedrockAI);
       expect((runtime['_runtime'] as unknown as InspectableBedrockRuntime).region).toBe(
         'custom-aws-region',
       );
@@ -850,7 +850,7 @@ describe('initModelRuntimeWithUserPayload method', () => {
       const jwtPayload: ClientSecretPayload = { baseURL: 'http://user-ollama-url' };
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Ollama, jwtPayload);
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeOllamaAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXOllamaAI);
       expect(runtime['_runtime']['baseURL']).toEqual(jwtPayload.baseURL);
     });
 
@@ -858,70 +858,70 @@ describe('initModelRuntimeWithUserPayload method', () => {
       const jwtPayload: ClientSecretPayload = { apiKey: 'user-perplexity-key' };
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Perplexity, jwtPayload);
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobePerplexityAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXPerplexityAI);
     });
 
     it('Anthropic AI provider: with apikey', async () => {
       const jwtPayload: ClientSecretPayload = { apiKey: 'user-anthropic-key' };
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Anthropic, jwtPayload);
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeAnthropicAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXAnthropicAI);
     });
 
     it('Minimax AI provider: with apikey', async () => {
       const jwtPayload: ClientSecretPayload = { apiKey: 'user-minimax-key' };
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Minimax, jwtPayload);
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeMinimaxAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXMinimaxAI);
     });
 
     it('Mistral AI provider: with apikey', async () => {
       const jwtPayload: ClientSecretPayload = { apiKey: 'user-mistral-key' };
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Mistral, jwtPayload);
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeMistralAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXMistralAI);
     });
 
     it('OpenRouter AI provider: with apikey', async () => {
       const jwtPayload: ClientSecretPayload = { apiKey: 'user-openrouter-key' };
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.OpenRouter, jwtPayload);
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeOpenRouterAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXOpenRouterAI);
     });
 
     it('DeepSeek AI provider: with apikey', async () => {
       const jwtPayload: ClientSecretPayload = { apiKey: 'user-deepseek-key' };
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.DeepSeek, jwtPayload);
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeDeepSeekAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXDeepSeekAI);
     });
 
     it('Together AI provider: with apikey', async () => {
       const jwtPayload: ClientSecretPayload = { apiKey: 'user-togetherai-key' };
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.TogetherAI, jwtPayload);
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeTogetherAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXTogetherAI);
     });
 
     it('ZeroOne AI provider: with apikey', async () => {
       const jwtPayload = { apiKey: 'user-zeroone-key' };
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.ZeroOne, jwtPayload);
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeZeroOneAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXZeroOneAI);
     });
 
     it('Groq AI provider: with apikey', async () => {
       const jwtPayload = { apiKey: 'user-zeroone-key' };
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Groq, jwtPayload);
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeGroq);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXGroq);
     });
 
     it('Stepfun AI provider: with apikey', async () => {
       const jwtPayload = { apiKey: 'user-stepfun-key' };
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Stepfun, jwtPayload);
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeStepfunAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXStepfunAI);
     });
 
     it('ComfyUI provider: with multiple auth types', async () => {
@@ -934,7 +934,7 @@ describe('initModelRuntimeWithUserPayload method', () => {
       };
       let runtime = await initModelRuntimeWithUserPayload(ModelProvider.ComfyUI, basicAuthPayload);
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeComfyUI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXComfyUI);
       expect(runtime['_runtime'].baseURL).toBe(basicAuthPayload.baseURL);
 
       // Test bearer auth
@@ -945,7 +945,7 @@ describe('initModelRuntimeWithUserPayload method', () => {
       };
       runtime = await initModelRuntimeWithUserPayload(ModelProvider.ComfyUI, bearerAuthPayload);
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeComfyUI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXComfyUI);
 
       // Test custom auth
       const customAuthPayload: ClientSecretPayload = {
@@ -955,7 +955,7 @@ describe('initModelRuntimeWithUserPayload method', () => {
       };
       runtime = await initModelRuntimeWithUserPayload(ModelProvider.ComfyUI, customAuthPayload);
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeComfyUI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXComfyUI);
 
       // Test none auth
       const noAuthPayload: ClientSecretPayload = {
@@ -964,7 +964,7 @@ describe('initModelRuntimeWithUserPayload method', () => {
       };
       runtime = await initModelRuntimeWithUserPayload(ModelProvider.ComfyUI, noAuthPayload);
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeComfyUI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXComfyUI);
     });
 
     it('Unknown Provider: with apikey and endpoint, should initialize to OpenAi', async () => {
@@ -974,7 +974,7 @@ describe('initModelRuntimeWithUserPayload method', () => {
       };
       const runtime = await initModelRuntimeWithUserPayload('unknown', jwtPayload);
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeOpenAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXOpenAI);
       expect(runtime['_runtime'].baseURL).toBe(jwtPayload.baseURL);
     });
   });
@@ -983,7 +983,7 @@ describe('initModelRuntimeWithUserPayload method', () => {
     it('OpenAI provider: without apikey', async () => {
       const jwtPayload: ClientSecretPayload = {};
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.OpenAI, jwtPayload);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeOpenAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXOpenAI);
     });
 
     it('Azure AI Provider: without apikey', async () => {
@@ -992,118 +992,118 @@ describe('initModelRuntimeWithUserPayload method', () => {
       };
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Azure, jwtPayload);
 
-      expect(runtime['_runtime']).toBeInstanceOf(LobeAzureOpenAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXAzureOpenAI);
     });
 
     it('ZhiPu AI provider: without apikey', async () => {
       const jwtPayload: ClientSecretPayload = {};
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.ZhiPu, jwtPayload);
 
-      // 假设 LobeZhipuAI 是 ZhiPu 提供者的实现类
-      expect(runtime['_runtime']).toBeInstanceOf(LobeZhipuAI);
+      // 假设 NorthCXZhipuAI 是 ZhiPu 提供者的实现类
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXZhipuAI);
     });
 
     it('Google provider: without apikey', async () => {
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Google, {});
 
-      // 假设 LobeGoogleAI 是 Google 提供者的实现类
-      expect(runtime['_runtime']).toBeInstanceOf(LobeGoogleAI);
+      // 假设 NorthCXGoogleAI 是 Google 提供者的实现类
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXGoogleAI);
     });
 
     it('Moonshot AI provider: without apikey', async () => {
       const jwtPayload: ClientSecretPayload = {};
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Moonshot, jwtPayload);
 
-      // 假设 LobeMoonshotAI 是 Moonshot 提供者的实现类
-      expect(runtime['_runtime']).toBeInstanceOf(LobeMoonshotAI);
+      // 假设 NorthCXMoonshotAI 是 Moonshot 提供者的实现类
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXMoonshotAI);
     });
 
     it('Qwen AI provider: without apikey', async () => {
       const jwtPayload: ClientSecretPayload = {};
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Qwen, jwtPayload);
 
-      // 假设 LobeQwenAI 是 Qwen 提供者的实现类
-      expect(runtime['_runtime']).toBeInstanceOf(LobeQwenAI);
+      // 假设 NorthCXQwenAI 是 Qwen 提供者的实现类
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXQwenAI);
     });
 
     it('Bedrock AI provider: without apikey', async () => {
       const jwtPayload = {};
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Bedrock, jwtPayload);
 
-      // 假设 LobeBedrockAI 是 Bedrock 提供者的实现类
-      expect(runtime['_runtime']).toBeInstanceOf(LobeBedrockAI);
+      // 假设 NorthCXBedrockAI 是 Bedrock 提供者的实现类
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXBedrockAI);
     });
 
     it('Ollama provider: without endpoint', async () => {
       const jwtPayload = {};
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Ollama, jwtPayload);
 
-      // 假设 LobeOllamaAI 是 Ollama 提供者的实现类
-      expect(runtime['_runtime']).toBeInstanceOf(LobeOllamaAI);
+      // 假设 NorthCXOllamaAI 是 Ollama 提供者的实现类
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXOllamaAI);
     });
 
     it('Perplexity AI provider: without apikey', async () => {
       const jwtPayload = {};
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Perplexity, jwtPayload);
 
-      // 假设 LobePerplexityAI 是 Perplexity 提供者的实现类
-      expect(runtime['_runtime']).toBeInstanceOf(LobePerplexityAI);
+      // 假设 NorthCXPerplexityAI 是 Perplexity 提供者的实现类
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXPerplexityAI);
     });
 
     it('Anthropic AI provider: without apikey', async () => {
       const jwtPayload = {};
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Anthropic, jwtPayload);
 
-      // 假设 LobeAnthropicAI 是 Anthropic 提供者的实现类
-      expect(runtime['_runtime']).toBeInstanceOf(LobeAnthropicAI);
+      // 假设 NorthCXAnthropicAI 是 Anthropic 提供者的实现类
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXAnthropicAI);
     });
 
     it('Minimax AI provider: without apikey', async () => {
       const jwtPayload = {};
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Minimax, jwtPayload);
 
-      // 假设 LobeMistralAI 是 Mistral 提供者的实现类
-      expect(runtime['_runtime']).toBeInstanceOf(LobeMinimaxAI);
+      // 假设 NorthCXMistralAI 是 Mistral 提供者的实现类
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXMinimaxAI);
     });
 
     it('Mistral AI provider: without apikey', async () => {
       const jwtPayload = {};
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Mistral, jwtPayload);
 
-      // 假设 LobeMistralAI 是 Mistral 提供者的实现类
-      expect(runtime['_runtime']).toBeInstanceOf(LobeMistralAI);
+      // 假设 NorthCXMistralAI 是 Mistral 提供者的实现类
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXMistralAI);
     });
 
     it('OpenRouter AI provider: without apikey', async () => {
       const jwtPayload = {};
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.OpenRouter, jwtPayload);
 
-      // 假设 LobeOpenRouterAI 是 OpenRouter 提供者的实现类
-      expect(runtime['_runtime']).toBeInstanceOf(LobeOpenRouterAI);
+      // 假设 NorthCXOpenRouterAI 是 OpenRouter 提供者的实现类
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXOpenRouterAI);
     });
 
     it('DeepSeek AI provider: without apikey', async () => {
       const jwtPayload = {};
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.DeepSeek, jwtPayload);
 
-      // 假设 LobeDeepSeekAI 是 DeepSeek 提供者的实现类
-      expect(runtime['_runtime']).toBeInstanceOf(LobeDeepSeekAI);
+      // 假设 NorthCXDeepSeekAI 是 DeepSeek 提供者的实现类
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXDeepSeekAI);
     });
 
     it('Stepfun AI provider: without apikey', async () => {
       const jwtPayload = {};
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Stepfun, jwtPayload);
 
-      // 假设 LobeDeepSeekAI 是 DeepSeek 提供者的实现类
-      expect(runtime['_runtime']).toBeInstanceOf(LobeStepfunAI);
+      // 假设 NorthCXDeepSeekAI 是 DeepSeek 提供者的实现类
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXStepfunAI);
     });
 
     it('Together AI provider: without apikey', async () => {
       const jwtPayload = {};
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.TogetherAI, jwtPayload);
 
-      // 假设 LobeTogetherAI 是 TogetherAI 提供者的实现类
-      expect(runtime['_runtime']).toBeInstanceOf(LobeTogetherAI);
+      // 假设 NorthCXTogetherAI 是 TogetherAI 提供者的实现类
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXTogetherAI);
     });
 
     it('OpenAI provider: without apikey with OPENAI_PROXY_URL', async () => {
@@ -1111,7 +1111,7 @@ describe('initModelRuntimeWithUserPayload method', () => {
 
       const jwtPayload: ClientSecretPayload = {};
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.OpenAI, jwtPayload);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeOpenAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXOpenAI);
       // 应返回 OPENAI_PROXY_URL
       expect(runtime['_runtime'].baseURL).toBe('https://proxy.example.com/v1');
     });
@@ -1122,8 +1122,8 @@ describe('initModelRuntimeWithUserPayload method', () => {
       const jwtPayload: ClientSecretPayload = {};
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.Qwen, jwtPayload);
 
-      // 假设 LobeQwenAI 是 Qwen 提供者的实现类
-      expect(runtime['_runtime']).toBeInstanceOf(LobeQwenAI);
+      // 假设 NorthCXQwenAI 是 Qwen 提供者的实现类
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXQwenAI);
       // endpoint 不存在，应返回 DEFAULT_BASE_URL
       expect(runtime['_runtime'].baseURL).toBe('https://dashscope.aliyuncs.com/compatible-mode/v1');
     });
@@ -1133,7 +1133,7 @@ describe('initModelRuntimeWithUserPayload method', () => {
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.ComfyUI, jwtPayload);
 
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeComfyUI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXComfyUI);
       // Should use environment variable defaults
       expect(runtime['_runtime'].baseURL).toBe('http://127.0.0.1:8000');
     });
@@ -1146,7 +1146,7 @@ describe('initModelRuntimeWithUserPayload method', () => {
       const runtime = await initModelRuntimeWithUserPayload(ModelProvider.ComfyUI, jwtPayload);
 
       expect(runtime).toBeInstanceOf(ModelRuntime);
-      expect(runtime['_runtime']).toBeInstanceOf(LobeComfyUI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXComfyUI);
       expect(runtime['_runtime'].baseURL).toBe('http://custom-comfyui:8188');
     });
 

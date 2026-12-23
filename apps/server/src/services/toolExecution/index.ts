@@ -76,7 +76,7 @@ import {
   type ToolExecutionResultResponse,
 } from './types';
 
-const log = debug('lobe-server:tool-execution-service');
+const log = debug('northcx-server:tool-execution-service');
 
 /** The device a device-only MCP call runs on, and which of its clients runs it. */
 interface McpTunnelTarget {
@@ -253,7 +253,7 @@ export class ToolExecutionService {
     }
     // ── Connector tool permission gate (covers ALL paths + qstash) ────────
     // Check before any execution so that disabled tools are blocked universally:
-    // Lobehub market skills, Composio, MCP connectors, and execAgent/qstash alike.
+    // NorthCX market skills, Composio, MCP connectors, and execAgent/qstash alike.
     // needs_approval is handled via humanIntervention in the manifest; we only
     // hard-block 'disabled' here (and needs_approval in headless/qstash context
     // since the manifest's humanIntervention auto-rejects them there already).
@@ -387,7 +387,7 @@ export class ToolExecutionService {
       };
     }
 
-    // Extract MCP params from manifest (stored in customParams.mcp in LobeTool)
+    // Extract MCP params from manifest (stored in customParams.mcp in NorthCXTool)
     let mcpParams = (manifest as any).mcpParams;
     let linkName: string | undefined;
     let mcpConnectorAccount: { connectorId: string; linkId?: string } | undefined;

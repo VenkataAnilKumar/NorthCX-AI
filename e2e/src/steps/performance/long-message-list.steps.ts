@@ -132,7 +132,7 @@ When('用户打开这个长对话', { timeout: 60_000 }, async function (this: C
   // Wait without a budget here; the Then step judges the recorded time.
   try {
     await this.page.waitForFunction(
-      `window.__lobehubE2EFirstReadable && window.__lobehubE2EFirstReadable.at !== null`,
+      `window.__northcxE2EFirstReadable && window.__northcxE2EFirstReadable.at !== null`,
       undefined,
       { timeout: 45_000 },
     );

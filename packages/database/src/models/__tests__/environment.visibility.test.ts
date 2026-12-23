@@ -5,11 +5,11 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { environmentInstances, environments, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { EnvironmentModel } from '../environment';
 import { EnvironmentInstanceModel, InstanceDirectoryOverlapError } from '../environmentInstance';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const ownerId = 'environment-visibility-owner';
 const memberId = 'environment-visibility-member';

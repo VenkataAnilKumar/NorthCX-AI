@@ -16,7 +16,7 @@ import { buildRunAccountRecord, recordRunAccount } from './runAccountRecord';
 import type { HeteroDispatchDeps, HeteroDispatchInput, HeteroRun } from './types';
 import { failHeteroDispatch } from './utils';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 /**
  * Liveness probe for the ONE dispatch failure that races a live run: the cloud

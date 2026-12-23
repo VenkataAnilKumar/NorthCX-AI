@@ -1,7 +1,7 @@
 import { AgentRuntimeErrorType } from '@northcx/types';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeRuntimeAI } from '../BaseAI';
+import type { NorthCXRuntimeAI } from '../BaseAI';
 import { createRouterRuntime } from './createRuntime';
 
 describe('RouterRuntime option unsupportedMethods', () => {
@@ -11,7 +11,7 @@ describe('RouterRuntime option unsupportedMethods', () => {
     const receivedOptions: Record<string, any>[] = [];
     const generateObjectCalls: string[] = [];
 
-    class RecordingRuntime implements LobeRuntimeAI {
+    class RecordingRuntime implements NorthCXRuntimeAI {
       private apiKey: string;
 
       constructor(options: Record<string, any>) {
@@ -77,7 +77,7 @@ describe('RouterRuntime option unsupportedMethods', () => {
   it('still uses the primary option for supported methods and strips unsupportedMethods from SDK options', async () => {
     const receivedOptions: Record<string, any>[] = [];
 
-    class RecordingRuntime implements LobeRuntimeAI {
+    class RecordingRuntime implements NorthCXRuntimeAI {
       private apiKey: string;
 
       constructor(options: Record<string, any>) {
@@ -121,7 +121,7 @@ describe('RouterRuntime option unsupportedMethods', () => {
   it('never falls back to an excluded option even when all eligible options fail', async () => {
     const calledKeys: string[] = [];
 
-    class FailingRuntime implements LobeRuntimeAI {
+    class FailingRuntime implements NorthCXRuntimeAI {
       private apiKey: string;
 
       constructor(options: Record<string, any>) {
@@ -167,7 +167,7 @@ describe('RouterRuntime option unsupportedMethods', () => {
   it('throws CapabilityNotSupported when every option excludes the requested method', async () => {
     const generateObject = vi.fn();
 
-    class DummyRuntime implements LobeRuntimeAI {
+    class DummyRuntime implements NorthCXRuntimeAI {
       generateObject = generateObject;
     }
 

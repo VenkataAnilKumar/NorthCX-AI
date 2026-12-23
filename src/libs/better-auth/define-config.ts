@@ -382,7 +382,7 @@ export function defineConfig(customOptions: CustomBetterAuthOptions) {
         // so a hardcoded value leaks the upstream brand into native UI that no
         // amount of in-app theming can reach.
         rpName: BRANDING_NAME,
-        // Extract rpID from auth URL (e.g., 'lobehub.com' from 'https://lobehub.com')
+        // Extract rpID from auth URL (e.g., 'example.com' from 'https://example.com')
         // Returns undefined if AUTH_URL is not set (e.g., in e2e tests)
         rpID: passkeyRelyingParty?.rpID ?? getPasskeyRpID(),
         origin: getPasskeyOrigins(passkeyRelyingParty?.origins),

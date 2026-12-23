@@ -17,7 +17,7 @@ const definitions = stylex.create({
     maxHeight: '40%',
   },
   card: {
-    paddingBlock: densityTokens['--lobe-density-content-gap'],
+    paddingBlock: densityTokens['--northcx-density-content-gap'],
     paddingInline: '14px',
     borderRadius: cssVar.borderRadiusLG,
     backgroundColor: cssVar.colorFillQuaternary,

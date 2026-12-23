@@ -8,7 +8,7 @@ import { PageProjectionRejectedError } from '@/server/services/pageCollab/persis
 import { fromBase64 } from '@/server/services/pageCollab/roomClient';
 import { buildPageSeed, getPageRoomStatus } from '@/server/services/pageCollab/seed';
 
-const log = debug('lobe-server:agent:document-collab');
+const log = debug('northcx-server:agent:document-collab');
 
 export async function documentAccess(c: Context): Promise<Response> {
   const documentId = c.req.query('documentId');

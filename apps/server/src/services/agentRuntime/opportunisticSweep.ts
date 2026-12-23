@@ -9,7 +9,7 @@ import { after } from '@/server/utils/scheduleAfterResponse';
 import { ParkedInterventionExpiry } from './ParkedInterventionExpiry';
 import { StaleOperationReaper } from './StaleOperationReaper';
 
-const log = debug('lobe-server:agent-runtime:opportunistic-sweep');
+const log = debug('northcx-server:agent-runtime:opportunistic-sweep');
 
 /**
  * Minimum spacing between two opportunistic sweeps, cluster-wide.

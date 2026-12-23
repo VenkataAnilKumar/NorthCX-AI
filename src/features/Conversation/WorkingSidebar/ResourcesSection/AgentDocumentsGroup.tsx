@@ -152,7 +152,7 @@ const styles = stylex.create({
     cursor: 'pointer',
     userSelect: 'none',
     paddingBlock: '4px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderRadius: '999px',
     fontSize: '12px',
     lineHeight: 1.4,

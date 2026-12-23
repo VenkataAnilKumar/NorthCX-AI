@@ -116,7 +116,7 @@ describe('environmentRouter', () => {
       mockCreate.mockResolvedValue({ id: 'env-allowed', name: 'Allowed' });
 
       await caller().createEnvironment({
-        configuration: { sources: [{ kind: 'git', url: 'https://github.com/lobehub/lobehub' }] },
+        configuration: { sources: [{ kind: 'git', url: 'https://github.com/northcx/northcx' }] },
         name: 'Allowed',
       });
       expect(mockCreate).toHaveBeenCalled();
@@ -198,13 +198,13 @@ describe('environmentRouter', () => {
     it('lists branches through the installation that grants the repository', async () => {
       mockListBranches.mockResolvedValue(['canary', 'main']);
 
-      const result = await caller().listGithubBranches({ owner: 'lobehub', repository: 'lobehub' });
+      const result = await caller().listGithubBranches({ owner: 'northcx', repository: 'northcx' });
 
       expect(result).toEqual({ branches: ['canary', 'main'], connected: true, truncated: false });
       expect(mockListBranches).toHaveBeenCalledWith(
         ctx.serverDB,
         { userId: 'user-1', workspaceId: 'ws-1' },
-        { limit: 1000, repoFullName: 'lobehub/lobehub' },
+        { limit: 1000, repoFullName: 'northcx/northcx' },
       );
     });
 
@@ -215,7 +215,7 @@ describe('environmentRouter', () => {
         Array.from({ length: 1000 }, (_, index) => `branch-${index}`),
       );
 
-      const result = await caller().listGithubBranches({ owner: 'lobehub', repository: 'lobehub' });
+      const result = await caller().listGithubBranches({ owner: 'northcx', repository: 'northcx' });
 
       expect(result.truncated).toBe(true);
     });
@@ -223,7 +223,7 @@ describe('environmentRouter', () => {
     it('answers not connected when no installation grants the repository', async () => {
       mockListBranches.mockResolvedValue(null);
 
-      const result = await caller().listGithubBranches({ owner: 'lobehub', repository: 'lobehub' });
+      const result = await caller().listGithubBranches({ owner: 'northcx', repository: 'northcx' });
 
       expect(result).toEqual({ branches: [], connected: false, truncated: false });
     });
@@ -248,8 +248,8 @@ describe('environmentRouter', () => {
             {
               defaultBranch: 'canary',
               description: null,
-              fullName: 'lobehub/lobehub',
-              htmlUrl: 'https://github.com/lobehub/lobehub',
+              fullName: 'northcx/northcx',
+              htmlUrl: 'https://github.com/northcx/northcx',
               ownerAvatarUrl: null,
               private: false,
               pushedAt: '2026-11-01T00:00:00Z',
@@ -257,8 +257,8 @@ describe('environmentRouter', () => {
             {
               defaultBranch: 'main',
               description: null,
-              fullName: 'lobehub-biz/torii',
-              htmlUrl: 'https://github.com/lobehub-biz/torii',
+              fullName: 'northcx-biz/torii',
+              htmlUrl: 'https://github.com/northcx-biz/torii',
               ownerAvatarUrl: null,
               private: true,
               pushedAt: null,
@@ -272,8 +272,8 @@ describe('environmentRouter', () => {
         connected: true,
         truncated: false,
         repositories: [
-          { defaultBranch: 'canary', isPrivate: false, name: 'lobehub', owner: 'lobehub' },
-          { defaultBranch: 'main', isPrivate: true, name: 'torii', owner: 'lobehub-biz' },
+          { defaultBranch: 'canary', isPrivate: false, name: 'northcx', owner: 'northcx' },
+          { defaultBranch: 'main', isPrivate: true, name: 'torii', owner: 'northcx-biz' },
         ],
       });
       expect(mockListRepositories).toHaveBeenCalledWith(ctx.serverDB, {

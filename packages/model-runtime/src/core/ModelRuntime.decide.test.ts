@@ -10,8 +10,8 @@ vi.mock('../utils/getModelPricing', async (importOriginal) => ({
   getModelType,
 }));
 
-vi.mock('../providers/lobehub', () => ({
-  LobeHubAI: class LobeHubAI {},
+vi.mock('../providers/northcx', () => ({
+  NorthCXAI: class NorthCXAI {},
 }));
 
 const createMockRuntime = (hooks?: ModelRuntimeHooks) => {
@@ -57,7 +57,7 @@ describe('ModelRuntime decide hooks', () => {
 
     const expected = {
       ...decision,
-      providerMetadata: { lobehub: { decisionMode: 'native' } },
+      providerMetadata: { northcx: { decisionMode: 'native' } },
       usage,
     };
     expect(result).toEqual(expected);
@@ -79,7 +79,7 @@ describe('ModelRuntime decide hooks', () => {
 
     const result = await runtime.decide(decidePayload, { onProviderReportedCost });
 
-    const expected = { ...decision, providerMetadata: { lobehub: { decisionMode: 'native' } } };
+    const expected = { ...decision, providerMetadata: { northcx: { decisionMode: 'native' } } };
     expect(result).toEqual(expected);
     expect(onProviderReportedCost).toHaveBeenCalledWith(0.000_018);
     expect(onDecideFinal).toHaveBeenCalledWith(
@@ -144,7 +144,7 @@ describe('ModelRuntime decide emulation fallback', () => {
       answers: { refund: { probability: 0.93, type: 'boolean' } },
       model: 'gpt-5-mini',
       providerMetadata: {
-        lobehub: { decisionMode: 'emulated', evidence: { refund: 'Asks for money back.' } },
+        northcx: { decisionMode: 'emulated', evidence: { refund: 'Asks for money back.' } },
       },
       usage,
     };
@@ -179,7 +179,7 @@ describe('ModelRuntime decide emulation fallback', () => {
 
     const result = await runtime.decide({ ...decidePayload, model: 'llama3' });
 
-    expect(result.providerMetadata?.lobehub?.decisionMode).toBe('emulated');
+    expect(result.providerMetadata?.northcx?.decisionMode).toBe('emulated');
     expect(getModelType).not.toHaveBeenCalled();
     expect(mockRuntimeAI.generateObject).toHaveBeenCalledWith(
       expect.objectContaining({ model: 'llama3' }),
@@ -194,7 +194,7 @@ describe('ModelRuntime decide emulation fallback', () => {
     mockRuntimeAI.generateObject = vi.fn().mockResolvedValue(emulatedOutput);
 
     await expect(runtime.decide(decidePayload)).resolves.toMatchObject({
-      providerMetadata: { lobehub: { decisionMode: 'emulated' } },
+      providerMetadata: { northcx: { decisionMode: 'emulated' } },
     });
     expect(mockRuntimeAI.decide).not.toHaveBeenCalled();
   });

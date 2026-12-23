@@ -19,12 +19,12 @@ import type { ToolStoreState } from '@/store/tool/initialState';
 import { agentSkillsSelectors } from '@/store/tool/slices/agentSkills/selectors';
 import { ComposioServerStatus } from '@/store/tool/slices/composioStore/types';
 import { connectorSelectors } from '@/store/tool/slices/connector/selectors';
-import { lobehubSkillStoreSelectors } from '@/store/tool/slices/lobehubSkillStore/selectors';
-import type { LobeAgentChatConfig } from '@/types/agent';
+import { northcxSkillStoreSelectors } from '@/store/tool/slices/northcxSkillStore/selectors';
+import type { NorthCXAgentChatConfig } from '@/types/agent';
 
 /**
  * Every identifier the browser knows as a connector: MCP connectors, Composio
- * and LobeHub connections, installed plugins. A builtin tool or a skill that
+ * and NorthCX connections, installed plugins. A builtin tool or a skill that
  * shares a row with one of those sources is not a connector — it keeps its own
  * three-state policy.
  *
@@ -48,7 +48,7 @@ export const getConnectorIdentifiers = (s: ToolStoreState = getToolStoreState())
       ),
       ...(s.installedPlugins || []).map((plugin) => plugin.identifier),
       ...(s.composioServers || []).map((server) => server.identifier),
-      ...(s.lobehubSkillServers || []).map((server) => server.identifier),
+      ...(s.northcxSkillServers || []).map((server) => server.identifier),
     ]),
   ].filter((identifier) => !notConnectors.has(identifier));
 };
@@ -95,7 +95,7 @@ export const getConnectedConnectorIds = (
         (c) => c.status === ComposioServerStatus.ACTIVE && (!c.agentId || c.agentId === agentId),
       )
       .map((c) => c.identifier),
-    ...lobehubSkillStoreSelectors.getConnectedServers(s).map((c) => c.identifier),
+    ...northcxSkillStoreSelectors.getConnectedServers(s).map((c) => c.identifier),
   ]);
   return connectorIds.filter((id) => connected.has(id));
 };
@@ -114,7 +114,7 @@ export interface AgentConnectorActivation {
 export const resolveAgentConnectorActivation = (
   agent: {
     id?: string;
-    chatConfig?: Pick<LobeAgentChatConfig, 'enableAgentMode' | 'toolMode'>;
+    chatConfig?: Pick<NorthCXAgentChatConfig, 'enableAgentMode' | 'toolMode'>;
     createdAt?: Date | string | null;
     enabledPluginIds?: readonly string[];
     /** The raw `plugins` field, before it is collapsed to pinned identifiers. */

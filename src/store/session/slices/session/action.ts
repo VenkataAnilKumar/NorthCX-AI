@@ -1,6 +1,6 @@
 import { type PartialDeep } from 'type-fest';
 
-import { DEFAULT_AGENT_LOBE_SESSION } from '@/const/session';
+import { DEFAULT_AGENT_NORTHCX_SESSION } from '@/const/session';
 import { analyticsClient } from '@/libs/analytics/client';
 import { chatGroupService } from '@/services/chatGroup';
 import { sessionService } from '@/services/session';
@@ -9,12 +9,12 @@ import { type StoreSetter } from '@/store/types';
 import { getUserStoreState, useUserStore } from '@/store/user';
 import { settingsSelectors, userProfileSelectors } from '@/store/user/selectors';
 import {
-  type LobeAgentSession,
-  type LobeSessionGroups,
-  type LobeSessions,
+  type NorthCXAgentSession,
+  type NorthCXSessionGroups,
+  type NorthCXSessions,
   type UpdateSessionParams,
 } from '@/types/session';
-import { LobeSessionType } from '@/types/session';
+import { NorthCXSessionType } from '@/types/session';
 import { merge } from '@/utils/merge';
 import { setNamespace } from '@/utils/storeDebug';
 
@@ -44,20 +44,20 @@ export class SessionActionImpl {
 
   /** @deprecated Use agentStore.createAgent instead */
   createSession = async (
-    agent?: PartialDeep<LobeAgentSession>,
+    agent?: PartialDeep<NorthCXAgentSession>,
     isSwitchSession: boolean = true,
   ): Promise<string> => {
     const { switchSession } = this.#get();
 
     // merge the defaultAgent in settings
     const defaultAgent = merge(
-      DEFAULT_AGENT_LOBE_SESSION,
+      DEFAULT_AGENT_NORTHCX_SESSION,
       settingsSelectors.defaultAgent(useUserStore.getState()),
     );
 
-    const newSession: LobeAgentSession = merge(defaultAgent, agent);
+    const newSession: NorthCXAgentSession = merge(defaultAgent, agent);
 
-    const id = await sessionService.createSession(LobeSessionType.Agent, newSession);
+    const id = await sessionService.createSession(NorthCXSessionType.Agent, newSession);
 
     const userId = userProfileSelectors.userId(getUserStoreState());
 
@@ -145,7 +145,10 @@ export class SessionActionImpl {
     await sessionService.updateSession(id, data);
   };
 
-  internal_processSessions = (sessions: LobeSessions, sessionGroups: LobeSessionGroups): void => {
+  internal_processSessions = (
+    sessions: NorthCXSessions,
+    sessionGroups: NorthCXSessionGroups,
+  ): void => {
     const customGroups = sessionGroups.map((item) => ({
       ...item,
       children: sessions.filter((i) => i.group === item.id && !i.pinned),

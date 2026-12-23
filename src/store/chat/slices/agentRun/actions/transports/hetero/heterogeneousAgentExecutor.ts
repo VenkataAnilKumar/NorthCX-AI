@@ -101,7 +101,7 @@ import { createPendingCreateLedger } from './pendingCreateLedger';
 import { waitForPersistQueue } from './persistQueue';
 import { resolveQuotaAccountSpawnPlan } from './resolveQuotaAccountEnv';
 import { buildEditedTopicPreviousConversation, hasHistoryElsewhere } from './resumeReplay';
-import { buildLobeHubSessionEnv } from './sessionEnv';
+import { buildNorthCXSessionEnv } from './sessionEnv';
 import { createShellWorkScan } from './shellWorkScan';
 import {
   createSubagentStoreDispatcher,
@@ -1648,8 +1648,8 @@ export const executeHeterogeneousAgent = async (
    * matches arrival.
    */
   const reduceAndApplyMain = async (event: AgentStreamEvent) => {
-    // Server-default CLIs report `lobehub/${catalogId}` (older Claude Code
-    // sessions used `lobehub-default`). Stamp the catalog id and serving provider
+    // Server-default CLIs report `northcx/${catalogId}` (older Claude Code
+    // sessions used `northcx-default`). Stamp the catalog id and serving provider
     // onto the message so the usage footer and model-card lookup resolve the real model.
     if (serverDefaultConfiguredModel) {
       const data = stampServerDefaultHeterogeneousReport(event.data, serverDefaultConfiguredModel);
@@ -1754,11 +1754,11 @@ export const executeHeterogeneousAgent = async (
       : await resolveQuotaAccountSpawnPlan(context.agentId, adapterType, heterogeneousProvider.env);
 
     const sessionEnv = {
-      // Tell the CLI which LobeHub conversation and workspace it runs inside.
+      // Tell the CLI which NorthCX conversation and workspace it runs inside.
       // Every subprocess it spawns (e.g. `lh`) inherits these, so its output
       // lands in this topic and workspace without ids the agent can't see.
       // User-configured env wins — provenance, never an inescapable override.
-      ...buildLobeHubSessionEnv({
+      ...buildNorthCXSessionEnv({
         agentId: context.agentId,
         operationId,
         topicId: context.topicId,

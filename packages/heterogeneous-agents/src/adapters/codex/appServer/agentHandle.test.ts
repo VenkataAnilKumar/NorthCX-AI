@@ -55,8 +55,8 @@ describe('createCodexAgentHandle', () => {
     commandPath: 'codex',
     cwd: process.cwd(),
     env: {
-      LOBEHUB_AGENT_ID: 'agent-device',
-      LOBEHUB_TOPIC_ID: 'topic-device',
+      NORTHCX_AGENT_ID: 'agent-device',
+      NORTHCX_TOPIC_ID: 'topic-device',
     } as unknown as NodeJS.ProcessEnv,
     operationId: 'op-device',
     prompt: 'one prompt',
@@ -82,9 +82,9 @@ describe('createCodexAgentHandle', () => {
     expect(mocks.clientOptions).toHaveBeenCalledWith(expect.objectContaining({ args: undefined }));
     /** @example Shell identity is pinned per operation and remains compatible with shared app-server provenance. */
     expect(mocks.options[0].threadParams.config).toMatchObject({
-      'shell_environment_policy.set.LOBEHUB_AGENT_ID': 'agent-device',
-      'shell_environment_policy.set.LOBEHUB_OPERATION_ID': 'op-device',
-      'shell_environment_policy.set.LOBEHUB_TOPIC_ID': 'topic-device',
+      'shell_environment_policy.set.NORTHCX_AGENT_ID': 'agent-device',
+      'shell_environment_policy.set.NORTHCX_OPERATION_ID': 'op-device',
+      'shell_environment_policy.set.NORTHCX_TOPIC_ID': 'topic-device',
     });
     const events: AgentStreamEvent[] = [];
     for await (const event of handle.events) events.push(event);
@@ -107,19 +107,19 @@ describe('createCodexAgentHandle', () => {
       ...options,
       env: {
         ...options.env,
-        LOBEHUB_JWT: 'secret-jwt',
-        LOBEHUB_SERVER: 'https://app.lobehub.com',
-        LOBEHUB_WORKSPACE_ID: 'ws-airi',
+        NORTHCX_JWT: 'secret-jwt',
+        NORTHCX_SERVER: 'https://app.example.com',
+        NORTHCX_WORKSPACE_ID: 'ws-airi',
       },
     });
     const config = mocks.options[0].threadParams.config ?? {};
     expect(config).toMatchObject({
-      'shell_environment_policy.set.LOBEHUB_SERVER': 'https://app.lobehub.com',
-      'shell_environment_policy.set.LOBEHUB_WORKSPACE_ID': 'ws-airi',
+      'shell_environment_policy.set.NORTHCX_SERVER': 'https://app.example.com',
+      'shell_environment_policy.set.NORTHCX_WORKSPACE_ID': 'ws-airi',
     });
     // The token itself never enters the persisted thread config, only its 0600 file.
     expect(JSON.stringify(config)).not.toContain('secret-jwt');
-    const jwtPath = config['shell_environment_policy.set.LOBEHUB_JWT_FILE'] as string;
+    const jwtPath = config['shell_environment_policy.set.NORTHCX_JWT_FILE'] as string;
     expect(readFileSync(jwtPath, 'utf8')).toBe('secret-jwt');
 
     await handle.exit;

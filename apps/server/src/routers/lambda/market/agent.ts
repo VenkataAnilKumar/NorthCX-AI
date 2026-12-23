@@ -42,7 +42,7 @@ interface FetchMarketUserInfoOptions {
 
 /**
  * Fetch Market user info using either trustedClientToken or accessToken
- * Returns the Market accountId which is different from LobeChat userId
+ * Returns the Market accountId which is different from NorthCX userId
  *
  * Priority:
  * 1. trustedClientToken (if userInfo is provided and TRUSTED_CLIENT_SECRET is configured)
@@ -148,7 +148,7 @@ const withActingAccountHeader = async <T>(
 interface ForkAgentItemInput {
   /**
    * When present, fork is attributed to the given Market organization account.
-   * Forwarded as `X-Lobe-Owner-Account-Id` so the Market resolves writes to the
+   * Forwarded as `X-NorthCX-Owner-Account-Id` so the Market resolves writes to the
    * organization instead of the calling user. The actor must be a member of the
    * target org (enforced server-side by `resolveActingAccount`).
    */
@@ -222,7 +222,7 @@ const forkOneAgent = async (
 const forkAgentItemSchema = z.object({
   /**
    * Optional Market organization account id to attribute the fork to. Triggers
-   * `X-Lobe-Owner-Account-Id` on the fork request. Caller is responsible for
+   * `X-NorthCX-Owner-Account-Id` on the fork request. Caller is responsible for
    * resolving the organization account id before passing this field.
    */
   actAs: z.number().int().positive().optional(),

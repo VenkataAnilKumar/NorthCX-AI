@@ -35,7 +35,7 @@ describe('isImageBearingTool', () => {
       isImageBearingTool({
         apiName: 'generateImage',
         id: 't',
-        identifier: 'lobe-image-generation',
+        identifier: 'northcx-image-generation',
         result: { content: 'x', id: 'r', state: { generations: [{ asset: { url: 'u' } }] } },
       } as any),
     ).toBe(true);
@@ -43,7 +43,7 @@ describe('isImageBearingTool', () => {
       isImageBearingTool({
         apiName: 'generateImage',
         id: 't',
-        identifier: 'lobe-image-generation',
+        identifier: 'northcx-image-generation',
         result: { content: 'x', id: 'r', state: { generations: [{ asset: null }] } },
       } as any),
     ).toBe(false);
@@ -80,7 +80,7 @@ describe('isImageOutputTool', () => {
       isImageOutputTool({
         apiName: 'generateImage',
         id: 't',
-        identifier: 'lobe-image-generation',
+        identifier: 'northcx-image-generation',
         result: { content: 'x', id: 'r', state: { generations: [{ asset: { url: 'u' } }] } },
       } as any),
     ).toBe(true);
@@ -88,7 +88,7 @@ describe('isImageOutputTool', () => {
       isImageOutputTool({
         apiName: 'generateImage',
         id: 't',
-        identifier: 'lobe-image-generation',
+        identifier: 'northcx-image-generation',
         result: { content: 'x', id: 'r', state: { generations: [{ asset: null }] } },
       } as any),
     ).toBe(false);

@@ -321,7 +321,7 @@ describe('mapFeatureFlagsEnvToState', () => {
   });
 
   /**
-   * Released LobeHub Mobile clients still read these from `serverFeatureFlags`; they must keep
+   * Released NorthCX Mobile clients still read these from `serverFeatureFlags`; they must keep
    * getting what Cloud served while the flags were rolled out (`true`), and self-hosted
    * deployments what they got by default (`false`), whatever the retired Redis keys say.
    */

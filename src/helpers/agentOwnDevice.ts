@@ -1,6 +1,6 @@
 import { isHeterogeneousSandboxExecutionAvailable } from './executionTarget';
 
-/** The routing part of an `agencyConfig` (`LobeAgentAgencyConfig`). */
+/** The routing part of an `agencyConfig` (`NorthCXAgentAgencyConfig`). */
 interface OwnDeviceConfig {
   boundDeviceId?: string;
   executionTarget?: string;

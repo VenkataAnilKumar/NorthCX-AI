@@ -21,7 +21,7 @@ import { syncMessengerPollingConnections } from './messengerPolling';
 import { buildDesiredConnections, fetchActualConnections } from './state';
 import type { ActualConnectionsSnapshot, HostDrainCounts } from './types';
 
-const log = debug('lobe-server:service:gateway');
+const log = debug('northcx-server:service:gateway');
 
 /**
  * Reconcile the external message-gateway against the database.

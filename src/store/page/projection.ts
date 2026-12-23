@@ -9,7 +9,7 @@ import type { DocumentItem } from '@northcx/database/schemas';
 import { definePagedReplica, defineReplica, type ReplicaPagedData } from '@/libs/replica';
 import { documentService } from '@/services/document';
 import type { DocsPageSectionKey, DocsPageSectionView } from '@/store/global/initialState';
-import { DocumentSourceType, type LobeDocument } from '@/types/document';
+import { DocumentSourceType, type NorthCXDocument } from '@/types/document';
 
 /**
  * The Pages sidebar renders one global list, so its paged replica keeps a single
@@ -35,7 +35,7 @@ export interface PageListParams {
 }
 
 /** `pageListMap[PAGE_LIST_KEY]` — the paged view every page selector reads. */
-export type PageListValue = ReplicaPagedData<LobeDocument, number>;
+export type PageListValue = ReplicaPagedData<NorthCXDocument, number>;
 
 // EDITOR is a client-only stamp on in-memory drafts; DB rows never carry it.
 const ALLOWED_PAGE_SOURCE_TYPES: Set<string> = new Set([
@@ -53,14 +53,14 @@ export const isAllowedPageDocument = (doc: { fileType: string; sourceType: strin
   ALLOWED_PAGE_SOURCE_TYPES.has(doc.sourceType) && ALLOWED_PAGE_FILE_TYPES.has(doc.fileType);
 
 /**
- * DB row → the `LobeDocument` selectors and the editor read.
+ * DB row → the `NorthCXDocument` selectors and the editor read.
  *
  * The server's own `sourceType` is kept (created pages come back as `api`,
  * uploaded PDFs as `file` — the sidebar's bucket selectors still drop the
  * latter), and `parentId` / `visibility` / `workspaceId` are carried through
  * because the rename and bucket flows read them back.
  */
-export const documentItemToLobeDocument = (document: DocumentItem): LobeDocument => ({
+export const documentItemToNorthCXDocument = (document: DocumentItem): NorthCXDocument => ({
   content: document.content || null,
   createdAt: document.createdAt ? new Date(document.createdAt) : new Date(),
   editorData:
@@ -91,7 +91,7 @@ export const documentItemToLobeDocument = (document: DocumentItem): LobeDocument
  */
 const pagePaging = {
   direction: 'forward',
-  getId: (doc: LobeDocument) => doc.id,
+  getId: (doc: NorthCXDocument) => doc.id,
   mode: 'offset',
   persist: { pages: 1 },
 } as const;
@@ -99,11 +99,11 @@ const pagePaging = {
 /**
  * The one page list of the active scope. Rows are converted at the boundary so
  * the whole store (selectors, optimistic writes, the editor) speaks
- * `LobeDocument`.
+ * `NorthCXDocument`.
  */
 export const pageListResource = definePagedReplica<
   PageListParams,
-  LobeDocument,
+  NorthCXDocument,
   number,
   PageListValue
 >({
@@ -116,7 +116,7 @@ export const pageListResource = definePagedReplica<
     });
 
     return {
-      items: result.items.filter(isAllowedPageDocument).map(documentItemToLobeDocument),
+      items: result.items.filter(isAllowedPageDocument).map(documentItemToNorthCXDocument),
       total: result.total,
     };
   },
@@ -135,7 +135,11 @@ export const pageListResource = definePagedReplica<
  * slice) answers with `undefined` for a page the server no longer has, and the
  * merge then keeps whatever is cached.
  */
-export const pageDetailResource = defineReplica<string, LobeDocument, LobeDocument | undefined>({
+export const pageDetailResource = defineReplica<
+  string,
+  NorthCXDocument,
+  NorthCXDocument | undefined
+>({
   key: (pageId) => pageId,
   name: 'pageDetail',
   storage: 'indexedDB',
@@ -181,7 +185,7 @@ const fetchSectionPage = async (
   { scope, sortBy, type }: PageSectionFilter & { scope: PageSectionScope },
   current: number,
   pageSize: number,
-): Promise<{ items: LobeDocument[]; total: number }> => {
+): Promise<{ items: NorthCXDocument[]; total: number }> => {
   const result = await documentService.queryDocuments({
     creator: scope === 'mine' ? 'self' : 'others',
     current,
@@ -196,12 +200,12 @@ const fetchSectionPage = async (
     items: result.items
       .filter((doc) => PAGE_SECTION_SOURCE_TYPES.includes(doc.sourceType))
       .filter(isAllowedPageDocument)
-      .map(documentItemToLobeDocument),
+      .map(documentItemToNorthCXDocument),
     total: result.total,
   };
 };
 
-export const pageSectionResource = defineReplica<PageSectionParams, LobeDocument[]>({
+export const pageSectionResource = defineReplica<PageSectionParams, NorthCXDocument[]>({
   fetcher: async ({ limit, ...params }) => (await fetchSectionPage(params, 0, limit + 1)).items,
   key: ({ scope }) => scope,
   name: 'pageSection',
@@ -219,7 +223,7 @@ export interface PageSectionListParams extends PageSectionFilter {
   scope: PageSectionScope;
 }
 
-export type PageSectionListValue = ReplicaPagedData<LobeDocument, number>;
+export type PageSectionListValue = ReplicaPagedData<NorthCXDocument, number>;
 
 /**
  * Every page of one section, paged forward for the full-list panel. The
@@ -228,7 +232,7 @@ export type PageSectionListValue = ReplicaPagedData<LobeDocument, number>;
  */
 export const pageSectionListResource = definePagedReplica<
   PageSectionListParams,
-  LobeDocument,
+  NorthCXDocument,
   number,
   PageSectionListValue
 >({

@@ -1,7 +1,7 @@
 import type { SandboxSelection } from './useSandboxPlacement';
 
 /** Prefix of every entry; each user + workspace + agent has a key of its own. */
-export const REMEMBERED_SANDBOX_DIRECTORY_PREFIX = 'lobechat-sandbox-last-directory';
+export const REMEMBERED_SANDBOX_DIRECTORY_PREFIX = 'northcx-sandbox-last-directory';
 
 /** The folder part of a selection: which drive, and where on it. */
 export type RememberedSandboxDirectory = Pick<SandboxSelection, 'drive' | 'workingDirectory'>;

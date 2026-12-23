@@ -19,7 +19,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock('@/components/RenameModal', () => ({ openRenameModal: mocks.openRenameModal }));
 vi.mock('@/features/DeleteTopicConfirm', () => ({ confirmRemoveTopic: mocks.confirmRemoveTopic }));
 vi.mock('@/hooks/usePermission', () => ({ usePermission: () => ({ allowed: mocks.allowed }) }));
-vi.mock('@/hooks/useAppOrigin', () => ({ useAppOrigin: () => 'https://app.lobehub.com' }));
+vi.mock('@/hooks/useAppOrigin', () => ({ useAppOrigin: () => 'https://app.example.com' }));
 vi.mock('@/business/client/hooks/useActiveWorkspaceSlug', () => ({
   useActiveWorkspaceSlug: () => mocks.workspaceSlug,
 }));
@@ -53,7 +53,7 @@ describe('useTopicMoreMenu', () => {
 
     expect(result.current).toMatchObject({
       copyId: 'tpc_2',
-      copyLink: 'https://app.lobehub.com/agent/agt_1/tpc_2',
+      copyLink: 'https://app.example.com/agent/agt_1/tpc_2',
     });
     expect(result.current?.rename).toBeTypeOf('function');
     expect(result.current?.delete).toBeTypeOf('function');
@@ -66,14 +66,14 @@ describe('useTopicMoreMenu', () => {
     mocks.workspaceSlug = 'acme';
     const { result } = renderHook(() => useTopicMoreMenu());
 
-    expect(result.current?.copyLink).toBe('https://app.lobehub.com/acme/agent/agt_1/tpc_2');
+    expect(result.current?.copyLink).toBe('https://app.example.com/acme/agent/agt_1/tpc_2');
   });
 
   it('links to the group topic on the group screen, not the supervisor agent', () => {
     mocks.activeGroupId = 'grp_1';
     const { result } = renderHook(() => useTopicMoreMenu());
 
-    expect(result.current?.copyLink).toBe('https://app.lobehub.com/group/grp_1/tpc_2');
+    expect(result.current?.copyLink).toBe('https://app.example.com/group/grp_1/tpc_2');
   });
 
   it('hides rename and delete without edit permission', () => {

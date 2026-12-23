@@ -22,7 +22,7 @@ vi.mock('@/libs/trpc/client', () => ({
 }));
 
 const agentId = TEST_IDS.SESSION_ID;
-const staged = { agentId, model: 'gemini-4-argon', provider: 'lobehub' };
+const staged = { agentId, model: 'gemini-4-argon', provider: 'northcx' };
 
 beforeEach(() => {
   resetTestEnvironment();

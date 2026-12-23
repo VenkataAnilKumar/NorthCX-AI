@@ -48,17 +48,17 @@ const STRANGER = 'r12-oauth-stranger';
 const WORKSPACE = 'ws_r12_oauth';
 const OTHER_WORKSPACE = 'ws_r12_oauth_other';
 
-// `sk-lh-` + exactly 16 lowercase alphanumerics.
+// `sk-ncx-` + exactly 16 lowercase alphanumerics.
 const KEYS = {
-  agentRead: 'sk-lh-r12oaagentread01',
-  chatOnly: 'sk-lh-r12oachatonly001',
-  memberWs: 'sk-lh-r12oamemberws001',
-  ownerFull: 'sk-lh-r12oaownerfull01',
-  ownerRead: 'sk-lh-r12oaownerread01',
-  ownerWrite: 'sk-lh-r12oaownerwrite1',
-  ownerWs: 'sk-lh-r12oaownerws0001',
-  stranger: 'sk-lh-r12oastranger001',
-  strangerWs: 'sk-lh-r12oastrangerws1',
+  agentRead: 'sk-ncx-r12oaagentread01',
+  chatOnly: 'sk-ncx-r12oachatonly001',
+  memberWs: 'sk-ncx-r12oamemberws001',
+  ownerFull: 'sk-ncx-r12oaownerfull01',
+  ownerRead: 'sk-ncx-r12oaownerread01',
+  ownerWrite: 'sk-ncx-r12oaownerwrite1',
+  ownerWs: 'sk-ncx-r12oaownerws0001',
+  stranger: 'sk-ncx-r12oastranger001',
+  strangerWs: 'sk-ncx-r12oastrangerws1',
 } as const;
 
 const call = (

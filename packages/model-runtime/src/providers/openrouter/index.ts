@@ -261,4 +261,4 @@ export const params = {
   provider: ModelProvider.OpenRouter,
 } satisfies OpenAICompatibleFactoryOptions;
 
-export const LobeOpenRouterAI = createOpenAICompatibleRuntime(params);
+export const NorthCXOpenRouterAI = createOpenAICompatibleRuntime(params);

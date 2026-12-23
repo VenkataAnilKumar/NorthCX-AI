@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { getTestDB } from '../../../core/getTestDB';
 import * as schema from '../../../schemas';
 import { messagePlugins, messages, threads, topics, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { MessageModel } from '../../message';
 
 const operationWindow = (
@@ -29,7 +29,7 @@ const heterogeneousToolInput = (): Parameters<typeof seedToolCall>[0] => ({
   topicId: 'topic1',
 });
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'plugins-for-op-user';
 const otherUserId = 'plugins-for-op-other';
@@ -67,7 +67,7 @@ const seedToolCall = async (opts: {
     apiName: opts.apiName ?? 'writeFile',
     arguments: JSON.stringify({ path: `/mnt/data/${opts.id}.pptx` }),
     id: opts.id,
-    identifier: opts.identifier ?? 'lobe-cloud-sandbox',
+    identifier: opts.identifier ?? 'northcx-cloud-sandbox',
     state: { path: `/mnt/data/${opts.id}.pptx`, success: true },
     toolCallId: opts.toolCallId ?? `tc-${opts.id}`,
     userId: owner,
@@ -90,7 +90,7 @@ interface CapturedStatement {
  * the predicates are OR-ed or split.
  */
 const captureEmittedSql = async (
-  run: (db: LobeChatDatabase) => Promise<void>,
+  run: (db: NorthCXDatabase) => Promise<void>,
 ): Promise<CapturedStatement[]> => {
   const captured: CapturedStatement[] = [];
   const logger = {
@@ -99,7 +99,7 @@ const captureEmittedSql = async (
   const client = (serverDB as unknown as { $client: { waitReady?: unknown } }).$client;
   const db = ('waitReady' in (client ?? {})
     ? pgliteDrizzle({ client: client as any, logger, schema })
-    : nodeDrizzle(client as any, { logger, schema })) as unknown as LobeChatDatabase;
+    : nodeDrizzle(client as any, { logger, schema })) as unknown as NorthCXDatabase;
   await run(db);
   return captured;
 };
@@ -142,18 +142,23 @@ describe('MessageModel.listMessagePluginsForOperation', () => {
     const rows = await messageModel.listMessagePluginsForOperation(operationWindow(T3, T0));
 
     expect(rows.map((r) => r.id)).toEqual(['m-a', 'm-b']);
-    expect(rows[0]).toMatchObject({ apiName: 'writeFile', identifier: 'lobe-cloud-sandbox' });
+    expect(rows[0]).toMatchObject({ apiName: 'writeFile', identifier: 'northcx-cloud-sandbox' });
     expect(rows[0].createdAt.getTime()).toBe(T1.getTime());
   });
 
   it('reads output only for the tools in bodyIdentifiers', async () => {
     const window = { threadId: 'thread1', topicId: 'topic1' };
     await seedToolCall({ createdAt: T1, id: 'scanned', ...window });
-    await seedToolCall({ createdAt: T2, id: 'other', identifier: 'lobe-web-browsing', ...window });
+    await seedToolCall({
+      createdAt: T2,
+      id: 'other',
+      identifier: 'northcx-web-browsing',
+      ...window,
+    });
 
     const [scanned, other] = await messageModel.listMessagePluginsForOperation({
       ...operationWindow(T3, T0),
-      bodyIdentifiers: ['lobe-cloud-sandbox'],
+      bodyIdentifiers: ['northcx-cloud-sandbox'],
     });
 
     expect(scanned).toMatchObject({

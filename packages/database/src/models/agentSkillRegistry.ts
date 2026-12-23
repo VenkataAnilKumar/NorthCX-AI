@@ -15,7 +15,7 @@ import {
   type AgentSkillVersionItem,
   agentSkillVersions,
 } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { NorthCXDatabase, Transaction } from '../type';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 
 /** One published package: what a version snapshots and the skill row mirrors. */
@@ -107,11 +107,11 @@ const mergeVersionNotes = (existing?: string | null, incoming?: string): string 
  * keep reading the row.
  */
 export class AgentSkillRegistryModel {
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private userId: string;
   private workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

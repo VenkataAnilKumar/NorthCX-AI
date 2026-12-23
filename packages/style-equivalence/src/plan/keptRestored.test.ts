@@ -6,7 +6,7 @@ import { stylexAdapter } from '../extract/adapters/stylex';
 import { extractFile } from '../extract/index';
 import { planFile } from './planFile';
 
-const TOKEN = 'lobe-tasks-group-config-4e0dc256-form';
+const TOKEN = 'northcx-tasks-group-config-4e0dc256-form';
 
 const CSS = `.${TOKEN} label,
 .${TOKEN} label * {
@@ -142,7 +142,7 @@ export const Chart = () => <SparkAreaChart className={fallback.spark} />;
 });
 
 describe('a restored rule that reads module constants', () => {
-  const CONTENT = 'lobe-comments-2aa3-content';
+  const CONTENT = 'northcx-comments-2aa3-content';
   const contentCss = (height = '480px') => `.${CONTENT}
   img:not(
     img:is([style^='width:'], [style*=' width:'])
@@ -201,7 +201,7 @@ export const Content = () => <div className={fallback.content} />;
 });
 
 describe('a stylesheet class joined with StyleX classes in an expression', () => {
-  const MD = 'lobe-body-b06f-md';
+  const MD = 'northcx-body-b06f-md';
   const mdCss = `.${MD} > div {\n  padding-block-end: 40px;\n}\n`;
   const mdBase = (className: string) => `import './Body.css';
 

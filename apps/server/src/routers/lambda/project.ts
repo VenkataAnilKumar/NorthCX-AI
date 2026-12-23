@@ -22,7 +22,7 @@ import { ProjectRepository } from '@/database/repositories/project';
 import { ProjectCoordinatorRepository } from '@/database/repositories/projectCoordinator';
 import { ProjectEnvironmentRepository } from '@/database/repositories/projectEnvironment';
 import { ProjectOverviewRepository } from '@/database/repositories/projectOverview';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { FileService } from '@/server/services/file';
@@ -66,7 +66,7 @@ function requireResult<T>(result: T | null, message = 'Project not found'): T {
   return result;
 }
 
-/** Project rows leave the API with their main agent resolved (LobeAI when cleared). */
+/** Project rows leave the API with their main agent resolved (NorthCXAI when cleared). */
 async function withMainAgent<T extends { coordinatorAgentId: string | null }>(
   projectModel: ProjectModel,
   project: T,
@@ -81,7 +81,7 @@ async function withMainAgent<T extends { coordinatorAgentId: string | null }>(
  * scoped to the caller's own rows by the model.
  */
 const assertResourceUsable = async (
-  ctx: { serverDB: LobeChatDatabase; userId: string; workspaceId?: string | null },
+  ctx: { serverDB: NorthCXDatabase; userId: string; workspaceId?: string | null },
   resourceType: 'agent' | 'knowledgeBase',
   resourceId: string,
 ) => {

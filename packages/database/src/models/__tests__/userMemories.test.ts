@@ -14,7 +14,7 @@ import {
   userMemoriesPreferences,
   users,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import type {
   BaseCreateUserMemoryParams,
   CreateUserMemoryContextParams,
@@ -23,7 +23,7 @@ import type {
 } from '../userMemory';
 import { UserMemoryModel } from '../userMemory';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = idGenerator('user');
 const userId2 = idGenerator('user');

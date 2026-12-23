@@ -20,7 +20,7 @@ describe('heteroExecProcess', () => {
   it('matches the packaged desktop wrapper argv for the operation', () => {
     expect(
       isHeteroExecCommandFor(
-        `/Applications/LobeHub.app/Contents/MacOS/LobeHub /Applications/LobeHub.app/Contents/Resources/bin/lobe-cli.js hetero exec --type kimi-code --operation-id ${OP} --topic tpc_hLx07QnXKl3Y --render none --input-json - --cwd /tmp/work`,
+        `/Applications/NorthCX.app/Contents/MacOS/NorthCX /Applications/NorthCX.app/Contents/Resources/bin/northcx-cli.js hetero exec --type kimi-code --operation-id ${OP} --topic tpc_hLx07QnXKl3Y --render none --input-json - --cwd /tmp/work`,
         OP,
       ),
     ).toBe(true);
@@ -38,7 +38,7 @@ describe('heteroExecProcess', () => {
 
   it('parses ps output and skips the current process', () => {
     const output = [
-      `  85278 /Applications/LobeHub.app/Contents/MacOS/LobeHub lobe-cli.js hetero exec --type kimi-code --operation-id ${OP} --topic t`,
+      `  85278 /Applications/NorthCX.app/Contents/MacOS/NorthCX northcx-cli.js hetero exec --type kimi-code --operation-id ${OP} --topic t`,
       '  85296 kimi-code    ',
       `    100 node lh.js hetero exec --operation-id ${OP}`,
       '',
@@ -54,9 +54,9 @@ describe('operation process groups', () => {
     const candidates = [
       { commandLine: `node lh.js hetero exec --operation-id ${OP}`, pgid: 500, pid: 500 },
       // Native agent whose wrapper already died: only its env names the run.
-      { commandLine: 'claude --print', env: [`LOBEHUB_OPERATION_ID=${OP}`], pgid: 500, pid: 501 },
-      { commandLine: 'bash -c build', env: [`LOBEHUB_OPERATION_ID=${OP}`], pgid: 700, pid: 702 },
-      { commandLine: 'claude', env: [`LOBEHUB_OPERATION_ID=${OP}-2`], pgid: 800, pid: 801 },
+      { commandLine: 'claude --print', env: [`NORTHCX_OPERATION_ID=${OP}`], pgid: 500, pid: 501 },
+      { commandLine: 'bash -c build', env: [`NORTHCX_OPERATION_ID=${OP}`], pgid: 700, pid: 702 },
+      { commandLine: 'claude', env: [`NORTHCX_OPERATION_ID=${OP}-2`], pgid: 800, pid: 801 },
       { commandLine: 'unrelated', env: [], pgid: 900, pid: 901 },
     ];
 
@@ -64,7 +64,7 @@ describe('operation process groups', () => {
   });
 
   it('never returns the caller or its own process group', () => {
-    const marker = [`LOBEHUB_OPERATION_ID=${OP}`];
+    const marker = [`NORTHCX_OPERATION_ID=${OP}`];
     const candidates = [
       { commandLine: 'lh connect', env: marker, pgid: 40, pid: 41 },
       { commandLine: 'claude', env: marker, pgid: 40, pid: 42 },
@@ -77,14 +77,14 @@ describe('operation process groups', () => {
     const argsOnly = [
       `  85296 85278 claude --print`,
       // An unrelated process that merely mentions the marker in its arguments.
-      `  85310 85310 grep LOBEHUB_OPERATION_ID=${OP}`,
+      `  85310 85310 grep NORTHCX_OPERATION_ID=${OP}`,
       '  85320 85320 kimi-code    ',
       'garbage',
     ].join('\n');
     const withEnv = [
-      `  85296 85278 claude --print HOME=/Users/me LOBEHUB_OPERATION_ID=${OP} PATH=/bin`,
-      `  85310 85310 grep LOBEHUB_OPERATION_ID=${OP} HOME=/Users/me`,
-      `  85320 85320 kimi-code LOBEHUB_OPERATION_ID=${OP}`,
+      `  85296 85278 claude --print HOME=/Users/me NORTHCX_OPERATION_ID=${OP} PATH=/bin`,
+      `  85310 85310 grep NORTHCX_OPERATION_ID=${OP} HOME=/Users/me`,
+      `  85320 85320 kimi-code NORTHCX_OPERATION_ID=${OP}`,
     ].join('\n');
 
     const candidates = parsePsOperationCandidates(argsOnly, withEnv);
@@ -109,7 +109,7 @@ describe('operation process groups', () => {
 
     beforeEach(async () => {
       root = await mkdtemp(path.join(os.tmpdir(), 'procfs-'));
-      await proc(10, '10 (my (agent)) S 1 10 10 0', ['claude'], [`LOBEHUB_OPERATION_ID=${OP}`]);
+      await proc(10, '10 (my (agent)) S 1 10 10 0', ['claude'], [`NORTHCX_OPERATION_ID=${OP}`]);
       await proc(11, '11 (node) S 1 11 11 0', [
         'node',
         'lh.js',
@@ -118,7 +118,7 @@ describe('operation process groups', () => {
         '--operation-id',
         OP,
       ]);
-      await proc(12, '12 (grep) S 1 12 12 0', ['grep', `LOBEHUB_OPERATION_ID=${OP}`]);
+      await proc(12, '12 (grep) S 1 12 12 0', ['grep', `NORTHCX_OPERATION_ID=${OP}`]);
       await mkdir(path.join(root, 'self'));
     });
 
@@ -157,13 +157,13 @@ describe('operation process groups', () => {
       const operationId = `op_test_${process.pid}_${Date.now()}`;
       const child = spawn(process.execPath, ['-e', 'setTimeout(() => {}, 30000)'], {
         detached: true,
-        env: { ...process.env, LOBEHUB_OPERATION_ID: operationId },
+        env: { ...process.env, NORTHCX_OPERATION_ID: operationId },
         stdio: 'ignore',
       });
       // Unrelated process that only mentions the marker in its arguments.
       const decoy = spawn(
         process.execPath,
-        ['-e', 'setTimeout(() => {}, 30000)', `LOBEHUB_OPERATION_ID=${operationId}`],
+        ['-e', 'setTimeout(() => {}, 30000)', `NORTHCX_OPERATION_ID=${operationId}`],
         { detached: true, stdio: 'ignore' },
       );
       try {

@@ -1,4 +1,4 @@
-import { LOBE_CHAT_OBSERVATION_ID, LOBE_CHAT_TRACE_ID, MESSAGE_CANCEL_FLAT } from '@northcx/const';
+import { MESSAGE_CANCEL_FLAT, NORTHCX_OBSERVATION_ID, NORTHCX_TRACE_ID } from '@northcx/const';
 import { parseToolCalls } from '@northcx/model-runtime/helpers/parseToolCalls';
 import type {
   ChatImageChunk,
@@ -547,8 +547,8 @@ export const fetchSSE = async (url: string, options: RequestInit & FetchSSEOptio
         options.onMessageHandle?.({ text: output, type: 'text' });
       }
 
-      const traceId = response.headers.get(LOBE_CHAT_TRACE_ID);
-      const observationId = response.headers.get(LOBE_CHAT_OBSERVATION_ID);
+      const traceId = response.headers.get(NORTHCX_TRACE_ID);
+      const observationId = response.headers.get(NORTHCX_OBSERVATION_ID);
 
       textController.flushQueue();
       thinkingController.flushQueue();

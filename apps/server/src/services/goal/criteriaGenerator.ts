@@ -20,12 +20,12 @@ import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 import { z } from 'zod';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AiGenerationService } from '@/server/services/aiGeneration';
 
 import { resolveGoalModelConfig } from './modelConfig';
 
-const log = debug('lobe-server:goal-criteria-generator');
+const log = debug('northcx-server:goal-criteria-generator');
 const DEFAULT_MAX_CRITERIA = 4;
 /**
  * Structured output occasionally comes back empty (e.g. a `{}` tool input) even
@@ -186,7 +186,7 @@ export type GoalDecompositionDraft = z.input<typeof decompositionSchema>;
 
 export class GoalCriteriaGeneratorService {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}

@@ -62,9 +62,9 @@ const styles = stylex.create({
   // so the resting colour is restated here.
   revertDanger: { color: { 'default': cssVar.colorTextTertiary, ':hover': cssVar.colorError } },
   deletions: { color: cssVar.colorError },
-  pending: { paddingBlock: '8px', paddingInline: densityTokens['--lobe-density-content-gap'] },
+  pending: { paddingBlock: '8px', paddingInline: densityTokens['--northcx-density-content-gap'] },
   empty: {
-    paddingBlock: densityTokens['--lobe-density-content-gap'],
+    paddingBlock: densityTokens['--northcx-density-content-gap'],
     color: cssVar.colorTextTertiary,
     textAlign: 'center',
   },

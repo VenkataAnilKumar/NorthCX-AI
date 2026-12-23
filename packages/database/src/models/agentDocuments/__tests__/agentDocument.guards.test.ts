@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { agentDocuments, agents, documents, users, workspaces } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { AgentDocumentModel, DocumentLoadPosition, PolicyLoad } from '../agentDocument';
 
 const userId = 'agent-document-guards-user';
@@ -17,7 +17,7 @@ const workspaceId = 'agent-document-guards-ws';
 // agent_documents.id is a uuid column, so a missing binding needs a well-formed id.
 const missingBindingId = '00000000-0000-4000-8000-000000000000';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 let model: AgentDocumentModel;
 
 const cleanup = async () => {

@@ -5,7 +5,7 @@ import { afterUnscoped } from '@/server/utils/scheduleAfterResponse';
 import { isPageCollabEnabled } from './config';
 import { createPageRoomClient, type PageRoomClient } from './roomClient';
 
-const log = debug('lobe-server:page-collab:notify');
+const log = debug('northcx-server:page-collab:notify');
 
 const ATTEMPTS = 3;
 const RETRY_MS = 500;

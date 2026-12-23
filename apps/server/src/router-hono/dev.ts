@@ -9,7 +9,7 @@ import { resolveServerRoot } from './serverRoot';
 const env = process.env.NODE_ENV || 'development';
 
 // A host app that embeds this repository keeps its env files, public/ and built workers in its own
-// root, and points LOBE_SERVER_ROOT there.
+// root, and points NORTHCX_SERVER_ROOT there.
 const serverRoot = resolveServerRoot(
   process.env,
   fileURLToPath(new URL('../../../../', import.meta.url)),

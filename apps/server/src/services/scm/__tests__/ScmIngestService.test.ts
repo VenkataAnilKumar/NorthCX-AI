@@ -30,7 +30,7 @@ const acceptanceId = '0f1e2d3c-4b5a-4c6d-8e9f-0a1b2c3d4e5f';
 const bindInstallation = () =>
   ScmInstallationModel.bind(serverDB, {
     accountExternalId: '1',
-    accountLogin: 'lobehub',
+    accountLogin: 'northcx',
     accountType: 'organization',
     installationId: String(fx.installation.id),
     provider: 'github',
@@ -63,7 +63,7 @@ describe('ScmIngestService', () => {
       status: 'skipped',
     });
     expect(
-      await ScmChangeRequestModel.findByIdentity(serverDB, 'github', 'lobehub/lobehub', 19_719),
+      await ScmChangeRequestModel.findByIdentity(serverDB, 'github', 'northcx/northcx', 19_719),
     ).toBeNull();
   });
 
@@ -84,7 +84,7 @@ describe('ScmIngestService', () => {
     let row = await ScmChangeRequestModel.findByIdentity(
       serverDB,
       'github',
-      'lobehub/lobehub',
+      'northcx/northcx',
       19_719,
     );
     expect(row).toMatchObject({
@@ -199,7 +199,7 @@ describe('ScmIngestService', () => {
     const row = await ScmChangeRequestModel.findByIdentity(
       serverDB,
       'github',
-      'lobehub/lobehub',
+      'northcx/northcx',
       19_719,
     );
     // Neither the verdict, nor the event marker, nor the control half moved.
@@ -220,7 +220,7 @@ describe('ScmIngestService', () => {
     let row = await ScmChangeRequestModel.findByIdentity(
       serverDB,
       'github',
-      'lobehub/lobehub',
+      'northcx/northcx',
       19_719,
     );
     expect(row).toMatchObject({ checks: null, ciStatus: null, headSha: sha2 });
@@ -253,7 +253,7 @@ describe('ScmIngestService', () => {
     let row = await ScmChangeRequestModel.findByIdentity(
       serverDB,
       'github',
-      'lobehub/lobehub',
+      'northcx/northcx',
       19_719,
     );
     expect(row).toMatchObject({ ciStatus: 'success', lastEventKind: 'ci_passed' });
@@ -278,7 +278,7 @@ describe('ScmIngestService', () => {
       .returning();
     await ScmInstallationModel.bind(serverDB, {
       accountExternalId: '1',
-      accountLogin: 'lobehub',
+      accountLogin: 'northcx',
       accountType: 'organization',
       installationId: String(fx.installation.id),
       provider: 'github',
@@ -298,9 +298,9 @@ describe('ScmIngestService', () => {
     const [topic] = await serverDB.insert(topics).values({ title: 'PR topic', userId }).returning();
     await serverDB.insert(works).values({
       originTopicId: topic.id,
-      resourceId: 'lobehub/lobehub#19719',
+      resourceId: 'northcx/northcx#19719',
       resourceType: 'github_pull_request',
-      toolIdentifier: 'lobe-local-system',
+      toolIdentifier: 'northcx-local-system',
       toolName: 'runCommand',
       type: 'external',
       userId,
@@ -314,7 +314,7 @@ describe('ScmIngestService', () => {
     const row = await ScmChangeRequestModel.findByIdentity(
       serverDB,
       'github',
-      'lobehub/lobehub',
+      'northcx/northcx',
       19_719,
     );
     // The conversation is found, and the row says where to look for it.
@@ -339,7 +339,7 @@ describe('ScmIngestService', () => {
       .returning();
     await ScmInstallationModel.bind(serverDB, {
       accountExternalId: '1',
-      accountLogin: 'lobehub',
+      accountLogin: 'northcx',
       accountType: 'organization',
       installationId: String(fx.installation.id),
       provider: 'github',
@@ -362,7 +362,7 @@ describe('ScmIngestService', () => {
     let row = await ScmChangeRequestModel.findByIdentity(
       serverDB,
       'github',
-      'lobehub/lobehub',
+      'northcx/northcx',
       19_719,
     );
     expect(row).toMatchObject({ acceptanceId, userId, workspaceId: null });
@@ -382,7 +382,7 @@ describe('ScmIngestService', () => {
     await ingest('installation_repositories', fx.installationRepositoriesEvent());
     let fresh = await ScmInstallationModel.findById(serverDB, installation.id);
     expect(fresh?.repositories).toEqual([
-      { externalId: '601000002', fullName: 'lobehub/lobehub-cloud', private: true },
+      { externalId: '601000002', fullName: 'northcx/northcx-cloud', private: true },
     ]);
 
     await ingest('installation', fx.installationEvent('suspend'));

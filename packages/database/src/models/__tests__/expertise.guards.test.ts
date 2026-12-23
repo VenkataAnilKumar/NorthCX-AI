@@ -15,11 +15,11 @@ import {
   topics,
   users,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { ExpertiseModel } from '../expertise';
 import { createProxyTestDB } from './_proxyTestDB';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'expertise-guards-user';
 const otherUserId = 'expertise-guards-other';

@@ -8,7 +8,7 @@ import { notifyAgentRunCompleted } from '@/business/server/agent-run/notifyAgent
 
 import type { CompletionLifecycleDeps } from './types';
 
-const log = debug('lobe-server:completion-lifecycle');
+const log = debug('northcx-server:completion-lifecycle');
 
 /**
  * Triggers whose completion recalls the user with a push notification. Beyond

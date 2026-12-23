@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { sandboxStorageRouter } from '@/server/routers/lambda/sandboxStorage';
 import { MarketService } from '@/server/services/market';
 import {
@@ -74,7 +74,7 @@ export class SandboxRestService extends BaseService {
   private readonly caller: SandboxCaller;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string | null,
     workspaceId: string | undefined,
     private readonly actor: Omit<DeviceAuditActor, 'userId' | 'workspaceId'> = {},

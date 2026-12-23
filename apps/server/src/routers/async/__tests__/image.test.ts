@@ -409,7 +409,7 @@ describe('imageRouter.createImage — model mapping failure reconciles billing',
     const result = await caller.createImage(
       createInput({
         model: 'alias-model',
-        provider: 'lobehub',
+        provider: 'northcx',
         workspaceId: 'ws-1',
       }),
     );
@@ -419,7 +419,7 @@ describe('imageRouter.createImage — model mapping failure reconciles billing',
       expect.objectContaining({
         metadata: expect.objectContaining({
           modelId: 'target-model',
-          providerId: 'lobehub',
+          providerId: 'northcx',
           requestedModelId: 'virtual-model',
         }),
         workspaceId: 'ws-1',

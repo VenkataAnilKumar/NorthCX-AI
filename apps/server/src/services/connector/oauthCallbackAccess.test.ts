@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { DecryptedConnector } from '@/database/models/connector';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { canFinishConnectorOAuth } from './oauthCallbackAccess';
 
@@ -21,7 +21,7 @@ vi.mock('@/database/models/workspace', () => ({
   }),
 }));
 
-const db = {} as LobeChatDatabase;
+const db = {} as NorthCXDatabase;
 const shared = {
   id: 'c1',
   userId: 'creator',

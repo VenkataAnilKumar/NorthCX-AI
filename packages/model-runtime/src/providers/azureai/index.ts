@@ -6,7 +6,7 @@ import createClient from '@azure-rest/ai-inference';
 import { ModelProvider } from 'model-bank';
 import type OpenAI from 'openai';
 
-import type { LobeRuntimeAI } from '../../core/BaseAI';
+import type { NorthCXRuntimeAI } from '../../core/BaseAI';
 import { transformResponseToStream } from '../../core/openaiCompatible';
 import { OpenAIStream } from '../../core/protocols/openaiChatCompletions/stream';
 import {
@@ -33,7 +33,7 @@ interface AzureAIParams {
   baseURL?: string;
 }
 
-export class LobeAzureAI implements LobeRuntimeAI {
+export class NorthCXAzureAI implements NorthCXRuntimeAI {
   client: ModelClient;
 
   constructor(params?: AzureAIParams) {

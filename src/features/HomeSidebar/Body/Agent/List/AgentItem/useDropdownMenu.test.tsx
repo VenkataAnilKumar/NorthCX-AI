@@ -486,7 +486,7 @@ describe('useAgentDropdownMenu', () => {
     ]);
   });
 
-  it('keeps Lobe AI (the inbox) organizable but never deletable or duplicable', () => {
+  it('keeps NorthCX AI (the inbox) organizable but never deletable or duplicable', () => {
     mocks.canEditResource = true;
     mocks.canManage = true;
     mocks.canManageResource = true;
@@ -498,7 +498,7 @@ describe('useAgentDropdownMenu', () => {
         openCreateGroupModal: vi.fn(),
         pinned: false,
         slug: 'inbox',
-        title: 'Lobe AI',
+        title: 'NorthCX AI',
         userId: 'member-1',
         visibility: 'public',
       }),

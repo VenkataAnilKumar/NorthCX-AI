@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { getTestDB } from '@northcx/database/test-utils';
 import { FileSource } from '@northcx/types';
 import { and, eq } from 'drizzle-orm';
@@ -15,7 +15,7 @@ import { memoryStore } from './files.integration.test';
 const userId = 'artboard-storage-usage-user';
 const projectId = 'prj_artboard_storage_usage';
 
-const db: LobeChatDatabase = await getTestDB();
+const db: NorthCXDatabase = await getTestDB();
 
 let memory: ReturnType<typeof memoryStore>;
 

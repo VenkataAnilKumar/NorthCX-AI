@@ -44,7 +44,7 @@ describe('formatCommandResult', () => {
   it('should format still-running command with output file path', () => {
     const result = formatCommandResult({
       outputFiles: {
-        stdout: { path: '/tmp/lobehub-shell/stdout.log', size: 1536, truncated: false },
+        stdout: { path: '/tmp/northcx-shell/stdout.log', size: 1536, truncated: false },
       },
       shellId: 'shell-123',
       success: true,
@@ -53,7 +53,7 @@ describe('formatCommandResult', () => {
       "Command is still running after the wait window.
       shell_id: shell-123
 
-      Full stdout saved to: /tmp/lobehub-shell/stdout.log (1.5KB)"
+      Full stdout saved to: /tmp/northcx-shell/stdout.log (1.5KB)"
     `);
   });
 
@@ -75,7 +75,7 @@ describe('formatCommandResult', () => {
     const result = formatCommandResult({
       exitCode: 0,
       stdout:
-        'first lines\n... [omitted 12000 bytes; full output saved to: /tmp/lobehub-shell/output.log]\nlast lines',
+        'first lines\n... [omitted 12000 bytes; full output saved to: /tmp/northcx-shell/output.log]\nlast lines',
       success: true,
     });
 
@@ -84,7 +84,7 @@ describe('formatCommandResult', () => {
 
       Stdout:
       first lines
-      ... [omitted 12000 bytes; full output saved to: /tmp/lobehub-shell/output.log]
+      ... [omitted 12000 bytes; full output saved to: /tmp/northcx-shell/output.log]
       last lines"
     `);
   });
@@ -94,7 +94,7 @@ describe('formatCommandResult', () => {
       exitCode: 0,
       stdout: 'small output',
       outputFiles: {
-        stdout: { path: '/tmp/lobehub-shell/stdout.log', size: 1536, truncated: false },
+        stdout: { path: '/tmp/northcx-shell/stdout.log', size: 1536, truncated: false },
       },
       success: true,
     });
@@ -102,7 +102,7 @@ describe('formatCommandResult', () => {
     expect(result).toMatchInlineSnapshot(`
       "Command completed successfully.
 
-      Full stdout saved to: /tmp/lobehub-shell/stdout.log (1.5KB)
+      Full stdout saved to: /tmp/northcx-shell/stdout.log (1.5KB)
 
       Stdout:
       small output"
@@ -114,7 +114,7 @@ describe('formatCommandResult', () => {
       exitCode: 0,
       stdout: 'preview output',
       outputFiles: {
-        stdout: { path: '/tmp/lobehub-shell/stdout.log', size: 1536, truncated: true },
+        stdout: { path: '/tmp/northcx-shell/stdout.log', size: 1536, truncated: true },
       },
       success: true,
     });
@@ -122,7 +122,7 @@ describe('formatCommandResult', () => {
     expect(result).toMatchInlineSnapshot(`
       "Command completed successfully.
 
-      Stdout too large (1.5KB). Full stdout saved to: /tmp/lobehub-shell/stdout.log
+      Stdout too large (1.5KB). Full stdout saved to: /tmp/northcx-shell/stdout.log
 
       Stdout:
       preview output"
@@ -218,8 +218,8 @@ describe('formatCommandResult', () => {
     const result = formatCommandResult({
       exitCode: 1,
       outputFiles: {
-        stderr: { path: '/tmp/lobehub-shell/sh-1/stderr.log', size: 83, truncated: false },
-        stdout: { path: '/tmp/lobehub-shell/sh-1/stdout.log', size: 0, truncated: false },
+        stderr: { path: '/tmp/northcx-shell/sh-1/stderr.log', size: 83, truncated: false },
+        stdout: { path: '/tmp/northcx-shell/sh-1/stdout.log', size: 0, truncated: false },
       },
       stderr: 'x The term host did not start.',
       success: true,
@@ -228,7 +228,7 @@ describe('formatCommandResult', () => {
     expect(result).toMatchInlineSnapshot(`
       "Command failed with exit code 1
 
-      Full stderr saved to: /tmp/lobehub-shell/sh-1/stderr.log (83 bytes)
+      Full stderr saved to: /tmp/northcx-shell/sh-1/stderr.log (83 bytes)
 
       Stderr:
       x The term host did not start."
@@ -240,8 +240,8 @@ describe('formatCommandResult', () => {
     const result = formatCommandResult({
       exitCode: 0,
       outputFiles: {
-        stderr: { path: '/tmp/lobehub-shell/sh-2/stderr.log', size: 0, truncated: false },
-        stdout: { path: '/tmp/lobehub-shell/sh-2/stdout.log', size: 0, truncated: false },
+        stderr: { path: '/tmp/northcx-shell/sh-2/stderr.log', size: 0, truncated: false },
+        stdout: { path: '/tmp/northcx-shell/sh-2/stdout.log', size: 0, truncated: false },
       },
       success: true,
     });
@@ -256,11 +256,11 @@ describe('formatCommandResult', () => {
   it('should keep a log whose size is unknown', () => {
     const result = formatCommandResult({
       exitCode: 0,
-      outputFiles: { stdout: { path: '/tmp/lobehub-shell/sh-3/stdout.log' } },
+      outputFiles: { stdout: { path: '/tmp/northcx-shell/sh-3/stdout.log' } },
       success: true,
     });
 
-    expect(result).toContain('Full stdout saved to: /tmp/lobehub-shell/sh-3/stdout.log');
+    expect(result).toContain('Full stdout saved to: /tmp/northcx-shell/sh-3/stdout.log');
     expect(result).not.toContain('(no output)');
   });
 });

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import {
   resolveDisputePanelModelConfigs,
@@ -51,7 +51,7 @@ vi.mock('../modelConfig', () => ({
   resolveVerifyServiceModel: mocks.serviceModel,
   isHeterogeneousVerifyProvider: (provider: string) => provider === 'codex',
 }));
-const db = {} as LobeChatDatabase;
+const db = {} as NorthCXDatabase;
 const configured = { model: 'gpt-4o', provider: 'openai' };
 const resolve = (requiresVision = false, verifierAgentId?: string) =>
   resolveGoalReviewModelConfig(db, 'u1', { taskId: 't1', requiresVision, verifierAgentId }, 'w1');

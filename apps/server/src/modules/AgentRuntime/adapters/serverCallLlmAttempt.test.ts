@@ -525,7 +525,7 @@ describe('ServerCallLlmAttempt', () => {
     const fallbackError = {
       error: { message: 'Access to Anthropic models is not allowed for this account.' },
       errorType: 'ProviderBizError',
-      provider: 'lobehub',
+      provider: 'northcx',
     };
     const { attempt, chat, handleChatStreamError } = createAttempt(async () => {});
     chat.mockImplementationOnce(
@@ -858,7 +858,7 @@ describe('ServerCallLlmAttempt', () => {
       apiType: 'deepseek',
       channelId: 'deepseek',
       optionIndex: 0,
-      providerId: 'lobehub',
+      providerId: 'northcx',
       routerId: 'deepseek',
       success: true,
       totalOptions: 3,

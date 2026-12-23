@@ -1,4 +1,4 @@
-import type { LobeAgentAgencyConfig } from '@northcx/types';
+import type { NorthCXAgentAgencyConfig } from '@northcx/types';
 import { RequestTrigger } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
@@ -17,40 +17,42 @@ import {
   resolveWorkspaceScoped,
 } from './executionTarget';
 
-const cfg = (over: Partial<LobeAgentAgencyConfig> = {}): LobeAgentAgencyConfig => ({ ...over });
-const ampCfg = (over: Partial<LobeAgentAgencyConfig> = {}): LobeAgentAgencyConfig => ({
+const cfg = (over: Partial<NorthCXAgentAgencyConfig> = {}): NorthCXAgentAgencyConfig => ({
+  ...over,
+});
+const ampCfg = (over: Partial<NorthCXAgentAgencyConfig> = {}): NorthCXAgentAgencyConfig => ({
   heterogeneousProvider: { command: 'amp', type: 'amp' },
   ...over,
 });
-const codeBuddyCfg = (over: Partial<LobeAgentAgencyConfig> = {}): LobeAgentAgencyConfig => ({
+const codeBuddyCfg = (over: Partial<NorthCXAgentAgencyConfig> = {}): NorthCXAgentAgencyConfig => ({
   heterogeneousProvider: { command: 'codebuddy', type: 'codebuddy' },
   ...over,
 });
-const cursorCfg = (over: Partial<LobeAgentAgencyConfig> = {}): LobeAgentAgencyConfig => ({
+const cursorCfg = (over: Partial<NorthCXAgentAgencyConfig> = {}): NorthCXAgentAgencyConfig => ({
   heterogeneousProvider: { command: 'agent', type: 'cursor' },
   ...over,
 });
-const droidCfg = (over: Partial<LobeAgentAgencyConfig> = {}): LobeAgentAgencyConfig => ({
+const droidCfg = (over: Partial<NorthCXAgentAgencyConfig> = {}): NorthCXAgentAgencyConfig => ({
   heterogeneousProvider: { command: 'droid', type: 'droid' },
   ...over,
 });
-const kimiCodeCfg = (over: Partial<LobeAgentAgencyConfig> = {}): LobeAgentAgencyConfig => ({
+const kimiCodeCfg = (over: Partial<NorthCXAgentAgencyConfig> = {}): NorthCXAgentAgencyConfig => ({
   heterogeneousProvider: { command: 'kimi', type: 'kimi-code' },
   ...over,
 });
-const openCodeCfg = (over: Partial<LobeAgentAgencyConfig> = {}): LobeAgentAgencyConfig => ({
+const openCodeCfg = (over: Partial<NorthCXAgentAgencyConfig> = {}): NorthCXAgentAgencyConfig => ({
   heterogeneousProvider: { command: 'opencode', type: 'opencode' },
   ...over,
 });
-const piCfg = (over: Partial<LobeAgentAgencyConfig> = {}): LobeAgentAgencyConfig => ({
+const piCfg = (over: Partial<NorthCXAgentAgencyConfig> = {}): NorthCXAgentAgencyConfig => ({
   heterogeneousProvider: { command: 'pi', type: 'pi' },
   ...over,
 });
-const openClawCfg = (over: Partial<LobeAgentAgencyConfig> = {}): LobeAgentAgencyConfig => ({
+const openClawCfg = (over: Partial<NorthCXAgentAgencyConfig> = {}): NorthCXAgentAgencyConfig => ({
   heterogeneousProvider: { type: 'openclaw' },
   ...over,
 });
-const qoderCfg = (over: Partial<LobeAgentAgencyConfig> = {}): LobeAgentAgencyConfig => ({
+const qoderCfg = (over: Partial<NorthCXAgentAgencyConfig> = {}): NorthCXAgentAgencyConfig => ({
   heterogeneousProvider: { command: 'qodercli', type: 'qoder' },
   ...over,
 });
@@ -1013,7 +1015,7 @@ describe('resolveExecutionPlan', () => {
   });
 
   // Agent Share visitors: `canUseDevice` is always false and the creator may
-  // have granted `lobe-cloud-sandbox` — the grant is honoured via the sandbox
+  // have granted `northcx-cloud-sandbox` — the grant is honoured via the sandbox
   // instead of being dropped with `none`.
   describe('sandboxFallback — device-denied runs resolve to the sandbox', () => {
     it('sends a denied device-capable target to the sandbox', () => {

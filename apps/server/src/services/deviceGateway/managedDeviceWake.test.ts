@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { MANAGED_CLOUD_DEVICE_IDENTITY_SOURCE } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -56,7 +56,7 @@ const {
   wakeManagedDevice,
 } = await import('./managedDeviceWake');
 
-const db = {} as unknown as LobeChatDatabase;
+const db = {} as unknown as NorthCXDatabase;
 const caller = { db, userId: 'user-1' };
 const managedRow = (deviceId: string, workspaceId: string | null = null) => ({
   deviceId,

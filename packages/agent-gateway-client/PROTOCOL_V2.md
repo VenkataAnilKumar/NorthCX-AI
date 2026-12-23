@@ -5,8 +5,8 @@ if you must deviate, document the deviation at the top of your report.
 
 Repos:
 
-- `agent-gateway` (Cloudflare Worker, Durable Objects) — worktree `/Users/arvinxx/CodeProjects/LobeHub/agent-gateway-wt-user-hub`
-- `lobehub` server (`apps/server`) and client (`packages/agent-gateway-client`, `src/store/chat/.../gateway`) — worktree `/Users/arvinxx/CodeProjects/LobeHub/lobehub-wt-gateway-mux`
+- `agent-gateway` (Cloudflare Worker, Durable Objects) — worktree `/Users/arvinxx/CodeProjects/NorthCX/agent-gateway-wt-user-hub`
+- `northcx` server (`apps/server`) and client (`packages/agent-gateway-client`, `src/store/chat/.../gateway`) — worktree `/Users/arvinxx/CodeProjects/NorthCX/northcx-wt-gateway-mux`
 
 ## 0. Why
 
@@ -102,7 +102,7 @@ unchanged. The client tolerating the gap must ship before the hub opens it.
 ## 1. Topology
 
 ```
-LobeHub server ── POST /api/operations/{init,push-event,tool-execute,...} ──▶ AgentOperationDO (session:${operationId})
+NorthCX server ── POST /api/operations/{init,push-event,tool-execute,...} ──▶ AgentOperationDO (session:${operationId})
                                                                                    │ internal DO→DO fetch
                                                                                    ▼
 Browser tab ──── GET /v2/ws?token=… ────────────────────────────────────▶ UserHubDO (user:${userId})
@@ -111,7 +111,7 @@ Browser tab ──── GET /v2/ws?token=… ───────────�
 Bindings (wrangler.toml): add `USER_HUB` → class `UserHubDO`; migration tag `v3`
 `new_classes = ["UserHubDO"]`. `Env.USER_HUB: DurableObjectNamespace`.
 
-Hub id: `env.USER_HUB.idFromName(\`user:${userId}\`)`where`userId`is the JWT`sub`(for share visitors this is the visitor user id — the same value LobeHub sends as`streamOwnerUserId`/`userId`in`init\`, so ownership checks line up unchanged).
+Hub id: `env.USER_HUB.idFromName(\`user:${userId}\`)`where`userId`is the JWT`sub`(for share visitors this is the visitor user id — the same value NorthCX sends as`streamOwnerUserId`/`userId`in`init\`, so ownership checks line up unchanged).
 
 ## 2. Worker routes (src/index.ts)
 
@@ -126,7 +126,7 @@ Existing routes unchanged. New:
     `'auth_failed'`). Rationale: browsers can't read HTTP status on WS failure; a close code
     is the only reliable signal.
   - On success: forward the upgrade to the hub stub with headers
-    `x-lobe-user-id`, `x-lobe-client-id` (optional `clientId` query, default a random id).
+    `x-northcx-user-id`, `x-northcx-client-id` (optional `clientId` query, default a random id).
 - Hub internal routes (only reachable via DO stubs; not exposed on the worker):
   see §4.
 
@@ -146,7 +146,7 @@ Existing routes unchanged. New:
    `gap: true`. Empty `lastEventId` = "from the beginning" (replay everything buffered;
    `gap` true iff buffer doesn't start at id 1).
 3. **Tool result URL.** `_forwardToolResult` must use
-   `${LOBE_API_BASE_URL ?? DEFAULT_LOBE_API_BASE_URL}/api/agent/tool-result`.
+   `${NORTHCX_API_BASE_URL ?? DEFAULT_NORTHCX_API_BASE_URL}/api/agent/tool-result`.
 4. **Auth before init.** A v1 socket authenticating before `init` landed must not be
    accepted as owner of anything: keep the socket open but mark the attachment
    `pendingOwner: true`; when `init` lands, re-check `userId` and close mismatches with
@@ -292,7 +292,7 @@ the hub (the user-level feed). On `gone`, remove the op from all subs.
 Client messages that target an op: verify the connection is subscribed to it (else
 `error{code:'not_subscribed'}`), then forward to op DO `client-message`.
 
-## 5. LobeHub server (apps/server)
+## 5. NorthCX server (apps/server)
 
 1. `GatewayStreamNotifier.publishAgentRuntimeInit`: send `meta` (§3.2) in the `init` body,
    taken from the op metadata already passed in (`topicId`, `threadId`, `agentId`,

@@ -51,13 +51,13 @@ const createHeldProc = () => {
 };
 
 const RUN_ENV = {
-  LOBEHUB_AGENT_ID: 'agt_1',
-  LOBEHUB_ASSISTANT_MESSAGE_ID: 'msg_1',
-  LOBEHUB_JWT: 'header.payload.signature',
-  LOBEHUB_OPERATION_ID: 'op_1',
-  LOBEHUB_SERVER: 'https://app.lobehub.com',
-  LOBEHUB_TOPIC_ID: 'tpc_1',
-  LOBEHUB_WORKSPACE_ID: 'ws_1',
+  NORTHCX_AGENT_ID: 'agt_1',
+  NORTHCX_ASSISTANT_MESSAGE_ID: 'msg_1',
+  NORTHCX_JWT: 'header.payload.signature',
+  NORTHCX_OPERATION_ID: 'op_1',
+  NORTHCX_SERVER: 'https://app.example.com',
+  NORTHCX_TOPIC_ID: 'tpc_1',
+  NORTHCX_WORKSPACE_ID: 'ws_1',
 };
 
 const configOverrides = (args: string[]) =>
@@ -74,7 +74,7 @@ describe('spawnAgent codex shell environment', () => {
 
   beforeEach(async () => {
     spawnCalls.length = 0;
-    codexHome = await mkdtemp(path.join(os.tmpdir(), 'lobe-codex-shell-env-'));
+    codexHome = await mkdtemp(path.join(os.tmpdir(), 'northcx-codex-shell-env-'));
   });
 
   afterEach(async () => {
@@ -97,24 +97,24 @@ describe('spawnAgent codex shell environment', () => {
     const { args, options } = spawnCalls[0];
 
     for (const key of [
-      'LOBEHUB_AGENT_ID',
-      'LOBEHUB_ASSISTANT_MESSAGE_ID',
-      'LOBEHUB_OPERATION_ID',
-      'LOBEHUB_SERVER',
-      'LOBEHUB_TOPIC_ID',
-      'LOBEHUB_WORKSPACE_ID',
+      'NORTHCX_AGENT_ID',
+      'NORTHCX_ASSISTANT_MESSAGE_ID',
+      'NORTHCX_OPERATION_ID',
+      'NORTHCX_SERVER',
+      'NORTHCX_TOPIC_ID',
+      'NORTHCX_WORKSPACE_ID',
     ] as const) {
       expect(setOverride(args, key)).toBe(RUN_ENV[key]);
     }
-    expect(setOverride(args, 'LOBEHUB_JWT')).toBeUndefined();
-    expect(args.join('\n')).not.toContain(RUN_ENV.LOBEHUB_JWT);
+    expect(setOverride(args, 'NORTHCX_JWT')).toBeUndefined();
+    expect(args.join('\n')).not.toContain(RUN_ENV.NORTHCX_JWT);
     // The user's own overrides stay last so they can still win.
     expect(args.at(-1)).toBe('model_reasoning_effort="high"');
     // The process env itself is unchanged; only the shell policy is extended.
-    expect(options.env.LOBEHUB_JWT).toBe(RUN_ENV.LOBEHUB_JWT);
+    expect(options.env.NORTHCX_JWT).toBe(RUN_ENV.NORTHCX_JWT);
 
-    const jwtPath = setOverride(args, 'LOBEHUB_JWT_FILE')!;
-    expect(await readFile(jwtPath, 'utf8')).toBe(RUN_ENV.LOBEHUB_JWT);
+    const jwtPath = setOverride(args, 'NORTHCX_JWT_FILE')!;
+    expect(await readFile(jwtPath, 'utf8')).toBe(RUN_ENV.NORTHCX_JWT);
     expect((await stat(jwtPath)).mode & 0o777).toBe(0o600);
 
     held.finish();
@@ -143,7 +143,7 @@ describe('spawnAgent codex shell environment', () => {
 
     expect(args.slice(0, 4)).toEqual(['exec', '-C', process.cwd(), 'resume']);
     expect(args.slice(-2)).toEqual(['thread-1', '-']);
-    expect(setOverride(args, 'LOBEHUB_OPERATION_ID')).toBe('op_1');
+    expect(setOverride(args, 'NORTHCX_OPERATION_ID')).toBe('op_1');
 
     held.finish();
     for await (const _ of handle.events) {
@@ -156,7 +156,7 @@ describe('spawnAgent codex shell environment', () => {
     nextFakeProc = null;
     const { spawnAgent } = await import('./spawnAgent');
     const listJwtDirs = async () =>
-      (await readdir(os.tmpdir())).filter((name) => name.startsWith('lobehub-codex-'));
+      (await readdir(os.tmpdir())).filter((name) => name.startsWith('northcx-codex-'));
     const before = new Set(await listJwtDirs());
 
     await expect(

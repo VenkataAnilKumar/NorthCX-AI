@@ -22,7 +22,7 @@ const styles = stylex.create({
   root: {
     display: 'flex',
     flexDirection: 'column',
-    gap: densityTokens['--lobe-density-section-gap'],
+    gap: densityTokens['--northcx-density-section-gap'],
   },
   back: {
     alignItems: 'center',
@@ -44,7 +44,7 @@ const styles = stylex.create({
   top: {
     alignItems: 'flex-start',
     display: 'flex',
-    gap: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
   },
   titles: { display: 'flex', flex: '1', flexDirection: 'column', gap: '4px', minWidth: 0 },
   eyebrow: {
@@ -58,7 +58,7 @@ const styles = stylex.create({
   tags: { color: cssVar.colorTextTertiary, fontSize: '12px' },
   summary: {
     color: cssVar.colorTextSecondary,
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     lineHeight: '22px',
     margin: 0,
   },

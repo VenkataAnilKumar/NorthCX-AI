@@ -19,7 +19,7 @@ const {
   mockGetAiProviderModelList,
   mockGetAiProviderRuntimeState,
   mockInsertValues,
-  mockIsLobeHubModelAvailable,
+  mockIsNorthCXModelAvailable,
   mockResolveBusinessModelMapping,
   mockLoadModels,
   mockBusinessFeatures,
@@ -38,7 +38,7 @@ const {
   mockGetAiProviderModelList: vi.fn(),
   mockGetAiProviderRuntimeState: vi.fn(),
   mockInsertValues: [] as unknown[],
-  mockIsLobeHubModelAvailable: vi.fn(),
+  mockIsNorthCXModelAvailable: vi.fn(),
   mockResolveBusinessModelMapping: vi.fn(),
   mockLoadModels: vi.fn(),
   mockBusinessFeatures: { value: true },
@@ -135,13 +135,13 @@ vi.mock('@northcx/business-model-runtime', async (importOriginal) => ({
 
 vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: (...args: unknown[]) => mockLoadModels(...args),
-  isLobeHubModelAvailable: (
+  isNorthCXModelAvailable: (
     ...args: [
       string,
       string,
       { getUserEmail?: () => Promise<string | null | undefined>; userEmail?: string | null }?,
     ]
-  ) => mockIsLobeHubModelAvailable(...args),
+  ) => mockIsNorthCXModelAvailable(...args),
 }));
 
 // Mock async caller
@@ -204,7 +204,7 @@ describe('imageRouter', () => {
     mockGetKeyFromFullUrl.mockResolvedValue(null);
     mockGetFullFileUrl.mockResolvedValue(null);
     mockFindUserById.mockResolvedValue({ email: 'user@example.com' });
-    mockIsLobeHubModelAvailable.mockResolvedValue(true);
+    mockIsNorthCXModelAvailable.mockResolvedValue(true);
     mockGetAiProviderModelList.mockResolvedValue([]);
     mockGenerationTopicFindById.mockResolvedValue({ id: 'topic-1' });
 
@@ -327,11 +327,11 @@ describe('imageRouter', () => {
         mockGetAiProviderRuntimeState.mockResolvedValue({
           enabledAiModels: [
             imageModel('openai', 'gpt-image-2'),
-            imageModel('lobehub', 'gpt-image-2'),
-            imageModel('lobehub', 'gemini-3.1-flash-image:image'),
-            { ...imageModel('lobehub', 'chat-model'), type: 'chat' },
+            imageModel('northcx', 'gpt-image-2'),
+            imageModel('northcx', 'gemini-3.1-flash-image:image'),
+            { ...imageModel('northcx', 'chat-model'), type: 'chat' },
           ],
-          enabledImageAiProviders: [{ id: 'openai' }, { id: 'lobehub' }],
+          enabledImageAiProviders: [{ id: 'openai' }, { id: 'northcx' }],
         });
       });
 
@@ -341,10 +341,10 @@ describe('imageRouter', () => {
 
         expect(mockInsertValues[0]).toMatchObject({
           model: 'gemini-3.1-flash-image:image',
-          provider: 'lobehub',
+          provider: 'northcx',
         });
         expect(mockChargeBeforeGenerate).toHaveBeenCalledWith(
-          expect.objectContaining({ model: 'gemini-3.1-flash-image:image', provider: 'lobehub' }),
+          expect.objectContaining({ model: 'gemini-3.1-flash-image:image', provider: 'northcx' }),
         );
       });
 
@@ -390,7 +390,7 @@ describe('imageRouter', () => {
       expect(mockServerDB.transaction).toHaveBeenCalled();
     });
 
-    it('should validate mapped model id before rejecting deprecated lobehub image models', async () => {
+    it('should validate mapped model id before rejecting deprecated northcx image models', async () => {
       mockResolveBusinessModelMapping.mockResolvedValue({
         requestedModelId: 'onboarding-image',
         resolvedModelId: 'gpt-image-1',
@@ -399,18 +399,18 @@ describe('imageRouter', () => {
       const ctx = createMockCtx();
       const input = createDefaultInput({
         model: 'onboarding-image',
-        provider: 'lobehub',
+        provider: 'northcx',
       });
 
       const caller = imageRouter.createCaller(ctx);
       const result = await caller.createImage(input);
 
       expect(result.success).toBe(true);
-      expect(mockResolveBusinessModelMapping).toHaveBeenCalledWith('lobehub', 'onboarding-image');
-      expect(mockIsLobeHubModelAvailable).toHaveBeenCalledWith('gpt-image-1', 'image', {
+      expect(mockResolveBusinessModelMapping).toHaveBeenCalledWith('northcx', 'onboarding-image');
+      expect(mockIsNorthCXModelAvailable).toHaveBeenCalledWith('gpt-image-1', 'image', {
         getUserEmail: expect.any(Function),
       });
-      const availabilityOptions = mockIsLobeHubModelAvailable.mock.calls.at(-1)?.[2];
+      const availabilityOptions = mockIsNorthCXModelAvailable.mock.calls.at(-1)?.[2];
       expect(mockFindUserById).not.toHaveBeenCalled();
       await expect(availabilityOptions!.getUserEmail!()).resolves.toBe('user@example.com');
       expect(mockFindUserById).toHaveBeenCalledWith(mockServerDB, mockUserId);
@@ -432,20 +432,20 @@ describe('imageRouter', () => {
       expect(mockCreateAsyncCaller).not.toHaveBeenCalled();
     });
 
-    it('should reject unavailable lobehub image models before creating async tasks', async () => {
-      mockIsLobeHubModelAvailable.mockResolvedValue(false);
+    it('should reject unavailable northcx image models before creating async tasks', async () => {
+      mockIsNorthCXModelAvailable.mockResolvedValue(false);
 
       const ctx = createMockCtx();
       const input = createDefaultInput({
         model: 'restricted-image-model',
-        provider: 'lobehub',
+        provider: 'northcx',
       });
 
       const caller = imageRouter.createCaller(ctx);
 
       await expect(caller.createImage(input)).rejects.toMatchObject({
         code: 'BAD_REQUEST',
-        message: 'LobeHubModelDeprecated',
+        message: 'NorthCXModelDeprecated',
       });
 
       expect(mockServerDB.transaction).not.toHaveBeenCalled();
@@ -464,13 +464,13 @@ describe('imageRouter', () => {
       const caller = imageRouter.createCaller(createMockCtx());
 
       await expect(
-        caller.createImage(createDefaultInput({ model: 'gpt-image-2.5', provider: 'lobehub' })),
+        caller.createImage(createDefaultInput({ model: 'gpt-image-2.5', provider: 'northcx' })),
       ).rejects.toMatchObject({
         code: 'BAD_REQUEST',
         message: 'Unsupported parameters for gpt-image-2.5: height, width. Supported: prompt, size',
       });
 
-      expect(mockGetAiProviderModelList).toHaveBeenCalledWith('lobehub', { type: 'image' });
+      expect(mockGetAiProviderModelList).toHaveBeenCalledWith('northcx', { type: 'image' });
       expect(mockChargeBeforeGenerate).not.toHaveBeenCalled();
       expect(mockServerDB.transaction).not.toHaveBeenCalled();
     });
@@ -496,7 +496,7 @@ describe('imageRouter', () => {
             imageNum: 1,
             model: 'gemini-nano-banana-3:image',
             params: { imageTask: 'layers', prompt: 'split it' },
-            provider: 'lobehub',
+            provider: 'northcx',
           }),
         ),
       ).rejects.toMatchObject({

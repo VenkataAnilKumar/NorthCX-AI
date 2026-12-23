@@ -9,7 +9,7 @@ import { runDeferredReplay, scheduleDeferredReplay } from '../deferredReplay';
 import { getSourceMessages } from '../mergeMessages';
 import type { BridgeExecutionDeps, ThreadState } from './types';
 
-const log = debug('lobe-server:bot:agent-bridge');
+const log = debug('northcx-server:bot:agent-bridge');
 
 /**
  * Park an inbound follow-up whose topic is still running so the completion

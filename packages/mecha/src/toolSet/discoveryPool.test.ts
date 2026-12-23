@@ -7,7 +7,7 @@ import { CloudSandboxManifest } from '@northcx/builtin-tool-cloud-sandbox';
 import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
 import { RemoteDeviceManifest } from '@northcx/builtin-tool-remote-device';
 import { builtinTools } from '@northcx/builtin-tools';
-import { type LobeToolManifest, ToolResolver } from '@northcx/context-engine';
+import { type NorthCXToolManifest, ToolResolver } from '@northcx/context-engine';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -18,8 +18,8 @@ import {
   resolveInvocationToolIds,
 } from './discoveryPool';
 
-const manifest = (identifier: string, extra: Record<string, unknown> = {}): LobeToolManifest =>
-  ({ api: [], identifier, meta: {}, ...extra }) as LobeToolManifest;
+const manifest = (identifier: string, extra: Record<string, unknown> = {}): NorthCXToolManifest =>
+  ({ api: [], identifier, meta: {}, ...extra }) as NorthCXToolManifest;
 
 const builtin = (identifier: string, discoverable?: boolean) => ({
   discoverable,
@@ -29,8 +29,8 @@ const builtin = (identifier: string, discoverable?: boolean) => ({
 
 const request = (overrides: Partial<DiscoveryPoolRequest> = {}): DiscoveryPoolRequest => ({
   builtinTools: [
-    builtin('lobe-creds'),
-    builtin('lobe-infra', false),
+    builtin('northcx-creds'),
+    builtin('northcx-infra', false),
     builtin(CloudSandboxManifest.identifier),
     builtin(RemoteDeviceManifest.identifier),
   ],
@@ -45,7 +45,7 @@ describe('resolveInvocationToolIds', () => {
       agentPlugins: ['a'],
       composioIds: ['gmail'],
       connectorIds: ['notion'],
-      lobehubSkillIds: ['linear'],
+      northcxSkillIds: ['linear'],
     });
     expect(ids).toEqual([
       'a',
@@ -71,47 +71,50 @@ describe('resolveInvocationToolIds', () => {
 describe('initialToolSelection', () => {
   it('keeps core capabilities while deferring memory in agent mode', () => {
     const selection = initialToolSelection(
-      ['lobe-web-browsing', 'lobe-user-memory', CloudSandboxManifest.identifier, 'my-plugin'],
+      ['northcx-web-browsing', 'northcx-user-memory', CloudSandboxManifest.identifier, 'my-plugin'],
       { enableAgentMode: true },
     );
 
-    expect(selection.excludeDefaultToolIds).not.toContain('lobe-web-browsing');
-    expect(selection.excludeDefaultToolIds).toContain('lobe-user-memory');
+    expect(selection.excludeDefaultToolIds).not.toContain('northcx-web-browsing');
+    expect(selection.excludeDefaultToolIds).toContain('northcx-user-memory');
     expect(selection.excludeDefaultToolIds).not.toContain(CloudSandboxManifest.identifier);
     expect(selection.toolIds).toEqual([
-      'lobe-web-browsing',
+      'northcx-web-browsing',
       CloudSandboxManifest.identifier,
       'my-plugin',
     ]);
   });
 
   it('does not defer capabilities in custom mode or when skipDefaultTools is true, while normalizing legacy enableAgentMode=false', () => {
-    const legacyChatSelection = initialToolSelection(['lobe-web-browsing', 'lobe-user-memory'], {
-      enableAgentMode: false,
-    });
-    expect(legacyChatSelection.excludeDefaultToolIds).toContain('lobe-user-memory');
+    const legacyChatSelection = initialToolSelection(
+      ['northcx-web-browsing', 'northcx-user-memory'],
+      {
+        enableAgentMode: false,
+      },
+    );
+    expect(legacyChatSelection.excludeDefaultToolIds).toContain('northcx-user-memory');
 
-    const customSelection = initialToolSelection(['lobe-web-browsing', 'lobe-user-memory'], {
+    const customSelection = initialToolSelection(['northcx-web-browsing', 'northcx-user-memory'], {
       toolMode: 'custom',
     });
     expect(customSelection.excludeDefaultToolIds).toBeUndefined();
-    expect(customSelection.toolIds).toEqual(['lobe-web-browsing', 'lobe-user-memory']);
+    expect(customSelection.toolIds).toEqual(['northcx-web-browsing', 'northcx-user-memory']);
 
     const exclusiveSelection = initialToolSelection(
-      ['lobe-web-browsing', 'lobe-user-memory'],
+      ['northcx-web-browsing', 'northcx-user-memory'],
       { enableAgentMode: true },
       true,
     );
     expect(exclusiveSelection.excludeDefaultToolIds).toBeUndefined();
     expect(exclusiveSelection.skipDefaultTools).toBe(true);
-    expect(exclusiveSelection.toolIds).toEqual(['lobe-web-browsing', 'lobe-user-memory']);
+    expect(exclusiveSelection.toolIds).toEqual(['northcx-web-browsing', 'northcx-user-memory']);
   });
 });
 
 describe('resolveDiscoveryPool', () => {
   it.each([
-    ['lobe-agent', 'createTodos'],
-    ['lobe-skill-store', 'searchSkill'],
+    ['northcx-agent', 'createTodos'],
+    ['northcx-skill-store', 'searchSkill'],
   ])('makes %s discoverable and exposes its functions on the step after activation', (id, api) => {
     const pool = resolveDiscoveryPool(request({ builtinTools, enabledManifests: new Map() }));
     const operation = { ...pool, enabledToolIds: [], tools: [] };
@@ -131,7 +134,7 @@ describe('resolveDiscoveryPool', () => {
     const pool = resolveDiscoveryPool(request());
     expect(Object.keys(pool.manifestMap)).toEqual([
       'my-plugin',
-      'lobe-creds',
+      'northcx-creds',
       CloudSandboxManifest.identifier,
       RemoteDeviceManifest.identifier,
     ]);
@@ -200,7 +203,7 @@ describe('resolveDiscoveryPool', () => {
 
   it('walls every ingest source: exclusive set, disabled ids, denied devices, locked picker', () => {
     const exclusive = resolveDiscoveryPool(
-      request({ exclusivePluginIds: ['my-plugin'], lobehubSkills: [manifest('linear')] }),
+      request({ exclusivePluginIds: ['my-plugin'], northcxSkills: [manifest('linear')] }),
     );
     expect(Object.keys(exclusive.manifestMap)).toEqual(['my-plugin']);
 
@@ -210,7 +213,7 @@ describe('resolveDiscoveryPool', () => {
         deviceCapable: true,
         disabledPluginIds: ['my-plugin'],
         executionTarget: 'local',
-        lobehubSkills: [manifest(RemoteDeviceManifest.identifier)],
+        northcxSkills: [manifest(RemoteDeviceManifest.identifier)],
       }),
     );
     expect(denied.manifestMap['my-plugin']).toBeUndefined();
@@ -230,9 +233,9 @@ describe('resolveDiscoveryPool', () => {
 
   it('records the family a connector tool executes through', () => {
     const pool = resolveDiscoveryPool(
-      request({ composio: [manifest('gmail')], lobehubSkills: [manifest('linear')] }),
+      request({ composio: [manifest('gmail')], northcxSkills: [manifest('linear')] }),
     );
-    expect(pool.sourceMap).toEqual({ gmail: 'composio', linear: 'lobehubSkill' });
+    expect(pool.sourceMap).toEqual({ gmail: 'composio', linear: 'northcxSkill' });
     expect(pool.manifestMap.gmail).toBeDefined();
   });
 
@@ -317,7 +320,7 @@ describe('resolveDiscoveryPool', () => {
       manifest: AgentManagementManifest,
       resolveManifest: resolveAgentManagementManifest,
     };
-    const apiNames = (m?: LobeToolManifest) => m?.api.map((api) => api.name);
+    const apiNames = (m?: NorthCXToolManifest) => m?.api.map((api) => api.name);
 
     it('resolves a discoverable builtin for the run, so a sub-agent cannot activate callAgent', () => {
       const pool = resolveDiscoveryPool(
@@ -340,11 +343,11 @@ describe('resolveDiscoveryPool', () => {
     it('drops a builtin whose resolver opts out of the run', () => {
       const pool = resolveDiscoveryPool(
         request({
-          builtinTools: [{ ...builtin('lobe-opt-out'), resolveManifest: () => null }],
+          builtinTools: [{ ...builtin('northcx-opt-out'), resolveManifest: () => null }],
           manifestContext: {},
         }),
       );
-      expect(pool.manifestMap['lobe-opt-out']).toBeUndefined();
+      expect(pool.manifestMap['northcx-opt-out']).toBeUndefined();
     });
   });
 });

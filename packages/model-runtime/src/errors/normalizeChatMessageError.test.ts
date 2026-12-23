@@ -74,20 +74,20 @@ describe('normalizeChatMessageError', () => {
       budget: { budgetTypeAtError: 'workspace' },
       error: { status: 402 },
       errorType: 'ProviderBizError',
-      provider: 'lobehub',
+      provider: 'northcx',
     });
     expect(result).toMatchObject({
       body: {
         budget: { budgetTypeAtError: 'workspace' },
         error: { message: 'Payment required', status: 402 },
-        provider: 'lobehub',
+        provider: 'northcx',
       },
       type: 'InsufficientQuota',
     });
   });
 
   it('keeps hook display fields when a stream error already carries a provider body', () => {
-    const providerBody = { message: 'Provider timed out', provider: 'lobehub' };
+    const providerBody = { message: 'Provider timed out', provider: 'northcx' };
     const result = normalizeChatMessageError({
       _responseBody: { traceId: 'trace-1' },
       body: providerBody,
@@ -99,7 +99,7 @@ describe('normalizeChatMessageError', () => {
   });
 
   it('keeps hook display fields on a typed stream error payload', () => {
-    const providerBody = { code: 500, message: 'Internal error', provider: 'lobehub' };
+    const providerBody = { code: 500, message: 'Internal error', provider: 'northcx' };
     const result = normalizeChatMessageError({
       _responseBody: { traceId: 'trace-1' },
       body: providerBody,
@@ -139,7 +139,7 @@ describe('platform admission 403s', () => {
         error: { message: 403 },
         errorType: 403,
         message: planGate,
-        provider: 'lobehub',
+        provider: 'northcx',
       }),
     ).toMatchObject({
       attribution: 'user',
@@ -153,17 +153,17 @@ describe('platform admission 403s', () => {
 
   it('classifies a usage-security refusal by its reason, as stored and as thrown', () => {
     const thrown = {
-      _responseBody: { provider: 'lobehub', reason: 'not_onboarded' },
+      _responseBody: { provider: 'northcx', reason: 'not_onboarded' },
       error: { message: 403 },
       errorType: 403,
       message: 'Request blocked.',
-      provider: 'lobehub',
+      provider: 'northcx',
     };
     const stored = {
       body: {
         error: { message: 403 },
         message: 'Request blocked.',
-        provider: 'lobehub',
+        provider: 'northcx',
         reason: 'not_onboarded',
       },
       message: 'Request blocked.',
@@ -185,7 +185,7 @@ describe('platform admission 403s', () => {
         error: { message: 403 },
         message: 'Forbidden',
         model: 'gpt-6-astra',
-        provider: 'lobehub',
+        provider: 'northcx',
       },
       message: 'Forbidden',
       type: 403,

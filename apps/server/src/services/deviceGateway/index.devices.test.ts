@@ -363,7 +363,7 @@ describe('DeviceGateway', () => {
 
     it('falls back to any client when the device has no desktop app', async () => {
       configure();
-      const systemInfo = { arch: 'arm64', userDataPath: '/home/u/.lobehub' };
+      const systemInfo = { arch: 'arm64', userDataPath: '/home/u/.northcx' };
       mockClient.getDeviceSystemInfo
         .mockResolvedValueOnce({ error: 'NO_CAPABLE_CONNECTION', success: false })
         .mockResolvedValueOnce({ success: true, systemInfo });
@@ -387,7 +387,7 @@ describe('DeviceGateway', () => {
       'asks any client when the desktop read fails with %s',
       async (error) => {
         configure();
-        const systemInfo = { arch: 'arm64', userDataPath: '/home/u/.lobehub' };
+        const systemInfo = { arch: 'arm64', userDataPath: '/home/u/.northcx' };
         mockClient.getDeviceSystemInfo
           .mockResolvedValueOnce({ error, success: false })
           .mockResolvedValueOnce({ success: true, systemInfo });
@@ -444,7 +444,7 @@ describe('DeviceGateway', () => {
 
     it('returns systemInfo on success', async () => {
       configure();
-      const systemInfo = { arch: 'arm64', supportedTools: ['lobe-computer-use'] };
+      const systemInfo = { arch: 'arm64', supportedTools: ['northcx-computer-use'] };
       mockClient.getDeviceSystemInfo.mockResolvedValue({ success: true, systemInfo });
 
       const result = await new DeviceGateway().readDeviceSystemInfo('user-1', 'dev-1', 'ws-1');

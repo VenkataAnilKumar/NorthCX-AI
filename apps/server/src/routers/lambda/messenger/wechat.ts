@@ -11,7 +11,7 @@ import {
   MessengerAccountLinkModel,
   MessengerAccountLinkRelinkRequiredError,
 } from '@/database/models/messengerAccountLink';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { router } from '@/libs/trpc/lambda';
 import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
@@ -182,7 +182,7 @@ export const wechatRouter = router({
         }
 
         // A first scan should be immediately usable, so route it to the user's
-        // personal inbox (LobeAI). A rescan preserves an authorized Agent
+        // personal inbox (NorthCXAI). A rescan preserves an authorized Agent
         // choice, but repairs stale/deauthorized links with the same fallback.
         const inboxAgentId =
           (await ctx.getAgentModel().getBuiltinAgent(INBOX_SESSION_ID))?.id ?? null;
@@ -216,7 +216,7 @@ export const wechatRouter = router({
             )
           : undefined;
         const link = await ctx.serverDB.transaction(async (tx) => {
-          const txDB = tx as LobeChatDatabase;
+          const txDB = tx as NorthCXDatabase;
           return new MessengerAccountLinkModel(txDB, ctx.userId).upsertForPlatform(
             {
               activeAgentId,
@@ -247,7 +247,7 @@ export const wechatRouter = router({
           const previousApplicationId = previousWechatLink?.applicationId;
           if (previousWechatLink && previousApplicationId) {
             await ctx.serverDB.transaction(async (tx) => {
-              const txDB = tx as LobeChatDatabase;
+              const txDB = tx as NorthCXDatabase;
               await new MessengerAccountLinkModel(txDB, ctx.userId).upsertForPlatform(
                 {
                   activeAgentId: previousWechatLink.activeAgentId,
@@ -269,7 +269,7 @@ export const wechatRouter = router({
             });
           } else {
             await ctx.serverDB.transaction(async (tx) => {
-              const txDB = tx as LobeChatDatabase;
+              const txDB = tx as NorthCXDatabase;
               await new MessengerAccountLinkModel(txDB, ctx.userId).deleteByPlatform(
                 'wechat',
                 platformUserId,

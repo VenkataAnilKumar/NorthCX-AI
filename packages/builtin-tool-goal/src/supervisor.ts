@@ -1,6 +1,6 @@
 import type { BuiltinToolManifest } from '@northcx/types';
 
-export const GoalSupervisorIdentifier = 'lobe-goal-supervisor';
+export const GoalSupervisorIdentifier = 'northcx-goal-supervisor';
 export const GoalSupervisorApiName = {
   inspectGoal: 'inspectGoal',
   inspectTask: 'inspectTask',

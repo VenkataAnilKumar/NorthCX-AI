@@ -1,4 +1,4 @@
-import { type LobeTool } from '@northcx/types';
+import { type NorthCXTool } from '@northcx/types';
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
@@ -25,7 +25,7 @@ describe('useToolStore:plugin', () => {
         settings: testSchema,
       },
       settings: testPluginSettings,
-    } as unknown as LobeTool;
+    } as unknown as NorthCXTool;
 
     it('should validate settings against the schema and return valid result', async () => {
       const { result } = renderHook(() => useToolStore());

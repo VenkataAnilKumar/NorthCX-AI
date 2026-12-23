@@ -36,9 +36,9 @@ describe('SwitcherRow', () => {
 
   it('selects the item on click', () => {
     const onSelect = vi.fn();
-    render(<SwitcherRow item={{ id: 'cloud', title: 'LobeHub Cloud' }} onSelect={onSelect} />);
+    render(<SwitcherRow item={{ id: 'cloud', title: 'NorthCX Cloud' }} onSelect={onSelect} />);
 
-    fireEvent.click(screen.getByText('LobeHub Cloud'));
+    fireEvent.click(screen.getByText('NorthCX Cloud'));
 
     expect(onSelect).toHaveBeenCalledWith('cloud');
   });

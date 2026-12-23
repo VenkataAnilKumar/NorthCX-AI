@@ -41,8 +41,8 @@ const styles = stylex.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    width: densityTokens['--lobe-density-row-height'],
-    height: densityTokens['--lobe-density-row-height'],
+    width: densityTokens['--northcx-density-row-height'],
+    height: densityTokens['--northcx-density-row-height'],
     padding: 0,
     borderWidth: 0,
     borderStyle: 'none',
@@ -60,7 +60,7 @@ const styles = stylex.create({
     flexShrink: 0,
     width: '60%',
     height: 1,
-    marginBlock: densityTokens['--lobe-density-space2xs'],
+    marginBlock: densityTokens['--northcx-density-space2xs'],
     backgroundColor: cssVar.colorBorderSecondary,
   },
   itemActive: {
@@ -71,11 +71,11 @@ const styles = stylex.create({
     display: 'flex',
     flexDirection: 'column',
     flexShrink: 0,
-    gap: densityTokens['--lobe-density-space2xs'],
+    gap: densityTokens['--northcx-density-space2xs'],
     alignItems: 'center',
 
-    width: `calc(${densityTokens['--lobe-density-row-height']} + 12px)`,
-    paddingBlock: densityTokens['--lobe-density-space-xs'],
+    width: `calc(${densityTokens['--northcx-density-row-height']} + 12px)`,
+    paddingBlock: densityTokens['--northcx-density-space-xs'],
     borderInlineEndWidth: 1,
     borderInlineEndStyle: 'solid',
     // Same divider as the footer: colorBorderSecondary vanishes against the dark popup
@@ -88,7 +88,7 @@ const styles = stylex.create({
     display: 'flex',
     flex: '1',
     flexDirection: 'column',
-    gap: densityTokens['--lobe-density-space2xs'],
+    gap: densityTokens['--northcx-density-space2xs'],
     alignItems: 'center',
 
     width: '100%',

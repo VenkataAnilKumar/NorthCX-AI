@@ -34,7 +34,7 @@ const BODY_FILL_TIMEOUT_MS = 500;
 const MAX_AWARENESS_AVATAR_LENGTH = 512;
 
 // Deployment-static config, read once like the gateway transport does. Rooms
-// exist only where the server enables page collaboration (LobeHub Cloud).
+// exist only where the server enables page collaboration (NorthCX Cloud).
 const readGatewayUrl = () => {
   const serverConfig = getServerConfigStoreState()?.serverConfig;
   return serverConfig?.agentGatewayUrl && serverConfig.enableWorkspacePageCollab

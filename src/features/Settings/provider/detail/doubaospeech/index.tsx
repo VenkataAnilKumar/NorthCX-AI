@@ -5,7 +5,7 @@ import { DoubaoSpeechProviderCard } from 'model-bank/modelProviders';
 import { useTranslation } from 'react-i18next';
 
 import { FormInput, FormPassword } from '@/components/FormInput';
-import { ProviderIcon } from '@/components/LobeIcons';
+import { ProviderIcon } from '@/components/NorthCXIcons';
 import { SkeletonInput } from '@/components/Skeleton';
 import { ICON_SIZE } from '@/const/iconSize';
 import { aiProviderSelectors, useAiInfraStore } from '@/store/aiInfra';

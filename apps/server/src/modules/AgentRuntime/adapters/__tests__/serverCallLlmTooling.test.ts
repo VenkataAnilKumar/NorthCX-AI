@@ -1,5 +1,5 @@
 import { type AgentState, normalizeAgentState } from '@northcx/agent-runtime';
-import { LobeActivatorManifest } from '@northcx/builtin-tool-activator';
+import { NorthCXActivatorManifest } from '@northcx/builtin-tool-activator';
 import { CredsIdentifier, CredsManifest } from '@northcx/builtin-tool-creds';
 import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
 import { describe, expect, it } from 'vitest';
@@ -22,12 +22,12 @@ const buildState = (
 
 const webBrowsing = {
   api: [{ description: 'Search the web', name: 'search', parameters: {} }],
-  identifier: 'lobe-web-browsing',
+  identifier: 'northcx-web-browsing',
   meta: { title: 'Web Browsing' },
   type: 'builtin',
 } as unknown as NonNullable<AgentState['toolManifestMap']>[string];
 const searchTool = {
-  function: { name: 'lobe-web-browsing____search' },
+  function: { name: 'northcx-web-browsing____search' },
   type: 'function',
 } as unknown as NonNullable<AgentState['tools']>[number];
 
@@ -36,9 +36,9 @@ describe('resolveServerCallLlmTooling', () => {
     const ctx = { operationId: 'op-1', stepIndex: 0 };
     const state = buildState({
       operationToolSet: {
-        enabledToolIds: [LobeActivatorManifest.identifier],
+        enabledToolIds: [NorthCXActivatorManifest.identifier],
         manifestMap: {
-          [LobeActivatorManifest.identifier]: LobeActivatorManifest,
+          [NorthCXActivatorManifest.identifier]: NorthCXActivatorManifest,
           [CredsIdentifier]: CredsManifest,
         },
         sourceMap: {},
@@ -63,7 +63,7 @@ describe('resolveServerCallLlmTooling', () => {
     );
     for (const { name } of CredsManifest.api) {
       expect(
-        before.resolved.promptManifestMap[LobeActivatorManifest.identifier].systemRole,
+        before.resolved.promptManifestMap[NorthCXActivatorManifest.identifier].systemRole,
       ).not.toContain(name);
       expect(discovery?.description).not.toContain(name);
       expect(after.resolved.promptManifestMap[CredsIdentifier].systemRole).toContain(name);
@@ -75,7 +75,7 @@ describe('resolveServerCallLlmTooling', () => {
     (allowed) => {
       const callerTool = {
         type: 'function' as const,
-        function: { name: 'lobe-client-fn____inspect' },
+        function: { name: 'northcx-client-fn____inspect' },
       };
       const result = resolveServerCallLlmTooling(
         { operationId: 'op-1', stepIndex: 0 },
@@ -85,16 +85,16 @@ describe('resolveServerCallLlmTooling', () => {
             execution: { kind: 'device-unrouted', reason: 'no-bound-device', target: 'device' },
           },
           operationToolSet: {
-            enabledToolIds: ['lobe-client-fn'],
+            enabledToolIds: ['northcx-client-fn'],
             executorMap: {},
-            manifestMap: allowed ? { 'lobe-local-system': LocalSystemManifest } : {},
-            sourceMap: { 'lobe-client-fn': 'client' },
+            manifestMap: allowed ? { 'northcx-local-system': LocalSystemManifest } : {},
+            sourceMap: { 'northcx-client-fn': 'client' },
             tools: [callerTool],
           },
         }),
       );
       expect(result.tools).toContainEqual(callerTool);
-      expect(result.resolved.enabledToolIds.includes('lobe-local-system')).toBe(allowed);
+      expect(result.resolved.enabledToolIds.includes('northcx-local-system')).toBe(allowed);
       if (!allowed) expect(result.tools).toEqual([callerTool]);
       else expect(result.tools!.length).toBeGreaterThan(1);
     },
@@ -107,16 +107,16 @@ describe('resolveServerCallLlmTooling', () => {
         binding: { device: { id: 'device-1' } },
         plan: { execution: { deviceId: 'device-1', kind: 'device', target: 'local' } },
         operationToolSet: {
-          enabledToolIds: ['lobe-activator'],
-          manifestMap: { 'lobe-local-system': LocalSystemManifest },
+          enabledToolIds: ['northcx-activator'],
+          manifestMap: { 'northcx-local-system': LocalSystemManifest },
           sourceMap: {},
           tools: [],
         },
       }),
     );
-    expect(result.resolved.enabledToolIds).not.toContain('lobe-local-system');
+    expect(result.resolved.enabledToolIds).not.toContain('northcx-local-system');
     expect(result.toolDiscoveryConfig?.availableTools?.map((t) => t.identifier)).toEqual([
-      'lobe-local-system',
+      'northcx-local-system',
     ]);
   });
 
@@ -154,17 +154,17 @@ describe('resolveServerCallLlmTooling', () => {
       { operationId: 'op-1', stepIndex: 0 },
       buildState({
         operationToolSet: {
-          enabledToolIds: ['lobe-web-browsing'],
+          enabledToolIds: ['northcx-web-browsing'],
           executorMap: {},
-          manifestMap: { 'lobe-web-browsing': webBrowsing },
-          sourceMap: { 'lobe-web-browsing': 'builtin' },
+          manifestMap: { 'northcx-web-browsing': webBrowsing },
+          sourceMap: { 'northcx-web-browsing': 'builtin' },
           tools: [searchTool],
         },
       }),
     );
 
     expect(result.tools).toEqual([searchTool]);
-    expect(result.resolved.enabledToolIds).toEqual(['lobe-web-browsing']);
+    expect(result.resolved.enabledToolIds).toEqual(['northcx-web-browsing']);
   });
 
   // An operation that started before the slot existed keeps its tool set in the
@@ -172,8 +172,8 @@ describe('resolveServerCallLlmTooling', () => {
   it('still resolves the tools of a pre-slot operation', () => {
     const legacy = buildState({
       toolExecutorMap: {},
-      toolManifestMap: { 'lobe-web-browsing': webBrowsing },
-      toolSourceMap: { 'lobe-web-browsing': 'builtin' },
+      toolManifestMap: { 'northcx-web-browsing': webBrowsing },
+      toolSourceMap: { 'northcx-web-browsing': 'builtin' },
       tools: [searchTool],
     });
 
@@ -192,11 +192,11 @@ describe('resolveServerCallLlmTooling', () => {
     const ctx = { operationId: 'op-1', stepIndex: 0 };
     const state = buildState({
       operationToolSet: {
-        enabledToolIds: [LobeActivatorManifest.identifier],
+        enabledToolIds: [NorthCXActivatorManifest.identifier],
         manifestMap: {
-          [LobeActivatorManifest.identifier]: LobeActivatorManifest,
+          [NorthCXActivatorManifest.identifier]: NorthCXActivatorManifest,
           [CredsIdentifier]: CredsManifest,
-          'lobe-web-browsing': webBrowsing,
+          'northcx-web-browsing': webBrowsing,
         },
         sourceMap: {},
         tools: [],
@@ -211,7 +211,7 @@ describe('resolveServerCallLlmTooling', () => {
         activatedStepTools: [
           {
             activatedAtStep: 0,
-            id: 'lobe-web-browsing',
+            id: 'northcx-web-browsing',
             manifest: webBrowsing,
             source: 'discovery',
           },
@@ -219,7 +219,7 @@ describe('resolveServerCallLlmTooling', () => {
       },
     );
 
-    expect(after.resolved.enabledToolIds).toContain('lobe-web-browsing');
+    expect(after.resolved.enabledToolIds).toContain('northcx-web-browsing');
     expect(after.toolDiscoveryConfig).toEqual(before.toolDiscoveryConfig);
 
     const forcedFinish = resolveServerCallLlmTooling(
@@ -229,7 +229,7 @@ describe('resolveServerCallLlmTooling', () => {
         activatedStepTools: [
           {
             activatedAtStep: 0,
-            id: 'lobe-web-browsing',
+            id: 'northcx-web-browsing',
             manifest: webBrowsing,
             source: 'discovery',
           },
@@ -265,9 +265,9 @@ describe('resolveServerCallLlmTooling', () => {
     const state = buildState({
       operationToolSet: {
         deferredManifestMap: { 'builtin-skills': fullManifest },
-        enabledToolIds: [LobeActivatorManifest.identifier, 'builtin-skills'],
+        enabledToolIds: [NorthCXActivatorManifest.identifier, 'builtin-skills'],
         manifestMap: {
-          [LobeActivatorManifest.identifier]: LobeActivatorManifest,
+          [NorthCXActivatorManifest.identifier]: NorthCXActivatorManifest,
           [CredsIdentifier]: CredsManifest,
           'builtin-skills': shellManifest,
         },
@@ -313,7 +313,7 @@ describe('resolveServerCallLlmTooling', () => {
         { description: 'Post a credential card', name: 'requestCredential', parameters: {} },
         { description: 'Read the conversation', name: 'readMessages', parameters: {} },
       ],
-      identifier: 'lobe-channel',
+      identifier: 'northcx-channel',
       meta: { title: 'Channel' },
       systemRole: 'Channel guide',
       type: 'builtin',
@@ -329,18 +329,18 @@ describe('resolveServerCallLlmTooling', () => {
         ],
         operationToolSet: {
           enabledToolIds: [
-            LobeActivatorManifest.identifier,
-            ...(inChannel ? ['lobe-channel'] : []),
+            NorthCXActivatorManifest.identifier,
+            ...(inChannel ? ['northcx-channel'] : []),
           ],
           manifestMap: {
-            [LobeActivatorManifest.identifier]: LobeActivatorManifest,
+            [NorthCXActivatorManifest.identifier]: NorthCXActivatorManifest,
             [CredsIdentifier]: CredsManifest,
-            ...(inChannel && { 'lobe-channel': channel }),
+            ...(inChannel && { 'northcx-channel': channel }),
           },
           sourceMap: {},
           tools: inChannel
             ? channel.api.map((api: { name: string }) => ({
-                function: { name: `lobe-channel____${api.name}` },
+                function: { name: `northcx-channel____${api.name}` },
                 type: 'function',
               }))
             : [],
@@ -374,7 +374,7 @@ describe('resolveServerCallLlmTooling', () => {
       expect(creds.api.map((api) => api.name)).not.toContain('requestCredsInput');
       // The instructions carry the saved credential list; without them the run guesses keys.
       expect(creds.systemRole).toContain('{{CREDS_LIST}}');
-      // lobe-creds rewrites its own instructions for the run, so nothing points at the form.
+      // northcx-creds rewrites its own instructions for the run, so nothing points at the form.
       expect(creds.systemRole).not.toContain('requestCredsInput');
       expect(creds.systemRole).not.toContain('<unavailable_apis>');
       expect(creds.systemRole).toContain("NorthCX's credential settings");
@@ -385,7 +385,7 @@ describe('resolveServerCallLlmTooling', () => {
         { operationId: 'op-1', stepIndex: 1 },
         credsActivated({ approvalMode: 'headless' }, { inChannel: true }),
       );
-      expect(toolNames(result)).toContain('lobe-channel____requestCredential');
+      expect(toolNames(result)).toContain('northcx-channel____requestCredential');
       expect(toolNames(result).some((name) => name.endsWith('____requestCredsInput'))).toBe(false);
 
       const creds = result.resolved.promptManifestMap[CredsIdentifier];

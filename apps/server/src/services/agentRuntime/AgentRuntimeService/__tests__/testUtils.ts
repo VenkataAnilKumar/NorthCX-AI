@@ -24,7 +24,7 @@ export const stubRunningDurableOperation = () =>
 /** The `importOriginal` a `vi.mock` factory receives. */
 type ImportOriginal = <T = unknown>() => Promise<T>;
 
-export const lobechatModelRuntimeModule = () => ({
+export const northcxModelRuntimeModule = () => ({
   // RuntimeExecutors (loaded transitively) resolves extend params via this
   // helper; an empty result keeps the runtime payload unchanged.
   applyModelExtendParams: vi.fn(function () {
@@ -136,7 +136,7 @@ export const serverModulesAgentRuntimeModule = async (importOriginal: ImportOrig
 // Spread the real module and override only `AgentRuntime` (to stub `.step()`).
 // Keeps the real status predicates + package-hosted executors (e.g. `finish`),
 // so this mock survives future executor migrations without edits.
-export const lobechatAgentRuntimeModule = async (importOriginal: ImportOriginal) => ({
+export const northcxAgentRuntimeModule = async (importOriginal: ImportOriginal) => ({
   ...((await importOriginal()) as Record<string, unknown>),
   AgentRuntime: vi.fn().mockImplementation(function (_agent, _options) {
     return {
@@ -172,7 +172,7 @@ export const modelBankModule = async (importOriginal: ImportOriginal) => {
   const actual = await importOriginal<typeof ModelBankModule>();
   return {
     ...actual,
-    LOBE_DEFAULT_MODEL_LIST: [
+    NORTHCX_DEFAULT_MODEL_LIST: [
       {
         id: 'gpt-4o-mini',
         providerId: 'openai',

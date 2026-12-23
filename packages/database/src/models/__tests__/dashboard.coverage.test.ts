@@ -4,12 +4,12 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { dashboardItems, dashboards, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { DashboardModel } from '../dashboard';
 import { WidgetModel } from '../widget';
 import { createProxyTestDB } from './_proxyTestDB';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'dashcov-user';
 const notUuid = 'not-a-uuid';

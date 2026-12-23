@@ -8,7 +8,7 @@ import {
   inlineFencesOf,
   parseInlineSurface,
   parseInlineSurfaceId,
-} from '@/features/Conversation/Markdown/plugins/LobeA2ui/inlineSurface';
+} from '@/features/Conversation/Markdown/plugins/NorthCXA2ui/inlineSurface';
 
 export interface CardAction {
   fields: ActionField[];

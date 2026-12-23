@@ -11,7 +11,7 @@ import { and, desc, eq, inArray, ne, sql } from 'drizzle-orm';
 
 import type { AgentAccountItem, NewAgentAccount } from '../schemas';
 import { agentAccounts } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { agentUsableBy } from '../utils/agent-access';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 
@@ -126,13 +126,13 @@ export const ROUTING_KEY_HELD_STATUSES: AgentAccountStatus[] = [
  * only `getCredential` ever decrypts it.
  */
 export class AgentAccountModel {
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private gateKeeper?: AgentAccountGateKeeper;
   private userId: string;
   private workspaceId?: string;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     gateKeeper?: AgentAccountGateKeeper,
     workspaceId?: string,
@@ -343,7 +343,7 @@ export class AgentAccountModel {
    * apply; inbound routing passes {@link INBOUND_ROUTABLE_STATUSES}.
    */
   static findByRoutingKey = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     provider: string,
     identifier: string,
     statuses?: AgentAccountStatus[],
@@ -370,7 +370,7 @@ export class AgentAccountModel {
    * audit trail but no longer holds the handle, so it can be bound again.
    */
   static isRoutingKeyHeld = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     provider: string,
     identifier: string,
   ): Promise<boolean> => {
@@ -398,7 +398,7 @@ export class AgentAccountModel {
    * {@link findByRoutingKey}.
    */
   static findByIdUnscoped = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
   ): Promise<AgentAccountView | undefined> => {
     const [row] = await db
@@ -422,7 +422,7 @@ export class AgentAccountModel {
    * catch it either. Suspended accounts are excluded for the same reason.
    */
   static findForInboundVerification = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     provider: string,
     identifier: string,
     gateKeeper?: AgentAccountGateKeeper,

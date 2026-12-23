@@ -4,13 +4,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getTestDB } from '@/database/core/getTestDB';
 import { UserSkillModel } from '@/database/models/userSkill';
 import { documents, files, globalFiles, users } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { UserSkillService } from './index';
 import { skillStorage } from './storage';
 import { mockSkillStorage } from './testUtils';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'user-skill-versions-test-user';
 
 let storage: Map<string, Uint8Array>;

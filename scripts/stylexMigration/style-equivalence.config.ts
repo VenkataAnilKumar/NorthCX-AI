@@ -10,8 +10,8 @@ import { cssModulesAdapter } from '../../packages/style-equivalence/src/extract/
 import { emotionStaticAdapter } from '../../packages/style-equivalence/src/extract/adapters/emotionStatic';
 import { globalCssAdapter } from '../../packages/style-equivalence/src/extract/adapters/globalCss';
 import { stylexAdapter } from '../../packages/style-equivalence/src/extract/adapters/stylex';
-import type * as LobeUiImportsModule from '../../plugins/vite/lobeUiImports';
 import type * as MarkdownImportModule from '../../plugins/vite/markdownImport';
+import type * as NorthCXUiImportsModule from '../../plugins/vite/northcxUiImports';
 import type * as StylexModule from '../../plugins/vite/stylex';
 import { fixtureCalibration } from './styleEquivalenceCalibration';
 import { workspaceExports } from './verification/build/fixtureResolvers';
@@ -58,9 +58,9 @@ const config: ProjectConfig = {
       root,
       'plugins/vite/stylex.ts',
     );
-    const { lobeUiImports } = await fromRevision<typeof LobeUiImportsModule>(
+    const { northcxUiImports } = await fromRevision<typeof NorthCXUiImportsModule>(
       root,
-      'plugins/vite/lobeUiImports.ts',
+      'plugins/vite/northcxUiImports.ts',
     );
     const { viteMarkdownImport } = await fromRevision<typeof MarkdownImportModule>(
       root,
@@ -82,7 +82,7 @@ const config: ProjectConfig = {
         lenient(await workspaceExports(root)),
         stylexPlugin({ overlaySrcDirs: [path.join(root, 'src')] }),
         react(),
-        ...lobeUiImports(),
+        ...northcxUiImports(),
         viteMarkdownImport(),
       ],
       tsconfigPaths: true,

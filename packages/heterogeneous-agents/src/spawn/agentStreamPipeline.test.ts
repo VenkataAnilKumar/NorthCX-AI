@@ -339,7 +339,7 @@ describe('AgentStreamPipeline', () => {
     });
 
     it('no-ops for Kimi Code when the run has no session id or no wire log', async () => {
-      const kimiHome = await mkdtemp(path.join(os.tmpdir(), 'lobe-kimi-pipeline-'));
+      const kimiHome = await mkdtemp(path.join(os.tmpdir(), 'northcx-kimi-pipeline-'));
       tempDirs.push(kimiHome);
 
       const noSession = new AgentStreamPipeline({ agentType: 'kimi-code', operationId: 'op-1' });
@@ -357,7 +357,7 @@ describe('AgentStreamPipeline', () => {
     });
 
     it('emits Kimi Code wire-log usage as an operationId-stamped turn_metadata event', async () => {
-      const kimiHome = await mkdtemp(path.join(os.tmpdir(), 'lobe-kimi-pipeline-'));
+      const kimiHome = await mkdtemp(path.join(os.tmpdir(), 'northcx-kimi-pipeline-'));
       tempDirs.push(kimiHome);
       const wireDir = path.join(kimiHome, 'sessions', 'wd_test', 'session-9', 'agents', 'main');
       await mkdir(wireDir, { recursive: true });

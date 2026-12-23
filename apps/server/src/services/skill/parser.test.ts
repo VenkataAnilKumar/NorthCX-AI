@@ -450,12 +450,12 @@ tags: [nanogpt, model-architecture, training]
       const data = {
         description: 'A test skill',
         name: 'test-skill',
-        repository: 'https://github.com/lobehub/skills',
+        repository: 'https://github.com/northcx/skills',
       };
 
       const result = parser.validateManifest(data);
 
-      expect(result.repository).toBe('https://github.com/lobehub/skills');
+      expect(result.repository).toBe('https://github.com/northcx/skills');
     });
 
     it('should throw for invalid author URL', () => {
@@ -764,7 +764,7 @@ Root content`;
     });
   });
 
-  // Regression tests for the ReDoS vulnerability reported in lobehub/lobehub#16494.
+  // Regression tests for the ReDoS vulnerability reported in northcx/northcx#16494.
   // `basePath` is derived from the fully user-controlled GitHub URL path segment
   // (https://github.com/owner/repo/tree/branch/<path>) and used to be interpolated
   // directly into `new RegExp('^[^/]+/<basePath>/SKILL\\.md$')` inside findSkillMd.

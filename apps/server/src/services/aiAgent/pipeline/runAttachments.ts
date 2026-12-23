@@ -9,7 +9,7 @@ import { ingestAttachment } from '../ingestAttachment';
 import type { InternalExecAgentParams } from '../types';
 import type { TurnSetupDeps } from './turnSetup';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 export interface RunAttachments {
   audioList?: ChatAudioItem[];

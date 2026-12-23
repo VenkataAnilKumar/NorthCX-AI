@@ -64,8 +64,8 @@ describe('aiProvider action helpers', () => {
 
   describe('filterHiddenBuiltinModels', () => {
     const models = [
-      createChatModel({ id: 'public-model', providerId: 'lobehub' }),
-      createChatModel({ id: 'hidden-model', providerId: 'lobehub' }),
+      createChatModel({ id: 'public-model', providerId: 'northcx' }),
+      createChatModel({ id: 'hidden-model', providerId: 'northcx' }),
       createChatModel({ id: 'hidden-model', providerId: 'openai' }),
     ];
 
@@ -79,7 +79,7 @@ describe('aiProvider action helpers', () => {
 
     it('filters a matching provider and model id without mutating the cached array', () => {
       const result = filterHiddenBuiltinModels(models, [
-        { id: 'hidden-model', providerId: 'lobehub' },
+        { id: 'hidden-model', providerId: 'northcx' },
       ]);
 
       expect(result).toEqual([models[0], models[2]]);
@@ -90,7 +90,7 @@ describe('aiProvider action helpers', () => {
   describe('resolveUserScopedBuiltinModelState', () => {
     it('does not rebuild complete client caches when the server policy is unresolved', () => {
       const allBuiltinAiModels = [
-        createChatModel({ enabled: false, id: 'disabled-model', providerId: 'lobehub' }),
+        createChatModel({ enabled: false, id: 'disabled-model', providerId: 'northcx' }),
       ];
       const runtimeState = {
         enabledAiModels: [],
@@ -112,13 +112,13 @@ describe('aiProvider action helpers', () => {
 
   describe('filterEnabledProvidersByModelType', () => {
     const providers = [
-      { id: 'lobehub', source: 'builtin' as const },
+      { id: 'northcx', source: 'builtin' as const },
       { id: 'openai', source: 'builtin' as const },
     ];
 
     it('removes providers without a visible model of the requested type', () => {
       const models = [
-        createChatModel({ providerId: 'lobehub' }),
+        createChatModel({ providerId: 'northcx' }),
         createImageModel({ providerId: 'openai' }),
       ];
 
@@ -150,7 +150,7 @@ describe('aiProvider action helpers', () => {
         units: [{ name: 'textInput', rate: 1.25, strategy: 'fixed', unit: 'millionTokens' }],
       };
       const model = {
-        ...createChatModel({ id: 'online-chat-model', providerId: 'lobehub' }),
+        ...createChatModel({ id: 'online-chat-model', providerId: 'northcx' }),
         description: 'Inline description',
         knowledgeCutoff: '2024-06',
         pricing,
@@ -172,7 +172,7 @@ describe('aiProvider action helpers', () => {
       });
 
       const result = await normalizeChatModel(
-        createChatModel({ id: 'online-chat-model', providerId: 'lobehub' }),
+        createChatModel({ id: 'online-chat-model', providerId: 'northcx' }),
       );
 
       expect(result.description).toBe('English description');
@@ -357,16 +357,16 @@ describe('aiProvider action helpers', () => {
           createChatModel({
             displayName: 'Visible Model',
             id: 'visible-model',
-            providerId: 'lobehub',
+            providerId: 'northcx',
           }),
           createChatModel({
             displayName: 'Onboarding Alias',
             id: 'hidden-chat-model',
-            providerId: 'lobehub',
+            providerId: 'northcx',
             visible: false,
           }),
         ],
-        'lobehub',
+        'northcx',
       );
 
       expect(result.map((model) => model.id)).toEqual(['visible-model']);

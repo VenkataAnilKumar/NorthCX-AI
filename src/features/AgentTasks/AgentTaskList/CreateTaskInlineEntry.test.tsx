@@ -316,7 +316,7 @@ describe('CreateTaskInlineEntry', () => {
     // The second reading is the normal path: it rewrites the brief with the
     // answers folded in, so the confirmed task carries no Q&A appendix.
     synthesizeInstructionMock.mockResolvedValue({
-      instruction: 'Write the Q3 plan for lobe-chat.',
+      instruction: 'Write the Q3 plan for northcx.',
       title: 'Write the Q3 project plan',
     });
     navigateMock.mockReset();
@@ -495,7 +495,7 @@ describe('CreateTaskInlineEntry', () => {
     fireEvent.click(screen.getByTestId('clear-member'));
     await waitFor(() => {
       const draft = JSON.parse(
-        localStorage.getItem('lobehub:task-create-draft:workspace-1:all') || '{}',
+        localStorage.getItem('northcx:task-create-draft:workspace-1:all') || '{}',
       );
       expect(draft.assigneeUserId).toBeNull();
     });
@@ -516,7 +516,7 @@ describe('CreateTaskInlineEntry', () => {
 
     await waitFor(() => {
       const draft = JSON.parse(
-        localStorage.getItem('lobehub:task-create-draft:workspace-1:agent-locked') || '{}',
+        localStorage.getItem('northcx:task-create-draft:workspace-1:agent-locked') || '{}',
       );
       expect(draft).toMatchObject({ assigneeUserId: 'user-1' });
     });
@@ -565,7 +565,7 @@ describe('CreateTaskInlineEntry', () => {
 
     await waitFor(() => {
       const draft = JSON.parse(
-        localStorage.getItem('lobehub:task-create-draft:workspace-1:all') || '{}',
+        localStorage.getItem('northcx:task-create-draft:workspace-1:all') || '{}',
       );
       expect(draft.execution).toEqual({ boundDeviceId: 'device-a' });
     });
@@ -578,7 +578,7 @@ describe('CreateTaskInlineEntry', () => {
     );
     await waitFor(() => {
       const draft = JSON.parse(
-        localStorage.getItem('lobehub:task-create-draft:workspace-1:all') || '{}',
+        localStorage.getItem('northcx:task-create-draft:workspace-1:all') || '{}',
       );
       expect(draft.execution).toBeUndefined();
     });
@@ -591,7 +591,7 @@ describe('CreateTaskInlineEntry', () => {
     fireEvent.click(screen.getByTestId('select-member'));
     await waitFor(() => {
       const draft = JSON.parse(
-        localStorage.getItem('lobehub:task-create-draft:workspace-1:all') || '{}',
+        localStorage.getItem('northcx:task-create-draft:workspace-1:all') || '{}',
       );
       expect(draft).toMatchObject({ assigneeUserId: 'user-1' });
     });
@@ -606,7 +606,7 @@ describe('CreateTaskInlineEntry', () => {
     );
     await waitFor(() => {
       const draft = JSON.parse(
-        localStorage.getItem('lobehub:task-create-draft:workspace-2:all') || '{}',
+        localStorage.getItem('northcx:task-create-draft:workspace-2:all') || '{}',
       );
       expect(draft.assigneeUserId).toBeUndefined();
     });
@@ -636,7 +636,7 @@ describe('CreateTaskInlineEntry', () => {
     );
     await waitFor(() => {
       const draft = JSON.parse(
-        localStorage.getItem('lobehub:task-create-draft:workspace-3:all') || '{}',
+        localStorage.getItem('northcx:task-create-draft:workspace-3:all') || '{}',
       );
       expect(draft.execution).toBeUndefined();
     });
@@ -644,7 +644,7 @@ describe('CreateTaskInlineEntry', () => {
 
   it('drops an incompatible restored member when the assigned agent is private', async () => {
     localStorage.setItem(
-      'lobehub:task-create-draft:workspace-1:all',
+      'northcx:task-create-draft:workspace-1:all',
       JSON.stringify({
         assigneeAgentId: 'agent-private',
         assigneeUserId: 'user-1',
@@ -671,7 +671,7 @@ describe('CreateTaskInlineEntry', () => {
   it('drops a restored member who is no longer assignable in the workspace', async () => {
     workspaceMembersMock.members = [{ role: 'viewer', userId: 'user-1' }];
     localStorage.setItem(
-      'lobehub:task-create-draft:workspace-1:all',
+      'northcx:task-create-draft:workspace-1:all',
       JSON.stringify({
         assigneeUserId: 'user-1',
         markdown: 'Coordinate a workspace task',
@@ -751,7 +751,7 @@ describe('CreateTaskInlineEntry', () => {
     });
     analyzeIntentMock.mockResolvedValue({
       ...clearReading,
-      clarifications: [{ options: ['lobe-chat'], question: 'Which repo?' }],
+      clarifications: [{ options: ['northcx'], question: 'Which repo?' }],
       confidence: 'medium',
     });
 
@@ -759,7 +759,7 @@ describe('CreateTaskInlineEntry', () => {
     fireEvent.keyDown(screen.getByTestId('task-editor'), { key: 'Enter', metaKey: true });
 
     await screen.findByText('taskIntent.reviewStep');
-    fireEvent.click(screen.getByText('lobe-chat'));
+    fireEvent.click(screen.getByText('northcx'));
     fireEvent.click(await screen.findByText('taskIntent.create'));
 
     // The toast lives in the one place every path funnels through, so the
@@ -800,7 +800,7 @@ describe('CreateTaskInlineEntry', () => {
     it('holds a draft with an open question and folds the answer into the brief', async () => {
       analyzeIntentMock.mockResolvedValue({
         ...clearReading,
-        clarifications: [{ options: ['lobe-chat'], question: 'Which repo?' }],
+        clarifications: [{ options: ['northcx'], question: 'Which repo?' }],
         confidence: 'medium',
       });
 
@@ -813,13 +813,13 @@ describe('CreateTaskInlineEntry', () => {
       // Answering the last question lands on the confirm step, and the primary
       // button says so — it reads "create task" on no step any more, which is
       // what left users unsure whether pressing it was the end of the flow.
-      fireEvent.click(screen.getByText('lobe-chat'));
+      fireEvent.click(screen.getByText('northcx'));
       fireEvent.click(await screen.findByText('taskIntent.create'));
 
       await waitFor(() => expect(createTaskMock).toHaveBeenCalledTimes(1));
       // The answer reaches the task through the rewritten brief, not as a list
       // bolted underneath one written before the answer existed.
-      expect(createTaskMock.mock.calls[0][0].instruction).toBe('Write the Q3 plan for lobe-chat.');
+      expect(createTaskMock.mock.calls[0][0].instruction).toBe('Write the Q3 plan for northcx.');
       expect(createTaskMock.mock.calls[0][0].name).toBe('Write the Q3 project plan');
     });
 
@@ -827,7 +827,7 @@ describe('CreateTaskInlineEntry', () => {
       analyzeIntentMock.mockResolvedValue({
         ...clearReading,
         clarifications: [
-          { options: ['lobe-chat'], question: 'Which repo?' },
+          { options: ['northcx'], question: 'Which repo?' },
           { options: ['PDF'], question: 'Which format?' },
         ],
         confidence: 'medium',
@@ -839,7 +839,7 @@ describe('CreateTaskInlineEntry', () => {
       await screen.findByText('taskIntent.reviewStep');
       // Answering is not what triggers the rewrite — there is no step between
       // the last answer and the task, so pressing generate is.
-      fireEvent.click(screen.getByText('lobe-chat'));
+      fireEvent.click(screen.getByText('northcx'));
       fireEvent.click(await screen.findByText('PDF'));
       expect(synthesizeInstructionMock).not.toHaveBeenCalled();
 
@@ -847,7 +847,7 @@ describe('CreateTaskInlineEntry', () => {
 
       await waitFor(() => expect(synthesizeInstructionMock).toHaveBeenCalledTimes(1));
       expect(synthesizeInstructionMock.mock.calls[0][0].answers).toEqual([
-        { answer: 'lobe-chat', question: 'Which repo?' },
+        { answer: 'northcx', question: 'Which repo?' },
         { answer: 'PDF', question: 'Which format?' },
       ]);
       // One press: the rewrite and the create, with no page in between.
@@ -857,7 +857,7 @@ describe('CreateTaskInlineEntry', () => {
     it('creates with the answer a keyboard pick submits in the same keystroke', async () => {
       analyzeIntentMock.mockResolvedValue({
         ...clearReading,
-        clarifications: [{ options: ['lobe-chat'], question: 'Which repo?' }],
+        clarifications: [{ options: ['northcx'], question: 'Which repo?' }],
         confidence: 'medium',
       });
 
@@ -870,14 +870,14 @@ describe('CreateTaskInlineEntry', () => {
 
       await waitFor(() => expect(synthesizeInstructionMock).toHaveBeenCalledTimes(1));
       expect(synthesizeInstructionMock.mock.calls[0][0].answers).toEqual([
-        { answer: 'lobe-chat', question: 'Which repo?' },
+        { answer: 'northcx', question: 'Which repo?' },
       ]);
     });
 
     it('creates the draft as typed when the questions are skipped, even after a pick', async () => {
       analyzeIntentMock.mockResolvedValue({
         ...clearReading,
-        clarifications: [{ options: ['lobe-chat'], question: 'Which repo?' }],
+        clarifications: [{ options: ['northcx'], question: 'Which repo?' }],
         confidence: 'medium',
       });
 
@@ -885,19 +885,19 @@ describe('CreateTaskInlineEntry', () => {
       fireEvent.keyDown(screen.getByTestId('task-editor'), { key: 'Enter', metaKey: true });
 
       await screen.findByText('taskIntent.reviewStep');
-      fireEvent.click(screen.getByText('lobe-chat'));
+      fireEvent.click(screen.getByText('northcx'));
       fireEvent.click(screen.getByText('taskIntent.skipQuestions'));
 
       await waitFor(() => expect(createTaskMock).toHaveBeenCalledTimes(1));
       // Skipping is declining to narrow the scope: no rewrite, no answers.
       expect(synthesizeInstructionMock).not.toHaveBeenCalled();
-      expect(createTaskMock.mock.calls[0][0].instruction).not.toContain('lobe-chat');
+      expect(createTaskMock.mock.calls[0][0].instruction).not.toContain('northcx');
     });
 
     it('names the last step "create", answered or not', async () => {
       analyzeIntentMock.mockResolvedValue({
         ...clearReading,
-        clarifications: [{ options: ['lobe-chat'], question: 'Which repo?' }],
+        clarifications: [{ options: ['northcx'], question: 'Which repo?' }],
         confidence: 'medium',
       });
 
@@ -910,7 +910,7 @@ describe('CreateTaskInlineEntry', () => {
       await screen.findByText('taskIntent.reviewStep');
       expect(screen.getByText('taskIntent.create')).toBeDefined();
 
-      fireEvent.click(screen.getByText('lobe-chat'));
+      fireEvent.click(screen.getByText('northcx'));
 
       expect(screen.getByText('taskIntent.create')).toBeDefined();
     });
@@ -918,7 +918,7 @@ describe('CreateTaskInlineEntry', () => {
     it('has no confirmation step between the last answer and the task', async () => {
       analyzeIntentMock.mockResolvedValue({
         ...clearReading,
-        clarifications: [{ options: ['lobe-chat'], question: 'Which repo?' }],
+        clarifications: [{ options: ['northcx'], question: 'Which repo?' }],
         confidence: 'medium',
       });
 
@@ -926,7 +926,7 @@ describe('CreateTaskInlineEntry', () => {
       fireEvent.keyDown(screen.getByTestId('task-editor'), { key: 'Enter', metaKey: true });
 
       await screen.findByText('taskIntent.reviewStep');
-      fireEvent.click(screen.getByText('lobe-chat'));
+      fireEvent.click(screen.getByText('northcx'));
 
       // No confirm tab, no answers recap, no second instruction editor: the
       // question the user is on is the last thing standing between them and
@@ -942,7 +942,7 @@ describe('CreateTaskInlineEntry', () => {
       synthesizeInstructionMock.mockRejectedValue(new Error('offline'));
       analyzeIntentMock.mockResolvedValue({
         ...clearReading,
-        clarifications: [{ options: ['lobe-chat'], question: 'Which repo?' }],
+        clarifications: [{ options: ['northcx'], question: 'Which repo?' }],
         confidence: 'medium',
       });
 
@@ -950,12 +950,12 @@ describe('CreateTaskInlineEntry', () => {
       fireEvent.keyDown(screen.getByTestId('task-editor'), { key: 'Enter', metaKey: true });
 
       await screen.findByText('taskIntent.reviewStep');
-      fireEvent.click(screen.getByText('lobe-chat'));
+      fireEvent.click(screen.getByText('northcx'));
       fireEvent.click(await screen.findByText('taskIntent.create'));
 
       await waitFor(() => expect(createTaskMock).toHaveBeenCalledTimes(1));
       expect(createTaskMock.mock.calls[0][0].instruction).toContain(
-        '## taskIntent.answersHeading\n- Which repo? lobe-chat',
+        '## taskIntent.answersHeading\n- Which repo? northcx',
       );
     });
 
@@ -975,7 +975,7 @@ describe('CreateTaskInlineEntry', () => {
       };
       analyzeIntentMock.mockResolvedValue({
         ...clearReading,
-        clarifications: [{ options: ['lobe-chat'], question: 'Which repo?' }],
+        clarifications: [{ options: ['northcx'], question: 'Which repo?' }],
         confidence: 'medium',
       });
 
@@ -983,13 +983,13 @@ describe('CreateTaskInlineEntry', () => {
       fireEvent.keyDown(screen.getByTestId('task-editor'), { key: 'Enter', metaKey: true });
 
       await screen.findByText('taskIntent.reviewStep');
-      fireEvent.click(screen.getByText('lobe-chat'));
+      fireEvent.click(screen.getByText('northcx'));
       fireEvent.click(await screen.findByText('taskIntent.create'));
 
       await waitFor(() => expect(createTaskMock).toHaveBeenCalledTimes(1));
       const { editorData, instruction } = createTaskMock.mock.calls[0][0];
 
-      expect(instruction).toBe('Write the Q3 plan for lobe-chat.');
+      expect(instruction).toBe('Write the Q3 plan for northcx.');
       expect(editorData).toBeUndefined();
     });
 
@@ -1019,7 +1019,7 @@ describe('CreateTaskInlineEntry', () => {
   });
 
   describe('persisted draft across a create', () => {
-    const DRAFT_KEY = 'lobehub:task-create-draft:workspace-1:all';
+    const DRAFT_KEY = 'northcx:task-create-draft:workspace-1:all';
 
     beforeEach(() => {
       localStorage.clear();

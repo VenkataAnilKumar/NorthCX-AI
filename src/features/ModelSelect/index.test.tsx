@@ -15,8 +15,8 @@ const { guardState, selectState, storeState } = vi.hoisted(() => ({
           { abilities: {}, displayName: 'Mini', id: 'mini' },
           { abilities: {}, displayName: 'Opus', id: 'opus' },
         ],
-        id: 'lobehub',
-        name: 'LobeHub',
+        id: 'northcx',
+        name: 'NorthCX',
       },
       {
         children: [{ abilities: {}, displayName: 'Opus', id: 'opus' }],
@@ -68,15 +68,15 @@ describe('ModelSelect business-hidden models', () => {
   it('offers every enabled chat model without a hidden predicate', () => {
     renderToStaticMarkup(<ModelSelect />);
 
-    expect(optionValues()).toEqual(['lobehub/mini', 'lobehub/opus', 'openai/opus']);
+    expect(optionValues()).toEqual(['northcx/mini', 'northcx/opus', 'openai/opus']);
   });
 
   it('leaves out the models the business guard hides', () => {
     guardState.isModelHidden = (modelId, providerId) =>
-      providerId === 'lobehub' && modelId === 'opus';
+      providerId === 'northcx' && modelId === 'opus';
 
     renderToStaticMarkup(<ModelSelect />);
 
-    expect(optionValues()).toEqual(['lobehub/mini', 'openai/opus']);
+    expect(optionValues()).toEqual(['northcx/mini', 'openai/opus']);
   });
 });

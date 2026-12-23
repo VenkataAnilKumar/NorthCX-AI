@@ -21,7 +21,7 @@ export const MSG_CONTENT_CLASSNAME = 'msg_content_flag';
 const styles = stylex.create({
   bubble: {
     paddingBlock: '8px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderRadius: cssVar.borderRadiusLG,
     backgroundColor: cssVar.colorFillTertiary,
   },

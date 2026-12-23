@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { connectorMcpEndpoint, shouldConnectViaDevice } from '@northcx/utils/mcpEndpoint';
 import debug from 'debug';
 
@@ -9,7 +9,7 @@ import { after } from '@/server/utils/scheduleAfterResponse';
 
 import { type ConnectorToolSyncContext, syncConnectorToolsById } from './sync';
 
-const log = debug('lobe-server:connector-refresh');
+const log = debug('northcx-server:connector-refresh');
 
 /**
  * Refresh a connector's synced tool list at most once per this window. Picked to
@@ -55,7 +55,7 @@ const pruneAttempts = (now: number): void => {
 export const connectorSyncContextForRow = (
   ctx: ConnectorToolSyncContext,
   row: { userId: string; workspaceId: string | null },
-  db: LobeChatDatabase | undefined,
+  db: NorthCXDatabase | undefined,
 ): ConnectorToolSyncContext | undefined => {
   const connectorModel = ctx.connectorModel.forRow(row);
   if (connectorModel === ctx.connectorModel) return ctx;

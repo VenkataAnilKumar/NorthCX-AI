@@ -1,7 +1,7 @@
 name = "agent-layering"
 builtInAgent = "basic-structured"
 instruction = """
-You are reviewing one TypeScript file from `packages/heterogeneous-agents/src`, the package that drives external coding-agent CLIs (Claude Code, Codex, Kimi Code, …) for LobeHub.
+You are reviewing one TypeScript file from `packages/heterogeneous-agents/src`, the package that drives external coding-agent CLIs (Claude Code, Codex, Kimi Code, …) for NorthCX.
 
 The package has two layers. The boundary is what keeps the web app loading: the web app imports this package, and a Node-only module it reaches blanks the page.
 

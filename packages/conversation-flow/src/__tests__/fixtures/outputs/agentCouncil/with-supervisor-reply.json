@@ -76,7 +76,7 @@
                 "name": "broadcast",
                 "arguments": "{\"agentIds\": [\"agent-backend\", \"agent-devops\", \"agent-architect\"], \"instruction\": \"Discuss the pros and cons of microservices architecture from your perspective.\"}"
               },
-              "identifier": "lobe-group-management",
+              "identifier": "northcx-group-management",
               "apiName": "broadcast",
               "result": {
                 "createdAt": 1704067202000,
@@ -187,7 +187,7 @@
             "name": "broadcast",
             "arguments": "{\"agentIds\": [\"agent-backend\", \"agent-devops\", \"agent-architect\"], \"instruction\": \"Discuss the pros and cons of microservices architecture from your perspective.\"}"
           },
-          "identifier": "lobe-group-management",
+          "identifier": "northcx-group-management",
           "apiName": "broadcast"
         }
       ]

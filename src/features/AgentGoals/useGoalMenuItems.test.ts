@@ -47,7 +47,7 @@ vi.mock('./useGoalActions', () => ({
     mocks.renameGoalId = goalId;
     return { autoRename: mocks.autoRename, openRename: mocks.openRename, rename: vi.fn() };
   },
-  useGoalShareUrl: () => 'https://app.lobehub.com/goal/goal_1',
+  useGoalShareUrl: () => 'https://app.example.com/goal/goal_1',
 }));
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 

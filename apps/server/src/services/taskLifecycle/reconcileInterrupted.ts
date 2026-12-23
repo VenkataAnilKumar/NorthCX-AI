@@ -3,7 +3,7 @@ import debug from 'debug';
 import type { InterruptedRunningTopic } from '@/database/models/task';
 import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { ORPHANED_RUN_GRACE_MS } from './reconcile';
 
@@ -47,7 +47,7 @@ export interface ReconcileInterruptedRunsResult {
  * continuing is never parked under it.
  */
 export const reconcileInterruptedTaskRuns = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   options: ReconcileInterruptedRunsOptions = {},
 ): Promise<ReconcileInterruptedRunsResult> => {
   const staleBefore = options.staleBefore ?? new Date(Date.now() - ORPHANED_RUN_GRACE_MS);
@@ -96,7 +96,7 @@ export const reconcileInterruptedTaskRuns = async (
  * Stop that settled it — wins, and the sweep reports a skip.
  */
 const parkInterruptedRun = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   row: Pick<
     InterruptedRunningTopic,
     'operationId' | 'taskId' | 'topicId' | 'userId' | 'workspaceId'
@@ -144,7 +144,7 @@ const parkInterruptedRun = async (
  *   a newer operation owns, or one something else settled first.
  */
 export const parkStoppedTaskRun = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   owner: { userId: string; workspaceId?: string | null },
   run: { operationId: string; topicId: string },
 ): Promise<boolean> => {

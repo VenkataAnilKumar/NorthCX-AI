@@ -43,7 +43,7 @@ describe('overlaySnapshot', () => {
     const agentOptions = resolveOverlayAgentOptions({
       agents: [{ avatar: 'A', id: 'agent-1', title: 'Agent 1' }],
       inboxAgentId: 'inbox-agent',
-      inboxMeta: { avatar: '🤖', title: 'Lobe AI' },
+      inboxMeta: { avatar: '🤖', title: 'NorthCX AI' },
     });
 
     const defaultAgentId = resolveOverlayDefaultAgentId({

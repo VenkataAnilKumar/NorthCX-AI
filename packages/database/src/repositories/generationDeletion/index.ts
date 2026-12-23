@@ -4,7 +4,7 @@ import { FileModel } from '../../models/file';
 import { GenerationBatchModel } from '../../models/generationBatch';
 import { GenerationTopicModel } from '../../models/generationTopic';
 import { files, globalFiles } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import type { DeletedGeneration } from '../../types/generation';
 
 interface StoredGenerationAsset {
@@ -29,14 +29,14 @@ interface StoredGenerationAsset {
  */
 export class GenerationDeletionRepo {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}
 
   deleteBatch = async (id: string, removeGlobalFile: boolean = true) =>
     this.db.transaction(async (trx) => {
-      const db = trx as unknown as LobeChatDatabase;
+      const db = trx as unknown as NorthCXDatabase;
       const deleted = await new GenerationBatchModel(db, this.userId, this.workspaceId).delete(id);
       if (!deleted) return;
 
@@ -47,7 +47,7 @@ export class GenerationDeletionRepo {
 
   deleteTopic = async (id: string, removeGlobalFile: boolean = true) =>
     this.db.transaction(async (trx) => {
-      const db = trx as unknown as LobeChatDatabase;
+      const db = trx as unknown as NorthCXDatabase;
       const deleted = await new GenerationTopicModel(db, this.userId, this.workspaceId).delete(id);
       if (!deleted) return;
 
@@ -67,7 +67,7 @@ export class GenerationDeletionRepo {
    * the same object as the main image.
    */
   private releaseStorage = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     generations: DeletedGeneration[],
     removeGlobalFile: boolean,
   ): Promise<string[]> => {

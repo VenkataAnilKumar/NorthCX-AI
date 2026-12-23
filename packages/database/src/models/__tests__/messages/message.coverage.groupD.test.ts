@@ -5,11 +5,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { messagePlugins, messages, topics, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { MessageModel } from '../../message';
 import { toVisitorMessage } from '../../message/visitor';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'msg-cov-group-d-user';
 const messageModel = new MessageModel(serverDB, userId);
@@ -33,7 +33,7 @@ const modelWithTx = (wrapTx: (tx: any) => any) => {
       return Reflect.get(target, prop, receiver);
     },
   });
-  return new MessageModel(db as LobeChatDatabase, userId);
+  return new MessageModel(db as NorthCXDatabase, userId);
 };
 
 const overrideTx = (tx: any, overrides: Record<string, unknown>) =>

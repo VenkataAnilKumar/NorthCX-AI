@@ -6,7 +6,7 @@ import { buildDefaultAnthropicPayload } from '../../core/anthropicCompatible';
 import * as anthropicHelpers from '../../core/protocols/anthropicMessages/messages';
 import type { ChatCompletionTool, ChatStreamPayload } from '../../types/chat';
 import * as debugStreamModule from '../../utils/debugStream';
-import { LobeAnthropicAI } from './index';
+import { NorthCXAnthropicAI } from './index';
 
 const createHelloStream = () =>
   new ReadableStream({
@@ -24,10 +24,10 @@ const invalidErrorType = 'InvalidProviderAPIKey';
 // Mock the console.error to avoid polluting test output
 vi.spyOn(console, 'error').mockImplementation(() => {});
 
-let instance: InstanceType<typeof LobeAnthropicAI>;
+let instance: InstanceType<typeof NorthCXAnthropicAI>;
 
 beforeEach(() => {
-  instance = new LobeAnthropicAI({ apiKey: 'test' });
+  instance = new NorthCXAnthropicAI({ apiKey: 'test' });
 
   // Use vi.spyOn to mock the Anthropic messages.create call.
   vi.spyOn(instance['client'].messages, 'create').mockResolvedValue(new ReadableStream() as any);
@@ -37,29 +37,29 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-describe('LobeAnthropicAI', () => {
+describe('NorthCXAnthropicAI', () => {
   describe('init', () => {
     it('should correctly initialize with an API key', async () => {
-      const instance = new LobeAnthropicAI({ apiKey: 'test_api_key' });
-      expect(instance).toBeInstanceOf(LobeAnthropicAI);
+      const instance = new NorthCXAnthropicAI({ apiKey: 'test_api_key' });
+      expect(instance).toBeInstanceOf(NorthCXAnthropicAI);
       expect(instance.baseURL).toBe('https://api.anthropic.com');
     });
 
     it('should correctly initialize with a baseURL', async () => {
-      const instance = new LobeAnthropicAI({
+      const instance = new NorthCXAnthropicAI({
         apiKey: 'test_api_key',
         baseURL: 'https://api.anthropic.proxy',
       });
-      expect(instance).toBeInstanceOf(LobeAnthropicAI);
+      expect(instance).toBeInstanceOf(NorthCXAnthropicAI);
       expect(instance.baseURL).toBe('https://api.anthropic.proxy');
     });
 
     it('should correctly initialize with different id', async () => {
-      const instance = new LobeAnthropicAI({
+      const instance = new NorthCXAnthropicAI({
         apiKey: 'test_api_key',
         id: 'abc',
       });
-      expect(instance).toBeInstanceOf(LobeAnthropicAI);
+      expect(instance).toBeInstanceOf(NorthCXAnthropicAI);
       expect(instance['id']).toBe('abc');
     });
   });
@@ -325,7 +325,7 @@ describe('LobeAnthropicAI', () => {
           {
             content: 'Here is my response.',
             model: 'deepseek-v4-pro',
-            provider: 'lobehub',
+            provider: 'northcx',
             reasoning: {
               content: 'DeepSeek reasoning',
               signature: '340acffe-0000-4000-8000-000000000000',
@@ -496,7 +496,7 @@ describe('LobeAnthropicAI', () => {
 
       it('should throw InvalidAnthropicAPIKey if no apiKey is provided', async () => {
         try {
-          new LobeAnthropicAI({});
+          new NorthCXAnthropicAI({});
         } catch (e) {
           expect(e).toEqual({ errorType: invalidErrorType });
         }
@@ -547,7 +547,7 @@ describe('LobeAnthropicAI', () => {
       it('should desensitize custom baseURL in error message', async () => {
         // Arrange
         const apiError = { status: 401 };
-        const customInstance = new LobeAnthropicAI({
+        const customInstance = new NorthCXAnthropicAI({
           apiKey: 'test',
           baseURL: 'https://api.custom.com/v1',
         });

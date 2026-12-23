@@ -1,4 +1,4 @@
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DocumentModel } from '@/database/models/document';
@@ -32,7 +32,7 @@ describe('DocumentService.createDocument — workspace visibility default', () =
   it('leaves a standalone workspace page to the public schema default', async () => {
     // An agent writing through `lh doc create` passes no visibility; the page
     // must land in the workspace, not in the caller's private space.
-    const service = new DocumentService({} as LobeChatDatabase, 'user-1', 'ws-1');
+    const service = new DocumentService({} as NorthCXDatabase, 'user-1', 'ws-1');
     await service.createDocument({ editorData: {}, title: 'Agent Report' });
 
     expect(documentModel.create).toHaveBeenCalledWith(
@@ -41,7 +41,7 @@ describe('DocumentService.createDocument — workspace visibility default', () =
   });
 
   it('keeps an explicit private visibility', async () => {
-    const service = new DocumentService({} as LobeChatDatabase, 'user-1', 'ws-1');
+    const service = new DocumentService({} as NorthCXDatabase, 'user-1', 'ws-1');
     await service.createDocument({ editorData: {}, title: 'Draft', visibility: 'private' });
 
     expect(documentModel.create).toHaveBeenCalledWith(

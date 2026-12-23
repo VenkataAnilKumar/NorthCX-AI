@@ -11,9 +11,7 @@ import { AgentRuntimeService } from '..';
 import { setUpService } from './testUtils';
 
 vi.mock('@northcx/model-runtime', (...args) =>
-  import('./testUtils').then((m) =>
-    (m.lobechatModelRuntimeModule as (...a: any[]) => any)(...args),
-  ),
+  import('./testUtils').then((m) => (m.northcxModelRuntimeModule as (...a: any[]) => any)(...args)),
 );
 
 const { ssrfSafeFetch: mockSsrfSafeFetch } = vi.hoisted(() => ({ ssrfSafeFetch: vi.fn() }));
@@ -85,9 +83,7 @@ vi.mock('@/server/modules/AgentRuntime', (...args) =>
 // Keeps the real status predicates + package-hosted executors (e.g. `finish`),
 // so this mock survives future executor migrations without edits.
 vi.mock('@northcx/agent-runtime', (...args) =>
-  import('./testUtils').then((m) =>
-    (m.lobechatAgentRuntimeModule as (...a: any[]) => any)(...args),
-  ),
+  import('./testUtils').then((m) => (m.northcxAgentRuntimeModule as (...a: any[]) => any)(...args)),
 );
 
 vi.mock('@/server/services/queue', (...args) =>
@@ -381,15 +377,15 @@ describe('AgentRuntimeService', () => {
     });
 
     it('stores the run tool set once, on the operation slot', async () => {
-      const manifestMap = { 'lobe-web-browsing': { identifier: 'lobe-web-browsing' } };
+      const manifestMap = { 'northcx-web-browsing': { identifier: 'northcx-web-browsing' } };
 
       await service.createOperation({
         ...mockParams,
         toolSet: {
-          enabledToolIds: ['lobe-web-browsing'],
+          enabledToolIds: ['northcx-web-browsing'],
           executorMap: {},
           manifestMap,
-          sourceMap: { 'lobe-web-browsing': 'builtin' },
+          sourceMap: { 'northcx-web-browsing': 'builtin' },
           tools: [{ function: { name: 'search' }, type: 'function' }],
         } as unknown as OperationCreationParams['toolSet'],
       });
@@ -708,13 +704,13 @@ describe('AgentRuntimeService', () => {
     });
 
     it('should restore tools activated in a previous operation into initial state', async () => {
-      const taskManifest = { identifier: 'lobe-task' } as any;
+      const taskManifest = { identifier: 'northcx-task' } as any;
       const initialMessages = [
         {
-          content: 'Successfully activated tools: lobe-task',
+          content: 'Successfully activated tools: northcx-task',
           id: 'tool-message-1',
-          plugin: { apiName: 'activateTools', identifier: 'lobe-activator' },
-          pluginState: { activatedTools: [{ identifier: 'lobe-task' }] },
+          plugin: { apiName: 'activateTools', identifier: 'northcx-activator' },
+          pluginState: { activatedTools: [{ identifier: 'northcx-task' }] },
           role: 'tool',
         },
       ] as any;
@@ -726,8 +722,8 @@ describe('AgentRuntimeService', () => {
         initialStepCount: 3,
         toolSet: {
           ...mockParams.toolSet,
-          activatableToolIds: ['lobe-task'],
-          manifestMap: { 'lobe-task': taskManifest },
+          activatableToolIds: ['northcx-task'],
+          manifestMap: { 'northcx-task': taskManifest },
         },
       });
 
@@ -737,7 +733,7 @@ describe('AgentRuntimeService', () => {
           activatedStepTools: [
             {
               activatedAtStep: 3,
-              id: 'lobe-task',
+              id: 'northcx-task',
               manifest: taskManifest,
               source: 'discovery',
             },
@@ -752,10 +748,10 @@ describe('AgentRuntimeService', () => {
         autoStart: false,
         initialMessages: [
           {
-            content: 'Successfully activated tools: lobe-task',
+            content: 'Successfully activated tools: northcx-task',
             id: 'tool-message-1',
-            plugin: { apiName: 'activateTools', identifier: 'lobe-activator' },
-            pluginState: { activatedTools: [{ identifier: 'lobe-task' }] },
+            plugin: { apiName: 'activateTools', identifier: 'northcx-activator' },
+            pluginState: { activatedTools: [{ identifier: 'northcx-task' }] },
             role: 'tool',
           },
         ] as any,
@@ -764,7 +760,7 @@ describe('AgentRuntimeService', () => {
           // The broad discovery map may still contain the manifest in chat/custom
           // mode or for a model without function calling support.
           activatableToolIds: [],
-          manifestMap: { 'lobe-task': { identifier: 'lobe-task' } as any },
+          manifestMap: { 'northcx-task': { identifier: 'northcx-task' } as any },
         },
       });
 

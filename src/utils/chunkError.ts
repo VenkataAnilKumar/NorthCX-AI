@@ -23,7 +23,7 @@ export function isChunkLoadError(error: unknown): boolean {
   return CHUNK_ERROR_PATTERNS.some((p) => combined.includes(p));
 }
 
-const RELOAD_KEY = 'lobe-chunk-reload';
+const RELOAD_KEY = 'northcx-chunk-reload';
 
 const notifiedErrors = new WeakSet<object>();
 let reloadScheduled = false;
@@ -50,7 +50,7 @@ export function notifyChunkError(error?: unknown): void {
   if (sessionStorage.getItem(RELOAD_KEY)) {
     toast.error({
       description: 'There is a new version for the web app. Refresh the page to update',
-      id: 'lobe-chunk-error',
+      id: 'northcx-chunk-error',
     });
     if (!reloadScheduled) {
       reloadScheduled = true;

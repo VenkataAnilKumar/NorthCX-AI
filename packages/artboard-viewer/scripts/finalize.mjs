@@ -16,7 +16,7 @@ export const finalizeArtboardViewer = async (dist, major) => {
       .replaceAll('\u2028', String.raw`\u2028`)
       .replaceAll('\u2029', String.raw`\u2029`);
     const file = path.join(dist, VIEWER);
-    const inject = `(function(){if(document.getElementById('lobe-artboard-viewer-style'))return;var s=document.createElement('style');s.id='lobe-artboard-viewer-style';s.textContent=${literal};(document.head||document.documentElement).appendChild(s)})();\n`;
+    const inject = `(function(){if(document.getElementById('northcx-artboard-viewer-style'))return;var s=document.createElement('style');s.id='northcx-artboard-viewer-style';s.textContent=${literal};(document.head||document.documentElement).appendChild(s)})();\n`;
     await writeFile(file, inject + (await readFile(file, 'utf8')));
     await Promise.all(cssFiles.map((file) => rm(path.join(dist, file))));
   }

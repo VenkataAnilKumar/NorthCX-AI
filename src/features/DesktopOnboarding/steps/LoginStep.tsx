@@ -15,7 +15,7 @@ import { remoteServerService } from '@/services/electron/remoteServer';
 import { useElectronStore } from '@/store/electron';
 import { setDesktopAutoOidcFirstOpenHandled } from '@/utils/electron/autoOidc';
 
-import LobeMessage from '../components/LobeMessage';
+import NorthCXMessage from '../components/NorthCXMessage';
 
 // Login method type
 type LoginMethod = 'cloud' | 'selfhost';
@@ -293,7 +293,7 @@ const LoginStep = memo<LoginStepProps>(({ mode = 'onboarding', onBack, onNext })
     return (
       <Center gap={32} style={{ height: '100%', minHeight: '100%' }}>
         <Flexbox align={'flex-start'} justify={'flex-start'} style={{ width: '100%' }}>
-          <LobeMessage sentences={title} />
+          <NorthCXMessage sentences={title} />
           <Text as={'p'}>{description}</Text>
         </Flexbox>
 
@@ -523,7 +523,9 @@ const LoginStep = memo<LoginStepProps>(({ mode = 'onboarding', onBack, onNext })
   return (
     <Center gap={32} style={{ height: '100%', minHeight: '100%' }}>
       <Flexbox align={'flex-start'} justify={'flex-start'} style={{ width: '100%' }}>
-        <LobeMessage sentences={[t('screen5.title'), t('screen5.title2'), t('screen5.title3')]} />
+        <NorthCXMessage
+          sentences={[t('screen5.title'), t('screen5.title2'), t('screen5.title3')]}
+        />
         <Text as={'p'}>{t('screen5.description')}</Text>
       </Flexbox>
 

@@ -1,7 +1,7 @@
 import type { UserInterventionConfig, UserToolConfig } from '@northcx/types';
 
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 /**
  * Approval policy for a run the server starts to continue a user-facing
@@ -11,7 +11,7 @@ import type { LobeChatDatabase } from '@/database/type';
  * per-tool requirements a run with nobody watching cannot skip.
  */
 export const resolveForegroundInterventionConfig = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
 ): Promise<UserInterventionConfig> => {
   const settings = await new UserModel(db, userId).getUserSettings();

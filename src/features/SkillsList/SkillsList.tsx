@@ -76,7 +76,7 @@ export const SkillRowActions = memo<SkillRowActionsProps>(({ menuItems, onPrevie
   if (!onPreview && !menuItems?.length) return null;
 
   return (
-    // lobe-design-ignore LOBE-DIV-CLICK: not a control; keeps button clicks off the row
+    // northcx-design-ignore NORTHCX-DIV-CLICK: not a control; keeps button clicks off the row
     <span
       data-skill-row-reveal
       style={{ alignItems: 'center', display: 'inline-flex', flex: 'none' }}

@@ -9,7 +9,7 @@ import {
   RedisKeys,
 } from '@/server/modules/Redis';
 
-const log = debug('lobe-server:home-service');
+const log = debug('northcx-server:home-service');
 
 export interface HomeBriefPair {
   hint: string;

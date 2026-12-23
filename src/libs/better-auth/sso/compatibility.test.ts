@@ -27,7 +27,7 @@ const createAuth = () => {
             clientId: 'test-client',
             clientSecret: 'test-client-secret',
             getToken: async () => ({ accessToken: 'fixture-access-token' }),
-            // Match LobeHub's custom providers: a raw profile, not { user, data }.
+            // Match NorthCX's custom providers: a raw profile, not { user, data }.
             getUserInfo: async () => ({
               email: 'user@example.com',
               emailVerified: true,

@@ -23,7 +23,7 @@ import type { ExecRunContext } from '../../types';
 import { traceDiscoveryStage } from '../discoveryTracing';
 import type { ToolDiscoveryDeps, ToolDiscoveryInput } from './types';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 /**
  * Resolve THE device decision for this run. All rules live in
@@ -55,7 +55,7 @@ const log = debug('lobe-server:ai-agent-service');
  *
  * A share visitor never passes `canUseDevice`, so a creator agent that
  * targets `local`/`auto` would collapse to `none` and silently drop a
- * `lobe-cloud-sandbox` grant (the sandbox manifest only materializes when
+ * `northcx-cloud-sandbox` grant (the sandbox manifest only materializes when
  * the plan resolves to `sandbox`). `sandboxFallback` keeps that decision
  * inside the resolver instead of patching its result here.
  */

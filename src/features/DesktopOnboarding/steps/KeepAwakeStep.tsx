@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useGatewayKeepAwake } from '@/features/Electron/connection/useGatewayKeepAwake';
 
-import LobeMessage from '../components/LobeMessage';
+import NorthCXMessage from '../components/NorthCXMessage';
 import OnboardingFooterActions from '../components/OnboardingFooterActions';
 
 interface KeepAwakeStepProps {
@@ -39,7 +39,7 @@ const KeepAwakeStep = memo<KeepAwakeStepProps>(({ onBack, onNext }) => {
   return (
     <Flexbox gap={16} style={{ height: '100%', minHeight: '100%' }}>
       <Flexbox>
-        <LobeMessage
+        <NorthCXMessage
           sentences={[t('keepAwake.title'), t('keepAwake.title2'), t('keepAwake.title3')]}
         />
         <Text as={'p'}>{t('keepAwake.description')}</Text>

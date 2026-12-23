@@ -5,7 +5,7 @@ import { getDefaultModelProviderList } from 'model-bank/modelProviders';
 
 import { AiProviderModel } from '@/database/models/aiProvider';
 import { aiProviders } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { initModelRuntimeForRequest } from '@/server/modules/AgentRuntime/llmRelay/oneShot';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { aiProviderRouter } from '@/server/routers/lambda/aiProvider';
@@ -62,7 +62,7 @@ const stringify = (value: unknown): string | undefined => {
 export class ProviderOpsService extends BaseService {
   private readonly ctx: { userId: string; workspaceId?: string };
 
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
     this.ctx = { userId: this.userId, workspaceId };
   }

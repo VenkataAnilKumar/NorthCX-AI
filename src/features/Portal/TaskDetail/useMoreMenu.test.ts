@@ -16,12 +16,12 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('@lobehub/ui', () => ({ confirmModal: mocks.confirmModal }));
 vi.mock('@/components/RenameModal', () => ({ openRenameModal: mocks.openRenameModal }));
-vi.mock('@/hooks/useAppOrigin', () => ({ useAppOrigin: () => 'https://app.lobehub.com' }));
+vi.mock('@/hooks/useAppOrigin', () => ({ useAppOrigin: () => 'https://app.example.com' }));
 vi.mock('./useForeignTaskDetail', () => ({ useForeignTaskDetail: () => mocks.foreign }));
 vi.mock('@/hooks/usePermission', () => ({ usePermission: () => ({ allowed: mocks.allowed }) }));
 vi.mock('@/features/AgentTasks/AgentTaskDetail/useTaskCopyActions', () => ({
   useTaskCopyActions: () => ({
-    link: 'https://app.lobehub.com/agent/agt_1/task/T-7/fix-login',
+    link: 'https://app.example.com/agent/agt_1/task/T-7/fix-login',
     taskId: 'T-7',
   }),
 }));
@@ -51,7 +51,7 @@ describe('useTaskDetailMoreMenu', () => {
 
     expect(result.current).toMatchObject({
       copyId: 'T-7',
-      copyLink: 'https://app.lobehub.com/agent/agt_1/task/T-7/fix-login',
+      copyLink: 'https://app.example.com/agent/agt_1/task/T-7/fix-login',
     });
     expect(Object.keys(result.current!).sort()).toEqual(
       ['copyId', 'copyLink', 'delete', 'refresh', 'rename'].sort(),
@@ -98,7 +98,7 @@ describe('useTaskDetailMoreMenu', () => {
       data: { agentId: null, identifier: 'T-198', name: 'Ship it' },
       mutate,
       taskId: 'T-198',
-      workspace: { id: 'ws-1', slug: 'lobe-team' },
+      workspace: { id: 'ws-1', slug: 'northcx-team' },
     };
     const { result } = renderHook(() => useTaskDetailMoreMenu());
 
@@ -106,7 +106,7 @@ describe('useTaskDetailMoreMenu', () => {
     expect(Object.keys(result.current!).sort()).toEqual(['copyId', 'copyLink', 'refresh']);
     expect(result.current).toMatchObject({
       copyId: 'T-198',
-      copyLink: 'https://app.lobehub.com/lobe-team/task/T-198/ship-it',
+      copyLink: 'https://app.example.com/northcx-team/task/T-198/ship-it',
     });
     result.current!.refresh!();
     expect(mutate).toHaveBeenCalledOnce();

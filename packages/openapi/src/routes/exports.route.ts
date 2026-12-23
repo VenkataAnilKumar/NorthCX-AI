@@ -29,9 +29,9 @@ const ExportsRoutes = new Hono();
 const fullAccess = requireApiKeyScope(API_KEY_FULL_ACCESS_SCOPE);
 
 const EXPORT_EXAMPLE = {
-  downloadUrl: 'https://files.lobehub.com/exports/…?X-Amz-Signature=…',
+  downloadUrl: 'https://files.example.com/exports/…?X-Amz-Signature=…',
   expiresAt: '2026-01-15T09:30:00.000Z',
-  filename: '2026-01-15-09-20_LobeHub-data.json',
+  filename: '2026-01-15-09-20_NorthCX-data.json',
   format: 'json' as const,
   id: '3f2c8b1e-7d4a-4c1f-9b2e-5a6d7c8e9f01',
   size: 48_213,

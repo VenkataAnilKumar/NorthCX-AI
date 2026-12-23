@@ -11,8 +11,8 @@ const RATES: Record<string, number> = {
   'gemini-pro': 1.25,
 };
 
-const main = { model: 'claude-sonnet', provider: 'lobehub' };
-const flash = { model: 'gemini-flash', provider: 'lobehub' };
+const main = { model: 'claude-sonnet', provider: 'northcx' };
+const flash = { model: 'gemini-flash', provider: 'northcx' };
 
 const HOUR = 3_600_000;
 const coldCache = { gapMs: 2 * HOUR, ttlMs: 300_000, warm: false };
@@ -79,7 +79,7 @@ describe('shouldCompressOnColdCache', () => {
     await expect(
       check({
         compressionTransport: createTransport(
-          { model: 'claude-opus', provider: 'lobehub' },
+          { model: 'claude-opus', provider: 'northcx' },
           {
             ...RATES,
             'claude-opus': 5,

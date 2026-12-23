@@ -115,7 +115,7 @@ describe('listDashboards', () => {
 describe('createWidgetDraft', () => {
   it('creates the widget with its first draft and asks for a dry run', async () => {
     const result = await runtime.createWidgetDraft({
-      description: 'Stars of lobehub/lobehub',
+      description: 'Stars of northcx/northcx',
       outputType: 'stat',
       runtime: 'node',
       script: 'x',
@@ -124,7 +124,7 @@ describe('createWidgetDraft', () => {
 
     expect(service.createWidgetDraft).toHaveBeenCalledWith({
       content: { outputType: 'stat', runtime: 'node', script: 'x' },
-      description: 'Stars of lobehub/lobehub',
+      description: 'Stars of northcx/northcx',
       title: 'Stars',
     });
     expect(result).toMatchObject({

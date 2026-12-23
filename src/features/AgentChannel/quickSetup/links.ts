@@ -50,7 +50,7 @@ const toSlackBotName = (name: string) =>
     .toLowerCase()
     .replaceAll(/[^\d._a-z-]+/g, '-')
     .replaceAll(/^-+|-+$/g, '')
-    .slice(0, 80) || 'lobehub-assistant';
+    .slice(0, 80) || 'northcx-assistant';
 
 const SLACK_BOT_SCOPES = [
   'app_mentions:read',

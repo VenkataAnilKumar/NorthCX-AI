@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { LobeOpenRouterAI, params } from './index';
+import { NorthCXOpenRouterAI, params } from './index';
 
 const loadModelsMock = vi.hoisted(() => vi.fn().mockResolvedValue([]));
 
@@ -12,10 +12,10 @@ vi.mock('@northcx/business-model-bank/model-config', () => ({
 // Mock the console.error to avoid polluting test output
 vi.spyOn(console, 'error').mockImplementation(() => {});
 
-let instance: InstanceType<typeof LobeOpenRouterAI>;
+let instance: InstanceType<typeof NorthCXOpenRouterAI>;
 
 beforeEach(() => {
-  instance = new LobeOpenRouterAI({ apiKey: 'test' });
+  instance = new NorthCXOpenRouterAI({ apiKey: 'test' });
 
   // 使用 vi.spyOn 来模拟 chat.completions.create 方法
   vi.spyOn(instance['client'].chat.completions, 'create').mockResolvedValue(
@@ -37,7 +37,7 @@ const stubModelsResponse = (models: unknown[]) =>
     }),
   );
 
-describe('LobeOpenRouterAI - custom features', () => {
+describe('NorthCXOpenRouterAI - custom features', () => {
   describe('Debug Configuration', () => {
     it('should disable debug by default', () => {
       delete process.env.DEBUG_OPENROUTER_CHAT_COMPLETION;
@@ -56,7 +56,7 @@ describe('LobeOpenRouterAI - custom features', () => {
   describe('Constructor Options', () => {
     it('should use custom base URL when provided', () => {
       const customBaseURL = 'https://custom.openrouter.ai/api/v1';
-      const instance = new LobeOpenRouterAI({ apiKey: 'test', baseURL: customBaseURL });
+      const instance = new NorthCXOpenRouterAI({ apiKey: 'test', baseURL: customBaseURL });
       expect(instance.baseURL).toBe(customBaseURL);
     });
   });

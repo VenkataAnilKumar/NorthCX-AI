@@ -31,7 +31,7 @@ const styles = stylex.create({
   row: {
     minHeight: 44,
     paddingBlock: 10,
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
   rowDivider: {
     borderBlockStartColor: cssVar.colorBorderSecondary,

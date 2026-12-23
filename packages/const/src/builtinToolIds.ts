@@ -1,5 +1,5 @@
 /** Identifier of the builtin tool an Agent uses to read and post in collaboration channels. */
-export const ChannelIdentifier = 'lobe-channel';
+export const ChannelIdentifier = 'northcx-channel';
 /** API names of the collaboration channel builtin tool. */
 export const ChannelApiName = {
   addReaction: 'addReaction',

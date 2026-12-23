@@ -9,9 +9,9 @@ import { API_AUDIENCE, type OIDCProvider } from '@/libs/oidc-provider/provider';
 
 import { getOIDCProvider } from './oidcProvider';
 
-const log = debug('lobe-oidc:service');
+const log = debug('northcx-oidc:service');
 
-const CLI_CLIENT_ID = 'lobehub-cli';
+const CLI_CLIENT_ID = 'northcx-cli';
 const CLI_SCOPES = 'openid profile email offline_access';
 
 const firstPartyClientIds = new Set(defaultClients.map((client) => client.client_id));

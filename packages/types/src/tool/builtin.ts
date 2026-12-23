@@ -137,7 +137,7 @@ export const ExtendedHumanInterventionConfigSchema = z.union([
   z.object({ dynamic: DynamicInterventionConfigSchema }),
 ]);
 
-export interface LobeChatPluginApi {
+export interface NorthCXPluginApi {
   /**
    * Default execution timeout in milliseconds for this API.
    *
@@ -221,7 +221,7 @@ export interface LobeChatPluginApi {
   work?: PluginApiWorkConfig;
 }
 
-export const LobeChatPluginApiSchema = z.object({
+export const NorthCXPluginApiSchema = z.object({
   defaultTimeoutMs: z.number().int().positive().optional(),
   description: z.string(),
   humanIntervention: ExtendedHumanInterventionConfigSchema.optional(),
@@ -235,13 +235,13 @@ export const LobeChatPluginApiSchema = z.object({
 });
 
 /**
- * A program that holds a device-gateway connection for a device: the LobeHub
+ * A program that holds a device-gateway connection for a device: the NorthCX
  * desktop app, or the `lh connect` CLI. One device can hold both at once.
  */
 export type DeviceClient = 'cli' | 'desktop';
 
 export interface BuiltinToolManifest {
-  api: LobeChatPluginApi[];
+  api: NorthCXPluginApi[];
 
   /**
    * Device clients that can run this tool when it executes on a device. The
@@ -291,7 +291,7 @@ export interface BuiltinToolManifest {
 }
 
 export const BuiltinToolManifestSchema = z.object({
-  api: z.array(LobeChatPluginApiSchema),
+  api: z.array(NorthCXPluginApiSchema),
   deviceClients: z.array(z.enum(['cli', 'desktop'])).optional(),
   executors: z.array(z.enum(['client', 'server'])).optional(),
   humanIntervention: ExtendedHumanInterventionConfigSchema.optional(),
@@ -313,7 +313,7 @@ export const BuiltinToolManifestSchema = z.object({
 export interface BuiltinToolResolveContext {
   /**
    * IM platform the run originates from (bot conversations only). Lets platform-
-   * aware tools trim APIs the platform can't fulfil — e.g. the `lobe-message`
+   * aware tools trim APIs the platform can't fulfil — e.g. the `northcx-message`
    * tool drops `readMessages` on WeChat, which has no history-read API and would
    * otherwise throw `PlatformUnsupportedError` after the model dutifully calls it.
    */
@@ -321,7 +321,7 @@ export interface BuiltinToolResolveContext {
     /** Platform id (e.g. `wechat`, `discord`). */
     id: string;
     /**
-     * `lobe-message` API names this platform does not support. Sourced from the
+     * `northcx-message` API names this platform does not support. Sourced from the
      * platform definition (`PlatformDefinition.unsupportedMessageApis`) so the
      * manifest trim stays in lock-step with the runtime that throws.
      */
@@ -372,7 +372,7 @@ export interface BuiltinRestrictedManifestResolveContext {
   /** API names left after the runtime has applied its access policy. */
   allowedApiNames: readonly string[];
   /**
-   * `lobe-channel` API names offered this step. Set only with `unattended`, and empty outside a
+   * `northcx-channel` API names offered this step. Set only with `unattended`, and empty outside a
    * Channel run: the Channel's cards (a credential, a choice) are how an unattended run can still
    * ask its requester, answered in a later turn.
    */
@@ -394,7 +394,7 @@ export type BuiltinRestrictedManifestResolver = (
   context: BuiltinRestrictedManifestResolveContext,
 ) => BuiltinRestrictedToolManifest | undefined;
 
-export interface LobeBuiltinTool {
+export interface NorthCXBuiltinTool {
   /** Identity (hoisted from `manifest.meta`): icon shown in UI lists. */
   avatar?: string;
   /** Identity (hoisted from `manifest.meta`): short description shown in UI. */
@@ -431,7 +431,7 @@ export interface LobeBuiltinTool {
   type: 'builtin';
 }
 
-export const LobeBuiltinToolSchema = z.object({
+export const NorthCXBuiltinToolSchema = z.object({
   discoverable: z.boolean().optional(),
   hidden: z.boolean().optional(),
   identifier: z.string(),
@@ -717,14 +717,14 @@ export interface BuiltinToolContext {
 
   /**
    * Step context computed at the beginning of each step
-   * Contains dynamic state like lobe-agent todos that changes between steps
+   * Contains dynamic state like northcx-agent todos that changes between steps
    * Computed by AgentRuntime and passed to Tool Executors
    */
   stepContext?: RuntimeStepContext;
 
   /**
    * Sub-agent execution callback injected by the client runtime.
-   * Lets a tool (e.g. lobe-agent.callSubAgent) recursively run a sub-agent in
+   * Lets a tool (e.g. northcx-agent.callSubAgent) recursively run a sub-agent in
    * an isolated thread using the *current* runtime, then resume as a normal
    * tool result. Only present during client-mode tool execution.
    */
@@ -1030,7 +1030,7 @@ export interface IBuiltinToolExecutor {
   hasApi: (apiName: string) => boolean;
 
   /**
-   * The tool identifier (e.g., 'lobe-group-management')
+   * The tool identifier (e.g., 'northcx-group-management')
    */
   readonly identifier: string;
 
@@ -1069,7 +1069,7 @@ export interface IBuiltinToolExecutor {
 export interface ToolHookContext {
   /** API name being invoked (e.g. `'deleteTask'`). */
   apiName: string;
-  /** Tool identifier (e.g. `'lobe-task'`). */
+  /** Tool identifier (e.g. `'northcx-task'`). */
   identifier: string;
   /**
    * Parsed tool arguments. Arrives JSON-decoded when the event comes off the
@@ -1122,7 +1122,7 @@ export abstract class BaseExecutor<
   TApiEnum extends Record<string, string>,
 > implements IBuiltinToolExecutor {
   /**
-   * The tool identifier (e.g., 'lobe-group-management')
+   * The tool identifier (e.g., 'northcx-group-management')
    */
   abstract readonly identifier: string;
 

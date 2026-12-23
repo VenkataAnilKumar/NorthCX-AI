@@ -105,7 +105,7 @@ export interface StaleToolResultTrimConfig {
   /**
    * Tool identifiers whose results and tool-call arguments are never trimmed
    * (instructional/activation tools such as skills and tool activator).
-   * @default ['builtin-skills', 'lobe-skills', 'lobe-activator']
+   * @default ['builtin-skills', 'northcx-skills', 'northcx-activator']
    */
   protectedToolIdentifiers?: string[];
   /**
@@ -195,13 +195,13 @@ interface ReplayIndex {
   };
 }
 
-const LOCAL_SYSTEM = 'lobe-local-system';
-const CLOUD_SANDBOX = 'lobe-cloud-sandbox';
+const LOCAL_SYSTEM = 'northcx-local-system';
+const CLOUD_SANDBOX = 'northcx-cloud-sandbox';
 
 export const DEFAULT_PROTECTED_TOOL_IDENTIFIERS = [
   'builtin-skills',
-  'lobe-skills',
-  'lobe-activator',
+  'northcx-skills',
+  'northcx-activator',
 ] as const;
 
 const TOOL_CALL_ARG_IDENTIFIERS = new Set([LOCAL_SYSTEM, CLOUD_SANDBOX]);
@@ -256,9 +256,9 @@ const parseToolCallName = (name: unknown): { apiName?: string; identifier?: stri
   }
   return {};
 };
-const BROWSER = 'lobe-browser';
-const WEB_BROWSING = 'lobe-web-browsing';
-const MESSAGE = 'lobe-message';
+const BROWSER = 'northcx-browser';
+const WEB_BROWSING = 'northcx-web-browsing';
+const MESSAGE = 'northcx-message';
 
 export interface CacheEconomics {
   /** Cached-read price relative to the plain input price. */

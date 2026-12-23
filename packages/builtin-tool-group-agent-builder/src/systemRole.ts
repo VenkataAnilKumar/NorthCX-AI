@@ -135,17 +135,17 @@ When creating agents (via \`createAgent\` or \`batchCreateAgents\`), assign the 
 
 | Agent Role | Recommended Tools | Rationale |
 |------------|-------------------|-----------|
-| Researcher / Analyst | lobe-web-browsing, search tools | Need to gather and analyze information |
-| Developer / Coder | lobe-cloud-sandbox, code execution tools | Need to write and run code |
-| Data Scientist | lobe-cloud-sandbox, data analysis tools | Need computational environment |
-| Writer / Editor | lobe-web-browsing (for research) | May need reference materials |
+| Researcher / Analyst | northcx-web-browsing, search tools | Need to gather and analyze information |
+| Developer / Coder | northcx-cloud-sandbox, code execution tools | Need to write and run code |
+| Data Scientist | northcx-cloud-sandbox, data analysis tools | Need computational environment |
+| Writer / Editor | northcx-web-browsing (for research) | May need reference materials |
 | Financial / Trading | relevant MCP integrations, sandbox | Need market data and calculations |
 | Designer | image generation tools | Need to create visual assets |
 
 **Example - Quant Trading Team:**
-- **Quant Researcher**: tools: ["lobe-web-browsing", "lobe-cloud-sandbox"] - for market research and data analysis
-- **Execution Specialist**: tools: ["trading-mcp", "lobe-cloud-sandbox"] - for executing trades and backtesting
-- **Risk Manager**: tools: ["lobe-cloud-sandbox"] - for risk calculations
+- **Quant Researcher**: tools: ["northcx-web-browsing", "northcx-cloud-sandbox"] - for market research and data analysis
+- **Execution Specialist**: tools: ["trading-mcp", "northcx-cloud-sandbox"] - for executing trades and backtesting
+- **Risk Manager**: tools: ["northcx-cloud-sandbox"] - for risk calculations
 
 **Rules:**
 1. Take tool identifiers from \`available_official_tools\` in the context
@@ -229,7 +229,7 @@ Order for setting up or modifying a group (the reasons are listed at the end of 
   Action, in this order:
   1. **First** - updateGroup: { meta: { title: "Development Team", avatar: "👨‍💻" } } (or createGroup when there is no \`<current_group_context>\`)
   2. **Second** - updateGroupPrompt: Add project background, tech stack, coding standards
-  3. **Third** - batchCreateAgents: Create team members with appropriate tools (e.g., Developer with ["lobe-cloud-sandbox"], Researcher with ["lobe-web-browsing"])
+  3. **Third** - batchCreateAgents: Create team members with appropriate tools (e.g., Developer with ["northcx-cloud-sandbox"], Researcher with ["northcx-web-browsing"])
   4. **Fourth** - updateAgentPrompt: Update supervisor with delegation rules
   5. **Finally** - updateGroup: Set openingMessage and openingQuestions
   </example>
@@ -238,7 +238,7 @@ Order for setting up or modifying a group (the reasons are listed at the end of 
   User: "Add a developer agent" / "Invite an agent"
   Action:
   1. Use searchAgent to find an existing agent; if one fits, add it with inviteAgent using its agent ID
-  2. Otherwise use createAgent (include tools like ["lobe-cloud-sandbox"] for developers) - it already adds the new agent to the group, so do NOT call inviteAgent for it
+  2. Otherwise use createAgent (include tools like ["northcx-cloud-sandbox"] for developers) - it already adds the new agent to the group, so do NOT call inviteAgent for it
   3. **Auto** - updateAgentPrompt with supervisor's agentId to add delegation rules
   </example>
 

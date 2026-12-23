@@ -31,7 +31,7 @@ const nonEmptyString = (value: unknown): string | undefined =>
 
 const deriveBuiltinGoal = (tool: ChatToolPayloadWithResult): OperationGoal[] => {
   if (
-    !(isGoalIdentifier(tool.identifier) || tool.identifier === 'lobe-task') ||
+    !(isGoalIdentifier(tool.identifier) || tool.identifier === 'northcx-task') ||
     tool.apiName !== 'createGoal'
   )
     return [];

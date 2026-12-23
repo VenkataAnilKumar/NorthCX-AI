@@ -3,13 +3,13 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 
 import { getTestDB } from '../../core/getTestDB';
 import { agents, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import type { AgentModel as AgentModelType } from '../agent';
 
 const { onAgentRenamed } = vi.hoisted(() => ({ onAgentRenamed: vi.fn() }));
 vi.mock('@/business/server/channel/onAgentRenamed', () => ({ onAgentRenamed }));
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 let AgentModel: typeof AgentModelType;
 

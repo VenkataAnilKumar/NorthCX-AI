@@ -1,6 +1,6 @@
 /** A Connect service can inherit an old SSH session that makes agy skip the desktop keyring. */
 export const getAntigravitySpawnEnv = <T extends Record<string, string | undefined>>(env: T): T => {
-  if (env.LOBEHUB_CONNECT_SERVICE !== '1') return env;
+  if (env.NORTHCX_CONNECT_SERVICE !== '1') return env;
 
   const childEnv = { ...env };
   delete childEnv.SSH_CLIENT;
@@ -10,7 +10,7 @@ export const getAntigravitySpawnEnv = <T extends Record<string, string | undefin
 };
 
 /**
- * Flags LobeHub owns: the ACP session carries the prompt, output and
+ * Flags NorthCX owns: the ACP session carries the prompt, output and
  * conversation, and `agy acp` has no per-run `--settings`.
  */
 const MANAGED_FLAGS = new Set([

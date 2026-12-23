@@ -4,10 +4,10 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { users, userSettings } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { UserModel } from '../user';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'user-merge-settings-cov-a';
 const otherUserId = 'user-merge-settings-cov-a-other';
@@ -124,7 +124,7 @@ describe('UserModel preference writers for a missing user', () => {
     const model = new UserModel(serverDB, missingUserId);
 
     expect(
-      await model.setFavoriteModel({ model: 'claude-sonnet-5-5', provider: 'lobehub' }, true),
+      await model.setFavoriteModel({ model: 'claude-sonnet-5-5', provider: 'northcx' }, true),
     ).toEqual([]);
     expect(
       await serverDB.query.users.findFirst({ where: eq(users.id, missingUserId) }),

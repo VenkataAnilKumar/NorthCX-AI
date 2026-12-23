@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type {
   DeviceToolCallResult,
   GatewayToolCallCompletion,
@@ -21,7 +21,7 @@ import { deviceGateway } from './index';
  * - The Gateway result, or immediate structured `DEVICE_NOT_FOUND` after Unshare
  */
 export const executeAuthorizedDeviceToolCall = async (
-  serverDB: LobeChatDatabase | undefined,
+  serverDB: NorthCXDatabase | undefined,
   params: {
     /** Device clients that may serve the call; see `deviceGateway.executeToolCall`. */
     clientKinds?: DeviceClient[];

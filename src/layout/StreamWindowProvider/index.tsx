@@ -19,7 +19,7 @@ import { ThemeProvider } from 'next-themes';
 import type { ReactNode } from 'react';
 import { I18nextProvider } from 'react-i18next';
 
-import { LOBE_THEME_NEUTRAL_COLOR, LOBE_THEME_PRIMARY_COLOR } from '@/const/theme';
+import { NORTHCX_THEME_NEUTRAL_COLOR, NORTHCX_THEME_PRIMARY_COLOR } from '@/const/theme';
 
 const readCookie = (name: string) =>
   document.cookie
@@ -31,8 +31,8 @@ const readCookie = (name: string) =>
 // from loading the user store just to match the accent.
 export const applyStoredThemeColors = () => {
   setLobeTheme({
-    neutralColor: readCookie(LOBE_THEME_NEUTRAL_COLOR) as NeutralColors | undefined,
-    primaryColor: readCookie(LOBE_THEME_PRIMARY_COLOR) as PrimaryColors | undefined,
+    neutralColor: readCookie(NORTHCX_THEME_NEUTRAL_COLOR) as NeutralColors | undefined,
+    primaryColor: readCookie(NORTHCX_THEME_PRIMARY_COLOR) as PrimaryColors | undefined,
   });
 };
 

@@ -33,14 +33,14 @@ const styles = stylex.create({
   header: {
     display: 'flex',
     flexDirection: 'column',
-    gap: densityTokens['--lobe-density-space3xl'],
-    paddingBlockStart: densityTokens['--lobe-density-space3xl'],
+    gap: densityTokens['--northcx-density-space3xl'],
+    paddingBlockStart: densityTokens['--northcx-density-space3xl'],
   },
   headerMobile: { paddingBlockStart: 4 },
   search: { flexGrow: '1', flexShrink: '1', flexBasis: '160px', minWidth: 0 },
   title: {
     color: cssVar.colorText,
-    fontSize: densityTokens['--lobe-density-heading-font-size'],
+    fontSize: densityTokens['--northcx-density-heading-font-size'],
     fontWeight: 600,
     lineHeight: 1.3,
     marginBlock: 0,

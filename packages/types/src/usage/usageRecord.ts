@@ -85,7 +85,7 @@ export interface AgentUsageBucket {
 
 /**
  * How a request was paid for.
- * - `system`: charged to the platform (a LobeHub agent's own model call, or a
+ * - `system`: charged to the platform (a NorthCX agent's own model call, or a
  *   heterogeneous agent's API-mode run relayed through the server). Amounts are
  *   real charges in USD.
  * - `subscription`: a heterogeneous agent talking to its vendor directly with the

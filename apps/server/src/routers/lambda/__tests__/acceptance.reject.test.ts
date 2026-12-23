@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { randomUUID } from 'node:crypto';
 
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { acceptances, agents, briefs, topics, verifyRuns } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { eq } from 'drizzle-orm';
@@ -15,7 +15,7 @@ import type * as GoalServiceModule from '@/server/services/goal';
 import { acceptanceRouter } from '../acceptance';
 import { cleanupTestUser, createTestContext, createTestUser } from './integration/setup';
 
-let serverDB: LobeChatDatabase;
+let serverDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: () => serverDB }));
 vi.mock('@/server/workflows/expertiseRejection', () => ({
   ExpertiseRejectionWorkflow: { trigger: vi.fn() },

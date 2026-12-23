@@ -8,7 +8,7 @@ import { BUILTIN_AGENT_SLUGS } from '@northcx/builtin-agents';
 import { BRANDING_CLI_PACKAGE, DEFAULT_PROVIDER } from '@northcx/business-const';
 import { DEFAULT_MODEL } from '@northcx/const';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { AgentSignalOperationMarker } from '@/server/services/agentSignal/operationMarker';
 
 import type { RuntimeProcessorContext } from '../../../runtime/context';
@@ -20,7 +20,7 @@ import type { ActionSkillManagementHandle, AgentSignalSkillSourceRef } from '../
 import { AGENT_SIGNAL_POLICY_ACTION_TYPES } from '../../types';
 
 export interface SkillManagementActionHandlerOptions {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /**
    * Test seam: dispatch the async skill-management run. Defaults to the shared
    * `enqueueSelfIterationRun` (execAgent queue under the skill-management slug).
@@ -150,7 +150,7 @@ export interface DispatchSkillManagementRunInput {
   agentId: string;
   /** Receipt anchor: the assistant message the skill came from, when known. */
   assistantMessageId?: string;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   dispatch?: typeof enqueueSelfIterationRun;
   evidence?: ActionSkillManagementHandle['payload']['evidence'];
   message: string;

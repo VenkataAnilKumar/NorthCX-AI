@@ -3,28 +3,28 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { buildNewTopicMetadata, resolveTopicOpenedBy } from './newTopicMetadata';
 
-const worktree = '/Users/me/.lobehub/worktrees/lobehub-0000beef/quiet-hill';
+const worktree = '/Users/me/.northcx/worktrees/northcx-0000beef/quiet-hill';
 const prepared = {
   git: {
     activeWorktree: worktree,
     autoCreated: true,
     autoCreatedAt: '2026-11-17T00:00:00.000Z',
-    branch: 'lobehub/quiet-hill',
+    branch: 'northcx/quiet-hill',
     isWorktree: true,
   },
-  path: '/code/lobehub/',
+  path: '/code/northcx/',
 };
 
 describe('buildNewTopicMetadata — project directory', () => {
   it('pins a plain project topic to the project directory', () => {
     const metadata = buildNewTopicMetadata({
       appContext: { initialTopicMetadata: { workingDirectory: '/elsewhere' } } as any,
-      projectDirectory: { path: '/code/lobehub' },
+      projectDirectory: { path: '/code/northcx' },
     });
 
     expect(metadata).toMatchObject({
-      workingDirectory: '/code/lobehub',
-      workingDirectoryConfig: { path: '/code/lobehub' },
+      workingDirectory: '/code/northcx',
+      workingDirectoryConfig: { path: '/code/northcx' },
     });
   });
 
@@ -35,12 +35,12 @@ describe('buildNewTopicMetadata — project directory', () => {
       appContext: {
         initialTopicMetadata: { workingDirectory: worktree, workingDirectoryConfig: prepared },
       } as any,
-      projectDirectory: { path: '/code/lobehub' },
+      projectDirectory: { path: '/code/northcx' },
     });
 
     expect(metadata).toMatchObject({
       workingDirectory: worktree,
-      workingDirectoryConfig: { ...prepared, path: '/code/lobehub' },
+      workingDirectoryConfig: { ...prepared, path: '/code/northcx' },
     });
   });
 
@@ -52,12 +52,12 @@ describe('buildNewTopicMetadata — project directory', () => {
           workingDirectoryConfig: { ...prepared, path: '/code/other' },
         },
       } as any,
-      projectDirectory: { path: '/code/lobehub' },
+      projectDirectory: { path: '/code/northcx' },
     });
 
     expect(metadata).toMatchObject({
-      workingDirectory: '/code/lobehub',
-      workingDirectoryConfig: { path: '/code/lobehub' },
+      workingDirectory: '/code/northcx',
+      workingDirectoryConfig: { path: '/code/northcx' },
     });
   });
 
@@ -65,13 +65,13 @@ describe('buildNewTopicMetadata — project directory', () => {
     const metadata = buildNewTopicMetadata({
       appContext: {
         initialTopicMetadata: {
-          workingDirectoryConfig: { git: { activeWorktree: worktree }, path: '/code/lobehub' },
+          workingDirectoryConfig: { git: { activeWorktree: worktree }, path: '/code/northcx' },
         },
       } as any,
-      projectDirectory: { path: '/code/lobehub' },
+      projectDirectory: { path: '/code/northcx' },
     });
 
-    expect(metadata?.workingDirectoryConfig).toEqual({ path: '/code/lobehub' });
+    expect(metadata?.workingDirectoryConfig).toEqual({ path: '/code/northcx' });
   });
 });
 
@@ -90,9 +90,9 @@ describe('buildNewTopicMetadata — Claude Code permission mode', () => {
     expect(
       buildNewTopicMetadata({
         appContext: { initialTopicMetadata: { heteroPermissionMode: 'default' } } as any,
-        projectDirectory: { path: '/code/lobehub' },
+        projectDirectory: { path: '/code/northcx' },
       }),
-    ).toMatchObject({ heteroPermissionMode: 'default', workingDirectory: '/code/lobehub' });
+    ).toMatchObject({ heteroPermissionMode: 'default', workingDirectory: '/code/northcx' });
   });
 });
 

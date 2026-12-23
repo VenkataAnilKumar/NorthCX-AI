@@ -1,4 +1,4 @@
-import type { LobeAgentAgencyConfig } from '@northcx/types';
+import type { NorthCXAgentAgencyConfig } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -8,7 +8,9 @@ import {
   resolveTargetDeviceId,
 } from './agentWorkingDirectory';
 
-const cfg = (over: Partial<LobeAgentAgencyConfig> = {}): LobeAgentAgencyConfig => ({ ...over });
+const cfg = (over: Partial<NorthCXAgentAgencyConfig> = {}): NorthCXAgentAgencyConfig => ({
+  ...over,
+});
 
 describe('resolveTargetDeviceId', () => {
   it('uses boundDeviceId when executionTarget is `device`', () => {

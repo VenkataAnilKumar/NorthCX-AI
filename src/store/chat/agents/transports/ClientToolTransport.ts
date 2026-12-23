@@ -5,7 +5,7 @@ import type {
   ToolTransport,
   ToolWorkRegistration,
 } from '@northcx/agent-runtime';
-import { LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
+import { NorthCXActivatorIdentifier } from '@northcx/builtin-tool-activator';
 import type { ChatToolPayload, CreateMessageParams } from '@northcx/types';
 
 import { didToolMutateWorkView, workService } from '@/services/work';
@@ -16,8 +16,8 @@ import { registerClientWorkFromIntent } from '../registerClientWorkFromIntent';
 import type { ClientMessageTransport } from './ClientMessageTransport';
 
 const TOOL_PRICING: Record<string, number> = {
-  'lobe-web-browsing/craw': 0.002,
-  'lobe-web-browsing/search': 0.001,
+  'northcx-web-browsing/craw': 0.002,
+  'northcx-web-browsing/search': 0.001,
 };
 
 export const TOOL_CANCELLED_CONTENT = 'Tool execution was cancelled by user.';
@@ -127,7 +127,7 @@ export class ClientToolTransport implements ToolTransport {
         rawResult = await store.internal_invokeDifferentTypePlugin(
           toolMessageId,
           call,
-          call.identifier === LobeActivatorIdentifier
+          call.identifier === NorthCXActivatorIdentifier
             ? {
                 ...context.stepContext,
                 discoverableToolIds: Object.keys(context.effectiveManifestMap),

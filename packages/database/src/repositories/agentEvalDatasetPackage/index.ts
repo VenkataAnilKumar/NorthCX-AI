@@ -4,7 +4,7 @@ import { and, eq, isNotNull } from 'drizzle-orm';
 import {
   AgentEvalDatasetWriteError,
   assertWritableEvalDatasets,
-  isFixedLobeBenchDataset,
+  isFixedNorthCXBenchDataset,
 } from '../../models/agentEval/datasetAccess';
 import {
   agentEvalBenchmarks,
@@ -13,7 +13,7 @@ import {
   agentEvalRuns,
   agentEvalTestCases,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { buildWorkspaceWhere, normalizeWorkspaceId } from '../../utils/workspace';
 import { bindDatasetPackage } from './bindings';
 import { type EvalPackageCredentialEncryptor, preparePackageConnections } from './connections';
@@ -26,7 +26,7 @@ export class AgentEvalDatasetPackageRepo {
   private readonly workspaceId?: string;
 
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     workspaceId?: string,
     private readonly credentialEncryptor?: EvalPackageCredentialEncryptor,
@@ -89,7 +89,7 @@ export class AgentEvalDatasetPackageRepo {
             'Import a ZIP package into a new or empty dataset without runs. Existing cases and results are preserved.',
           );
         }
-        const fixed = await isFixedLobeBenchDataset(tx, dataset);
+        const fixed = await isFixedNorthCXBenchDataset(tx, dataset);
         await tx
           .update(agentEvalDatasets)
           .set({
@@ -99,7 +99,7 @@ export class AgentEvalDatasetPackageRepo {
             metadata: {
               ...dataset.metadata,
               ...metadata,
-              ...(fixed && { custom: true, kind: 'lobe-bench' }),
+              ...(fixed && { custom: true, kind: 'northcx-bench' }),
             },
             name: params.name ?? dataset.name,
             updatedAt: new Date(),
@@ -121,9 +121,9 @@ export class AgentEvalDatasetPackageRepo {
               ),
             )
             .for('update');
-          if (!benchmark || benchmark.metadata?.kind !== 'lobe-bench') {
+          if (!benchmark || benchmark.metadata?.kind !== 'northcx-bench') {
             throw new AgentEvalDatasetWriteError(
-              'Choose a LobeBench benchmark owned by your account or workspace',
+              'Choose a NorthCXBench benchmark owned by your account or workspace',
             );
           }
           benchmarkId = benchmark.id;
@@ -139,7 +139,7 @@ export class AgentEvalDatasetPackageRepo {
             evalConfig: pack.dataset.evalConfig,
             evalMode: pack.dataset.evalMode,
             identifier: `import-${crypto.randomUUID()}`,
-            metadata: { ...metadata, custom: true, kind: 'lobe-bench' },
+            metadata: { ...metadata, custom: true, kind: 'northcx-bench' },
             name: params.name ?? pack.dataset.name,
           })
           .returning({ id: agentEvalDatasets.id });

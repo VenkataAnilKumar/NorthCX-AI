@@ -1,4 +1,4 @@
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import {
   type ManagedDeviceWakeFailureReason,
   type ManagedDeviceWakeRequestResult,
@@ -15,7 +15,7 @@ import { DeviceModel } from '@/database/models/device';
 
 import { deviceGateway } from './index';
 
-const log = debug('lobe-server:managed-device-wake');
+const log = debug('northcx-server:managed-device-wake');
 
 /** How often a dispatch that waits for a woken managed device asks the gateway. */
 export const MANAGED_DEVICE_WAKE_POLL_INTERVAL_MS = 2000;
@@ -49,7 +49,7 @@ export interface ManagedDeviceTarget {
 }
 
 interface CallerScope {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   userId: string;
   /** The run's workspace; a personal device of the caller is still found. */
   workspaceId?: string;

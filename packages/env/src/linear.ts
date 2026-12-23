@@ -5,7 +5,7 @@ declare global {
   // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace NodeJS {
     interface ProcessEnv {
-      /** Client id of the LobeHub OAuth application registered on Linear. */
+      /** Client id of the NorthCX OAuth application registered on Linear. */
       LINEAR_CLIENT_ID?: string;
       LINEAR_CLIENT_SECRET?: string;
     }

@@ -2,13 +2,16 @@ import { produce } from 'immer';
 import type { PartialDeep } from 'type-fest';
 
 import { DEFAULT_AGENT_CONFIG } from '@/const/settings';
-import type { LobeAgentConfig } from '@/types/agent';
+import type { NorthCXAgentConfig } from '@/types/agent';
 import { merge } from '@/utils/merge';
 
 export type ConfigDispatch =
-  { config: PartialDeep<LobeAgentConfig>; type: 'update' } | { type: 'reset' };
+  { config: PartialDeep<NorthCXAgentConfig>; type: 'update' } | { type: 'reset' };
 
-export const configReducer = (state: LobeAgentConfig, payload: ConfigDispatch): LobeAgentConfig => {
+export const configReducer = (
+  state: NorthCXAgentConfig,
+  payload: ConfigDispatch,
+): NorthCXAgentConfig => {
   switch (payload.type) {
     case 'update': {
       return produce(state, (draftState) => {

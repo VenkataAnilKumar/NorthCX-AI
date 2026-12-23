@@ -1,6 +1,6 @@
 import { createStaticStyles } from '@lobehub/ui';
 import type { ServerDefaultHeterogeneousAgentType } from '@northcx/heterogeneous-agents';
-import type { LobeDefaultAiModelListItem } from 'model-bank';
+import type { NorthCXDefaultAiModelListItem } from 'model-bank';
 
 import { ModelItemRender, TAG_CLASSNAME } from '@/components/ModelSelect';
 
@@ -38,9 +38,9 @@ export const modelPickerStyles = createStaticStyles(({ css }) => ({
 
 export const resolveServerDefaultModelMeta = (
   model: string,
-  builtinAiModelList: LobeDefaultAiModelListItem[],
+  builtinAiModelList: NorthCXDefaultAiModelListItem[],
 ) =>
-  builtinAiModelList.find((item) => item.id === model && item.providerId === 'lobehub') ??
+  builtinAiModelList.find((item) => item.id === model && item.providerId === 'northcx') ??
   builtinAiModelList.find((item) => item.id === model);
 
 /** Closed-trigger text. Prefer Select's public `title`, not extra option fields. */
@@ -52,7 +52,7 @@ export const compactModelTriggerText = (option: { title?: string; value?: unknow
 
 export const buildServerDefaultModelOptions = (
   models: ServerDefaultModel[],
-  builtinAiModelList: LobeDefaultAiModelListItem[],
+  builtinAiModelList: NorthCXDefaultAiModelListItem[],
 ) =>
   models.map(({ model }) => {
     const meta = resolveServerDefaultModelMeta(model, builtinAiModelList);

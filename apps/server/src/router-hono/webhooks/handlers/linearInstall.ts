@@ -9,10 +9,10 @@ import { redisService } from '@/server/services/redis';
 import { canWriteScmScope, sanitizeReturnTo } from '@/server/services/scm/scope';
 import { redirectToPath } from '@/server/utils/redirectToPath';
 
-const log = debug('lobe-server:linear:install');
+const log = debug('northcx-server:linear:install');
 
 /**
- * Entry point for "Connect Linear". Reached from a signed-in LobeHub page,
+ * Entry point for "Connect Linear". Reached from a signed-in NorthCX page,
  * so the session says which user (and optionally which workspace) the
  * connection belongs to; that binding travels through Linear in the
  * single-use `state` and is consumed by the callback.
@@ -46,7 +46,7 @@ export const linearInstall = async (c: Context): Promise<Response> => {
   }
 
   const state = await redisService.linear
-    .issueOAuthState({ lobeUserId: userId, returnTo, workspaceId })
+    .issueOAuthState({ northcxUserId: userId, returnTo, workspaceId })
     .catch((error) => {
       log('cannot issue OAuth state: %O', error);
       return null;

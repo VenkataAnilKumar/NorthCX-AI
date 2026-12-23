@@ -10,7 +10,7 @@ import type { ShareGateToolSet } from '../shareGate/types';
  * `toolDiscovery` only narrows the candidate plugin list; always-on builtins
  * (local system, remote device, credentials, …) and every plugin the account
  * installed for other cases still land in `toolManifestMap`, where
- * `lobe-activator` can activate them mid-run. Without this pass a hidden
+ * `northcx-activator` can activate them mid-run. Without this pass a hidden
  * attempt agent reaches tools the case never gave it, and a case then fails
  * or passes on what the account happens to hold rather than on the model.
  * Same shape and position as {@link applyShareGateToToolSet}; the

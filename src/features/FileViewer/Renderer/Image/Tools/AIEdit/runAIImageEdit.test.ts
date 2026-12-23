@@ -16,14 +16,14 @@ import { AIImageEditError, runAIImageEdit } from './runAIImageEdit';
 
 const MODEL = {
   model: 'gemini-3.1-flash-image:image',
-  provider: 'lobehub',
+  provider: 'northcx',
   referenceParam: 'imageUrls' as const,
 };
 const SOURCE = {
   fileId: 'file_5EPW42StH4Bd',
   name: 'scene.png',
   parentId: 'docs_folder',
-  url: 'https://app.lobehub.com/f/file_5EPW42StH4Bd',
+  url: 'https://app.example.com/f/file_5EPW42StH4Bd',
 };
 
 const spyDeps = (overrides = {}) => {
@@ -66,7 +66,7 @@ describe('runAIImageEdit', () => {
       imageNum: 1,
       model: 'gemini-3.1-flash-image:image',
       params: { imageUrls: [SOURCE.url], prompt: AI_EDIT_PROMPTS.removeBackground },
-      provider: 'lobehub',
+      provider: 'northcx',
     });
     expect(deps.getStatus).toHaveBeenCalledWith(
       'gen_IUVYApnU4NYX',
@@ -86,7 +86,7 @@ describe('runAIImageEdit', () => {
       height: 843,
       libraryFailed: false,
       name: 'scene-no-bg.png',
-      url: 'https://app.lobehub.com/f/file_KWGzzbWzaunM',
+      url: 'https://app.example.com/f/file_KWGzzbWzaunM',
       width: 1264,
     });
     expect(result.fileId).not.toBe(SOURCE.fileId);
@@ -109,13 +109,13 @@ describe('runAIImageEdit', () => {
     const transparent = new File(['png'], 'scene-no-bg.png', { type: 'image/png' });
     const deps = spyDeps({
       cutOutBackground: async () => transparent,
-      uploadFile: async () => ({ id: 'file_cutout', url: 'https://app.lobehub.com/f/file_cutout' }),
+      uploadFile: async () => ({ id: 'file_cutout', url: 'https://app.example.com/f/file_cutout' }),
     });
 
     const result = await run(deps);
 
     expect(deps.cutOutBackground).toHaveBeenCalledWith(
-      'https://app.lobehub.com/f/file_KWGzzbWzaunM',
+      'https://app.example.com/f/file_KWGzzbWzaunM',
       'scene-no-bg.png',
     );
     const upload = deps.uploadFile.mock.calls[0][0];
@@ -206,7 +206,7 @@ describe('runAIImageEdit', () => {
     expect(uploaded.file.name).toBe('scene-erase-guide.png');
     expect(uploaded.file.type).toBe('image/png');
     expect(deps.createImage.mock.calls[0][0].params).toEqual({
-      imageUrls: ['https://app.lobehub.com/f/file_guide'],
+      imageUrls: ['https://app.example.com/f/file_guide'],
       prompt: AI_EDIT_PROMPTS.erase,
     });
     expect(deps.removeFile).toHaveBeenCalledWith('file_guide');
@@ -535,7 +535,7 @@ describe('runAIImageEdit', () => {
     controller.abort();
     await expect(pending).rejects.toMatchObject({ kind: 'cancelled', taskRunning: false });
 
-    finishUpload({ id: 'file_late_guide', url: 'https://app.lobehub.com/f/file_late_guide' });
+    finishUpload({ id: 'file_late_guide', url: 'https://app.example.com/f/file_late_guide' });
     await vi.waitFor(() => expect(deps.removeFile).toHaveBeenCalledWith('file_late_guide'));
     expect(deps.createImage).not.toHaveBeenCalled();
   });
@@ -620,7 +620,7 @@ describe('runAIImageEdit', () => {
           fileId: undefined,
         },
       }),
-      uploadFile: async () => ({ id: 'file_copy', url: 'https://app.lobehub.com/f/file_copy' }),
+      uploadFile: async () => ({ id: 'file_copy', url: 'https://app.example.com/f/file_copy' }),
     });
 
     const result = await run(deps);

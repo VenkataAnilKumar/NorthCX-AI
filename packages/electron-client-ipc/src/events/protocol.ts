@@ -18,8 +18,8 @@ export interface ProtocolBroadcastEvents {
   }) => void;
 
   /**
-   * A shell launch asked the app to open a directory (`lh app .`, `LobeHub
-   * ~/Code/app`, Finder's "Open With", `lobehub://open/path?path=…`).
+   * A shell launch asked the app to open a directory (`lh app .`, `NorthCX
+   * ~/Code/app`, Finder's "Open With", `northcx://open/path?path=…`).
    *
    * Only the canonical path travels: the renderer decides what "open" means
    * (reveal the latest conversation bound to it, or start one), because that

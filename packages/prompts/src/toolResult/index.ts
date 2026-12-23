@@ -16,8 +16,8 @@ export const DEFAULT_TOOL_RESULT_MAX_LENGTH = 25_000;
  * the number of results, so it still needs the outer character limit.
  */
 export const shouldBypassToolResultArchive = (identifier?: string, apiName?: string) =>
-  identifier === 'lobe-agent-documents' ||
-  (identifier === 'lobe-web-browsing' &&
+  identifier === 'northcx-agent-documents' ||
+  (identifier === 'northcx-web-browsing' &&
     (apiName === 'crawlSinglePage' || apiName === 'crawlMultiPages'));
 
 /**

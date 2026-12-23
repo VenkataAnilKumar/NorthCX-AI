@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { WebhookDeliveryIdentifier, WebhookDeliveryManifest } from '@northcx/builtin-tool-webhook';
-import { generateToolsFromManifest, type LobeToolManifest } from '@northcx/context-engine';
+import { generateToolsFromManifest, type NorthCXToolManifest } from '@northcx/context-engine';
 import { RequestTrigger } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -36,7 +36,7 @@ const setup = () => {
 
 describe('routed webhook operation dispatch', () => {
   const id = WebhookDeliveryIdentifier;
-  const manifest = WebhookDeliveryManifest as LobeToolManifest;
+  const manifest = WebhookDeliveryManifest as NorthCXToolManifest;
   const toolSet = {
     enabledToolIds: [id],
     manifestMap: { [id]: manifest },

@@ -4,7 +4,7 @@ import { TRPCClientError } from '@trpc/client';
 import { t } from 'i18next';
 import { type RuntimeMusicGenParams } from 'model-bank';
 
-import { handleLobeHubModelDeprecatedError } from '@/business/client/handleLobeHubModelDeprecatedError';
+import { handleNorthCXModelDeprecatedError } from '@/business/client/handleNorthCXModelDeprecatedError';
 import { isGenerationPromptModerationError } from '@/business/client/isGenerationPromptModerationError';
 import { musicService } from '@/services/music';
 import { type StoreSetter } from '@/store/types';
@@ -17,9 +17,9 @@ import { generationTopicSelectors } from '../generationTopic';
 
 type Setter = StoreSetter<MusicStore>;
 
-/** Shown by `handleLobeHubModelDeprecatedError`; every other failure needs its own toast. */
+/** Shown by `handleNorthCXModelDeprecatedError`; every other failure needs its own toast. */
 const isModelDeprecatedError = (error: unknown) =>
-  error instanceof TRPCClientError && error.message === ChatErrorType.LobeHubModelDeprecated;
+  error instanceof TRPCClientError && error.message === ChatErrorType.NorthCXModelDeprecated;
 
 /**
  * Send only the params the selected model declares: the server rejects undeclared params, and
@@ -125,7 +125,7 @@ export class CreateMusicActionImpl {
       if (isGenerationPromptModerationError(error)) {
         this.#set({ blockedPrompt: parameters.prompt }, false, 'createMusic/promptBlocked');
       } else if (isModelDeprecatedError(error)) {
-        handleLobeHubModelDeprecatedError(error);
+        handleNorthCXModelDeprecatedError(error);
       } else {
         // Anything else (invalid params, a failed topic or batch request) would otherwise only reach
         // the console and the generate button would look unresponsive.
@@ -215,7 +215,7 @@ export class CreateMusicActionImpl {
       if (isGenerationPromptModerationError(error)) {
         toast.error(t('generation.promptModeration.blocked', { ns: 'common' }));
       }
-      handleLobeHubModelDeprecatedError(error);
+      handleNorthCXModelDeprecatedError(error);
       throw error;
     } finally {
       this.#set(

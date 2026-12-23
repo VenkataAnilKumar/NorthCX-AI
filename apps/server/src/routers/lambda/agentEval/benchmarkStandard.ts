@@ -1,8 +1,8 @@
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 
-/** `metadata.kind` of a Lobe Bench benchmark (the Evaluation Lab's have none). */
-const LOBE_BENCH_KIND = 'lobe-bench';
+/** `metadata.kind` of a NorthCX Bench benchmark (the Evaluation Lab's have none). */
+const NORTHCX_BENCH_KIND = 'northcx-bench';
 
 export const benchmarkJudgeSchema = z
   .object({ model: z.string().trim().min(1), provider: z.string().trim().min(1) })
@@ -21,7 +21,7 @@ export type BenchmarkProtocol = z.infer<typeof benchmarkProtocolSchema>;
 
 type Metadata = Record<string, unknown> | null | undefined;
 
-const isLobeBench = (metadata: Metadata) => metadata?.kind === LOBE_BENCH_KIND;
+const isNorthCXBench = (metadata: Metadata) => metadata?.kind === NORTHCX_BENCH_KIND;
 
 const missing = () =>
   new TRPCError({
@@ -40,12 +40,12 @@ export const benchmarkProtocolOf = (metadata: Metadata): BenchmarkProtocol | und
 };
 
 /**
- * Every run on a Lobe Bench benchmark is graded by one judge and run under one
+ * Every run on a NorthCX Bench benchmark is graded by one judge and run under one
  * set of rules, both chosen when the benchmark is made, so its scores stay
  * comparable.
  */
 export const assertNewBenchmarkStandard = (metadata: Metadata) => {
-  if (!isLobeBench(metadata)) return;
+  if (!isNorthCXBench(metadata)) return;
   if (
     !benchmarkJudgeSchema.safeParse(metadata?.judge).success ||
     !benchmarkProtocolSchema.safeParse(metadata?.protocol).success
@@ -54,11 +54,11 @@ export const assertNewBenchmarkStandard = (metadata: Metadata) => {
 };
 
 /**
- * An update never changes a Lobe Bench benchmark's judge or run rules. One
+ * An update never changes a NorthCX Bench benchmark's judge or run rules. One
  * made before they were required may get them once; after that they are fixed.
  */
 export const keepBenchmarkStandard = (next: Metadata, current: Metadata): Metadata => {
-  if (!next || !isLobeBench(current)) return next;
+  if (!next || !isNorthCXBench(current)) return next;
   const kept = { ...next };
   for (const [field, schema] of [
     ['judge', benchmarkJudgeSchema],
@@ -71,7 +71,7 @@ export const keepBenchmarkStandard = (next: Metadata, current: Metadata): Metada
 };
 
 /**
- * A run on a Lobe Bench benchmark follows the benchmark's judge and rules: a
+ * A run on a NorthCX Bench benchmark follows the benchmark's judge and rules: a
  * run configured otherwise is refused, so no client can rank a different setup
  * next to it.
  */
@@ -87,7 +87,7 @@ export const assertRunFollowsBenchmark = (
     | undefined,
   metadata: Metadata,
 ) => {
-  if (!isLobeBench(metadata)) return;
+  if (!isNorthCXBench(metadata)) return;
   const judge = benchmarkJudgeSchema.safeParse(metadata?.judge);
   const protocol = benchmarkProtocolOf(metadata);
   const differs =

@@ -47,7 +47,7 @@ export const BRANDING_CLI_PACKAGE: string = '';
  */
 export const BRANDING_REVIEW_SCRIPT_URL: string = '';
 
-export const BRANDING_PROVIDER = 'lobehub';
+export const BRANDING_PROVIDER = 'northcx';
 
 /**
  * Model ids the product provides itself rather than a model vendor. Model icons show the inbox

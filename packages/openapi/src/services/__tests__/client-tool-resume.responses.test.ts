@@ -46,13 +46,13 @@ const weatherCall = {
   apiName: 'get_weather',
   arguments: '{}',
   id: 'call_1',
-  identifier: 'lobe-client-fn',
+  identifier: 'northcx-client-fn',
 };
 const subAgentCall = {
   apiName: 'callSubAgent',
   arguments: '{}',
   id: 'call_sub',
-  identifier: 'lobe-agent',
+  identifier: 'northcx-agent',
 };
 
 const parkedState = () => ({

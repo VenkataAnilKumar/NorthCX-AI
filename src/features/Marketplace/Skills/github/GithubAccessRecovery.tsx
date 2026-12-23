@@ -13,7 +13,7 @@ import { createCreateCredModal } from '@/features/Settings/creds/features/Create
 import { personalCredsApi } from '@/features/Settings/creds/features/useCredsApi';
 import { useMarketAuth } from '@/layout/AuthProvider/MarketAuth';
 
-const GITHUB: TaskTemplateConnectorReference[] = [{ identifier: 'github', source: 'lobehub' }];
+const GITHUB: TaskTemplateConnectorReference[] = [{ identifier: 'github', source: 'northcx' }];
 
 /** The Vault entry the server reads a GitHub token from; the person pastes only the value. */
 export const GITHUB_TOKEN_PRESET = {

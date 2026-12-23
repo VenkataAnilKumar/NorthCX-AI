@@ -15,7 +15,7 @@ import { readTopicTranscript, topicTranscriptInput } from '../_helpers/topicTran
  *
  * Those runs hold a `hetero-operation` JWT, which `oidcAuth` refuses on the
  * ordinary route, so `lh topic view` failed whenever the user pointed the agent
- * at an earlier conversation — the most common thing a run asks LobeHub for.
+ * at an earlier conversation — the most common thing a run asks NorthCX for.
  * The workaround was the machine's stored login, which on a shared workspace
  * device belongs to whoever enrolled it, not to the member whose run this is.
  * This route answers with the run's own principal instead.

@@ -7,7 +7,7 @@ import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import ConnectorGate from '@/features/Integrations/ConnectorGate';
-import { LobehubSkillStatus } from '@/store/tool/slices/lobehubSkillStore/types';
+import { NorthCXSkillStatus } from '@/store/tool/slices/northcxSkillStore/types';
 
 import SkillDetail from './index';
 
@@ -18,14 +18,14 @@ const mocks = vi.hoisted(() => {
       Array<{ id: string; identifier: string; userId?: string }>
     >,
     builtinSkills: [],
-    checkLobehubSkillStatus: vi.fn(),
+    checkNorthCXSkillStatus: vi.fn(),
     composioServers: [] as Array<{ identifier: string; status: string }>,
     connectors: [] as Array<{ id: string; identifier: string }>,
     createComposioConnection: vi.fn(),
     deleteAgentSkill: vi.fn(),
     useFetchAgentBoundConnectors: vi.fn(() => ({ isValidating: false })),
     fetchConnectors: vi.fn(),
-    getLobehubSkillAuthorizeUrl: vi.fn(),
+    getNorthCXSkillAuthorizeUrl: vi.fn(),
     installBuiltinTool: vi.fn(),
     installedBuiltinIds: [] as string[],
     isAgentBoundInit: false,
@@ -34,7 +34,7 @@ const mocks = vi.hoisted(() => {
       identifier: string;
       type: string;
     }>,
-    lobehubSkillServers: [] as Array<{
+    northcxSkillServers: [] as Array<{
       identifier: string;
       isConnected: boolean;
       name: string;
@@ -51,7 +51,7 @@ const mocks = vi.hoisted(() => {
     }>,
     refreshComposioConnectionStatus: vi.fn(),
     removeComposioConnection: vi.fn(),
-    revokeLobehubSkill: vi.fn(),
+    revokeNorthCXSkill: vi.fn(),
     syncBuiltinTool: vi.fn(),
     syncPluginTools: vi.fn(),
     syncToolsFromClient: vi.fn(),
@@ -89,7 +89,7 @@ vi.mock('@northcx/const', () => ({
       connector.mcpConnectionType === 'cloud',
     ),
   isDesktop: false,
-  getLobehubSkillProviderById: (identifier: string) =>
+  getNorthCXSkillProviderById: (identifier: string) =>
     identifier === 'notion'
       ? {
           label: 'Notion',
@@ -107,10 +107,10 @@ vi.mock('react-i18next', () => ({
     ready: namespace !== 'integration' || mocks.githubLocaleReady,
     t: (key: string, options?: { defaultValue?: string; name?: string } | string) => {
       const translations: Record<string, string> = {
-        'tools.lobehubSkill.connect': 'Connect',
-        'tools.lobehubSkill.disconnect': 'Disconnect',
-        'tools.lobehubSkill.disconnectConfirm.desc': `Disconnect ${(options as { name?: string })?.name}?`,
-        'tools.lobehubSkill.disconnectConfirm.title': `Disconnect ${(options as { name?: string })?.name}`,
+        'tools.northcxSkill.connect': 'Connect',
+        'tools.northcxSkill.disconnect': 'Disconnect',
+        'tools.northcxSkill.disconnectConfirm.desc': `Disconnect ${(options as { name?: string })?.name}?`,
+        'tools.northcxSkill.disconnectConfirm.title': `Disconnect ${(options as { name?: string })?.name}`,
         'tools.legacyConnector.configure': 'Configure',
         'tools.legacyConnector.upgradeDesc':
           'This connector still uses the legacy plugin format. Configure it to finish upgrading, then manage its tool permissions here.',
@@ -132,7 +132,7 @@ vi.mock('@/features/Integrations/useConnectorConnection', () => ({
 vi.mock('@/features/Integrations/Github/RepositoryAccess', () => ({
   default: () => <div>Repository access</div>,
 }));
-vi.mock('@/features/Settings/skill/features/LobehubSkillItem', () => ({ default: () => null }));
+vi.mock('@/features/Settings/skill/features/NorthCXSkillItem', () => ({ default: () => null }));
 
 vi.mock('@/features/AgentSkillDetail', () => ({
   default: () => <div data-testid="agent-skill-detail" />,
@@ -184,13 +184,13 @@ vi.mock('@/store/tool/selectors', () => ({
       ): (typeof mocks.toolState.composioServers)[number] | undefined =>
         state.composioServers.find((server) => server.identifier === identifier),
   },
-  lobehubSkillStoreSelectors: {
+  northcxSkillStoreSelectors: {
     getServerByIdentifier:
       (identifier: string) =>
       (
         state: typeof mocks.toolState,
-      ): (typeof mocks.toolState.lobehubSkillServers)[number] | undefined =>
-        state.lobehubSkillServers.find((server) => server.identifier === identifier),
+      ): (typeof mocks.toolState.northcxSkillServers)[number] | undefined =>
+        state.northcxSkillServers.find((server) => server.identifier === identifier),
   },
 }));
 
@@ -233,7 +233,7 @@ const connectedNotionServer = () => ({
   identifier: 'notion',
   isConnected: true,
   name: 'Notion',
-  status: LobehubSkillStatus.CONNECTED,
+  status: NorthCXSkillStatus.CONNECTED,
 });
 
 describe('SkillDetail', () => {
@@ -246,13 +246,13 @@ describe('SkillDetail', () => {
     mocks.toolState.connectors = [];
     mocks.toolState.installedBuiltinIds = [];
     mocks.toolState.installedPlugins = [];
-    mocks.toolState.lobehubSkillServers = [];
+    mocks.toolState.northcxSkillServers = [];
   });
 
   it.each([true, false])(
     'shows no library install action on a bundled skill detail (previously installed: %s)',
     (installed) => {
-      const identifier = 'lobe-artifacts';
+      const identifier = 'northcx-artifacts';
       mocks.toolState.installedBuiltinIds = installed ? [identifier] : [];
       render(<SkillDetail identifier={identifier} type="builtin-skill" />);
       expect(screen.getByText(identifier)).toBeInTheDocument();
@@ -321,10 +321,10 @@ describe('SkillDetail', () => {
     ).toBeInTheDocument();
   });
 
-  it('shows a disconnect action for a connected LobeHub connector without configurable tools', async () => {
-    mocks.toolState.lobehubSkillServers = [connectedNotionServer()];
+  it('shows a disconnect action for a connected NorthCX connector without configurable tools', async () => {
+    mocks.toolState.northcxSkillServers = [connectedNotionServer()];
 
-    render(<SkillDetail identifier="notion" type="lobehub-connector" />);
+    render(<SkillDetail identifier="notion" type="northcx-connector" />);
 
     expect(
       await screen.findByText('This skill does not expose configurable tool permissions.'),
@@ -334,33 +334,33 @@ describe('SkillDetail', () => {
     expect(mocks.toolState.syncToolsFromClient).not.toHaveBeenCalled();
   });
 
-  it('keeps a workspace member read-only on a LobeHub connector the workspace shares', async () => {
+  it('keeps a workspace member read-only on a NorthCX connector the workspace shares', async () => {
     mocks.permissions.manage_settings = false;
-    mocks.toolState.lobehubSkillServers = [connectedNotionServer()];
+    mocks.toolState.northcxSkillServers = [connectedNotionServer()];
 
-    render(<SkillDetail identifier="notion" type="lobehub-connector" />);
+    render(<SkillDetail identifier="notion" type="northcx-connector" />);
 
     expect(await screen.findByRole('button', { name: 'Disconnect' })).toBeDisabled();
   });
 
   it('names the member a workspace borrows the authorization from and offers to replace it', async () => {
-    mocks.toolState.lobehubSkillServers = [
+    mocks.toolState.northcxSkillServers = [
       { ...connectedNotionServer(), reference: { sourceDisplayName: 'Ada', sourceUserId: 'u1' } },
     ];
 
-    render(<SkillDetail identifier="notion" type="lobehub-connector" />);
+    render(<SkillDetail identifier="notion" type="northcx-connector" />);
 
     expect(
-      await screen.findByText('tools.lobehubSkill.reference.note', { exact: false }),
+      await screen.findByText('tools.northcxSkill.reference.note', { exact: false }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: /tools\.lobehubSkill\.reference\.replace/ }),
+      screen.getByRole('button', { name: /tools\.northcxSkill\.reference\.replace/ }),
     ).toBeEnabled();
   });
 
-  it('syncs LobeHub tools and passes the disconnect action into connector permissions detail', async () => {
+  it('syncs NorthCX tools and passes the disconnect action into connector permissions detail', async () => {
     mocks.toolState.connectors = [{ id: 'connector-1', identifier: 'notion' }];
-    mocks.toolState.lobehubSkillServers = [
+    mocks.toolState.northcxSkillServers = [
       {
         ...connectedNotionServer(),
         tools: [
@@ -373,7 +373,7 @@ describe('SkillDetail', () => {
       },
     ];
 
-    render(<SkillDetail identifier="notion" type="lobehub-connector" />);
+    render(<SkillDetail identifier="notion" type="northcx-connector" />);
 
     expect(await screen.findByTestId('connector-detail')).toHaveTextContent('connector-1');
     expect(screen.getByRole('button', { name: 'Disconnect' })).toBeInTheDocument();
@@ -396,7 +396,7 @@ describe('SkillDetail', () => {
   it('only leaves connector permissions detail after disconnect actually succeeds', async () => {
     const user = userEvent.setup();
     mocks.toolState.connectors = [{ id: 'connector-1', identifier: 'notion' }];
-    mocks.toolState.lobehubSkillServers = [
+    mocks.toolState.northcxSkillServers = [
       {
         ...connectedNotionServer(),
         tools: [
@@ -410,9 +410,9 @@ describe('SkillDetail', () => {
     mocks.confirmModal.mockImplementation(({ onOk }: { onOk?: () => Promise<void> }) => {
       void onOk?.();
     });
-    mocks.toolState.revokeLobehubSkill.mockResolvedValue(undefined);
+    mocks.toolState.revokeNorthCXSkill.mockResolvedValue(undefined);
 
-    render(<SkillDetail identifier="notion" type="lobehub-connector" />);
+    render(<SkillDetail identifier="notion" type="northcx-connector" />);
 
     await user.click(await screen.findByRole('button', { name: 'Disconnect' }));
 
@@ -435,16 +435,16 @@ describe('SkillDetail', () => {
       ],
     };
     mocks.toolState.connectors = [{ id: 'connector-1', identifier: 'notion' }];
-    mocks.toolState.lobehubSkillServers = [server];
+    mocks.toolState.northcxSkillServers = [server];
     mocks.confirmModal.mockImplementation(({ onOk }: { onOk?: () => Promise<void> }) => {
       void onOk?.();
     });
-    mocks.toolState.revokeLobehubSkill.mockImplementation(async () => {
+    mocks.toolState.revokeNorthCXSkill.mockImplementation(async () => {
       server.isConnected = false;
-      server.status = LobehubSkillStatus.NOT_CONNECTED;
+      server.status = NorthCXSkillStatus.NOT_CONNECTED;
     });
 
-    render(<SkillDetail identifier="notion" type="lobehub-connector" />);
+    render(<SkillDetail identifier="notion" type="northcx-connector" />);
 
     await user.click(await screen.findByRole('button', { name: 'Disconnect' }));
 

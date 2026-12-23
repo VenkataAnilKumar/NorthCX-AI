@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import {
   EvalRunListSchema,
@@ -113,7 +113,7 @@ const datasetRow = {
   workspaceId: null,
 };
 
-const service = () => new EvalService({} as LobeChatDatabase, 'user-1', 'ws-1');
+const service = () => new EvalService({} as NorthCXDatabase, 'user-1', 'ws-1');
 
 beforeEach(() => {
   vi.clearAllMocks();

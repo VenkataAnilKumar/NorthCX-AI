@@ -18,7 +18,7 @@ import InstallResult from '@/features/Messenger/InstallResult';
 import IntegrationDetail from '@/features/Messenger/IntegrationDetail';
 import ComposioSkillItem from '@/features/Settings/skill/features/ComposioSkillItem';
 import SkillDetail from '@/features/Settings/skill/features/SkillDetail';
-import { useSkillConnect } from '@/features/SkillStore/SkillList/LobeHub/useSkillConnect';
+import { useSkillConnect } from '@/features/SkillStore/SkillList/NorthCX/useSkillConnect';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';
 import { useToolStore } from '@/store/tool';
@@ -82,7 +82,7 @@ const hostOf = (url: string) => {
 };
 
 /**
- * "+ Connect" for an app connected as a LobeHub or Composio tool. Arriving with
+ * "+ Connect" for an app connected as a NorthCX or Composio tool. Arriving with
  * `?connect=1` (the catalog's `+`) starts it once, then drops the flag so a
  * reload or Back does not sign in again.
  */
@@ -99,7 +99,7 @@ const ConnectButton = memo<{
     serverName: app.name,
     type: app.tool.type,
   });
-  // Connecting a workspace's LobeHub Skill is for its admins (`canManage`).
+  // Connecting a workspace's NorthCX Skill is for its admins (`canManage`).
   const allowed = canCreate && canEdit && canManage;
   const started = useRef(false);
 
@@ -143,8 +143,8 @@ const InfoCard = memo<{ app: MarketplaceApp }>(({ app }) => {
   const { integrator, vendor, vendorUrl } = getAppFacts(app);
   const { tool } = app;
   const readme =
-    tool?.type === 'lobehub'
-      ? t(`tools.lobehubSkill.providers.${tool.provider.id}.readme`, {
+    tool?.type === 'northcx'
+      ? t(`tools.northcxSkill.providers.${tool.provider.id}.readme`, {
           defaultValue: tool.provider.readme,
           ns: 'setting',
         })
@@ -201,7 +201,7 @@ export default function AppDetail() {
   const { t } = useTranslation(['discover', 'setting']);
   const summaryOf = useAppSummary();
   const { heroIconSize, space3xl, titleFontSize } = useDensityTokens();
-  const { apps, composioServers, lobehubEnabled, loading, error, retry } = useMarketplaceApps();
+  const { apps, composioServers, northcxEnabled, loading, error, retry } = useMarketplaceApps();
   const app = apps.find((entry) => entry.id === appId);
   const tool = app?.tool;
   const channel = app?.channel;
@@ -228,7 +228,7 @@ export default function AppDetail() {
   };
 
   const connectorPage = !!app && (hasConnectorPage(app.id) || app.toolConnected);
-  const inlineTool = app && getInlineConnectTool(app, lobehubEnabled);
+  const inlineTool = app && getInlineConnectTool(app, northcxEnabled);
 
   return (
     <div
@@ -326,7 +326,7 @@ export default function AppDetail() {
                       <ConnectorDetailEmbeddedContext value>
                         <SkillDetail
                           identifier={app.id}
-                          type={tool.type === 'lobehub' ? 'lobehub-connector' : 'plugin'}
+                          type={tool.type === 'northcx' ? 'northcx-connector' : 'plugin'}
                           visibility={visibility}
                         />
                       </ConnectorDetailEmbeddedContext>

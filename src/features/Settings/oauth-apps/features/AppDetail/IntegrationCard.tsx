@@ -21,7 +21,7 @@ const styles = stylex.create({
     overflow: 'auto',
     maxHeight: '180px',
     paddingBlock: '10px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderRadius: cssVar.borderRadius,
     fontSize: '13px',
     lineHeight: 1.6,

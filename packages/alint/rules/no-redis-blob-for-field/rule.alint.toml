@@ -1,9 +1,9 @@
 name = "no-redis-blob-for-field"
 builtInAgent = "basic-structured"
 instruction = """
-You are reviewing one TypeScript file from the LobeHub backend: the agent runtime, its coordinator and state managers, operation control, step execution and Hono/TRPC handlers that touch Redis.
+You are reviewing one TypeScript file from the NorthCX backend: the agent runtime, its coordinator and state managers, operation control, step execution and Hono/TRPC handlers that touch Redis.
 
-Team rule: do not download a large Redis value to read one small field of it. Hosted Redis bills bandwidth, and the `agent_runtime_state:op_*` blob grows large on long runs; most reads of it only compared its `status`. lobehub#23210 added `loadAgentStatus` (one hash field written in the same MULTI as the blob), so status checks stop downloading the blob.
+Team rule: do not download a large Redis value to read one small field of it. Hosted Redis bills bandwidth, and the `agent_runtime_state:op_*` blob grows large on long runs; most reads of it only compared its `status`. northcx#23210 added `loadAgentStatus` (one hash field written in the same MULTI as the blob), so status checks stop downloading the blob.
 
 Report this, anchored on the line of the load call: `loadAgentState(...)`, `stateManager.loadAgentState(...)`, `coordinator.loadAgentState(...)`, or `JSON.parse(await redis.get(<state key>))` inside a function whose whole body uses the loaded state for one thing and then returns or stops using it: only `status` (`?.status`, `.status === ...`, `isTerminal(state.status)`), only one other scalar such as `stepCount`, `interruption` or one `host.*` flag, or only presence (`!state`, `if (state)`) when the check runs in a loop, a poll or a per-event path. Report a load inside a loop over many operations (`for`, `map`, `pMap`, `Promise.all`) when the loop body reads only a few small scalars or a small metadata projection (`status`, `origin`, a few `clientLlmWait.*` fields) and discards the blob. The message names the field actually used and where the load runs (a poll, a save path, a per-step check, a handler); the suggestion names the narrow read: `loadAgentStatus(operationId)`, a metadata-hash `hget`, or a dedicated small key written beside the blob.
 

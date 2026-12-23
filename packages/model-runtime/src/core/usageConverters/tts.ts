@@ -4,7 +4,7 @@ import type { Pricing } from 'model-bank';
 
 import { withUsageCost } from './utils/withUsageCost';
 
-const log = debug('lobe-cost:convertTextToSpeechUsage');
+const log = debug('northcx-cost:convertTextToSpeechUsage');
 
 /**
  * Characters billed for a TTS input. Counts Unicode code points, so a CJK character or

@@ -42,11 +42,11 @@ const signedRequest = (
   { secret = SECRET, timestamp = Math.floor(Date.now() / 1000) } = {},
 ) => {
   const body = typeof payload === 'string' ? payload : JSON.stringify(payload);
-  return new Request('https://lobehub.test/api/agent/webhooks/custom/my-bot', {
+  return new Request('https://northcx.test/api/agent/webhooks/custom/my-bot', {
     body,
     headers: {
-      'X-LobeHub-Signature': signWebhookPayload(secret, timestamp, body),
-      'X-LobeHub-Timestamp': String(timestamp),
+      'X-NorthCX-Signature': signWebhookPayload(secret, timestamp, body),
+      'X-NorthCX-Timestamp': String(timestamp),
     },
     method: 'POST',
   });
@@ -133,7 +133,7 @@ describe('BotWebhookAdapter.handleWebhook (inbound)', () => {
     const { adapter, processMessage } = await makeAdapter();
 
     const res = await adapter.handleWebhook(
-      new Request('https://lobehub.test/x', {
+      new Request('https://northcx.test/x', {
         body: JSON.stringify({ message: MESSAGE, type: 'message' }),
         method: 'POST',
       }),
@@ -213,12 +213,12 @@ describe('BotWebhookAdapter.handleWebhook (inbound)', () => {
       },
     });
 
-    const request = new Request('https://lobehub.test/api/agent/webhooks/custom/my-bot', {
+    const request = new Request('https://northcx.test/api/agent/webhooks/custom/my-bot', {
       body,
       duplex: 'half',
       headers: {
-        'X-LobeHub-Signature': signWebhookPayload(SECRET, 1, ''),
-        'X-LobeHub-Timestamp': '1',
+        'X-NorthCX-Signature': signWebhookPayload(SECRET, 1, ''),
+        'X-NorthCX-Timestamp': '1',
       },
       method: 'POST',
     } as RequestInit & { duplex: 'half' });
@@ -242,7 +242,7 @@ describe('BotWebhookAdapter.postMessage (outbound)', () => {
     const [request] = postSignedWebhook.mock.calls[0];
     expect(request.url).toBe(TARGET.callbackUrl);
     expect(request.secret).toBe(SECRET);
-    expect(request.headers['X-LobeHub-Event-Type']).toBe('bot.message.created');
+    expect(request.headers['X-NorthCX-Event-Type']).toBe('bot.message.created');
     const event = JSON.parse(request.body);
     expect(event).toMatchObject({
       botId: 'my-bot',
@@ -257,7 +257,7 @@ describe('BotWebhookAdapter.postMessage (outbound)', () => {
       type: 'bot.message.created',
     });
     expect(event.id).toMatch(/^evt_/);
-    expect(request.headers['X-LobeHub-Event-Id']).toBe(event.id);
+    expect(request.headers['X-NorthCX-Event-Id']).toBe(event.id);
   });
 
   it('throws when the callback URL refuses the event, so the failure is reported', async () => {

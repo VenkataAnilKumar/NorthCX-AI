@@ -4,10 +4,10 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AgentSkillModel } from '../agentSkill';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const importUserId = 'askcov-import-user';
 const importWorkspaceId = 'askcov-import-ws';
@@ -155,11 +155,11 @@ describe('AgentSkillModel findGitHubInstalls', () => {
 
   it('returns GitHub installs only', async () => {
     await seed('gh.upstream', {
-      upstream: { owner: 'lobehub', path: 'skills/a/SKILL.md', ref: 'HEAD', repo: 'skills' },
+      upstream: { owner: 'northcx', path: 'skills/a/SKILL.md', ref: 'HEAD', repo: 'skills' },
       source: 'market',
     });
     await seed('gh.legacy', {
-      manifest: { sourceUrl: 'https://github.com/lobehub/skills/tree/main/skills/b' },
+      manifest: { sourceUrl: 'https://github.com/northcx/skills/tree/main/skills/b' },
       source: 'market',
     });
     // Neither of these is a GitHub install.
@@ -171,14 +171,14 @@ describe('AgentSkillModel findGitHubInstalls', () => {
     expect(installs.map((skill) => skill.identifier).sort()).toEqual(['gh.legacy', 'gh.upstream']);
     // The full item is returned, so the caller can compare the installed revision.
     expect(installs.find((skill) => skill.identifier === 'gh.upstream')?.upstream).toMatchObject({
-      owner: 'lobehub',
+      owner: 'northcx',
       repo: 'skills',
     });
   });
 
   it('keeps another user’s installs out of the list', async () => {
     await seed('mine.upstream', {
-      upstream: { owner: 'lobehub', path: 'skills/a/SKILL.md', ref: 'HEAD', repo: 'skills' },
+      upstream: { owner: 'northcx', path: 'skills/a/SKILL.md', ref: 'HEAD', repo: 'skills' },
       source: 'market',
     });
 

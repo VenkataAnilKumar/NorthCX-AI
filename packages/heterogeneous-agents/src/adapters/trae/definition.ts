@@ -4,7 +4,7 @@ export const traeDefinition = {
   cliDetection: {
     // The official binary and the unrelated open-source trajectory runner both
     // identify themselves as `trae-cli`. Distinguish them by the ACP runtime
-    // LobeHub actually needs rather than by executable name or version banner.
+    // NorthCX actually needs rather than by executable name or version banner.
     validateHelpArgs: ['acp', 'serve', '--help'],
     validateHelpKeywords: ['Start the ACP server', '--yolo'],
     validateKeywords: ['trae', 'traecode'],

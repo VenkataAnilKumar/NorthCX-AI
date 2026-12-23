@@ -5,13 +5,13 @@ import { getTestDB } from '../../../core/getTestDB';
 import { documents, files, knowledgeBaseFiles, knowledgeBases } from '../../../schemas/file';
 import { users } from '../../../schemas/user';
 import { workspaces } from '../../../schemas/workspace';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { KnowledgeRepo } from '../index';
 
 const me = 'home-items-me';
 const mate = 'home-items-mate';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 let workspaceId = '';
 

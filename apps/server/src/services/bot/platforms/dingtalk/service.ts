@@ -49,7 +49,7 @@ import { sendDingTalkAttachments } from './sendAttachments';
 import { formatDingTalkThreadId, parseDingTalkChannelId } from './threadId';
 
 /**
- * `lobe-message` runtime for DingTalk robots.
+ * `northcx-message` runtime for DingTalk robots.
  *
  * Only `sendMessage` is possible: DingTalk robots have no history, search,
  * edit, reaction, pin, member or channel-listing API (protocol-spec §6.5).

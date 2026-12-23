@@ -21,7 +21,7 @@ import { GATEWAY_SYNC_CONCURRENCY, GATEWAY_SYNC_STALE_DISCONNECT_LIMIT } from '.
 import { hostDesiredSlice, hostGatedSlice, hostRefusesPlatform } from './state';
 import type { ActualConnectionsSnapshot, DesiredGatewayConnection, HostDrainCounts } from './types';
 
-const log = debug('lobe-server:service:gateway');
+const log = debug('northcx-server:service:gateway');
 
 /**
  * Phase 1 for one host: remove what should no longer be there (paid-gated

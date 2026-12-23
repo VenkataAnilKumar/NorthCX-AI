@@ -15,7 +15,7 @@ import { convertImageUrlToFile } from '../contextBuilders/openai';
 import { convertOpenAIImageUsage } from '../usageConverters/openai';
 import { applyImageOutputParams, resolveImageOutputMimeType } from './imageOutputParams';
 
-const log = createDebug('lobe-image:openai-compatible');
+const log = createDebug('northcx-image:openai-compatible');
 
 interface CreateOpenAICompatibleImageOptions {
   pricingContext?: CreateImageMethodOptions['pricingContext'];

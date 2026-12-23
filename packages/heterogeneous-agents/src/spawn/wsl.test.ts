@@ -146,7 +146,7 @@ describe('buildWslSpawnPlan', () => {
   });
 
   it('forwards the variables the spawn site set through WSLENV, not argv', () => {
-    vi.stubEnv('LOBEHUB_JWT', 'inherited-token');
+    vi.stubEnv('NORTHCX_JWT', 'inherited-token');
     vi.stubEnv('HOMEPATH', '\\Users\\me');
     const env = {
       ...process.env,
@@ -161,7 +161,7 @@ describe('buildWslSpawnPlan', () => {
 
     expect(forwarded).toContain('EXISTING/p');
     expect(forwarded).toContain('CUSTOM_FLAG/u');
-    expect(forwarded).toContain('LOBEHUB_JWT/u');
+    expect(forwarded).toContain('NORTHCX_JWT/u');
     expect(forwarded.some((entry) => /^(?:HOME|PATH|HOMEPATH)\//i.test(entry))).toBe(false);
     expect(plan.args.join(' ')).not.toContain('inherited-token');
   });
@@ -171,10 +171,10 @@ describe('probe output', () => {
   it('reads the PATH and absolute command paths, skipping banners and aliases', () => {
     const probe = parseWslProbeOutput(
       probeOutput([
-        '__LOBEHUB_WSL_PATH__=/home/me/.local/bin:/usr/bin',
-        '__LOBEHUB_WSL_CMD__=agent=/home/me/.local/bin/agent',
-        '__LOBEHUB_WSL_CMD__=claude=alias claude=~/.claude/local/claude',
-        '__LOBEHUB_WSL_CMD__=dsh=/home/me/.nvm/versions/node/v22/bin/dsh',
+        '__NORTHCX_WSL_PATH__=/home/me/.local/bin:/usr/bin',
+        '__NORTHCX_WSL_CMD__=agent=/home/me/.local/bin/agent',
+        '__NORTHCX_WSL_CMD__=claude=alias claude=~/.claude/local/claude',
+        '__NORTHCX_WSL_CMD__=dsh=/home/me/.nvm/versions/node/v22/bin/dsh',
       ]),
     );
 
@@ -189,10 +189,10 @@ describe('probe output', () => {
     const probe = parseWslProbeOutput(
       probeOutput([
         // WSL appends Windows' PATH: Windows npm's sh shim isn't a Linux CLI.
-        '__LOBEHUB_WSL_CMD__=codex=/mnt/c/Users/me/AppData/Roaming/npm/codex',
-        '__LOBEHUB_WSL_CMD__=codex=/home/me/.nvm/versions/node/v22.3.0/bin/codex',
-        '__LOBEHUB_WSL_CMD__=codex=/home/me/.nvm/versions/node/v22.3.0/bin/codex',
-        '__LOBEHUB_WSL_CMD__=codex=/home/me/.nvm/versions/node/v18.20.0/bin/codex',
+        '__NORTHCX_WSL_CMD__=codex=/mnt/c/Users/me/AppData/Roaming/npm/codex',
+        '__NORTHCX_WSL_CMD__=codex=/home/me/.nvm/versions/node/v22.3.0/bin/codex',
+        '__NORTHCX_WSL_CMD__=codex=/home/me/.nvm/versions/node/v22.3.0/bin/codex',
+        '__NORTHCX_WSL_CMD__=codex=/home/me/.nvm/versions/node/v18.20.0/bin/codex',
       ]),
     );
 
@@ -217,12 +217,12 @@ describe('findWslCommandCandidates', () => {
       if (args[1] === 'Ubuntu') {
         return {
           stdout: probeOutput([
-            '__LOBEHUB_WSL_PATH__=/home/me/bin:/usr/bin',
-            '__LOBEHUB_WSL_CMD__=agent=/home/me/.local/bin/agent',
+            '__NORTHCX_WSL_PATH__=/home/me/bin:/usr/bin',
+            '__NORTHCX_WSL_CMD__=agent=/home/me/.local/bin/agent',
           ]),
         };
       }
-      return { stdout: probeOutput(['__LOBEHUB_WSL_PATH__=/usr/bin']) };
+      return { stdout: probeOutput(['__NORTHCX_WSL_PATH__=/usr/bin']) };
     });
 
     await expect(findWslCommandCandidates('agent')).resolves.toEqual([
@@ -276,8 +276,8 @@ describe('findWslCommandCandidates', () => {
         ? { stdout: 'Ubuntu\n' }
         : {
             stdout: probeOutput([
-              '__LOBEHUB_WSL_CMD__=codex=/usr/local/bin/codex',
-              '__LOBEHUB_WSL_CMD__=codex=/home/me/.nvm/versions/node/v22.3.0/bin/codex',
+              '__NORTHCX_WSL_CMD__=codex=/usr/local/bin/codex',
+              '__NORTHCX_WSL_CMD__=codex=/home/me/.nvm/versions/node/v22.3.0/bin/codex',
             ]),
           },
     );
@@ -296,7 +296,7 @@ describe('findWslCommandCandidates', () => {
         // WSL's service still starting after a reboot.
         return listed === 1 ? { code: 1 } : { stdout: 'Ubuntu\n' };
       }
-      return { stdout: probeOutput(['__LOBEHUB_WSL_CMD__=agent=/usr/local/bin/agent']) };
+      return { stdout: probeOutput(['__NORTHCX_WSL_CMD__=agent=/usr/local/bin/agent']) };
     });
 
     await expect(findWslCommandCandidates('agent')).resolves.toEqual([]);
@@ -312,7 +312,7 @@ describe('findWslCommandCandidates', () => {
       attempt += 1;
       return attempt === 1
         ? { code: 1 }
-        : { stdout: probeOutput(['__LOBEHUB_WSL_CMD__=agent=/usr/local/bin/agent']) };
+        : { stdout: probeOutput(['__NORTHCX_WSL_CMD__=agent=/usr/local/bin/agent']) };
     });
 
     await expect(findWslCommandCandidates('agent')).resolves.toEqual([]);

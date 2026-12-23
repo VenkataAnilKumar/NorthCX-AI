@@ -411,7 +411,7 @@ describe('local file preview replica', () => {
       answer(
         textPreview('<p>v1</p>', {
           contentType: 'text/html',
-          resourceBaseUrl: 'lobe-local://preview/token/',
+          resourceBaseUrl: 'northcx-local://preview/token/',
         }),
       );
     });
@@ -422,7 +422,7 @@ describe('local file preview replica', () => {
     expect(result.current.preview).toEqual(
       textPreview('<p>saved</p>', {
         contentType: 'text/html',
-        resourceBaseUrl: 'lobe-local://preview/token/',
+        resourceBaseUrl: 'northcx-local://preview/token/',
       }),
     );
   });

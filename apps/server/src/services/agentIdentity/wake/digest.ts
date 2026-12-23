@@ -9,7 +9,7 @@ import type { AgentAccountView } from '@/database/models/agentAccount';
 import { AgentAccountModel } from '@/database/models/agentAccount';
 import type { AgentInboxEntry } from '@/database/models/agentInbox';
 import { AgentInboxModel } from '@/database/models/agentInbox';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { appEnv } from '@/envs/app';
 import { AiAgentService } from '@/server/services/aiAgent';
 import { QueueService } from '@/server/services/queue';
@@ -20,7 +20,7 @@ import { buildInboxTopicTitle, fenceUntrustedInbox, toUntrustedInboxEntry } from
 import type { ResolvedWakeConfig } from './config';
 import { resolveWakeConfig } from './config';
 
-const log = debug('lobe-server:agent-identity:mail-digest');
+const log = debug('northcx-server:agent-identity:mail-digest');
 
 export const DIGEST_FLUSH_ENDPOINT = '/api/agent/accounts/digest-flush';
 
@@ -112,7 +112,7 @@ export type DigestRunStarter = (input: {
 
 /** Production starter: one run in a fresh topic, stamped as an inbox event like a single wake. */
 export const createDigestRunStarter =
-  (db: LobeChatDatabase): DigestRunStarter =>
+  (db: NorthCXDatabase): DigestRunStarter =>
   async ({ account, messages }) => {
     const service = new AiAgentService(db, account.userId, {
       workspaceId: account.workspaceId ?? undefined,
@@ -148,7 +148,7 @@ export type DigestFlushResult =
  * too: the batch itself is done, and the retry finishes the leftover mail.
  */
 export const runDigestFlush = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   payload: DigestFlushPayload,
   startRun: DigestRunStarter = createDigestRunStarter(db),
 ): Promise<DigestFlushResult> => {

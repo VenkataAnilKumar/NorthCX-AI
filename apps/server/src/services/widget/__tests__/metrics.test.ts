@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { metricPoints, users } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { eq } from 'drizzle-orm';
@@ -9,7 +9,7 @@ import { WidgetModel } from '@/database/models/widget';
 import { recordWidgetMetrics } from '../metrics';
 
 const userId = 'widget-metrics-user';
-let db: LobeChatDatabase;
+let db: NorthCXDatabase;
 
 beforeEach(async () => {
   db = await getTestDB();

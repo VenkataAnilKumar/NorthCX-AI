@@ -5,7 +5,7 @@ import { ProjectModel } from '@/database/models/project';
 import { traceDiscoveryStage } from '../discoveryTracing';
 import type { ToolDiscoveryDeps } from './types';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 export interface ProjectToolScope {
   /** The project links at least one enabled knowledge base the caller can read. */
@@ -38,7 +38,7 @@ export const readProjectToolScope = async (
         projectModel.getEnabledKnowledgeBaseIds(projectId),
       ]);
       if (!project) return NO_PROJECT;
-      // A cleared main agent falls back to LobeAI, the same as every project read.
+      // A cleared main agent falls back to NorthCXAI, the same as every project read.
       const [{ coordinatorAgentId }] = await projectModel.resolveCoordinatorAgents([project]);
       return {
         hasKnowledgeBases: knowledgeBaseIds.length > 0,

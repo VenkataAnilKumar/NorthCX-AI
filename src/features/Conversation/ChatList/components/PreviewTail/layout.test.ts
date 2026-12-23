@@ -99,7 +99,7 @@ describe('resolvePreviewProcess', () => {
         apiName: 'search',
         arguments: '{}',
         id: 'call_1',
-        identifier: 'lobe-web-browsing',
+        identifier: 'northcx-web-browsing',
         result_msg_id: 'msg_result',
         type: 'builtin',
       },

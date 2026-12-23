@@ -73,7 +73,7 @@ const AgentStreaming = memo<BuiltinStreamingProps<AgentArgs>>(({ args, toolCallI
             justify={'space-between'}
           >
             <Text className={stylex.props(styles.label).className}>
-              {t('builtins.lobe-claude-code.agent.instruction')}
+              {t('builtins.northcx-claude-code.agent.instruction')}
             </Text>
             {subagentThread && (
               <Button

@@ -54,14 +54,14 @@ describe('withSubAgentMessages', () => {
     const spawn = await toolMessage({
       apiName: 'callSubAgent',
       content: 'Sub-agent summary: posted the release note.',
-      identifier: 'lobe-agent',
+      identifier: 'northcx-agent',
       topicId: topic.id,
     });
     const subAgent = await isolationThread(topic.id, spawn.id, 'Release poster');
     const nestedSpawn = await toolMessage({
       apiName: 'callSubAgent',
       content: 'Nested summary.',
-      identifier: 'lobe-agent',
+      identifier: 'northcx-agent',
       threadId: subAgent.id,
       topicId: topic.id,
     });
@@ -92,8 +92,8 @@ describe('withSubAgentMessages', () => {
     expect(evidence).toContain('[sub-agent: …] was made by a sub-agent the agent started');
     const lines = evidence.split('\n').filter((line) => /^\d+\. /.test(line));
     expect(lines).toEqual([
-      expect.stringMatching(/^1\. lobe-agent\.callSubAgent\(/),
-      expect.stringMatching(/^2\. \[sub-agent: Release poster\] lobe-agent\.callSubAgent\(/),
+      expect.stringMatching(/^1\. northcx-agent\.callSubAgent\(/),
+      expect.stringMatching(/^2\. \[sub-agent: Release poster\] northcx-agent\.callSubAgent\(/),
       expect.stringMatching(/^3\. \[sub-agent: Checker\] slack-mcp\.readChannel\(/),
       expect.stringMatching(/^4\. \[sub-agent: Release poster\] slack-mcp\.postMessage\(/),
     ]);

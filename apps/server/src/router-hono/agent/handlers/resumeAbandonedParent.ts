@@ -1,11 +1,11 @@
 import debug from 'debug';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { AbandonedSubAgentResume } from '@/server/services/agentRuntime';
 import { deliverWebhook } from '@/server/services/agentRuntime/hooks/HookDispatcher';
 import { AiAgentService } from '@/server/services/aiAgent';
 
-const log = debug('lobe-server:agent:resume-abandoned-parent');
+const log = debug('northcx-server:agent:resume-abandoned-parent');
 
 /**
  * Resume the parent of an abandoned sub-agent. Whoever abandoned the child
@@ -27,7 +27,7 @@ const log = debug('lobe-server:agent:resume-abandoned-parent');
  * parent as handled while it stays parked forever.
  */
 export async function resumeAbandonedParent(
-  serverDB: LobeChatDatabase,
+  serverDB: NorthCXDatabase,
   operationId: string,
   resume: AbandonedSubAgentResume,
 ): Promise<void> {

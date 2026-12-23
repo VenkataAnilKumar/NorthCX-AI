@@ -19,7 +19,7 @@ vi.mock('@/database/models/user', () => ({ UserModel: { getEmailsByIds: async ()
 vi.mock('@/database/server', () => ({ getServerDB: async () => ({}) }));
 
 const operationId = 'queued-eval-operation';
-const alias = 'lobe-web-browsing';
+const alias = 'northcx-web-browsing';
 const snapshots = {
   [alias]: {
     connectorId: 'exact-connection',

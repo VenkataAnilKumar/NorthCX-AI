@@ -3,7 +3,7 @@ import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
 
 import type { NewTaskExternalLink, TaskExternalLinkItem } from '../schemas';
 import { taskExternalLinks, tasks } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 
 export type TaskExternalLinkCreate = Omit<
   NewTaskExternalLink,
@@ -18,11 +18,11 @@ export type TaskExternalLinkWithTask = TaskExternalLinkItem & { taskIdentifier: 
  * item maps to at most one task per scope.
  */
 export class TaskExternalLinkModel {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
   private readonly workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

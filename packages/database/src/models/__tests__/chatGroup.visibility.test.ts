@@ -2,7 +2,7 @@
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { getTestDB } from '../../core/getTestDB';
 import {
@@ -20,7 +20,7 @@ const otherUserId = 'cg-vis-other';
 const workspaceId = 'cg-vis-workspace';
 const foreignWorkspaceId = 'cg-vis-foreign-workspace';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const personalModel = new ChatGroupModel(serverDB, userId);
 const workspaceModel = new ChatGroupModel(serverDB, userId, workspaceId);

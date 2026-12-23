@@ -16,10 +16,10 @@ const configFingerprint = (config: SandboxRuntimeConfig): string => JSON.stringi
 /**
  * Set in every fenced process, so a program that needs what the fence withholds
  * (e.g. Artideck's `adeck`, which talks to a local hub) can say it does not work
- * in LobeHub's sandbox instead of failing with a network error. A fixed marker,
- * not a passthrough: the run's other `LOBEHUB_*` ids stay outside the fence.
+ * in NorthCX's sandbox instead of failing with a network error. A fixed marker,
+ * not a passthrough: the run's other `NORTHCX_*` ids stay outside the fence.
  */
-const SANDBOX_MARKER_KEY = 'LOBEHUB_SANDBOX';
+const SANDBOX_MARKER_KEY = 'NORTHCX_SANDBOX';
 const SANDBOX_MARKER_VALUE = '1';
 
 export class SrtSandboxRuntime {

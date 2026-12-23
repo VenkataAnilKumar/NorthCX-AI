@@ -4,7 +4,7 @@ import { TRPCError } from '@trpc/server';
 import { pageShareRouter } from '@/business/server/lambda-routers/pageShare';
 import { DocumentModel } from '@/database/models/document';
 import type { DocumentItem } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { appEnv } from '@/envs/app';
 import { isValidEditorData } from '@/libs/editor/isValidEditorData';
 import { DOCUMENT_EDITOR_DATA_MAX_LENGTH } from '@/server/routers/lambda/_schema/documentHistory';
@@ -198,7 +198,7 @@ export class DocumentRestService extends BaseService {
   private readonly documentModel: DocumentModel;
   private readonly documentService: DocumentService;
 
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
     this.ctx = { userId: this.userId, workspaceId };
     this.documentModel = new DocumentModel(db, this.userId, workspaceId);

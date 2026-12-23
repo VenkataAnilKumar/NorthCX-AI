@@ -1,4 +1,4 @@
-export const ROUTED_ACCOUNT_ENV = 'LOBEHUB_ROUTED_ACCOUNT_ID';
+export const ROUTED_ACCOUNT_ENV = 'NORTHCX_ROUTED_ACCOUNT_ID';
 
 /** One subscription account the server routed a device run to. */
 export interface RoutedSubscriptionAccount {

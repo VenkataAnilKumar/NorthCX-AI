@@ -1,8 +1,8 @@
-const PREV_KEY = 'LOBE_GLOBAL';
+const PREV_KEY = 'NORTHCX_GLOBAL';
 
-// LOBE_PREFERENCE for userStore
-// LOBE_GLOBAL_PREFERENCE for globalStore
-type StorageKey = 'LOBE_PREFERENCE' | 'LOBE_SYSTEM_STATUS';
+// NORTHCX_PREFERENCE for userStore
+// NORTHCX_GLOBAL_PREFERENCE for globalStore
+type StorageKey = 'NORTHCX_PREFERENCE' | 'NORTHCX_SYSTEM_STATUS';
 
 export class AsyncLocalStorage<State> {
   private storageKey: StorageKey;
@@ -20,7 +20,7 @@ export class AsyncLocalStorage<State> {
       const preference = data.state.preference;
 
       if (data.state?.preference) {
-        localStorage.setItem('LOBE_PREFERENCE', JSON.stringify(preference));
+        localStorage.setItem('NORTHCX_PREFERENCE', JSON.stringify(preference));
       }
       localStorage.removeItem(PREV_KEY);
     }

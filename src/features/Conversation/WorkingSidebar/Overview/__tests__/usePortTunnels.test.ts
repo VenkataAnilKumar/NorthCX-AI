@@ -76,10 +76,10 @@ vi.mock('react-i18next', () => ({
 const link = {
   createdAt: 1,
   deviceId: 'device-1',
-  hostname: '3000--abcdefgh.lobe.sh',
+  hostname: '3000--abcdefgh.tunnel.example.com',
   port: 3000,
   slug: 'abcdefgh',
-  url: 'https://3000--abcdefgh.lobe.sh/',
+  url: 'https://3000--abcdefgh.tunnel.example.com/',
 };
 
 const onOpened = vi.fn();
@@ -114,7 +114,7 @@ describe('usePortTunnels', () => {
   it('exposes a port and opens it straight away', async () => {
     createTunnel.mockResolvedValue({
       ...link,
-      openUrl: 'https://3000--abcdefgh.lobe.sh/?token=fresh',
+      openUrl: 'https://3000--abcdefgh.tunnel.example.com/?token=fresh',
     });
     const { result } = setup();
 
@@ -124,7 +124,7 @@ describe('usePortTunnels', () => {
     // The new link lands in the replica (memory + storage) before the re-read.
     expect(addTunnelLink).toHaveBeenCalledWith(expect.objectContaining({ slug: 'abcdefgh' }));
     // Choosing a port means "let me see it": no second click to open it.
-    expect(tab.location.href).toBe('https://3000--abcdefgh.lobe.sh/?token=fresh');
+    expect(tab.location.href).toBe('https://3000--abcdefgh.tunnel.example.com/?token=fresh');
     expect(onOpened).toHaveBeenCalled();
   });
 
@@ -145,7 +145,7 @@ describe('usePortTunnels', () => {
     await act(() => result.current.openLink(link));
 
     expect(openTunnel).toHaveBeenCalledWith({ slug: 'abcdefgh' });
-    expect(tab.location.href).toBe('https://3000--abcdefgh.lobe.sh/?token=minted');
+    expect(tab.location.href).toBe('https://3000--abcdefgh.tunnel.example.com/?token=minted');
     // The clean URL 401s for anyone who doesn't already hold the session cookie.
     expect(tab.location.href).not.toBe(link.url);
   });
@@ -156,7 +156,9 @@ describe('usePortTunnels', () => {
 
     await act(() => result.current.copyLink(link));
 
-    expect(copyToClipboard).toHaveBeenCalledWith('https://3000--abcdefgh.lobe.sh/?token=minted');
+    expect(copyToClipboard).toHaveBeenCalledWith(
+      'https://3000--abcdefgh.tunnel.example.com/?token=minted',
+    );
     expect(toastSuccess).toHaveBeenCalledWith('workingPanel.overview.ports.copied');
   });
 
@@ -231,7 +233,7 @@ describe('usePortTunnels', () => {
       // No about:blank: a reserved tab would launch an empty browser window.
       expect(window.open).toHaveBeenCalledTimes(1);
       expect(window.open).toHaveBeenCalledWith(
-        'https://3000--abcdefgh.lobe.sh/?token=minted',
+        'https://3000--abcdefgh.tunnel.example.com/?token=minted',
         '_blank',
         'noopener,noreferrer',
       );

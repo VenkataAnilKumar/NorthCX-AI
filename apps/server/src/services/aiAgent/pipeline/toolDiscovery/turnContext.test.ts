@@ -18,7 +18,7 @@ const resolve = (history: any[]) =>
     modelMediaCapabilities: { audio: true, video: true, vision: true },
   });
 
-const goalCall = (pluginState?: Record<string, unknown>, identifier = 'lobe-goal') => ({
+const goalCall = (pluginState?: Record<string, unknown>, identifier = 'northcx-goal') => ({
   plugin: { apiName: 'createGoal', identifier },
   pluginState,
   role: 'tool',
@@ -90,19 +90,19 @@ describe('collectSelectedToolIds', () => {
       },
     ];
 
-    expect(collectSelectedToolIds(history)).toEqual(['lobe-creds']);
+    expect(collectSelectedToolIds(history)).toEqual(['northcx-creds']);
   });
 
   it('keeps tools earlier user turns selected and merges the current turn selection', () => {
     const history = [
       { metadata: { selectedToolIds: ['xmind'] }, role: 'user' },
       { metadata: null, role: 'assistant' },
-      { metadata: { selectedToolIds: ['lobe-web-browsing', 'xmind'] }, role: 'user' },
+      { metadata: { selectedToolIds: ['northcx-web-browsing', 'xmind'] }, role: 'user' },
     ];
 
     expect(
       collectSelectedToolIds(history, ['feishu', 'xmind'], { hasMentionedAgents: true }),
-    ).toEqual(['xmind', 'lobe-web-browsing', 'feishu', 'lobe-agent-management']);
+    ).toEqual(['xmind', 'northcx-web-browsing', 'feishu', 'northcx-agent-management']);
   });
 
   it('recovers tool action tags and agent mentions from legacy user turns without metadata.selectedToolIds', () => {
@@ -145,10 +145,10 @@ describe('collectSelectedToolIds', () => {
       },
     ];
 
-    expect(collectSelectedToolIds(history)).toEqual(['xmind', 'lobe-agent-management']);
+    expect(collectSelectedToolIds(history)).toEqual(['xmind', 'northcx-agent-management']);
   });
 
-  it('does not enable lobe-agent-management from @mentions inside a group conversation', () => {
+  it('does not enable northcx-agent-management from @mentions inside a group conversation', () => {
     const history = [
       {
         content: '<mention name="Writer" id="agt_writer" /> Hello',

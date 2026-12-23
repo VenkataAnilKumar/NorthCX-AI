@@ -3,7 +3,7 @@
  * Defines test cases, run configurations, and metadata for agent evaluation
  */
 
-import type { AgentMemoryChatConfig, LobeAgentChatConfig } from '../agent/chatConfig';
+import type { AgentMemoryChatConfig, NorthCXAgentChatConfig } from '../agent/chatConfig';
 import type { ImportedMessage } from '../export';
 import type { EvalMemoryFixture, EvalMemorySnapshot } from './evalMemory';
 import type { EvalToolManifest, EvalToolManifests } from './toolManifest';
@@ -23,7 +23,7 @@ export interface EvalToolForwardingConfig {
 /** A local connection selected for one logical mock service; never contains credentials. */
 export interface EvalConnectorBinding {
   connectorId: string;
-  transport?: 'mcp' | 'lobe-bench';
+  transport?: 'mcp' | 'northcx-bench';
 }
 
 export type EvalConnectorBindings = Record<string, EvalConnectorBinding>;
@@ -69,7 +69,7 @@ export interface EvalRunModelParams {
  * "contender": the same model with another setting is a different contender.
  */
 export type EvalRunChatConfig = Pick<
-  LobeAgentChatConfig,
+  NorthCXAgentChatConfig,
   | 'disableContextCaching'
   | 'enableAdaptiveThinking'
   | 'enableReasoning'

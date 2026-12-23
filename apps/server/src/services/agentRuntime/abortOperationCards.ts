@@ -3,7 +3,7 @@ import { and, eq, sql } from 'drizzle-orm';
 import { AgentInterventionModel } from '@/database/models/agentIntervention';
 import { HumanApprovalAlreadyResolvedError, MessageModel } from '@/database/models/message';
 import { agentInterventions, messagePlugins, messages } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 /** What the model reads on the next turn in place of the unanswered card's result. */
 export const ENDED_RUN_TOOL_CONTENT =
@@ -30,7 +30,7 @@ export interface AbortOperationCardsParams {
  * meantime is left as answered.
  */
 export const abortOperationCards = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   { operationId, topicId, userId, workspaceId }: AbortOperationCardsParams,
 ): Promise<number> => {
   // `messages_topic_id_idx` bounds the scan to this topic's rows.

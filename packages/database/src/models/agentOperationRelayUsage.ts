@@ -2,7 +2,7 @@ import type { ServerDefaultRelayUsage } from '@northcx/types';
 import { and, eq, sql } from 'drizzle-orm';
 
 import { agentOperations } from '../schemas/agentOperations';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { buildWorkspaceWhere } from '../utils/workspace';
 
 /**
@@ -19,7 +19,7 @@ import { buildWorkspaceWhere } from '../utils/workspace';
  * @returns `true` when a matching server-default operation row was updated.
  */
 export const addServerDefaultRelayUsage = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   owner: { userId: string; workspaceId?: string },
   operationId: string,
   delta: Omit<ServerDefaultRelayUsage, 'calls' | 'source'>,

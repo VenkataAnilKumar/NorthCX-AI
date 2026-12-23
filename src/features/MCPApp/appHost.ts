@@ -88,7 +88,7 @@ const getAppName = (identifier: string, agentId?: string) =>
   mcpAppNameSelector(identifier, agentId)(getToolStoreState());
 
 /**
- * Connect LobeHub to one MCP App view: the bridge session plus what LobeHub
+ * Connect NorthCX to one MCP App view: the bridge session plus what NorthCX
  * does for the view's requests (tool calls, messages, links), under the same
  * approval rules as the conversation. Once the view goes away call `dispose`,
  * or `teardown` while its frame still runs: both end the session and drop the

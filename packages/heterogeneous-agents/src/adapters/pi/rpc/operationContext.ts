@@ -11,7 +11,7 @@ export class PiOperationContextUnavailableError extends Error {}
 
 /** A private extension command, never a model message or a replacement bash tool. */
 export class PiRpcOperationContext {
-  readonly commandName = `lobe-operation-${randomUUID()}`;
+  readonly commandName = `northcx-operation-${randomUUID()}`;
   private readonly directory = path.join(tmpdir(), this.commandName);
   readonly path = path.join(this.directory, 'operation.mjs');
   private preparation?: Promise<void>;
@@ -43,13 +43,13 @@ export class PiRpcOperationContext {
       if (input.action === 'set') {
         if (active || input.sequence !== sequence + 1) throw new Error('Stale operation context');
         if (input.value !== null && typeof input.value !== 'string') throw new Error('Invalid operation ID');
-        if (input.value === null) delete process.env.LOBEHUB_OPERATION_ID;
-        else process.env.LOBEHUB_OPERATION_ID = input.value;
+        if (input.value === null) delete process.env.NORTHCX_OPERATION_ID;
+        else process.env.NORTHCX_OPERATION_ID = input.value;
         sequence = input.sequence;
         active = true;
       } else if (input.action === 'clear') {
         if (!active || input.sequence !== sequence) throw new Error('Stale operation cleanup');
-        delete process.env.LOBEHUB_OPERATION_ID;
+        delete process.env.NORTHCX_OPERATION_ID;
         active = false;
       } else throw new Error('Invalid context action');
       ctx.ui.setStatus(command, JSON.stringify({ action: input.action, sequence }));

@@ -21,7 +21,7 @@ const serverDB = await getTestDB();
 const userId = 'scm-router-user';
 const otherUserId = 'scm-router-user-2';
 
-const scmEnv = vi.hoisted(() => ({ ENABLED_GITHUB_APP: true, GITHUB_APP_SLUG: 'lobehub-dev' }));
+const scmEnv = vi.hoisted(() => ({ ENABLED_GITHUB_APP: true, GITHUB_APP_SLUG: 'northcx-dev' }));
 vi.mock('@/envs/scm', () => ({ scmEnv }));
 
 const mocks = vi.hoisted(() => ({
@@ -81,7 +81,7 @@ describe('scmRouter', () => {
   it('reports the connect configuration', async () => {
     expect(await caller({ userId }).getConfig()).toEqual({
       github: {
-        appSlug: 'lobehub-dev',
+        appSlug: 'northcx-dev',
         enabled: true,
         installPath: '/api/webhooks/github/install',
       },
@@ -201,7 +201,7 @@ describe('scmRouter', () => {
     // Minted for another user: knowing the token is not enough.
     mocks.consumeClaim.mockResolvedValueOnce({
       installationId: '900',
-      lobeUserId: otherUserId,
+      northcxUserId: otherUserId,
       provider: 'github',
       ts: 1,
     });
@@ -219,7 +219,7 @@ describe('scmRouter', () => {
   it('connects a pending installation into the caller scope, but never one bound elsewhere', async () => {
     mocks.consumeClaim.mockResolvedValue({
       installationId: '900',
-      lobeUserId: userId,
+      northcxUserId: userId,
       provider: 'github',
       ts: 1,
     });
@@ -245,7 +245,7 @@ describe('scmRouter', () => {
     // Another user holding a claim of their own cannot pull it into their account.
     mocks.consumeClaim.mockResolvedValueOnce({
       installationId: '900',
-      lobeUserId: otherUserId,
+      northcxUserId: otherUserId,
       provider: 'github',
       ts: 1,
     });
@@ -256,7 +256,7 @@ describe('scmRouter', () => {
     // An installation GitHub does not know binds nothing.
     mocks.consumeClaim.mockResolvedValueOnce({
       installationId: '404',
-      lobeUserId: userId,
+      northcxUserId: userId,
       provider: 'github',
       ts: 1,
     });
@@ -288,7 +288,7 @@ describe('scmRouter', () => {
 
     mocks.consumeClaim.mockResolvedValue({
       installationId: '901',
-      lobeUserId: otherUserId,
+      northcxUserId: otherUserId,
       provider: 'github',
       ts: 1,
     });
@@ -303,7 +303,7 @@ describe('scmRouter', () => {
       .values({ role: 'member', userId, workspaceId: workspace.id });
     mocks.consumeClaim.mockResolvedValue({
       installationId: '901',
-      lobeUserId: userId,
+      northcxUserId: userId,
       provider: 'github',
       ts: 1,
     });

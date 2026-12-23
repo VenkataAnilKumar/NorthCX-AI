@@ -27,7 +27,7 @@ const pr = (identifier: string, toolCallId: string): RegisterExternalWorkParams 
 describe('WorkModel.listTopicPullRequests · empty resource id', () => {
   it('skips a pull-request Work registered with an empty resource id', async () => {
     const model = new WorkModel(serverDB, userId);
-    await model.registerExternal(pr('lobehub/lobehub#77', 'call-pr-77'));
+    await model.registerExternal(pr('northcx/northcx#77', 'call-pr-77'));
     // Not NULL, so the SQL scope keeps it, but it names no pull request.
     await model.registerExternal(pr('', 'call-pr-empty'));
 
@@ -39,7 +39,7 @@ describe('WorkModel.listTopicPullRequests · empty resource id', () => {
 
     const items = await model.listTopicPullRequests(topicId);
     expect(items.map((item) => [item.identifier, item.number, item.repoFullName])).toEqual([
-      ['lobehub/lobehub#77', 77, 'lobehub/lobehub'],
+      ['northcx/northcx#77', 77, 'northcx/northcx'],
     ]);
   });
 });

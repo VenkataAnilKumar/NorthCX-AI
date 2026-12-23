@@ -291,7 +291,10 @@ describe('agentAccountRouter', () => {
       new AgentAccountError('identifier_taken', 'agent@github is already bound to another agent'),
     );
     service.provision.mockRejectedValueOnce(
-      new AgentAccountError('identifier_taken', 'bot@lobe.id is already bound to another agent'),
+      new AgentAccountError(
+        'identifier_taken',
+        'bot@mail.example.com is already bound to another agent',
+      ),
     );
     const caller = agentAccountRouter.createCaller(ctx);
 
@@ -323,7 +326,7 @@ describe('agentAccountRouter', () => {
     await expect(
       caller.create({
         agentId: 'agt_1',
-        identifier: 'someone@lobe.id',
+        identifier: 'someone@mail.example.com',
         kind: 'mail',
         provider: 'agent-mail',
       }),

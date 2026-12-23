@@ -2,13 +2,13 @@
 import { ModelProvider } from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { LobeLMStudioAI, params } from './index';
+import { NorthCXLMStudioAI, params } from './index';
 
-describe('LobeLMStudioAI - custom features', () => {
-  let instance: InstanceType<typeof LobeLMStudioAI>;
+describe('NorthCXLMStudioAI - custom features', () => {
+  let instance: InstanceType<typeof NorthCXLMStudioAI>;
 
   beforeEach(() => {
-    instance = new LobeLMStudioAI({ apiKey: 'placeholder-to-avoid-error' });
+    instance = new NorthCXLMStudioAI({ apiKey: 'placeholder-to-avoid-error' });
     vi.spyOn(instance['client'].chat.completions, 'create').mockResolvedValue(
       new ReadableStream() as any,
     );
@@ -59,7 +59,7 @@ describe('LobeLMStudioAI - custom features', () => {
       expect(mockClient.models.list).toHaveBeenCalled();
     });
 
-    it('should handle known models from LOBE_DEFAULT_MODEL_LIST', async () => {
+    it('should handle known models from NORTHCX_DEFAULT_MODEL_LIST', async () => {
       const mockClient = {
         models: {
           list: vi.fn().mockResolvedValue({

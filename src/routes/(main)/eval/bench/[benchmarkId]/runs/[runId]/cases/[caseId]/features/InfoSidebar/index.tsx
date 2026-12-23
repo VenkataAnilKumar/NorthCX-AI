@@ -181,7 +181,7 @@ const InfoSidebar = memo<InfoSidebarProps>((props) => {
     >
       {judgeFailure && (
         <Flexbox className={styles.section} gap={8}>
-          <Alert title={t('lobeBench.compare.judgeError')} type={'warning'} />
+          <Alert title={t('northcxBench.compare.judgeError')} type={'warning'} />
           {judgeFailure.diagnostic && (
             <Text className={styles.copyBlock} type={'warning'}>
               {judgeFailure.diagnostic}
@@ -192,8 +192,8 @@ const InfoSidebar = memo<InfoSidebarProps>((props) => {
               <Text fontSize={12} type={'secondary'}>
                 {t('caseDetail.judgeError.regradeHint')}
               </Text>
-              <WorkspaceLink to={`/eval/lobe-bench/experiments/${experimentId}`}>
-                <Button size={'small'}>{t('lobeBench.attempt.backToExperiment')}</Button>
+              <WorkspaceLink to={`/eval/northcx-bench/experiments/${experimentId}`}>
+                <Button size={'small'}>{t('northcxBench.attempt.backToExperiment')}</Button>
               </WorkspaceLink>
             </>
           )}

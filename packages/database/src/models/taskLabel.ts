@@ -3,7 +3,7 @@ import { and, asc, count, eq, inArray, isNull, ne, notInArray, sql } from 'drizz
 
 import type { TaskLabelItem } from '../schemas';
 import { taskLabelLinks, taskLabels, tasks } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { NorthCXDatabase, Transaction } from '../type';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 import { type TaskModelContext, taskOwnership } from './task/context';
 
@@ -48,11 +48,11 @@ const toRef = (row: Pick<TaskLabelItem, 'color' | 'id' | 'name' | 'parentId'>): 
 
 export class TaskLabelModel {
   private readonly userId: string;
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly workspaceId?: string;
   private readonly ctx: TaskModelContext;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;
@@ -138,7 +138,7 @@ export class TaskLabelModel {
   private assertValidParent = async (
     parentId: string | null | undefined,
     isGroup: boolean,
-    db: LobeChatDatabase | Transaction = this.db,
+    db: NorthCXDatabase | Transaction = this.db,
   ) => {
     if (!parentId) return;
     if (isGroup) throw new TaskLabelError('INVALID_PARENT', 'A label group cannot be nested');
@@ -220,7 +220,7 @@ export class TaskLabelModel {
     const current = await this.findById(id);
     if (!current) throw new TaskLabelError('LABEL_NOT_FOUND', `Label not found: ${id}`);
 
-    const write = async (db: LobeChatDatabase | Transaction) => {
+    const write = async (db: NorthCXDatabase | Transaction) => {
       const [row] = await db
         .update(taskLabels)
         .set({
@@ -277,7 +277,7 @@ export class TaskLabelModel {
   private assertNoGroupConflict = async (
     labelId: string,
     groupId: string,
-    db: LobeChatDatabase | Transaction,
+    db: NorthCXDatabase | Transaction,
   ) => {
     const sibling = db
       .select({ taskId: taskLabelLinks.taskId })

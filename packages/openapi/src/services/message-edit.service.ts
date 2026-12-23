@@ -5,7 +5,7 @@ import { and, eq, inArray } from 'drizzle-orm';
 
 import { MessageModel } from '@/database/models/message';
 import { messagePlugins, messages, topics } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { ConversationVisibilityRef } from '@/server/routers/lambda/_helpers/conversationResourceGuard';
 import {
   assertCanUseMessageTargets,
@@ -38,7 +38,7 @@ const STATS_TOPIC_CHUNK = 500;
  * to touch an agent-share visitor's message.
  */
 export class MessageEditService extends BaseService {
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
   }
 

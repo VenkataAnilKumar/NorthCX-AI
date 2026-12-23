@@ -34,10 +34,10 @@ files = [ "src/**/*.tsx", "packages/*/src/**/*.tsx" ]
 ignores = [ "**/*.test.tsx", "**/__tests__/**", "src/app/**", "**/DevPanel/**", "**/*.stories.tsx" ]
 
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 
 [config.group.rules]
-"lobehub/ui-no-decorative-chrome" = "warn"
-"lobehub/ui-restrained-color" = "warn"
-"lobehub/ui-user-facing-copy" = "warn"
-"lobehub/ui-in-app-links" = "warn"
+"northcx/ui-no-decorative-chrome" = "warn"
+"northcx/ui-restrained-color" = "warn"
+"northcx/ui-user-facing-copy" = "warn"
+"northcx/ui-in-app-links" = "warn"

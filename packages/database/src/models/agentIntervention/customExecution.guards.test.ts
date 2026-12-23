@@ -12,11 +12,11 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { type ArrayQueryResult, columnIndex, createProxyTestDB } from '../__tests__/_proxyTestDB';
 import { AgentInterventionModel } from './index';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const ownerId = 'ce-guards-owner';
 const actorId = 'ce-guards-actor';

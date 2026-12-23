@@ -76,7 +76,7 @@ const LocalSystemToolSnapshotSchema = z.object({
   capturedAt: z.string(),
   content: z.string().nullable(),
   error: z.unknown().optional(),
-  identifier: z.literal('lobe-local-system'),
+  identifier: z.literal('northcx-local-system'),
   result: z.unknown().optional(),
   snapshotId: z.string(),
   state: z.unknown().optional(),
@@ -90,7 +90,7 @@ export interface LocalSystemToolSnapshot {
   capturedAt: string;
   content: string | null;
   error?: unknown;
-  identifier: 'lobe-local-system';
+  identifier: 'northcx-local-system';
   result?: unknown;
   snapshotId: string;
   state?: unknown;
@@ -410,11 +410,11 @@ export const AgentSenderMetadataSchema = z.object({
 export interface ExternalOriginMetadata {
   /** What happened, in the provider's event vocabulary (`ci_failed`, `review_changes_requested`, …). */
   kind: string;
-  /** Human label of the resource, e.g. `lobehub/lobehub#19728`. */
+  /** Human label of the resource, e.g. `northcx/northcx#19728`. */
   label: string;
   /** Provider id, e.g. `github`. */
   provider: string;
-  /** LobeHub-side id of the tracked resource (`scm_change_requests.id`), for lookups. */
+  /** NorthCX-side id of the tracked resource (`scm_change_requests.id`), for lookups. */
   resourceId?: string;
   /** Link to the provider resource. */
   url?: string;

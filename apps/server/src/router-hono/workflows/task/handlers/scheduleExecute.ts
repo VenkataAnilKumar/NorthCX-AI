@@ -4,7 +4,7 @@ import type { Context } from 'hono';
 import { getInsufficientBudgetErrorType } from '@/server/services/taskLifecycle/pauseCause';
 import { runScheduleTick } from '@/server/services/taskRunner/scheduleTick';
 
-const log = debug('lobe-server:workflows:task:schedule-execute');
+const log = debug('northcx-server:workflows:task:schedule-execute');
 
 export interface ScheduleExecutePayload {
   /** Present on a delayed delivery: the occurrence (ISO) it was reserved for. */

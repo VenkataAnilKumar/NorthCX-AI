@@ -3,7 +3,7 @@ import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
 import debug from 'debug';
 import type { AiModelType } from 'model-bank';
-import { LOBE_DEFAULT_MODEL_LIST } from 'model-bank';
+import { NORTHCX_DEFAULT_MODEL_LIST } from 'model-bank';
 
 import { getModelPropertyWithFallback } from '../../utils/getFallbackModelProperty';
 import { postProcessModelList } from '../../utils/postProcessModelList';
@@ -65,7 +65,7 @@ export const listOpenAICompatibleModels = async (
         };
 
         // TODO: should refactor after remove v1 user/modelList code
-        const knownModel = LOBE_DEFAULT_MODEL_LIST.find((model) => model.id === item.id);
+        const knownModel = NORTHCX_DEFAULT_MODEL_LIST.find((model) => model.id === item.id);
 
         if (knownModel) {
           const releasedAt = knownModel.releasedAt ?? toReleasedAt();

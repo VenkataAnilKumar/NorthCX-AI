@@ -4,12 +4,12 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { documents, files, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { DocumentModel } from '../document';
 
 const userId = 'document-parent-chain-user';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const documentModel = new DocumentModel(serverDB, userId);
 
 const row = (id: string, extra: Partial<typeof documents.$inferInsert> = {}) => ({

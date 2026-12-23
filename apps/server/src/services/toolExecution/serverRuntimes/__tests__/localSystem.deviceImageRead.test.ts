@@ -50,7 +50,7 @@ vi.mock('@/business/server/lambda-routers/file', () => ({ businessFileUploadChec
 const { localSystemRuntime } = await import('../localSystem');
 
 /**
- * The device side of a LobeHub-managed `lh connect`: the same runtime and file
+ * The device side of a NorthCX-managed `lh connect`: the same runtime and file
  * readers, with no credentials to upload an image with.
  */
 const managedDevice = new LocalSystemExecutionRuntime({

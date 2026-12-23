@@ -72,7 +72,7 @@ export const GetImageGenerationStatusRender = memo<
       <Alert
         showIcon
         description={getPluginErrorMessage(pluginError)}
-        title={t('builtins.lobe-image-generation.render.statusCheckFailed')}
+        title={t('builtins.northcx-image-generation.render.statusCheckFailed')}
         type={'error'}
       />
     );
@@ -93,8 +93,8 @@ export const GetImageGenerationStatusRender = memo<
           reads as the same image continuing rather than a second card. */}
       <ImageCanvasGrid count={1} ratio={ratio}>
         <ImageCanvas
-          alt={t('builtins.lobe-image-generation.render.imageAlt', { index: 1 })}
-          badge={t(`builtins.lobe-image-generation.render.status.${status}`)}
+          alt={t('builtins.northcx-image-generation.render.imageAlt', { index: 1 })}
+          badge={t(`builtins.northcx-image-generation.render.status.${status}`)}
           ratio={ratio}
           url={url}
           onDownload={downloadPreviewImage}
@@ -102,11 +102,11 @@ export const GetImageGenerationStatusRender = memo<
           {status === 'error' && !url && (
             <>
               <Text as={'span'} color={cssVar.colorError} fontSize={12}>
-                {errorDetail || t('builtins.lobe-image-generation.render.status.error')}
+                {errorDetail || t('builtins.northcx-image-generation.render.status.error')}
               </Text>
               {canRetry && (
                 <Button loading={isValidating} size={'small'} onClick={retry}>
-                  {t('builtins.lobe-image-generation.render.retry')}
+                  {t('builtins.northcx-image-generation.render.retry')}
                 </Button>
               )}
             </>

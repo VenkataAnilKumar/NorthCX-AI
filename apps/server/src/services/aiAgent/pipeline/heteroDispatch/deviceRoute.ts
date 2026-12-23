@@ -1,9 +1,9 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import debug from 'debug';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 /**
  * Where a device-hosted heterogeneous run's process lives, so a Stop can reach
@@ -32,7 +32,7 @@ const ROUTE_KEY = 'heteroDeviceRoute';
 
 /** Record the route on the operation row, stamped with `dispatchedAt`. Never throws. */
 export const recordHeteroDeviceRoute = async (
-  scope: { db: LobeChatDatabase; userId: string; workspaceId?: string },
+  scope: { db: NorthCXDatabase; userId: string; workspaceId?: string },
   operationId: string,
   route: HeteroDeviceRoute,
 ): Promise<void> => {

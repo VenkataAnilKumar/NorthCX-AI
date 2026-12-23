@@ -2,14 +2,14 @@ import { PgDialect } from 'drizzle-orm/pg-core';
 import { describe, expect, it } from 'vitest';
 
 import { agents } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { createPostgresFtsSearchContext } from '../postgres/context';
 import { pgSearchDialect } from './dialect';
 
 describe('createPostgresFtsSearchContext with pg_search', () => {
   it('keeps the trash predicate inside a personal-mode candidate scan', () => {
     const context = createPostgresFtsSearchContext(
-      {} as LobeChatDatabase,
+      {} as NorthCXDatabase,
       { userId: 'user-1' },
       pgSearchDialect,
     );

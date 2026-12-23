@@ -1,6 +1,6 @@
 import { createGmailConnectorClient, hasGmailReadPermission } from '@northcx/connector-data/gmail';
 import { getComposioAppByIdentifier } from '@northcx/const';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { type ToolManifest } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
@@ -99,7 +99,7 @@ async function resolveComposioWriteTarget(
   ctx: {
     connectorModel: ConnectorModel;
     pluginModel: PluginModel;
-    serverDB: LobeChatDatabase;
+    serverDB: NorthCXDatabase;
     userId: string;
     workspaceId?: string | null;
     workspaceRole?: string;
@@ -260,7 +260,7 @@ async function upsertComposioConnector(
  * agent can't attach their account to it.
  */
 async function assertCanEditAgent(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   agentId: string,
   workspaceId?: string,

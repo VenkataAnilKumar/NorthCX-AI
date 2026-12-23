@@ -33,14 +33,14 @@ export const InstallPluginRender = memo<
       <Flexbox gap={8}>
         <Flexbox horizontal align={'center'} gap={8}>
           <span {...stylex.props(styles.label)}>
-            {t('builtins.lobe-agent-management.render.installPlugin.plugin')}
+            {t('builtins.northcx-agent-management.render.installPlugin.plugin')}
           </span>
           <Tag>{pluginState.pluginName || pluginState.pluginId}</Tag>
         </Flexbox>
         <span {...stylex.props(pluginState.installed ? styles.statusSuccess : styles.statusFail)}>
           {pluginState.installed
-            ? t('builtins.lobe-agent-management.render.installPlugin.success')
-            : t('builtins.lobe-agent-management.render.installPlugin.failed')}
+            ? t('builtins.northcx-agent-management.render.installPlugin.success')
+            : t('builtins.northcx-agent-management.render.installPlugin.failed')}
         </span>
       </Flexbox>
     </div>

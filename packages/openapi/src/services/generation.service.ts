@@ -5,7 +5,7 @@ import { AsyncTaskModel } from '@/database/models/asyncTask';
 import type { GenerationKind, GenerationWithBatch } from '@/database/models/generation';
 import { GenerationModel } from '@/database/models/generation';
 import { GenerationTopicModel } from '@/database/models/generationTopic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { generationRouter } from '@/server/routers/lambda/generation';
 import { generationTopicRouter } from '@/server/routers/lambda/generationTopic';
 import { imageRouter } from '@/server/routers/lambda/image';
@@ -92,7 +92,7 @@ const toAssetPayload = (
 export class GenerationRestService extends BaseService {
   private readonly ctx: { userId: string; workspaceId?: string };
 
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
     this.ctx = { userId: this.userId, workspaceId };
   }

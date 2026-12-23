@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { assertFfmpegAvailable, execFfmpeg } from './ffmpeg';
 import { getFfmpegPath } from './ffmpegPath';
 
-const MISSING_FFMPEG = '/nonexistent/lobehub-test/ffmpeg';
+const MISSING_FFMPEG = '/nonexistent/northcx-test/ffmpeg';
 
 describe('getFfmpegPath', () => {
   afterEach(() => {
@@ -75,7 +75,7 @@ describe('assertFfmpegAvailable', () => {
     await expect(assertFfmpegAvailable()).rejects.toThrow('deploy NorthCX with Docker');
 
     // A stand-in that accepts `ffmpeg -hide_banner -version` and exits 0.
-    const dir = await mkdtemp(path.join(os.tmpdir(), 'lobehub-ffmpeg-'));
+    const dir = await mkdtemp(path.join(os.tmpdir(), 'northcx-ffmpeg-'));
     const fakeFfmpeg = path.join(dir, 'ffmpeg');
     await writeFile(fakeFfmpeg, '#!/bin/sh\nexit 0\n', { mode: 0o755 });
 

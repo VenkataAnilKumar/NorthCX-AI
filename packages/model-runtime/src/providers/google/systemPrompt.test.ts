@@ -1,15 +1,15 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from 'vitest';
 
-import { LobeGoogleAI } from './index';
+import { NorthCXGoogleAI } from './index';
 
 vi.mock('../../utils/getModelPricing', () => ({
   getModelPricing: vi.fn().mockResolvedValue(undefined),
 }));
 
-describe('LobeGoogleAI system prompt', () => {
+describe('NorthCXGoogleAI system prompt', () => {
   it('keeps every system message in the system instruction, in order', async () => {
-    const instance = new LobeGoogleAI({ apiKey: 'test' });
+    const instance = new NorthCXGoogleAI({ apiKey: 'test' });
     const generateContentStream = vi
       .spyOn(instance['client'].models, 'generateContentStream')
       .mockResolvedValue((async function* () {})());

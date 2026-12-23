@@ -32,7 +32,7 @@ const demo = {
 
 const scanned = async () => {
   const hook = renderHook(() => useGithubSkillImport());
-  act(() => hook.result.current.setUrl(' https://github.com/lobehub/skills '));
+  act(() => hook.result.current.setUrl(' https://github.com/northcx/skills '));
   await act(() => hook.result.current.discover());
   return hook;
 };
@@ -58,7 +58,7 @@ describe('useGithubSkillImport', () => {
 
     const { result } = await scanned();
 
-    expect(mocks.discoverGitHubSkills).toHaveBeenCalledWith('https://github.com/lobehub/skills');
+    expect(mocks.discoverGitHubSkills).toHaveBeenCalledWith('https://github.com/northcx/skills');
     expect(result.current.selected).toEqual(['skills/demo']);
   });
 
@@ -71,7 +71,7 @@ describe('useGithubSkillImport', () => {
     );
     const { result } = await scanned();
     expect(result.current.failure).toEqual({ recovery, stage: 'find' });
-    expect(result.current.url.trim()).toBe('https://github.com/lobehub/skills');
+    expect(result.current.url.trim()).toBe('https://github.com/northcx/skills');
   });
 
   it('offers repository access guidance for the unclassified error from older servers', async () => {
@@ -94,8 +94,8 @@ describe('useGithubSkillImport', () => {
     await act(() => result.current.resumeAfterConnect());
 
     expect(mocks.discoverGitHubSkills.mock.calls).toEqual([
-      ['https://github.com/lobehub/skills'],
-      ['https://github.com/lobehub/skills'],
+      ['https://github.com/northcx/skills'],
+      ['https://github.com/northcx/skills'],
     ]);
     expect(result.current.selected).toEqual([demo.path]);
     expect(result.current.failure).toBeUndefined();
@@ -146,7 +146,7 @@ describe('useGithubSkillImport', () => {
 
     expect(mocks.importGitHubSkills).toHaveBeenCalledWith({
       commit,
-      gitUrl: 'https://github.com/lobehub/skills',
+      gitUrl: 'https://github.com/northcx/skills',
       scope: 'scope',
       selections: [{ path: 'skills/demo', revision: null }],
     });
@@ -202,7 +202,7 @@ describe('useGithubSkillImport', () => {
     mocks.discoverGitHubSkills.mockResolvedValue({ candidates: [demo], commit, scope: 'scope' });
 
     const { result } = await scanned();
-    act(() => result.current.setUrl('https://github.com/lobehub/other'));
+    act(() => result.current.setUrl('https://github.com/northcx/other'));
 
     expect(result.current.scan).toBeUndefined();
     expect(result.current.failure).toBeUndefined();

@@ -353,7 +353,7 @@ export const AgentRuntimeErrorType = {
   ProviderBaseURLBlocked: 'ProviderBaseURLBlocked',
   /**
    * The model can only be reached from the user's own device, and no open
-   * LobeHub client picked up the request (no client declared it can run this
+   * NorthCX client picked up the request (no client declared it can run this
    * provider, or none claimed the call in time). Retrying once a client is
    * open recovers the run.
    */
@@ -461,7 +461,7 @@ export const AgentRuntimeErrorType = {
    */
   NoOpenAIAPIKey: 'NoOpenAIAPIKey',
 } as const;
-export type ILobeAgentRuntimeErrorType =
+export type INorthCXAgentRuntimeErrorType =
   (typeof AgentRuntimeErrorType)[keyof typeof AgentRuntimeErrorType];
 
 /**
@@ -484,7 +484,7 @@ export const DENY_TOOL_PERMISSIONS_RUNTIME = 'deny-tool-permissions-v1';
 
 /**
  * Device capability of a client whose `lh hetero exec` mounts a run's caller
- * tools (`POST /runs` `tools`) on its `lobe_cc` MCP server. A run that carries
+ * tools (`POST /runs` `tools`) on its `northcx_cc` MCP server. A run that carries
  * caller tools only goes to a connection that advertises it: an older client
  * would run the agent without them.
  */

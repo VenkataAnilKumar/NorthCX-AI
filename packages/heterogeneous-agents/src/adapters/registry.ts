@@ -58,7 +58,7 @@ const registry = {
   [cursorAcpDefinition.type]: () => new CursorAcpAdapter(),
   /**
    * DeepSeek Harness over its `acp` profile. It carries no local CLI
-   * install/auth descriptor: LobeHub drives the user-installed `dsh` as a
+   * install/auth descriptor: NorthCX drives the user-installed `dsh` as a
    * protocol runtime.
    */
   [deepseekHarnessDefinition.type]: () => new DshAcpAdapter(),

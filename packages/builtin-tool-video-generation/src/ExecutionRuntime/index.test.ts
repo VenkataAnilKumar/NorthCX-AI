@@ -178,9 +178,9 @@ describe('VideoGenerationExecutionRuntime', () => {
         listVideoModels: vi.fn().mockResolvedValue({
           providers: [
             {
-              id: 'lobehub',
+              id: 'northcx',
               models: [{ id: 'seedance-1-5-pro-251215', parameters }],
-              name: 'LobeHub',
+              name: 'NorthCX',
             },
           ],
           totalModels: 1,
@@ -191,7 +191,7 @@ describe('VideoGenerationExecutionRuntime', () => {
       new VideoGenerationExecutionRuntime(service).generateVideo({
         model: 'seedance-1-5-pro-251215',
         prompt: 'A paper airplane',
-        provider: 'lobehub',
+        provider: 'northcx',
         waitUntilComplete: false,
         ...args,
       });
@@ -294,7 +294,7 @@ describe('VideoGenerationExecutionRuntime', () => {
 
       const result = await runtime.getVideoModelParameters({
         model: 'seedance-1-5-pro-251215',
-        provider: 'lobehub',
+        provider: 'northcx',
       });
 
       expect(result.success).toBe(true);

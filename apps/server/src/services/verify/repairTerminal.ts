@@ -1,7 +1,7 @@
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { VerifyCheckResultModel } from '@/database/models/verifyCheckResult';
 import { VerifyRunModel } from '@/database/models/verifyRun';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { planItemToPendingResult } from './resultSnapshot';
 import { driveTaskFromVerify, recomputeRepairAncestors } from './settle';
@@ -9,7 +9,7 @@ import { VerifyStatusService } from './statusService';
 
 /** Close a repair that died before it could deliver anything to the checker. */
 export const settleFailedRepair = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   operationId: string,
   workspaceId?: string,

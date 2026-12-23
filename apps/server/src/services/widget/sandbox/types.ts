@@ -67,8 +67,8 @@ export interface WidgetSandboxRunResult {
 
 /**
  * Executes one widget script in isolation. The only implementation forwards to
- * Market's one-shot run endpoint, which runs it on the widget sandbox Worker
- * (lobehub-biz/widget-sandbox); callers depend only on this contract.
+ * Market's one-shot run endpoint, which runs it on the widget sandbox Worker; callers
+ * depend only on this contract.
  *
  * A script that runs and exits non-zero, or times out, is a normal result —
  * judging it is the caller's job. Implementations throw `WidgetSandboxError`

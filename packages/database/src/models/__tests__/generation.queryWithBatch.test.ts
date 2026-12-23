@@ -11,10 +11,10 @@ import {
   workspaceMembers,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import type { GenerationModel as GenerationModelType } from '../generation';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 vi.mock('@/server/services/file', () => ({
   FileService: vi.fn(function () {

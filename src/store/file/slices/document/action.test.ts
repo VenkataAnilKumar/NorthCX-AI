@@ -23,7 +23,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cacheScope } from '@/libs/replica';
 import { setScopedMutate } from '@/libs/swr/mutate';
 import { documentService } from '@/services/document';
-import { DocumentSourceType, type LobeDocument } from '@/types/document';
+import { DocumentSourceType, type NorthCXDocument } from '@/types/document';
 import { type ResourceItem } from '@/types/resource';
 
 import { useFileStore } from '../../store';
@@ -31,7 +31,7 @@ import { getResourceQueryKey } from '../resource/utils';
 import { initialDocumentState } from './initialState';
 import { fileDocumentResource } from './projection';
 
-const documentResourceState = (document: LobeDocument, existingResource: ResourceItem) => ({
+const documentResourceState = (document: NorthCXDocument, existingResource: ResourceItem) => ({
   documentMap: { 'doc-1': { document } },
   queryParams: { libraryId: 'kb-1', parentId: null },
   resourceList: [existingResource],
@@ -95,7 +95,7 @@ const serverRow = (overrides: Record<string, unknown> = {}) =>
   }) as any;
 
 /** The normalized store shape the replica holds. */
-const lobeDocument = (overrides: Partial<LobeDocument> = {}): LobeDocument => ({
+const northcxDocument = (overrides: Partial<NorthCXDocument> = {}): NorthCXDocument => ({
   content: 'Body',
   createdAt: new Date('2024-01-01T00:00:00.000Z'),
   editorData: {},
@@ -196,7 +196,7 @@ describe('file document replica', () => {
 
   describe('by-id detail', () => {
     it('paints the persisted row on the first frame, before the network answers', async () => {
-      const cached = lobeDocument({ content: '# Cached', title: 'Cached' });
+      const cached = northcxDocument({ content: '# Cached', title: 'Cached' });
       await fileDocumentResource.storage!.set(
         { queryKey: 'doc-1', scope },
         { data: { document: cached }, updatedAt: 1 },
@@ -244,7 +244,7 @@ describe('file document replica', () => {
     });
 
     it('drops the persisted row when a previously cached document turns out to be gone', async () => {
-      const cached = lobeDocument({ content: '# Cached', title: 'Cached' });
+      const cached = northcxDocument({ content: '# Cached', title: 'Cached' });
       await fileDocumentResource.storage!.set(
         { queryKey: 'doc-1', scope },
         { data: { document: cached }, updatedAt: 1 },
@@ -267,7 +267,7 @@ describe('file document replica', () => {
     });
 
     it('drops the cached row when access to the document was revoked (FORBIDDEN)', async () => {
-      const cached = lobeDocument({ content: '# Now private', title: 'Cached' });
+      const cached = northcxDocument({ content: '# Now private', title: 'Cached' });
       await fileDocumentResource.storage!.set(
         { queryKey: 'doc-1', scope },
         { data: { document: cached }, updatedAt: 1 },
@@ -403,7 +403,7 @@ describe('file document replica', () => {
       const { result } = renderHook(() => useFileStore(), { wrapper });
 
       act(() => {
-        useFileStore.setState(documentResourceState(lobeDocument(), existingResource), false);
+        useFileStore.setState(documentResourceState(northcxDocument(), existingResource), false);
       });
 
       await act(async () => {
@@ -445,7 +445,7 @@ describe('file document replica', () => {
       const { result } = renderHook(() => useFileStore(), { wrapper });
 
       act(() => {
-        useFileStore.setState(documentResourceState(lobeDocument(), existingResource), false);
+        useFileStore.setState(documentResourceState(northcxDocument(), existingResource), false);
       });
 
       let pendingUpdate!: Promise<void>;
@@ -492,7 +492,7 @@ describe('file document replica', () => {
       const { result } = renderHook(() => useFileStore(), { wrapper });
 
       act(() => {
-        useFileStore.setState(documentResourceState(lobeDocument(), existingResource), false);
+        useFileStore.setState(documentResourceState(northcxDocument(), existingResource), false);
       });
 
       await act(async () => {
@@ -522,7 +522,11 @@ describe('file document replica', () => {
 
       act(() => {
         useFileStore.setState(
-          { documentMap: { 'doc-1': { document: lobeDocument({ content: '', editorData: {} }) } } },
+          {
+            documentMap: {
+              'doc-1': { document: northcxDocument({ content: '', editorData: {} }) },
+            },
+          },
           false,
         );
       });
@@ -567,7 +571,7 @@ describe('file document replica', () => {
       const { result } = renderHook(() => useFileStore(), { wrapper });
 
       act(() => {
-        useFileStore.setState(documentResourceState(lobeDocument(), existingResource), false);
+        useFileStore.setState(documentResourceState(northcxDocument(), existingResource), false);
       });
 
       await act(async () => {
@@ -587,7 +591,7 @@ describe('file document replica', () => {
       const { result } = renderHook(() => useFileStore(), { wrapper });
 
       act(() => {
-        useFileStore.setState({ documentMap: { 'doc-1': { document: lobeDocument() } } }, false);
+        useFileStore.setState({ documentMap: { 'doc-1': { document: northcxDocument() } } }, false);
       });
 
       await act(async () => {
@@ -607,7 +611,7 @@ describe('file document replica', () => {
       const { result } = renderHook(() => useFileStore(), { wrapper });
 
       act(() => {
-        useFileStore.setState({ documentMap: { 'doc-1': { document: lobeDocument() } } }, false);
+        useFileStore.setState({ documentMap: { 'doc-1': { document: northcxDocument() } } }, false);
       });
 
       await act(async () => {

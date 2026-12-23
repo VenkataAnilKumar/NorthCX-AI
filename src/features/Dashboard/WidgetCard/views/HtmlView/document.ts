@@ -15,8 +15,8 @@
  *   whose CSP blocks every fetch, so a card can only draw what it is handed.
  */
 
-export const WIDGET_HTML_HOST_SOURCE = 'lobe-widget-host';
-export const WIDGET_HTML_FRAME_SOURCE = 'lobe-widget-frame';
+export const WIDGET_HTML_HOST_SOURCE = 'northcx-widget-host';
+export const WIDGET_HTML_FRAME_SOURCE = 'northcx-widget-frame';
 
 export const WIDGET_HTML_CSP = [
   "default-src 'none'",

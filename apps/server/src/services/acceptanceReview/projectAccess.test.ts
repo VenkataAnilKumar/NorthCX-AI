@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { randomUUID } from 'node:crypto';
 
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { acceptances, projects, workspaceMembers, workspaces } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { TRPCError } from '@trpc/server';
@@ -21,7 +21,7 @@ import { resolveReviewAccess } from './access';
 import { resolveProjectReviewRole } from './projectAccess';
 
 describe('site review access', () => {
-  let db: LobeChatDatabase;
+  let db: NorthCXDatabase;
   let ownerId: string;
   let teammateId: string;
   let viewerId: string;

@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { OwnerChannelReportResult } from '@northcx/types';
 
 import type { AgentHook } from '@/server/services/agentRuntime/hooks/types';
@@ -11,12 +11,12 @@ export const OWNER_CHANNEL_INSTRUCTION: string = '';
  * report to.
  */
 export const reportRunToOwnerChannel = async (
-  _db: LobeChatDatabase,
+  _db: NorthCXDatabase,
   _params: { accountId: string; operationId: string },
 ): Promise<OwnerChannelReportResult> => 'no-channel';
 
 /** The completion hook an inbox-woken run carries; none when nothing is reported. */
 export const createOwnerChannelReportHook = (
-  _db: LobeChatDatabase,
+  _db: NorthCXDatabase,
   _accountId: string,
 ): AgentHook | undefined => undefined;

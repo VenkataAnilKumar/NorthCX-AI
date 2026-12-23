@@ -106,7 +106,7 @@ const RefRow = memo<{ refItem: BriefDecisionRef }>(({ refItem }) => {
   const workspaces = useWorkspaces();
   const { quote, url } = refItem;
 
-  // A document, task or conversation in LobeHub opens in the app through the
+  // A document, task or conversation in NorthCX opens in the app through the
   // router, the way `BriefActionLink` does; anything else is a new browser tab.
   const reference = parseInternalLink(
     url,

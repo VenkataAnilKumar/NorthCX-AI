@@ -58,7 +58,7 @@ import {
 import { createMCPError } from './types';
 import { getMCPErrorLogMetadata, getMCPLogOrigin } from './utils';
 
-const log = debug('lobe-mcp:client');
+const log = debug('northcx-mcp:client');
 // MCP tool call timeout (milliseconds), configurable via the environment variable MCP_TOOL_TIMEOUT, default is 60000
 // Parse MCP_TOOL_TIMEOUT, only use if it's a valid positive number, otherwise fallback to default 60000
 const MCP_TOOL_TIMEOUT = getMcpToolTimeoutMs();
@@ -192,7 +192,7 @@ async function preCheckStdioCommand(params: {
           jsonrpc: '2.0',
           method: 'initialize',
           params: {
-            clientInfo: { name: 'lobe-mcp-precheck', version: '1.0.0' },
+            clientInfo: { name: 'northcx-mcp-precheck', version: '1.0.0' },
             protocolVersion: '2024-11-05',
           },
         }) + '\n';
@@ -246,7 +246,7 @@ export class MCPClient {
     this.params = params;
     this.mcpEvents = mcpEvents;
     this.mcp = new McpProtocolClient(
-      { name: 'lobehub-mcp-client', version: '1.0.0' },
+      { name: 'northcx-mcp-client', version: '1.0.0' },
       {
         ...(mcpApps || mcpEvents
           ? {

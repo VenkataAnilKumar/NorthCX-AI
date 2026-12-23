@@ -1,5 +1,5 @@
 import { isDesktop } from '@northcx/const';
-import type { LobeToolCustomPlugin } from '@northcx/types';
+import type { NorthCXToolCustomPlugin } from '@northcx/types';
 import {
   connectorDeviceBinding,
   connectorMcpEndpoint,
@@ -436,7 +436,7 @@ export class ConnectorActionImpl {
     }
   };
 
-  migrateLegacyPlugin = (legacy: LobeToolCustomPlugin, value: LobeToolCustomPlugin) =>
+  migrateLegacyPlugin = (legacy: NorthCXToolCustomPlugin, value: NorthCXToolCustomPlugin) =>
     executeLegacyMigrationSave(legacy, value, {
       createConnector: (payload) => lambdaClient.connector.create.mutate(payload),
       deleteConnector: this.#deleteConnectorRecord,
@@ -822,7 +822,7 @@ export class ConnectorActionImpl {
   };
 
   /**
-   * Sync tools from a client-provided list (for Lobehub OAuth skills / Composio
+   * Sync tools from a client-provided list (for NorthCX OAuth skills / Composio
    * that already have their tool list available on the client side).
    * Idempotent — safe to call whenever the detail panel opens.
    * Returns the connectorId, or `null` when no row was produced.

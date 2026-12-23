@@ -6,7 +6,7 @@ import type {
 import { and, eq, isNotNull, isNull, sql } from 'drizzle-orm';
 
 import { agents, agentShareGrants, agentShares } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { takeOverGrantSource } from './requestGrantSource';
 
 type PersonGrantChange = {
@@ -16,7 +16,7 @@ type PersonGrantChange = {
 
 /** Report people admitted to (`after`) or removed from (`before`) a share, in one change set. */
 export const reportPersonGrants = async (
-  tx: LobeChatDatabase,
+  tx: NorthCXDatabase,
   observer: AgentShareAuthorizationObserver | undefined,
   params: { actorUserId: string; changes: PersonGrantChange[]; shareId: string },
 ) => {
@@ -39,7 +39,7 @@ export const reportPersonGrants = async (
 
 /** Report one person admitted to (`after`) or removed from (`before`) a share. */
 export const reportPersonGrant = (
-  tx: LobeChatDatabase,
+  tx: NorthCXDatabase,
   observer: AgentShareAuthorizationObserver | undefined,
   params: { actorUserId: string; shareId: string } & PersonGrantChange,
 ) =>
@@ -68,7 +68,7 @@ export const reportPersonGrant = (
  * was not, so the caller can record that even when the request's own status did not change.
  */
 export const grantByRequest = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   params: {
     allChannels?: boolean;
     channelId: string;
@@ -89,7 +89,7 @@ export const grantByRequest = async (
     eq(agentShareGrants.userId, params.userId),
   );
   return db.transaction(async (transaction) => {
-    const tx = transaction as LobeChatDatabase;
+    const tx = transaction as NorthCXDatabase;
     // Returns a row only when this statement admitted the person (inserted or restored a
     // revoked grant). A concurrent approval waits on the same row and then finds it live, so
     // a double click or a retried request reports one admission, not two. A read before the
@@ -150,7 +150,7 @@ export const grantByRequest = async (
  * `actorUserId`, reported together to `observer`. Returns the people this call admitted.
  */
 export const grantDirect = async (
-  tx: LobeChatDatabase,
+  tx: NorthCXDatabase,
   observer: AgentShareAuthorizationObserver | undefined,
   params: { actorUserId: string; shareId: string; userIds: string[] },
 ): Promise<string[]> => {

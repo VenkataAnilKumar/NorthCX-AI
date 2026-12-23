@@ -8,13 +8,13 @@ import * as channelLookup from '@/business/server/channel/deliveryChannels';
 import * as deliveryTargets from '@/business/server/channel/webhookDeliveryTargets';
 import { InboundWebhookModel } from '@/database/models/inboundWebhook';
 import { agents, signals, topics, users, workspaceAuditLogs, workspaces } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type * as AppEnvModule from '@/envs/app';
 import { receiveInboundWebhook } from '@/server/services/inboundWebhook/receiver';
 
 interface RouterTestContext {
   clientIp?: string;
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: string;
   workspaceRole?: string;

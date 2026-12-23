@@ -3,4 +3,4 @@
  * working sidebar into the chat input. A custom type avoids Lexical treating
  * the payload as dropped plain text.
  */
-export const AGENT_DOCUMENT_DRAG_MIME = 'application/x-lobe-agent-document';
+export const AGENT_DOCUMENT_DRAG_MIME = 'application/x-northcx-agent-document';

@@ -23,7 +23,7 @@ import type { InboundWebhookView, InboundWebhookViewOf } from '@/database/models
 import { InboundWebhookModel } from '@/database/models/inboundWebhook';
 import { TopicModel } from '@/database/models/topic';
 import { inboundWebhooks } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 
 import { receiveInboundWebhook } from '../../receiver';
@@ -57,7 +57,7 @@ const clean = (value: string | null | undefined) => value?.trim() || null;
  * as the creator, so only their own Topic of that agent can be picked. `new` keeps none.
  */
 const pinnedTopic = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: { userId: string; workspaceId?: string },
   agentId: string,
   topicMode: GenericWebhookTopicMode,
@@ -74,7 +74,7 @@ const sameTarget = (a: InboundWebhookChannelDelivery, b: InboundWebhookChannelDe
   a.channelId === b.channelId && a.threadId === b.threadId;
 
 const resolveDelivery = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: { userId: string; workspaceId?: string },
   agentId: string,
   target: InboundWebhookDeliverySelection | undefined,
@@ -89,7 +89,7 @@ const resolveDelivery = async (
 };
 
 /** Model scoped to the row's creator, with a gatekeeper: secrets are read and written as theirs. */
-const ownerModel = async (db: LobeChatDatabase, row: InboundWebhookView) =>
+const ownerModel = async (db: NorthCXDatabase, row: InboundWebhookView) =>
   new InboundWebhookModel(
     db,
     row.userId,
@@ -111,7 +111,7 @@ export const asGeneric = (row: InboundWebhookView | undefined): InboundWebhookVi
  * again.
  */
 export async function createGenericWebhook(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: { userId: string; workspaceId?: string },
   input: GenericWebhookSettings & { agentId: string },
 ) {
@@ -178,7 +178,7 @@ export async function createGenericWebhook(
 
 /** Change a generic webhook's settings, or pause / resume it. */
 export async function updateGenericWebhook(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   row: InboundWebhookViewOf<'generic'>,
   input: GenericWebhookSettings & { paused?: boolean },
 ) {
@@ -236,7 +236,7 @@ export async function updateGenericWebhook(
  * it in place instead of creating duplicates.
  */
 export async function upsertGenericWebhookRoute(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   row: InboundWebhookViewOf<'generic'>,
   input: InboundWebhookChannelRouteInput & { autoApprove?: boolean },
 ): Promise<{ route: InboundWebhookChannelRoute; row: InboundWebhookViewOf<'generic'> }> {
@@ -290,7 +290,7 @@ export async function upsertGenericWebhookRoute(
 
 /** Remove a Layer 2 Channel route from a generic webhook, by `routeId` or `(channelId, threadId)`. */
 export async function removeGenericWebhookRoute(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   row: InboundWebhookViewOf<'generic'>,
   selector: { channelId?: string; routeId?: string; threadId?: string },
 ): Promise<InboundWebhookViewOf<'generic'>> {
@@ -317,7 +317,7 @@ export async function removeGenericWebhookRoute(
  * the key as `?key=` needs the new key in its URL.
  */
 export async function rotateGenericWebhookToken(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   row: InboundWebhookViewOf<'generic'>,
 ) {
   const token = generateWebhookToken();
@@ -330,7 +330,7 @@ export async function rotateGenericWebhookToken(
  * what a real call would do: stored, deduplicated, and waking the Agent.
  */
 export async function sendGenericWebhookTest(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   row: InboundWebhookViewOf<'generic'>,
 ) {
   const secret = await (await ownerModel(db, row)).getSecret(row.id);
@@ -343,7 +343,7 @@ export async function sendGenericWebhookTest(
     headers: new Headers({
       'authorization': `Bearer ${secret}`,
       'content-type': 'application/json',
-      'user-agent': 'LobeHub-Test',
+      'user-agent': 'NorthCX-Test',
     }),
     id: row.id,
     test: true,

@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 
 import { FileService } from '@/server/services/file';
 
@@ -8,7 +8,7 @@ import { FileService } from '@/server/services/file';
  * client throws on an incomplete env): the call still runs, its media inline.
  */
 export const resolveRequestFileService = (ctx: {
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: string | null;
 }): FileService | undefined => {

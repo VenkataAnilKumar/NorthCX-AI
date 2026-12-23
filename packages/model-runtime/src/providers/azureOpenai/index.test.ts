@@ -9,7 +9,7 @@ import * as responsesStreamModule from '../../core/protocols/openaiResponses/str
 import { AgentRuntimeErrorType } from '../../types/error';
 import * as debugStreamModule from '../../utils/debugStream';
 import * as getModelPricingModule from '../../utils/getModelPricing';
-import { LobeAzureOpenAI } from './index';
+import { NorthCXAzureOpenAI } from './index';
 
 const bizErrorType = 'ProviderBizError';
 const invalidErrorType = 'InvalidProviderAPIKey';
@@ -17,11 +17,11 @@ const invalidErrorType = 'InvalidProviderAPIKey';
 // Mock the console.error to avoid polluting test output
 vi.spyOn(console, 'error').mockImplementation(() => {});
 
-describe('LobeAzureOpenAI', () => {
-  let instance: LobeAzureOpenAI;
+describe('NorthCXAzureOpenAI', () => {
+  let instance: NorthCXAzureOpenAI;
 
   beforeEach(() => {
-    instance = new LobeAzureOpenAI({
+    instance = new NorthCXAzureOpenAI({
       baseURL: 'https://test.openai.azure.com/',
       apiKey: 'test_key',
     });
@@ -40,7 +40,7 @@ describe('LobeAzureOpenAI', () => {
   describe('constructor', () => {
     it('should throw InvalidAzureAPIKey error when apikey or endpoint is missing', () => {
       try {
-        new LobeAzureOpenAI();
+        new NorthCXAzureOpenAI();
       } catch (e) {
         expect(e).toEqual({ errorType: invalidErrorType });
       }
@@ -50,7 +50,7 @@ describe('LobeAzureOpenAI', () => {
       const baseURL = 'https://test.openai.azure.com/';
       const apiKey = 'test_key';
 
-      const instance = new LobeAzureOpenAI({ baseURL, apiKey });
+      const instance = new NorthCXAzureOpenAI({ baseURL, apiKey });
 
       expect(instance.client).toBeInstanceOf(OpenAI);
       expect(instance.baseURL).toBe('https://test.openai.azure.com/openai/v1');
@@ -82,10 +82,10 @@ describe('LobeAzureOpenAI', () => {
         const mockStream = new ReadableStream() as any;
         const mockPricing = { units: [] };
 
-        instance = new LobeAzureOpenAI({
+        instance = new NorthCXAzureOpenAI({
           apiKey: 'test_key',
           baseURL: 'https://test.openai.azure.com/',
-          id: 'lobehub',
+          id: 'northcx',
         });
 
         vi.spyOn(instance['client'].chat.completions, 'create').mockResolvedValue(
@@ -130,7 +130,7 @@ describe('LobeAzureOpenAI', () => {
               apiMode: 'responses',
               model: 'gpt-5.4',
               pricing: mockPricing,
-              provider: 'lobehub',
+              provider: 'northcx',
             }),
           }),
         );
@@ -193,10 +193,10 @@ describe('LobeAzureOpenAI', () => {
         const mockStream = new ReadableStream() as any;
         const mockPricing = { units: [] };
 
-        instance = new LobeAzureOpenAI({
+        instance = new NorthCXAzureOpenAI({
           apiKey: 'test_key',
           baseURL: 'https://test.openai.azure.com/',
-          id: 'lobehub',
+          id: 'northcx',
         });
 
         vi.spyOn(instance['client'].chat.completions, 'create').mockResolvedValue(
@@ -230,7 +230,7 @@ describe('LobeAzureOpenAI', () => {
               apiMode: 'responses',
               model: 'gpt-5.4',
               pricing: mockPricing,
-              provider: 'lobehub',
+              provider: 'northcx',
             }),
           }),
         );
@@ -240,10 +240,10 @@ describe('LobeAzureOpenAI', () => {
         const mockStream = new ReadableStream() as any;
         const mockPricing = { units: [] };
 
-        instance = new LobeAzureOpenAI({
+        instance = new NorthCXAzureOpenAI({
           apiKey: 'test_key',
           baseURL: 'https://test.openai.azure.com/',
-          id: 'lobehub',
+          id: 'northcx',
         });
 
         vi.spyOn(instance['client'].chat.completions, 'create').mockResolvedValue(mockStream);
@@ -281,7 +281,7 @@ describe('LobeAzureOpenAI', () => {
 
         expect(getModelPricingModule.getModelPricing).toHaveBeenCalledWith(
           'o3',
-          'lobehub',
+          'northcx',
           undefined,
         );
         expect(chatCompletionsStreamModule.OpenAIStream).toHaveBeenCalledWith(
@@ -293,7 +293,7 @@ describe('LobeAzureOpenAI', () => {
               includeUsageRequested: true,
               model: 'o3',
               pricing: mockPricing,
-              provider: 'lobehub',
+              provider: 'northcx',
             }),
           }),
         );
@@ -557,7 +557,7 @@ describe('LobeAzureOpenAI', () => {
         unknown
       > = {},
     ) =>
-      new LobeAzureOpenAI({
+      new NorthCXAzureOpenAI({
         apiKey: 'test_key',
         fetch,
         maxRetries: 0,
@@ -679,7 +679,7 @@ describe('LobeAzureOpenAI', () => {
     });
 
     it('should use mapped model id for image generation requests', async () => {
-      instance = new LobeAzureOpenAI({
+      instance = new NorthCXAzureOpenAI({
         apiKey: 'test_key',
         baseURL: 'https://test.openai.azure.com/',
         modelIdMapping: { 'gpt-image-1': 'azure-image-deployment' },

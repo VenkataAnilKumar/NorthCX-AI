@@ -42,7 +42,7 @@ describe('OIDC JWT key rotation', () => {
   });
 
   const signToken = (key: (typeof keys)[keyof typeof keys], kid: string | null = key.kid) =>
-    new SignJWT({ client_id: 'lobehub-desktop' })
+    new SignJWT({ client_id: 'northcx-desktop' })
       .setProtectedHeader(kid === null ? { alg: 'RS256' } : { alg: 'RS256', kid })
       .setSubject('user-1')
       .setIssuedAt()
@@ -53,9 +53,9 @@ describe('OIDC JWT key rotation', () => {
     key: (typeof keys)[keyof typeof keys],
     kid: string | null = key.kid,
   ) =>
-    new SignJWT({ client_id: 'lobehub-acceptance' })
+    new SignJWT({ client_id: 'northcx-acceptance' })
       .setProtectedHeader(kid === null ? { alg: 'RS256' } : { alg: 'RS256', kid })
-      .setAudience(`urn:lobehub:acceptance:${acceptanceId}`)
+      .setAudience(`urn:northcx:acceptance:${acceptanceId}`)
       .setSubject('user-1')
       .setIssuedAt()
       .setExpirationTime('5m')

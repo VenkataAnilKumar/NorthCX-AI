@@ -31,7 +31,7 @@ const styles = stylex.create({
   rootCompact: { paddingBlockStart: 16 },
   columns: {
     display: 'grid',
-    gap: densityTokens['--lobe-density-section-gap'],
+    gap: densityTokens['--northcx-density-section-gap'],
     gridTemplateColumns: {
       'default': 'minmax(0, 1fr) 340px',
       '@media (max-width: 1100px)': 'minmax(0, 1fr)',
@@ -51,9 +51,9 @@ const styles = stylex.create({
     borderStyle: 'dashed',
     borderWidth: 1,
     color: cssVar.colorTextTertiary,
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     paddingBlock: 48,
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
     textAlign: 'center',
   },
 });

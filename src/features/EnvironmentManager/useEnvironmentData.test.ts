@@ -42,8 +42,8 @@ const storedRow = {
   description: 'Main repo',
   id: 'env-1',
   kind: 'code',
-  name: 'Lobehub Dev',
-  repository: 'lobehub/lobehub',
+  name: 'NorthCX Dev',
+  repository: 'northcx/northcx',
   userId: 'user-1',
   visibility: 'private',
   workspaceId: 'ws-1',
@@ -88,7 +88,7 @@ describe('useEnvironments', () => {
 
     await waitFor(() =>
       expect(result.current).toMatchObject({
-        environments: [expect.objectContaining({ name: 'Lobehub Dev' })],
+        environments: [expect.objectContaining({ name: 'NorthCX Dev' })],
         settled: true,
       }),
     );
@@ -100,7 +100,7 @@ describe('useEnvironments', () => {
             ...storedRow,
             configuration: { sources: [] },
             createdAt: new Date(storedRow.createdAt),
-            name: 'Lobehub Renamed',
+            name: 'NorthCX Renamed',
             updatedAt: new Date(storedRow.createdAt),
           },
         ],
@@ -108,7 +108,7 @@ describe('useEnvironments', () => {
     );
 
     await waitFor(() =>
-      expect(result.current.environments?.map(({ name }) => name)).toEqual(['Lobehub Renamed']),
+      expect(result.current.environments?.map(({ name }) => name)).toEqual(['NorthCX Renamed']),
     );
   });
 

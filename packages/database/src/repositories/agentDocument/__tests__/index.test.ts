@@ -13,11 +13,11 @@ import {
   SKILL_MANAGEMENT_SOURCE_TYPE,
   users,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { AgentSpaceRepository } from '../../agentSpace';
 import { AgentDocumentRepository } from '../index';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'agent-document-repository-user';
 const agentId = 'agent-document-repository-agent';

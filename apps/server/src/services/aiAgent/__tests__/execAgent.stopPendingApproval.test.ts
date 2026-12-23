@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type * as ModelBankModule from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -174,7 +174,7 @@ vi.mock('@/database/models/agentOperation', () => ({
 vi.mock('@/server/services/market', () => ({
   MarketService: vi.fn().mockImplementation(function () {
     return {
-      getLobehubSkillManifests: vi.fn().mockResolvedValue([]),
+      getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
     };
   }),
 }));
@@ -212,7 +212,7 @@ vi.mock('model-bank', async (importOriginal) => {
   const actual = await importOriginal<typeof ModelBankModule>();
   return {
     ...actual,
-    LOBE_DEFAULT_MODEL_LIST: [
+    NORTHCX_DEFAULT_MODEL_LIST: [
       {
         abilities: { functionCall: true, vision: true },
         id: 'gpt-4',
@@ -264,7 +264,7 @@ describe('AiAgentService.stopPendingApproval', () => {
     mockInterruptOperation.mockResolvedValue(true);
     mockLoadGroupMemberBridge.mockResolvedValue(undefined);
     mockCompleteGroupActionMember.mockResolvedValue(true);
-    service = new AiAgentService({} as unknown as LobeChatDatabase, 'user-1');
+    service = new AiAgentService({} as unknown as NorthCXDatabase, 'user-1');
   });
 
   it("reports a stopped group member through its bridge so the supervisor isn't stranded", async () => {

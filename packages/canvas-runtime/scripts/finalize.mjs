@@ -17,7 +17,7 @@ export const finalizeCanvasRuntime = async (dist, major) => {
       .replaceAll('\u2028', String.raw`\u2028`)
       .replaceAll('\u2029', String.raw`\u2029`);
     const file = path.join(dist, 'canvas-runtime.js');
-    const inject = `(function(){if(document.getElementById('lobe-canvas-style'))return;var s=document.createElement('style');s.id='lobe-canvas-style';s.textContent=${literal};(document.head||document.documentElement).appendChild(s)})();\n`;
+    const inject = `(function(){if(document.getElementById('northcx-canvas-style'))return;var s=document.createElement('style');s.id='northcx-canvas-style';s.textContent=${literal};(document.head||document.documentElement).appendChild(s)})();\n`;
     await writeFile(file, inject + (await readFile(file, 'utf8')));
     await Promise.all(cssFiles.map((file) => rm(path.join(dist, file))));
   }

@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import {
   computeAgentMailSignature,
-  LobeMailApiClient,
+  NorthCXMailApiClient,
   parseAgentMailSignature,
   verifyAgentMailSignature,
 } from './api';
@@ -45,13 +45,13 @@ describe('signature helpers', () => {
   });
 });
 
-describe('LobeMailApiClient', () => {
+describe('NorthCXMailApiClient', () => {
   it('surfaces the service error envelope on a non-2xx response', async () => {
     const fetchImpl = vi.fn(async () =>
       Response.json({ error: { code: 'not_found', message: 'Inbox not found' } }, { status: 404 }),
     ) as unknown as typeof fetch;
 
-    const client = new LobeMailApiClient({
+    const client = new NorthCXMailApiClient({
       apiKey: 'am_x',
       baseUrl: 'https://mail.example.com',
       fetchImpl,
@@ -73,7 +73,7 @@ describe('LobeMailApiClient', () => {
       ),
     ) as unknown as typeof fetch;
 
-    const client = new LobeMailApiClient({
+    const client = new NorthCXMailApiClient({
       apiKey: 'am_x',
       baseUrl: 'https://mail.example.com',
       fetchImpl,
@@ -90,7 +90,7 @@ describe('LobeMailApiClient', () => {
       return Response.json({ id: 'msg_1' }, { status: 201 });
     }) as unknown as typeof fetch;
 
-    const client = new LobeMailApiClient({
+    const client = new NorthCXMailApiClient({
       apiKey: 'am_x',
       baseUrl: 'https://mail.example.com',
       fetchImpl,
@@ -105,12 +105,12 @@ describe('LobeMailApiClient', () => {
     const fetchImpl = vi.fn(async (input: any, init: any) => {
       calls.push({ body: init?.body, url: String(input) });
       if (String(input).endsWith('/v1/inboxes')) {
-        return Response.json({ address: 'abc@lobe.id', id: 'inb_1' }, { status: 201 });
+        return Response.json({ address: 'abc@mail.example.com', id: 'inb_1' }, { status: 201 });
       }
       return Response.json({ id: 'whk_1', secret: 'whsec_1' }, { status: 201 });
     }) as unknown as typeof fetch;
 
-    const client = new LobeMailApiClient({
+    const client = new NorthCXMailApiClient({
       apiKey: 'am_x',
       baseUrl: 'https://mail.example.com',
       fetchImpl,
@@ -134,7 +134,7 @@ describe('LobeMailApiClient', () => {
       return Response.json({ message: { codes: ['839201'] }, timedOut: false });
     }) as unknown as typeof fetch;
 
-    const client = new LobeMailApiClient({
+    const client = new NorthCXMailApiClient({
       apiKey: 'am_x',
       baseUrl: 'https://mail.example.com',
       fetchImpl,
@@ -151,10 +151,10 @@ describe('LobeMailApiClient', () => {
     let seen = '';
     const fetchImpl = vi.fn(async (input: any) => {
       seen = String(input);
-      return Response.json({ address: 'abc@lobe.id', id: 'inb_1' });
+      return Response.json({ address: 'abc@mail.example.com', id: 'inb_1' });
     }) as unknown as typeof fetch;
 
-    const client = new LobeMailApiClient({
+    const client = new NorthCXMailApiClient({
       apiKey: 'am_x',
       baseUrl: `https://mail.example.com${'/'.repeat(50_000)}`,
       fetchImpl,
@@ -185,9 +185,9 @@ describe('markdown rendering', () => {
   });
 
   it('produces a readable plain-text alternative', () => {
-    const text = markdownToPlainText('# Title\n\nSee [docs](https://lobehub.com)\n\n1. first');
+    const text = markdownToPlainText('# Title\n\nSee [docs](https://example.com)\n\n1. first');
     expect(text).toContain('Title');
-    expect(text).toContain('See docs (https://lobehub.com)');
+    expect(text).toContain('See docs (https://example.com)');
     expect(text).toContain('- first');
   });
 
@@ -302,7 +302,11 @@ describe('loop protection', () => {
 
   it('ignores mail addressed from the inbox itself', () => {
     expect(
-      checkInboundEmail({ from: 'bot@lobe.id', inboxAddress: 'bot@lobe.id', subject: 'x' }).reason,
+      checkInboundEmail({
+        from: 'bot@mail.example.com',
+        inboxAddress: 'bot@mail.example.com',
+        subject: 'x',
+      }).reason,
     ).toBe('self_addressed');
   });
 });

@@ -5,8 +5,8 @@ import { redisEnv } from '@/envs/redis';
 import { isRedisDisabledByEnv } from '@/server/modules/Redis';
 import { instrumentRedisClient } from '@/server/utils/agentLoopObservation/redis';
 
-const log = debug('lobe-server:agent-runtime:redis');
-const timing = debug('lobe-server:agent-runtime:timing');
+const log = debug('northcx-server:agent-runtime:redis');
+const timing = debug('northcx-server:agent-runtime:timing');
 
 /**
  * Get Redis URL from environment

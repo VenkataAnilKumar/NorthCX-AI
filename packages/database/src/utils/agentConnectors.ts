@@ -1,7 +1,7 @@
 import { and, count, eq, inArray, ne, or, sql } from 'drizzle-orm';
 
 import { userConnectors, userConnectorTools } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { NorthCXDatabase, Transaction } from '../type';
 
 interface AgentConnectorHandoverParams {
   agentIds: string[];
@@ -9,7 +9,7 @@ interface AgentConnectorHandoverParams {
   recipientId: string;
 }
 
-type Db = LobeChatDatabase | Transaction;
+type Db = NorthCXDatabase | Transaction;
 
 // Dataset connections never follow normal Agent ownership or scope transfers.
 const ordinaryConnection = () => sql`COALESCE(${userConnectors.metadata} ->> 'agentEval', '') = ''`;

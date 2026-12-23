@@ -1,4 +1,4 @@
-import type * as LobechatConst from '@northcx/const';
+import type * as NorthCXConst from '@northcx/const';
 import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router';
@@ -60,7 +60,7 @@ const renderFooter = async ({
   };
 
   vi.doMock('@northcx/const', async (importOriginal) => {
-    const actual = (await importOriginal()) as typeof LobechatConst;
+    const actual = (await importOriginal()) as typeof NorthCXConst;
 
     return {
       ...actual,

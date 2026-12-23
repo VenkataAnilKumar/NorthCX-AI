@@ -4,7 +4,7 @@ import type { VerifyCheckItem } from '@northcx/types';
 import { VerifyCheckResultModel } from '@/database/models/verifyCheckResult';
 import { VerifyEvidenceModel } from '@/database/models/verifyEvidence';
 import type { VerifyCheckResultItem } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 /** Where a carried result came from, stored under `metadata.carriedFrom`. */
 export interface CarriedFromMetadata {
@@ -46,7 +46,7 @@ const isCarriedEvidence = (row: { metadata?: unknown }): boolean =>
  * settle, Goal review) already excludes waived results from gating.
  */
 export const carryPassedResultsForward = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   params: {
     excludeItemIds?: Iterable<string>;

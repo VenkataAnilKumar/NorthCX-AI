@@ -495,7 +495,7 @@ describe('TaskDetailSliceAction', () => {
             agentId: 'agt_a',
             config: {
               execution: toTaskExecutionConfigPatch(
-                applyTaskReposSelection(undefined, ['lobehub/lobehub']),
+                applyTaskReposSelection(undefined, ['northcx/northcx']),
               ),
               model: 'claude-code',
             },
@@ -562,7 +562,7 @@ describe('TaskDetailSliceAction', () => {
             agentId: 'agt_a',
             config: {
               execution: toTaskExecutionConfigPatch(
-                applyTaskReposSelection(undefined, ['lobehub/lobehub']),
+                applyTaskReposSelection(undefined, ['northcx/northcx']),
               ),
             },
             id: 'T-1',
@@ -580,7 +580,7 @@ describe('TaskDetailSliceAction', () => {
         readTaskExecutionConfig(
           useTaskStore.getState().taskDetailMap['T-1'].config as Record<string, unknown>,
         )?.repos,
-      ).toEqual(['lobehub/lobehub']);
+      ).toEqual(['northcx/northcx']);
     });
 
     it('revalidates goal graphs when the assignee changes, so a goal page shows the new executor', async () => {

@@ -22,7 +22,7 @@ import { TaskTopicModel } from '@/database/models/taskTopic';
 import { UserModel } from '@/database/models/user';
 import { VerifyRunModel } from '@/database/models/verifyRun';
 import { WorkspaceMemberModel } from '@/database/models/workspaceMember';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { extractFileIdsFromEditorData } from '../file/extractFileIdsFromEditorData';
 import { resolveAttachmentMetadata } from '../file/resolveAttachments';
@@ -61,13 +61,13 @@ type TaskTopicActivityRow = DirectTaskTopicActivityRow &
  */
 export class TaskDetailService {
   private agentModel: AgentModel;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private taskModel: TaskModel;
   private taskTopicModel: TaskTopicModel;
   private userId: string;
   private workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

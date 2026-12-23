@@ -55,7 +55,7 @@ const styles = stylex.create({
     marginBlockStart: 12,
   },
   root: {
-    paddingBlock: densityTokens['--lobe-density-card-padding'],
+    paddingBlock: densityTokens['--northcx-density-card-padding'],
     paddingInline: 18,
   },
   row: {

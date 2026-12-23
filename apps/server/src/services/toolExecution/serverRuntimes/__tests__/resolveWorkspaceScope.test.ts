@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { resolveContentWorkspaceId, resolveTaskWorkspaceId } from '../resolveWorkspaceScope';
 
@@ -11,7 +11,7 @@ const createDb = (rows: Array<{ workspaceId: string | null }>) =>
         where: vi.fn(() => ({ limit: vi.fn().mockResolvedValue(rows) })),
       })),
     })),
-  }) as unknown as LobeChatDatabase;
+  }) as unknown as NorthCXDatabase;
 
 describe('workspace scope recovery', () => {
   it('distinguishes a live personal task from a missing or trashed task', async () => {

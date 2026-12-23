@@ -5,7 +5,7 @@ import { MarketService } from '@/server/services/market';
 
 import { SandboxStorageFilesError } from './storageFiles';
 
-const log = debug('lobe-server:sandbox:drive-folder');
+const log = debug('northcx-server:sandbox:drive-folder');
 
 /**
  * How long a folder that was there is believed to still be there.

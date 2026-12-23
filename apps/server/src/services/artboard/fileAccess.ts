@@ -4,11 +4,11 @@ import { artboardFileContentType, normalizeArtboardFilePath } from '@northcx/typ
 import { eq } from 'drizzle-orm';
 
 import { artboards } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { type ArtboardBlobStore, artboardFileKey } from './files';
 
-const DOMAIN = 'lobehub:artboard-file:v1';
+const DOMAIN = 'northcx:artboard-file:v1';
 
 const TOKEN_WINDOW_MS = 6 * 60 * 60 * 1000;
 
@@ -63,7 +63,7 @@ const baseHeaders = {
 const notFound = () => new Response('Not found', { headers: baseHeaders, status: 404 });
 
 interface ServeArtboardFileParams {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   path: string;
   storeFor: (owner: { userId: string; workspaceId: string | null }) => ArtboardBlobStore;
   token: string;

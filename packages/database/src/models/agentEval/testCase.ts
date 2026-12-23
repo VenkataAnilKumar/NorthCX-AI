@@ -2,7 +2,7 @@ import type { EvalTestCaseContent } from '@northcx/types';
 import { and, count, eq, isNotNull, isNull, or, sql } from 'drizzle-orm';
 
 import { agentEvalTestCases, type NewAgentEvalTestCase } from '../../schemas';
-import { type LobeChatDatabase } from '../../type';
+import { type NorthCXDatabase } from '../../type';
 import { buildWorkspaceWhere, normalizeWorkspaceId } from '../../utils/workspace';
 import {
   assertEvalDatasetCasesMutable,
@@ -19,10 +19,10 @@ export const activeEvalTestCases = () =>
 
 export class AgentEvalTestCaseModel {
   private userId: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = normalizeWorkspaceId(workspaceId) ?? undefined;

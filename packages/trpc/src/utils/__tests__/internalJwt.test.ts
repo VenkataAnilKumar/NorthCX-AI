@@ -173,8 +173,8 @@ describe('internalJwt', () => {
         operation_id: 'op-123',
         purpose: 'hetero-operation',
       });
-      expect(setAudienceMock).toHaveBeenCalledWith('urn:lobehub:hetero-operation');
-      expect(setIssuerMock).toHaveBeenCalledWith('urn:lobehub:internal');
+      expect(setAudienceMock).toHaveBeenCalledWith('urn:northcx:hetero-operation');
+      expect(setIssuerMock).toHaveBeenCalledWith('urn:northcx:internal');
       expect(setJtiMock).toHaveBeenCalled();
       expect(setSubjectMock).toHaveBeenCalledWith('user-456');
       expect(setExpirationTimeMock).toHaveBeenCalledWith('4h');
@@ -226,11 +226,11 @@ describe('internalJwt', () => {
 
   describe('validateHeteroOperationClaims', () => {
     const validClaims = {
-      aud: 'urn:lobehub:hetero-operation',
+      aud: 'urn:northcx:hetero-operation',
       capabilities: ['model:invoke'],
       exp: 2,
       iat: 1,
-      iss: 'urn:lobehub:internal',
+      iss: 'urn:northcx:internal',
       jti: 'jti-1',
       operation_id: 'op-1',
       purpose: 'hetero-operation',
@@ -291,7 +291,7 @@ describe('internalJwt', () => {
       const token = await signInternalJWT();
 
       expect(token).toBe('signed.jwt.token');
-      expect(SignJWTMock).toHaveBeenCalledWith({ purpose: 'lobe-internal-call' });
+      expect(SignJWTMock).toHaveBeenCalledWith({ purpose: 'northcx-internal-call' });
       expect(setExpirationTimeMock).toHaveBeenCalledWith('30s');
     });
   });

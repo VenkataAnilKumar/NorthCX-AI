@@ -81,10 +81,10 @@ describe('HomeSidebar Projects section', () => {
   });
 
   it('lists projects without the empty row once there are some', () => {
-    mocks.projects = [{ id: 'p1', name: 'LobeHub' }];
+    mocks.projects = [{ id: 'p1', name: 'NorthCX' }];
     renderSection();
 
-    expect(screen.getByText('LobeHub')).toBeInTheDocument();
+    expect(screen.getByText('NorthCX')).toBeInTheDocument();
     expect(screen.queryByText('sidebar.emptyAction')).toBeNull();
   });
 });

@@ -65,7 +65,7 @@ describe('ChatGPTOAuthService', () => {
         body: JSON.stringify({ client_id: config.clientId }),
         headers: {
           'Content-Type': 'application/json',
-          'User-Agent': 'LobeHub/2.3.11',
+          'User-Agent': 'NorthCX/2.3.11',
         },
         method: 'POST',
       }),

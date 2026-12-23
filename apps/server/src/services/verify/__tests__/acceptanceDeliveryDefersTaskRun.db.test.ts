@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { randomUUID } from 'node:crypto';
 
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import {
   acceptances,
   agentOperations,
@@ -30,7 +30,7 @@ import { AcceptanceService } from '../acceptanceService';
  * Completing the Task used to interrupt that run mid-command; the agent read the
  * interrupt as a refused publish and published the same round again.
  */
-let serverDB: LobeChatDatabase;
+let serverDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: () => serverDB }));
 const interruptTask = vi.fn();
 vi.mock('@/server/services/aiAgent', () => ({

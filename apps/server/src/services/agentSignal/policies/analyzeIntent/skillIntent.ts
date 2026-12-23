@@ -9,7 +9,7 @@ import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 import { z } from 'zod';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 
 import type {
@@ -22,7 +22,7 @@ import type {
   AgentSignalSkillIntentClassification,
 } from '../types';
 
-const log = debug('lobe-server:agent-signal:skill-intent:agent');
+const log = debug('northcx-server:agent-signal:skill-intent:agent');
 
 const SkillIntentClassificationSchema = z
   .object({
@@ -246,13 +246,13 @@ export interface SkillIntentClassifierAgentModelConfig {
  * - One parsed skill-intent classification
  */
 export class SkillIntentClassifierAgentService implements SkillIntentClassifierService {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly modelConfig: SkillIntentClassifierAgentModelConfig;
   private readonly userId: string;
   private readonly workspaceId?: string;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     modelConfig: Partial<SkillIntentClassifierAgentModelConfig> = {},
     workspaceId?: string,

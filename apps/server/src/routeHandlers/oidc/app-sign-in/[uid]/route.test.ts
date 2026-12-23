@@ -52,7 +52,7 @@ const STARTED_AT = Date.now() - 60_000;
 const startedCookie = (state: string) => {
   const response = markAppSignInStarted(
     new Response(null),
-    new URL(`https://lobehub.com/oidc/auth?client_id=example-desktop&state=${state}`),
+    new URL(`https://example.com/oidc/auth?client_id=example-desktop&state=${state}`),
     { now: STARTED_AT },
   );
   return response.headers.get('set-cookie')!.split(';')[0];
@@ -60,7 +60,7 @@ const startedCookie = (state: string) => {
 
 const visit = (cookie?: string, search = '') =>
   GET(
-    createRouteRequest(`https://lobehub.com/oidc/app-sign-in/uid-1${search}`, {
+    createRouteRequest(`https://example.com/oidc/app-sign-in/uid-1${search}`, {
       headers: cookie ? { cookie } : undefined,
     }),
     { params: Promise.resolve({ uid: 'uid-1' }) },
@@ -142,7 +142,7 @@ describe('GET /oidc/app-sign-in/[uid]', () => {
   });
 
   it('never finishes an interaction for another client', async () => {
-    mocks.getInteractionDetails.mockResolvedValue(interaction('login', 'lobehub-desktop'));
+    mocks.getInteractionDetails.mockResolvedValue(interaction('login', 'northcx-desktop'));
 
     const response = await visit(startedCookie('s-1'));
 

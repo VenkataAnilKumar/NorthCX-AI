@@ -6,7 +6,7 @@ import { pickTrimmedString, toRecord } from '@northcx/utils/object';
 import { AgentModel } from '@/database/models/agent';
 import { TaskModel } from '@/database/models/task';
 import { AiInfraRepos } from '@/database/repositories/aiInfra';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { getServerGlobalConfig } from '@/server/globalConfig';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 import { resolveGoalModelConfig } from '@/server/services/goal/modelConfig';
@@ -27,7 +27,7 @@ type ModelCandidate = { model?: string | null; provider?: string | null } | null
  * provider whose credentials cannot initialize.
  */
 const createReviewModelProbe = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   requiresVision: boolean,
   workspaceId?: string,
@@ -73,7 +73,7 @@ const createReviewModelProbe = async (
  * stops at the first usable model never pays for the later lookups.
  */
 async function* reviewModelCandidates(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   params: { taskId?: string; verifierAgentId?: string | null },
   workspaceId?: string,
@@ -101,7 +101,7 @@ async function* reviewModelCandidates(
 
 /** Resolve within the task owner's scope; never select an arbitrary enabled model. */
 export const resolveGoalReviewModelConfig = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   params: { requiresVision: boolean; taskId: string; verifierAgentId?: string | null },
   workspaceId?: string,
@@ -125,7 +125,7 @@ export const DISPUTE_PANEL_SIZE = 3;
  * caller must not rule on that.
  */
 export const resolveDisputePanelModelConfigs = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   params: { taskId?: string; verifierAgentId?: string | null },
   workspaceId?: string,

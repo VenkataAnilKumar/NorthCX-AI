@@ -6,7 +6,7 @@ import {
 } from '@aws-sdk/client-bedrock-runtime';
 import { ModelProvider } from 'model-bank';
 
-import type { LobeRuntimeAI } from '../../core/BaseAI';
+import type { NorthCXRuntimeAI } from '../../core/BaseAI';
 import { resolveModelSamplingParameters } from '../../core/parameterResolver';
 import type { AnthropicGenerateObjectResponse } from '../../core/protocols/anthropicMessages/generateObject';
 import {
@@ -92,7 +92,7 @@ export function experimental_buildLlama2Prompt(messages: { content: string; role
   return startPrompt + conversation.join('') + endPrompt;
 }
 
-export interface LobeBedrockAIParams {
+export interface NorthCXBedrockAIParams {
   accessKeyId?: string;
   accessKeySecret?: string;
   apiKey?: string;
@@ -102,14 +102,14 @@ export interface LobeBedrockAIParams {
   sessionToken?: string;
 }
 
-export class LobeBedrockAI implements LobeRuntimeAI {
+export class NorthCXBedrockAI implements NorthCXRuntimeAI {
   private client: BedrockRuntimeClient;
   private id: string;
   private modelIdMapping: Record<string, string>;
 
   region: string;
 
-  constructor(options: LobeBedrockAIParams = {}) {
+  constructor(options: NorthCXBedrockAIParams = {}) {
     const {
       id,
       modelIdMapping = {},
@@ -358,7 +358,7 @@ export class LobeBedrockAI implements LobeRuntimeAI {
       };
     } else {
       // Resolve temperature/top_p: Claude 4+ on Bedrock doesn't allow both simultaneously.
-      // normalizeTemperature divides by 2 to map LobeChat's 0-2 range to Anthropic's 0-1 range.
+      // normalizeTemperature divides by 2 to map NorthCX's 0-2 range to Anthropic's 0-1 range.
       const resolvedSamplingParams = resolveModelSamplingParameters(
         model,
         { temperature, top_p },
@@ -523,4 +523,4 @@ export class LobeBedrockAI implements LobeRuntimeAI {
   };
 }
 
-export default LobeBedrockAI;
+export default NorthCXBedrockAI;

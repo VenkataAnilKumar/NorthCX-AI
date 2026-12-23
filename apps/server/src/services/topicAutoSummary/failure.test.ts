@@ -29,7 +29,7 @@ describe('classifyTopicSummaryFailure', () => {
       classifyTopicSummaryFailure({
         error: { message: 'content rejected by the safety filter' },
         errorType: 'ContentModeration',
-        provider: 'lobehub',
+        provider: 'northcx',
       }),
     ).toMatchObject({ errorType: 'ContentModeration', retryable: false, status: undefined });
   });

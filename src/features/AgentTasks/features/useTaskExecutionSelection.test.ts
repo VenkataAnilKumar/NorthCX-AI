@@ -6,7 +6,7 @@ import { seedTaskExecutionSelection, useTaskExecutionSelection } from './useTask
 
 const DEVICE_AGENT = { deviceId: 'device-agent' };
 const DEVICE_OTHER = { deviceId: 'device-other' };
-const AGENT_DIRECTORY = { path: '/repos/lobehub', repoType: 'git' as const };
+const AGENT_DIRECTORY = { path: '/repos/northcx', repoType: 'git' as const };
 
 const mocks = vi.hoisted(() => ({
   target: {} as Record<string, unknown>,
@@ -62,7 +62,7 @@ describe('useTaskExecutionSelection', () => {
     expect(renderSelection({ boundDeviceId: DEVICE_OTHER.deviceId }).result.current.following).toBe(
       false,
     );
-    expect(renderSelection({ repos: ['lobehub/lobehub'] }).result.current.following).toBe(false);
+    expect(renderSelection({ repos: ['northcx/northcx'] }).result.current.following).toBe(false);
   });
 
   it('starts from the agent machine and folder when the task stops following', () => {
@@ -120,7 +120,7 @@ describe('useTaskExecutionSelection', () => {
   // to following and hide that picker.
   it('stays off the agent when a restored task clears its last repo', () => {
     cloudAgent();
-    const { onChange, rerender, result } = renderSelection({ repos: ['lobehub/lobehub'] });
+    const { onChange, rerender, result } = renderSelection({ repos: ['northcx/northcx'] });
 
     act(() => result.current.changeRepos(undefined));
     rerender({ current: undefined });

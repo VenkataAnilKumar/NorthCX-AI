@@ -4,13 +4,13 @@ import type { CanvasViewContext } from '../element';
 import type { CanvasChildItem } from '../props';
 
 export const Slot = ({ slot }: Pick<CanvasViewContext, 'slot'>) => (
-  <span data-lobe-canvas-slot="" ref={slot} />
+  <span data-northcx-canvas-slot="" ref={slot} />
 );
 
 export const NodesSlot = memo<{ nodes: Node[] }>(({ nodes }) => (
   <span
-    data-lobe-canvas-flow=""
-    data-lobe-canvas-slot=""
+    data-northcx-canvas-flow=""
+    data-northcx-canvas-slot=""
     ref={(node) => {
       if (node && node.childNodes.length === 0) node.append(...nodes);
     }}
@@ -18,12 +18,12 @@ export const NodesSlot = memo<{ nodes: Node[] }>(({ nodes }) => (
 ));
 
 export const FlowSlot = ({ slot }: Pick<CanvasViewContext, 'slot'>) => (
-  <span data-lobe-canvas-flow="" data-lobe-canvas-slot="" ref={slot} />
+  <span data-northcx-canvas-flow="" data-northcx-canvas-slot="" ref={slot} />
 );
 
 export const optionsOf = (items: CanvasChildItem[]) =>
   items
-    .filter((item) => item.tag === 'lobe-option')
+    .filter((item) => item.tag === 'northcx-option')
     .map((item) => ({
       disabled: 'disabled' in item.attrs && item.attrs.disabled !== 'false',
       label: item.label,

@@ -13,7 +13,7 @@ vi.mock('@/libs/trpc/client', () => ({
   createWorkspaceLambdaClient: vi.fn(() => ({ market: { creds } })),
 }));
 
-const KEY = 'lobehub-device-unlock-mac-1';
+const KEY = 'northcx-device-unlock-mac-1';
 
 describe('deviceUnlockVault', () => {
   beforeEach(() => {

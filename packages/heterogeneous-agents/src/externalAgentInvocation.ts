@@ -12,7 +12,7 @@ export interface ExternalAgentTurn {
   prompt: string;
   /** The session id the agent printed last turn, when its invocation captures one. */
   resumeId?: string;
-  /** LobeHub's stable key for the conversation. */
+  /** NorthCX's stable key for the conversation. */
   sessionId: string;
 }
 

@@ -2,7 +2,7 @@ import { TRPCError } from '@trpc/server';
 
 import { WorkspaceUserSettingsModel } from '@/database/models/workspaceUserSettings';
 import { MAX_PINNED_ORDER_ITEMS } from '@/database/repositories/home/pinnedOrder';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { getWorkspaceScopedPermissionMatches } from '@/server/services/workspacePermission';
 
 /**
@@ -13,7 +13,7 @@ export const MAX_SIDEBAR_PINNED_ITEMS = MAX_PINNED_ORDER_ITEMS;
 
 /**
  * When the workspace sidebar stopped showing team pins to every member and
- * started recommending Agents instead (lobehub/lobehub#23520). Members who
+ * started recommending Agents instead (northcx/northcx#23520). Members who
  * joined before keep the team pins as their own pins the first time their
  * sidebar is set up; members who join later start from the recommended
  * Agents, unpinned. A member who joined between this date and the deploy
@@ -28,7 +28,7 @@ export const RECOMMENDED_AGENTS_FORBIDDEN_MESSAGE =
 export const TEAM_PIN_FORBIDDEN_MESSAGE = 'Only workspace owners and admins can change team pins';
 
 interface TeamPinCtx {
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: string | null;
 }
@@ -81,7 +81,7 @@ export const releasePrivatePin = async ({
 }: {
   clearPinned: () => Promise<unknown>;
   creatorId: string;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   itemId: string;
   workspaceId: string;
 }): Promise<void> => {

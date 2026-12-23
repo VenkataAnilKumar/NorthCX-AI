@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { agents, knowledgeBases, topics, workspaces } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -8,7 +8,7 @@ import { projectRouter } from '../../project';
 import { taskRouter } from '../../task';
 import { cleanupTestUser, createTestContext, createTestUser } from './setup';
 
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
@@ -16,7 +16,7 @@ vi.mock('@/database/core/db-adaptor', () => ({
 }));
 
 describe('Project Router Integration', () => {
-  let serverDB: LobeChatDatabase;
+  let serverDB: NorthCXDatabase;
   let userId: string;
   let caller: ReturnType<typeof projectRouter.createCaller>;
 
@@ -152,10 +152,10 @@ describe('Project Router Integration', () => {
   });
 
   it('answers a duplicate identifier as CONFLICT instead of a raw query failure', async () => {
-    await caller.create({ identifier: 'LOBE', name: 'LobeHub' });
+    await caller.create({ identifier: 'NORTHCX', name: 'NorthCX' });
 
     await expect(
-      caller.create({ identifier: 'LOBE', name: 'LobeHub Mobile' }),
+      caller.create({ identifier: 'NORTHCX', name: 'NorthCX Mobile' }),
     ).rejects.toMatchObject({
       code: 'CONFLICT',
       // The code, not prose: the create forms key off it to mark the field.
@@ -164,10 +164,10 @@ describe('Project Router Integration', () => {
   });
 
   it('answers a duplicate slug with its own code, not the identifier one', async () => {
-    await caller.create({ name: 'LobeHub', slug: 'taken-link-name' });
+    await caller.create({ name: 'NorthCX', slug: 'taken-link-name' });
 
     await expect(
-      caller.create({ name: 'LobeHub Mobile', slug: 'taken-link-name' }),
+      caller.create({ name: 'NorthCX Mobile', slug: 'taken-link-name' }),
     ).rejects.toMatchObject({ code: 'CONFLICT', message: 'DUPLICATE_PROJECT_SLUG' });
   });
 

@@ -25,7 +25,7 @@ const styles = stylex.create({
     position: 'relative',
     flex: '1',
     minWidth: '0',
-    padding: densityTokens['--lobe-density-content-gap'],
+    padding: densityTokens['--northcx-density-content-gap'],
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: { 'default': cssVar.colorBorderSecondary, ':hover': cssVar.colorBorder },
@@ -36,7 +36,7 @@ const styles = stylex.create({
     outlineColor: { 'default': null, ':focus-visible': cssVar.colorBorder },
     outlineOffset: { 'default': null, ':focus-visible': '2px' },
   },
-  // LobeHub's primary is a near-black neutral, so the selection rides a
+  // NorthCX's primary is a near-black neutral, so the selection rides a
   // text-colored border alone — no fill, which read as a disabled block.
   typeCardSelected: { borderColor: cssVar.colorText },
   typeCheck: { flex: 'none', marginInlineStart: 'auto', color: cssVar.colorText },

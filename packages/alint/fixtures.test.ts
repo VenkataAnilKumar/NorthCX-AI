@@ -22,7 +22,7 @@ const rootDir = path.resolve(alintDir, '../..');
  * it describes, so it is only ever scoped to that package.
  */
 const FIXTURE_ROOTS = [
-  { dir: 'packages/alint/fixtures', prefix: 'lobehub' },
+  { dir: 'packages/alint/fixtures', prefix: 'northcx' },
   { dir: 'packages/heterogeneous-agents/alint/fixtures', prefix: 'hetero' },
 ];
 

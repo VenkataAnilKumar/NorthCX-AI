@@ -2,7 +2,7 @@ import type { CheckpointConfig, TaskItem, TaskVerifyConfig } from '@northcx/type
 import { and, eq } from 'drizzle-orm';
 
 import { tasks } from '../../schemas/task';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { type TaskModelContext, taskOwnership } from './context';
 import { writeRow } from './rows';
 
@@ -17,7 +17,7 @@ export const rewriteConfig = async (
   next: (current: Record<string, any>) => Record<string, unknown>,
 ): Promise<TaskItem | null> => {
   return ctx.db.transaction(async (tx) => {
-    const runner = tx as LobeChatDatabase;
+    const runner = tx as NorthCXDatabase;
     const [task] = await runner
       .select({ config: tasks.config })
       .from(tasks)

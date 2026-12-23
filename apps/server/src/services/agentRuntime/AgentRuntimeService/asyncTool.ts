@@ -10,7 +10,7 @@ import { ASYNC_TOOL_VERIFY_MAX_ATTEMPTS } from './constants';
 import type { AgentRuntimeServiceContext } from './types';
 import { asyncToolVerifyDelayMs } from './utils';
 
-const log = debug('lobe-server:agent-runtime-service');
+const log = debug('northcx-server:agent-runtime-service');
 
 /** What this module reads off the service. */
 export type AsyncToolDeps = Pick<

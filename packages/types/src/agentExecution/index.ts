@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import type { LobeAgentChatConfig } from '../agent/chatConfig';
+import type { NorthCXAgentChatConfig } from '../agent/chatConfig';
 import type { CreateThreadWithMessageParams } from '../aiChat';
 import type { DeviceUnavailableErrorData } from '../device';
 import { workingDirConfigSchema } from '../device';
@@ -429,7 +429,7 @@ export interface ExecAgentParams {
   sourceDeviceId?: string;
   /**
    * The operation the launcher's run belongs to, when another agent started this
-   * run. Every runtime hands its process its own `LOBEHUB_OPERATION_ID` but
+   * run. Every runtime hands its process its own `NORTHCX_OPERATION_ID` but
    * deliberately strips the launcher's agent id (device-dispatched runs), so the
    * operation is the one identifier that survives every path. The server reads
    * the topic and the agent from that operation row — its own record, and one
@@ -681,7 +681,7 @@ export interface ExecSubAgentParams {
 }
 
 /**
- * Parameters for execVirtualSubAgent - execute a `lobe-agent.callSubAgent`
+ * Parameters for execVirtualSubAgent - execute a `northcx-agent.callSubAgent`
  * child run.
  *
  * Virtual sub-agents are tool-created isolated runs. They are marked with
@@ -705,7 +705,7 @@ export interface ExecVirtualSubAgentParams {
    * sub-agent run, from the parent agent's `agencyConfig.subagent.chatConfig`.
    * Merged over the executing agent's own chatConfig, skipping nulled keys.
    */
-  chatConfig?: Partial<LobeAgentChatConfig> | null;
+  chatConfig?: Partial<NorthCXAgentChatConfig> | null;
   /**
    * Explicit device request for the child: the device the parent run is bound
    * to. Set for an anonymous `callSubAgent` clone so it runs where its parent
@@ -802,7 +802,7 @@ export interface ExecSubAgentResult {
 }
 
 /**
- * Parameters for cancelVirtualSubAgent - stop a running `lobe-agent.callSubAgent`
+ * Parameters for cancelVirtualSubAgent - stop a running `northcx-agent.callSubAgent`
  * child run on behalf of the agent that dispatched it.
  */
 export interface CancelVirtualSubAgentParams {
@@ -854,7 +854,7 @@ export interface TaskCurrentActivity {
   apiName?: string;
   /** Content preview (truncated) */
   contentPreview?: string;
-  /** Plugin identifier, e.g. "lobe-web-browsing" */
+  /** Plugin identifier, e.g. "northcx-web-browsing" */
   identifier?: string;
   /** Activity type */
   type: 'tool_calling' | 'tool_result' | 'generating';

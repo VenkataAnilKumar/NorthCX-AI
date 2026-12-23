@@ -31,7 +31,7 @@ export interface TokenNames {
   responsive: Set<string>;
 }
 
-const PLACEHOLDER = /__lobeX(\d+)__/g;
+const PLACEHOLDER = /__northcxX(\d+)__/g;
 const NUMERIC_PROPS = new Set([
   'flexGrow',
   'flexShrink',
@@ -54,7 +54,7 @@ const BORDER_STYLES = new Set([
   'solid',
 ]);
 
-// max-width of each lobe-ui breakpoint; `desktop` / `xxl` are min-width 1200px.
+// max-width of each @lobehub/ui breakpoint; `desktop` / `xxl` are min-width 1200px.
 const BREAKPOINT_MAX: Record<string, number> = {
   laptop: 991.98,
   lg: 991.98,
@@ -337,7 +337,7 @@ export const convertCss = (template: CssTemplate, names: TokenNames): ConvertedS
     if (node.type !== 'rule') return;
     for (const raw of node.selectors) {
       const selector = raw.trim();
-      const placeholder = /^__lobeX(\d+)__$/.exec(selector);
+      const placeholder = /^__northcxX(\d+)__$/.exec(selector);
       if (placeholder) {
         const breakpoint = tokenRef(exprOf(Number(placeholder[1])), 'responsive');
         if (!breakpoint)
@@ -357,7 +357,7 @@ export const convertCss = (template: CssTemplate, names: TokenNames): ConvertedS
 
   let css = template.quasis[0];
   for (let i = 0; i < template.expressions.length; i++) {
-    css += `__lobeX${i}__${template.quasis[i + 1]}`;
+    css += `__northcxX${i}__${template.quasis[i + 1]}`;
   }
   // Emotion accepts // line comments; postcss does not.
   css = css.replaceAll(/^\s*\/\/.*$/gm, '');

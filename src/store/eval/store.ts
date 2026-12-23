@@ -12,7 +12,7 @@ import { type ConnectorAction, createConnectorSlice } from './slices/connector/a
 import { type ConversationAction, createConversationSlice } from './slices/conversation/action';
 import { createDatasetSlice, type DatasetAction } from './slices/dataset/action';
 import { createExperimentSlice, type ExperimentAction } from './slices/experiment/action';
-import { createLobeBenchSlice, type LobeBenchAction } from './slices/lobeBench/action';
+import { createNorthCXBenchSlice, type NorthCXBenchAction } from './slices/northcxBench/action';
 import { createRunSlice, type RunAction } from './slices/run/action';
 import { createTestCaseSlice, type TestCaseAction } from './slices/testCase/action';
 
@@ -21,7 +21,7 @@ type EvalStoreAction = BenchmarkAction &
   ConversationAction &
   DatasetAction &
   ExperimentAction &
-  LobeBenchAction &
+  NorthCXBenchAction &
   RunAction &
   TestCaseAction &
   ResetableStore;
@@ -42,7 +42,7 @@ const createStore: StateCreator<EvalStore, [['zustand/devtools', never]]> = (
     createConnectorSlice(...parameters),
     createDatasetSlice(...parameters),
     createExperimentSlice(...parameters),
-    createLobeBenchSlice(...parameters),
+    createNorthCXBenchSlice(...parameters),
     createRunSlice(...parameters),
     createTestCaseSlice(...parameters),
     new EvalStoreResetAction(...parameters),

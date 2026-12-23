@@ -11,7 +11,7 @@ import {
   Tooltip,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
-import { getLobehubSkillProviderById, hasCallableMcpEndpoint } from '@northcx/const';
+import { getNorthCXSkillProviderById, hasCallableMcpEndpoint } from '@northcx/const';
 import { agentDisplayName, type ConnectorVisibility } from '@northcx/types';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
@@ -25,17 +25,17 @@ import AsyncBoundary from '@/components/AsyncBoundary';
 import { ConnectorDetail, CustomConnectorModal } from '@/features/Connectors';
 import { asLegacyMigrationPlugin } from '@/features/Connectors/legacyMigrationPlugin';
 import { type ConnectorPageId, hasConnectorPage } from '@/features/Integrations/connectorPage';
-import { useSkillConnect } from '@/features/SkillStore/SkillList/LobeHub/useSkillConnect';
+import { useSkillConnect } from '@/features/SkillStore/SkillList/NorthCX/useSkillConnect';
 import { usePermission } from '@/hooks/usePermission';
 import { useResourceManageable } from '@/hooks/useResourceManageable';
 import { useToolStore } from '@/store/tool';
-import { agentSkillsSelectors, lobehubSkillStoreSelectors } from '@/store/tool/selectors';
+import { agentSkillsSelectors, northcxSkillStoreSelectors } from '@/store/tool/selectors';
 import { loadBuiltinSkill } from '@/store/tool/slices/builtin/loadBuiltinSkills';
 import { connectorSelectors } from '@/store/tool/slices/connector';
 import { pluginSelectors } from '@/store/tool/slices/plugin/selectors';
 import { densityTokens } from '@/styles/density.stylex';
 
-import { useLobehubSkillScope } from '../useLobehubSkillScope';
+import { useNorthCXSkillScope } from '../useNorthCXSkillScope';
 import { getLocalizedBuiltinSkillDetail, getNoPermissionsTitle } from './localization';
 
 const AgentSkillDetail = lazy(() => import('@/features/AgentSkillDetail'));
@@ -50,7 +50,7 @@ export type ToolDetailType =
   | 'agent-skill'
   | 'builtin'
   | 'builtin-skill'
-  | 'lobehub-connector'
+  | 'northcx-connector'
   | 'mcp-connector'
   | 'plugin';
 
@@ -63,35 +63,35 @@ const styles = stylex.create({
   },
   header: {
     display: 'flex',
-    gap: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
     alignItems: 'flex-start',
     justifyContent: 'space-between',
     paddingBlockStart: '20px',
-    paddingBlockEnd: densityTokens['--lobe-density-card-padding'],
+    paddingBlockEnd: densityTokens['--northcx-density-card-padding'],
     paddingInline: '24px',
     borderBlockEndWidth: '1px',
     borderBlockEndStyle: 'solid',
     borderBlockEndColor: cssVar.colorBorderSecondary,
   },
   name: {
-    fontSize: densityTokens['--lobe-density-page-title-font-size'],
+    fontSize: densityTokens['--northcx-density-page-title-font-size'],
     fontWeight: 600,
     color: cssVar.colorText,
   },
   noPermissions: {
     padding: '24px',
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     color: cssVar.colorTextTertiary,
   },
   noPermissionsHeader: {
     display: 'flex',
-    gap: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
     alignItems: 'center',
     justifyContent: 'space-between',
     marginBlockEnd: '8px',
   },
   noPermissionsTitle: {
-    fontSize: densityTokens['--lobe-density-page-title-font-size'],
+    fontSize: densityTokens['--northcx-density-page-title-font-size'],
     fontWeight: 600,
     color: cssVar.colorText,
   },
@@ -119,25 +119,25 @@ const ManageTooltip = ({ children, title }: { children: ReactNode; title?: strin
     children
   );
 
-interface LobehubConnectorActionProps {
+interface NorthCXConnectorActionProps {
   identifier: string;
   label: string;
   onDisconnected?: () => void;
 }
 
-const LobehubConnectorAction = memo<LobehubConnectorActionProps>(
+const NorthCXConnectorAction = memo<NorthCXConnectorActionProps>(
   ({ identifier, label, onDisconnected }) => {
     const { t } = useTranslation('setting');
     const { allowed: canCreate } = usePermission('create_content');
     const { allowed: canEditContent } = usePermission('edit_own_content');
     const { handleConnect, handleDisconnect, isConnected, isConnecting } = useSkillConnect({
       identifier,
-      type: 'lobehub',
+      type: 'northcx',
     });
-    // Only workspace admins change a workspace's LobeHub Skill connection;
+    // Only workspace admins change a workspace's NorthCX Skill connection;
     // members still see and use it.
-    const server = useToolStore(lobehubSkillStoreSelectors.getServerByIdentifier(identifier));
-    const scope = useLobehubSkillScope(server, label);
+    const server = useToolStore(northcxSkillStoreSelectors.getServerByIdentifier(identifier));
+    const scope = useNorthCXSkillScope(server, label);
     const canEdit = canEditContent && scope.canManage;
 
     const handleConfirmDisconnect = useCallback(() => {
@@ -147,17 +147,17 @@ const LobehubConnectorAction = memo<LobehubConnectorActionProps>(
         cancelText: t('cancel', { ns: 'common' }),
         content: [
           scope.disconnectNote,
-          t('tools.lobehubSkill.disconnectConfirm.desc', { name: label }),
+          t('tools.northcxSkill.disconnectConfirm.desc', { name: label }),
         ]
           .filter(Boolean)
           .join(' '),
         okButtonProps: { danger: true },
-        okText: t('tools.lobehubSkill.disconnect'),
+        okText: t('tools.northcxSkill.disconnect'),
         onOk: async () => {
           const disconnected = await handleDisconnect();
           if (disconnected) onDisconnected?.();
         },
-        title: t('tools.lobehubSkill.disconnectConfirm.title', { name: label }),
+        title: t('tools.northcxSkill.disconnectConfirm.title', { name: label }),
       });
     }, [canEdit, handleDisconnect, label, onDisconnected, scope.disconnectNote, t]);
 
@@ -181,7 +181,7 @@ const LobehubConnectorAction = memo<LobehubConnectorActionProps>(
                   handleConnect();
                 }}
               >
-                {t('tools.lobehubSkill.reference.replace')}
+                {t('tools.northcxSkill.reference.replace')}
               </Button>
             </ManageTooltip>
           )}
@@ -194,7 +194,7 @@ const LobehubConnectorAction = memo<LobehubConnectorActionProps>(
               size="small"
               onClick={handleConfirmDisconnect}
             >
-              {t('tools.lobehubSkill.disconnect')}
+              {t('tools.northcxSkill.disconnect')}
             </Button>
           </ManageTooltip>
         </Flexbox>
@@ -213,14 +213,14 @@ const LobehubConnectorAction = memo<LobehubConnectorActionProps>(
             handleConnect();
           }}
         >
-          {t('tools.lobehubSkill.connect')}
+          {t('tools.northcxSkill.connect')}
         </Button>
       </ManageTooltip>
     );
   },
 );
 
-LobehubConnectorAction.displayName = 'LobehubConnectorAction';
+NorthCXConnectorAction.displayName = 'NorthCXConnectorAction';
 
 /**
  * Right panel for the Settings > Skill master-detail layout.
@@ -306,13 +306,13 @@ const SkillDetail = memo<SkillDetailProps>(({ identifier, type, onDelete, visibi
   const isLegacyEndpointlessProjection =
     canMigrateLegacy && !!connector && !hasCallableMcpEndpoint(connector);
 
-  // For lobehub-connector: get the server's tool list from the store
-  const lobehubServer = useToolStore(lobehubSkillStoreSelectors.getServerByIdentifier(identifier));
-  const lobehubProvider =
-    type === 'lobehub-connector' ? getLobehubSkillProviderById(identifier) : undefined;
-  const lobehubLabel =
-    type === 'lobehub-connector'
-      ? lobehubProvider?.label || lobehubServer?.name || identifier
+  // For northcx-connector: get the server's tool list from the store
+  const northcxServer = useToolStore(northcxSkillStoreSelectors.getServerByIdentifier(identifier));
+  const northcxProvider =
+    type === 'northcx-connector' ? getNorthCXSkillProviderById(identifier) : undefined;
+  const northcxLabel =
+    type === 'northcx-connector'
+      ? northcxProvider?.label || northcxServer?.name || identifier
       : identifier;
 
   // For builtin-skill: look up from store
@@ -327,25 +327,25 @@ const SkillDetail = memo<SkillDetailProps>(({ identifier, type, onDelete, visibi
   );
 
   const connectorPageId: ConnectorPageId | undefined =
-    type === 'lobehub-connector' && hasConnectorPage(identifier) ? identifier : undefined;
+    type === 'northcx-connector' && hasConnectorPage(identifier) ? identifier : undefined;
 
   const isConnectorType =
     type === 'builtin' ||
     type === 'plugin' ||
     type === 'mcp-connector' ||
-    type === 'lobehub-connector';
+    type === 'northcx-connector';
 
   const { title: builtinSkillTitle, description: builtinSkillDescription } =
     getLocalizedBuiltinSkillDetail(builtinSkill, identifier, ts);
   const noPermissionsTitle = getNoPermissionsTitle(identifier, type, ts);
 
-  const renderLobehubConnectorAction = (onDisconnected?: () => void) => {
-    if (type !== 'lobehub-connector') return undefined;
+  const renderNorthCXConnectorAction = (onDisconnected?: () => void) => {
+    if (type !== 'northcx-connector') return undefined;
 
     return (
-      <LobehubConnectorAction
+      <NorthCXConnectorAction
         identifier={identifier}
-        label={lobehubLabel}
+        label={northcxLabel}
         onDisconnected={onDisconnected}
       />
     );
@@ -360,9 +360,9 @@ const SkillDetail = memo<SkillDetailProps>(({ identifier, type, onDelete, visibi
       try {
         if (type === 'builtin') {
           await syncBuiltinTool(identifier);
-        } else if (type === 'lobehub-connector') {
-          // Use tools from the lobehub skill server (already fetched via OAuth flow)
-          const tools = (lobehubServer?.tools ?? []).map((t) => ({
+        } else if (type === 'northcx-connector') {
+          // Use tools from the northcx skill server (already fetched via OAuth flow)
+          const tools = (northcxServer?.tools ?? []).map((t) => ({
             description: t.description,
             inputSchema: t.inputSchema as Record<string, unknown>,
             toolName: t.name,
@@ -372,7 +372,7 @@ const SkillDetail = memo<SkillDetailProps>(({ identifier, type, onDelete, visibi
           } else {
             await syncToolsFromClient({
               identifier,
-              name: lobehubServer?.name || identifier,
+              name: northcxServer?.name || identifier,
               sourceType: 'marketplace',
               tools,
             });
@@ -394,8 +394,8 @@ const SkillDetail = memo<SkillDetailProps>(({ identifier, type, onDelete, visibi
     fetchConnectors,
     identifier,
     isConnectorType,
-    lobehubServer?.name,
-    lobehubServer?.tools,
+    northcxServer?.name,
+    northcxServer?.tools,
     syncBuiltinTool,
     syncPluginTools,
     syncToolsFromClient,
@@ -538,7 +538,7 @@ const SkillDetail = memo<SkillDetailProps>(({ identifier, type, onDelete, visibi
       <div {...stylex.props(styles.noPermissions)}>
         <div {...stylex.props(styles.noPermissionsHeader)}>
           <div {...stylex.props(styles.noPermissionsTitle)}>
-            {type === 'lobehub-connector' ? lobehubLabel : noPermissionsTitle}
+            {type === 'northcx-connector' ? northcxLabel : noPermissionsTitle}
           </div>
           {canMigrateLegacy ? (
             <Button
@@ -554,7 +554,7 @@ const SkillDetail = memo<SkillDetailProps>(({ identifier, type, onDelete, visibi
               {ts('tools.legacyConnector.configure')}
             </Button>
           ) : (
-            renderLobehubConnectorAction()
+            renderNorthCXConnectorAction()
           )}
         </div>
         {canMigrateLegacy
@@ -585,7 +585,7 @@ const SkillDetail = memo<SkillDetailProps>(({ identifier, type, onDelete, visibi
   return (
     <ConnectorDetail
       connectorId={connector.id}
-      lifecycleActions={renderLobehubConnectorAction(() => setNoManifest(true))}
+      lifecycleActions={renderNorthCXConnectorAction(() => setNoManifest(true))}
       middleSlot={
         connectorPageId ? (
           <Suspense fallback={null}>
@@ -602,7 +602,7 @@ SkillDetail.displayName = 'SkillDetail';
 
 /** These pages also manage an integration, so they have content before an account connects. */
 const SkillDetailEntry = memo<SkillDetailProps>((props) =>
-  props.type === 'lobehub-connector' && hasConnectorPage(props.identifier) ? (
+  props.type === 'northcx-connector' && hasConnectorPage(props.identifier) ? (
     <Suspense
       fallback={
         <div style={{ padding: 24 }}>

@@ -1,6 +1,6 @@
 import { HTML_DOCUMENT_FILE_TYPE } from '@northcx/const';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { DocumentService } from '@/server/services/document';
 import { canPerformResourceAction, getResourceMeta } from '@/server/services/resourcePermission';
 import { isSkillMarkdownDocument } from '@/utils/skillMarkdown';
@@ -18,7 +18,7 @@ export type PageAccess = 'edit' | 'none' | 'view';
  * alongside the body over HTTP, which a room would overwrite. An HTML page has
  * no node tree to edit at all.
  */
-export const createPageSessions = (db: LobeChatDatabase, writer: PageWriter): PageSessions => {
+export const createPageSessions = (db: NorthCXDatabase, writer: PageWriter): PageSessions => {
   const stored = new DbPageSessions(db, writer);
   const room = isPageCollabEnabled() ? new RoomPageSessions(db, writer) : undefined;
   const documents = new DocumentService(db, writer.userId, writer.workspaceId);
@@ -49,7 +49,7 @@ export const createPageSessions = (db: LobeChatDatabase, writer: PageWriter): Pa
 };
 
 export const resolvePageAccess = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   documentId: string,
 ): Promise<PageAccess> => {
@@ -74,7 +74,7 @@ export const resolvePageAccess = async (
 
 // The gateway asks this before letting someone into a page's room.
 export const resolveRoomAccess = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   documentId: string,
 ): Promise<PageAccess> => {

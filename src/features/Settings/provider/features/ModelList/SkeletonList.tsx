@@ -14,7 +14,7 @@ const styles = stylex.create({
     gap: '24px',
     alignItems: 'center',
     justifyContent: 'space-between',
-    padding: densityTokens['--lobe-density-content-gap'],
+    padding: densityTokens['--northcx-density-content-gap'],
     borderRadius: cssVar.borderRadiusLG,
   },
   // Mirrors the compact ModelItem row: 4px block padding, 40px floor, 24px icon.

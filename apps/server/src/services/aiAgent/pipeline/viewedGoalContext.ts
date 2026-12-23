@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { buildGoalOverviewPrompt } from '@northcx/prompts';
 import { buildGoalOverviewContext } from '@northcx/types';
 import debug from 'debug';
@@ -7,7 +7,7 @@ import { GoalGraphModel } from '@/database/models/goalGraph';
 
 import type { InternalExecAgentParams } from '../types';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 /**
  * Goal-page side conversation: mirror the client executor's injection so
@@ -15,7 +15,7 @@ const log = debug('lobe-server:ai-agent-service');
  * failed read leaves the turn without the overview.
  */
 export const buildViewedGoalOverview = async (
-  deps: { db: LobeChatDatabase; userId: string; workspaceId?: string },
+  deps: { db: NorthCXDatabase; userId: string; workspaceId?: string },
   appContext: InternalExecAgentParams['appContext'],
 ) => {
   const goalId = appContext?.viewedGoal?.goalId;
@@ -38,7 +38,7 @@ export const buildViewedGoalOverview = async (
  * goal "this goal" means from the system context that opens the user's turn.
  */
 export const buildViewedGoalContextPrompt = async (
-  deps: { db: LobeChatDatabase; userId: string; workspaceId?: string },
+  deps: { db: NorthCXDatabase; userId: string; workspaceId?: string },
   appContext: InternalExecAgentParams['appContext'],
 ): Promise<string | undefined> => {
   const overview = await buildViewedGoalOverview(deps, appContext);

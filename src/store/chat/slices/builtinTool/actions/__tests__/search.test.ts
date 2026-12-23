@@ -15,7 +15,7 @@ vi.mock('@northcx/builtin-tool-web-browsing', () => ({
     crawlMultiPages: 'crawlMultiPages',
   },
   WebBrowsingManifest: {
-    identifier: 'lobe-web-browsing',
+    identifier: 'northcx-web-browsing',
   },
 }));
 

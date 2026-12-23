@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import type { LobeToolManifest } from '../../engine/tools/types';
+import type { NorthCXToolManifest } from '../../engine/tools/types';
 import type { SkillMeta } from '../../providers/SkillContextProvider';
 import type { PipelineContext } from '../../types';
 import { ActivationResultTrimProcessor } from '../ActivationResultTrim';
 
-const CREDS_SYSTEM_ROLE = 'lobe-creds instructions: manage credentials carefully.\n'.repeat(20);
+const CREDS_SYSTEM_ROLE = 'northcx-creds instructions: manage credentials carefully.\n'.repeat(20);
 const SKILL_CONTENT = '# PowerShell Skill\n\nRun PowerShell commands safely.\n'.repeat(20);
 const RESOURCE_TREE = '<resources skill="PowerShell">\n- scripts/run.ps1\n</resources>';
 const LOCK_REASON =
@@ -16,10 +16,10 @@ const credsManifest = {
     { description: 'List credentials', name: 'listCreds' },
     { description: 'Create a credential', name: 'createCred' },
   ],
-  identifier: 'lobe-creds',
+  identifier: 'northcx-creds',
   meta: { title: 'Creds' },
   systemRole: CREDS_SYSTEM_ROLE,
-} as unknown as LobeToolManifest;
+} as unknown as NorthCXToolManifest;
 
 const powershellSkill: SkillMeta = {
   activated: true,
@@ -37,12 +37,12 @@ const createContext = (messages: any[]): PipelineContext => ({
 });
 
 const activateToolsMessage = (overrides?: Record<string, unknown>) => ({
-  content: `Successfully activated tools:\n\n## Creds (lobe-creds)\n${CREDS_SYSTEM_ROLE}\n\nAvailable APIs:\n- **listCreds**: List credentials\n- **createCred**: Create a credential`,
+  content: `Successfully activated tools:\n\n## Creds (northcx-creds)\n${CREDS_SYSTEM_ROLE}\n\nAvailable APIs:\n- **listCreds**: List credentials\n- **createCred**: Create a credential`,
   id: 'tool-1',
-  plugin: { apiName: 'activateTools', identifier: 'lobe-activator' },
+  plugin: { apiName: 'activateTools', identifier: 'northcx-activator' },
   pluginState: {
     activatedSkills: [],
-    activatedTools: [{ apiCount: 2, identifier: 'lobe-creds', name: 'Creds' }],
+    activatedTools: [{ apiCount: 2, identifier: 'northcx-creds', name: 'Creds' }],
     alreadyActive: [],
     notFound: [],
   },
@@ -70,7 +70,7 @@ describe('ActivationResultTrimProcessor', () => {
       const content = result.messages[0].content as string;
       expect(content).not.toContain(CREDS_SYSTEM_ROLE);
       expect(content).toContain(
-        'Successfully activated tools: lobe-creds.listCreds, lobe-creds.createCred.',
+        'Successfully activated tools: northcx-creds.listCreds, northcx-creds.createCred.',
       );
       expect(content).toContain('in the system prompt');
       expect(result.metadata.activationResultTrim?.trimmedMessages).toBe(1);
@@ -83,7 +83,7 @@ describe('ActivationResultTrimProcessor', () => {
         createContext([
           activateToolsMessage({
             pluginState: {
-              activatedTools: [{ apiCount: 2, identifier: 'lobe-creds', name: 'Creds' }],
+              activatedTools: [{ apiCount: 2, identifier: 'northcx-creds', name: 'Creds' }],
               alreadyActive: ['github'],
               notFound: ['nonexistent'],
             },
@@ -99,32 +99,32 @@ describe('ActivationResultTrimProcessor', () => {
     it('should keep why a withheld tool is unavailable instead of a bare not-found', async () => {
       // A device-locked run walls the device picker off and the activator says
       // why. Rebuilding the result from `notFound` alone turned that into
-      // "Not found: lobe-remote-device." on the very next LLM call — the typo
+      // "Not found: northcx-remote-device." on the very next LLM call — the typo
       // reading the explanation exists to prevent.
       const processor = new ActivationResultTrimProcessor({ injectedManifests: [credsManifest] });
       const result = await processor.process(
         createContext([
           activateToolsMessage({
             content: [
-              'Successfully activated tools: lobe-creds.listCreds, lobe-creds.createCred.',
+              'Successfully activated tools: northcx-creds.listCreds, northcx-creds.createCred.',
               'Usage instructions for the activated items are in the system prompt.',
-              `\nNot available: lobe-remote-device. ${LOCK_REASON}`,
+              `\nNot available: northcx-remote-device. ${LOCK_REASON}`,
               '\nNot found: nonexistent',
             ].join('\n'),
             pluginState: {
-              activatedTools: [{ apiCount: 2, identifier: 'lobe-creds', name: 'Creds' }],
+              activatedTools: [{ apiCount: 2, identifier: 'northcx-creds', name: 'Creds' }],
               alreadyActive: [],
-              notAvailable: [{ identifier: 'lobe-remote-device', reason: LOCK_REASON }],
-              notFound: ['lobe-remote-device', 'nonexistent'],
+              notAvailable: [{ identifier: 'northcx-remote-device', reason: LOCK_REASON }],
+              notFound: ['northcx-remote-device', 'nonexistent'],
             },
           }),
         ]),
       );
 
       const content = result.messages[0].content as string;
-      expect(content).toContain(`Not available: lobe-remote-device. ${LOCK_REASON}`);
+      expect(content).toContain(`Not available: northcx-remote-device. ${LOCK_REASON}`);
       expect(content).toContain('Not found: nonexistent.');
-      expect(content).not.toContain('Not found: lobe-remote-device');
+      expect(content).not.toContain('Not found: northcx-remote-device');
     });
 
     it('should recover the unavailable reason from results persisted without it in state', async () => {
@@ -135,24 +135,24 @@ describe('ActivationResultTrimProcessor', () => {
         createContext([
           activateToolsMessage({
             content: [
-              'Successfully activated tools: lobe-creds.listCreds, lobe-creds.createCred.',
+              'Successfully activated tools: northcx-creds.listCreds, northcx-creds.createCred.',
               'Usage instructions for the activated items are in the system prompt.',
-              `\nNot available: lobe-remote-device. ${LOCK_REASON}`,
+              `\nNot available: northcx-remote-device. ${LOCK_REASON}`,
               '\nNot found: nonexistent',
             ].join('\n'),
             pluginState: {
-              activatedTools: [{ apiCount: 2, identifier: 'lobe-creds', name: 'Creds' }],
+              activatedTools: [{ apiCount: 2, identifier: 'northcx-creds', name: 'Creds' }],
               alreadyActive: [],
-              notFound: ['lobe-remote-device', 'nonexistent'],
+              notFound: ['northcx-remote-device', 'nonexistent'],
             },
           }),
         ]),
       );
 
       const content = result.messages[0].content as string;
-      expect(content).toContain(`Not available: lobe-remote-device. ${LOCK_REASON}`);
+      expect(content).toContain(`Not available: northcx-remote-device. ${LOCK_REASON}`);
       expect(content).toContain('Not found: nonexistent.');
-      expect(content).not.toContain('Not found: lobe-remote-device');
+      expect(content).not.toContain('Not found: northcx-remote-device');
     });
 
     it('should state the unavailable reason once next to a fallback-activated skill', async () => {
@@ -166,12 +166,12 @@ describe('ActivationResultTrimProcessor', () => {
       const result = await processor.process(
         createContext([
           activateToolsMessage({
-            content: `Successfully activated tools: lobe-creds.listCreds, lobe-creds.createCred.\n${SKILL_CONTENT}\n\n${RESOURCE_TREE}\n\nNot available: lobe-remote-device. ${LOCK_REASON}`,
+            content: `Successfully activated tools: northcx-creds.listCreds, northcx-creds.createCred.\n${SKILL_CONTENT}\n\n${RESOURCE_TREE}\n\nNot available: northcx-remote-device. ${LOCK_REASON}`,
             pluginState: {
               activatedSkills: [{ name: 'PowerShell' }],
-              activatedTools: [{ apiCount: 2, identifier: 'lobe-creds', name: 'Creds' }],
-              notAvailable: [{ identifier: 'lobe-remote-device', reason: LOCK_REASON }],
-              notFound: ['lobe-remote-device'],
+              activatedTools: [{ apiCount: 2, identifier: 'northcx-creds', name: 'Creds' }],
+              notAvailable: [{ identifier: 'northcx-remote-device', reason: LOCK_REASON }],
+              notFound: ['northcx-remote-device'],
             },
           }),
         ]),
@@ -198,7 +198,7 @@ describe('ActivationResultTrimProcessor', () => {
       const original = activateToolsMessage({
         pluginState: {
           activatedSkills: [{ name: 'agent-browser' }],
-          activatedTools: [{ apiCount: 2, identifier: 'lobe-creds', name: 'Creds' }],
+          activatedTools: [{ apiCount: 2, identifier: 'northcx-creds', name: 'Creds' }],
         },
       });
       const result = await processor.process(createContext([original]));
@@ -214,10 +214,10 @@ describe('ActivationResultTrimProcessor', () => {
       const result = await processor.process(
         createContext([
           activateToolsMessage({
-            content: `Successfully activated tools:\n\n## Creds (lobe-creds)\n${CREDS_SYSTEM_ROLE}\n${SKILL_CONTENT}`,
+            content: `Successfully activated tools:\n\n## Creds (northcx-creds)\n${CREDS_SYSTEM_ROLE}\n${SKILL_CONTENT}`,
             pluginState: {
               activatedSkills: [{ name: 'PowerShell' }],
-              activatedTools: [{ apiCount: 2, identifier: 'lobe-creds', name: 'Creds' }],
+              activatedTools: [{ apiCount: 2, identifier: 'northcx-creds', name: 'Creds' }],
             },
           }),
         ]),
@@ -239,10 +239,10 @@ describe('ActivationResultTrimProcessor', () => {
       const result = await processor.process(
         createContext([
           activateToolsMessage({
-            content: `Successfully activated tools:\n\n## Creds (lobe-creds)\n${CREDS_SYSTEM_ROLE}\n${SKILL_CONTENT}\n\n${RESOURCE_TREE}\nAlready active: github`,
+            content: `Successfully activated tools:\n\n## Creds (northcx-creds)\n${CREDS_SYSTEM_ROLE}\n${SKILL_CONTENT}\n\n${RESOURCE_TREE}\nAlready active: github`,
             pluginState: {
               activatedSkills: [{ name: 'PowerShell' }],
-              activatedTools: [{ apiCount: 2, identifier: 'lobe-creds', name: 'Creds' }],
+              activatedTools: [{ apiCount: 2, identifier: 'northcx-creds', name: 'Creds' }],
               alreadyActive: ['github'],
             },
           }),
@@ -263,10 +263,10 @@ describe('ActivationResultTrimProcessor', () => {
         injectedSkills: [powershellSkill],
       });
       const original = activateToolsMessage({
-        content: `Successfully activated tools:\n\n## Creds (lobe-creds)\n${CREDS_SYSTEM_ROLE}\nstale powershell content v1`,
+        content: `Successfully activated tools:\n\n## Creds (northcx-creds)\n${CREDS_SYSTEM_ROLE}\nstale powershell content v1`,
         pluginState: {
           activatedSkills: [{ name: 'PowerShell' }],
-          activatedTools: [{ apiCount: 2, identifier: 'lobe-creds', name: 'Creds' }],
+          activatedTools: [{ apiCount: 2, identifier: 'northcx-creds', name: 'Creds' }],
         },
       });
       const result = await processor.process(createContext([original]));
@@ -279,7 +279,7 @@ describe('ActivationResultTrimProcessor', () => {
       // source; the trim rebuilding the same bytes keeps history stable and
       // guards the two formats against drifting apart.
       const short = [
-        'Successfully activated tools: lobe-creds.listCreds, lobe-creds.createCred.',
+        'Successfully activated tools: northcx-creds.listCreds, northcx-creds.createCred.',
         'Usage instructions for the activated items are in the system prompt.',
       ].join('\n');
       const processor = new ActivationResultTrimProcessor({ injectedManifests: [credsManifest] });
@@ -293,8 +293,8 @@ describe('ActivationResultTrimProcessor', () => {
     it('should leave pure already-active results untouched', async () => {
       const processor = new ActivationResultTrimProcessor({ injectedManifests: [credsManifest] });
       const original = activateToolsMessage({
-        content: 'Already active: lobe-creds',
-        pluginState: { activatedTools: [], alreadyActive: ['lobe-creds'] },
+        content: 'Already active: northcx-creds',
+        pluginState: { activatedTools: [], alreadyActive: ['northcx-creds'] },
       });
       const result = await processor.process(createContext([original]));
 
@@ -352,7 +352,7 @@ describe('ActivationResultTrimProcessor', () => {
       const result = await processor.process(
         createContext([
           activateSkillMessage({
-            plugin: { apiName: 'activateSkill', identifier: 'lobe-activator' },
+            plugin: { apiName: 'activateSkill', identifier: 'northcx-activator' },
           }),
         ]),
       );
@@ -372,7 +372,7 @@ describe('ActivationResultTrimProcessor', () => {
         {
           content: 'some other tool output',
           id: 't1',
-          plugin: { apiName: 'listCreds', identifier: 'lobe-creds' },
+          plugin: { apiName: 'listCreds', identifier: 'northcx-creds' },
           role: 'tool',
         },
       ];

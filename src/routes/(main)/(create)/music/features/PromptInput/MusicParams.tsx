@@ -16,8 +16,8 @@ import ReferenceAudio from './ReferenceAudio';
 
 const styles = stylex.create({
   container: {
-    marginBlockStart: densityTokens['--lobe-density-space-sm'],
-    paddingBlockStart: densityTokens['--lobe-density-space-sm'],
+    marginBlockStart: densityTokens['--northcx-density-space-sm'],
+    paddingBlockStart: densityTokens['--northcx-density-space-sm'],
     borderBlockStartWidth: '1px',
     borderBlockStartStyle: 'dashed',
     borderBlockStartColor: cssVar.colorBorderSecondary,

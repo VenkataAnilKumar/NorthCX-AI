@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { getServerDBInstance } from './web-server';
 
 /**
@@ -6,7 +6,7 @@ import { getServerDBInstance } from './web-server';
  * Property access, not module import, is the point where environment validation occurs.
  * Forward the full object protocol so consumers cannot observe the proxy boundary.
  */
-export const serverDB = new Proxy({} as LobeChatDatabase, {
+export const serverDB = new Proxy({} as NorthCXDatabase, {
   defineProperty: (_, property, attributes) =>
     Reflect.defineProperty(getServerDBInstance(), property, attributes),
   deleteProperty: (_, property) => Reflect.deleteProperty(getServerDBInstance(), property),

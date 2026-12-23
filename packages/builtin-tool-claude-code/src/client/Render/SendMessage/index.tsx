@@ -68,7 +68,7 @@ const SendMessage = memo<BuiltinRenderProps<SendMessageArgs>>(({ args, content }
         >
           <Icon icon={CircleCheckBig} size={'small'} style={{ color: cssVar.colorSuccess }} />
           <Text style={{ color: cssVar.colorTextSecondary, fontSize: 12 }}>
-            {t('builtins.lobe-claude-code.sendMessage.sent')}
+            {t('builtins.northcx-claude-code.sendMessage.sent')}
           </Text>
         </Flexbox>
       )}

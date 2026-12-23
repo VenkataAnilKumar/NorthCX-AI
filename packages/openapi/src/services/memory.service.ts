@@ -10,7 +10,7 @@ import {
 import { UserPersonaModel } from '@/database/models/userMemory/persona';
 import { buildUserMemoryWhere } from '@/database/models/userMemory/where';
 import { userMemories } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { BaseService } from '../common/base.service';
 import type { ServiceResult } from '../types';
@@ -34,7 +34,7 @@ export class MemoryRestService extends BaseService {
   private readonly topicModel: TopicModel;
   private readonly userMemoryModel: UserMemoryModel;
 
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
     const owner = userId ?? '';
     this.activityModel = new UserMemoryActivityModel(db, owner);

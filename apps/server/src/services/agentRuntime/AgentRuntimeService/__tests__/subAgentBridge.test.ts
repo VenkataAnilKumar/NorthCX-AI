@@ -10,9 +10,7 @@ import { SubAgentBridgeUndeliverableError } from '../subAgentBridgeError';
 import { buildPersistedToolChain, setUpService } from './testUtils';
 
 vi.mock('@northcx/model-runtime', (...args) =>
-  import('./testUtils').then((m) =>
-    (m.lobechatModelRuntimeModule as (...a: any[]) => any)(...args),
-  ),
+  import('./testUtils').then((m) => (m.northcxModelRuntimeModule as (...a: any[]) => any)(...args)),
 );
 
 const { ssrfSafeFetch: mockSsrfSafeFetch } = vi.hoisted(() => ({ ssrfSafeFetch: vi.fn() }));
@@ -84,9 +82,7 @@ vi.mock('@/server/modules/AgentRuntime', (...args) =>
 // Keeps the real status predicates + package-hosted executors (e.g. `finish`),
 // so this mock survives future executor migrations without edits.
 vi.mock('@northcx/agent-runtime', (...args) =>
-  import('./testUtils').then((m) =>
-    (m.lobechatAgentRuntimeModule as (...a: any[]) => any)(...args),
-  ),
+  import('./testUtils').then((m) => (m.northcxAgentRuntimeModule as (...a: any[]) => any)(...args)),
 );
 
 vi.mock('@/server/services/queue', (...args) =>
@@ -187,7 +183,7 @@ describe('AgentRuntimeService', () => {
         const privateContent = 'synthetic-private-child-answer';
         const stored = {
           id: 'tool-msg-1',
-          identifier: 'lobe-agent',
+          identifier: 'northcx-agent',
           apiName: 'callSubAgent',
           arguments: '{"instruction":"original"}',
           toolCallId: 'native-child',
@@ -277,7 +273,7 @@ describe('AgentRuntimeService', () => {
     it('ends a callSubAgent result with the sub-agent id so the parent can continue it', async () => {
       (service as any).messageModel.findMessagePlugin = vi
         .fn()
-        .mockResolvedValue({ apiName: 'callSubAgent', identifier: 'lobe-agent' });
+        .mockResolvedValue({ apiName: 'callSubAgent', identifier: 'northcx-agent' });
 
       await service.completeSubAgentBridge({ ...bridgeParams, finalState: childState as any });
       await service.completeSubAgentBridge({
@@ -305,7 +301,7 @@ describe('AgentRuntimeService', () => {
     it('leaves callAgent results without a sub-agent id', async () => {
       (service as any).messageModel.findMessagePlugin = vi
         .fn()
-        .mockResolvedValue({ apiName: 'callAgent', identifier: 'lobe-agent-management' });
+        .mockResolvedValue({ apiName: 'callAgent', identifier: 'northcx-agent-management' });
 
       await service.completeSubAgentBridge({ ...bridgeParams, finalState: childState as any });
 
@@ -315,7 +311,7 @@ describe('AgentRuntimeService', () => {
       );
     });
 
-    // lobehub#17284: a step-capped child still ends `done`, so the parent must be
+    // northcx#17284: a step-capped child still ends `done`, so the parent must be
     // told its answer may be partial and how to continue it.
     describe('child stopped at its step limit', () => {
       const cappedState = { ...childState, forceFinish: true, maxSteps: 100 };
@@ -323,7 +319,7 @@ describe('AgentRuntimeService', () => {
       it('marks a callSubAgent result as partial and continuable', async () => {
         (service as any).messageModel.findMessagePlugin = vi
           .fn()
-          .mockResolvedValue({ apiName: 'callSubAgent', identifier: 'lobe-agent' });
+          .mockResolvedValue({ apiName: 'callSubAgent', identifier: 'northcx-agent' });
 
         await service.completeSubAgentBridge({ ...bridgeParams, finalState: cappedState as any });
 
@@ -352,7 +348,7 @@ describe('AgentRuntimeService', () => {
       it('marks a callAgent result as partial without a continue hint', async () => {
         (service as any).messageModel.findMessagePlugin = vi
           .fn()
-          .mockResolvedValue({ apiName: 'callAgent', identifier: 'lobe-agent-management' });
+          .mockResolvedValue({ apiName: 'callAgent', identifier: 'northcx-agent-management' });
 
         await service.completeSubAgentBridge({ ...bridgeParams, finalState: cappedState as any });
 
@@ -757,7 +753,7 @@ describe('AgentRuntimeService', () => {
       beforeEach(() => {
         (service as any).messageModel.findMessagePlugin = vi.fn().mockResolvedValue({
           apiName: 'callSubAgent',
-          identifier: 'lobe-agent',
+          identifier: 'northcx-agent',
           state: { background: true, status: 'pending' },
         });
         (service as any).messageModel.findById = vi
@@ -861,7 +857,7 @@ describe('AgentRuntimeService', () => {
           apiName: 'callSubAgent',
           arguments: '{"instruction":"original"}',
           id: 'tool-msg-1',
-          identifier: 'lobe-agent',
+          identifier: 'northcx-agent',
           state: { background: true, status: 'pending' },
           toolCallId: 'native-child',
         };

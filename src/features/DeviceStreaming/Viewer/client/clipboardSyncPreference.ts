@@ -1,4 +1,4 @@
-const KEY_PREFIX = 'lobehub:streaming:clipboard-sync:';
+const KEY_PREFIX = 'northcx:streaming:clipboard-sync:';
 
 export interface ClipboardSyncPreference {
   read: () => boolean;

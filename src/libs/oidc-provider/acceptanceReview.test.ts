@@ -11,7 +11,7 @@ import {
   reviewResourceServer,
 } from './acceptanceReview';
 
-const RESOURCE = 'urn:lobehub:acceptance:7f0c9a7e-0000-4000-8000-000000000001';
+const RESOURCE = 'urn:northcx:acceptance:7f0c9a7e-0000-4000-8000-000000000001';
 
 vi.mock('@northcx/const', async (importOriginal) => ({
   ...(await importOriginal<typeof AppConst>()),
@@ -20,7 +20,7 @@ vi.mock('@northcx/const', async (importOriginal) => ({
 
 describe('reviewResourceServer', () => {
   it('issues an eight hour JWT scoped to the one acceptance for the review client', () => {
-    expect(reviewResourceServer('lobehub-acceptance', RESOURCE)).toEqual({
+    expect(reviewResourceServer('northcx-acceptance', RESOURCE)).toEqual({
       accessTokenFormat: 'jwt',
       accessTokenTTL: 8 * 60 * 60,
       audience: RESOURCE,
@@ -29,27 +29,27 @@ describe('reviewResourceServer', () => {
   });
 
   it('refuses to widen the review client to the full API audience', () => {
-    expect(reviewResourceServer('lobehub-acceptance', 'urn:lobehub:chat')).toBe('reject');
-    expect(reviewResourceServer('lobehub-acceptance', 'urn:lobehub:acceptance:../x')).toBe(
+    expect(reviewResourceServer('northcx-acceptance', 'urn:northcx:chat')).toBe('reject');
+    expect(reviewResourceServer('northcx-acceptance', 'urn:northcx:acceptance:../x')).toBe(
       'reject',
     );
   });
 
   it('refuses a request naming more than one acceptance, since consent names only one', () => {
-    const other = 'urn:lobehub:acceptance:7f0c9a7e-0000-4000-8000-000000000002';
-    expect(reviewResourceServer('lobehub-acceptance', RESOURCE, [RESOURCE, other])).toBe('reject');
-    expect(reviewResourceServer('lobehub-acceptance', RESOURCE, [RESOURCE])).toMatchObject({
+    const other = 'urn:northcx:acceptance:7f0c9a7e-0000-4000-8000-000000000002';
+    expect(reviewResourceServer('northcx-acceptance', RESOURCE, [RESOURCE, other])).toBe('reject');
+    expect(reviewResourceServer('northcx-acceptance', RESOURCE, [RESOURCE])).toMatchObject({
       audience: RESOURCE,
     });
-    expect(reviewResourceServer('lobehub-acceptance', RESOURCE, RESOURCE)).toMatchObject({
+    expect(reviewResourceServer('northcx-acceptance', RESOURCE, RESOURCE)).toMatchObject({
       audience: RESOURCE,
     });
   });
 
   it('leaves other clients to the default resource rules', () => {
-    expect(reviewResourceServer('lobehub-cli', 'urn:lobehub:chat')).toBeNull();
-    expect(reviewResourceServer('lobehub-cli', RESOURCE)).toBeNull();
-    expect(reviewResourceServer(undefined, 'urn:lobehub:chat')).toBeNull();
+    expect(reviewResourceServer('northcx-cli', 'urn:northcx:chat')).toBeNull();
+    expect(reviewResourceServer('northcx-cli', RESOURCE)).toBeNull();
+    expect(reviewResourceServer(undefined, 'urn:northcx:chat')).toBeNull();
   });
 });
 
@@ -67,22 +67,22 @@ describe('accessTokenTTL', () => {
 describe('isAcceptanceReviewAudience', () => {
   it('recognizes review audiences, alone or in a list', () => {
     expect(isAcceptanceReviewAudience(RESOURCE)).toBe(true);
-    expect(isAcceptanceReviewAudience(['urn:lobehub:chat', RESOURCE])).toBe(true);
+    expect(isAcceptanceReviewAudience(['urn:northcx:chat', RESOURCE])).toBe(true);
   });
 
   it('ignores every other audience', () => {
-    expect(isAcceptanceReviewAudience('urn:lobehub:chat')).toBe(false);
+    expect(isAcceptanceReviewAudience('urn:northcx:chat')).toBe(false);
     expect(isAcceptanceReviewAudience(undefined)).toBe(false);
-    expect(isAcceptanceReviewAudience(['urn:lobehub:hetero-operation'])).toBe(false);
+    expect(isAcceptanceReviewAudience(['urn:northcx:hetero-operation'])).toBe(false);
   });
 });
 
 describe('site review resources', () => {
-  const SITE = 'urn:lobehub:site:psite_7f3k9q2mAbCd:https%3A%2F%2Ffieldnotes.app';
+  const SITE = 'urn:northcx:site:psite_7f3k9q2mAbCd:https%3A%2F%2Ffieldnotes.app';
 
   it('issues an eight hour JWT for a site through the browser code flow', () => {
     expect(
-      reviewResourceServer('lobehub-acceptance', SITE, SITE, { route: 'authorization' }),
+      reviewResourceServer('northcx-acceptance', SITE, SITE, { route: 'authorization' }),
     ).toEqual({
       accessTokenFormat: 'jwt',
       accessTokenTTL: 8 * 60 * 60,
@@ -90,7 +90,7 @@ describe('site review resources', () => {
       scope: 'acceptance:review',
     });
     expect(
-      reviewResourceServer('lobehub-acceptance', SITE, SITE, {
+      reviewResourceServer('northcx-acceptance', SITE, SITE, {
         grantType: 'authorization_code',
         route: 'token',
       }),
@@ -99,16 +99,16 @@ describe('site review resources', () => {
 
   it('refuses a site through the device flow, which has no origin to hand the result back to', () => {
     expect(
-      reviewResourceServer('lobehub-acceptance', SITE, SITE, { route: 'device_authorization' }),
+      reviewResourceServer('northcx-acceptance', SITE, SITE, { route: 'device_authorization' }),
     ).toBe('reject');
     expect(
-      reviewResourceServer('lobehub-acceptance', SITE, SITE, {
+      reviewResourceServer('northcx-acceptance', SITE, SITE, {
         grantType: 'urn:ietf:params:oauth:grant-type:device_code',
         route: 'token',
       }),
     ).toBe('reject');
     expect(
-      reviewResourceServer('lobehub-acceptance', SITE, SITE, { route: 'code_verification' }),
+      reviewResourceServer('northcx-acceptance', SITE, SITE, { route: 'code_verification' }),
     ).toBe('reject');
   });
 
@@ -118,8 +118,8 @@ describe('site review resources', () => {
 });
 
 describe('extension resource', () => {
-  const EXTENSION = 'lobehub-acceptance-extension';
-  const AUDIENCE = 'urn:lobehub:acceptance-extension';
+  const EXTENSION = 'northcx-acceptance-extension';
+  const AUDIENCE = 'urn:northcx:acceptance-extension';
 
   it('issues a one hour JWT for the extension audience only', () => {
     expect(extensionResourceServer(EXTENSION, AUDIENCE)).toEqual({
@@ -131,26 +131,26 @@ describe('extension resource', () => {
   });
 
   it('refuses to widen the extension client to the app or a review audience', () => {
-    expect(extensionResourceServer(EXTENSION, 'urn:lobehub:chat')).toBe('reject');
+    expect(extensionResourceServer(EXTENSION, 'urn:northcx:chat')).toBe('reject');
     expect(extensionResourceServer(EXTENSION, RESOURCE)).toBe('reject');
   });
 
   it('leaves other clients alone', () => {
-    expect(extensionResourceServer('lobehub-desktop', AUDIENCE)).toBeNull();
+    expect(extensionResourceServer('northcx-desktop', AUDIENCE)).toBeNull();
     expect(extensionResourceServer(undefined, AUDIENCE)).toBeNull();
   });
 
   it('defaults the extension client to its own audience and everyone else to the app', () => {
-    expect(defaultResourceFor(EXTENSION, 'urn:lobehub:chat')).toBe(AUDIENCE);
-    expect(defaultResourceFor('lobehub-desktop', 'urn:lobehub:chat')).toBe('urn:lobehub:chat');
+    expect(defaultResourceFor(EXTENSION, 'urn:northcx:chat')).toBe(AUDIENCE);
+    expect(defaultResourceFor('northcx-desktop', 'urn:northcx:chat')).toBe('urn:northcx:chat');
   });
 
   it('counts anything the extension client was issued as never an app session', () => {
     expect(isAcceptanceReviewIssued({ aud: AUDIENCE })).toBe(true);
-    expect(isAcceptanceReviewIssued({ aud: 'urn:lobehub:chat', client_id: EXTENSION })).toBe(true);
+    expect(isAcceptanceReviewIssued({ aud: 'urn:northcx:chat', client_id: EXTENSION })).toBe(true);
     expect(isAcceptanceReviewIssued({ aud: EXTENSION })).toBe(true);
     expect(
-      isAcceptanceReviewIssued({ aud: 'urn:lobehub:chat', client_id: 'lobehub-desktop' }),
+      isAcceptanceReviewIssued({ aud: 'urn:northcx:chat', client_id: 'northcx-desktop' }),
     ).toBe(false);
   });
 });
@@ -158,34 +158,34 @@ describe('extension resource', () => {
 describe('extensionCorsDecision', () => {
   it('lets the pinned extension call the token endpoint from its own origin', () => {
     expect(
-      extensionCorsDecision('lobehub-acceptance-extension', 'chrome-extension://testextension'),
+      extensionCorsDecision('northcx-acceptance-extension', 'chrome-extension://testextension'),
     ).toBe(true);
   });
 
   it('refuses any other origin for the extension client', () => {
     expect(
       extensionCorsDecision(
-        'lobehub-acceptance-extension',
+        'northcx-acceptance-extension',
         'chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
       ),
     ).toBe(false);
-    expect(extensionCorsDecision('lobehub-acceptance-extension', 'https://evil.example')).toBe(
+    expect(extensionCorsDecision('northcx-acceptance-extension', 'https://evil.example')).toBe(
       false,
     );
   });
 
   it('leaves other clients to the redirect-origin rule', () => {
-    expect(extensionCorsDecision('lobehub-desktop', 'chrome-extension://testextension')).toBeNull();
+    expect(extensionCorsDecision('northcx-desktop', 'chrome-extension://testextension')).toBeNull();
   });
 });
 
 describe('origin-bound acceptance resources', () => {
   const BOUND =
-    'urn:lobehub:acceptance:7f0c9a7e-0000-4000-8000-000000000001:https%3A%2F%2Fpr-12.preview.app';
+    'urn:northcx:acceptance:7f0c9a7e-0000-4000-8000-000000000001:https%3A%2F%2Fpr-12.preview.app';
 
   it('issues an eight hour JWT for an acceptance bound to its preview origin', () => {
     expect(
-      reviewResourceServer('lobehub-acceptance', BOUND, BOUND, { route: 'authorization' }),
+      reviewResourceServer('northcx-acceptance', BOUND, BOUND, { route: 'authorization' }),
     ).toMatchObject({ accessTokenTTL: 8 * 60 * 60, audience: BOUND });
   });
 });

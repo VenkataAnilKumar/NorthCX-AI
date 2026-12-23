@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 
 import { WorkspaceAuditLogModel } from '@/database/models/workspaceAuditLog';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { redactSandboxParams } from '@/server/services/sandbox/providers/market';
 
 /** The write actions on devices and sandboxes the REST API records. */
@@ -26,7 +26,7 @@ const BEARER = /\b(Bearer|Basic|token)\s+[\w.~+/=-]{8,}/gi;
 const URL_CREDENTIALS = /(\w+:\/\/[^/\s:@]+:)[^@\s]+@/g;
 /** Token shapes common enough to recognize on their own. */
 const TOKEN_LITERAL =
-  /\b(?:sk-[\w-]{16,}|sk-lh-[a-z0-9]{16}|gh[pousr]_\w{20,}|github_pat_\w{20,}|xox[abpr]-[\w-]{10,}|AKIA[0-9A-Z]{16}|AIza[\w-]{30,}|eyJ[\w-]{10,}\.[\w-]{10,}\.[\w-]+)\b/g;
+  /\b(?:sk-[\w-]{16,}|sk-ncx-[a-z0-9]{16}|gh[pousr]_\w{20,}|github_pat_\w{20,}|xox[abpr]-[\w-]{10,}|AKIA[0-9A-Z]{16}|AIza[\w-]{30,}|eyJ[\w-]{10,}\.[\w-]{10,}\.[\w-]+)\b/g;
 
 /**
  * What an audit entry keeps of a command line: the command with anything
@@ -81,7 +81,7 @@ export interface DeviceAuditEntry {
  * is logged rather than turning a write that already happened into an error.
  */
 export const recordDeviceAudit = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   actor: DeviceAuditActor,
   entry: DeviceAuditEntry,
 ) => {

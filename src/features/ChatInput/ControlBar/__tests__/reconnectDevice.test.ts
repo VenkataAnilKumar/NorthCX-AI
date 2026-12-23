@@ -102,7 +102,7 @@ describe('reconnectDevice', () => {
     await expect(reconnectDevice(desktop, { isCurrentMachine: false }, d)).resolves.toBe(
       'connected',
     );
-    expect(d.openDeepLink).toHaveBeenCalledWith('lobehub://device/reconnect?deviceId=desktop-a');
+    expect(d.openDeepLink).toHaveBeenCalledWith('northcx://device/reconnect?deviceId=desktop-a');
     expect(d.wakeManagedDevice).not.toHaveBeenCalled();
   });
 

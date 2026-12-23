@@ -106,7 +106,7 @@ const DeviceCard = memo<DeviceCardProps>(({ device, activated, variant = 'card' 
   const { t } = useTranslation('plugin');
   const displayName = device.friendlyName || device.hostname;
   const scopeLabel = device.scope
-    ? t(`builtins.lobe-remote-device.render.scope.${device.scope}`)
+    ? t(`builtins.northcx-remote-device.render.scope.${device.scope}`)
     : undefined;
   const details = [device.friendlyName ? device.hostname : undefined, device.platform, scopeLabel]
     .filter(Boolean)
@@ -132,8 +132,8 @@ const DeviceCard = memo<DeviceCardProps>(({ device, activated, variant = 'card' 
             <span {...stylex.props(styles.statusDot, device.online && styles.statusDotOnline)} />
             {t(
               device.online
-                ? 'builtins.lobe-remote-device.render.online'
-                : 'builtins.lobe-remote-device.render.offline',
+                ? 'builtins.northcx-remote-device.render.online'
+                : 'builtins.northcx-remote-device.render.offline',
             )}
           </span>
         )}
@@ -146,7 +146,7 @@ const DeviceCard = memo<DeviceCardProps>(({ device, activated, variant = 'card' 
           ].join(' ')}
         >
           <Icon icon={CheckCircle2} />
-          {t('builtins.lobe-remote-device.render.activated')}
+          {t('builtins.northcx-remote-device.render.activated')}
         </span>
       ) : (
         details && <span {...stylex.props(styles.details)}>{details}</span>

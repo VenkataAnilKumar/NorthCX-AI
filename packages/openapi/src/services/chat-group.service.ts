@@ -8,7 +8,7 @@ import { ResourceTransferRequestModel } from '@/database/models/resourceTransfer
 import { AgentGroupRepository } from '@/database/repositories/agentGroup';
 import type { ChatGroupAgentItem, ChatGroupItem } from '@/database/schemas';
 import { DEFAULT_RESOURCE_ACCESS_LEVELS } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { isWorkspaceNonOwner } from '@/server/routers/lambda/_helpers/assertWorkspaceRowManageable';
 import { getResourceConfigAccess } from '@/server/routers/lambda/_helpers/resourceConfigGuard';
 import { agentGroupRouter } from '@/server/routers/lambda/agentGroup';
@@ -54,7 +54,7 @@ export class ChatGroupService extends BaseService {
   private workspaceRole?: string;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string | null,
     workspaceId?: string,
     workspaceRole?: string,

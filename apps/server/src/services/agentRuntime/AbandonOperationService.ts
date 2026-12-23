@@ -12,7 +12,7 @@ import { MessageModel } from '@/database/models/message';
 import { ThreadModel } from '@/database/models/thread';
 import { TopicModel } from '@/database/models/topic';
 import { agentOperations, messages } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 // Direct file import (not the barrel) to avoid pulling in RuntimeExecutors and
 // its workspace-package transitive deps in the unit-test environment.
 import { AgentRuntimeCoordinator } from '@/server/modules/AgentRuntime/AgentRuntimeCoordinator';
@@ -25,7 +25,7 @@ import type { SerializedHook } from './hooks/types';
 import { OperationTraceRecorder } from './OperationTraceRecorder';
 import { createDefaultSnapshotStore } from './snapshotStore';
 
-const log = debug('lobe-server:abandon-operation');
+const log = debug('northcx-server:abandon-operation');
 
 /**
  * Report a failure that leaves terminal state unsettled.
@@ -144,7 +144,7 @@ export class AbandonOperationService {
   private readonly traceRecorder: OperationTraceRecorder;
 
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     options?: AbandonOperationOptions,
   ) {
     this.coordinator = options?.coordinator ?? new AgentRuntimeCoordinator();

@@ -9,7 +9,7 @@ import { getKimiCodeHome, readKimiCodeSessionUsage } from './sessionUsage';
 const tempDirs: string[] = [];
 
 const makeTempKimiHome = async () => {
-  const dir = await mkdtemp(path.join(os.tmpdir(), 'lobe-kimi-usage-'));
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'northcx-kimi-usage-'));
   tempDirs.push(dir);
   return dir;
 };
@@ -49,7 +49,7 @@ describe('kimiCode sessionUsage', () => {
   describe('readKimiCodeSessionUsage', () => {
     it('reads and aggregates usage from the session wire log across wd buckets', async () => {
       const kimiHome = await makeTempKimiHome();
-      await writeWireLog(kimiHome, 'wd_lobehub_a3de130d1c24', 'session-1', [
+      await writeWireLog(kimiHome, 'wd_northcx_a3de130d1c24', 'session-1', [
         JSON.stringify({ role: 'meta', type: 'system.version', version: '2.0.2' }),
         usageRecordLine('kimi-code/k3', {
           inputCacheCreation: 0,

@@ -32,7 +32,7 @@ describe('usePreviewFileItem', () => {
     // and the portal would show "file not found" instead of the preview.
     portalFile = {
       fileId: 'file_1',
-      source: { name: 'hello_world.pptx', url: 'https://app.lobehub.com/f/file_1' },
+      source: { name: 'hello_world.pptx', url: 'https://app.example.com/f/file_1' },
     };
 
     const { result } = renderHook(() => usePreviewFileItem());
@@ -42,7 +42,7 @@ describe('usePreviewFileItem', () => {
       data: {
         id: 'file_1',
         name: 'hello_world.pptx',
-        url: 'https://app.lobehub.com/f/file_1',
+        url: 'https://app.example.com/f/file_1',
       },
       fromSource: true,
       isLoading: false,

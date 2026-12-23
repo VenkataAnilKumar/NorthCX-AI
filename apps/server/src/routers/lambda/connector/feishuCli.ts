@@ -3,7 +3,7 @@ import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 
 import type { ConnectorModel } from '@/database/models/connector';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { router } from '@/libs/trpc/lambda';
 import {
   beginFeishuAppRegistration,
@@ -43,7 +43,7 @@ import { connectorProcedure, connectorWriteProcedure } from './procedures';
  * sharing or unsharing it goes through `connector.update`.
  */
 const scopedModel = (ctx: {
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: string | null;
 }) => createFeishuCliConnectorModel(ctx.serverDB, ctx.userId, ctx.workspaceId);

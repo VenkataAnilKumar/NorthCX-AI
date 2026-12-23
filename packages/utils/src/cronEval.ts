@@ -24,7 +24,7 @@ export interface IsExecutionTimeInput {
 }
 
 /**
- * Cadence of the central schedule dispatcher (`lobe-task-schedule-dispatch`,
+ * Cadence of the central schedule dispatcher (`northcx-task-schedule-dispatch`,
  * `*\/10 * * * *` in `scripts/serverLauncher/startServer.js`).
  */
 export const SCHEDULE_DISPATCH_INTERVAL_MINUTES = 10;

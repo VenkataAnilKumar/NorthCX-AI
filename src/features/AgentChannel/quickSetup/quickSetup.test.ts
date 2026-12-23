@@ -56,7 +56,7 @@ describe('quick setup links', () => {
     ]);
     expect(manifest.features.bot_user.display_name).toBe('moss');
     expect(buildSlackManifest({ name: '助手' }).features.bot_user.display_name).toBe(
-      'lobehub-assistant',
+      'northcx-assistant',
     );
 
     const url = new URL(buildSlackCreateAppUrl({ name: 'Moss' }));

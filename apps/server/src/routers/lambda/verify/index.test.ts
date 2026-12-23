@@ -105,13 +105,13 @@ vi.mock('@/server/services/file', () => ({
 const createCaller = () => verifyRouter.createCaller({ userId: 'verify-router-test-user' } as any);
 const createPublicCaller = () => verifyRouter.createCaller({} as any);
 
-/** The usage-security refusal the `lobehub` provider throws for a user who has not finished onboarding. */
+/** The usage-security refusal the `northcx` provider throws for a user who has not finished onboarding. */
 const notOnboardedRefusal = () => ({
-  _responseBody: { provider: 'lobehub', reason: 'not_onboarded' },
+  _responseBody: { provider: 'northcx', reason: 'not_onboarded' },
   error: { message: 403 },
   errorType: 403,
   message: 'Request blocked.',
-  provider: 'lobehub',
+  provider: 'northcx',
 });
 
 const expectSilentHandlerLog = (error: any, path: string) => {
@@ -431,7 +431,7 @@ describe('verifyRouter', () => {
             pullRequest: {
               number: 42,
               title: 'Ship x',
-              url: 'https://github.com/lobehub/lobehub/pull/42',
+              url: 'https://github.com/northcx/northcx/pull/42',
             },
           },
           goal: 'ship x',
@@ -446,7 +446,7 @@ describe('verifyRouter', () => {
           pullRequest: {
             number: 42,
             title: 'Ship x',
-            url: 'https://github.com/lobehub/lobehub/pull/42',
+            url: 'https://github.com/northcx/northcx/pull/42',
           },
         },
         goal: 'ship x',

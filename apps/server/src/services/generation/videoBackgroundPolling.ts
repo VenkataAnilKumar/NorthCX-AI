@@ -14,7 +14,7 @@ import { chargeAfterGenerate } from '@/business/server/video-generation/chargeAf
 import { notifyVideoCompleted } from '@/business/server/video-generation/notifyVideoCompleted';
 import { AsyncTaskModel } from '@/database/models/asyncTask';
 import { GenerationModel } from '@/database/models/generation';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 import { GenerationService } from '@/server/services/generation';
 import { VideoGenerationService } from '@/server/services/generation/video';
@@ -24,7 +24,7 @@ import { AsyncTaskError, AsyncTaskErrorType, AsyncTaskStatus } from '@/types/asy
 import { FileSource } from '@/types/files';
 import type { VideoGenerationAsset } from '@/types/generation';
 
-const log = debug('lobe-video:background-polling');
+const log = debug('northcx-video:background-polling');
 
 interface BackgroundPollingParams {
   asyncTaskCreatedAt: Date;
@@ -45,7 +45,7 @@ interface BackgroundPollingParams {
 }
 
 export async function processBackgroundVideoPolling(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   params: BackgroundPollingParams,
 ): Promise<void> {
   const {

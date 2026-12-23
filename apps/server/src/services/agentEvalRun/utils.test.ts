@@ -59,11 +59,11 @@ describe('getEvalAllowedTools', () => {
   it('unions declared plugins, mocked services, forwarded tools and the infrastructure tools', () => {
     expect(
       getEvalAllowedTools({
-        agent: { plugins: ['notion', 'lobe-web-browsing'] },
-        mock: { services: ['notion', 'lobe-web-browsing'] },
+        agent: { plugins: ['notion', 'northcx-web-browsing'] },
+        mock: { services: ['notion', 'northcx-web-browsing'] },
         toolForwarding: { gmail: { endpoint: 'http://mock/exec' } },
       }),
-    ).toEqual(['notion', 'lobe-web-browsing', 'gmail', ...EVAL_INFRASTRUCTURE_TOOLS]);
+    ).toEqual(['notion', 'northcx-web-browsing', 'gmail', ...EVAL_INFRASTRUCTURE_TOOLS]);
   });
 
   it('keeps only the infrastructure tools for a case that disables tools', () => {

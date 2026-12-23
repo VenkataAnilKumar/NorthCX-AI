@@ -11,11 +11,11 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { SignalModel } from '../signal';
 import { SignalDecisionModel } from '../signalDecision';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'signal-decision-scope-user';
 const otherUserId = 'signal-decision-scope-other';

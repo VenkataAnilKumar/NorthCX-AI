@@ -51,7 +51,7 @@ describe('carriedUnitBrief', () => {
     const node = brief(
       'Follow the plan skill.\n\nUnit: A1',
       'Unit brief (from its first run):\n[origin=rework] PR #20858',
-      `Re-run on the revised plan:\n${rerunUnitNote('过 codex review', ['PR #20858 https://github.com/lobehub/lobehub/pull/20858'])}`,
+      `Re-run on the revised plan:\n${rerunUnitNote('过 codex review', ['PR #20858 https://github.com/northcx/northcx/pull/20858'])}`,
     );
 
     expect(carriedUnitBrief(node)).toBe('[origin=rework] PR #20858');

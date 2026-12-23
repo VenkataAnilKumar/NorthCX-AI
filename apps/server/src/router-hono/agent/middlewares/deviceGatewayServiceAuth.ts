@@ -3,7 +3,7 @@ import type { MiddlewareHandler } from 'hono';
 
 import { gatewayEnv } from '@/envs/gateway';
 
-const log = debug('lobe-server:agent:device-gateway-service-auth');
+const log = debug('northcx-server:agent:device-gateway-service-auth');
 
 /**
  * Authenticates the device gateway calling back into the server, against

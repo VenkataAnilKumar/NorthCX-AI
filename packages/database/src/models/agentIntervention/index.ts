@@ -1,7 +1,7 @@
 import { AgentInterventionRepository } from '../../repositories/agentIntervention';
 import { completeResolution } from '../../repositories/agentIntervention/resolution';
 import type { AgentInterventionItem, AgentInterventionResolutionItem } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import type { AgentInterventionContext, AgentInterventionFamily } from './context';
 import * as creation from './creation';
 import * as customExecution from './customExecution';
@@ -70,7 +70,7 @@ export class AgentInterventionModel<Family extends AgentInterventionFamily = 'ag
    */
   private readonly repository: AgentInterventionRepository;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string, family?: Family) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string, family?: Family) {
     this.ctx = { db, userId, workspaceId, family };
     this.repository = new AgentInterventionRepository(db, userId, workspaceId, family);
   }
@@ -86,7 +86,7 @@ export class AgentInterventionModel<Family extends AgentInterventionFamily = 'ag
    * render content, action capability, token hash, or resolution payload.
    */
   static locateByReviewTokenHash = (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     reviewTokenHash: string,
   ): Promise<StandardIntervention<AgentInterventionLocator> | undefined> =>
     locate.locateByReviewTokenHash(db, reviewTokenHash);
@@ -108,7 +108,7 @@ export class AgentInterventionModel<Family extends AgentInterventionFamily = 'ag
    * - Never substitutes a newer pending batch for an older client action.
    */
   static locateByOperationAndToolCall = (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     operationId: string,
     toolCallId: string,
     callback?: { batchId?: string; interventionId?: string },
@@ -117,7 +117,7 @@ export class AgentInterventionModel<Family extends AgentInterventionFamily = 'ag
 
   /** System-only owner/workspace recovery for post-claim delivery callbacks. */
   static locateByResolutionRequestId = (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     resolutionRequestId: string,
   ): Promise<StandardIntervention<AgentInterventionResolutionLocator> | undefined> =>
     locate.locateByResolutionRequestId(db, resolutionRequestId);

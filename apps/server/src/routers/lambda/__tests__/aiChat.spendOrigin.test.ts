@@ -36,7 +36,7 @@ describe('aiChatRouter client metadata', () => {
       messages: [{ content: 'test', role: 'user' }],
       metadata: forgedOrigin,
       model: 'gpt-4o',
-      provider: 'lobehub',
+      provider: 'northcx',
       schema: { name: 'Empty', schema: { properties: {}, type: 'object' as const } },
     });
 
@@ -55,7 +55,7 @@ describe('aiChatRouter client metadata', () => {
     await caller.decide({
       metadata: forgedOrigin,
       model: 'jev-1.14.0',
-      provider: 'lobehub',
+      provider: 'northcx',
       questions: {
         helpful: {
           criteria: { false: 'No.', true: 'Yes.' },

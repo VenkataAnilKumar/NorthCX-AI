@@ -1,7 +1,7 @@
 import { files } from '@northcx/database/schemas';
 import { and, inArray } from 'drizzle-orm';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { buildWorkspaceWhere } from '@/database/utils/workspace';
 
 /**
@@ -92,7 +92,7 @@ function extractStorageKeyFromUrl(url: string): string | undefined {
  */
 export async function resolveFileIdsFromUrls(
   urls: string[],
-  ctx: { db: LobeChatDatabase; userId: string; workspaceId?: string },
+  ctx: { db: NorthCXDatabase; userId: string; workspaceId?: string },
 ): Promise<string[]> {
   if (urls.length === 0) return [];
 
@@ -130,7 +130,7 @@ export async function resolveFileIdsFromUrls(
 
 export async function extractFileIdsFromEditorData(
   json: unknown,
-  ctx: { db: LobeChatDatabase; userId: string; workspaceId?: string },
+  ctx: { db: NorthCXDatabase; userId: string; workspaceId?: string },
 ): Promise<string[]> {
   return resolveFileIdsFromUrls(collectAttachmentUrlsFromEditorData(json), ctx);
 }

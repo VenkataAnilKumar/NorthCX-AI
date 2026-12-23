@@ -12,7 +12,7 @@ import debug from 'debug';
 import type { MessengerPlatform } from '@/config/messenger';
 import { AgentBotProviderModel } from '@/database/models/agentBotProvider';
 import { TopicModel } from '@/database/models/topic';
-import { type LobeChatDatabase } from '@/database/type';
+import { type NorthCXDatabase } from '@/database/type';
 import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { detectNoReply, extractStandDown } from '@/server/services/conversationWake/noReply';
@@ -54,7 +54,7 @@ import {
 } from './replyTemplate';
 import { recordWakeRunOutcome } from './wake/scheduler';
 
-const log = debug('lobe-server:bot:callback');
+const log = debug('northcx-server:bot:callback');
 
 /**
  * Render a platform delivery error for production logging WITHOUT dumping
@@ -167,9 +167,9 @@ export interface BotCallbackOptions {
 // --------------- Service ---------------
 
 export class BotCallbackService {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
 
-  constructor(db: LobeChatDatabase) {
+  constructor(db: NorthCXDatabase) {
     this.db = db;
   }
 

@@ -14,9 +14,9 @@ const styles = stylex.create({
     borderInlineEndWidth: '1px',
     display: 'flex',
     flexDirection: 'column',
-    gap: densityTokens['--lobe-density-section-gap'],
+    gap: densityTokens['--northcx-density-section-gap'],
     paddingBlock: '20px',
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
     width: '320px',
   },
   // Compact entity rows are 4px shorter (6px block padding), so the skeleton pitch follows.
@@ -35,7 +35,7 @@ const styles = stylex.create({
   row: {
     alignItems: 'flex-start',
     display: 'flex',
-    gap: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
   },
 });
 

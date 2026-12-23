@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { projectRouter } from '@/server/routers/lambda/project';
 
 import { BaseService } from '../common/base.service';
@@ -164,7 +164,7 @@ const toCompletionReview = (
 export class ProjectRestService extends BaseService {
   private readonly caller: ProjectRouterCaller;
 
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
     this.caller = projectRouter.createCaller({ userId: this.userId, workspaceId });
   }

@@ -59,7 +59,7 @@ describe('executeDirectMention', () => {
 
     await executeDirectMention(
       {
-        context: { agentId: 'agt_lobe', topicId: 'tpc_1' },
+        context: { agentId: 'agt_northcx', topicId: 'tpc_1' },
         instruction: '<mention name="小雯" id="agt_xw" />你能干什么',
         parentOperationId: 'op_send',
         runtimeType: 'gateway',
@@ -104,7 +104,7 @@ describe('executeDirectMention', () => {
 
     await executeDirectMention(
       {
-        context: { agentId: 'agt_lobe', topicId: 'tpc_1' },
+        context: { agentId: 'agt_northcx', topicId: 'tpc_1' },
         instruction: '<mention name="小雯" id="agt_xw" />你能干什么',
         parentOperationId: 'op_send',
         runtimeType: 'gateway',
@@ -157,7 +157,7 @@ describe('executeDirectMention', () => {
 
       await executeDirectMention(
         {
-          context: { agentId: 'agt_lobe', topicId: 'tpc_1' },
+          context: { agentId: 'agt_northcx', topicId: 'tpc_1' },
           instruction: '<mention name="小雯" id="agt_xw" />帮我查一下天气',
           parentOperationId: 'op_send',
           runtimeType: 'client',

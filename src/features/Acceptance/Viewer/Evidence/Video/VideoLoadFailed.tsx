@@ -49,7 +49,7 @@ const styles = stylex.create({
 });
 
 const reloadVideo = (player: VideoPlayer) => {
-  // lobe-ui's store resets its own status in reload(), which VideoPlayer does
+  // @lobehub/ui's store resets its own status in reload(), which VideoPlayer does
   // not declare; a bare video.load() would leave the player reporting an error.
   if ('reload' in player && typeof player.reload === 'function') player.reload();
   else player.video?.load();

@@ -42,7 +42,7 @@ describe('updateAcceptancePullRequests', () => {
         updateAcceptancePullRequests(serverDB, acceptance.id, (links) =>
           addPullRequestLink(
             links,
-            parse(`https://github.com/lobehub/lobehub/pull/${number}`),
+            parse(`https://github.com/northcx/northcx/pull/${number}`),
             undefined,
           ),
         ),

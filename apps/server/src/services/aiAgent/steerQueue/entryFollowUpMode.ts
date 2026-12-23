@@ -1,13 +1,13 @@
 import type { FollowUpBehavior } from '@northcx/types';
 import debug from 'debug';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { redisService } from '@/server/services/redis';
 import type { SteerQueueEntry, SteerQueueScope } from '@/server/services/redis/steerQueue';
 
 import { readFollowUpMode } from './followUpMode';
 
-const log = debug('lobe-server:steer-queue:mode');
+const log = debug('northcx-server:steer-queue:mode');
 
 /**
  * A follow-up's own Follow-up behavior: the one it was sent with
@@ -23,7 +23,7 @@ export const entryFollowUpMode = (entry: { followUpMode?: FollowUpBehavior }): E
  * Resolves follow-ups' behavior, reading the owner's setting at most once and
  * only when one carries none.
  */
-export const createFollowUpModeResolver = (db: LobeChatDatabase, userId: string) => {
+export const createFollowUpModeResolver = (db: NorthCXDatabase, userId: string) => {
   let setting: Promise<FollowUpBehavior> | undefined;
   return async (mode: EntryFollowUpMode | undefined): Promise<FollowUpBehavior> => {
     if (mode === 'queue' || mode === 'steer') return mode;

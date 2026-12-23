@@ -34,7 +34,7 @@ import { memo, useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
 import { FormInput, FormPassword } from '@/components/FormInput';
-import { ProviderCombine, ProviderIcon } from '@/components/LobeIcons';
+import { ProviderCombine, ProviderIcon } from '@/components/NorthCXIcons';
 import { SkeletonInput, SkeletonSwitch } from '@/components/Skeleton';
 import { ICON_SIZE } from '@/const/iconSize';
 import { usePermission } from '@/hooks/usePermission';

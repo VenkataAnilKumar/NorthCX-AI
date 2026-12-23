@@ -45,7 +45,7 @@ export const resolveTab = (
     pickMeaningful(live?.title) ??
     pickMeaningful(tab.cached?.title) ??
     (titleKey ? t(titleKey, { ns: 'electron' }) : undefined) ??
-    t('navigation.lobehub', { ns: 'electron' });
+    t('navigation.northcx', { ns: 'electron' });
 
   // A live `null` is a confirmed "no avatar", so the snapshot must not bring a deleted one back.
   const avatar =

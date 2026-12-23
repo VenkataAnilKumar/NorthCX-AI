@@ -1,6 +1,6 @@
 import * as Y from 'yjs';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { withHeadlessEditorLock } from '@/server/services/agentDocuments/headlessEditor';
 import { DocumentService } from '@/server/services/document';
 import { getResourceMeta } from '@/server/services/resourcePermission';
@@ -43,10 +43,7 @@ export const emptyEditorData = (): SerializedEditor =>
     },
   }) as unknown as SerializedEditor;
 
-export const buildPageSeed = async (
-  db: LobeChatDatabase,
-  documentId: string,
-): Promise<PageSeed> => {
+export const buildPageSeed = async (db: NorthCXDatabase, documentId: string): Promise<PageSeed> => {
   const meta = await getResourceMeta(db, 'document', documentId);
   if (!meta) return { status: 'not_found' };
   if (!meta.workspaceId) return { status: 'not_allowed' };
@@ -69,7 +66,7 @@ export const buildPageSeed = async (
 };
 
 export const getPageRoomStatus = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   documentId: string,
 ): Promise<PageRoomStatus> => {
   const meta = await getResourceMeta(db, 'document', documentId);

@@ -111,7 +111,7 @@ export const resolvePromptCacheKey = (
 
   // Keep the default key at {userId}:{model}; {agentId/topicId} can be added later if a narrower cache bucket is needed.
   if (model?.startsWith('gpt-') || /^o\d/.test(model || '') || model === 'chat-latest') {
-    return `lobe:${user}:${model}`;
+    return `northcx:${user}:${model}`;
   }
 
   const matchesProviderPromptCacheModel = promptCacheKeyModels?.some((item) => {
@@ -122,6 +122,6 @@ export const resolvePromptCacheKey = (
     return item.test(model);
   });
   if (matchesProviderPromptCacheModel) {
-    return `lobe:${user}:${model}`;
+    return `northcx:${user}:${model}`;
   }
 };

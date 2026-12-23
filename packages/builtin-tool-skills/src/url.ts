@@ -6,7 +6,7 @@ export interface BuildSkillUrlOptions {
  * The address of one agent-owned skill's own page (`/:workspaceSlug?/skills/:skillId`).
  * Returns `undefined` without an origin, so callers fall back to the bare id.
  *
- * @param origin - App origin, e.g. `https://app.lobehub.com`
+ * @param origin - App origin, e.g. `https://app.example.com`
  * @param skillId - Skill registry id, e.g. `skl_abc123`
  */
 export const buildSkillUrl = (

@@ -54,11 +54,11 @@ const WORKSPACE = 'ws_r11_dash';
 const OTHER_WORKSPACE = 'ws_r11_dash_other';
 
 const KEYS = {
-  ownerRead: 'sk-lh-r11downerread001',
-  ownerWrite: 'sk-lh-r11downerwrite01',
-  stranger: 'sk-lh-r11dstranger0001',
-  widgetOnly: 'sk-lh-r11dwidgetonly01',
-  workspace: 'sk-lh-r11dworkspace001',
+  ownerRead: 'sk-ncx-r11downerread001',
+  ownerWrite: 'sk-ncx-r11downerwrite01',
+  stranger: 'sk-ncx-r11dstranger0001',
+  widgetOnly: 'sk-ncx-r11dwidgetonly01',
+  workspace: 'sk-ncx-r11dworkspace001',
 } as const;
 
 const call = (

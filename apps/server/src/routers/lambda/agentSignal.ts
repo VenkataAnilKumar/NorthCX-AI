@@ -20,7 +20,7 @@ import {
   resolveTriggerSourceEventAgentId,
 } from '@/server/services/agentSignal/triggerSourceEvent';
 
-const log = debug('lobe-server:agent-signal:router');
+const log = debug('northcx-server:agent-signal:router');
 
 const agentSignalProcedure = wsCompatProcedure;
 const agentSignalWriteProcedure = agentSignalProcedure.use(withScopedPermission('message:create'));

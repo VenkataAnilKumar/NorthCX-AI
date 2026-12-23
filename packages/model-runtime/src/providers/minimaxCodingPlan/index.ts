@@ -4,7 +4,7 @@ import { createOpenAICompatibleRuntime } from '../../core/openaiCompatible';
 import { processMultiProviderModelList } from '../../utils/modelParse';
 import { buildMiniMaxOpenAIPayload, isMiniMaxAlwaysThinkingModel } from '../minimax';
 
-export const LobeMinimaxCodingPlanAI = createOpenAICompatibleRuntime({
+export const NorthCXMinimaxCodingPlanAI = createOpenAICompatibleRuntime({
   baseURL: 'https://api.minimaxi.com/v1',
   chatCompletion: {
     handlePayload: (payload) => {

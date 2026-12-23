@@ -128,10 +128,10 @@ const PROJECT_ID_GROUP_PREFIX = 'project-id:';
  * Normalizes project display names to their shortest distinguishing path suffix.
  *
  * Before:
- * - "/Users/me/Git/lobehub/lobehub", "/Users/me/work/lobehub/lobehub"
+ * - "/Users/me/Git/northcx/northcx", "/Users/me/work/northcx/northcx"
  *
  * After:
- * - "Git/lobehub/lobehub", "work/lobehub/lobehub"
+ * - "Git/northcx/northcx", "work/northcx/northcx"
  */
 // Extract the final path segment as display name; supports POSIX and Windows separators.
 // Expand only colliding names so unrelated private ancestors stay out of the sidebar.

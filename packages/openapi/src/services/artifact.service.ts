@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import debug from 'debug';
 
 import { marketDeploymentsRouter } from '@/business/server/lambda-routers/marketDeployments';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { BaseService } from '../common/base.service';
 import type { ArtifactDeploymentResponse, PublishArtifactRequest } from '../types/artifact.type';
@@ -19,7 +19,7 @@ interface DeploymentRecord {
 }
 
 /**
- * `market.deployments.*` only exists on LobeHub Cloud; the OSS router this
+ * `market.deployments.*` only exists on NorthCX Cloud; the OSS router this
  * package compiles against is an empty stub, so the one call is described here
  * (as `lh artifact` does) and reached through a cast.
  */
@@ -34,7 +34,7 @@ interface DeploymentCaller {
   }) => Promise<{ data: DeploymentRecord }>;
 }
 
-const log = debug('lobe-openapi:artifact');
+const log = debug('northcx-openapi:artifact');
 
 /** Whether this server can publish at all (the cloud router carries the procedure). */
 export const canPublishArtifacts = () =>
@@ -51,7 +51,7 @@ export const canPublishArtifacts = () =>
 export class ArtifactRestService extends BaseService {
   private readonly ctx: { userId: string; workspaceId?: string };
 
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
     this.ctx = { userId: this.userId, workspaceId };
   }

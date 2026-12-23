@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { AgentDeviceOverride, LobeAgentAgencyConfig } from '@northcx/types';
+import type { AgentDeviceOverride, NorthCXAgentAgencyConfig } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { DeviceBindingCandidate } from '@/database/models/agent';
@@ -12,7 +12,7 @@ vi.mock('@/server/services/resourcePermission', () => ({ isResourceAuthorOrAdmin
 
 const candidate = (
   id: string,
-  agencyConfig: LobeAgentAgencyConfig | null,
+  agencyConfig: NorthCXAgentAgencyConfig | null,
   extra: Partial<DeviceBindingCandidate> = {},
 ): DeviceBindingCandidate => ({
   agencyConfig,
@@ -39,7 +39,7 @@ const select = (
     overrides,
   }).map((agent) => agent.id);
 
-const onA: LobeAgentAgencyConfig = { boundDeviceId: 'device-a', executionTarget: 'device' };
+const onA: NorthCXAgentAgencyConfig = { boundDeviceId: 'device-a', executionTarget: 'device' };
 
 describe('selectEffectivelyBoundAgents', () => {
   it('keeps a stored binding the caller has not overridden', () => {

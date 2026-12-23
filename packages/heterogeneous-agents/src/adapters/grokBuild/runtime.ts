@@ -10,8 +10,8 @@ import type {
   ProviderBindingPlan,
 } from '../runtimeTypes';
 
-const HOST_API_KEY_ENV = 'LOBEHUB_GROK_API_KEY';
-const HOST_MODEL_ALIAS_PREFIX = 'lobehub-provider';
+const HOST_API_KEY_ENV = 'NORTHCX_GROK_API_KEY';
+const HOST_MODEL_ALIAS_PREFIX = 'northcx-provider';
 
 const GROK_PROVIDER_BINDING_VALUE_FLAGS = [
   '-m',
@@ -155,7 +155,7 @@ export class GrokBuildRuntime implements HarnessRuntime {
     const isMessages = resolution.protocol === 'anthropic-messages';
     const config = [
       `[model.${alias}]`,
-      `name = ${tomlString('LobeHub Provider')}`,
+      `name = ${tomlString('NorthCX Provider')}`,
       `model = ${tomlString(resolution.apiConfig.model)}`,
       `base_url = ${tomlString(baseURL)}`,
       `env_key = ${tomlString(HOST_API_KEY_ENV)}`,
@@ -190,7 +190,7 @@ export class GrokBuildRuntime implements HarnessRuntime {
     const alias = buildModelAlias(['server-default', endpoint, model].join('\0'));
     const config = [
       `[model.${alias}]`,
-      `name = ${tomlString('LobeHub Server Default')}`,
+      `name = ${tomlString('NorthCX Server Default')}`,
       `model = ${tomlString(requestModel)}`,
       `base_url = ${tomlString(`${stripTrailingSlashes(endpoint)}/api/v1/openai/v1`)}`,
       `env_key = ${tomlString(HOST_API_KEY_ENV)}`,

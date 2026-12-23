@@ -7,7 +7,7 @@ const blockedCall = (id: string) => ({
   apiName: 'readFile',
   arguments: '',
   id,
-  identifier: 'lobe-local-system',
+  identifier: 'northcx-local-system',
   type: 'builtin' as const,
 });
 

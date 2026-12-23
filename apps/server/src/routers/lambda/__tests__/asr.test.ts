@@ -62,7 +62,7 @@ describe('asrRouter.transcribe', () => {
     await caller.transcribe({
       audioBase64: Buffer.from('audio-bytes').toString('base64'),
       model: 'gemini-3.5-transcribe',
-      provider: 'lobehub',
+      provider: 'northcx',
     });
 
     expect(transcribeMock.mock.calls[0][1]).toEqual({

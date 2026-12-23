@@ -1,5 +1,5 @@
 import { TaskTopicModel, TERMINAL_TOPIC_STATUSES } from '../../models/taskTopic';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 /**
  * The orphaned-run reconciliation's claim on a Task run, as one unit of work.
@@ -13,12 +13,12 @@ import type { LobeChatDatabase } from '../../type';
  */
 export class TaskRunClaimRepo {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}
 
-  private model = (db: LobeChatDatabase) => new TaskTopicModel(db, this.userId, this.workspaceId);
+  private model = (db: NorthCXDatabase) => new TaskTopicModel(db, this.userId, this.workspaceId);
 
   /**
    * Claim one run while it is still `running` under `operationId`. Returns
@@ -27,7 +27,7 @@ export class TaskRunClaimRepo {
    */
   claim = async (topicId: string, operationId: string, status: string): Promise<boolean> =>
     this.db.transaction(async (tx) => {
-      const model = this.model(tx as LobeChatDatabase);
+      const model = this.model(tx as NorthCXDatabase);
       if (!(await model.claimRunIfRunning(topicId, operationId, status))) return false;
       if (TERMINAL_TOPIC_STATUSES.has(status)) await model.markTopicEnded(topicId, status);
       return true;
@@ -40,7 +40,7 @@ export class TaskRunClaimRepo {
    */
   release = async (topicId: string, operationId: string, fromStatus: string): Promise<boolean> =>
     this.db.transaction(async (tx) => {
-      const model = this.model(tx as LobeChatDatabase);
+      const model = this.model(tx as NorthCXDatabase);
       if (!(await model.reopenRun(topicId, operationId, fromStatus))) return false;
       await model.clearTopicEnded(topicId);
       return true;

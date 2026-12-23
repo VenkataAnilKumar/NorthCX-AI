@@ -7,7 +7,7 @@ const SAMPLE_HTML = `<body>
     <div id="loading-screen">
       <div id="loading-brand" aria-label="Loading" role="status">
         <svg fill="currentColor" height="40" viewBox="0 0 940 320" xmlns="http://www.w3.org/2000/svg">
-          <title>LobeHub</title>
+          <title>NorthCX</title>
           <path d="M15 240.035V87.172h39.24V205.75h66.192v34.285H15z" />
         </svg>
       </div>
@@ -26,10 +26,10 @@ describe('customBrandingLoadingScreen', () => {
     vi.resetModules();
   });
 
-  it('keeps the default LobeHub wordmark untouched', async () => {
+  it('keeps the default NorthCX wordmark untouched', async () => {
     vi.doMock('@northcx/business-const/branding', () => ({
       BRANDING_LOGO_URL: '/logo.svg',
-      BRANDING_NAME: 'LobeHub',
+      BRANDING_NAME: 'NorthCX',
     }));
     const handler = await loadHandler();
 
@@ -45,7 +45,7 @@ describe('customBrandingLoadingScreen', () => {
 
     const result = handler(SAMPLE_HTML);
     expect(result).not.toContain('<svg');
-    expect(result).not.toContain('LobeHub');
+    expect(result).not.toContain('NorthCX');
     expect(result).toContain('src="/logo.svg"');
     expect(result).toContain('AI Workstation');
     expect(result).toContain('id="loading-brand"');

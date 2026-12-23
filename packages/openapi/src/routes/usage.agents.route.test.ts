@@ -45,10 +45,10 @@ const STRANGER = 'r12-usage-stranger';
 const WORKSPACE = 'r12-usage-ws';
 
 const KEYS = {
-  chatOnly: 'sk-lh-r12usagechat0001',
-  owner: 'sk-lh-r12usageowner001',
-  stranger: 'sk-lh-r12usagestrange1',
-  workspace: 'sk-lh-r12usagewspace01',
+  chatOnly: 'sk-ncx-r12usagechat0001',
+  owner: 'sk-ncx-r12usageowner001',
+  stranger: 'sk-ncx-r12usagestrange1',
+  workspace: 'sk-ncx-r12usagewspace01',
 } as const;
 
 const RANGE = 'startAt=2026-11-01&endAt=2026-11-30';

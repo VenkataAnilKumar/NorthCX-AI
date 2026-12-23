@@ -1,4 +1,4 @@
-import type { LobeToolManifest, OperationToolSet, ToolSource } from '@northcx/context-engine';
+import type { NorthCXToolManifest, OperationToolSet, ToolSource } from '@northcx/context-engine';
 import { describe, expect, it, vi } from 'vitest';
 
 import { SelfFeedbackIntentExecutionRuntime } from './ExecutionRuntime';
@@ -13,7 +13,7 @@ import {
 
 interface ToolSetParts {
   enabledToolIds: string[];
-  manifestMap: Record<string, LobeToolManifest>;
+  manifestMap: Record<string, NorthCXToolManifest>;
   sourceMap: Record<string, ToolSource>;
   tools: OperationToolSet['tools'];
 }

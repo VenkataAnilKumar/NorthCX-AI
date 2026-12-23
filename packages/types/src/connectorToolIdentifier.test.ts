@@ -67,6 +67,8 @@ describe('manifestBaseIdentifier', () => {
         identifier: 'github-3f9a1c2e',
       }),
     ).toBe('github');
-    expect(manifestBaseIdentifier({ identifier: 'lobe-web-browsing' })).toBe('lobe-web-browsing');
+    expect(manifestBaseIdentifier({ identifier: 'northcx-web-browsing' })).toBe(
+      'northcx-web-browsing',
+    );
   });
 });

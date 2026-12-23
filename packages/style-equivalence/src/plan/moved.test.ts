@@ -6,7 +6,7 @@ import { stylexAdapter } from '../extract/adapters/stylex';
 import { extractFile } from '../extract/index';
 import { planFile } from './planFile';
 
-const CLASS = 'lobe-view-1a2b3c4d-tabs';
+const CLASS = 'northcx-view-1a2b3c4d-tabs';
 
 const TABS_CSS = `/* moved */
 .${CLASS} [role='tablist'] {
@@ -71,7 +71,7 @@ import * as stylex from '@stylexjs/stylex';
 const styles = stylex.create({ content: { padding: '24px' } });
 
 export const Embed = () => (
-  <Flexbox gap={24} className={cx(stylex.props(styles.content).className, 'lobe-embed-content')} />
+  <Flexbox gap={24} className={cx(stylex.props(styles.content).className, 'northcx-embed-content')} />
 );
 `;
 
@@ -124,7 +124,7 @@ describe('css moved word for word into a plain stylesheet', () => {
 
   it('clears an inner tag target once the moved rule renders on both sides', () => {
     const [entry] = plan(embedBase, embedHead, {
-      './Embed.css': '.lobe-embed-content h1 {\n  white-space: normal;\n}\n',
+      './Embed.css': '.northcx-embed-content h1 {\n  white-space: normal;\n}\n',
     });
     expect(entry.flags).toEqual([]);
     expect(entry.evidence).toEqual(['STYLESHEET_MOVED']);

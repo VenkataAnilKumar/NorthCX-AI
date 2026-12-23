@@ -9,7 +9,7 @@ import { AgentOperationModel } from '@/database/models/agentOperation';
 import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
 import { agentOperations, taskTopics, topics } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { deviceGateway } from '../../../deviceGateway';
 import { TaskRunnerService } from '../../../taskRunner';
@@ -18,7 +18,7 @@ import { DEVICE_OFFLINE_GATE_REASON } from '../../recoveryPolicy';
 import { registerGoalServiceTestCleanup } from '../../testUtils';
 import { GoalService } from '../index';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'goal-service-test-user';
 
 registerGoalServiceTestCleanup(serverDB, userId);

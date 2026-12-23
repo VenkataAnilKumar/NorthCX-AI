@@ -5,7 +5,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
 
-import { ModelTag, ProviderIcon } from '@/components/LobeIcons';
+import { ModelTag, ProviderIcon } from '@/components/NorthCXIcons';
 import { ICON_DISPLAY_SIZE } from '@/const/iconSize';
 
 import ShareButton from '../../../../features/ShareButton';

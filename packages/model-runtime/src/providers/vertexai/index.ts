@@ -4,7 +4,7 @@ import { GoogleGenAI } from '@google/genai';
 import { AgentRuntimeErrorType } from '../../types/error';
 import { AgentRuntimeError } from '../../utils/createError';
 import type { ModelIdMappingOptions } from '../../utils/modelIdMapping';
-import { LobeGoogleAI } from '../google';
+import { NorthCXGoogleAI } from '../google';
 
 const DEFAULT_VERTEXAI_LOCATION = 'global';
 type VertexAIInitOptions = GoogleGenAIOptions &
@@ -15,7 +15,7 @@ type VertexAIInitOptions = GoogleGenAIOptions &
     safetyBlockThreshold?: string;
   };
 
-export class LobeVertexAI extends LobeGoogleAI {
+export class NorthCXVertexAI extends NorthCXGoogleAI {
   static initFromVertexAI(params?: VertexAIInitOptions) {
     try {
       const { id, modelIdMapping, safetyBlockThreshold, ...googleOptions } = params ?? {};
@@ -25,7 +25,7 @@ export class LobeVertexAI extends LobeGoogleAI {
         vertexai: true,
       });
 
-      return new LobeGoogleAI({
+      return new NorthCXGoogleAI({
         apiKey: 'avoid-error',
         client,
         id,

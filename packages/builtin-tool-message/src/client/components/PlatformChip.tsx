@@ -61,7 +61,7 @@ const PlatformChip = memo<{ platform: string }>(({ platform }) => {
           <Icon icon={Webhook} size={ICON_SIZE.sm} />
         ) : null}
       </span>
-      {t(`builtins.lobe-message.platform.${platform}`, { defaultValue: platform })}
+      {t(`builtins.northcx-message.platform.${platform}`, { defaultValue: platform })}
     </span>
   );
 });

@@ -6,11 +6,11 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { messageGroups, messagePlugins, messages, topics, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { MessageModel } from '../../message';
 import { OVERSIZED_TOOL_CONTENT_BYTES } from '../../message/viewModelToolContent';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'omit-oversized-tool-content-user';
 const topicId = 'ootc-topic';
@@ -55,7 +55,7 @@ const rows: Row[] = [
     apiName: 'runCommand',
     content: sized('run body', OVER),
     id: 'run-big',
-    identifier: 'lobe-local-system',
+    identifier: 'northcx-local-system',
     role: 'tool',
     state: { exitCode: 0, stdout: sized('stdout', 100), success: true },
   },
@@ -63,7 +63,7 @@ const rows: Row[] = [
     apiName: 'readFile',
     content: sized('file body', OVER),
     id: 'file-big',
-    identifier: 'lobe-local-system',
+    identifier: 'northcx-local-system',
     role: 'tool',
     state: { charCount: 10, content: sized('file', 100), path: '/a.ts' },
   },
@@ -71,7 +71,7 @@ const rows: Row[] = [
     apiName: 'crawlSinglePage',
     content: sized('crawl body', OVER),
     id: 'crawl-big',
-    identifier: 'lobe-web-browsing',
+    identifier: 'northcx-web-browsing',
     role: 'tool',
     state: { results: [{ data: { content: sized('page', 300), length: 300, title: 'A' } }] },
   },

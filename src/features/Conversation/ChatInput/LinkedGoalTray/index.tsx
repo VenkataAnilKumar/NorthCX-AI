@@ -37,7 +37,7 @@ const styles = stylex.create({
   row: {
     cursor: 'pointer',
     paddingBlock: '6px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderBlockStartWidth: { default: null, [stylex.when.siblingBefore(':is(*)')]: '1px' },
     borderBlockStartStyle: { default: null, [stylex.when.siblingBefore(':is(*)')]: 'solid' },
     borderBlockStartColor: {

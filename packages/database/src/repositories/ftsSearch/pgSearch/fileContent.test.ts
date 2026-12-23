@@ -2,12 +2,12 @@
 import { describe } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { describeFtsSearchFileContentBehavior } from '../__tests__/fileContentBehavior';
 import { FtsSearchRepo } from '../index';
 import { PgSearchFtsSearchBackend } from './index';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 // BM25 retrieval requires the pg_search extension (ParadeDB), not available in PGlite.
 describe.skipIf(process.env.TEST_SERVER_DB !== '1')(

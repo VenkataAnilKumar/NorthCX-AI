@@ -1,6 +1,6 @@
 import type { BuiltinToolManifest } from '@northcx/types';
 
-export const WebhookDeliveryIdentifier = 'lobe-webhook-delivery';
+export const WebhookDeliveryIdentifier = 'northcx-webhook-delivery';
 
 export const WebhookDeliveryApiName = {
   deliverToRoute: 'deliverToRoute',

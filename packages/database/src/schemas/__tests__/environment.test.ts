@@ -26,7 +26,7 @@ const userId = 'environment-schema-user';
 const colleagueId = 'environment-schema-colleague';
 const workspaceId = 'environment-schema-workspace';
 const configuration: EnvironmentConfiguration = {
-  sources: [{ kind: 'git', url: 'https://github.com/lobehub/lobehub.git' }],
+  sources: [{ kind: 'git', url: 'https://github.com/northcx/northcx.git' }],
 };
 
 const createEnvironment = async (name = 'Development', scope?: string, owner = userId) => {
@@ -90,7 +90,7 @@ describe('Environment registration schema', () => {
   });
 
   it.each<EnvironmentConfiguration>([
-    { sources: [{ kind: 'git', url: 'https://github.com/lobehub/lobehub.git' }] },
+    { sources: [{ kind: 'git', url: 'https://github.com/northcx/northcx.git' }] },
     { sources: [{ kind: 'files', uri: 's3://work-assets/documents/' }] },
     { requirements: { gpu: { count: 2, memoryGiB: 24 }, memoryGiB: 64 } },
   ])('stores portable configuration without an execution target: %j', async (value) => {
@@ -282,7 +282,7 @@ const instanceValues = (environmentId: string) => ({
   configurationSnapshot: configuration,
   environmentId,
   name: 'Instance',
-  workingDirectory: '/workspace/lobehub',
+  workingDirectory: '/workspace/northcx',
 });
 
 const createDevice = async () => {

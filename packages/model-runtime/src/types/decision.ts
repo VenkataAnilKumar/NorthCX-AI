@@ -124,7 +124,7 @@ export interface DecisionResponse<Q extends DecisionQuestions = DecisionQuestion
    * decision wrote per question name.
    */
   providerMetadata?: {
-    lobehub?: { decisionMode: 'emulated' | 'native'; evidence?: Record<string, string> };
+    northcx?: { decisionMode: 'emulated' | 'native'; evidence?: Record<string, string> };
   };
   /**
    * Provider-reported token usage, with `cost` when the model has pricing. Summed across

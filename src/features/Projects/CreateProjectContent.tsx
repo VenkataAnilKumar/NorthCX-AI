@@ -45,7 +45,7 @@ interface CreateProjectFormState {
   /** Set when the server rejects the identifier as already taken. */
   identifierConflict: boolean;
   loading: boolean;
-  /** Explicit pick in this modal; otherwise LobeAI. */
+  /** Explicit pick in this modal; otherwise NorthCXAI. */
   mainAgentId?: string;
   mainAgentMode: MainAgentMode;
   name: string;
@@ -88,14 +88,14 @@ const CreateProjectContent = memo<CreateProjectOptions>(({ onCreated }) => {
   const identifierInvalid =
     Boolean(form.identifier.trim()) && !isProjectIdentifierValid(form.identifier);
   // Identifiers are unique per scope, so a name whose derived prefix is already
-  // taken (two projects starting with "lobe…") would otherwise only fail after
+  // taken (two projects starting with "northcx…") would otherwise only fail after
   // submit, as an opaque "operation failed".
   const identifierTaken =
     form.identifierConflict ||
     (loadedProjects ? isProjectIdentifierTaken(form.identifier, loadedProjects) : false);
   const slugValid = isProjectSlugValid(form.slug);
   // Slugs are unique per scope too, so a name that derives an already-used slug
-  // ("LobeHub" twice) must report it on the slug field, not on the identifier.
+  // ("NorthCX" twice) must report it on the slug field, not on the identifier.
   const slugTaken = form.slugConflict;
 
   const updateForm = (patch: Partial<CreateProjectFormState>) => {

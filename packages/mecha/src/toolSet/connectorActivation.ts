@@ -1,15 +1,15 @@
-import { LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
-import { type LobeAgentChatConfig, resolveToolMode } from '@northcx/types';
+import { NorthCXActivatorIdentifier } from '@northcx/builtin-tool-activator';
+import { type NorthCXAgentChatConfig, resolveToolMode } from '@northcx/types';
 
 /** Agent mode provides the activator by default. Custom toolsets can declare it explicitly. */
 export const hasConnectorActivator = (
-  chatConfig: Pick<LobeAgentChatConfig, 'enableAgentMode' | 'toolMode'> | null | undefined,
+  chatConfig: Pick<NorthCXAgentChatConfig, 'enableAgentMode' | 'toolMode'> | null | undefined,
   pluginIds: readonly string[] = [],
   disabledIds: readonly string[] = [],
 ): boolean => {
-  if (disabledIds.includes(LobeActivatorIdentifier)) return false;
+  if (disabledIds.includes(NorthCXActivatorIdentifier)) return false;
   const mode = resolveToolMode(chatConfig);
-  return mode === 'agent' || (mode === 'custom' && pluginIds.includes(LobeActivatorIdentifier));
+  return mode === 'agent' || (mode === 'custom' && pluginIds.includes(NorthCXActivatorIdentifier));
 };
 
 export interface ConnectorActivationRequest {
@@ -43,7 +43,7 @@ export interface ConnectorActivation {
 }
 
 /**
- * Connectors — MCP connectors, Composio and LobeHub connections, installed
+ * Connectors — MCP connectors, Composio and NorthCX connections, installed
  * plugins — have two states. On means the model finds
  * the connector on demand through the activator; off means the run never sees
  * it. Both runtimes apply this one rule to the connector identifiers they hold;

@@ -3,7 +3,7 @@ import { and, eq, inArray, type SQL } from 'drizzle-orm';
 import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 
 import { agents } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { NorthCXDatabase, Transaction } from '../type';
 import { buildWorkspaceWhere } from './workspace';
 
 interface AgentAccessCtx {
@@ -38,7 +38,7 @@ const usableAgentWhere = (ctx: AgentAccessCtx) =>
  * what decides.
  */
 export const agentUsableBy = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   agentIdColumn: AnyPgColumn,
   ctx: AgentAccessCtx,
 ): SQL =>
@@ -58,7 +58,7 @@ export const agentUsableBy = (
  * surface in sync with `buildWorkspaceWhere` semantics.
  */
 export async function assertAgentUsableBy(
-  db: LobeChatDatabase | Transaction,
+  db: NorthCXDatabase | Transaction,
   agentId: string,
   ctx: AgentAccessCtx,
 ): Promise<void> {

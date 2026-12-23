@@ -23,7 +23,7 @@ const rule = {
   stateTypes: ['backlog'],
   teamName: 'Engineering',
 };
-const connections = [{ id: 'conn-1', organizationName: 'LobeHub' }] as any;
+const connections = [{ id: 'conn-1', organizationName: 'NorthCX' }] as any;
 
 const renderRules = (jobs: any[]) =>
   render(

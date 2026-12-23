@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { projects, topics } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -7,7 +7,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { artboardRouter } from '../artboard';
 import { createTestUser } from './integration/setup';
 
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(() => testDB),
 }));
@@ -40,7 +40,7 @@ describe('artboardRouter · publish', () => {
     site.enabled = true;
     site.publishArtboardSite.mockReset().mockResolvedValue({
       deploymentId: 'dep_1',
-      url: 'https://onboarding.lobe.page',
+      url: 'https://onboarding.pages.example.com',
     });
     site.unpublishCanvasSite.mockReset().mockResolvedValue(undefined);
     testDB = await getTestDB();
@@ -76,7 +76,7 @@ describe('artboardRouter · publish', () => {
 
     const result = await caller().publish({ id: artboard.id });
 
-    expect(result).toEqual({ url: 'https://onboarding.lobe.page' });
+    expect(result).toEqual({ url: 'https://onboarding.pages.example.com' });
     const [params] = site.publishArtboardSite.mock.calls[0];
     expect(params).toMatchObject({ artboardId: artboard.id, title: '首次进入', userId });
     expect(params.bundle.html).toContain('选一个方向');
@@ -84,7 +84,7 @@ describe('artboardRouter · publish', () => {
     expect(await caller().getPublish({ id: artboard.id })).toEqual({
       canPublish: true,
       hasUpdates: false,
-      publishedUrl: 'https://onboarding.lobe.page',
+      publishedUrl: 'https://onboarding.pages.example.com',
     });
   });
 

@@ -1,6 +1,6 @@
 # Dataset ZIP packages
 
-LobeBench's Dataset import reuses the Eval Lab upload dialog. A package imports
+NorthCXBench's Dataset import reuses the Eval Lab upload dialog. A package imports
 portable content into the current account or workspace; it never installs a
 system benchmark. Benchmark assets are distributed separately and are not bundled
 with this importer. The product does not provide example packages.
@@ -8,7 +8,7 @@ with this importer. The product does not provide example packages.
 ## Version 1
 
 Place `dataset.json` directly at the ZIP root, without an enclosing folder. Its
-`format` must be `lobehub-eval-dataset` and its `version` must be `1`.
+`format` must be `northcx-eval-dataset` and its `version` must be `1`.
 
 `dataset` contains a name and optional description, grading mode/configuration,
 and release/presentation/mock metadata. `cases` contains unique portable keys,
@@ -40,7 +40,7 @@ optional top-level `connections` object maps package-local keys to these fields:
 | `url`         | HTTP or HTTPS MCP server address, without URL userinfo, query or fragment.            |
 | `credentials` | Optional `{ type: 'bearer', token }` or `{ type: 'header', headers }` authentication. |
 
-The credentials belong to that external mock service. They are not LobeHub's
+The credentials belong to that external mock service. They are not NorthCX's
 deployment key and are not shared across every mock. Only distribute a private
 package with credentials to recipients authorized to use that mock.
 
@@ -50,7 +50,7 @@ the logical service identifiers used by the case; each value contains a
 `transport`:
 
 - `mcp` (the default) calls the selected server through the standard MCP protocol.
-- `lobe-bench` uses that server's LobeBench session adapter to isolate case state.
+- `northcx-bench` uses that server's NorthCXBench session adapter to isolate case state.
   `dataset.metadata.mock.dataset`, when supplied, is its logical dataset segment.
 
 Shared environments supply reusable bindings. Inline case bindings can replace
@@ -69,7 +69,7 @@ or global mock token is required.
 The preview shows connection names, required services and whether authentication
 was supplied; it never returns connection URLs or credential values. Import can
 also select existing accessible connections, or leave missing bindings for later
-configuration in the Dataset. Before a run starts, LobeHub checks the selected
+configuration in the Dataset. Before a run starts, NorthCX checks the selected
 connections and discovers their tools; the external mock verifies authentication.
 Missing or invalid connections prevent execution. A run freezes connection
 identity so changing an Environment cannot silently retarget that run.
@@ -101,7 +101,7 @@ authentication on a new address is rejected, while explicit replacement is allow
   Confirmation validates the archive again, then imports connections, environments,
   cases and their dataset in one transaction. No external mock is contacted inside
   that transaction; failed imports leave none of these new records behind.
-- New LobeBench datasets belong to an owned benchmark or a newly created benchmark.
+- New NorthCXBench datasets belong to an owned benchmark or a newly created benchmark.
   Existing empty owned datasets may receive a package only if they have no cases
   (including retired cases) and no runs. Otherwise import as a new dataset.
 - Existing cases, runs and results are never overwritten. To distribute a revised
@@ -115,4 +115,4 @@ authentication on a new address is rejected, while explicit replacement is allow
   or the temporary-upload expiry, so it remains an account-scoped temporary asset.
 
 Database migrations still create the evaluation tables. A content seed command is
-not needed to start using LobeBench: users import separately distributed packages.
+not needed to start using NorthCXBench: users import separately distributed packages.

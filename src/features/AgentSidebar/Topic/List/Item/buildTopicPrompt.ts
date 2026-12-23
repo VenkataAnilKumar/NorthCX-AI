@@ -3,14 +3,14 @@ export interface BuildTopicPromptParams {
   title?: string;
   /**
    * Set for Workspace topics. Passed as `--workspace`, which outranks both the
-   * CLI's own scope and the `LOBEHUB_WORKSPACE_ID` the cloud `lh` shim injects.
+   * CLI's own scope and the `NORTHCX_WORKSPACE_ID` the cloud `lh` shim injects.
    */
   workspaceId?: string | null;
 }
 
 /**
  * A pasteable hand-off prompt for another agent (e.g. Claude Code) that points
- * it at this topic and tells it how to read the full history via the LobeHub CLI.
+ * it at this topic and tells it how to read the full history via the NorthCX CLI.
  */
 export const buildTopicPrompt = ({ id, title, workspaceId }: BuildTopicPromptParams) =>
   [

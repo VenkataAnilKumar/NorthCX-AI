@@ -346,7 +346,7 @@ describe('spawnAgent', () => {
     execFileMock.mockReset();
     // ACP sessions read `process.platform` directly; pin it so signal tests skip win32 taskkill.
     Object.defineProperty(process, 'platform', { configurable: true, value: 'linux' });
-    vi.stubEnv('LOBEHUB_JWT', ''); // a host token would land in a never-cleaned Codex JWT file
+    vi.stubEnv('NORTHCX_JWT', ''); // a host token would land in a never-cleaned Codex JWT file
     detectHeterogeneousCliCommandMock.mockResolvedValue({ available: true, path: 'traecli' });
   });
 
@@ -533,7 +533,7 @@ describe('spawnAgent', () => {
   });
 
   it('fails before spawn when the configured working directory no longer exists', async () => {
-    const missingCwd = path.join(os.tmpdir(), `lobehub-missing-cwd-${Date.now()}`);
+    const missingCwd = path.join(os.tmpdir(), `northcx-missing-cwd-${Date.now()}`);
     const { spawnAgent } = await import('./spawnAgent');
 
     await expect(
@@ -730,7 +730,7 @@ describe('spawnAgent', () => {
       const { spawnAgent } = await import('./spawnAgent');
       const handle = await spawnAgent({
         agentType: 'droid',
-        extraArgs: ['--tag', 'lobe'],
+        extraArgs: ['--tag', 'northcx'],
         initialModel: 'gpt-5.4',
         operationId: 'op-droid',
         prompt: 'do a thing',
@@ -741,7 +741,7 @@ describe('spawnAgent', () => {
 
       await expect(handle.exit).resolves.toEqual({ code: 0, signal: null });
       expect(spawnCalls[0]).toMatchObject({
-        args: ['exec', '--output-format', 'acp', '--tag', 'lobe'],
+        args: ['exec', '--output-format', 'acp', '--tag', 'northcx'],
         command: 'droid',
       });
       expect(fake.requests.map((request) => request.method)).toEqual([
@@ -931,7 +931,7 @@ describe('spawnAgent', () => {
   });
 
   it('resolves a relative TRAE command against the child working directory before probing', async () => {
-    const cwd = await mkdtemp(path.join(os.tmpdir(), 'lobehub-trae-cwd-'));
+    const cwd = await mkdtemp(path.join(os.tmpdir(), 'northcx-trae-cwd-'));
     tempDirs.push(cwd);
     const relativeCommand = './bin/traecli';
     const resolvedCommand = path.resolve(cwd, relativeCommand);
@@ -1007,8 +1007,8 @@ describe('spawnAgent', () => {
   it("charges a resumed claude run against the transcript under the child's HOME", async () => {
     // The child gets an overridden HOME, so the transcript `--resume` loads
     // (and its last cost-state) lives there, not under the parent's homedir.
-    const home = await mkdtemp(path.join(os.tmpdir(), 'lobe-cc-home-'));
-    const cwd = await mkdtemp(path.join(os.tmpdir(), 'lobe-cc-cwd-'));
+    const home = await mkdtemp(path.join(os.tmpdir(), 'northcx-cc-home-'));
+    const cwd = await mkdtemp(path.join(os.tmpdir(), 'northcx-cc-cwd-'));
     tempDirs.push(home, cwd);
     const sessionId = '72f65fa9-0355-45d3-b903-8f41027ed5f2';
     const transcript = (await resolveClaudeCodeTranscriptPath({ cwd, home, sessionId }))!;
@@ -1058,9 +1058,9 @@ describe('spawnAgent', () => {
   it('reads the cost baseline from the env the child actually receives', async () => {
     // options.env unsets CLAUDE_CONFIG_DIR for the child, so the CLI resumes from
     // HOME/.claude; the parent's config dir holds an unrelated transcript.
-    const home = await mkdtemp(path.join(os.tmpdir(), 'lobe-cc-home-'));
-    const parentConfigDir = await mkdtemp(path.join(os.tmpdir(), 'lobe-cc-parent-'));
-    const cwd = await mkdtemp(path.join(os.tmpdir(), 'lobe-cc-cwd-'));
+    const home = await mkdtemp(path.join(os.tmpdir(), 'northcx-cc-home-'));
+    const parentConfigDir = await mkdtemp(path.join(os.tmpdir(), 'northcx-cc-parent-'));
+    const cwd = await mkdtemp(path.join(os.tmpdir(), 'northcx-cc-cwd-'));
     tempDirs.push(home, parentConfigDir, cwd);
     const sessionId = '72f65fa9-0355-45d3-b903-8f41027ed5f2';
     const writeCostState = async (params: { configDir?: string; home?: string }, cost: number) => {
@@ -1346,7 +1346,7 @@ describe('spawnAgent', () => {
   });
 
   it('uses codex `exec resume` form with thread id + `-` stdin marker on resume', async () => {
-    const codexHome = await mkdtemp(path.join(os.tmpdir(), 'lobe-codex-spawn-empty-'));
+    const codexHome = await mkdtemp(path.join(os.tmpdir(), 'northcx-codex-spawn-empty-'));
     tempDirs.push(codexHome);
     nextFakeProc = createFakeProc().proc;
     const { spawnAgent } = await import('./spawnAgent');
@@ -1410,7 +1410,7 @@ describe('spawnAgent', () => {
   });
 
   it('spawns OpenCode resume with --session, then extra args, then --file (as Desktop does)', async () => {
-    const dir = await mkdtemp(path.join(os.tmpdir(), 'lobe-opencode-spawn-'));
+    const dir = await mkdtemp(path.join(os.tmpdir(), 'northcx-opencode-spawn-'));
     tempDirs.push(dir);
     const imagePath = path.join(dir, 'input.png');
     await writeFile(imagePath, 'image');
@@ -1462,7 +1462,7 @@ describe('spawnAgent', () => {
       new URL('../adapters/codex/__fixtures__/collab_tool_call.spawn_wait.jsonl', import.meta.url),
       'utf8',
     );
-    const codexHome = await mkdtemp(path.join(os.tmpdir(), 'lobe-codex-spawn-'));
+    const codexHome = await mkdtemp(path.join(os.tmpdir(), 'northcx-codex-spawn-'));
     tempDirs.push(codexHome);
     const sessionDir = path.join(codexHome, 'sessions', '2026', '06', '11');
     await mkdir(sessionDir, { recursive: true });

@@ -2,7 +2,7 @@ import { TableObserver } from '@lexical/table';
 
 // On the prototype rather than in this module, so a re-evaluated module (HMR,
 // a second bundle chunk) does not wrap `trackTable` twice.
-const INSTALLED = Symbol.for('lobehub.editor.tableObserverTeardownFix');
+const INSTALLED = Symbol.for('northcx.editor.tableObserverTeardownFix');
 
 type MarkedPrototype = TableObserver & { [INSTALLED]?: true };
 
@@ -17,7 +17,7 @@ type MarkedPrototype = TableObserver & { [INSTALLED]?: true };
  * callback, whose `$lookup()` throws Lexical #231 ("Expected table node") or
  * #232 ("Expected to find TableElement in DOM"). It throws from a
  * MutationObserver microtask, so neither the editor's `onError` nor an error
- * boundary sees it: it lands in Sentry as an uncaught error (LOBEHUB-CLOUD-34).
+ * boundary sees it: it lands in Sentry as an uncaught error (NORTHCX-CLOUD-34).
  *
  * The observer is a local of `trackTable`, so it is captured while that method
  * constructs it, then:

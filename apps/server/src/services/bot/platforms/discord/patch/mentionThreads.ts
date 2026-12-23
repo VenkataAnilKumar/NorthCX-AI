@@ -3,7 +3,7 @@ import debug from 'debug';
 
 const log = debug('bot-platform:discord:mention-threads');
 
-const PATCHED_FLAG = Symbol.for('lobe.discord.mention-threads.patched');
+const PATCHED_FLAG = Symbol.for('northcx.discord.mention-threads.patched');
 
 interface MentionThreadAdapter {
   createDiscordThread: (channelId: string, messageId: string) => Promise<{ id?: string }>;

@@ -11,11 +11,11 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { ConnectorIdentifierHeldError, ConnectorModel } from '../connector';
 import { EvalConnectorUpdateError } from '../connectorEval';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'connector-user';
 const otherUserId = 'connector-other-user';

@@ -19,7 +19,7 @@ const {
   mockFindByIds,
   mockGetAgentConfig,
   mockGetComposioManifests,
-  mockGetLobehubSkillManifests,
+  mockGetNorthCXSkillManifests,
   mockGetUserSettings,
   mockMessageCreate,
   mockPluginQuery,
@@ -34,7 +34,7 @@ const {
   mockFindByIds: vi.fn(),
   mockGetAgentConfig: vi.fn(),
   mockGetComposioManifests: vi.fn().mockResolvedValue([]),
-  mockGetLobehubSkillManifests: vi.fn().mockResolvedValue([]),
+  mockGetNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
   mockGetUserSettings: vi.fn(),
   mockMessageCreate: vi.fn(),
   // Installed MCP plugin rows; empty unless a test seeds one.
@@ -157,7 +157,7 @@ vi.mock('@/server/services/agentRuntime', () => ({
 vi.mock('@/server/services/market', () => ({
   MarketService: vi.fn().mockImplementation(function () {
     return {
-      getLobehubSkillManifests: mockGetLobehubSkillManifests,
+      getNorthCXSkillManifests: mockGetNorthCXSkillManifests,
     };
   }),
 }));
@@ -210,7 +210,7 @@ vi.mock('model-bank', async (importOriginal) => {
   const actual = await importOriginal<typeof ModelBankModule>();
   return {
     ...actual,
-    LOBE_DEFAULT_MODEL_LIST: [
+    NORTHCX_DEFAULT_MODEL_LIST: [
       {
         abilities: { functionCall: true, video: false, vision: true },
         id: 'gpt-4',
@@ -454,25 +454,25 @@ describe('discoverTools - share gate blocks ungranted connectors early', () => {
       type: 'builtin',
     });
 
-    it('lists LobeHub Skill tools only for granted providers', async () => {
-      await visitorTurn([{ identifier: 'lobe-calculator' }, { identifier: 'linear' }]);
+    it('lists NorthCX Skill tools only for granted providers', async () => {
+      await visitorTurn([{ identifier: 'northcx-calculator' }, { identifier: 'linear' }]);
 
-      expect(mockGetLobehubSkillManifests).toHaveBeenCalledWith(
+      expect(mockGetNorthCXSkillManifests).toHaveBeenCalledWith(
         expect.objectContaining({ providerIds: ['linear'] }),
       );
     });
 
     it('does not ask the Market about the creator connections without an extension grant', async () => {
-      await visitorTurn([{ identifier: 'lobe-calculator' }]);
+      await visitorTurn([{ identifier: 'northcx-calculator' }]);
 
-      expect(mockGetLobehubSkillManifests).not.toHaveBeenCalled();
+      expect(mockGetNorthCXSkillManifests).not.toHaveBeenCalled();
       expect(mockGetComposioManifests).not.toHaveBeenCalled();
     });
 
     it('reads only granted Composio connections into the activatable pool', async () => {
       mockGetComposioManifests.mockResolvedValue([manifestOf('gmail')]);
 
-      await visitorTurn([{ identifier: 'gmail' }, { identifier: 'lobe-calculator' }]);
+      await visitorTurn([{ identifier: 'gmail' }, { identifier: 'northcx-calculator' }]);
 
       expect(mockGetComposioManifests).toHaveBeenCalledWith(expect.anything(), {
         connectors: undefined,
@@ -501,7 +501,7 @@ describe('discoverTools - share gate blocks ungranted connectors early', () => {
         identifiers: ['linear'],
         installedPlugins: expect.anything(),
       });
-      expect(mockGetLobehubSkillManifests).toHaveBeenCalledWith(
+      expect(mockGetNorthCXSkillManifests).toHaveBeenCalledWith(
         expect.objectContaining({ providerIds: ['linear'] }),
       );
     });

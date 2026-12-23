@@ -10,7 +10,7 @@ import urlJoin from 'url-join';
 import { type SearchServiceImpl } from '../type';
 import { type DeepSeekSearchParameters, type DeepSeekSearchResponse } from './type';
 
-const log = debug('lobe-search:DeepSeek');
+const log = debug('northcx-search:DeepSeek');
 
 /**
  * DeepSeek rejects queries longer than this (counted in Unicode characters)

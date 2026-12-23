@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from 'vitest';
 
-import { LobeVertexAI } from '../vertexai';
-import { LobeGoogleAI } from './index';
+import { NorthCXVertexAI } from '../vertexai';
+import { NorthCXGoogleAI } from './index';
 
 vi.mock('../../utils/getModelPricing', () => ({
   getModelPricing: vi.fn(),
@@ -17,9 +17,9 @@ const createMockStream = () => ({
   },
 });
 
-describe('LobeGoogleAI safetyBlockThreshold', () => {
+describe('NorthCXGoogleAI safetyBlockThreshold', () => {
   it('defaults to BLOCK_NONE when safetyBlockThreshold is unset', async () => {
-    const instance = new LobeGoogleAI({ apiKey: 'test-key' });
+    const instance = new NorthCXGoogleAI({ apiKey: 'test-key' });
     const spy = vi
       .spyOn(instance['client'].models, 'generateContentStream')
       .mockResolvedValue(createMockStream() as any);
@@ -36,7 +36,7 @@ describe('LobeGoogleAI safetyBlockThreshold', () => {
   });
 
   it('applies safetyBlockThreshold override to chat and generateObject', async () => {
-    const instance = new LobeGoogleAI({
+    const instance = new NorthCXGoogleAI({
       apiKey: 'test-key',
       safetyBlockThreshold: 'BLOCK_ONLY_HIGH',
     });
@@ -70,7 +70,7 @@ describe('LobeGoogleAI safetyBlockThreshold', () => {
   });
 
   it('ignores invalid safetyBlockThreshold values and falls back to BLOCK_NONE', async () => {
-    const instance = new LobeGoogleAI({
+    const instance = new NorthCXGoogleAI({
       apiKey: 'test-key',
       safetyBlockThreshold: 'INVALID_THRESHOLD',
     });
@@ -88,8 +88,8 @@ describe('LobeGoogleAI safetyBlockThreshold', () => {
     expect(safetySettings?.every((item: any) => item.threshold === 'BLOCK_NONE')).toBe(true);
   });
 
-  it('forwards safetyBlockThreshold through LobeVertexAI.initFromVertexAI', async () => {
-    const instance = LobeVertexAI.initFromVertexAI({
+  it('forwards safetyBlockThreshold through NorthCXVertexAI.initFromVertexAI', async () => {
+    const instance = NorthCXVertexAI.initFromVertexAI({
       project: 'test-project',
       safetyBlockThreshold: 'BLOCK_ONLY_HIGH',
     });

@@ -13,7 +13,7 @@ import { and, asc, count, desc, eq, gte, inArray, isNull, ne, sql } from 'drizzl
 
 import type { AcceptanceCommentRow } from '../schemas/acceptanceComment';
 import { acceptanceComments } from '../schemas/acceptanceComment';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 
 export const ACCEPTANCE_COMMENT_PARENT_NOT_FOUND = 'Parent comment not found in this acceptance';
 export const ACCEPTANCE_COMMENT_RATE_LIMITED = 'Too many comments in the window';
@@ -93,9 +93,9 @@ export interface CreateAcceptanceCommentResult {
  * inside one acceptance, tombstones keep replies readable).
  */
 export class AcceptanceCommentModel {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
 
-  constructor(db: LobeChatDatabase) {
+  constructor(db: NorthCXDatabase) {
     this.db = db;
   }
 

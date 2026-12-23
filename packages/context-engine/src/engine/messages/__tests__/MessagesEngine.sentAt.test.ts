@@ -19,7 +19,7 @@ const createParams = (overrides?: Partial<MessagesEngineParams>): MessagesEngine
     } as UIChatMessage,
   ],
   model: 'gemini-4-neon',
-  provider: 'lobehub',
+  provider: 'northcx',
   systemRole: 'You are a helpful assistant.',
   ...overrides,
 });
@@ -39,7 +39,7 @@ describe('MessagesEngine send time', () => {
 
   it('keeps the leading system prefix free of the clock when a tool is activated mid-run', async () => {
     const before = await new MessagesEngine(
-      createParams({ toolsConfig: { manifests: [], tools: ['lobe-activator'] } }),
+      createParams({ toolsConfig: { manifests: [], tools: ['northcx-activator'] } }),
     ).process();
     const after = await new MessagesEngine(
       createParams({
@@ -47,13 +47,13 @@ describe('MessagesEngine send time', () => {
           manifests: [
             {
               api: [{ description: 'Run tool', name: 'run', parameters: {} }],
-              identifier: 'lobe-web-browsing',
-              meta: { title: 'lobe-web-browsing' },
+              identifier: 'northcx-web-browsing',
+              meta: { title: 'northcx-web-browsing' },
               systemRole: 'Use this tool carefully.',
               type: 'builtin',
             },
           ],
-          tools: ['lobe-activator', 'lobe-web-browsing'],
+          tools: ['northcx-activator', 'northcx-web-browsing'],
         },
       }),
     ).process();

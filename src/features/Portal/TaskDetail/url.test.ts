@@ -20,9 +20,9 @@ describe('getTaskDetailPageUrl', () => {
         agentId: 'agt-owner',
         appOrigin: 'https://app.example.com',
         taskId: 'T-245',
-        workspaceSlug: 'lobehub',
+        workspaceSlug: 'northcx',
       }),
-    ).toBe('https://app.example.com/lobehub/agent/agt-owner/task/T-245');
+    ).toBe('https://app.example.com/northcx/agent/agt-owner/task/T-245');
   });
 
   it('falls back to the unscoped task route without an agent', () => {
@@ -37,9 +37,9 @@ describe('getTaskDetailPageUrl', () => {
         appOrigin: 'https://app.example.com',
         taskId: 'T-245',
         title: '飞书适配器支持 POST 图文消息',
-        workspaceSlug: 'lobehub',
+        workspaceSlug: 'northcx',
       }),
-    ).toBe('https://app.example.com/lobehub/task/T-245/飞书适配器支持-post-图文消息');
+    ).toBe('https://app.example.com/northcx/task/T-245/飞书适配器支持-post-图文消息');
   });
 
   it('returns undefined without a resolvable absolute URL', () => {
@@ -55,12 +55,12 @@ describe('getTaskDetailPagePath', () => {
         agentId: 'agt_1',
         identifier: 'T-198',
         title: 'Ship it',
-        workspaceSlug: 'lobe-team',
+        workspaceSlug: 'northcx-team',
       }),
-    ).toBe('/lobe-team/agent/agt_1/task/T-198/ship-it');
+    ).toBe('/northcx-team/agent/agt_1/task/T-198/ship-it');
   });
 
   it('has no path without a task reference', () => {
-    expect(getTaskDetailPagePath({ workspaceSlug: 'lobe-team' })).toBeUndefined();
+    expect(getTaskDetailPagePath({ workspaceSlug: 'northcx-team' })).toBeUndefined();
   });
 });

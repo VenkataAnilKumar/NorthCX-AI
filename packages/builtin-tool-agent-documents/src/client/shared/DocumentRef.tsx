@@ -32,13 +32,13 @@ const DocumentRef = memo<DocumentRefProps>(({ fallbackTitle, lookup, refId, stro
   if (view.kind === 'unknown') {
     return (
       <Text className={stylex.props(styles.id).className} type={'secondary'}>
-        {t('builtins.lobe-agent-documents.ref.unknown', { id: view.id })}
+        {t('builtins.northcx-agent-documents.ref.unknown', { id: view.id })}
       </Text>
     );
   }
 
   const icon = view.kind === 'root' ? HomeIcon : view.kind === 'folder' ? FolderIcon : FileTextIcon;
-  const title = view.kind === 'root' ? t('builtins.lobe-agent-documents.ref.root') : view.title;
+  const title = view.kind === 'root' ? t('builtins.northcx-agent-documents.ref.root') : view.title;
 
   return (
     <Flexbox horizontal align={'center'} gap={6} style={{ minWidth: 0 }}>

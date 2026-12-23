@@ -1,4 +1,4 @@
-import type { LobeAgentAgencyConfig } from '@northcx/types';
+import type { NorthCXAgentAgencyConfig } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -7,11 +7,13 @@ import {
   resolveExecutionTarget,
 } from './executionTarget';
 
-const cfg = (over: Partial<LobeAgentAgencyConfig> = {}): LobeAgentAgencyConfig => ({ ...over });
+const cfg = (over: Partial<NorthCXAgentAgencyConfig> = {}): NorthCXAgentAgencyConfig => ({
+  ...over,
+});
 
 describe('isExecutionTargetUnselected', () => {
   const hetero = cfg({ heterogeneousProvider: { command: 'claude', type: 'claude-code' } });
-  const resolveOnDesktop = (config: LobeAgentAgencyConfig) =>
+  const resolveOnDesktop = (config: NorthCXAgentAgencyConfig) =>
     resolveExecutionTarget(config, { clientExecutionAvailable: true, isHetero: true });
 
   it('treats the desktop `local` fallback with nothing stored as unselected', () => {

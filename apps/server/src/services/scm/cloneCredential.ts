@@ -3,11 +3,11 @@ import pMap from 'p-map';
 
 import { ScmInstallationModel } from '@/database/models/scm';
 import type { ScmInstallationItem } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { mintGitHubRepositoryToken } from './github/app';
 
-const log = debug('lobe-server:scm:clone-credential');
+const log = debug('northcx-server:scm:clone-credential');
 
 /** Token mints in flight at once for one specification. */
 const CLONE_CREDENTIAL_CONCURRENCY = 3;
@@ -99,7 +99,7 @@ export const findGitHubInstallationFor = (
  */
 export const resolveScmCloneCredential = async (params: {
   configuration: SourcedConfiguration | undefined;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   userId: string;
   workspaceId?: string | null;
 }): Promise<ScmCloneCredential | null> => {
@@ -162,7 +162,7 @@ export const githubRepositoriesOf = (
  */
 export const resolveScmCloneCredentials = async (params: {
   configuration: SourcedConfiguration | undefined;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   userId: string;
   workspaceId?: string | null;
 }): Promise<ScmCloneCredential[]> => {

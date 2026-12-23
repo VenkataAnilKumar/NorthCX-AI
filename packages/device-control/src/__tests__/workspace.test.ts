@@ -270,9 +270,9 @@ describe('listProjectSkills', () => {
 
   it('stops at SKILL.md without traversing subdirectories inside a skill directory', async () => {
     const repo = path.join(base, 'repo');
-    const skillDir = path.join(repo, '.agents', 'skills', 'lobe-design');
+    const skillDir = path.join(repo, '.agents', 'skills', 'northcx-design');
     await mkdir(path.join(repo, '.git'), { recursive: true });
-    await writeSkill(path.join(repo, '.agents', 'skills'), 'lobe-design');
+    await writeSkill(path.join(repo, '.agents', 'skills'), 'northcx-design');
     await write(path.join(skillDir, 'references', 'rules.md'), '# rules');
     await write(path.join(skillDir, 'scripts', 'route.mjs'), 'export default {}');
 
@@ -280,9 +280,9 @@ describe('listProjectSkills', () => {
 
     expect(result.skills).toEqual([
       {
-        description: 'lobe-design skill',
+        description: 'northcx-design skill',
         disableModelInvocation: false,
-        name: 'lobe-design',
+        name: 'northcx-design',
         path: path.join(skillDir, 'SKILL.md'),
         previewRoot: repo,
         scope: 'project',

@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildRunAccountRecord, recordRunAccount, reportRunAccount } from './runAccountRecord';
@@ -131,7 +131,7 @@ describe('buildRunAccountRecord', () => {
 });
 
 describe('recordRunAccount', () => {
-  const scope = { db: {} as LobeChatDatabase, userId: 'user-1' };
+  const scope = { db: {} as NorthCXDatabase, userId: 'user-1' };
   const record = { scheduledAt: '2026-12-14T03:30:00.000Z', source: 'sandbox' as const };
 
   it('merges the record under runAccount', async () => {
@@ -150,7 +150,7 @@ describe('recordRunAccount', () => {
 });
 
 describe('reportRunAccount', () => {
-  const scope = { db: {} as LobeChatDatabase, userId: 'user-1' };
+  const scope = { db: {} as NorthCXDatabase, userId: 'user-1' };
   const autoRecord = {
     candidates: ['acc-1', 'acc-2'],
     deviceId: 'gw-1',

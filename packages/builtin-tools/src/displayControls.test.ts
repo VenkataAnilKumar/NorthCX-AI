@@ -54,10 +54,10 @@ describe('getBuiltinRenderDisplayControl', () => {
       path: 'shots/g1.png',
     };
 
-    expect(getBuiltinRenderDisplayControl('lobe-local-system', 'readFile', imageRead)).toBe(
+    expect(getBuiltinRenderDisplayControl('northcx-local-system', 'readFile', imageRead)).toBe(
       'expand',
     );
-    expect(getBuiltinRenderDisplayControl('lobe-cloud-sandbox', 'readFile', imageRead)).toBe(
+    expect(getBuiltinRenderDisplayControl('northcx-cloud-sandbox', 'readFile', imageRead)).toBe(
       'expand',
     );
   });
@@ -68,21 +68,21 @@ describe('getBuiltinRenderDisplayControl', () => {
       path: 'shots/g1.png',
     };
 
-    expect(getBuiltinRenderDisplayControl('lobe-local-system', 'readLocalFile', imageRead)).toBe(
+    expect(getBuiltinRenderDisplayControl('northcx-local-system', 'readLocalFile', imageRead)).toBe(
       'expand',
     );
-    expect(getBuiltinRenderDisplayControl('lobe-cloud-sandbox', 'readLocalFile', imageRead)).toBe(
-      'expand',
-    );
+    expect(
+      getBuiltinRenderDisplayControl('northcx-cloud-sandbox', 'readLocalFile', imageRead),
+    ).toBe('expand');
   });
 
   it('leaves a text read on either file-system host undecided', () => {
     // Text is not the payload of the call, so the card must not auto-open on it.
     expect(
-      getBuiltinRenderDisplayControl('lobe-local-system', 'readFile', { content: 'openai' }),
+      getBuiltinRenderDisplayControl('northcx-local-system', 'readFile', { content: 'openai' }),
     ).toBeUndefined();
     expect(
-      getBuiltinRenderDisplayControl('lobe-cloud-sandbox', 'readFile', { content: 'openai' }),
+      getBuiltinRenderDisplayControl('northcx-cloud-sandbox', 'readFile', { content: 'openai' }),
     ).toBeUndefined();
   });
 
@@ -107,7 +107,7 @@ describe('showsBuiltinStreamingWhilePending', () => {
     expect(showsBuiltinStreamingWhilePending('claude-code', 'askUserQuestion', questionArgs)).toBe(
       false,
     );
-    expect(showsBuiltinStreamingWhilePending('lobe-agent', 'askUserQuestion', planArgs)).toBe(
+    expect(showsBuiltinStreamingWhilePending('northcx-agent', 'askUserQuestion', planArgs)).toBe(
       false,
     );
     expect(showsBuiltinStreamingWhilePending('claude-code', 'askUserQuestion')).toBe(false);

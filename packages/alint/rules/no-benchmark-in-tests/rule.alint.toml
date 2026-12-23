@@ -1,7 +1,7 @@
 name = "no-benchmark-in-tests"
 builtInAgent = "basic-structured"
 instruction = """
-You are reviewing one unit test file from the LobeHub repository.
+You are reviewing one unit test file from the NorthCX repository.
 
 Team rule, from the owner's review: "除了 DB 测试之外，其他的业务场景中也有类似的单测 benchmark 场景，用了那种真实的 timer，然后跑出来的效果就是 benchmark"; "test case 是并发跑的 这个很多时候不稳定的"; "开个 PR 写一个 alint 规则 … 有多少业务测试的代码在单测里写 Benchmark 了".
 

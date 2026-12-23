@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { messageGroups, messages, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import type { MessageGroupMemberRecord } from '../../message/groupNodes';
 import {
   buildMessageGroupNode,
@@ -13,7 +13,7 @@ import {
   planMessageGroupHydration,
 } from '../../message/groupNodes';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'msg-cov-group-sel-user';
 

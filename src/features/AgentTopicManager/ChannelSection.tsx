@@ -28,7 +28,7 @@ export const channelCardStyles = stylex.create({
   // Same column rules as the topic grid, so these cards line up with the topics below them.
   grid: {
     display: 'grid',
-    gap: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
     gridTemplateColumns: {
       default: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))',
       [media.md]: 'repeat(auto-fill, minmax(min(240px, 100%), 1fr))',
@@ -39,7 +39,7 @@ export const channelCardStyles = stylex.create({
   card: {
     cursor: 'pointer',
     minHeight: 96,
-    padding: densityTokens['--lobe-density-space-lg'],
+    padding: densityTokens['--northcx-density-space-lg'],
     transform: { 'default': null, ':hover': 'translateY(-1px)' },
     boxShadow: { 'default': null, ':hover': '0 4px 12px rgb(0 0 0 / 6%)' },
     transitionDuration: '0.18s',
@@ -69,7 +69,7 @@ export const channelCardStyles = stylex.create({
     color: cssVar.colorTextSecondary,
     fontSize: 13,
     fontWeight: 500,
-    marginBlockStart: densityTokens['--lobe-density-space-sm'],
+    marginBlockStart: densityTokens['--northcx-density-space-sm'],
     paddingBlockEnd: 4,
   },
   where: {

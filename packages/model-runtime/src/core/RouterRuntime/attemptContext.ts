@@ -13,7 +13,7 @@ export const attachRouteAttemptMetadata = (
   metadata: Record<string, unknown> | undefined,
   routeAttempt: RouteAttemptMetadata,
 ) => {
-  if (!metadata || deps.id !== 'lobehub') return;
+  if (!metadata || deps.id !== 'northcx') return;
 
   metadata.routeAttempt = routeAttempt;
 };
@@ -36,7 +36,7 @@ export const validateRouteAttemptContext = (
   const traceId = typeof metadata?.traceId === 'string' ? metadata.traceId : undefined;
 
   /** Pre-auth flows have no user id yet, so their stable trace id identifies the request. */
-  if (deps.id !== 'lobehub' || ((effectiveUserId || traceId) && trigger)) {
+  if (deps.id !== 'northcx' || ((effectiveUserId || traceId) && trigger)) {
     return effectiveUserId;
   }
   if (process.env.NODE_ENV !== 'development') return effectiveUserId;

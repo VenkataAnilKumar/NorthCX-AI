@@ -11,10 +11,10 @@ import {
   createMiniMaxSpeech,
   decodeMiniMaxHexAudio,
   getMiniMaxSpeechErrorType,
-  LobeMinimaxSpeechAI,
   type MiniMaxSpeechOptions,
+  NorthCXMinimaxSpeechAI,
 } from './createSpeech';
-import { LobeMinimaxAI } from './index';
+import { NorthCXMinimaxAI } from './index';
 
 vi.mock('../../utils/getModelPricing', () => ({ getModelPricing: vi.fn() }));
 
@@ -306,7 +306,7 @@ describe('createMiniMaxSpeech', () => {
     });
   });
 
-  describe('LobeMinimaxAI routing', () => {
+  describe('NorthCXMinimaxAI routing', () => {
     it.each([
       ['default base URL', {}, 'https://api.minimaxi.com/v1/t2a_v2'],
       [
@@ -326,7 +326,7 @@ describe('createMiniMaxSpeech', () => {
       ],
     ])('sends speech models to t2a_v2 with the %s', async (_name, runtimeOptions, expectedURL) => {
       fetchMock.mockResolvedValue(okResponse());
-      const runtime = new LobeMinimaxAI({ apiKey: 'test-key', ...runtimeOptions });
+      const runtime = new NorthCXMinimaxAI({ apiKey: 'test-key', ...runtimeOptions });
 
       const result = await runtime.textToSpeech!({
         input: '你好',
@@ -346,7 +346,7 @@ describe('createMiniMaxSpeech', () => {
 
     it('routes an alias mapped onto a speech model to t2a_v2', async () => {
       fetchMock.mockResolvedValue(okResponse());
-      const runtime = new LobeMinimaxAI({
+      const runtime = new NorthCXMinimaxAI({
         apiKey: 'test-key',
         baseURL: 'https://api.minimax.io/anthropic',
         modelIdMapping: { 'voice-prod': 'speech-2.8-hd' },
@@ -361,13 +361,13 @@ describe('createMiniMaxSpeech', () => {
 
     it('requires an API key', () => {
       expect(
-        () => new LobeMinimaxSpeechAI({ baseURL: 'https://api.minimaxi.com/v1', id: 'minimax' }),
+        () => new NorthCXMinimaxSpeechAI({ baseURL: 'https://api.minimaxi.com/v1', id: 'minimax' }),
       ).toThrow();
     });
 
     it('keeps a custom OpenAI-style base URL without doubling its trailing slash', async () => {
       fetchMock.mockResolvedValue(okResponse());
-      const runtime = new LobeMinimaxAI({
+      const runtime = new NorthCXMinimaxAI({
         apiKey: 'test-key',
         baseURL: 'https://api.minimax.io/v1/',
       });

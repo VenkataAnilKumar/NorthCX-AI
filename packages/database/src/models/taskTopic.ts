@@ -17,7 +17,7 @@ import { agentOperations } from '../schemas/agentOperations';
 import type { TaskTopicItem } from '../schemas/task';
 import { tasks, taskTopics } from '../schemas/task';
 import { topics } from '../schemas/topic';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { buildWorkspaceWhere } from '../utils/workspace';
 import { topicsOwnership } from './task/context';
 import { countOf } from './utils/rows';
@@ -72,10 +72,10 @@ export const TERMINAL_TOPIC_STATUSES = new Set([
 
 export class TaskTopicModel {
   private readonly userId: string;
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

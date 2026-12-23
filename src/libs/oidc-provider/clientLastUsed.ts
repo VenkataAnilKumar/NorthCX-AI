@@ -1,9 +1,9 @@
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { oidcClients } from '@northcx/database/schemas';
 import debug from 'debug';
 import { eq } from 'drizzle-orm';
 
-const log = debug('lobe-oidc:client-last-used');
+const log = debug('northcx-oidc:client-last-used');
 
 /** Static first-party clients have no row to stamp. */
 const USER_OWNED_CLIENT_PREFIXES = ['lca_', 'lcd_'];
@@ -16,7 +16,7 @@ const USER_OWNED_CLIENT_PREFIXES = ['lca_', 'lcd_'];
  * stamp must never break token issuance, so the update is not awaited and all
  * errors are swallowed.
  */
-export const stampClientLastUsed = (db: LobeChatDatabase, clientId?: string): void => {
+export const stampClientLastUsed = (db: NorthCXDatabase, clientId?: string): void => {
   if (!clientId || !USER_OWNED_CLIENT_PREFIXES.some((prefix) => clientId.startsWith(prefix)))
     return;
 

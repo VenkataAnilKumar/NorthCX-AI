@@ -16,7 +16,7 @@ import {
 import { alias } from 'drizzle-orm/pg-core';
 
 import { agents, messagePlugins, messages, topics, users, userSettings } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { normalizeInboxAgentTitle } from '../../utils/inboxAgent';
 import { notShareVisitorMessage } from '../../utils/shareVisitor';
 import { notTrashed } from '../../utils/softDelete';
@@ -153,15 +153,15 @@ export interface AgentSignalNightlyReviewTarget {
  *
  * Expects:
  * - The user-level nightly review switch (on by default) is applied by `listEligibleUsers`
- * - There is no agent-level opt-in; every active non-virtual agent (and Lobe AI) is a target
+ * - There is no agent-level opt-in; every active non-virtual agent (and NorthCX AI) is a target
  *
  * Returns:
  * - Candidate users and active agent targets without emitting source events
  */
 export class AgentSignalNightlyReviewModel {
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
 
-  constructor(db: LobeChatDatabase) {
+  constructor(db: NorthCXDatabase) {
     this.db = db;
   }
 
@@ -270,7 +270,7 @@ export class AgentSignalNightlyReviewModel {
    * Expects:
    * - `windowStart` and `windowEnd` are UTC instants for the user's local review date
    * - Message `agentId` wins when present; topic `agentId` covers legacy messages
-   * - Virtual agents are excluded except the product-owned Lobe AI inbox agent
+   * - Virtual agents are excluded except the product-owned NorthCX AI inbox agent
    *
    * Returns:
    * - Agent targets with message/topic/failure counts

@@ -30,7 +30,7 @@ export const SearchKnowledgeBaseInspector = memo<
       return (
         <div className={inspectorTextStyles.root}>
           <span className={shinyTextStyles.shinyText}>
-            {t('builtins.lobe-knowledge-base.apiName.searchKnowledgeBase')}
+            {t('builtins.northcx-knowledge-base.apiName.searchKnowledgeBase')}
           </span>
         </div>
       );
@@ -38,7 +38,7 @@ export const SearchKnowledgeBaseInspector = memo<
     return (
       <div className={inspectorTextStyles.root}>
         <span className={shinyTextStyles.shinyText}>
-          {t('builtins.lobe-knowledge-base.apiName.searchKnowledgeBase')}:{' '}
+          {t('builtins.northcx-knowledge-base.apiName.searchKnowledgeBase')}:{' '}
         </span>
         <span className={highlightTextStyles.gold}>{query}</span>
       </div>
@@ -49,7 +49,7 @@ export const SearchKnowledgeBaseInspector = memo<
     <div className={inspectorTextStyles.root}>
       <span style={{ marginInlineStart: 2 }}>
         <span className={cx(isLoading && shinyTextStyles.shinyText)}>
-          {t('builtins.lobe-knowledge-base.apiName.searchKnowledgeBase')}:{' '}
+          {t('builtins.northcx-knowledge-base.apiName.searchKnowledgeBase')}:{' '}
         </span>
         {query && <span className={highlightTextStyles.gold}>{query}</span>}
         {!isLoading &&
@@ -66,8 +66,8 @@ export const SearchKnowledgeBaseInspector = memo<
               (
               {t(
                 isUnscoped
-                  ? 'builtins.lobe-knowledge-base.inspector.noScope'
-                  : 'builtins.lobe-knowledge-base.inspector.noResults',
+                  ? 'builtins.northcx-knowledge-base.inspector.noScope'
+                  : 'builtins.northcx-knowledge-base.inspector.noResults',
               )}
               )
             </Text>

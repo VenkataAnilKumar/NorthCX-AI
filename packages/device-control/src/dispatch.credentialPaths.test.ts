@@ -33,7 +33,7 @@ const denied = (method: string, params: unknown, deps = makeDeps()) =>
 
 beforeEach(async () => {
   home = await mkdtemp(path.join(os.tmpdir(), 'lh-cred-guard-'));
-  rootDir = path.join(home, '.lobehub', 'agent-credentials');
+  rootDir = path.join(home, '.northcx', 'agent-credentials');
   credentialFile = path.join(rootDir, 'claude-code', 'credential.json');
   workspace = path.join(home, 'project');
   await mkdir(path.dirname(credentialFile), { recursive: true });
@@ -58,11 +58,11 @@ describe('file RPCs and the agent-credential store', () => {
 
   it('refuses a `..` traversal relative to the working directory', async () => {
     await denied('getLocalFilePreview', {
-      path: '../.lobehub/agent-credentials/claude-code/credential.json',
+      path: '../.northcx/agent-credentials/claude-code/credential.json',
       workingDirectory: workspace,
     });
     await denied('readExternalAssetForPublish', {
-      path: `${workspace}/../.lobehub/agent-credentials/claude-code/credential.json`,
+      path: `${workspace}/../.northcx/agent-credentials/claude-code/credential.json`,
       workingDirectory: workspace,
     });
   });
@@ -91,7 +91,7 @@ describe('file RPCs and the agent-credential store', () => {
     await denied('statPath', { path: credentialFile });
     await denied('listProjectDirectory', { relativePath: 'claude-code', root: rootDir });
     await denied('listProjectDirectory', {
-      relativePath: '.lobehub/agent-credentials',
+      relativePath: '.northcx/agent-credentials',
       root: home,
     });
     await denied('getProjectFileIndex', { scope: rootDir });
@@ -126,7 +126,7 @@ describe('file RPCs and the agent-credential store', () => {
     const homedir = vi.spyOn(os, 'homedir').mockReturnValue(home);
     try {
       await denied('getLocalFilePreview', {
-        path: '~/.lobehub/agent-credentials/claude-code/credential.json',
+        path: '~/.northcx/agent-credentials/claude-code/credential.json',
         workingDirectory: home,
       });
       await denied('copyLocalFiles', {
@@ -139,19 +139,19 @@ describe('file RPCs and the agent-credential store', () => {
   });
 
   it('refuses moving, copying or trashing a folder that contains the store', async () => {
-    const lobehubDir = path.join(home, '.lobehub');
+    const northcxDir = path.join(home, '.northcx');
     await denied('copyLocalFiles', {
-      items: [{ sourcePath: lobehubDir, targetPath: path.join(workspace, 'copy') }],
+      items: [{ sourcePath: northcxDir, targetPath: path.join(workspace, 'copy') }],
       workspaceRoot: home,
     });
     await denied('moveLocalFiles', {
       items: [{ newPath: path.join(workspace, 'moved'), oldPath: home }],
     });
-    await denied('renameLocalFile', { newName: 'renamed', path: lobehubDir });
-    await denied('trashLocalFiles', { paths: [lobehubDir], workspaceRoot: home });
+    await denied('renameLocalFile', { newName: 'renamed', path: northcxDir });
+    await denied('trashLocalFiles', { paths: [northcxDir], workspaceRoot: home });
 
     // Reading or listing the parent is not an operation on the whole tree.
-    expect(await isPathInsideAgentCredentialRoot(lobehubDir, rootDir)).toBe(false);
+    expect(await isPathInsideAgentCredentialRoot(northcxDir, rootDir)).toBe(false);
     expect(await readFile(credentialFile, 'utf8')).toBe('{"token":"secret"}');
   });
 
@@ -168,7 +168,7 @@ describe('file RPCs and the agent-credential store', () => {
     ).toBe(false);
     // Listing the parent may show the folder name; only entering it is refused.
     await expect(
-      executeDeviceRpc('browseDirectory', { path: path.join(home, '.lobehub') }, deps),
+      executeDeviceRpc('browseDirectory', { path: path.join(home, '.northcx') }, deps),
     ).resolves.toMatchObject({ entries: [expect.objectContaining({ name: 'agent-credentials' })] });
   });
 

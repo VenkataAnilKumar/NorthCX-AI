@@ -222,9 +222,9 @@ describe('TaskAgentProvider', () => {
   });
 
   it('defaults to the task agent when the global active agent comes from another page', async () => {
-    mocks.agentState.activeAgentId = 'agt_lobe';
-    mocks.chatState.activeAgentId = 'agt_lobe';
-    mocks.chatState.activeTopicId = 'tpc_lobe';
+    mocks.agentState.activeAgentId = 'agt_northcx';
+    mocks.chatState.activeAgentId = 'agt_northcx';
+    mocks.chatState.activeTopicId = 'tpc_northcx';
 
     render(
       <TaskAgentProvider>
@@ -321,9 +321,9 @@ describe('TaskAgentProvider', () => {
 
     firstRender.unmount();
     mocks.providerContexts = [];
-    mocks.agentState.activeAgentId = 'agt_lobe';
-    mocks.chatState.activeAgentId = 'agt_lobe';
-    mocks.chatState.activeTopicId = 'tpc_lobe';
+    mocks.agentState.activeAgentId = 'agt_northcx';
+    mocks.chatState.activeAgentId = 'agt_northcx';
+    mocks.chatState.activeTopicId = 'tpc_northcx';
     mocks.chatState.switchTopic.mockClear();
 
     render(

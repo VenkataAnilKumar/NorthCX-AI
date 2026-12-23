@@ -68,7 +68,7 @@ describe('useCanvasShareItems', () => {
   });
 
   it('confirms updating an existing share as well', () => {
-    clickShare(detail({ publishedUrl: 'https://cost.lobehub.sites', publishedVersion: 1 }));
+    clickShare(detail({ publishedUrl: 'https://cost.sites.example.com', publishedVersion: 1 }));
 
     expect(mocks.openPublishConfirm).toHaveBeenCalledWith(
       expect.objectContaining({ okText: 'canvas.share.update' }),
@@ -84,7 +84,7 @@ describe('useCanvasShareItems', () => {
 
     const { result: shared } = renderHook(() =>
       useCanvasShareItems(
-        detail({ publishedUrl: 'https://cost.lobehub.sites', publishedVersion: 2 }),
+        detail({ publishedUrl: 'https://cost.sites.example.com', publishedVersion: 2 }),
         vi.fn(),
       ),
     );
@@ -112,7 +112,7 @@ describe('useCanvasShareTrigger', () => {
   it('runs the public link directly when sharing is already up to date', () => {
     const { result } = renderHook(() =>
       useCanvasShareTrigger(
-        detail({ publishedUrl: 'https://cost.lobehub.sites', publishedVersion: 2 }),
+        detail({ publishedUrl: 'https://cost.sites.example.com', publishedVersion: 2 }),
         vi.fn(),
       ),
     );
@@ -123,7 +123,7 @@ describe('useCanvasShareTrigger', () => {
   it('opens a menu once updating the share and opening the link both apply', () => {
     const { result } = renderHook(() =>
       useCanvasShareTrigger(
-        detail({ publishedUrl: 'https://cost.lobehub.sites', publishedVersion: 1 }),
+        detail({ publishedUrl: 'https://cost.sites.example.com', publishedVersion: 1 }),
         vi.fn(),
       ),
     );

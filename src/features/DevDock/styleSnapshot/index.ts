@@ -7,7 +7,7 @@ import {
   unpackSnapshot,
 } from './snapshot';
 
-const STORAGE_PREFIX = 'lobe-style-snapshot:';
+const STORAGE_PREFIX = 'northcx-style-snapshot:';
 
 interface StoredSnapshot {
   selector: string;
@@ -25,7 +25,7 @@ export interface StyleSnapshotApi {
 
 declare global {
   interface Window {
-    __lobeStyleSnapshot?: StyleSnapshotApi;
+    __northcxStyleSnapshot?: StyleSnapshotApi;
   }
 }
 
@@ -75,5 +75,5 @@ export const createStyleSnapshotApi = (
 });
 
 export const installStyleSnapshot = () => {
-  window.__lobeStyleSnapshot = createStyleSnapshotApi();
+  window.__northcxStyleSnapshot = createStyleSnapshotApi();
 };

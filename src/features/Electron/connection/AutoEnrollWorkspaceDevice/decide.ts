@@ -74,7 +74,7 @@ export const isOwnDeviceLimitRefusal = (error: unknown): boolean =>
 export const isPermanentEnrollRefusal = (error: unknown): boolean =>
   isTrpcErrorCode(error, 'CONFLICT') || isOwnDeviceLimitRefusal(error);
 
-const STORAGE_PREFIX = 'LOBE_WORKSPACE_DEVICE_AUTO_ENROLLED';
+const STORAGE_PREFIX = 'NORTHCX_WORKSPACE_DEVICE_AUTO_ENROLLED';
 
 /**
  * Keyed by the personal device id, which already encodes both the machine and

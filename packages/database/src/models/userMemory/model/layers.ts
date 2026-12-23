@@ -13,7 +13,7 @@ import {
   userMemoriesContexts,
   userMemoriesPreferences,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import type { UserMemoryModelContext } from './context';
 import type {
   IdentityEntryBasePayload,
@@ -23,7 +23,7 @@ import type {
 } from './types';
 import { coerceDate, isPlainRecord, mergeMetadataKeysSql } from './utils';
 
-type Transaction = Parameters<Parameters<LobeChatDatabase['transaction']>[0]>[0];
+type Transaction = Parameters<Parameters<NorthCXDatabase['transaction']>[0]>[0];
 
 /** Keep only the keys the caller supplied, so omitted fields keep their stored values. */
 const pickDefined = <T extends object>(value: T | undefined): Partial<T> =>

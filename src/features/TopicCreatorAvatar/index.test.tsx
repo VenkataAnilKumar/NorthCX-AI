@@ -68,24 +68,24 @@ describe('TopicCreatorAvatar', () => {
           id: '123',
           platform: 'discord',
           avatar: 'sender.png',
-          fullName: 'LobehubBot',
+          fullName: 'NorthCXBot',
         }}
       />,
     );
     expect(getByTestId('avatar').getAttribute('data-avatar')).toBe('sender.png');
-    expect(getByTestId('avatar').getAttribute('data-title')).toBe('LobehubBot');
+    expect(getByTestId('avatar').getAttribute('data-title')).toBe('NorthCXBot');
   });
 
   it('uses sender initials without borrowing the owner avatar', () => {
     useAuthorInfoMock.mockReturnValue({ avatar: 'owner.png', fullName: 'Bot owner' });
     const { getByTestId } = render(
       <TopicCreatorAvatar
-        botCreator={{ id: '123', platform: 'discord', username: 'LobehubBot' }}
+        botCreator={{ id: '123', platform: 'discord', username: 'NorthCXBot' }}
         userId="owner"
       />,
     );
     expect(getByTestId('avatar').getAttribute('data-avatar')).toBe('');
-    expect(getByTestId('avatar').getAttribute('data-name')).toBe('LobehubBot');
+    expect(getByTestId('avatar').getAttribute('data-name')).toBe('NorthCXBot');
   });
 
   it("renders a workspace member's round avatar (any member, including self)", () => {

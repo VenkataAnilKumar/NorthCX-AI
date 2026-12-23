@@ -654,7 +654,7 @@ export const agentEmailRuntime: ServerRuntimeRegistration = {
 
         // Resolve the requested account against the accounts this agent actually
         // owns *before* it reaches the query. The model routinely refers to an
-        // account by the address it sees in context (e.g. `aria@lobe.id`), not
+        // account by the address it sees in context (e.g. `aria@mail.example.com`), not
         // by its uuid, and `agent_inbox_messages.account_id` is a uuid column —
         // binding a non-uuid there surfaces a raw Postgres cast error (22P02)
         // instead of a usable answer. Accept either form, and turn anything the

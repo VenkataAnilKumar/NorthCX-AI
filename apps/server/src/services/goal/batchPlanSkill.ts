@@ -1,5 +1,5 @@
 import { buildUserSkillIdentifier } from '@northcx/const';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { GoalRolloutLearning, GoalRolloutPlanSkill } from '@northcx/types';
 import { and, eq, isNull, sql } from 'drizzle-orm';
 
@@ -118,7 +118,7 @@ const BATCH_DOMAIN_FILTER = 'Doing or verifying a unit of a goal batch.';
 
 export class BatchPlanSkillService {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}

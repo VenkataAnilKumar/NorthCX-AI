@@ -28,7 +28,7 @@ import {
 } from './recommendationStore';
 import { useResolvedInterestKeys } from './useResolvedInterestKeys';
 
-const REFRESH_SEED_STORAGE_KEY = 'lobehub:taskTemplate:refreshSeed';
+const REFRESH_SEED_STORAGE_KEY = 'northcx:taskTemplate:refreshSeed';
 const nextRefreshSeed = createNanoId(8);
 const RECOMMENDATION_DEDUPE_INTERVAL = 10_000;
 
@@ -355,11 +355,11 @@ export function useDailyBriefRecommendationsUI(
     return sources;
   }, [templates]);
   const useFetchUserComposioConnections = useToolStore((s) => s.useFetchUserComposioConnections);
-  const useFetchLobehubConnectorConnections = useToolStore(
-    (s) => s.useFetchLobehubSkillConnections,
+  const useFetchNorthCXConnectorConnections = useToolStore(
+    (s) => s.useFetchNorthCXSkillConnections,
   );
   useFetchUserComposioConnections(requiredSources.has('composio'));
-  useFetchLobehubConnectorConnections(requiredSources.has('lobehub'));
+  useFetchNorthCXConnectorConnections(requiredSources.has('northcx'));
 
   const displayMode = resolveDailyBriefRecommendationDisplayMode({
     canFetchRecommendations,

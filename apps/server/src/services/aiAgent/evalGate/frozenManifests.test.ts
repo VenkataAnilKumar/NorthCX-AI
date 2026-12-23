@@ -6,7 +6,7 @@ import { applyFrozenEvalManifests } from './frozenManifests';
 
 it('restores original native contracts after device filtering and dispatches through the server hook', () => {
   const original = {
-    identifier: 'lobe-local-system',
+    identifier: 'northcx-local-system',
     type: 'builtin' as const,
     meta: { title: 'Local System' },
     api: [
@@ -15,7 +15,7 @@ it('restores original native contracts after device filtering and dispatches thr
   };
   const stale = {
     ...original,
-    meta: { title: 'LobeBench Mock' },
+    meta: { title: 'NorthCXBench Mock' },
     api: [...original.api, { name: 'unrelated', description: '', parameters: {} }],
   };
   const set: ShareGateToolSet = {

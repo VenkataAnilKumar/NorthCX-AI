@@ -20,23 +20,23 @@ describe('taskTemplate constants', () => {
     expect(TASK_TEMPLATE_ICONS).toEqual(['github']);
   });
 
-  it('keeps PostHog visible in recommended LobeHub skills', () => {
+  it('keeps PostHog visible in recommended NorthCX skills', () => {
     expect(RECOMMENDED_SKILLS).toContainEqual({
       id: 'posthog',
-      type: RecommendedSkillType.Lobehub,
+      type: RecommendedSkillType.NorthCX,
     });
   });
 
   it('keeps image generation default-installed as a recommended builtin', () => {
     expect(RECOMMENDED_SKILLS).toContainEqual({
-      id: 'lobe-image-generation',
+      id: 'northcx-image-generation',
       type: RecommendedSkillType.Builtin,
     });
   });
 
   it('keeps video generation default-installed as a recommended builtin', () => {
     expect(RECOMMENDED_SKILLS).toContainEqual({
-      id: 'lobe-video-generation',
+      id: 'northcx-video-generation',
       type: RecommendedSkillType.Builtin,
     });
   });

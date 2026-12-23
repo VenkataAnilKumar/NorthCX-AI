@@ -2,14 +2,14 @@ import { TRPCError } from '@trpc/server';
 import { and, eq } from 'drizzle-orm';
 
 import { agentOperations } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { notShareVisitorTopicRef } from '@/database/utils/shareVisitor';
 import { createAgentStateManager } from '@/server/modules/AgentRuntime/factory';
 
 import { assertCanUseWorkspaceAgent } from './workspaceAgentGuard';
 
 interface OperationReadParams {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   operationId: string;
   userId: string;
   workspaceId?: string | null;

@@ -44,7 +44,7 @@ const styles = stylex.create({
     flexWrap: 'wrap',
     paddingBlockEnd: 8,
     paddingBlockStart: 4,
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
   chip: {
     alignItems: 'stretch',

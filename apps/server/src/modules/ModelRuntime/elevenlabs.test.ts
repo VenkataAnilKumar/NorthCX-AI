@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { LobeElevenLabsAI, ModelRuntime } from '@northcx/model-runtime';
+import { ModelRuntime, NorthCXElevenLabsAI } from '@northcx/model-runtime';
 import { ModelProvider } from 'model-bank';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -22,8 +22,8 @@ describe('initModelRuntimeWithUserPayload: ElevenLabs', () => {
     });
 
     expect(runtime).toBeInstanceOf(ModelRuntime);
-    expect(runtime['_runtime']).toBeInstanceOf(LobeElevenLabsAI);
-    expect((runtime['_runtime'] as LobeElevenLabsAI)['apiKey']).toBe('user-elevenlabs-key');
+    expect(runtime['_runtime']).toBeInstanceOf(NorthCXElevenLabsAI);
+    expect((runtime['_runtime'] as NorthCXElevenLabsAI)['apiKey']).toBe('user-elevenlabs-key');
     expect(runtime['_runtime'].baseURL).toBe('https://api.eu.residency.elevenlabs.io');
   });
 

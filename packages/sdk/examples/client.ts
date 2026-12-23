@@ -1,10 +1,10 @@
-import { createLobeHub, type LobeHubOptions } from '@northcx/sdk';
+import { createNorthCX, type NorthCXOptions } from '@northcx/sdk';
 
-/** Shared setup: `LOBEHUB_API_KEY` (required), `LOBEHUB_BASE_URL` (optional). */
-export const options = (): LobeHubOptions => {
-  const apiKey = process.env.LOBEHUB_API_KEY;
-  if (!apiKey) throw new Error('Set LOBEHUB_API_KEY to an API key (sk-lh-...)');
-  return { apiKey, baseURL: process.env.LOBEHUB_BASE_URL };
+/** Shared setup: `NORTHCX_API_KEY` (required), `NORTHCX_BASE_URL` (optional). */
+export const options = (): NorthCXOptions => {
+  const apiKey = process.env.NORTHCX_API_KEY;
+  if (!apiKey) throw new Error('Set NORTHCX_API_KEY to an API key (sk-ncx-...)');
+  return { apiKey, baseURL: process.env.NORTHCX_BASE_URL };
 };
 
-export const lobehub = () => createLobeHub(options());
+export const northcx = () => createNorthCX(options());

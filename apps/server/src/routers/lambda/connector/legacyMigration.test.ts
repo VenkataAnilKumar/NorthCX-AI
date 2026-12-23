@@ -1,10 +1,10 @@
-import type { LobeTool } from '@northcx/types';
+import type { NorthCXTool } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { buildConnectorMigrationRow } from './legacyMigration';
 
 // Legacy plugin rows carry manifest fields outside the current ToolManifest type.
-const plugin = (overrides: Record<string, unknown> = {}): LobeTool =>
+const plugin = (overrides: Record<string, unknown> = {}): NorthCXTool =>
   ({
     customParams: { mcp: { type: 'http', url: 'https://mcp.example.com' } },
     identifier: 'github-mcp',
@@ -17,7 +17,7 @@ const plugin = (overrides: Record<string, unknown> = {}): LobeTool =>
     },
     type: 'plugin',
     ...overrides,
-  }) as unknown as LobeTool;
+  }) as unknown as NorthCXTool;
 
 describe('buildConnectorMigrationRow', () => {
   it('preserves a marketplace bearer connection and bakes settings into URL and headers', () => {

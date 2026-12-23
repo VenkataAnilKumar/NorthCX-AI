@@ -7,7 +7,7 @@ import pMap from 'p-map';
 import { getServerDB } from '@/database/core/db-adaptor';
 import type { DecryptedBotProvider } from '@/database/models/agentBotProvider';
 import { AgentBotProviderModel } from '@/database/models/agentBotProvider';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { appEnv } from '@/envs/app';
 import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
@@ -41,7 +41,7 @@ const WEBHOOK_RECONCILE_KEY_PREFIX = 'bot:webhook-reconcile';
 /** Max deferred messages replayed through the pipeline at the same time. */
 const REPLAY_CONCURRENCY = 3;
 
-const log = debug('lobe-server:bot:message-router');
+const log = debug('northcx-server:bot:message-router');
 
 /**
  * Routes incoming webhook events to the correct Chat SDK Bot instance
@@ -262,7 +262,7 @@ export class BotMessageRouter {
   private async createAndRegisterBot(
     entry: PlatformDefinition,
     provider: DecryptedBotProvider,
-    serverDB: LobeChatDatabase,
+    serverDB: NorthCXDatabase,
   ): Promise<RegisteredBot> {
     const { agentId, userId, applicationId, workspaceId } = provider;
     const platform = entry.id;
@@ -433,7 +433,7 @@ export class BotMessageRouter {
         concurrencyStrategy === 'burst' || concurrencyStrategy === 'debounce'
           ? { debounceMs, strategy: concurrencyStrategy }
           : 'queue',
-      userName: `lobehub-bot-${label}`,
+      userName: `northcx-bot-${label}`,
     };
 
     const redisClient = getAgentRuntimeRedisClient();

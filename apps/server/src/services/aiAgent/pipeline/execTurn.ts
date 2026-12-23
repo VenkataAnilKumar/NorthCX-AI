@@ -1,6 +1,6 @@
 import type { SandboxStorageClaim } from '@northcx/builtin-tool-cloud-sandbox';
 import { getLegacyDisabledBuiltinToolIds } from '@northcx/builtin-tools';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { getLegacyDisabledBuiltinSkillIds } from '@northcx/mecha/builtinSkillGate';
 import { buildSentAt } from '@northcx/prompts';
 import type {
@@ -66,7 +66,7 @@ import { resolveRunStartingModel } from './topicModelPin';
 import { bindTopicWorkingDirectory } from './topicWorkingDirectory';
 import { setupTurn } from './turnSetup';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 /**
  * Everything one {@link execAgentTurn} reads from its owning `AiAgentService`:
@@ -81,7 +81,7 @@ export interface ExecAgentTurnDeps {
   composioService: ComposioService;
   connectorModel: ConnectorModel;
   connectorToolModel: ConnectorToolModel;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   getMarketService: (
     runFacts?: RunFacts,
     options?: { sandboxStorage: SandboxStorageClaim },
@@ -374,8 +374,8 @@ export const execAgentTurn = async (
           plugins: agentConfig.plugins,
         },
         db: deps.db,
-        listLobehubSkillProviderIds: async () =>
-          (await deps.getMarketService()).listLobehubSkillProviderIds(),
+        listNorthCXSkillProviderIds: async () =>
+          (await deps.getMarketService()).listNorthCXSkillProviderIds(),
         userId: deps.userId,
         workspaceId: deps.workspaceId,
       })

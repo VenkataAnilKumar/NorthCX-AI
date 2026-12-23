@@ -1,13 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ComposioServerStatus } from '@/store/tool/slices/composioStore/types';
-import { LobehubSkillStatus } from '@/store/tool/slices/lobehubSkillStore/types';
+import { NorthCXSkillStatus } from '@/store/tool/slices/northcxSkillStore/types';
 
 import type { IAgentService, IDiscoverService } from '../types';
 import { AgentManagerRuntime } from './index';
 
 /**
- * installPlugin branches: Composio, LobeHub Skill (both with OAuth windows),
+ * installPlugin branches: Composio, NorthCX Skill (both with OAuth windows),
  * MCP marketplace and the thrown-error path. Every store call goes through one
  * shared object per store so a test can assert what was written.
  */
@@ -21,12 +21,12 @@ const mocks = vi.hoisted(() => ({
   composioServers: [] as unknown[],
   installedPlugin: null as unknown,
   isPluginInstalled: false,
-  lobehubServers: [] as unknown[],
+  northcxServers: [] as unknown[],
   resolveConnector: vi.fn(),
   toolState: {
-    checkLobehubSkillStatus: vi.fn(),
+    checkNorthCXSkillStatus: vi.fn(),
     createComposioConnection: vi.fn(),
-    getLobehubSkillAuthorizeUrl: vi.fn(),
+    getNorthCXSkillAuthorizeUrl: vi.fn(),
     installMCPPlugin: vi.fn(),
     refreshComposioConnectionStatus: vi.fn(),
     refreshPlugins: vi.fn(),
@@ -47,7 +47,7 @@ vi.mock('@/store/tool', () => ({ getToolStoreState: () => mocks.toolState }));
 vi.mock('@/store/tool/selectors', () => ({
   builtinToolSelectors: { metaList: () => [] },
   composioStoreSelectors: { getServers: () => mocks.composioServers },
-  lobehubSkillStoreSelectors: { getServers: () => mocks.lobehubServers },
+  northcxSkillStoreSelectors: { getServers: () => mocks.northcxServers },
   pluginSelectors: {
     getInstalledPluginById: () => () => mocks.installedPlugin,
     isPluginInstalled: () => () => mocks.isPluginInstalled,
@@ -63,7 +63,7 @@ const runtime = () =>
   new AgentManagerRuntime({ agentService, discoverService: {} as IDiscoverService });
 
 const composio = { appSlug: 'NOTION', label: 'Notion', serverType: 'composio' };
-const lobehub = { id: 'linear', label: 'Linear' };
+const northcx = { id: 'linear', label: 'Linear' };
 
 const install = (identifier: string, source: 'market' | 'official' = 'official') =>
   runtime().installPlugin('agent-1', { identifier, source });
@@ -89,7 +89,7 @@ beforeEach(() => {
   mocks.agentState.agentMap = { 'agent-1': {} };
   mocks.agentConfig.plugins = [];
   mocks.composioServers = [];
-  mocks.lobehubServers = [];
+  mocks.northcxServers = [];
   mocks.installedPlugin = null;
   mocks.isPluginInstalled = false;
   mocks.userId = 'user-1';
@@ -195,21 +195,21 @@ describe('installPlugin · Composio', () => {
   });
 });
 
-describe('installPlugin · LobeHub Skill', () => {
+describe('installPlugin · NorthCX Skill', () => {
   beforeEach(() => {
-    mocks.resolveConnector.mockReturnValue({ provider: lobehub, type: 'lobehub' });
+    mocks.resolveConnector.mockReturnValue({ provider: northcx, type: 'northcx' });
   });
 
   it('fails without an authorize URL, passing the web callback as redirect', async () => {
-    mocks.toolState.getLobehubSkillAuthorizeUrl.mockResolvedValue({});
+    mocks.toolState.getNorthCXSkillAuthorizeUrl.mockResolvedValue({});
 
     const result = await install('linear');
 
-    expect(mocks.toolState.getLobehubSkillAuthorizeUrl).toHaveBeenCalledWith('linear', {
+    expect(mocks.toolState.getNorthCXSkillAuthorizeUrl).toHaveBeenCalledWith('linear', {
       redirectUri: `${window.location.origin}/oauth/callback/success?provider=linear`,
     });
     expect(result).toMatchObject({
-      state: { installed: false, isLobehubSkill: true, serverStatus: 'not_connected' },
+      state: { installed: false, isNorthCXSkill: true, serverStatus: 'not_connected' },
       success: false,
     });
     expect(result.content).toContain('no authorization URL is available');
@@ -218,21 +218,21 @@ describe('installPlugin · LobeHub Skill', () => {
   it.each([
     {
       connected: true,
-      content: 'Successfully connected and enabled LobehubSkill provider: Linear',
+      content: 'Successfully connected and enabled NorthCXSkill provider: Linear',
       success: true,
     },
     {
       connected: false,
       content:
-        'OAuth authorization was cancelled or failed for LobehubSkill provider: Linear. Please try again.',
+        'OAuth authorization was cancelled or failed for NorthCXSkill provider: Linear. Please try again.',
       success: false,
     },
   ])('resolves the OAuth popup by status (connected=$connected)', async (c) => {
     vi.useFakeTimers();
     openClosedPopup();
-    mocks.toolState.getLobehubSkillAuthorizeUrl.mockResolvedValue({ authorizeUrl: 'https://a' });
-    mocks.toolState.checkLobehubSkillStatus.mockResolvedValue({
-      status: c.connected ? LobehubSkillStatus.CONNECTED : 'not_connected',
+    mocks.toolState.getNorthCXSkillAuthorizeUrl.mockResolvedValue({ authorizeUrl: 'https://a' });
+    mocks.toolState.checkNorthCXSkillStatus.mockResolvedValue({
+      status: c.connected ? NorthCXSkillStatus.CONNECTED : 'not_connected',
     });
 
     const result = await installThroughPopup('linear');
@@ -244,16 +244,16 @@ describe('installPlugin · LobeHub Skill', () => {
   it('resolves from the callback page message before the popup closes', async () => {
     vi.useFakeTimers();
     vi.spyOn(window, 'open').mockReturnValue({ closed: false } as unknown as Window);
-    mocks.toolState.getLobehubSkillAuthorizeUrl.mockResolvedValue({ authorizeUrl: 'https://a' });
-    mocks.toolState.checkLobehubSkillStatus.mockResolvedValue({
-      status: LobehubSkillStatus.CONNECTED,
+    mocks.toolState.getNorthCXSkillAuthorizeUrl.mockResolvedValue({ authorizeUrl: 'https://a' });
+    mocks.toolState.checkNorthCXSkillStatus.mockResolvedValue({
+      status: NorthCXSkillStatus.CONNECTED,
     });
 
     const pending = install('linear');
     await vi.advanceTimersByTimeAsync(0);
     window.dispatchEvent(
       new MessageEvent('message', {
-        data: { provider: 'linear', type: 'LOBEHUB_SKILL_AUTH_SUCCESS' },
+        data: { provider: 'linear', type: 'NORTHCX_SKILL_AUTH_SUCCESS' },
         origin: window.location.origin,
       }),
     );

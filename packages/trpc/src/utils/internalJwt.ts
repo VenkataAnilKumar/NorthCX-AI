@@ -20,11 +20,11 @@ import {
 
 import { authEnv } from '@/envs/auth';
 
-const log = debug('lobe-internal-jwt');
+const log = debug('northcx-internal-jwt');
 
-const INTERNAL_JWT_PURPOSE = 'lobe-internal-call';
-export const HETERO_OPERATION_JWT_ISSUER = 'urn:lobehub:internal';
-export const HETERO_OPERATION_JWT_AUDIENCE = 'urn:lobehub:hetero-operation';
+const INTERNAL_JWT_PURPOSE = 'northcx-internal-call';
+export const HETERO_OPERATION_JWT_ISSUER = 'urn:northcx:internal';
+export const HETERO_OPERATION_JWT_AUDIENCE = 'urn:northcx:hetero-operation';
 export const HETERO_OPERATION_JWT_PURPOSE = 'hetero-operation';
 
 /**
@@ -38,9 +38,9 @@ export const HETERO_OPERATION_JWT_PURPOSE = 'hetero-operation';
  * Give it only to a token minted for that purpose, never with `caller:act`, so
  * one exported from the run cannot reach anything but the relay.
  *
- * `tools:exec` lets the run search and execute its agent's LobeHub tools (the
+ * `tools:exec` lets the run search and execute its agent's NorthCX tools (the
  * server-run builtins and connectors a native run of that agent gets) through
- * the `lobehub_search` / `lobehub_exec` MCP tools, while the operation runs.
+ * the `northcx_search` / `northcx_exec` MCP tools, while the operation runs.
  */
 export type HeteroOperationCapability =
   | 'acceptance:evidence'
@@ -171,7 +171,7 @@ const verifyJwt = async (token: string, options: JWTVerifyOptions) => {
 /**
  * Sign JWT for internal lambda → async calls
  * Uses JWKS private key with configurable expiration (default: 30s)
- * The JWT only proves the request is from lambda, payload is sent via LOBE_CHAT_AUTH_HEADER
+ * The JWT only proves the request is from lambda, payload is sent via NORTHCX_AUTH_HEADER
  */
 export const signInternalJWT = async (): Promise<string> => {
   const { key, kid } = await getSigningKey();
@@ -463,7 +463,7 @@ export const validateManagedDeviceJWT = async (
  * only the *entry ticket*: the gateway immediately exchanges it for a session
  * cookie scoped to that tunnel hostname, so it is minted at click time and
  * expires quickly. A tunnel link is not a public share link — opening it from
- * elsewhere requires an authenticated LobeHub session to mint a fresh token.
+ * elsewhere requires an authenticated NorthCX session to mint a fresh token.
  */
 export const signTunnelAccessToken = async (params: {
   userId: string;
@@ -556,7 +556,7 @@ export interface McpDeviceGrant {
   workspaceId: string;
 }
 
-const MCP_DEVICE_AUDIENCE = 'urn:lobehub:mcp-device-callback';
+const MCP_DEVICE_AUDIENCE = 'urn:northcx:mcp-device-callback';
 export async function signMcpDeviceGrant(grant: McpDeviceGrant, deadline: number) {
   const { key, kid } = await getSigningKey();
   return new SignJWT({

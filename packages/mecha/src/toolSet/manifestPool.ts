@@ -1,7 +1,7 @@
 import { isSyncedMcpToolVisibleTo, type McpAppThreadEntry } from '@northcx/const/mcpApp';
 import { hasMandatoryApproval, mayRequireMandatoryApproval } from '@northcx/const/plugin';
-import type { LobeToolManifest } from '@northcx/context-engine';
-import type { BuiltinToolResolveContext, LobeBuiltinTool } from '@northcx/types';
+import type { NorthCXToolManifest } from '@northcx/context-engine';
+import type { BuiltinToolResolveContext, NorthCXBuiltinTool } from '@northcx/types';
 import { manifestBaseIdentifier } from '@northcx/types';
 import debug from 'debug';
 
@@ -113,7 +113,7 @@ export function patchManifestWithPermissions<M extends { api: readonly { name: s
 export const buildConnectorManifest = (
   connector: ConnectorFacts,
   mcpApps = false,
-): LobeToolManifest | undefined => {
+): NorthCXToolManifest | undefined => {
   if (!connector.isEnabled) return undefined;
 
   const modelTools = connector.tools.filter((tool) =>
@@ -168,17 +168,17 @@ export const buildConnectorManifest = (
 /**
  * A manifest is usable by the tools engine only if it has an `api` array;
  * anything else would crash the whole tools build. Sources that populate
- * manifests (installed plugins, Composio, LobeHub skills, MCP) have no shared
+ * manifests (installed plugins, Composio, NorthCX skills, MCP) have no shared
  * schema validation, so guard at the merge point.
  */
-const isValidToolManifest = (m: unknown): m is LobeToolManifest =>
+const isValidToolManifest = (m: unknown): m is NorthCXToolManifest =>
   !!m && typeof m === 'object' && Array.isArray((m as { api?: unknown }).api);
 
 export const dropInvalidManifests = (
-  manifests: readonly (LobeToolManifest | undefined | null)[],
+  manifests: readonly (NorthCXToolManifest | undefined | null)[],
   source: string,
-): LobeToolManifest[] => {
-  const valid: LobeToolManifest[] = [];
+): NorthCXToolManifest[] => {
+  const valid: NorthCXToolManifest[] = [];
   const dropped: { identifier?: string; reason: string }[] = [];
   for (const m of manifests) {
     if (isValidToolManifest(m)) valid.push(m);
@@ -200,21 +200,21 @@ export const dropInvalidManifests = (
 
 export interface ManifestPoolSources {
   /** Anything the host adds beyond the standard sources. */
-  additional?: readonly (LobeToolManifest | undefined)[];
+  additional?: readonly (NorthCXToolManifest | undefined)[];
   /** Builtin tools; context-aware ones resolve their manifest for `manifestContext`. */
-  builtinTools?: readonly Pick<LobeBuiltinTool, 'identifier' | 'manifest' | 'resolveManifest'>[];
-  composio?: readonly (LobeToolManifest | undefined)[];
+  builtinTools?: readonly Pick<NorthCXBuiltinTool, 'identifier' | 'manifest' | 'resolveManifest'>[];
+  composio?: readonly (NorthCXToolManifest | undefined)[];
   /** Real MCP connectors (with an endpoint) that produced a manifest. */
-  connectors?: readonly (LobeToolManifest | undefined)[];
+  connectors?: readonly (NorthCXToolManifest | undefined)[];
   /** The user's installed plugins, before connector precedence. */
-  installedPlugins?: readonly (LobeToolManifest | undefined)[];
-  lobehubSkills?: readonly (LobeToolManifest | undefined)[];
+  installedPlugins?: readonly (NorthCXToolManifest | undefined)[];
+  northcxSkills?: readonly (NorthCXToolManifest | undefined)[];
 }
 
 export interface AssembleManifestPoolOptions {
   /**
    * Connector tool permissions keyed by connector identifier, for tools the
-   * connector system manages but that execute through another path (LobeHub
+   * connector system manages but that execute through another path (NorthCX
    * skills, Composio, community-MCP plugins). Connectors that produced their
    * own manifest already carry them.
    */
@@ -241,7 +241,7 @@ export interface ManifestPool {
    * builtin the walls already dropped, say). Diagnostics read this.
    */
   excludedCount: number;
-  manifests: LobeToolManifest[];
+  manifests: NorthCXToolManifest[];
 }
 
 /**
@@ -260,7 +260,7 @@ export const assembleManifestPool = (
   // Base identifiers: every row's tool set of a connector replaces its plugin
   const connectorIdentifiers = new Set(connectorManifests.map(manifestBaseIdentifier));
 
-  const withPermissions = (manifest: LobeToolManifest): LobeToolManifest => {
+  const withPermissions = (manifest: NorthCXToolManifest): NorthCXToolManifest => {
     const perms = connectorPermissions?.get(manifest.identifier);
     return perms && perms.size > 0 ? patchManifestWithPermissions(manifest, perms) : manifest;
   };
@@ -271,17 +271,17 @@ export const assembleManifestPool = (
   const builtinManifests = dropInvalidManifests(
     (sources.builtinTools ?? []).map((tool) =>
       manifestContext && tool.resolveManifest
-        ? (tool.resolveManifest(manifestContext) as LobeToolManifest | null)
-        : (tool.manifest as LobeToolManifest),
+        ? (tool.resolveManifest(manifestContext) as NorthCXToolManifest | null)
+        : (tool.manifest as NorthCXToolManifest),
     ),
     'builtinTools',
   );
   const composioManifests = dropInvalidManifests(sources.composio ?? [], 'composio').map(
     withPermissions,
   );
-  const lobehubSkillManifests = dropInvalidManifests(
-    sources.lobehubSkills ?? [],
-    'lobehubSkills',
+  const northcxSkillManifests = dropInvalidManifests(
+    sources.northcxSkills ?? [],
+    'northcxSkills',
   ).map(withPermissions);
   const additionalManifests = dropInvalidManifests(sources.additional ?? [], 'additionalManifests');
 
@@ -290,7 +290,7 @@ export const assembleManifestPool = (
     ...pluginManifests,
     ...builtinManifests,
     ...composioManifests,
-    ...lobehubSkillManifests,
+    ...northcxSkillManifests,
     ...connectorManifests,
     ...additionalManifests,
   ];

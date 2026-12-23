@@ -6,11 +6,11 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { environmentInstances, environments, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { EnvironmentModel } from '../environment';
 import { EnvironmentInstanceModel } from '../environmentInstance';
 
-const db: LobeChatDatabase = await getTestDB();
+const db: NorthCXDatabase = await getTestDB();
 
 const userId = 'environment-coverage-user';
 const environmentModel = new EnvironmentModel(db, userId);
@@ -35,7 +35,7 @@ describe('EnvironmentModel coverage', () => {
   it('clears the sources when an update drops the repository url', async () => {
     const env = await environmentModel.save({
       name: 'With repo',
-      repositoryUrl: 'https://github.com/lobehub/lobehub',
+      repositoryUrl: 'https://github.com/northcx/northcx',
     });
 
     const updated = await environmentModel.save({ id: env.id, name: '  No repo  ' });
@@ -47,12 +47,12 @@ describe('EnvironmentModel coverage', () => {
   it('pins the requested default branch when one is given', async () => {
     const env = await environmentModel.ensureForRepository({
       defaultBranch: '  develop  ',
-      name: 'lobehub/lobehub',
-      repositoryUrl: 'https://github.com/lobehub/lobehub',
+      name: 'northcx/northcx',
+      repositoryUrl: 'https://github.com/northcx/northcx',
     });
 
     expect(env.configuration.sources).toEqual([
-      { kind: 'git', ref: 'develop', url: 'https://github.com/lobehub/lobehub' },
+      { kind: 'git', ref: 'develop', url: 'https://github.com/northcx/northcx' },
     ]);
   });
 
@@ -77,13 +77,13 @@ describe('EnvironmentModel coverage', () => {
     const updated = await environmentModel.update(env.id, {
       configuration: {
         kind: 'code',
-        sources: [{ kind: 'git', url: 'https://github.com/lobehub/lobehub' }],
+        sources: [{ kind: 'git', url: 'https://github.com/northcx/northcx' }],
       },
     });
 
     // Stored with the folders it is checked out into, so the form shows what runs.
     expect(updated?.configuration.sources).toEqual([
-      expect.objectContaining({ kind: 'git', url: 'https://github.com/lobehub/lobehub' }),
+      expect.objectContaining({ kind: 'git', url: 'https://github.com/northcx/northcx' }),
     ]);
   });
 });

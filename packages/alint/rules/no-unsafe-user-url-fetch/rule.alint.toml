@@ -3,7 +3,7 @@ builtInAgent = "basic-structured"
 instruction = """
 Mandatory execution-boundary gate: this rule concerns HTTP requests made by the application server. A server HTTP call to a configured sandbox API endpoint carrying a command or URL in its JSON body is NOT a fetch to that URL. Do not confuse code/commands executed inside an isolated remote sandbox with a host fetch. Sandbox egress policy is a separate boundary and cannot be inferred from this file.
 
-You are reviewing one TypeScript file from the LobeHub server.
+You are reviewing one TypeScript file from the NorthCX server.
 
 Prevent regressions of #16601 / GHSA-53h9-fmjf-frwr: user-provided skill and image URLs reached raw fetch, allowing requests to internal hosts and cloud metadata.
 

@@ -25,7 +25,7 @@ describe('generateCredKey', () => {
   });
 
   it('produces keys that pass the credential key pattern', () => {
-    expect(generateCredKey('Vercel Token (lobehub-pro)')).toMatch(/^[\w-]+$/);
+    expect(generateCredKey('Vercel Token (northcx-pro)')).toMatch(/^[\w-]+$/);
   });
 
   it('differs between calls for the same name', () => {

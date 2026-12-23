@@ -4,16 +4,16 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { agentAccounts, agents, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AgentAccountModel } from '../agentAccount';
 import { AgentInboxModel } from '../agentInbox';
 import type { RecordAgentMailParams } from '../agentMail';
 import { AgentMailModel } from '../agentMail';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'agent-mail-model-user';
 const agentId = 'agent-mail-model-agent';
-const AGENT_ADDRESS = 'agent@lobe.id';
+const AGENT_ADDRESS = 'agent@mail.example.com';
 
 let accountId = '';
 

@@ -18,12 +18,12 @@ import {
   workspaceMembers,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AcceptanceModel } from '../acceptance';
 import { ProjectModel } from '../project';
 import { VerifyRunModel } from '../verifyRun';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'acceptance-test-user';
 const otherUserId = 'acceptance-test-other';
@@ -608,8 +608,8 @@ describe('AcceptanceModel', () => {
         linkedAt: '2026-10-06T00:00:00.000Z',
         number: 20426,
         provider: 'github' as const,
-        repoFullName: 'lobehub/lobehub',
-        url: 'https://github.com/lobehub/lobehub/pull/20426',
+        repoFullName: 'northcx/northcx',
+        url: 'https://github.com/northcx/northcx/pull/20426',
       },
     ];
 

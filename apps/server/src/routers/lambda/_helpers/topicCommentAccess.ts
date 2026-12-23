@@ -2,14 +2,14 @@ import { TRPCError } from '@trpc/server';
 import { and, eq } from 'drizzle-orm';
 
 import { topics } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { notTrashed } from '@/database/utils/softDelete';
 import { getWorkspaceScopedPermissionMatches } from '@/server/services/workspacePermission';
 
 import { assertCanViewTopicTargets } from './conversationResourceGuard';
 
 export const assertTopicCommentReadAccess = async (params: {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   grantedPermissions?: readonly string[];
   hideExistence?: boolean;
   topicId: string;

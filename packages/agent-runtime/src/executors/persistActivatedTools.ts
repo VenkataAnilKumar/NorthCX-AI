@@ -14,8 +14,8 @@ export interface ActivationResultEntry {
 
 /** Literal copy of `SkillsIdentifier` (@northcx/builtin-tool-skills). */
 const SKILLS_IDENTIFIER = 'builtin-skills';
-const SKILL_STORE_IDENTIFIER = 'lobe-skill-store';
-const ACTIVATOR_IDENTIFIER = 'lobe-activator';
+const SKILL_STORE_IDENTIFIER = 'northcx-skill-store';
+const ACTIVATOR_IDENTIFIER = 'northcx-activator';
 const SKILL_STORE_IMPORT_APIS = new Set(['importFromMarket', 'importSkill']);
 
 const shouldAutoActivateSkillsTool = (result: ActivationResultEntry): boolean => {

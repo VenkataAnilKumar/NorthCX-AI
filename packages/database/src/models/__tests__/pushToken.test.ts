@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { pushLiveActivities, pushTokens, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import {
   deletePushTokenByExpoTokenAndDevice,
   deletePushTokensByExpoTokens,
@@ -12,7 +12,7 @@ import {
   PushTokenModel,
 } from '../pushToken';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'push-token-model-test-user-id';
 const otherUserId = 'push-token-model-test-other-user';
@@ -194,10 +194,10 @@ describe('PushTokenModel', () => {
       await model.upsert({ deviceId: 'hub', expoToken: 'ExponentPushToken[a]', platform: 'ios' });
       await model.upsert({ app: 'lobot', deviceId: 'bot', expoToken: 'ab', platform: 'ios' });
 
-      const ids = async (app?: 'lobehub' | 'lobot') =>
+      const ids = async (app?: 'northcx' | 'lobot') =>
         (await model.listByUserId(app)).map((row) => row.deviceId).sort();
 
-      await expect(ids('lobehub')).resolves.toEqual(['hub']);
+      await expect(ids('northcx')).resolves.toEqual(['hub']);
       await expect(ids('lobot')).resolves.toEqual(['bot']);
       await expect(ids()).resolves.toEqual(['bot', 'hub']);
     });

@@ -34,7 +34,7 @@ const isRecord = (value: unknown): value is Record<PropertyKey, unknown> =>
   typeof value === 'object' && value !== null;
 
 const isTaskTemplateConnectorSource = (value: unknown): value is TaskTemplateConnectorSource =>
-  value === 'composio' || value === 'lobehub';
+  value === 'composio' || value === 'northcx';
 
 const isTaskTemplateConnector = (value: unknown): value is TaskTemplateConnector => {
   if (!isRecord(value)) return false;

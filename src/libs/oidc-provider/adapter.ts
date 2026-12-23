@@ -1,4 +1,4 @@
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import {
   oidcAccessTokens,
   oidcAuthorizationCodes,
@@ -23,7 +23,7 @@ import {
 } from './openPlatform';
 
 // Create adapter logging namespace
-const log = debug('lobe-oidc:adapter');
+const log = debug('northcx-oidc:adapter');
 
 /**
  * Grace period for consumed RefreshToken (in seconds)
@@ -81,10 +81,10 @@ const decryptClientSecret = async (clientId: string, stored: string | null) => {
 };
 
 class OIDCAdapter {
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private name: string;
 
-  constructor(name: string, db: LobeChatDatabase) {
+  constructor(name: string, db: NorthCXDatabase) {
     log('[%s] Constructor called with name: %s', name, name);
 
     this.name = name;
@@ -664,7 +664,7 @@ class OIDCAdapter {
   /**
    * Create adapter factory
    */
-  static createAdapterFactory = (db: LobeChatDatabase) => {
+  static createAdapterFactory = (db: NorthCXDatabase) => {
     log('Creating adapter factory with database instance');
     return (name: string) => new OIDCAdapter(name, db);
   };

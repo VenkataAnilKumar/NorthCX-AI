@@ -53,7 +53,7 @@ describe('resolveSkillsManifest', () => {
       expect(result.systemRole).not.toContain('<sandbox_environment>');
       expect(result.systemRole).not.toContain('{{sandbox_workspace}}');
       expect(result.systemRole).toContain('`execScript` runs skill scripts on the device');
-      expect(result.systemRole).toContain('`lobe-local-system` runCommand');
+      expect(result.systemRole).toContain('`northcx-local-system` runCommand');
     },
   );
 

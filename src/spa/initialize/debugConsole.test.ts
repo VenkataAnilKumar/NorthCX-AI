@@ -13,7 +13,7 @@ describe('formatConsoleArgs', () => {
   it('formats a colored `debug` line into plain text', () => {
     expect(
       formatConsoleArgs([
-        '%clobe-store:operation %c[completeOperation] operation %s (type=%s) completed, duration=%dms%c +1ms',
+        '%cnorthcx-store:operation %c[completeOperation] operation %s (type=%s) completed, duration=%dms%c +1ms',
         'color: #33CC99',
         'color: inherit',
         'op_3HRIYF1B',
@@ -22,7 +22,7 @@ describe('formatConsoleArgs', () => {
         'color: #33CC99',
       ]),
     ).toBe(
-      'lobe-store:operation [completeOperation] operation op_3HRIYF1B (type=sendMessage) completed, duration=1627ms +1ms',
+      'northcx-store:operation [completeOperation] operation op_3HRIYF1B (type=sendMessage) completed, duration=1627ms +1ms',
     );
   });
 
@@ -62,8 +62,8 @@ describe('installPlainDebugConsole', () => {
   it('prints `debug` output as one formatted string', () => {
     const consoleDebug = vi.spyOn(console, 'debug').mockImplementation(() => {});
     installPlainDebugConsole(debug);
-    debug.enable('lobe-test:*');
-    const log = debug('lobe-test:format') as ReturnType<typeof debug> & { useColors: boolean };
+    debug.enable('northcx-test:*');
+    const log = debug('northcx-test:format') as ReturnType<typeof debug> & { useColors: boolean };
     log.useColors = true;
 
     log('operation %s took %dms', 'op_abc', 12);
@@ -71,7 +71,7 @@ describe('installPlainDebugConsole', () => {
     expect(consoleDebug).toHaveBeenCalledTimes(1);
     const [line, ...rest] = consoleDebug.mock.calls[0];
     expect(rest).toEqual([]);
-    expect(line).toMatch(/^lobe-test:format operation op_abc took 12ms \+\d+m?s$/);
+    expect(line).toMatch(/^northcx-test:format operation op_abc took 12ms \+\d+m?s$/);
     expect(line).not.toContain('%');
   });
 });

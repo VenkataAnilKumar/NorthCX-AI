@@ -54,5 +54,3 @@ describe('providerDiagnostics choices guard', () => {
     expect(diagnostics.hasNonWhitespaceText).toBe(true);
   });
 });
-
-describe('providerDiagnostics response ids', () => {});

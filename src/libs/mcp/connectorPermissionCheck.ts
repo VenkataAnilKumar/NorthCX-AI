@@ -1,5 +1,5 @@
 import { hasCallableMcpEndpoint } from '@northcx/const';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { connectorIdentifierCandidates } from '@northcx/types';
 
 import { ConnectorModel, type ConnectorRunTarget } from '@/database/models/connector';
@@ -26,7 +26,7 @@ export { patchManifestWithPermissions } from './patchManifestPermissions';
  * Returns the stored permission, or null if no connector/tool entry exists.
  */
 export async function getConnectorToolPermission(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   identifier: string,
   toolName: string,
@@ -36,7 +36,7 @@ export async function getConnectorToolPermission(
   try {
     const connectorModel = new ConnectorModel(db, userId, workspaceId);
     // An MCP connector's tool runs on the row its prefix names; every other
-    // tool (Composio, LobeHub skills, plugins) on the identifier's top row
+    // tool (Composio, NorthCX skills, plugins) on the identifier's top row
     const toolSet = (
       await connectorModel.resolveToolSets(target, connectorIdentifierCandidates(identifier))
     ).find((row) => row.toolIdentifier === identifier && hasCallableMcpEndpoint(row));

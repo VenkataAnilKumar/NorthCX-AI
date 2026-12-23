@@ -9,7 +9,7 @@ import { useQuery } from '@/hooks/useQuery';
 import { SCROLL_PARENT_ID } from '@/routes/(main)/community/features/const';
 import { type DiscoverTab } from '@/types/discover';
 
-const SCROLL_CONTAINER_ID = 'lobe-mobile-scroll-container';
+const SCROLL_CONTAINER_ID = 'northcx-mobile-scroll-container';
 
 interface PaginationProps {
   currentPage: number;

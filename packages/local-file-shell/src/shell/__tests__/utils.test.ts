@@ -50,8 +50,8 @@ const ENCODING_PREAMBLE =
   "\n$ProgressPreference = 'SilentlyContinue'\n";
 
 const EXIT_CODE_GUARD =
-  '\n$__lobeExecOk = $?' +
-  '\nif (-not $__lobeExecOk) {' +
+  '\n$__northcxExecOk = $?' +
+  '\nif (-not $__northcxExecOk) {' +
   '\n  if ($null -ne $LASTEXITCODE -and $LASTEXITCODE -ne 0) { exit $LASTEXITCODE }' +
   '\n  exit 1' +
   '\n}';

@@ -4,7 +4,7 @@ import type { Mock } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import * as modelParseModule from '../../utils/modelParse';
-import { LobeNewAPIAI, params } from './index';
+import { NorthCXNewAPIAI, params } from './index';
 
 // Mock external dependencies
 vi.mock('../../utils/modelParse');
@@ -701,9 +701,9 @@ describe('NewAPI Runtime - 100% Branch Coverage', () => {
 
   describe('Runtime Instance Creation', () => {
     it('should create instance with minimal options', () => {
-      const instance = new LobeNewAPIAI({ apiKey: 'test-key' });
+      const instance = new NorthCXNewAPIAI({ apiKey: 'test-key' });
       expect(instance).toBeDefined();
-      expect(instance).toBeInstanceOf(LobeNewAPIAI);
+      expect(instance).toBeInstanceOf(NorthCXNewAPIAI);
     });
   });
 });

@@ -115,7 +115,7 @@ describe('shouldShowGitSkeleton', () => {
 });
 
 describe('findRemovedWorktree', () => {
-  const WT = '/Users/me/.lobehub/worktrees/repo-1a2b3c4d/quiet-hill';
+  const WT = '/Users/me/.northcx/worktrees/repo-1a2b3c4d/quiet-hill';
   const entry = (state?: 'keptDirty' | 'removed') => ({
     ...(state && { cleanup: { at: 'x', state } }),
     createdAt: 'y',

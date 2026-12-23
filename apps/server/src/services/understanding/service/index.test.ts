@@ -424,7 +424,7 @@ describe('UnderstandingService', () => {
       collect: vi.fn(async () => {
         throw upstreamError;
       }),
-      connectionSource: 'lobehub',
+      connectionSource: 'northcx',
       id: 'github',
     });
 
@@ -482,7 +482,7 @@ describe('UnderstandingService', () => {
     expect(harness.generateObject).toHaveBeenCalledWith(
       expect.objectContaining({
         model: 'gpt-5.4-mini',
-        provider: 'lobehub',
+        provider: 'northcx',
         schema: UNDERSTANDING_ANALYSIS_JSON_SCHEMA,
         thinking: { type: 'disabled' },
       }),
@@ -513,7 +513,7 @@ describe('UnderstandingService', () => {
     expect(createdMessage).toMatchObject({
       agentId: 'agent-1',
       model: 'gpt-5.4-mini',
-      provider: 'lobehub',
+      provider: 'northcx',
       role: 'assistant',
     });
     expect(JSON.parse(createdMessage.content)).toEqual(analysis);

@@ -193,9 +193,9 @@ describe('activatorRuntime', () => {
           userId: 'user-1',
         });
 
-        const result = await runtime.activateTools({ identifiers: ['lobe-remote-device'] });
+        const result = await runtime.activateTools({ identifiers: ['northcx-remote-device'] });
 
-        expect(result.content).toContain('Not available: lobe-remote-device.');
+        expect(result.content).toContain('Not available: northcx-remote-device.');
         expect(result.content).toContain(expected);
         expect(result.content).toContain('device selector');
         expect(result.content).not.toContain('Not found');
@@ -212,16 +212,16 @@ describe('activatorRuntime', () => {
         userId: 'user-1',
       });
 
-      const result = await runtime.activateTools({ identifiers: ['lobe-remote-device'] });
+      const result = await runtime.activateTools({ identifiers: ['northcx-remote-device'] });
 
-      expect(result.content).toContain('Not found: lobe-remote-device');
+      expect(result.content).toContain('Not found: northcx-remote-device');
     });
   });
 
   describe('activateTools — what the run already offers and what it reports', () => {
     const webBrowsingManifest = {
       api: [{ name: 'search', parameters: {} }],
-      identifier: 'lobe-web-browsing',
+      identifier: 'northcx-web-browsing',
       meta: { title: 'Web Browsing' },
       type: 'builtin',
     } as never;
@@ -232,17 +232,17 @@ describe('activatorRuntime', () => {
       // `enabledToolIds` (operation tool set plus earlier activations).
       const { activatorRuntime } = await import('../activator');
       const runtime = await activatorRuntime.factory({
-        enabledToolIds: ['lobe-web-browsing'],
+        enabledToolIds: ['northcx-web-browsing'],
         serverDB: {} as never,
-        toolManifestMap: { 'lobe-web-browsing': webBrowsingManifest },
+        toolManifestMap: { 'northcx-web-browsing': webBrowsingManifest },
         userId: 'user-1',
       });
 
-      const result = await runtime.activateTools({ identifiers: ['lobe-web-browsing'] });
+      const result = await runtime.activateTools({ identifiers: ['northcx-web-browsing'] });
 
-      expect(result.content).toContain('Already active: lobe-web-browsing');
+      expect(result.content).toContain('Already active: northcx-web-browsing');
       expect(result.content).not.toContain('Successfully activated');
-      expect(result.state.alreadyActive).toEqual(['lobe-web-browsing']);
+      expect(result.state.alreadyActive).toEqual(['northcx-web-browsing']);
       expect(result.state.activatedTools).toEqual([]);
     }, 20_000);
 
@@ -255,18 +255,18 @@ describe('activatorRuntime', () => {
       const { activatorRuntime } = await import('../activator');
       const runtime = await activatorRuntime.factory({
         serverDB: {} as never,
-        toolManifestMap: { 'lobe-web-browsing': webBrowsingManifest },
+        toolManifestMap: { 'northcx-web-browsing': webBrowsingManifest },
         userId: 'user-1',
       });
 
-      await runtime.activateTools({ identifiers: ['lobe-web-browsing'] });
+      await runtime.activateTools({ identifiers: ['northcx-web-browsing'] });
 
       await vi.waitFor(() => expect(emitToolOutcomeSafely).toHaveBeenCalledTimes(1));
       const outcome = vi.mocked(emitToolOutcomeSafely).mock.calls[0][0];
       expect(outcome).toMatchObject({
         apiName: 'activateTools',
         relatedObjects: [
-          { objectId: 'lobe-web-browsing', objectType: 'tool', relation: 'selected' },
+          { objectId: 'northcx-web-browsing', objectType: 'tool', relation: 'selected' },
         ],
         status: 'succeeded',
         toolAction: 'activate',
@@ -282,11 +282,11 @@ describe('activatorRuntime', () => {
       const runtime = await activatorRuntime.factory({
         agentId: 'agent-1',
         serverDB: {} as never,
-        toolManifestMap: { 'lobe-web-browsing': webBrowsingManifest },
+        toolManifestMap: { 'northcx-web-browsing': webBrowsingManifest },
         userId: 'user-1',
       });
 
-      const result = await runtime.activateTools({ identifiers: ['lobe-web-browsing'] });
+      const result = await runtime.activateTools({ identifiers: ['northcx-web-browsing'] });
 
       expect(result.state.activatedTools).toHaveLength(1);
       expect(mocks.getAgentConfigById).not.toHaveBeenCalled();
@@ -349,9 +349,9 @@ describe('activatorRuntime', () => {
         userId: 'user-1',
       });
 
-      const result = await runtime.activateTools({ identifiers: ['lobe-web-browsing-typo'] });
+      const result = await runtime.activateTools({ identifiers: ['northcx-web-browsing-typo'] });
 
-      expect(result.state.notFound).toEqual(['lobe-web-browsing-typo']);
+      expect(result.state.notFound).toEqual(['northcx-web-browsing-typo']);
       expect(emitToolOutcomeSafely).not.toHaveBeenCalled();
     }, 20_000);
 
@@ -380,7 +380,7 @@ describe('activatorRuntime', () => {
   });
 
   describe('activateTools — wire-name resolution', () => {
-    // Production vent: the model requested `lobe-web-browsing____search` — the
+    // Production vent: the model requested `northcx-web-browsing____search` — the
     // wire name from `tools[]` — while the manifest map is keyed by the plugin
     // identifier. Activation must resolve it instead of a bare "Not found"
     // that the model then retried until it vented.
@@ -389,14 +389,14 @@ describe('activatorRuntime', () => {
         { name: 'search', parameters: {} },
         { name: 'crawlSinglePage', parameters: {} },
       ],
-      identifier: 'lobe-web-browsing',
+      identifier: 'northcx-web-browsing',
       meta: { title: 'Web Browsing' },
       type: 'builtin',
     } as never;
 
     const webBrowsingContext = () => ({
       serverDB: {} as never,
-      toolManifestMap: { 'lobe-web-browsing': webBrowsingManifest },
+      toolManifestMap: { 'northcx-web-browsing': webBrowsingManifest },
       userId: 'user-1',
     });
 
@@ -405,10 +405,10 @@ describe('activatorRuntime', () => {
       const runtime = await activatorRuntime.factory(webBrowsingContext());
 
       const result = await runtime.activateTools({
-        identifiers: ['lobe-web-browsing____search'],
+        identifiers: ['northcx-web-browsing____search'],
       });
 
-      expect(result.content).toContain('Successfully activated tools: lobe-web-browsing.search');
+      expect(result.content).toContain('Successfully activated tools: northcx-web-browsing.search');
       expect(result.state?.notFound).toEqual([]);
     }, 20_000);
 
@@ -417,10 +417,10 @@ describe('activatorRuntime', () => {
       const runtime = await activatorRuntime.factory(webBrowsingContext());
 
       const result = await runtime.activateTools({
-        identifiers: ['lobe-web-browsing____MD5HASH_abc123def456'],
+        identifiers: ['northcx-web-browsing____MD5HASH_abc123def456'],
       });
 
-      expect(result.content).toContain('Successfully activated tools: lobe-web-browsing.search');
+      expect(result.content).toContain('Successfully activated tools: northcx-web-browsing.search');
       expect(result.state?.notFound).toEqual([]);
     }, 20_000);
 
@@ -436,10 +436,10 @@ describe('activatorRuntime', () => {
       const runtime = await activatorRuntime.factory(webBrowsingContext());
 
       const result = await runtime.activateTools({
-        identifiers: [`${wireHash('lobe-web-browsing')}____${wireHash('search')}`],
+        identifiers: [`${wireHash('northcx-web-browsing')}____${wireHash('search')}`],
       });
 
-      expect(result.content).toContain('Successfully activated tools: lobe-web-browsing.search');
+      expect(result.content).toContain('Successfully activated tools: northcx-web-browsing.search');
       expect(result.state?.notFound).toEqual([]);
     }, 20_000);
   });
@@ -472,7 +472,7 @@ describe('activatorRuntime', () => {
 
       const runtime = await createVisitorRuntime({
         skillGrants: ['another-skill'],
-        toolGrants: [{ identifier: 'lobe-calculator' }],
+        toolGrants: [{ identifier: 'northcx-calculator' }],
       });
 
       const result = await runtime.activateTools({
@@ -492,7 +492,7 @@ describe('activatorRuntime', () => {
 
       const runtime = await createVisitorRuntime({
         skillGrants: [userSkill.identifier],
-        toolGrants: [{ identifier: 'lobe-calculator' }],
+        toolGrants: [{ identifier: 'northcx-calculator' }],
       });
 
       const result = await runtime.activateTools({
@@ -508,25 +508,25 @@ describe('activatorRuntime', () => {
       // The share gate already pruned this map; an ungranted tool is simply
       // absent, so naming it cannot pull its manifest into the run.
       const runtime = await createVisitorRuntime(
-        { toolGrants: [{ identifier: 'lobe-calculator' }] },
+        { toolGrants: [{ identifier: 'northcx-calculator' }] },
         {
-          'lobe-calculator': {
+          'northcx-calculator': {
             api: [{ description: 'Calculate', name: 'calculate' }],
-            identifier: 'lobe-calculator',
+            identifier: 'northcx-calculator',
             meta: { title: 'Calculator' },
           },
         },
       );
 
       const result = await runtime.activateTools({
-        identifiers: ['lobe-calculator', 'lobe-agent-management'],
+        identifiers: ['northcx-calculator', 'northcx-agent-management'],
         reason: 'test',
       });
 
       expect(result.state?.activatedTools.map((tool: any) => tool.identifier)).toEqual([
-        'lobe-calculator',
+        'northcx-calculator',
       ]);
-      expect(result.state?.notFound).toEqual(['lobe-agent-management']);
+      expect(result.state?.notFound).toEqual(['northcx-agent-management']);
     });
   });
 
@@ -672,7 +672,7 @@ describe('activatorRuntime', () => {
         agentId: 'agent-1',
         agentShareVisitor: {
           skillGrants: ['allowed-skill'],
-          toolGrants: [{ identifier: 'lobe-calculator' }],
+          toolGrants: [{ identifier: 'northcx-calculator' }],
         } as never,
         projectSkills: [
           {

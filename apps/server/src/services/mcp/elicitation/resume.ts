@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 
 import type { ElicitResult } from '@modelcontextprotocol/client';
-import type { LobeToolManifest } from '@northcx/context-engine';
+import type { NorthCXToolManifest } from '@northcx/context-engine';
 import { resolveConnectorLinkParam } from '@northcx/mecha';
 import { connectorIdentifierCandidates } from '@northcx/types';
 
@@ -215,7 +215,7 @@ export async function resolveMcpInvocationManifest(
   ).filter((entry) => entry.toolIdentifier === identifier);
   if (connectors.length > 1) throw new Error('MCP connector is ambiguous');
   const [connector] = connectors;
-  let manifest: LobeToolManifest & {
+  let manifest: NorthCXToolManifest & {
     mcpParams: unknown;
     connector?: { id: string; identifier: string };
     connectorLinks?: { connectorId: string; param: string };

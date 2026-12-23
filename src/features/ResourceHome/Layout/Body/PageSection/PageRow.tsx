@@ -10,7 +10,7 @@ import NavItem from '@/features/NavPanel/components/NavItem';
 import Actions from '@/features/Pages/PageLayout/Body/List/Item/Actions';
 import { useDropdownMenu } from '@/features/Pages/PageLayout/Body/List/Item/useDropdownMenu';
 import { pageActions, usePageStore } from '@/store/page';
-import type { LobeDocument } from '@/types/document';
+import type { NorthCXDocument } from '@/types/document';
 
 import { docsPagePath } from '../../../paths';
 import { isArtifactPage } from './group';
@@ -20,7 +20,7 @@ const INDENT_PER_LEVEL = 12;
 
 interface PageRowProps {
   depth: number;
-  doc: LobeDocument;
+  doc: NorthCXDocument;
   isOpen: boolean;
   onOpen: (id: string) => void;
 }

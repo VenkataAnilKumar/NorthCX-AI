@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import {
   acceptances,
   agents,
@@ -27,7 +27,7 @@ import {
 import { ProjectReviewService } from './index';
 
 describe('ProjectReviewService', () => {
-  let db: LobeChatDatabase;
+  let db: NorthCXDatabase;
   let ownerId: string;
   let adminId: string;
   let memberId: string;

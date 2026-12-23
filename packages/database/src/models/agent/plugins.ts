@@ -25,7 +25,7 @@ const isEntryFor = (identifier: string): SQL =>
   sql`(e.value = to_jsonb(${identifier}::text) OR (jsonb_typeof(e.value) = 'object' AND e.value->>'identifier' = ${identifier}))`;
 
 /**
- * The caller's own LobeHub agents: created by them (not just visible in the
+ * The caller's own NorthCX agents: created by them (not just visible in the
  * workspace), real agents plus the inbox, and not heterogeneous — external
  * runtimes (Claude Code, Codex, …) do not run plugins or skills.
  */

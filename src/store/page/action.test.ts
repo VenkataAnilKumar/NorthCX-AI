@@ -1,7 +1,7 @@
 import type { DocumentItem } from '@northcx/database/schemas';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { DocumentSourceType, type LobeDocument } from '@/types/document';
+import { DocumentSourceType, type NorthCXDocument } from '@/types/document';
 
 import { pageActions } from './action';
 import { PAGE_LIST_KEY, TEMP_PAGE_ID_PREFIX } from './projection';
@@ -52,7 +52,7 @@ const row = (id: string, overrides: Partial<DocumentItem> = {}): DocumentItem =>
     ...overrides,
   }) as unknown as DocumentItem;
 
-const lobeDoc = (id: string, overrides: Partial<LobeDocument> = {}): LobeDocument => ({
+const northcxDoc = (id: string, overrides: Partial<NorthCXDocument> = {}): NorthCXDocument => ({
   content: null,
   createdAt: new Date('2026-01-01T00:00:00.000Z'),
   editorData: null,
@@ -74,7 +74,7 @@ const lobeDoc = (id: string, overrides: Partial<LobeDocument> = {}): LobeDocumen
 const items = () => usePageStore.getState().pageListMap[PAGE_LIST_KEY]?.items ?? [];
 
 /** Seed a loaded list (no replica bookkeeping), as a fetched head page leaves it. */
-const seedList = (docs: LobeDocument[]) => {
+const seedList = (docs: NorthCXDocument[]) => {
   usePageStore.setState({
     pageListMap: {
       [PAGE_LIST_KEY]: {
@@ -157,7 +157,7 @@ describe('pageActions — createNewPage', () => {
 
 describe('pageActions — removePage', () => {
   it('drops the row optimistically and restores it when the delete fails', async () => {
-    seedList([lobeDoc('docs_a'), lobeDoc('docs_b')]);
+    seedList([northcxDoc('docs_a'), northcxDoc('docs_b')]);
     vi.mocked(documentService.deleteDocument).mockRejectedValue(new Error('nope'));
 
     await expect(pageActions.removePage('docs_a')).rejects.toThrow('nope');
@@ -166,7 +166,7 @@ describe('pageActions — removePage', () => {
   });
 
   it('keeps the row removed once the server confirms the delete', async () => {
-    seedList([lobeDoc('docs_a'), lobeDoc('docs_b')]);
+    seedList([northcxDoc('docs_a'), northcxDoc('docs_b')]);
     vi.mocked(documentService.deleteDocument).mockResolvedValue(undefined);
 
     await pageActions.removePage('docs_a');
@@ -177,7 +177,7 @@ describe('pageActions — removePage', () => {
 
   it('clears the selection and navigates away when the selected page is deleted', async () => {
     const navigate = vi.fn();
-    seedList([lobeDoc('docs_a')]);
+    seedList([northcxDoc('docs_a')]);
     usePageStore.setState({ navigate, selectedPageId: 'docs_a' });
     vi.mocked(documentService.deleteDocument).mockResolvedValue(undefined);
 
@@ -190,8 +190,8 @@ describe('pageActions — removePage', () => {
 
 describe('pageActions — updatePageOptimistically', () => {
   it('patches the title and emoji across the list and the by-id copy', async () => {
-    seedList([lobeDoc('docs_a', { title: 'Old' })]);
-    usePageStore.setState({ pageDetailMap: { docs_a: lobeDoc('docs_a', { title: 'Old' }) } });
+    seedList([northcxDoc('docs_a', { title: 'Old' })]);
+    usePageStore.setState({ pageDetailMap: { docs_a: northcxDoc('docs_a', { title: 'Old' }) } });
     vi.mocked(documentService.updateDocument).mockResolvedValue({} as never);
 
     await pageActions.updatePageOptimistically('docs_a', {
@@ -221,7 +221,7 @@ describe('pageActions — updatePageOptimistically', () => {
 
 describe('pageActions — duplicatePage', () => {
   it('inserts the copy at the head of the list', async () => {
-    seedList([lobeDoc('docs_a')]);
+    seedList([northcxDoc('docs_a')]);
     vi.mocked(documentService.getDocumentById).mockResolvedValue(row('docs_a'));
     vi.mocked(documentService.createDocument).mockResolvedValue(row('docs_copy'));
 

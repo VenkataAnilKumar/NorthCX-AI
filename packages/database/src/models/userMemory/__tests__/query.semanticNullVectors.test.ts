@@ -11,11 +11,11 @@ import {
   userMemoriesPreferences,
   users,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { UserMemoryModel } from '../model';
 
 const userId = 'memory-semantic-null-vector-user';
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 /** A unit vector along one axis, so the query matches exactly one stored row. */
 const axis = (index: number) => Array.from({ length: 1024 }, (_, i) => (i === index ? 1 : 0));

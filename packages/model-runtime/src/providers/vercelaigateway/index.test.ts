@@ -3,13 +3,13 @@ import { ModelProvider } from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { VercelAIGatewayModelCard } from './index';
-import { formatPrice, LobeVercelAIGatewayAI, params } from './index';
+import { formatPrice, NorthCXVercelAIGatewayAI, params } from './index';
 
-describe('LobeVercelAIGatewayAI - custom features', () => {
-  let instance: InstanceType<typeof LobeVercelAIGatewayAI>;
+describe('NorthCXVercelAIGatewayAI - custom features', () => {
+  let instance: InstanceType<typeof NorthCXVercelAIGatewayAI>;
 
   beforeEach(() => {
-    instance = new LobeVercelAIGatewayAI({ apiKey: 'test_api_key' });
+    instance = new NorthCXVercelAIGatewayAI({ apiKey: 'test_api_key' });
     vi.spyOn(instance['client'].chat.completions, 'create').mockResolvedValue(
       new ReadableStream() as any,
     );

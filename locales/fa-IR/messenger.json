@@ -203,7 +203,7 @@
   "verify.confirm.defaultAgent": "نماینده پیش‌فرض",
   "verify.confirm.defaultAgentMarketplaceHint": "پیام‌های شما ابتدا به اینجا هدایت می‌شوند. می‌توانید هر زمان از طریق /agents در ربات یا از Marketplace → Apps تغییر دهید.",
   "verify.confirm.defaultAgentPlaceholder": "یک نماینده انتخاب کنید",
-  "verify.confirm.fields.lobeHubAccount": "حساب NorthCX",
+  "verify.confirm.fields.northcxHubAccount": "حساب NorthCX",
   "verify.confirm.fields.platformAccount": "حساب {{platform}}",
   "verify.confirm.fields.workspace": "فضای کاری",
   "verify.confirm.noAgents": "شما هنوز هیچ نماینده‌ای ندارید. یکی را در NorthCX ایجاد کنید، سپس برای تکمیل لینک کردن بازگردید.",
@@ -222,7 +222,7 @@
   "verify.error.unlinkBeforeRelink": "این حساب NorthCX قبلاً به حساب دیگری در این پلتفرم لینک شده است. پیش از لینک کردن حساب جدید، آن را در Marketplace → Apps قطع کنید.",
   "verify.signInCta": "برای ادامه وارد شوید",
   "verify.signInRequired": "لطفاً وارد NorthCX شوید تا لینک را تأیید کنید.",
-  "verify.success.backToLobeHub": "بازگشت به NorthCX",
+  "verify.success.backToNorthCX": "بازگشت به NorthCX",
   "verify.success.description": "حساب شما اکنون به {{platform}} متصل شده است. {{platform}} را باز کنید و اولین پیام خود را ارسال کنید.",
   "verify.success.openBot": "باز کردن در {{platform}}",
   "verify.success.title": "با موفقیت لینک شد!"

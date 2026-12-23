@@ -1,17 +1,17 @@
 // @vitest-environment node
 /**
- * Integration test for the server `lobe-agent-management.callAgent` deferred
+ * Integration test for the server `northcx-agent-management.callAgent` deferred
  * execution flow.
  *
  * Verifies the full lifecycle end-to-end on the in-memory runtime:
- *   1. Parent activates agent management, then emits a `lobe-agent-management____callAgent` tool call.
+ *   1. Parent activates agent management, then emits a `northcx-agent-management____callAgent` tool call.
  *   2. The real server executor parks the parent, creates a pending tool
  *      placeholder, and forks the target agent as a child op.
  *   3. The child op completes.
  *   4. The completion bridge backfills the placeholder and resumes the parent.
  *   5. The parent reaches `done`.
  */
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { agentOperations, agents, messagePlugins, messages } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { and, eq } from 'drizzle-orm';
@@ -27,7 +27,7 @@ import { createMockResponsesStream, waitForOperationComplete } from './helpers';
 
 process.env.OPENAI_API_KEY = 'sk-test-fake-api-key-for-testing';
 
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
@@ -45,7 +45,7 @@ vi.mock('@/server/services/file', () => ({
 }));
 
 let mockResponsesCreate: any;
-let serverDB: LobeChatDatabase;
+let serverDB: NorthCXDatabase;
 let userId: string;
 let parentAgentId: string;
 let targetAgentId: string;
@@ -177,7 +177,7 @@ beforeEach(async () => {
       {
         chatConfig: {},
         model: 'gpt-5-pro',
-        plugins: ['lobe-agent-management'],
+        plugins: ['northcx-agent-management'],
         provider: 'openai',
         systemRole: 'You are a supervisor that delegates work to other agents.',
         title: 'callAgent Supervisor',
@@ -218,13 +218,13 @@ describe('Server callAgent deferred execution', () => {
   it('parks the parent, runs the target agent, backfills the tool message and resumes', async () => {
     mockResponsesCreate
       .mockResolvedValueOnce(
-        createToolCallResponse('activate_1', 'lobe-activator____activateTools', {
-          identifiers: ['lobe-agent-management'],
+        createToolCallResponse('activate_1', 'northcx-activator____activateTools', {
+          identifiers: ['northcx-agent-management'],
           reason: 'Delegate the task to the target agent.',
         }),
       )
       .mockResolvedValueOnce(
-        createToolCallResponse('call_agent_1', 'lobe-agent-management____callAgent', {
+        createToolCallResponse('call_agent_1', 'northcx-agent-management____callAgent', {
           agentId: targetAgentId,
           instruction: 'Handle the delegated backend integration task.',
         }),
@@ -276,7 +276,7 @@ describe('Server callAgent deferred execution', () => {
       .where(
         and(
           eq(messages.userId, userId),
-          eq(messagePlugins.identifier, 'lobe-agent-management'),
+          eq(messagePlugins.identifier, 'northcx-agent-management'),
           eq(messagePlugins.apiName, 'callAgent'),
         ),
       );
@@ -285,7 +285,7 @@ describe('Server callAgent deferred execution', () => {
     expect(toolMessages[0]).toMatchObject({
       apiName: 'callAgent',
       content: TARGET_ANSWER,
-      identifier: 'lobe-agent-management',
+      identifier: 'northcx-agent-management',
       role: 'tool',
       toolCallId: 'call_agent_1',
     });

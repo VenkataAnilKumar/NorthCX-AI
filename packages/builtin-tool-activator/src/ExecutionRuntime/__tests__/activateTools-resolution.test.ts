@@ -15,7 +15,7 @@ const webBrowsingManifest: ToolManifestInfo = {
     { description: 'Search the web.', name: 'search' },
     { description: 'Crawl one page.', name: 'crawlSinglePage' },
   ],
-  identifier: 'lobe-web-browsing',
+  identifier: 'northcx-web-browsing',
   name: 'Web Browsing',
 };
 
@@ -34,13 +34,13 @@ describe('ActivatorExecutionRuntime.activateTools — request-name resolution', 
     const runtime = new ActivatorExecutionRuntime({ service });
 
     const result = await runtime.activateTools({
-      identifiers: ['lobe-web-browsing____search'],
+      identifiers: ['northcx-web-browsing____search'],
       reason: 'test',
     });
 
-    expect(result.content).toContain('Successfully activated tools: lobe-web-browsing.search');
+    expect(result.content).toContain('Successfully activated tools: northcx-web-browsing.search');
     expect(result.state?.notFound).toEqual([]);
-    expect(service.markActivated).toHaveBeenCalledWith(['lobe-web-browsing']);
+    expect(service.markActivated).toHaveBeenCalledWith(['northcx-web-browsing']);
   });
 
   it('asks the host for what the conversation may discover', async () => {
@@ -53,7 +53,7 @@ describe('ActivatorExecutionRuntime.activateTools — request-name resolution', 
 
     expect(service.getToolManifests).toHaveBeenCalledWith(['search'], run);
     expect(service.listToolManifests).toHaveBeenCalledWith(run);
-    expect(service.getToolManifests).toHaveBeenLastCalledWith(['lobe-web-browsing'], run);
+    expect(service.getToolManifests).toHaveBeenLastCalledWith(['northcx-web-browsing'], run);
   });
 
   it('resolves a bare API name by loading the full discoverable list', async () => {
@@ -67,7 +67,7 @@ describe('ActivatorExecutionRuntime.activateTools — request-name resolution', 
 
     expect(service.getToolManifests).toHaveBeenCalledWith(['search'], undefined);
     expect(service.listToolManifests).toHaveBeenCalled();
-    expect(result.content).toContain('Successfully activated tools: lobe-web-browsing.search');
+    expect(result.content).toContain('Successfully activated tools: northcx-web-browsing.search');
     expect(result.state?.notFound).toEqual([]);
   });
 
@@ -79,18 +79,18 @@ describe('ActivatorExecutionRuntime.activateTools — request-name resolution', 
     const service = {
       getActivatedToolIds: vi.fn(() => [] as string[]),
       getToolManifests: vi.fn(async (identifiers: string[]) =>
-        identifiers.includes('lobe-web-browsing') ? [webBrowsingManifest] : [],
+        identifiers.includes('northcx-web-browsing') ? [webBrowsingManifest] : [],
       ),
       markActivated: vi.fn(),
     };
     const runtime = new ActivatorExecutionRuntime({ service });
 
     const result = await runtime.activateTools({
-      identifiers: ['lobe-web-browsing'],
+      identifiers: ['northcx-web-browsing'],
       reason: 'test',
     });
 
-    expect(result.content).toContain('Successfully activated tools: lobe-web-browsing.search');
+    expect(result.content).toContain('Successfully activated tools: northcx-web-browsing.search');
   });
 
   it('resolves a wire name whose api segment is MD5-compressed to the identifier prefix', async () => {
@@ -98,11 +98,11 @@ describe('ActivatorExecutionRuntime.activateTools — request-name resolution', 
     const runtime = new ActivatorExecutionRuntime({ service });
 
     const result = await runtime.activateTools({
-      identifiers: [`lobe-web-browsing____${wireHash('search')}`],
+      identifiers: [`northcx-web-browsing____${wireHash('search')}`],
       reason: 'test',
     });
 
-    expect(result.content).toContain('Successfully activated tools: lobe-web-browsing.search');
+    expect(result.content).toContain('Successfully activated tools: northcx-web-browsing.search');
     expect(result.state?.notFound).toEqual([]);
   });
 
@@ -135,15 +135,15 @@ describe('ActivatorExecutionRuntime.activateTools — request-name resolution', 
 
   it('reports already-active for a wire name whose plugin is already activated', async () => {
     const service = buildService([webBrowsingManifest]);
-    service.getActivatedToolIds.mockReturnValue(['lobe-web-browsing']);
+    service.getActivatedToolIds.mockReturnValue(['northcx-web-browsing']);
     const runtime = new ActivatorExecutionRuntime({ service });
 
     const result = await runtime.activateTools({
-      identifiers: ['lobe-web-browsing____search'],
+      identifiers: ['northcx-web-browsing____search'],
       reason: 'test',
     });
 
-    expect(result.content).toContain('Already active: lobe-web-browsing');
+    expect(result.content).toContain('Already active: northcx-web-browsing');
     expect(result.state?.notFound).toEqual([]);
   });
 
@@ -152,11 +152,11 @@ describe('ActivatorExecutionRuntime.activateTools — request-name resolution', 
     const runtime = new ActivatorExecutionRuntime({ service });
 
     const result = await runtime.activateTools({
-      identifiers: ['lobe-web-browsing'],
+      identifiers: ['northcx-web-browsing'],
       reason: 'test',
     });
 
-    expect(result.content).toContain('Successfully activated tools: lobe-web-browsing.search');
+    expect(result.content).toContain('Successfully activated tools: northcx-web-browsing.search');
   });
 
   it('deduplicates identifiers when one request carries two wire names of the same plugin', async () => {
@@ -167,13 +167,13 @@ describe('ActivatorExecutionRuntime.activateTools — request-name resolution', 
     const runtime = new ActivatorExecutionRuntime({ service });
 
     const result = await runtime.activateTools({
-      identifiers: ['lobe-web-browsing____search', 'lobe-web-browsing____crawlSinglePage'],
+      identifiers: ['northcx-web-browsing____search', 'northcx-web-browsing____crawlSinglePage'],
       reason: 'test',
     });
 
     expect(service.markActivated).toHaveBeenCalledTimes(1);
-    expect(service.markActivated).toHaveBeenCalledWith(['lobe-web-browsing']);
-    const occurrences = (result.content.match(/lobe-web-browsing\.search/g) ?? []).length;
+    expect(service.markActivated).toHaveBeenCalledWith(['northcx-web-browsing']);
+    const occurrences = (result.content.match(/northcx-web-browsing\.search/g) ?? []).length;
     expect(occurrences).toBe(1);
     expect(result.state?.notFound).toEqual([]);
   });
@@ -189,12 +189,12 @@ describe('ActivatorExecutionRuntime.activateTools — request-name resolution', 
     const runtime = new ActivatorExecutionRuntime({ service });
 
     const result = await runtime.activateTools({
-      identifiers: [`${wireHash('lobe-web-browsing')}____${wireHash('search')}`],
+      identifiers: [`${wireHash('northcx-web-browsing')}____${wireHash('search')}`],
       reason: 'test',
     });
 
     expect(service.listToolManifests).toHaveBeenCalled();
-    expect(result.content).toContain('Successfully activated tools: lobe-web-browsing.search');
+    expect(result.content).toContain('Successfully activated tools: northcx-web-browsing.search');
     expect(result.state?.notFound).toEqual([]);
   });
 

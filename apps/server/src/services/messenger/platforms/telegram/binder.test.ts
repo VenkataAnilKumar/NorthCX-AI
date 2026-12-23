@@ -31,7 +31,7 @@ const { getMessengerTelegramConfig } = await import('@/config/messenger');
 
 const VALID_CONFIG = {
   botToken: 'tg-bot-token',
-  botUsername: 'lobehub_bot',
+  botUsername: 'northcx_bot',
   webhookSecret: 'tg-secret',
 };
 
@@ -193,7 +193,7 @@ describe('MessengerTelegramBinder.handleUnlinkedMessage', () => {
     expect(text).toContain('private chat');
     expect(extra.replyMarkup.inline_keyboard[0][0]).toEqual({
       text: 'Open Bot',
-      url: 'https://t.me/lobehub_bot?start=link',
+      url: 'https://t.me/northcx_bot?start=link',
     });
     expect(issueLinkToken).not.toHaveBeenCalled();
     expect(sendMessageWithUrlButton).not.toHaveBeenCalled();
@@ -243,7 +243,7 @@ describe('MessengerTelegramBinder.handleUnlinkedMessage', () => {
     expect(text).not.toContain('private chat');
     expect(extra.replyMarkup.inline_keyboard[0][0]).toMatchObject({
       text: '打开机器人',
-      url: 'https://t.me/lobehub_bot?start=link',
+      url: 'https://t.me/northcx_bot?start=link',
     });
     expect(extra.title).toBe('关联 NorthCX');
   });

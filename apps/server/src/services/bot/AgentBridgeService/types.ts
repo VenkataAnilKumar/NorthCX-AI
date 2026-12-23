@@ -2,7 +2,7 @@ import type { BotPlatformContext } from '@northcx/context-engine';
 import type { BotNoReplyResult, BotWakeKind, ChatTopicBotContext } from '@northcx/types';
 import type { Message, SentMessage, Thread } from 'chat';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import type { BotReactionMode, BotReplyLocale, PlatformClient } from '../platforms';
 
@@ -123,7 +123,7 @@ export interface StartupFailureParams {
 export interface BridgeExecutionDeps {
   activeOperations: Map<string, string>;
   consumeStopRequest: (threadId: string) => boolean;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   finishStartupFailure: (params: StartupFailureParams) => Promise<void>;
   interruptTrackedOperation: (threadId: string, operationId: string) => Promise<void>;
   loadTimezone: () => Promise<string | undefined>;

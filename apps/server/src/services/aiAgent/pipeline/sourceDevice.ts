@@ -1,10 +1,10 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { SourceDeviceMetadata } from '@northcx/types';
 import debug from 'debug';
 
 import { DeviceModel } from '@/database/models/device';
 
-const log = debug('lobe-server:agent-runtime:source-device');
+const log = debug('northcx-server:agent-runtime:source-device');
 
 /**
  * The device a user message was sent from, as stamped on its
@@ -20,7 +20,7 @@ const log = debug('lobe-server:agent-runtime:source-device');
  * Returns `undefined` when no id was sent or the sender does not own it.
  */
 export const resolveSourceDevice = async (
-  deps: { db: LobeChatDatabase; userId: string },
+  deps: { db: NorthCXDatabase; userId: string },
   sourceDeviceId: string | undefined,
 ): Promise<SourceDeviceMetadata | undefined> => {
   if (!sourceDeviceId) return undefined;

@@ -124,13 +124,13 @@ const registerExecutors = (executors: IBuiltinToolExecutor[]): void => {
     executorRegistry.set(executor.identifier, executor);
   }
 
-  // Goal calls approved after the rename still name the tool `lobe-goal`.
+  // Goal calls approved after the rename still name the tool `northcx-goal`.
   const goalExecutor = executorRegistry.get(GoalIdentifier);
   if (goalExecutor) executorRegistry.set(LegacyGoalIdentifier, goalExecutor);
-  // Same for dashboard calls approved after the rename from `lobe-dashboard`.
+  // Same for dashboard calls approved after the rename from `northcx-dashboard`.
   const dashboardExecutor = executorRegistry.get(DashboardIdentifier);
   if (dashboardExecutor) executorRegistry.set(LegacyDashboardIdentifier, dashboardExecutor);
-  // And skills calls persisted before the rename from `lobe-skills`.
+  // And skills calls persisted before the rename from `northcx-skills`.
   const skillsExecutor = executorRegistry.get(SkillsIdentifier);
   if (skillsExecutor) executorRegistry.set(LegacySkillsIdentifier, skillsExecutor);
 };

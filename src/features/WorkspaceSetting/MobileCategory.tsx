@@ -20,9 +20,9 @@ const styles = stylex.create({
     color: cssVar.colorTextSecondary,
     fontSize: 12,
     fontWeight: 500,
-    paddingBlockStart: densityTokens['--lobe-density-card-padding'],
+    paddingBlockStart: densityTokens['--northcx-density-card-padding'],
     paddingBlockEnd: '4px',
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
 });
 

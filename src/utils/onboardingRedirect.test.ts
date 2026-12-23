@@ -94,8 +94,8 @@ describe('buildOnboardingRedirectUrl', () => {
   });
 
   it('should keep onboarding for other OIDC clients and unsafe app targets', () => {
-    expect(buildOnboardingRedirectUrl('/oidc/auth?client_id=lobehub-desktop')).toBe(
-      '/onboarding?callbackUrl=%2Foidc%2Fauth%3Fclient_id%3Dlobehub-desktop',
+    expect(buildOnboardingRedirectUrl('/oidc/auth?client_id=northcx-desktop')).toBe(
+      '/onboarding?callbackUrl=%2Foidc%2Fauth%3Fclient_id%3Dnorthcx-desktop',
     );
     expect(buildOnboardingRedirectUrl('https://evil.com/oidc/auth?client_id=example-desktop')).toBe(
       '/onboarding',
@@ -123,7 +123,7 @@ describe('website deep links through sign-up and onboarding', () => {
   // `callbackUrl`, sign-up nests it in the onboarding URL, and onboarding returns to it.
   it.each([
     '/marketplace/mcp/github?install=1',
-    '/community/mcp/github?install=1&utm_source=lobehub.com',
+    '/community/mcp/github?install=1&utm_source=example.com',
     '/agent/inbox?model=claude-sonnet-4-5&provider=anthropic',
     '/agent/inbox?model=gpt-5&message=Hello%20world',
   ])('lands on %s with every query parameter', (target) => {

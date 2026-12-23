@@ -84,9 +84,9 @@ export interface AgentLoopObservationRegistry {
   readonly version: 1;
 }
 
-export const AGENT_LOOP_OBSERVATION_KEY = Symbol.for('lobehub.agentLoopObservation');
+export const AGENT_LOOP_OBSERVATION_KEY = Symbol.for('northcx.agentLoopObservation');
 /** Where a host puts its {@link AgentLoopObservers}. */
-export const AGENT_LOOP_OBSERVERS_KEY = Symbol.for('lobehub.agentLoopObservers');
+export const AGENT_LOOP_OBSERVERS_KEY = Symbol.for('northcx.agentLoopObservers');
 
 /** How long an ended phase stays listed for a stall that overlapped it. */
 export const RECENT_PHASE_WINDOW_MS = 60_000;

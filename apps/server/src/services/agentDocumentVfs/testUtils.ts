@@ -1,7 +1,7 @@
 import { vi } from 'vitest';
 
 import { AgentDocumentModel } from '@/database/models/agentDocuments';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { createSkillMount } from './mounts/skills/createSkillMount';
 
@@ -12,7 +12,7 @@ import { createSkillMount } from './mounts/skills/createSkillMount';
  * `./mounts/skills/createSkillMount` and `../file`; these helpers only wire the mocked
  * constructors to the shared mock instances below.
  */
-export const db = {} as LobeChatDatabase;
+export const db = {} as NorthCXDatabase;
 export const userId = 'user-1';
 
 export const mockAgentDocumentModel = {

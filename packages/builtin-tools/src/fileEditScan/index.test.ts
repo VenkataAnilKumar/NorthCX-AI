@@ -16,7 +16,7 @@ const sandboxWrite = (
 ): FileEditToolCallRecord => ({
   apiName: 'writeFile',
   arguments: extra.args === undefined ? JSON.stringify({ path }) : (extra.args as string),
-  identifier: 'lobe-cloud-sandbox',
+  identifier: 'northcx-cloud-sandbox',
   state: { path, success: extra.success ?? true },
   toolCallId,
 });
@@ -28,7 +28,7 @@ const sandboxEdit = (
 ): FileEditToolCallRecord => ({
   apiName: 'editFile',
   arguments: JSON.stringify({ path, replace: 'b', search: 'a' }),
-  identifier: 'lobe-cloud-sandbox',
+  identifier: 'northcx-cloud-sandbox',
   state: { path, replacements: 1, ...deltas },
   toolCallId,
 });
@@ -39,7 +39,7 @@ const sandboxMove = (
 ): FileEditToolCallRecord => ({
   apiName: 'moveFiles',
   arguments: JSON.stringify({ operations: results }),
-  identifier: 'lobe-cloud-sandbox',
+  identifier: 'northcx-cloud-sandbox',
   state: {
     results,
     successCount: results.filter((r) => r.success).length,
@@ -75,7 +75,7 @@ const claudeCode = (
   toolCallId,
 });
 
-/** lobe-local-system structured file call (writeFile / editFile / moveFiles). */
+/** northcx-local-system structured file call (writeFile / editFile / moveFiles). */
 const localFileCall = (
   toolCallId: string,
   apiName: 'writeFile' | 'editFile' | 'moveFiles',
@@ -84,12 +84,12 @@ const localFileCall = (
 ): FileEditToolCallRecord => ({
   apiName,
   arguments: JSON.stringify(args),
-  identifier: 'lobe-local-system',
+  identifier: 'northcx-local-system',
   state,
   toolCallId,
 });
 
-/** lobe-local-system runCommand shell call. */
+/** northcx-local-system runCommand shell call. */
 const localCommand = (
   toolCallId: string,
   command: string,
@@ -97,7 +97,7 @@ const localCommand = (
 ): FileEditToolCallRecord => ({
   apiName: 'runCommand',
   arguments: JSON.stringify({ command }),
-  identifier: 'lobe-local-system',
+  identifier: 'northcx-local-system',
   state: { isBackground: false, success: extra.success ?? true, ...extra },
   toolCallId,
 });
@@ -513,7 +513,7 @@ describe('scanOperationFileEdits', () => {
       const result = scanOperationFileEdits([
         {
           apiName: 'editFile',
-          identifier: 'lobe-cloud-sandbox',
+          identifier: 'northcx-cloud-sandbox',
           state: { error: 'boom', path: '/a.txt' },
           toolCallId: 't1',
         },
@@ -527,7 +527,7 @@ describe('scanOperationFileEdits', () => {
           apiName: 'writeFile',
           arguments: JSON.stringify({ path: '/a.txt' }),
           error: 'plugin exploded',
-          identifier: 'lobe-cloud-sandbox',
+          identifier: 'northcx-cloud-sandbox',
           state: { path: '/a.txt', success: true },
           toolCallId: 't1',
         },
@@ -559,7 +559,7 @@ describe('scanOperationFileEdits', () => {
       const result = scanOperationFileEdits([
         {
           apiName: 'runCommand',
-          identifier: 'lobe-cloud-sandbox',
+          identifier: 'northcx-cloud-sandbox',
           state: { success: true },
           toolCallId: 't1',
         },
@@ -585,7 +585,7 @@ describe('scanOperationFileEdits', () => {
         {
           apiName: 'writeFile',
           arguments: '{not json',
-          identifier: 'lobe-cloud-sandbox',
+          identifier: 'northcx-cloud-sandbox',
           state: { path: '/a.txt', success: true },
           toolCallId: 't1',
         },
@@ -660,7 +660,7 @@ describe('scanOperationFileEdits', () => {
       ]);
     });
 
-    it('detects an inline heredoc python `.save()` via lobe-local-system runCommand', () => {
+    it('detects an inline heredoc python `.save()` via northcx-local-system runCommand', () => {
       const command = [
         "python3 - <<'EOF'",
         'from docx import Document',
@@ -797,12 +797,12 @@ describe('scanOperationFileEdits', () => {
       expect(scanOperationFileEdits([bashCommand('t2', 'mv a.pptx b.pptx')])).toEqual([]);
     });
 
-    it('ignores the same command run via lobe-cloud-sandbox runCommand (identifier gate)', () => {
+    it('ignores the same command run via northcx-cloud-sandbox runCommand (identifier gate)', () => {
       const result = scanOperationFileEdits([
         {
           apiName: 'runCommand',
           arguments: JSON.stringify({ command: 'marp slides.md -o deck.pptx' }),
-          identifier: 'lobe-cloud-sandbox',
+          identifier: 'northcx-cloud-sandbox',
           state: { isBackground: false, success: true },
           toolCallId: 't1',
         },

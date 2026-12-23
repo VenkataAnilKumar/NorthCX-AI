@@ -1,4 +1,4 @@
-import type { LobeAgentAgencyConfig } from '@northcx/types';
+import type { NorthCXAgentAgencyConfig } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TaskModel } from '@/database/models/task';
@@ -113,7 +113,7 @@ describe('TaskRunnerService.runTask explicit device', () => {
     mocks.getAgentModelConfig.mockResolvedValue({ model: 'codex', provider: 'openai' });
     mocks.getAgentAgencyConfig.mockResolvedValue({
       executionTarget: 'device',
-    } satisfies LobeAgentAgencyConfig);
+    } satisfies NorthCXAgentAgencyConfig);
   });
 
   it("runs on the requested device without the pinned machine's directory", async () => {
@@ -151,7 +151,7 @@ describe('TaskRunnerService.runTask explicit device', () => {
       boundDeviceId: 'device-c',
       executionTarget: 'device',
       executionTargetSelectionPolicy: 'fixed',
-    } satisfies LobeAgentAgencyConfig);
+    } satisfies NorthCXAgentAgencyConfig);
 
     await run({ deviceId: 'device-b' });
 
@@ -317,7 +317,7 @@ describe('TaskRunnerService.runTask explicit device', () => {
       boundDeviceId: 'device-c',
       executionTarget: 'device',
       executionTargetSelectionPolicy: 'fixed',
-    } satisfies LobeAgentAgencyConfig);
+    } satisfies NorthCXAgentAgencyConfig);
     mocks.findTopicById.mockResolvedValue({
       id: 'tpc-old',
       metadata: { boundDeviceId: 'device-a' },
@@ -341,7 +341,7 @@ describe('TaskRunnerService.runTask explicit device', () => {
       boundDeviceId: 'device-c',
       executionTarget: 'device',
       executionTargetSelectionPolicy: 'fixed',
-    } satisfies LobeAgentAgencyConfig);
+    } satisfies NorthCXAgentAgencyConfig);
     mocks.findTopicById.mockResolvedValue({ id: 'tpc-old', metadata: {} });
 
     await run({ continueTopicId: 'tpc-old', deviceId: 'device-b' });

@@ -1,11 +1,11 @@
 import { AgentRuntime } from '@northcx/agent-runtime';
 import {
   getSystemPrompt as getActivatorSystemPrompt,
-  LobeActivatorIdentifier,
-  LobeActivatorManifest,
+  NorthCXActivatorIdentifier,
+  NorthCXActivatorManifest,
 } from '@northcx/builtin-tool-activator';
 import { SkillsApiName, SkillsIdentifier, SkillsManifest } from '@northcx/builtin-tool-skills';
-import { generateToolsFromManifest, type LobeToolManifest } from '@northcx/context-engine';
+import { generateToolsFromManifest, type NorthCXToolManifest } from '@northcx/context-engine';
 import type { UIChatMessage } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -19,9 +19,9 @@ vi.mock('@/services/chat/mecha/skillEngineering', () => ({
   resolveClientRunHasSkills: vi.fn(),
 }));
 
-const webBrowsingManifest: LobeToolManifest = {
+const webBrowsingManifest: NorthCXToolManifest = {
   api: [{ description: 'Search the web', name: 'search', parameters: {} }],
-  identifier: 'lobe-web-browsing',
+  identifier: 'northcx-web-browsing',
   meta: { description: 'Web search', title: 'Web Browsing' },
   type: 'builtin',
 };
@@ -40,10 +40,10 @@ const skillsToolNames = (tools: { function: { name: string } }[] = []) =>
 
 const buildRun = (chatConfig: Partial<ResolvedAgentConfig['chatConfig']> = {}) => {
   const enabledManifests = [
-    LobeActivatorManifest,
+    NorthCXActivatorManifest,
     SkillsManifest,
     webBrowsingManifest,
-  ] as LobeToolManifest[];
+  ] as NorthCXToolManifest[];
   const enabledToolIds = enabledManifests.map((manifest) => manifest.identifier);
   const tools = enabledManifests.flatMap((manifest) => generateToolsFromManifest(manifest));
   const agentConfig: ResolvedAgentConfig = {
@@ -63,7 +63,7 @@ const buildRun = (chatConfig: Partial<ResolvedAgentConfig['chatConfig']> = {}) =
       // Wider than the prompt set: it also holds what the activator can discover.
       manifestMap: {
         ...Object.fromEntries(enabledManifests.map((manifest) => [manifest.identifier, manifest])),
-        'lobe-skill-store': { ...webBrowsingManifest, identifier: 'lobe-skill-store' },
+        'northcx-skill-store': { ...webBrowsingManifest, identifier: 'northcx-skill-store' },
       },
       sourceMap: {},
       tools: [...tools],
@@ -113,10 +113,10 @@ describe('deferClientSkillsTool', () => {
       [SkillsIdentifier]: SkillsManifest,
     });
     // Discoverable tools stay in the state's map.
-    expect(deferred.state.operationToolSet!.manifestMap['lobe-skill-store']).toBeDefined();
+    expect(deferred.state.operationToolSet!.manifestMap['northcx-skill-store']).toBeDefined();
 
     const activator = deferred.agentConfig.enabledManifests!.find(
-      (manifest) => manifest.identifier === LobeActivatorIdentifier,
+      (manifest) => manifest.identifier === NorthCXActivatorIdentifier,
     )!;
     expect(activator.systemRole).toBe(getActivatorSystemPrompt({ withSkills: false }));
 

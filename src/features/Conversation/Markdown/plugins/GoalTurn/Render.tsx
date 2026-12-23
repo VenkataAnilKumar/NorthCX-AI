@@ -107,7 +107,7 @@ const styles = stylex.create({
     cursor: 'pointer',
     margin: '0',
     paddingBlock: '0',
-    paddingInlineStart: densityTokens['--lobe-density-content-gap'],
+    paddingInlineStart: densityTokens['--northcx-density-content-gap'],
     paddingInlineEnd: '0',
     borderStyle: 'none',
     font: 'inherit',

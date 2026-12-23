@@ -7,7 +7,7 @@ import type { WakeConversation } from '@/server/services/conversationWake/types'
 import type { BotReplyPlacementMode, PlatformClient, ReplyTargets } from '../platforms';
 import type { ReplyOpener, ReplyOpening } from '../wake/opener';
 
-const log = debug('lobe-server:bot:reply-opening');
+const log = debug('northcx-server:bot:reply-opening');
 
 /** Policy id the opening is recorded under, beside the wake verdicts of the same message. */
 export const REPLY_OPENER_POLICY_ID = 'reply-opener';

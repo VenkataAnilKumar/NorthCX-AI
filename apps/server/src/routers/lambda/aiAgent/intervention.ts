@@ -41,7 +41,7 @@ import {
   acceptsMemberRuntimeEndOf,
 } from './utils';
 
-const log = debug('lobe-server:ai-agent-router');
+const log = debug('northcx-server:ai-agent-router');
 
 /** Each tool message id is a separate plugin read; a large batch must not open them all at once. */
 const TOOL_PLUGIN_LOOKUP_CONCURRENCY = 5;

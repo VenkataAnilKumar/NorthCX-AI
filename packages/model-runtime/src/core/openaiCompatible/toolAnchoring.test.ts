@@ -2,9 +2,9 @@
 import type OpenAI from 'openai';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { LobeAzureOpenAI } from '../../providers/azureOpenai';
-import { LobeChatGPTAI } from '../../providers/chatGPT';
-import { LobeOpenAI } from '../../providers/openai';
+import { NorthCXAzureOpenAI } from '../../providers/azureOpenai';
+import { NorthCXGPTAI } from '../../providers/chatGPT';
+import { NorthCXOpenAI } from '../../providers/openai';
 import type { ChatCompletionTool, OpenAIChatMessage } from '../../types';
 
 // A plain function, not `vi.fn()`: `vi.restoreAllMocks()` in `afterEach` resets a
@@ -18,8 +18,8 @@ const fn = (name: string): ChatCompletionTool => ({
   type: 'function',
 });
 
-const activator = fn('lobe-activator____activateTools');
-const search = fn('lobe-web-browsing____search');
+const activator = fn('northcx-activator____activateTools');
+const search = fn('northcx-web-browsing____search');
 const notion = fn('notion____createPage____mcp');
 
 const closedStream = () =>
@@ -46,14 +46,17 @@ const buildRun = (): Array<{ messages: OpenAIChatMessage[]; tools: ChatCompletio
       role: 'assistant',
       tool_calls: [
         {
-          function: { arguments: '{"tools":["lobe-web-browsing"]}', name: activator.function.name },
+          function: {
+            arguments: '{"tools":["northcx-web-browsing"]}',
+            name: activator.function.name,
+          },
           id: 'call_activate_search',
           type: 'function',
         },
       ],
     },
     {
-      content: 'Successfully activated tools: lobe-web-browsing.search.',
+      content: 'Successfully activated tools: northcx-web-browsing.search.',
       role: 'tool',
       tool_call_id: 'call_activate_search',
       toolsAdded: [search.function.name],
@@ -105,7 +108,8 @@ type ResponsesRequest = {
 };
 
 const captureRun = async (
-  runtime: InstanceType<typeof LobeOpenAI> | InstanceType<typeof LobeChatGPTAI> | LobeAzureOpenAI,
+  runtime:
+    InstanceType<typeof NorthCXOpenAI> | InstanceType<typeof NorthCXGPTAI> | NorthCXAzureOpenAI,
   model: string,
 ): Promise<ResponsesRequest[]> => {
   const create = vi
@@ -143,7 +147,7 @@ describe('Responses tool anchoring', () => {
   it.each(['gpt-5.6-sol', 'gpt-6-luna', 'gpt-6.1-sol', 'gpt-6.2-astra'])(
     'keeps the request prefix stable when %s activates tools mid-run',
     async (model) => {
-      const requests = await captureRun(new LobeOpenAI({ apiKey: 'test' }), model);
+      const requests = await captureRun(new NorthCXOpenAI({ apiKey: 'test' }), model);
 
       expectGrowingPrefix(requests);
       for (const request of requests) {
@@ -164,7 +168,7 @@ describe('Responses tool anchoring', () => {
     vi.stubEnv('OPENAI_RESPONSES_TOOL_ANCHORING', 'tool_search');
 
     const requests = await captureRun(
-      new LobeOpenAI({ apiKey: 'test', baseURL: 'https://relay.example.com/v1' }),
+      new NorthCXOpenAI({ apiKey: 'test', baseURL: 'https://relay.example.com/v1' }),
       'gpt-6.1-sol',
     );
 
@@ -185,10 +189,10 @@ describe('Responses tool anchoring', () => {
       .filter((item) => item.type === 'tool_search_call' || item.type === 'tool_search_output')
       .map((item) => (item as { call_id?: string }).call_id);
     expect(callIds).toEqual([
-      'lobe_tool_load_call_activate_search',
-      'lobe_tool_load_call_activate_search',
-      'lobe_tool_load_call_activate_notion',
-      'lobe_tool_load_call_activate_notion',
+      'northcx_tool_load_call_activate_search',
+      'northcx_tool_load_call_activate_search',
+      'northcx_tool_load_call_activate_notion',
+      'northcx_tool_load_call_activate_notion',
     ]);
   });
 
@@ -199,7 +203,7 @@ describe('Responses tool anchoring', () => {
   ])('keeps every tool in the top-level list for %s', async (_case, model, options, override) => {
     if (override) vi.stubEnv('OPENAI_RESPONSES_TOOL_ANCHORING', override);
 
-    const requests = await captureRun(new LobeOpenAI({ apiKey: 'test', ...options }), model);
+    const requests = await captureRun(new NorthCXOpenAI({ apiKey: 'test', ...options }), model);
 
     expect(requests.map((request) => toolNames(request.tools))).toEqual([
       [activator.function.name],
@@ -214,7 +218,7 @@ describe('Responses tool anchoring', () => {
 
   it('anchors on a relay whose channel opts in, without the process-wide env', async () => {
     const requests = await captureRun(
-      new LobeOpenAI({
+      new NorthCXOpenAI({
         apiKey: 'test',
         baseURL: 'https://relay.example.com/v1',
         responsesToolAnchoring: 'additional_tools',
@@ -230,7 +234,7 @@ describe('Responses tool anchoring', () => {
     vi.stubEnv('OPENAI_RESPONSES_TOOL_ANCHORING', 'additional_tools');
 
     const requests = await captureRun(
-      new LobeOpenAI({
+      new NorthCXOpenAI({
         apiKey: 'test',
         baseURL: 'https://relay.example.com/v1',
         responsesToolAnchoring: 'off',
@@ -248,7 +252,7 @@ describe('Responses tool anchoring', () => {
 
   describe('Azure', () => {
     const azure = (options: Record<string, unknown> = {}) =>
-      new LobeAzureOpenAI({
+      new NorthCXAzureOpenAI({
         apiKey: 'test',
         baseURL: 'https://test.cognitiveservices.azure.com',
         ...options,
@@ -298,7 +302,7 @@ describe('Responses tool anchoring', () => {
   it('keeps the Codex backend prefix stable, Responses Lite included', async () => {
     for (const model of ['gpt-5.6-sol', 'gpt-6.1-sol']) {
       const requests = await captureRun(
-        new LobeChatGPTAI({ apiKey: 'test', chatgptAccountId: 'test' }),
+        new NorthCXGPTAI({ apiKey: 'test', chatgptAccountId: 'test' }),
         model,
       );
 
@@ -315,13 +319,13 @@ describe('Responses tool anchoring', () => {
     }
   });
 
-  // https://github.com/lobehub/lobehub/issues/23975
+  // https://github.com/northcx/northcx/issues/23975
   describe('union schemas activated mid-run', () => {
-    const listDocuments = fn('lobe-agent-documents____listDocuments');
+    const listDocuments = fn('northcx-agent-documents____listDocuments');
     const modifyNodes: ChatCompletionTool = {
       function: {
         description: 'Perform LiteXML node operations on an agent document by ID.',
-        name: 'lobe-agent-documents____modifyNodes',
+        name: 'northcx-agent-documents____modifyNodes',
         parameters: {
           properties: {
             id: { type: 'string' },
@@ -369,7 +373,7 @@ describe('Responses tool anchoring', () => {
           tool_calls: [
             {
               function: {
-                arguments: '{"tools":["lobe-agent-documents"]}',
+                arguments: '{"tools":["northcx-agent-documents"]}',
                 name: activator.function.name,
               },
               id: 'call_activate_documents',
@@ -378,7 +382,7 @@ describe('Responses tool anchoring', () => {
           ],
         },
         {
-          content: 'Successfully activated tools: lobe-agent-documents.',
+          content: 'Successfully activated tools: northcx-agent-documents.',
           role: 'tool',
           tool_call_id: 'call_activate_documents',
           toolsAdded: [listDocuments.function.name, modifyNodes.function.name],
@@ -422,7 +426,7 @@ describe('Responses tool anchoring', () => {
     it.each(['gpt-6.2-sol', 'gpt-5.6-sol'])(
       'replays modifyNodes non-strict on every later %s turn, as declared at the top level',
       async (model) => {
-        const runtime = new LobeChatGPTAI({ apiKey: 'test', chatgptAccountId: 'test' });
+        const runtime = new NorthCXGPTAI({ apiKey: 'test', chatgptAccountId: 'test' });
         const create = vi
           .spyOn((runtime as any).client.responses, 'create')
           .mockImplementation(async () => closedStream() as never);
@@ -441,7 +445,7 @@ describe('Responses tool anchoring', () => {
 
         // The top-level list declares the same tool byte for byte when it is not anchored.
         vi.stubEnv('OPENAI_RESPONSES_TOOL_ANCHORING', '0');
-        const openai = new LobeOpenAI({ apiKey: 'test' });
+        const openai = new NorthCXOpenAI({ apiKey: 'test' });
         const openaiCreate = vi
           .spyOn((openai as any).client.responses, 'create')
           .mockImplementation(async () => closedStream() as never);

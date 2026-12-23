@@ -10,13 +10,13 @@ export const performanceRestrictedImportPaths = [
     allowTypeImports: true,
     importNames: ['ModelIcon', 'ModelTag', 'ProviderCombine', 'ProviderIcon'],
     message:
-      'These features statically import every brand icon (~3 MB). Import them from "@/components/LobeIcons", which mounts them through lazy().',
+      'These features statically import every brand icon (~3 MB). Import them from "@/components/NorthCXIcons", which mounts them through lazy().',
     name: '@lobehub/icons',
   },
   {
     allowTypeImports: true,
     message:
-      'Import ProviderIcon / ProviderCombine from "@/components/LobeIcons", which mounts them through lazy().',
+      'Import ProviderIcon / ProviderCombine from "@/components/NorthCXIcons", which mounts them through lazy().',
     name: '@/libs/providerIcon',
   },
   {

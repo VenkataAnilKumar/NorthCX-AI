@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 
 import type { AgentEvalRunModel } from '@/database/models/agentEval';
 
@@ -44,7 +44,7 @@ export class AgentEvalRunService {
   private readonly runModel: AgentEvalRunModel;
   private readonly deps: EvalRunDeps;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.deps = createEvalRunDeps(db, userId, workspaceId);
     this.runModel = this.deps.runModel;
   }

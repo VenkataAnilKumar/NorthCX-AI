@@ -122,7 +122,7 @@ const privatePullRequestWork = (userId: string): typeof works.$inferInsert => ({
   resourceId: 'arvinxx/sandbox#5',
   resourceType: 'github_pull_request',
   status: 'open',
-  toolIdentifier: 'lobe-local-system',
+  toolIdentifier: 'northcx-local-system',
   toolName: 'runCommand',
   type: 'external',
   userId,
@@ -691,7 +691,7 @@ describe('ScmControlService — wake', () => {
     });
     const installation = await ScmInstallationModel.bind(serverDB, {
       accountExternalId: '1',
-      accountLogin: 'lobehub',
+      accountLogin: 'northcx',
       accountType: 'organization',
       installationId: '90001',
       provider: 'github',
@@ -915,7 +915,7 @@ describe('ScmControlService — the tracking comment in GitHub', () => {
     const topic = await createTopic();
     const installation = await ScmInstallationModel.bind(serverDB, {
       accountExternalId: '1',
-      accountLogin: 'lobehub',
+      accountLogin: 'northcx',
       accountType: 'organization',
       installationId: '90001',
       provider: 'github',
@@ -966,7 +966,7 @@ describe('ScmControlService — the tracking comment in GitHub', () => {
     expect(body).toContain('[PR topic ↗︎]');
 
     const stored = await ScmChangeRequestModel.findById(serverDB, row.id);
-    expect(stored?.metadata.lobehubCommentId).toBe('c-1');
+    expect(stored?.metadata.northcxCommentId).toBe('c-1');
 
     // The next event rewrites the same comment instead of posting again.
     const again = await control().handle({
@@ -1021,7 +1021,7 @@ describe('ScmControlService — the tracking comment in GitHub', () => {
     expect(mocks.postComment).toHaveBeenCalledTimes(1);
     expect(outcomes.filter((o) => o.outcome === 'commented' && !o.updated)).toHaveLength(1);
     expect(
-      (await ScmChangeRequestModel.findById(serverDB, row.id))?.metadata.lobehubCommentId,
+      (await ScmChangeRequestModel.findById(serverDB, row.id))?.metadata.northcxCommentId,
     ).toBe('c-1');
   });
 

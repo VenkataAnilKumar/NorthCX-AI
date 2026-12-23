@@ -126,8 +126,8 @@ const replay = async (replies: LlmReply[]) => {
 describe('AgentRuntime with unresolvable tool names', () => {
   it('keeps going when a typo follows two misses with a successful tool call in between', async () => {
     const { events, fixture, llmTurns, state } = await replay([
-      { kind: 'unresolved', name: 'lobe-cloud-sandbox____writeFile' },
-      { kind: 'unresolved', name: 'lobe-cloud-sandbox____runCommand' },
+      { kind: 'unresolved', name: 'northcx-cloud-sandbox____writeFile' },
+      { kind: 'unresolved', name: 'northcx-cloud-sandbox____runCommand' },
       { kind: 'tools', calls: [runCommandCall('call-ok')] },
       { kind: 'unresolved', name: 'builtin-skills____executeCode' },
       { kind: 'text' },
@@ -193,8 +193,8 @@ describe('AgentRuntime with unresolvable tool names', () => {
 
   it('resets the count when a batch of resolved tools runs', async () => {
     const { fixture, state } = await replay([
-      { kind: 'unresolved', name: 'lobe-cloud-sandbox____writeFile' },
-      { kind: 'unresolved', name: 'lobe-cloud-sandbox____runCommand' },
+      { kind: 'unresolved', name: 'northcx-cloud-sandbox____writeFile' },
+      { kind: 'unresolved', name: 'northcx-cloud-sandbox____runCommand' },
       { kind: 'tools', calls: [runCommandCall('call-a'), runCommandCall('call-b')] },
       { kind: 'text' },
     ]);

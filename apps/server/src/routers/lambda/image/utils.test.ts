@@ -55,7 +55,7 @@ describe('applyLookupPricingParamDefaults', () => {
     const result = await applyLookupPricingParamDefaults(
       { prompt: 'a red apple', resolution: '2k' },
       'grok-imagine-image-2.0',
-      'lobehub',
+      'northcx',
     );
 
     expect(result).toEqual({
@@ -72,7 +72,7 @@ describe('applyLookupPricingParamDefaults', () => {
     const result = await applyLookupPricingParamDefaults(
       { prompt: 'a red apple', quality: 'low', resolution: '1k' },
       'grok-imagine-image-2.0',
-      'lobehub',
+      'northcx',
     );
 
     expect(result).toEqual({ prompt: 'a red apple', quality: 'low', resolution: '1k' });
@@ -84,7 +84,7 @@ describe('applyLookupPricingParamDefaults', () => {
     });
 
     const params = { prompt: 'a red apple' };
-    const result = await applyLookupPricingParamDefaults(params, 'grok-imagine-image', 'lobehub');
+    const result = await applyLookupPricingParamDefaults(params, 'grok-imagine-image', 'northcx');
 
     expect(result).toBe(params);
     expect(getModelParametersMock).not.toHaveBeenCalled();
@@ -94,7 +94,7 @@ describe('applyLookupPricingParamDefaults', () => {
     getModelPricingMock.mockResolvedValue(undefined);
 
     const params = { prompt: 'a red apple' };
-    const result = await applyLookupPricingParamDefaults(params, 'unknown-model', 'lobehub');
+    const result = await applyLookupPricingParamDefaults(params, 'unknown-model', 'northcx');
 
     expect(result).toBe(params);
   });
@@ -106,7 +106,7 @@ describe('applyLookupPricingParamDefaults', () => {
     const result = await applyLookupPricingParamDefaults(
       params,
       'grok-imagine-image-2.0',
-      'lobehub',
+      'northcx',
     );
 
     expect(result).toBe(params);
@@ -120,7 +120,7 @@ describe('applyLookupPricingParamDefaults', () => {
     const result = await applyLookupPricingParamDefaults(
       params,
       'grok-imagine-image-2.0',
-      'lobehub',
+      'northcx',
     );
 
     expect(result).toBe(params);
@@ -136,7 +136,7 @@ describe('applyLookupPricingParamDefaults', () => {
     const result = await applyLookupPricingParamDefaults(
       { prompt: 'a red apple' },
       'grok-imagine-image-2.0',
-      'lobehub',
+      'northcx',
     );
 
     expect(result).toEqual({ prompt: 'a red apple', quality: 'medium' });
@@ -149,7 +149,7 @@ describe('applyLookupPricingParamDefaults', () => {
     const result = await applyLookupPricingParamDefaults(
       { prompt: 'a red apple', quality: null, resolution: null },
       'grok-imagine-image-2.0',
-      'lobehub',
+      'northcx',
     );
 
     expect(result).toEqual({
@@ -531,14 +531,14 @@ describe('findUnsupportedLookupPricingParam', () => {
       await findUnsupportedLookupPricingParam(
         { quality: 'medium', resolution: '4k' },
         'grok-imagine-image-2.0',
-        'lobehub',
+        'northcx',
       ),
     ).toEqual({ param: 'resolution', supported: ['1k', '2k'], value: '4k' });
     expect(
       await findUnsupportedLookupPricingParam(
         { quality: 'low', resolution: '2k' },
         'grok-imagine-image-2.0',
-        'lobehub',
+        'northcx',
       ),
     ).toBeUndefined();
   });
@@ -559,7 +559,7 @@ describe('findUnsupportedLookupPricingParam', () => {
     });
 
     expect(
-      await findUnsupportedLookupPricingParam({ quality: 'low', resolution: '2k' }, 'm', 'lobehub'),
+      await findUnsupportedLookupPricingParam({ quality: 'low', resolution: '2k' }, 'm', 'northcx'),
     ).toEqual({
       param: 'quality + resolution',
       supported: ['low_1k', 'medium_2k'],

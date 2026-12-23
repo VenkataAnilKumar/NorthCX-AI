@@ -2,7 +2,7 @@ import debug from 'debug';
 
 import type { DeviceModel } from '@/database/models/device';
 
-const log = debug('lobe-server:device-last-seen');
+const log = debug('northcx-server:device-last-seen');
 
 /**
  * How stale `devices.lastSeenAt` may get while the gateway reports the device

@@ -49,7 +49,7 @@ const styles = stylex.create({
     borderBlockEndStyle: 'solid',
     borderBlockEndWidth: 1,
     height: 40,
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
   },
   // Total and loaded counts sit at the far end of the header, apart from the selection.
   headNote: {
@@ -66,7 +66,7 @@ const styles = stylex.create({
     backgroundColor: { 'default': null, ':hover': cssVar.colorFillTertiary },
     cursor: 'pointer',
     height: 40,
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
   },
   rowDisabled: {
     cursor: 'default',

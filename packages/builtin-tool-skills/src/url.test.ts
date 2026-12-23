@@ -4,14 +4,14 @@ import { buildSkillUrl } from './url';
 
 describe('buildSkillUrl', () => {
   it('builds the skill page address', () => {
-    expect(buildSkillUrl('https://app.lobehub.com/', 'skl_1')).toBe(
-      'https://app.lobehub.com/skills/skl_1',
+    expect(buildSkillUrl('https://app.example.com/', 'skl_1')).toBe(
+      'https://app.example.com/skills/skl_1',
     );
   });
 
   it('keeps the workspace prefix', () => {
-    expect(buildSkillUrl('https://app.lobehub.com', 'skl_1', { workspaceSlug: 'team' })).toBe(
-      'https://app.lobehub.com/team/skills/skl_1',
+    expect(buildSkillUrl('https://app.example.com', 'skl_1', { workspaceSlug: 'team' })).toBe(
+      'https://app.example.com/team/skills/skl_1',
     );
   });
 

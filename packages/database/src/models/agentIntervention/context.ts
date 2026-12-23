@@ -5,14 +5,14 @@ import {
   agentInterventionResolutions,
   agentInterventions,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 /**
  * The scope every `AgentInterventionModel` helper runs in, passed as the first
  * argument instead of `this` so the helper modules never import the class.
  */
 export interface AgentInterventionContext {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   family?: AgentInterventionFamily;
   userId: string;
   workspaceId?: string;

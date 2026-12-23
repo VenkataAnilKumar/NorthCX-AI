@@ -72,8 +72,8 @@ vi.mock('@/libs/better-auth/utils/client', () => ({
 
 vi.mock('@northcx/business-const', async (importOriginal) => ({
   ...(await importOriginal<object>()),
-  BRANDING_NAME: 'LobeHub',
-  ORG_NAME: 'LobeHub',
+  BRANDING_NAME: 'NorthCX',
+  ORG_NAME: 'NorthCX',
 }));
 
 vi.mock('@/business/client/hooks/useBusinessSignin', () => ({
@@ -651,7 +651,7 @@ describe('useSignIn', () => {
         await result.current.handleSocialSignIn('google');
       });
 
-      expect(localStorage.getItem('lobehub:auth:last-provider:v1')).toBe('google');
+      expect(localStorage.getItem('northcx:auth:last-provider:v1')).toBe('google');
     });
 
     it('should stop social sign in when business pre-check rejects', async () => {
@@ -938,13 +938,13 @@ describe('useSignIn', () => {
 
   describe('provider sorting', () => {
     it('should sort last used provider first', () => {
-      localStorage.setItem('lobehub:auth:last-provider:v1', 'github');
+      localStorage.setItem('northcx:auth:last-provider:v1', 'github');
 
       const { result } = renderHook(() => useSignIn());
 
       expect(result.current.oAuthSSOProviders[0]).toBe('github');
 
-      localStorage.removeItem('lobehub:auth:last-provider:v1');
+      localStorage.removeItem('northcx:auth:last-provider:v1');
     });
 
     it('should use business SSO providers when business features are enabled by server config', () => {

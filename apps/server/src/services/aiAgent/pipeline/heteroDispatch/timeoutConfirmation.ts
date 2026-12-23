@@ -6,7 +6,7 @@ import { afterUnscoped } from '@/server/utils/scheduleAfterResponse';
 import type { HeteroDispatchDeps, HeteroRun } from './types';
 import { failHeteroDispatch } from './utils';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 /**
  * How long a run whose device ack timed out may stay unconfirmed before it is

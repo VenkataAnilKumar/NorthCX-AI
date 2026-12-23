@@ -5,7 +5,7 @@ import {
 } from '@northcx/utils/verify/terminalEvidence';
 
 import { FileModel } from '@/database/models/file';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { FileService } from '@/server/services/file';
 
 export interface EvidenceFileMeta {
@@ -30,7 +30,7 @@ const dimension = (value: unknown): number | null =>
  * bundle resolves dozens of artifacts.
  */
 export const createEvidenceFileResolver = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId?: string,
 ) => {

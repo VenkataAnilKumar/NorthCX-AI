@@ -1,8 +1,8 @@
 import type { TraceNameMap } from '@northcx/types';
 
-export const LOBE_CHAT_TRACE_HEADER = 'X-lobe-trace';
-export const LOBE_CHAT_TRACE_ID = 'X-lobe-chat-trace-id';
-export const LOBE_CHAT_OBSERVATION_ID = 'X-lobe-observation-id';
+export const NORTHCX_TRACE_HEADER = 'X-northcx-trace';
+export const NORTHCX_TRACE_ID = 'X-northcx-trace-id';
+export const NORTHCX_OBSERVATION_ID = 'X-northcx-observation-id';
 
 export interface TracePayload {
   /**

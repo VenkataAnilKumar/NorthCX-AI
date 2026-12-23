@@ -14,7 +14,7 @@ import { VerifyCheckResultModel } from '@/database/models/verifyCheckResult';
 import { VerifyRubricModel } from '@/database/models/verifyRubric';
 import { VerifyRunModel } from '@/database/models/verifyRun';
 import type { VerifyCheckResultItem } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { CompletionLifecycle } from '@/server/services/agentRuntime/CompletionLifecycle';
 import { AiAgentService } from '@/server/services/aiAgent';
 
@@ -23,7 +23,7 @@ import { carryPassedResultsForward } from './carryForward';
 import { settleFailedRepair } from './repairTerminal';
 import { VerifyStatusService } from './statusService';
 
-const log = debug('lobe-server:verify-repair');
+const log = debug('northcx-server:verify-repair');
 
 /**
  * Resolve the run's repair-round cap. A per-run override on the session metadata
@@ -34,7 +34,7 @@ const log = debug('lobe-server:verify-repair');
  * agent-generated / rubric-less plans.
  */
 const resolveMaxRepairRounds = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   plan: VerifyCheckItem[],
   metadata: VerifyRunMetadata | null | undefined,
@@ -106,7 +106,7 @@ const countRepairRounds = async (
  */
 export const createRepairRunner = (params: {
   agentId?: string | null;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   maxRepairRounds: number;
   model?: string | null;
   provider?: string | null;
@@ -132,7 +132,7 @@ export const createRepairRunner = (params: {
     const prepareRepairRound = async (repairOperationId: string) => {
       try {
         await db.transaction(async (tx) => {
-          const repairDB = tx as unknown as LobeChatDatabase;
+          const repairDB = tx as unknown as NorthCXDatabase;
           // Re-snapshot the same plan onto the repair op's session + confirm, so the
           // repair run re-verifies (round N+1) against its corrected deliverable.
           const runModel = new VerifyRunModel(repairDB, userId, workspaceId);
@@ -215,7 +215,7 @@ export const createRepairRunner = (params: {
         ...(provider ? { provider } : {}),
         suppressUserMessage: true,
         ...(taskId ? { taskId } : {}),
-        // LobeHub-routed model calls must name a trigger. Not inherited from the
+        // NorthCX-routed model calls must name a trigger. Not inherited from the
         // repaired run: a recallable one (e.g. `chat`) would make the completion
         // gate treat this internal round as a top-level run and push the user.
         trigger: RequestTrigger.Verify,
@@ -244,7 +244,7 @@ export const createRepairRunner = (params: {
  * the run's own agent/topic/model so the fix is produced by the original agent.
  */
 export const maybeAutoRepair = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   operationId: string,
   workspaceId?: string,
@@ -271,7 +271,7 @@ export const maybeAutoRepair = async (
 
 /** The repair runner for a run, built from its own agent / topic / model. */
 const buildRunRepairSpawner = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   operationId: string,
   run: { metadata?: unknown; plan?: unknown },
@@ -319,7 +319,7 @@ const buildRunRepairSpawner = async (
  * stands as before.
  */
 export const repairRejectedReview = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   operationId: string,
   rejected: ReviewRejection[],
@@ -419,7 +419,7 @@ export class VerifyRepairService {
   private readonly statusService: VerifyStatusService;
 
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {

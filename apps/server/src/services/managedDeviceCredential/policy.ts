@@ -1,5 +1,5 @@
 import { CredsApiName, CredsIdentifier } from '@northcx/builtin-tool-creds';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { TaskContext, TaskRunTrigger, UserInterventionConfig } from '@northcx/types';
 import { readChannelRun } from '@northcx/types';
 
@@ -68,7 +68,7 @@ const ownerOptedIn = (config?: UserInterventionConfig) =>
 const AUTOMATION_TRIGGERS = new Set<TaskRunTrigger>(['heartbeat', 'schedule']);
 
 export interface ManagedCredentialPolicyRun {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /** The credential asked for. */
   key: string;
   metadata: Record<string, unknown> | null | undefined;

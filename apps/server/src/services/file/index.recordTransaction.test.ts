@@ -1,4 +1,4 @@
-import type { LobeChatDatabase, Transaction } from '@northcx/database';
+import type { NorthCXDatabase, Transaction } from '@northcx/database';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { FileService } from './index';
@@ -15,7 +15,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@/config/db', () => ({ serverDBEnv: { REMOVE_GLOBAL_FILE: false } }));
-vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'https://lobehub.com' } }));
+vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'https://example.com' } }));
 vi.mock('@/database/models/file', () => ({
   FileModel: vi.fn(function () {
     return {
@@ -59,7 +59,7 @@ describe('FileService record transaction', () => {
           mocks.state.inTransaction = false;
         }
       },
-    } as unknown as LobeChatDatabase;
+    } as unknown as NorthCXDatabase;
     service = new FileService(db, 'user-1');
     mocks.checkHash.mockResolvedValue({ isExist: true, url: 'images/old.png' });
     mocks.create.mockResolvedValue({ id: 'file-id' });
@@ -131,13 +131,13 @@ describe('FileService record transaction', () => {
       const resolvedInTransaction: boolean[] = [];
       vi.spyOn(service, 'getFileAccessUrl').mockImplementation(async () => {
         resolvedInTransaction.push(mocks.state.inTransaction);
-        return 'https://lobehub.com/f/file-id';
+        return 'https://example.com/f/file-id';
       });
 
       const result = await write(entry);
 
       expect(resolvedInTransaction).toEqual([false]);
-      expect(result).toMatchObject({ fileId: 'file-id', url: 'https://lobehub.com/f/file-id' });
+      expect(result).toMatchObject({ fileId: 'file-id', url: 'https://example.com/f/file-id' });
     });
   });
 

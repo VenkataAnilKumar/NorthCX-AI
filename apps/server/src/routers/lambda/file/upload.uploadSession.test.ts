@@ -43,7 +43,7 @@ vi.mock('@/database/models/file', () => ({
 vi.mock('@/server/services/file', () => ({
   FileService: vi.fn(function () {
     return {
-      getFileAccessUrl: vi.fn(async ({ id }: { id: string }) => `https://lobehub.com/f/${id}`),
+      getFileAccessUrl: vi.fn(async ({ id }: { id: string }) => `https://example.com/f/${id}`),
       getFileMetadata: mocks.getFileMetadata,
     };
   }),
@@ -136,7 +136,7 @@ describe('uploadRouter.createFile pathname ownership', () => {
 
     await expect(caller().createFile(upload)).resolves.toEqual({
       id: 'new-file-id',
-      url: 'https://lobehub.com/f/new-file-id',
+      url: 'https://example.com/f/new-file-id',
     });
 
     expect(mocks.create).toHaveBeenCalledWith(

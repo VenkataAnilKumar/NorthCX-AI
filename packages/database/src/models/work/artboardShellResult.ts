@@ -19,9 +19,9 @@ interface ShellRecord {
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;
 
-const CLI_NAMES = new Set(['lh', 'lobe', 'lobehub']);
-// Agents keep the CLI in a variable of their own choosing (`$LOBEHUB_CLI`,
-// `LH=${LOBEHUB_CLI:-lh}; $LH …`); any variable followed by `artboard
+const CLI_NAMES = new Set(['lh', 'northcx']);
+// Agents keep the CLI in a variable of their own choosing (`$NORTHCX_CLI`,
+// `LH=${NORTHCX_CLI:-lh}; $LH …`); any variable followed by `artboard
 // create|update` is taken as the CLI.
 const SHELL_VARIABLE = /^\$(?:\{[A-Za-z_]\w*|[A-Za-z_]\w*)/;
 

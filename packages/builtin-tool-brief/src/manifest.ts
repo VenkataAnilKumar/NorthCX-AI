@@ -3,7 +3,7 @@ import type { BuiltinToolManifest } from '@northcx/types';
 import { systemPrompt } from './systemRole';
 import { BriefApiName } from './types';
 
-export const BriefIdentifier = 'lobe-brief';
+export const BriefIdentifier = 'northcx-brief';
 
 export const BriefManifest: BuiltinToolManifest = {
   api: [

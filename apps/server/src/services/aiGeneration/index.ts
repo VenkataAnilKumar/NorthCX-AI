@@ -11,7 +11,7 @@ import type {
 } from '@northcx/model-runtime';
 import type { ModelUsage, OpenAIChatMessage, RequestTrigger } from '@northcx/types';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { initModelRuntimeForRequest } from '@/server/modules/AgentRuntime/llmRelay/oneShot';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 
@@ -86,11 +86,11 @@ export interface AiGenerationObjectOptions {
  * fails at once with `ClientLlmExecutorUnavailable` (`no_executor`).
  */
 export class AiGenerationService {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
   private readonly workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

@@ -73,8 +73,8 @@ const styles = stylex.create({
   },
   headerMain: {
     minWidth: '0',
-    paddingBlock: densityTokens['--lobe-density-content-gap'],
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingBlock: densityTokens['--northcx-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
   // Small tabs/actions are 28px tall, so 6px block padding lands on the 40px compact header.
   headerMainCompact: { paddingBlock: '6px' },
@@ -82,7 +82,7 @@ const styles = stylex.create({
     flex: 'none',
     boxSizing: 'border-box',
     width: 'clamp(160px, 22vw, 220px)',
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
     whiteSpace: 'nowrap',
   },
   main: { overflow: 'hidden', minWidth: '0' },

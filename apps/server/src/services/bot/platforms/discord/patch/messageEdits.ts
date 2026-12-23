@@ -8,7 +8,7 @@ const log = debug('bot-platform:discord:message-edits');
 
 const MESSAGE_CREATE_EVENT = 'GATEWAY_MESSAGE_CREATE';
 const MESSAGE_UPDATE_EVENT = 'GATEWAY_MESSAGE_UPDATE';
-const PATCHED_FLAG = Symbol.for('lobe.discord.message-edits.patched');
+const PATCHED_FLAG = Symbol.for('northcx.discord.message-edits.patched');
 
 /** The fields of a forwarded `MESSAGE_CREATE` / `MESSAGE_UPDATE` payload this patch reads. */
 interface GatewayMessage {
@@ -62,7 +62,7 @@ const isMessageEditAdapter = (adapter: unknown): adapter is MessageEditAdapter =
 
 /**
  * Only a real @-mention of this bot counts. The adapter also treats role mentions, `@everyone` and
- * allowlisted channels as mentions, but LobeHub configures none of them.
+ * allowlisted channels as mentions, but NorthCX configures none of them.
  */
 const mentionsBot = (message: GatewayMessage, applicationId: string) =>
   !!message.mentions?.some((user) => user.id === applicationId);

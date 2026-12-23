@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeRuntimeAI } from '../BaseAI';
+import type { NorthCXRuntimeAI } from '../BaseAI';
 import { createRouterRuntime } from './createRuntime';
 
 const audioPayload = {
@@ -22,7 +22,7 @@ describe('routed chat option eligibility', () => {
   afterEach(() => vi.restoreAllMocks());
 
   it('sorts only eligible options on the stream-fallback path', async () => {
-    class EmptyRuntime implements LobeRuntimeAI {
+    class EmptyRuntime implements NorthCXRuntimeAI {
       chat = vi.fn(async () => new Response(null));
     }
     const sortRouterOptions = vi.fn(({ options }) => options);

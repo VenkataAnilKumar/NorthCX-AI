@@ -8,7 +8,7 @@ import { GoalGraphModel } from '@/database/models/goalGraph';
 import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
 import { GoalRepository } from '@/database/repositories/goal';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { GoalBriefService } from '../goalBriefs';
 import { countUnchargedRuns } from '../recoveryPolicy';
@@ -32,7 +32,7 @@ import { type ManagerContext, saveManagerState, terminalNodes } from './turnStat
  */
 const declareBatch = async (
   ctx: ManagerContext,
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   input: {
     agentId: string;
     goal: GoalItem;

@@ -1,6 +1,6 @@
 import { builtinTools } from '@northcx/builtin-tools';
 import { COMPOSIO_APP_TYPES } from '@northcx/const';
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import {
   type ChatToolPayload,
   isDeviceLockedPlan,
@@ -20,7 +20,7 @@ import { getServerRuntime, hasServerRuntime } from './serverRuntimes';
 import { type IToolExecutor, type ToolExecutionContext, type ToolExecutionResult } from './types';
 import { resolveBuiltinToolWorkIntent } from './workRegistration';
 
-const log = debug('lobe-server:builtin-tools-executor');
+const log = debug('northcx-server:builtin-tools-executor');
 
 const COMPOSIO_IDENTIFIERS = new Set(COMPOSIO_APP_TYPES.map((type) => type.identifier));
 const isComposioIdentifier = (identifier: string) => COMPOSIO_IDENTIFIERS.has(identifier);
@@ -102,11 +102,11 @@ const collectRuntimeApiNames = (runtime: Record<string, any>): string[] => {
 };
 
 export class BuiltinToolsExecutor implements IToolExecutor {
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private userId: string;
   private _marketService?: { createdAt: number; service: MarketService };
 
-  constructor(db: LobeChatDatabase, userId: string) {
+  constructor(db: NorthCXDatabase, userId: string) {
     this.db = db;
     this.userId = userId;
   }
@@ -218,8 +218,8 @@ export class BuiltinToolsExecutor implements IToolExecutor {
       args,
     );
 
-    // Route LobeHub Skills to MarketService
-    if (source === 'lobehubSkill') {
+    // Route NorthCX Skills to MarketService
+    if (source === 'northcxSkill') {
       if (
         identifier === 'github' &&
         (apiName === 'runCommand' || apiName === 'run_command') &&
@@ -230,7 +230,7 @@ export class BuiltinToolsExecutor implements IToolExecutor {
         // Do not dispatch a shell command on the authority of a Market call:
         // the new Local System tool call must pass the device's own approvals.
         const message =
-          'Nothing ran. The GitHub skill works in a different filesystem. Use lobe-local-system runCommand in the selected device workspace: git clone with device-authorized repository access, or gh pr checkout from the checkout. Verify the result there with git rev-parse HEAD. If the device lacks access, ask the user to authorize read access on that device; never ask for a token in chat.';
+          'Nothing ran. The GitHub skill works in a different filesystem. Use northcx-local-system runCommand in the selected device workspace: git clone with device-authorized repository access, or gh pr checkout from the checkout. Verify the result there with git rev-parse HEAD. If the device lacks access, ask the user to authorize read access on that device; never ask for a token in chat.';
         return {
           content: message,
           error: { code: 'DEVICE_CHECKOUT_REQUIRED', message },
@@ -239,7 +239,7 @@ export class BuiltinToolsExecutor implements IToolExecutor {
       }
 
       const callSkill = (marketService: MarketService) =>
-        marketService.executeLobehubSkill({
+        marketService.executeNorthCXSkill({
           args,
           context: {
             topicId: context.topicId,

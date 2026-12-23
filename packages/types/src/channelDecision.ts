@@ -2,7 +2,7 @@ import type { BriefDecisionDraft, BriefDecisionRef } from './brief/decision';
 
 /**
  * A `decision` message: a round of things an Agent needs its requester to settle, posted with
- * `lobe-channel.requestDecisions`. Each item lives on an entity that can be followed up after the
+ * `northcx-channel.requestDecisions`. Each item lives on an entity that can be followed up after the
  * message scrolls away: a call the person makes is a decision Brief (it also shows in the home
  * inbox), a piece of work someone does is a Task. The message only lists them, with a snapshot of
  * each one's state the server keeps current, so every member and older clients read it without
@@ -72,7 +72,7 @@ export interface ChannelDecisionActionInput {
   type?: 'comment' | 'resolve';
 }
 
-/** One item an Agent sends with `lobe-channel.requestDecisions`. */
+/** One item an Agent sends with `northcx-channel.requestDecisions`. */
 export interface ChannelDecisionItemInput {
   /** `decide` only: the buttons; defaults to approve + comment. */
   actions?: ChannelDecisionActionInput[];

@@ -9,7 +9,7 @@ import { FileModel } from '@/database/models/file';
 import { AgentWorkError, WorkModel } from '@/database/models/work';
 import { hasActiveWorkspaceMembership } from '@/database/models/workspace';
 import { agentOperations, generations, messagePlugins, messages } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { HeteroOperationJwtClaims } from '@/libs/trpc/utils/internalJwt';
 import { FileService } from '@/server/services/file';
 import {
@@ -41,7 +41,7 @@ const MAX_OPERATION_DEPTH = 10;
  * stays bound to the operation the caller named.
  */
 const resolveRootOperationId = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   start: { operationId: string; parentOperationId: string | null; userId: string },
 ): Promise<string> => {
   let rootId = start.operationId;
@@ -74,11 +74,11 @@ export interface AgentWorkRun {
  * - A run's operation token (device, gateway and sandbox heterogeneous runs),
  *   which must carry `work:write` and name this operation.
  * - A user session naming one of its own operations: the cloud sandbox `lh`
- *   shim of a LobeHub agent run, or a logged-in device.
+ *   shim of a NorthCX agent run, or a logged-in device.
  */
 export const resolveAgentWorkRun = async (params: {
   auth: { heteroAuthKind: string; heteroOperation?: HeteroOperationJwtClaims | null };
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   operationId: string;
   userId: string;
 }): Promise<AgentWorkRun> => {
@@ -177,7 +177,7 @@ export const resolveAgentWorkRun = async (params: {
  * files, and registering one would claim it as this run's output.
  */
 export const resolveAgentWorkFile = async (params: {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   fileId: string;
   userId: string;
   workspaceId?: string;
@@ -241,7 +241,7 @@ const isGenerationId = (id: string) => id.startsWith('gen_');
  * by guessing their ids.
  */
 export const resolveAgentWorkCollectionItems = async (params: {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   items: { caption?: string; image: string }[];
   /** Whether the run is a share visitor's, which requires the proof for every image. */
   shareVisitor?: boolean;
@@ -303,7 +303,7 @@ export const resolveAgentWorkCollectionItems = async (params: {
           eq(messages.topicId, topicId),
           eq(messages.userId, userId),
           eq(messagePlugins.apiName, 'exportFile'),
-          // Exports made before the skills tool's rename carry `lobe-skills`.
+          // Exports made before the skills tool's rename carry `northcx-skills`.
           inArray(messagePlugins.identifier, [
             CLOUD_SANDBOX_IDENTIFIER,
             SkillsIdentifier,

@@ -6,7 +6,7 @@ import { uuid } from '@/utils/uuid';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { agents, embeddings, files, messages, sessions, topics, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { MessageModel } from '../../message';
 import { MessageScope } from '../../message/scope';
 import { codeEmbedding } from '../fixtures/embedding';
@@ -27,7 +27,7 @@ const newStatsMessage = (createdAt: Date): typeof messages.$inferInsert => ({
   createdAt,
 });
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'message-stats-test';
 const otherUserId = 'message-stats-test-other';

@@ -111,7 +111,7 @@ describe('resolveGroupMemberApprovalContinuation', () => {
     },
   );
 
-  // lobehub#17284: the approval continuation starts a fresh member op, which must
+  // northcx#17284: the approval continuation starts a fresh member op, which must
   // keep the sub-agent step budget the original member run had.
   it('keeps the sub-agent step budget on the continued member', async () => {
     const { deps } = createDeps(member);

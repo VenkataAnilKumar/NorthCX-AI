@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { OFFICIAL_MCP_SERVERS } from './index';
 
 describe('OFFICIAL_MCP_SERVERS', () => {
-  // Feishu's MCP authorization server rejects LobeHub's redirect URI at
+  // Feishu's MCP authorization server rejects NorthCX's redirect URI at
   // dynamic client registration (`invalid_redirect_uri`), so an OAuth entry
   // for it can never connect on web. Feishu is a CLI connector instead.
   it('does not list Feishu / Lark remote MCP servers', () => {

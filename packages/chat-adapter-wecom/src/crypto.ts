@@ -6,8 +6,8 @@ import { createDecipheriv, createHmac, timingSafeEqual } from 'node:crypto';
  * Secret and the webhook refuses anything unsigned: without it, anyone who knows the BotID could
  * POST a fake message into the agent.
  */
-export const WECOM_SIGNATURE_HEADER = 'x-lobehub-wecom-signature';
-export const WECOM_TIMESTAMP_HEADER = 'x-lobehub-wecom-timestamp';
+export const WECOM_SIGNATURE_HEADER = 'x-northcx-wecom-signature';
+export const WECOM_TIMESTAMP_HEADER = 'x-northcx-wecom-timestamp';
 
 /** Forwarded frames older (or newer) than this are rejected as replays. */
 export const WECOM_SIGNATURE_MAX_SKEW_MS = 5 * 60 * 1000;

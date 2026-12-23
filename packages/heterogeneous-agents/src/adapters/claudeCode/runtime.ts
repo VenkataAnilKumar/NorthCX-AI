@@ -1,7 +1,7 @@
 import { formatServerDefaultHeterogeneousModel } from '@northcx/types';
 
 import type { AgentPromptInput } from '../../protocol/types';
-import { prepareClaudeCodeLobeHubCli } from '../../spawn/lobeHubCliPlugin';
+import { prepareClaudeCodeNorthCXCli } from '../../spawn/northcxHubCliPlugin';
 import type {
   HarnessConversationInputParams,
   HarnessLaunchArgsParams,
@@ -74,7 +74,7 @@ export class ClaudeCodeRuntime implements HarnessRuntime {
     prompt: AgentPromptInput,
     { extraArgs, resumed, version }: HarnessConversationInputParams,
   ) {
-    return prepareClaudeCodeLobeHubCli(prompt, [...extraArgs], { resumed, version });
+    return prepareClaudeCodeNorthCXCli(prompt, [...extraArgs], { resumed, version });
   }
 
   prepareProviderBinding({

@@ -11,7 +11,7 @@ import { and, eq, inArray, isNull, or } from 'drizzle-orm';
 import pMap from 'p-map';
 
 import { documents, files, knowledgeBaseFiles, knowledgeBases } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 /**
  * Caller eligible to read managed content on surfaces that bypass the tRPC credential
@@ -35,7 +35,7 @@ export const resolveManagedContentReader = (identity: {
 };
 
 interface ContentAccessContext {
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   /** Authenticated caller, distinct from the data owner's scope. */
   userId?: string | null;
   workspaceId?: string | null;
@@ -43,7 +43,7 @@ interface ContentAccessContext {
 
 /** Load the authoritative directory only for libraries that have node policies. */
 const resolveContentNodeLevels = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   access: EnterpriseKbAccess,
 ): Promise<Map<string, EnterpriseKbAccessLevel | null>> => {

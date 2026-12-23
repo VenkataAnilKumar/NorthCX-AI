@@ -43,7 +43,11 @@ const styles = stylex.create({
     whiteSpace: 'nowrap',
   },
   metaRating: { flex: 'none', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' },
-  name: { fontSize: densityTokens['--lobe-density-font-size'], fontWeight: 600, lineHeight: 1.3 },
+  name: {
+    fontSize: densityTokens['--northcx-density-font-size'],
+    fontWeight: 600,
+    lineHeight: 1.3,
+  },
 });
 
 const RelatedSkillCard = memo<DiscoverSkillItem>(

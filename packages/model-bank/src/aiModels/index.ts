@@ -1,6 +1,6 @@
 import { getModelKnowledgeCutoff } from '../const/knowledgeCutoff';
 import type { ModelProvider } from '../const/modelProvider';
-import { type AiFullModelCard, type LobeDefaultAiModelListItem } from '../types/aiModel';
+import { type AiFullModelCard, type NorthCXDefaultAiModelListItem } from '../types/aiModel';
 import { default as ai21 } from './ai21';
 import { default as ai302 } from './ai302';
 import { default as ai360 } from './ai360';
@@ -99,8 +99,8 @@ export interface LoadModelsOptions {
   providerLoaders?: Partial<Record<ModelProvider, ModelProviderLoader | undefined>>;
 }
 
-const buildDefaultModelList = (map: ModelsMap): LobeDefaultAiModelListItem[] => {
-  let models: LobeDefaultAiModelListItem[] = [];
+const buildDefaultModelList = (map: ModelsMap): NorthCXDefaultAiModelListItem[] => {
+  let models: NorthCXDefaultAiModelListItem[] = [];
 
   Object.entries(map).forEach(([provider, providerModels]) => {
     const newModels = providerModels.map((model) => ({
@@ -210,22 +210,22 @@ const staticModelMap: ModelsMap = {
   zhipu,
 };
 
-export const LOBE_DEFAULT_MODEL_LIST = buildDefaultModelList(staticModelMap);
+export const NORTHCX_DEFAULT_MODEL_LIST = buildDefaultModelList(staticModelMap);
 
 let effortCardKeys: Set<string> | undefined;
 
 /**
  * Whether the provider's card supplies a model's `settings.reasoningEffort`:
  * the bundled card for `providerId/id` declares one, or the provider is
- * LobeHub, whose model list is managed server-side so its cards always apply.
+ * NorthCX, whose model list is managed server-side so its cards always apply.
  * A card without a spec does not count: a user row's legacy effort param
  * (e.g. OpenRouter `openai/o3-mini`, written by the remote model fetch) is the
  * only source of that model's levels, merged over the spec-less card.
  */
 export const providerCardDeclaresEffort = (providerId: string, id: string) => {
-  if (providerId === 'lobehub') return true;
+  if (providerId === 'northcx') return true;
   effortCardKeys ??= new Set(
-    LOBE_DEFAULT_MODEL_LIST.filter((m) => !!m.settings?.reasoningEffort).map(
+    NORTHCX_DEFAULT_MODEL_LIST.filter((m) => !!m.settings?.reasoningEffort).map(
       (m) => `${m.providerId}/${m.id}`,
     ),
   );
@@ -234,10 +234,10 @@ export const providerCardDeclaresEffort = (providerId: string, id: string) => {
 
 export const loadModels = async (
   options?: LoadModelsOptions,
-): Promise<LobeDefaultAiModelListItem[]> => {
+): Promise<NorthCXDefaultAiModelListItem[]> => {
   const providerLoaders = options?.providerLoaders;
   if (!providerLoaders || Object.keys(providerLoaders).length === 0) {
-    return LOBE_DEFAULT_MODEL_LIST;
+    return NORTHCX_DEFAULT_MODEL_LIST;
   }
 
   const validProviderLoaders = Object.entries(providerLoaders).flatMap(([provider, loader]) =>
@@ -245,7 +245,7 @@ export const loadModels = async (
   );
 
   if (validProviderLoaders.length === 0) {
-    return LOBE_DEFAULT_MODEL_LIST;
+    return NORTHCX_DEFAULT_MODEL_LIST;
   }
 
   const modelMap = { ...staticModelMap };

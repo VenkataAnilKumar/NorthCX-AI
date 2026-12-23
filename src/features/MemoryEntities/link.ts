@@ -46,7 +46,7 @@ const wordPatterns = new Map<string, RegExp>();
 /**
  * Whether a context's text mentions an activity name. CJK names have no word boundaries and
  * match as substrings. Latin names only count when they read as proper nouns ("Composio",
- * "LobeHub", not "workspace" or "git") and appear as whole words with the same casing.
+ * "NorthCX", not "workspace" or "git") and appear as whole words with the same casing.
  */
 const containsName = (text: string, lowerText: string, label: string) => {
   if (!/[\dA-Z]/i.test(label)) return lowerText.includes(label.toLowerCase());
@@ -83,8 +83,7 @@ export const mentionsOf = (entities: MemoryEntity[], activities: MemoryActivity[
   for (const entity of entities) {
     const found = new Map<string, Mention>();
     for (const n of entity.names)
-      if (!STOP_NAMES.has(key(n.name)))
-        found.set(key(n.name), { fromText: false, label: n.name });
+      if (!STOP_NAMES.has(key(n.name))) found.set(key(n.name), { fromText: false, label: n.name });
     found.set(key(entity.title), { fromText: false, label: entity.title });
     const text = textOf(entity);
     const lowerText = text.toLowerCase();

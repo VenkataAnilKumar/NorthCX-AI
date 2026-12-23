@@ -11,7 +11,7 @@ import {
   userMemoriesOperations,
   users,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { deriveContextStatus, UserMemoryConsolidationModel } from '../consolidation';
 import { UserMemoryContextModel } from '../context';
 
@@ -26,7 +26,7 @@ const createInitialContextPlan = (
 });
 
 const userId = 'consolidation-test-user';
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 /** A legacy per-topic context: parent row + context row linked through `user_memory_ids`. */
 const createLegacy = async (

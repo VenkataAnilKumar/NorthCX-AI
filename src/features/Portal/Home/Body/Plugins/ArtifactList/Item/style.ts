@@ -9,7 +9,7 @@ export const styles = stylex.create({
     width: '100%',
     paddingBlock: '10px',
     paddingInlineStart: '8px',
-    paddingInlineEnd: densityTokens['--lobe-density-content-gap'],
+    paddingInlineEnd: densityTokens['--northcx-density-content-gap'],
     borderRadius: '8px',
     color: cssVar.colorText,
     backgroundColor: { 'default': cssVar.colorBgElevated, ':hover': cssVar.colorFillSecondary },

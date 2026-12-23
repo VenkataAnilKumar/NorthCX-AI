@@ -4,7 +4,7 @@ import type { CSSProperties } from 'react';
 import { memo } from 'react';
 
 /**
- * The brand of an external agent a person registered themselves: it has no logo LobeHub knows,
+ * The brand of an external agent a person registered themselves: it has no logo NorthCX knows,
  * so it shows a neutral agent mark, shaped like the `@lobehub/icons` brands it sits beside.
  */
 interface ExternalAgentAvatarProps {

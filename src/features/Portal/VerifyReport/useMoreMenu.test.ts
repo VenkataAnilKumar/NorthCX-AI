@@ -16,7 +16,7 @@ vi.mock('@/store/verify', () => ({
 }));
 vi.mock('./useReportUrl', () => ({
   useVerifyReportUrl: () => ({
-    reportUrl: 'https://app.lobehub.com/acceptance/acc_1?r=2',
+    reportUrl: 'https://app.example.com/acceptance/acc_1?r=2',
     runId: 'run_1',
   }),
 }));
@@ -45,7 +45,7 @@ describe('useVerifyReportMoreMenu', () => {
     expect(result.current?.rename).toBeUndefined();
     expect(result.current).toMatchObject({
       copyId: 'run_1',
-      copyLink: 'https://app.lobehub.com/acceptance/acc_1?r=2',
+      copyLink: 'https://app.example.com/acceptance/acc_1?r=2',
     });
   });
 });

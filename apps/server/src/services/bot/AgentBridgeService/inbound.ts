@@ -7,7 +7,7 @@ import { getSourceMessages } from '../mergeMessages';
 import type { PlatformClient } from '../platforms';
 import type { DiscordChannelContext, ThreadState } from './types';
 
-const log = debug('lobe-server:bot:agent-bridge');
+const log = debug('northcx-server:bot:agent-bridge');
 
 /**
  * Fetch channel context from the Chat SDK adapter.

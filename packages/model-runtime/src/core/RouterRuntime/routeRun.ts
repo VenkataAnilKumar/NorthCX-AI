@@ -2,7 +2,7 @@ import debug from 'debug';
 import { nanoid } from 'nanoid';
 
 import { getDurationMs } from '../../utils/timing';
-import type { LobeRuntimeAI } from '../BaseAI';
+import type { NorthCXRuntimeAI } from '../BaseAI';
 import type { ApiType } from './apiTypes';
 import { attachRouteAttemptMetadata, validateRouteAttemptContext } from './attemptContext';
 import { classifyAttemptError } from './attemptErrors';
@@ -12,7 +12,7 @@ import type { RouteRequestTasks } from './routeRequestTasks';
 import type { RouterInstance, RouterOptionItem, RouteSuccessParams } from './routerOptions';
 import type { RouteAttemptContext, RouterRuntimeDeps } from './routeSelection';
 
-const log = debug('lobe-model-runtime:router-runtime');
+const log = debug('northcx-model-runtime:router-runtime');
 
 export interface PreparedRouteAttempt {
   apiType: ApiType;
@@ -20,7 +20,7 @@ export interface PreparedRouteAttempt {
   channelId?: string;
   optionItem: RouterOptionItem;
   remark?: string;
-  runtime: LobeRuntimeAI;
+  runtime: NorthCXRuntimeAI;
   userId?: string;
 }
 

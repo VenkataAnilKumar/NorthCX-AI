@@ -1,5 +1,5 @@
 import type { BlobRef, BlobStore } from '@northcx/agent-runtime';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 
 import { FileService } from '@/server/services/file';
 
@@ -7,7 +7,7 @@ export class ServerBlobStore implements BlobStore {
   private fileService?: FileService;
 
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}

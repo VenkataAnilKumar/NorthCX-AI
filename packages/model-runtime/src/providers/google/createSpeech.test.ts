@@ -14,7 +14,7 @@ import {
   getGeminiSpeechErrorType,
   isPromptStyledGeminiTTSModel,
 } from './createSpeech';
-import { LobeGoogleAI } from './index';
+import { NorthCXGoogleAI } from './index';
 import { encodeWav } from './speechAudio';
 
 vi.mock('../../utils/getModelPricing', () => ({ getModelPricing: vi.fn() }));
@@ -439,14 +439,14 @@ describe('createGeminiSpeech', () => {
   });
 });
 
-describe('LobeGoogleAI.textToSpeech', () => {
+describe('NorthCXGoogleAI.textToSpeech', () => {
   beforeEach(() => {
     vi.mocked(getModelPricing).mockResolvedValue(flashPricing);
   });
 
   it('synthesizes through the provider client under the runtime provider id', async () => {
     const generateContent = vi.fn().mockResolvedValue(audioResponse(pcmSecond()));
-    const runtime = new LobeGoogleAI({
+    const runtime = new NorthCXGoogleAI({
       apiKey: 'test-key',
       client: createClient(generateContent),
       id: 'google',
@@ -468,7 +468,7 @@ describe('LobeGoogleAI.textToSpeech', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     try {
-      const runtime = new LobeGoogleAI({
+      const runtime = new NorthCXGoogleAI({
         apiKey: 'test-key',
         baseURL: 'https://proxy.example.com',
       });

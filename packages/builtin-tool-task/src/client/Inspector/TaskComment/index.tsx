@@ -69,16 +69,16 @@ interface TaskCommentInspectorProps extends BuiltinInspectorProps<
 const selectLabelKey = (apiName: string) => {
   switch (apiName) {
     case TaskApiName.addTaskComment: {
-      return 'builtins.lobe-task.apiName.addTaskComment';
+      return 'builtins.northcx-task.apiName.addTaskComment';
     }
     case TaskApiName.updateTaskComment: {
-      return 'builtins.lobe-task.apiName.updateTaskComment';
+      return 'builtins.northcx-task.apiName.updateTaskComment';
     }
     case TaskApiName.deleteTaskComment: {
-      return 'builtins.lobe-task.apiName.deleteTaskComment';
+      return 'builtins.northcx-task.apiName.deleteTaskComment';
     }
     default: {
-      return 'builtins.lobe-task.apiName.addTaskComment';
+      return 'builtins.northcx-task.apiName.addTaskComment';
     }
   }
 };

@@ -4,7 +4,7 @@
  * Centralized error handling for ComfyUI runtime
  * Maps internal errors to framework errors
  */
-import { type ILobeAgentRuntimeErrorType } from '@northcx/model-runtime';
+import { type INorthCXAgentRuntimeErrorType } from '@northcx/model-runtime';
 import { AgentRuntimeError, AgentRuntimeErrorType } from '@northcx/model-runtime';
 import { TRPCError } from '@trpc/server';
 
@@ -32,7 +32,7 @@ interface ComfyUIError {
 
 interface ParsedError {
   error: ComfyUIError;
-  errorType: ILobeAgentRuntimeErrorType;
+  errorType: INorthCXAgentRuntimeErrorType;
 }
 
 /**
@@ -266,7 +266,7 @@ function parseComfyUIErrorMessage(error: any): ParsedError {
   let missingFileName: string | undefined;
   let missingFileType: 'model' | 'component' | undefined;
   let userGuidance: string | undefined;
-  let errorType: ILobeAgentRuntimeErrorType = AgentRuntimeErrorType.ComfyUIBizError;
+  let errorType: INorthCXAgentRuntimeErrorType = AgentRuntimeErrorType.ComfyUIBizError;
 
   // Check for JSON parsing errors (indicates non-ComfyUI service)
   if (
@@ -429,7 +429,7 @@ export class ErrorHandlerService {
 
       const agentError = AgentRuntimeError.createImage({
         error: enhancedError,
-        errorType: errorType as ILobeAgentRuntimeErrorType,
+        errorType: errorType as INorthCXAgentRuntimeErrorType,
         provider: 'comfyui',
       });
 

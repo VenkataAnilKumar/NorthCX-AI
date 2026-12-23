@@ -2,7 +2,7 @@ import { AGENT_SIGNAL_SOURCE_TYPES } from '@northcx/agent-signal/source';
 import debug from 'debug';
 
 import { MessageModel } from '@/database/models/message';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import type { RuntimeProcessorContext } from '../../runtime/context';
 import { defineSourceHandler } from '../../runtime/middleware';
@@ -14,7 +14,7 @@ import {
 import type { SkillManagementActionHandlerOptions } from './actions';
 import { executeSkillManagementAction } from './actions';
 
-const log = debug('lobe-server:agent-signal:completion-skill-synthesis');
+const log = debug('northcx-server:agent-signal:completion-skill-synthesis');
 
 interface CompletedTurnAnchors {
   /** Thread the completed turn ran under (assistant row), null on the main line. */
@@ -32,7 +32,7 @@ interface CompletedTurnAnchors {
  * assistant turn, or has no user ancestor with content.
  */
 const resolveCompletedTurnAnchors = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId: string | undefined,
   assistantMessageId: string,

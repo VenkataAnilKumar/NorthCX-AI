@@ -40,7 +40,7 @@ const deferred = <T>() => {
   return { promise, resolve };
 };
 
-const CONFIG = { github: { appSlug: 'lobehub', enabled: true, installPath: '/install' } };
+const CONFIG = { github: { appSlug: 'northcx', enabled: true, installPath: '/install' } };
 const IDENTITY = {
   avatarUrl: null,
   externalLogin: 'octocat',

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { agentDocuments, agents, documents, files } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { eq } from 'drizzle-orm';
@@ -17,7 +17,7 @@ vi.mock('@/server/services/file', () => ({
   }),
 }));
 
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
@@ -26,7 +26,7 @@ vi.mock('@/database/core/db-adaptor', () => ({
 
 const context = (userId: string) => ({ jwtPayload: { userId }, userId });
 
-const createFolder = async (db: LobeChatDatabase, userId: string, title: string) => {
+const createFolder = async (db: NorthCXDatabase, userId: string, title: string) => {
   const [folder] = await db
     .insert(documents)
     .values({
@@ -45,7 +45,7 @@ const createFolder = async (db: LobeChatDatabase, userId: string, title: string)
 
 /** A knowledge-base file: the `files` row plus its mirror `documents` row. */
 const createFileWithDocument = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   name: string,
   parentId: string,
@@ -79,13 +79,13 @@ const createFileWithDocument = async (
   return { document, file };
 };
 
-const readDocument = async (db: LobeChatDatabase, id: string) => {
+const readDocument = async (db: NorthCXDatabase, id: string) => {
   const [row] = await db.select().from(documents).where(eq(documents.id, id));
   return row;
 };
 
 describe('fileRouter.updateFile integration', () => {
-  let db: LobeChatDatabase;
+  let db: NorthCXDatabase;
   let userId: string;
   let otherUserId: string;
 

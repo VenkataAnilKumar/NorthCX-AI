@@ -1,5 +1,5 @@
 import { LinearConnectionModel } from '@/database/models/linear';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 
 import { refreshLinearToken } from './client';
@@ -20,7 +20,7 @@ export class LinearReconnectRequiredError extends Error {
  * when it is about to expire.
  */
 export const getLinearAccessToken = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   connectionId: string,
 ): Promise<string> => {
   const gateKeeper = await KeyVaultsGateKeeper.initWithEnvKey();

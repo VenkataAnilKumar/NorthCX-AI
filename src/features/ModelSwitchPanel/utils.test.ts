@@ -96,9 +96,9 @@ describe('resolvePanelHiddenPredicate', () => {
       modelId === 'opus' ? 'ask an admin' : undefined,
     )!;
 
-    expect(isHidden('opus', 'lobehub')).toBe(false);
-    expect(isHidden('auto', 'lobehub')).toBe(true);
-    expect(isHidden('mini', 'lobehub')).toBe(false);
+    expect(isHidden('opus', 'northcx')).toBe(false);
+    expect(isHidden('auto', 'northcx')).toBe(true);
+    expect(isHidden('mini', 'northcx')).toBe(false);
   });
 
   it('falls back to the guard predicate without disabled reasons', () => {
@@ -111,11 +111,11 @@ describe('resolveModelDisabledReason', () => {
   const getDisabledReason = (modelId: string) => (modelId === 'opus' ? 'ask an admin' : undefined);
 
   it('returns the business reason for a model the viewer cannot pick', () => {
-    expect(resolveModelDisabledReason({ getDisabledReason }, 'opus', 'lobehub')).toBe(
+    expect(resolveModelDisabledReason({ getDisabledReason }, 'opus', 'northcx')).toBe(
       'ask an admin',
     );
-    expect(resolveModelDisabledReason({ getDisabledReason }, 'mini', 'lobehub')).toBeUndefined();
-    expect(resolveModelDisabledReason({}, 'opus', 'lobehub')).toBeUndefined();
+    expect(resolveModelDisabledReason({ getDisabledReason }, 'mini', 'northcx')).toBeUndefined();
+    expect(resolveModelDisabledReason({}, 'opus', 'northcx')).toBeUndefined();
   });
 
   it('lets a restricted model keep its upsell instead of being disabled', () => {
@@ -123,7 +123,7 @@ describe('resolveModelDisabledReason', () => {
       resolveModelDisabledReason(
         { getDisabledReason, isModelRestricted: () => true },
         'opus',
-        'lobehub',
+        'northcx',
       ),
     ).toBeUndefined();
   });

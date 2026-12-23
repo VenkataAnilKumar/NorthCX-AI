@@ -2,7 +2,7 @@ import { LayersEnum } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { rollbackAgentSignalReceipt } from '../receiptRollbackService';
 
@@ -72,7 +72,7 @@ vi.mock('@/server/services/agentSignal/services/receiptService', () => ({
   updateAgentSignalReceiptMetadata: mocks.receiptService.updateAgentSignalReceiptMetadata,
 }));
 
-const db = {} as LobeChatDatabase;
+const db = {} as NorthCXDatabase;
 const baseInput = {
   agentDocumentId: 'adoc-1',
   documentId: 'doc-1',

@@ -11,17 +11,17 @@ import {
 } from './utils';
 
 const pdf: SendMessageAttachment = {
-  fetchUrl: 'https://app.lobehub.com/f/file_pdf',
+  fetchUrl: 'https://app.example.com/f/file_pdf',
   name: 'report.pdf',
   type: 'file',
 };
 const zip: SendMessageAttachment = {
-  fetchUrl: 'https://app.lobehub.com/f/file_zip',
+  fetchUrl: 'https://app.example.com/f/file_zip',
   name: 'shots.zip',
   type: 'file',
 };
 const jpg: SendMessageAttachment = {
-  fetchUrl: 'https://app.lobehub.com/f/file_jpg',
+  fetchUrl: 'https://app.example.com/f/file_jpg',
   name: 'summary.jpg',
   type: 'image',
 };

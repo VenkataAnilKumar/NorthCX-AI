@@ -177,7 +177,7 @@ export const INCREMENTAL_TOOLS_NOTICE =
  * the cached prefix with them. Derive it from the message that introduced the tools.
  */
 const buildToolSearchCallId = (anchorId: string) =>
-  `lobe_tool_load_${anchorId.replaceAll(/[^\w-]/g, '_').slice(0, 48)}`;
+  `northcx_tool_load_${anchorId.replaceAll(/[^\w-]/g, '_').slice(0, 48)}`;
 
 /**
  * The input items that declare `tools` at their anchor.

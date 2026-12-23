@@ -170,7 +170,7 @@ export class QuestionSubmissionActionImpl {
     const message = dbMessageSelectors.getDbMessageById(id)(this.#get());
     if (
       message?.plugin?.apiName !== 'askUserQuestion' ||
-      !['lobe-agent', 'lobe-user-interaction'].includes(message.plugin.identifier) ||
+      !['northcx-agent', 'northcx-user-interaction'].includes(message.plugin.identifier) ||
       (action.type !== 'submit_answers' && action.type !== 'skip_interaction')
     )
       return;

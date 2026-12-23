@@ -17,7 +17,7 @@ const DEFAULT_CRAWL_CONCURRENCY = 3;
 const DEFAULT_CRAWLER_RETRY = 1;
 const SEARCH_PROVIDERS_FAILED =
   'Web search failed because all configured providers returned errors';
-const log = debug('lobe-oom:web-browsing:search-service');
+const log = debug('northcx-oom:web-browsing:search-service');
 
 /**
  * Built-in crawler impl order applied when `CRAWLER_IMPLS` is not configured.

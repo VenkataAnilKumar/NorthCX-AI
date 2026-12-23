@@ -8,12 +8,12 @@ import {
   AgentProviderAccountModel,
 } from '@/database/models/agentQuota';
 import { agents, devices, users } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { QuotaBindingRole } from '@/database/types/agentQuota';
 
 import { AccountNotSignedInOnDeviceError, AgentQuotaService } from '../index';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'agent-quota-device-user';
 const agentId = 'agent-dev';

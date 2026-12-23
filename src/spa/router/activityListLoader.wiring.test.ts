@@ -41,7 +41,7 @@ describe('activity list loader wiring', () => {
       await import('@/routes/(main)/memory/activities/activitiesLoader');
 
     const args = {
-      request: new Request('https://app.lobehub.com/memory/activities?q=foo'),
+      request: new Request('https://app.example.com/memory/activities?q=foo'),
     } as LoaderFunctionArgs;
 
     await expect(activityListLoader(args)).resolves.toBeNull();

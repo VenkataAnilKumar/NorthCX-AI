@@ -4,10 +4,10 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { agentOperations, users } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { NorthCXDatabase, Transaction } from '../../type';
 import { McpInvocationModel } from '../mcpInvocation';
 
-const db: LobeChatDatabase = await getTestDB();
+const db: NorthCXDatabase = await getTestDB();
 
 const userId = 'mcp-claim-race-cov-a';
 

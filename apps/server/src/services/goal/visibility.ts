@@ -3,7 +3,7 @@ import { TRPCError } from '@trpc/server';
 import { and, eq, inArray, ne } from 'drizzle-orm';
 
 import { agents, goalNodes, projects, tasks } from '@/database/schemas';
-import type { LobeChatDatabase, Transaction } from '@/database/type';
+import type { NorthCXDatabase, Transaction } from '@/database/type';
 
 /**
  * Whether any of the goal's agents (supervisor, dedicated executor) is private.
@@ -11,7 +11,7 @@ import type { LobeChatDatabase, Transaction } from '@/database/type';
  * the flag, so it does not repeat the ownership filter.
  */
 const hasPrivateAgent = async (
-  db: LobeChatDatabase | Transaction,
+  db: NorthCXDatabase | Transaction,
   agentIds: (string | null | undefined)[],
 ) => {
   const ids = [...new Set(agentIds.filter((id): id is string => !!id))];
@@ -31,7 +31,7 @@ const PUBLIC_IN_PRIVATE_PROJECT =
 
 /** Whether the goal's project is a private workspace project. */
 const isPrivateProject = async (
-  db: LobeChatDatabase | Transaction,
+  db: NorthCXDatabase | Transaction,
   projectId: string | null | undefined,
 ) => {
   if (!projectId) return false;
@@ -51,7 +51,7 @@ const isPrivateProject = async (
  * runs or project they cannot open.
  */
 export const resolveGoalVisibility = async (
-  db: LobeChatDatabase | Transaction,
+  db: NorthCXDatabase | Transaction,
   requested: GoalVisibility | undefined,
   agentIds: (string | null | undefined)[],
   projectId?: string | null,
@@ -69,7 +69,7 @@ export const resolveGoalVisibility = async (
 
 /** Refuse publishing a goal that sits in a private project. */
 export const assertGoalProjectVisibilityCompat = async (
-  db: LobeChatDatabase | Transaction,
+  db: NorthCXDatabase | Transaction,
   goal: { projectId: string | null; visibility: GoalVisibility; workspaceId: string | null },
 ) => {
   if (!goal.workspaceId || goal.visibility !== 'public') return;
@@ -79,7 +79,7 @@ export const assertGoalProjectVisibilityCompat = async (
 
 /** Refuse handing a public goal to a private agent (set-agent / set-task-agent / bind-topic). */
 export const assertGoalAgentVisibilityCompat = async (
-  db: LobeChatDatabase | Transaction,
+  db: NorthCXDatabase | Transaction,
   goal: { visibility: GoalVisibility; workspaceId: string | null },
   agentIds: (string | null | undefined)[],
 ) => {
@@ -96,7 +96,7 @@ export const assertGoalAgentVisibilityCompat = async (
  * goal's owner.
  */
 export const goalTasksToCascade = async (
-  db: LobeChatDatabase | Transaction,
+  db: NorthCXDatabase | Transaction,
   goal: { id: string; userId: string },
   visibility: GoalVisibility,
 ) => {

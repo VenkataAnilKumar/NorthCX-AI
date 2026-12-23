@@ -12,11 +12,11 @@ import {
   topics,
   users,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { ExpertiseIngestionService } from './ingestion';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'expertise-history-user';
 const otherUserId = 'expertise-history-other-user';
 

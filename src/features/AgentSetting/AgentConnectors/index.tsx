@@ -35,7 +35,11 @@ const AgentConnectors = memo(() => {
   if (connectors.length === 0) {
     return (
       <div
-        style={{ color: 'var(--lobe-colors-neutral-500)', padding: '24px 0', textAlign: 'center' }}
+        style={{
+          color: 'var(--northcx-colors-neutral-500)',
+          padding: '24px 0',
+          textAlign: 'center',
+        }}
       >
         {t('agentConnectors.empty', 'No connectors connected yet. Go to Connectors to add one.')}
       </div>
@@ -69,7 +73,7 @@ const AgentConnectors = memo(() => {
             <LinkIcon size="1em" style={{ flexShrink: 0 }} />
             <div style={{ flex: 1 }}>
               <div style={{ fontWeight: 500 }}>{connector.name}</div>
-              <div style={{ color: 'var(--lobe-colors-neutral-500)', fontSize: 12 }}>
+              <div style={{ color: 'var(--northcx-colors-neutral-500)', fontSize: 12 }}>
                 {t('agentConnectors.toolCount', '{{count}} tools', { count: enabledCount })}
               </div>
             </div>

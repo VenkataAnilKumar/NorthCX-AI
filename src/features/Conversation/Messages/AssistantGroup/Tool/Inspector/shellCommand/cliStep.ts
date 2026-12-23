@@ -2,7 +2,7 @@ import type { ShellCommandAction, ShellCommandTitle } from './types';
 
 /**
  * Steps of the CLIs an agent drives every day: GitHub's `gh`, Vercel's `vc`,
- * and LobeHub's `lh`. Their command lines are long
+ * and NorthCX's `lh`. Their command lines are long
  * (`cd ~/code/app && gh api repos/owner/app/pulls/12/comments --jq ...`) while
  * what they did fits in a few words ("调用 GitHub API owner/app/pulls/12/comments").
  *
@@ -285,7 +285,7 @@ const vercelStep = (arguments_: readonly string[]): ShellCommandTitle | null => 
   }
 };
 
-const lobeHubStep = (arguments_: readonly string[]): ShellCommandTitle | null => {
+const northcxHubStep = (arguments_: readonly string[]): ShellCommandTitle | null => {
   const [group = '', verb = '', ...rest] = positionals(arguments_);
   if (group !== 'acceptance') return null;
   switch (verb) {
@@ -321,7 +321,7 @@ const CLI_STEPS: Readonly<
   Record<string, ((arguments_: readonly string[]) => ShellCommandTitle | null) | undefined>
 > = {
   gh: ghStep,
-  lh: lobeHubStep,
+  lh: northcxHubStep,
   vc: vercelStep,
   vercel: vercelStep,
 };

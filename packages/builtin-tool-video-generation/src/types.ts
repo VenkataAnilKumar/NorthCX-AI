@@ -1,7 +1,7 @@
 import type { AsyncTaskError, AsyncTaskStatus, Generation } from '@northcx/types';
 import type { Pricing, RuntimeVideoGenParams, VideoModelParamsSchema } from 'model-bank';
 
-export const VideoGenerationIdentifier = 'lobe-video-generation';
+export const VideoGenerationIdentifier = 'northcx-video-generation';
 
 export const VideoGenerationApiName = {
   generateVideo: 'generateVideo',
@@ -37,7 +37,7 @@ export interface ListVideoModelsParams {
    */
   limit?: number;
   /**
-   * Provider id, for example `lobehub`, `volcengine`, or `google`.
+   * Provider id, for example `northcx`, `volcengine`, or `google`.
    */
   provider?: string;
 }
@@ -63,7 +63,7 @@ export interface GetVideoModelParametersState {
 
 export interface GenerateVideoParams {
   /**
-   * Optional final-frame image URL. Use only URLs already accessible to LobeHub.
+   * Optional final-frame image URL. Use only URLs already accessible to NorthCX.
    */
   endImageUrl?: null | string;
   /**
@@ -72,7 +72,7 @@ export interface GenerateVideoParams {
    */
   estimatedDurationMs?: number;
   /**
-   * Optional first-frame or reference image URL. Use only URLs already accessible to LobeHub.
+   * Optional first-frame or reference image URL. Use only URLs already accessible to NorthCX.
    */
   imageUrl?: null | string;
   /**

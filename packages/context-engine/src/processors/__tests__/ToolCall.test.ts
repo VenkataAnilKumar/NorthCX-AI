@@ -335,7 +335,7 @@ describe('ToolCallProcessor', () => {
       const pending = {
         content: '',
         id: 'msg-tool-1',
-        plugin: { apiName: 'callSubAgent', identifier: 'lobe-agent', type: 'builtin' },
+        plugin: { apiName: 'callSubAgent', identifier: 'northcx-agent', type: 'builtin' },
         pluginState: { status: 'pending', threadId: 'thd_1' },
         role: 'tool',
         tool_call_id: 'call_1',
@@ -351,7 +351,7 @@ describe('ToolCallProcessor', () => {
       const pending = {
         content: '',
         id: 'msg-tool-1',
-        plugin: { apiName: 'callSubAgent', identifier: 'lobe-agent', type: 'builtin' },
+        plugin: { apiName: 'callSubAgent', identifier: 'northcx-agent', type: 'builtin' },
         pluginState: { status: 'pending' },
         role: 'tool',
         tool_call_id: 'call_1',
@@ -370,7 +370,7 @@ describe('ToolCallProcessor', () => {
       const done = {
         content: 'Rome was founded in 753 BC.',
         id: 'msg-tool-1',
-        plugin: { apiName: 'callSubAgent', identifier: 'lobe-agent', type: 'builtin' },
+        plugin: { apiName: 'callSubAgent', identifier: 'northcx-agent', type: 'builtin' },
         pluginState: { status: 'completed', threadId: 'thd_1' },
         role: 'tool',
         tool_call_id: 'call_1',
@@ -390,7 +390,7 @@ describe('ToolCallProcessor', () => {
         apiName: 'runCommand',
         arguments: '{"command":"winget install ffmpeg"}',
         id: 'call_bg',
-        identifier: 'lobe-local-system',
+        identifier: 'northcx-local-system',
         type: 'builtin',
       };
       const pendingRow = {

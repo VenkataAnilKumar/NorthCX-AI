@@ -14,8 +14,8 @@ vi.mock('@/store/serverConfig', () => ({
 }));
 vi.mock('@/store/tool', () => ({ useToolStore: { getState: () => ({}) } }));
 vi.mock('@/store/tool/selectors', () => ({
-  composioStoreSelectors: { composioAsLobeTools: () => [] },
-  lobehubSkillStoreSelectors: { lobehubSkillAsLobeTools: () => [] },
+  composioStoreSelectors: { composioAsNorthCXTools: () => [] },
+  northcxSkillStoreSelectors: { northcxSkillAsNorthCXTools: () => [] },
   pluginSelectors: { confirmedInstalledPlugins: () => [] },
   // The client's own connector list doesn't hold this run's connector: only
   // the operation snapshot does

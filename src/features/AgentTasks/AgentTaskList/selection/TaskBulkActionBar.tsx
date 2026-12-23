@@ -23,7 +23,7 @@ const styles = stylex.create({
     boxShadow: cssVar.boxShadowSecondary,
     paddingBlock: 6,
     paddingInlineEnd: 8,
-    paddingInlineStart: densityTokens['--lobe-density-card-padding'],
+    paddingInlineStart: densityTokens['--northcx-density-card-padding'],
     pointerEvents: 'auto',
   },
   overlay: {

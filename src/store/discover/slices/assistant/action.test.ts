@@ -79,7 +79,7 @@ describe('AssistantSlice (replica)', () => {
     renderHook(() => {
       const state = useStore.getState();
       state.useFetchAssistantList();
-      state.useFetchAssistantDetail({ identifier: 'lobe-chat' });
+      state.useFetchAssistantDetail({ identifier: 'northcx' });
       state.useFetchAssistantCategories();
       state.useFetchAssistantIdentifiers();
     });
@@ -180,14 +180,14 @@ describe('AssistantSlice (replica)', () => {
       renderHook(() =>
         useStore
           .getState()
-          .useFetchAssistantDetail({ identifier: 'lobe-chat', source: 'new', version: '1.0.0' }),
+          .useFetchAssistantDetail({ identifier: 'northcx', source: 'new', version: '1.0.0' }),
       );
 
       const [call] = await syncCalls('assistantDetail');
       await call.fetcher();
 
       expect(discoverService.getAssistantDetail).toHaveBeenCalledWith({
-        identifier: 'lobe-chat',
+        identifier: 'northcx',
         locale: 'en-US',
         source: 'new',
         version: '1.0.0',
@@ -196,9 +196,9 @@ describe('AssistantSlice (replica)', () => {
 
     it('keys the detail by identifier, source and version', () => {
       const { result } = renderHook(() => [
-        useStore.getState().useFetchAssistantDetail({ identifier: 'lobe-chat' }),
-        useStore.getState().useFetchAssistantDetail({ identifier: 'lobe-chat', source: 'new' }),
-        useStore.getState().useFetchAssistantDetail({ identifier: 'lobe-chat', version: '1.0.0' }),
+        useStore.getState().useFetchAssistantDetail({ identifier: 'northcx' }),
+        useStore.getState().useFetchAssistantDetail({ identifier: 'northcx', source: 'new' }),
+        useStore.getState().useFetchAssistantDetail({ identifier: 'northcx', version: '1.0.0' }),
       ]);
 
       expect(new Set(result.current.map((sync) => sync.queryKey)).size).toBe(3);
@@ -208,18 +208,18 @@ describe('AssistantSlice (replica)', () => {
       const { discoverService } = await import('@/services/discover');
 
       const { result } = renderHook(() =>
-        useStore.getState().useFetchAssistantDetail({ identifier: 'lobe-chat' }),
+        useStore.getState().useFetchAssistantDetail({ identifier: 'northcx' }),
       );
       const key = result.current.queryKey!;
       const [call] = await syncCalls('assistantDetail');
 
       vi.mocked(discoverService.getAssistantDetail).mockResolvedValueOnce({
-        identifier: 'lobe-chat',
+        identifier: 'northcx',
       } as any);
       const cached = await call.fetcher();
       act(() => call.config.onSuccess!(cached));
       expect(assistantSelectors.assistantDetail(key)(useStore.getState())).toEqual({
-        identifier: 'lobe-chat',
+        identifier: 'northcx',
       });
 
       // The market removed the assistant: the service answers `undefined`.
@@ -233,7 +233,7 @@ describe('AssistantSlice (replica)', () => {
 
     it('keys the detail by the locale, so a language switch refetches', () => {
       const { result, rerender } = renderHook(() =>
-        useStore.getState().useFetchAssistantDetail({ identifier: 'lobe-chat' }),
+        useStore.getState().useFetchAssistantDetail({ identifier: 'northcx' }),
       );
       const first = result.current.queryKey;
 

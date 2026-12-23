@@ -1,4 +1,4 @@
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DocumentModel } from '@/database/models/document';
@@ -40,7 +40,7 @@ describe('DocumentService.deleteDocument — collaboration rooms', () => {
       workspaceId: 'ws-1',
     });
 
-    await new DocumentService({} as LobeChatDatabase, 'user-1', 'ws-1').deleteDocument('doc-1');
+    await new DocumentService({} as NorthCXDatabase, 'user-1', 'ws-1').deleteDocument('doc-1');
 
     expect(vi.mocked(dropPageRooms)).toHaveBeenCalledWith(['doc-1']);
   });
@@ -53,7 +53,7 @@ describe('DocumentService.deleteDocument — collaboration rooms', () => {
       workspaceId: null,
     });
 
-    await new DocumentService({} as LobeChatDatabase, 'user-1').deleteDocument('doc-1');
+    await new DocumentService({} as NorthCXDatabase, 'user-1').deleteDocument('doc-1');
 
     expect(vi.mocked(dropPageRooms)).not.toHaveBeenCalled();
   });

@@ -27,13 +27,13 @@ const APP_ENVIRONMENT_ITEMS = [
 
 const AppEnvironmentSection = memo(() => {
   const { t } = useTranslation('setting');
-  const lobeEnv = window.lobeEnv;
+  const northcxEnv = window.northcxEnv;
   const form = useForm();
 
   const formItems: FormGroupItem[] = [
     {
       children: APP_ENVIRONMENT_ITEMS.map((item) => {
-        const version = lobeEnv?.[item.versionKey];
+        const version = northcxEnv?.[item.versionKey];
         const label = (
           <Flexbox horizontal align="center" gap={8}>
             <Text>{item.name}</Text>

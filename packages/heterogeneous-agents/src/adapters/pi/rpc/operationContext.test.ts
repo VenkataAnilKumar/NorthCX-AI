@@ -95,22 +95,22 @@ describe('Pi operation context', () => {
       a.context.update('set', 'topic-A-turn-1', a.send),
       b.context.update('set', 'topic-B-turn-1', b.send),
     ]);
-    expect(a.env.LOBEHUB_OPERATION_ID).toBe('topic-A-turn-1');
-    expect(b.env.LOBEHUB_OPERATION_ID).toBe('topic-B-turn-1');
+    expect(a.env.NORTHCX_OPERATION_ID).toBe('topic-A-turn-1');
+    expect(b.env.NORTHCX_OPERATION_ID).toBe('topic-B-turn-1');
     await a.context.update('clear', null, a.send);
-    expect(a.env.LOBEHUB_OPERATION_ID).toBeUndefined();
+    expect(a.env.NORTHCX_OPERATION_ID).toBeUndefined();
     await a.context.update('set', 'topic-A-turn-2', a.send);
     await expect(a.handler('{"action":"clear","sequence":1}', a.extensionCtx)).rejects.toThrow(
       'Stale operation cleanup',
     );
-    expect(a.env.LOBEHUB_OPERATION_ID).toBe('topic-A-turn-2');
-    expect(b.env.LOBEHUB_OPERATION_ID).toBe('topic-B-turn-1');
+    expect(a.env.NORTHCX_OPERATION_ID).toBe('topic-A-turn-2');
+    expect(b.env.NORTHCX_OPERATION_ID).toBe('topic-B-turn-1');
     await a.context.update('clear', null, a.send);
     await a.context.update('set', '', a.send);
-    expect(a.env.LOBEHUB_OPERATION_ID).toBe('');
+    expect(a.env.NORTHCX_OPERATION_ID).toBe('');
     await a.context.update('clear', null, a.send);
     await a.context.update('set', null, a.send);
-    expect(a.env.LOBEHUB_OPERATION_ID).toBeUndefined();
+    expect(a.env.NORTHCX_OPERATION_ID).toBeUndefined();
   });
 
   it('cancels pending confirmation and removes resources even during preparation', async () => {

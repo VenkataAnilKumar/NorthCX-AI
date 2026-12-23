@@ -5,7 +5,7 @@ import { getTestDB } from '@/database/core/getTestDB';
 import { goalExplorationSnapshot } from '@/database/models/goalExploration';
 import { TaskModel } from '@/database/models/task';
 import { taskTopics, topics } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { GoalService } from './GoalService';
 import { managerSnapshot } from './manager/turnState';
@@ -18,7 +18,7 @@ import {
 } from './marks';
 import { registerGoalServiceTestCleanup } from './testUtils';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'goal-mark-test-user';
 
 registerGoalServiceTestCleanup(serverDB, userId);

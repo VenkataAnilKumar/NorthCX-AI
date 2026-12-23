@@ -2,7 +2,7 @@ import { MemoryManifest } from '@northcx/builtin-tool-memory';
 import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
 import { type AgentPluginMode } from '@northcx/types';
 
-import { type LobeAgentChatConfig } from '@/types/agent';
+import { type NorthCXAgentChatConfig } from '@/types/agent';
 
 /**
  * Memory and web browsing are runtime-managed builtin tools: the shared engine
@@ -18,7 +18,7 @@ import { type LobeAgentChatConfig } from '@/types/agent';
  */
 const CAPABILITY_CONFIG_PATCHES: Record<
   string,
-  { off: Partial<LobeAgentChatConfig>; on: Partial<LobeAgentChatConfig> }
+  { off: Partial<NorthCXAgentChatConfig>; on: Partial<NorthCXAgentChatConfig> }
 > = {
   [MemoryManifest.identifier]: {
     off: { memory: { enabled: false } },
@@ -43,7 +43,7 @@ export const isCapabilityTool = (identifier: string): boolean =>
 export const resolveCapabilityConfigPatch = (
   identifier: string,
   mode: AgentPluginMode,
-): Partial<LobeAgentChatConfig> | undefined => {
+): Partial<NorthCXAgentChatConfig> | undefined => {
   const patches = CAPABILITY_CONFIG_PATCHES[identifier];
   if (!patches) return undefined;
 

@@ -83,7 +83,7 @@ const withDerivedTokens = ({
   treeItemHeight: scale.controlHeight,
 });
 
-// The px values live in densityScale.ts. The matching --lobe-density-* CSS variables are
+// The px values live in densityScale.ts. The matching --northcx-density-* CSS variables are
 // generated from that file into density.stylex.ts / densityTheme.ts (scripts/densityTokens.mts).
 export const DENSITY_TOKENS: Record<InterfaceDensity, DensityTokens> = {
   compact: withDerivedTokens(DENSITY_SCALE.compact),

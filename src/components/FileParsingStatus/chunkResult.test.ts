@@ -4,7 +4,7 @@ import { AsyncTaskErrorType, AsyncTaskStatus } from '@/types/asyncTask';
 
 import { getEmptyChunkState, isZeroChunkResult } from './chunkResult';
 
-// https://github.com/lobehub/lobehub/issues/18051
+// https://github.com/northcx/northcx/issues/18051
 describe('isZeroChunkResult', () => {
   it('treats a finished chunking task with zero chunks as an empty result', () => {
     expect(isZeroChunkResult({ chunkCount: 0, chunkingStatus: AsyncTaskStatus.Success })).toBe(
@@ -46,7 +46,7 @@ describe('isZeroChunkResult', () => {
   });
 });
 
-// https://github.com/lobehub/lobehub/issues/18051
+// https://github.com/northcx/northcx/issues/18051
 describe('getEmptyChunkState', () => {
   it('says "not parsed" when no chunking task ever ran', () => {
     expect(getEmptyChunkState({ chunkCount: null, chunkingStatus: null })).toBe('notParsed');

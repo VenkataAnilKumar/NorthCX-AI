@@ -15,10 +15,10 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { ExpertiseModel } from '../expertise';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'expertise-writes-user';
 const otherUserId = 'expertise-writes-other';
@@ -583,7 +583,7 @@ describe('ExpertiseModel lesson writes', () => {
     const lesson = await seedLesson('P-01');
 
     await serverDB.transaction(async (tx) => {
-      const m = new ExpertiseModel(tx as unknown as LobeChatDatabase, userId);
+      const m = new ExpertiseModel(tx as unknown as NorthCXDatabase, userId);
       const locked = await m.lockLesson(lesson.id);
       await m.insertLessonRevision({
         changedBy: 'user',

@@ -29,12 +29,12 @@ describe('repositorySlug', () => {
   });
 
   it('reads owner/name from a repository URL', () => {
-    expect(repositorySlug(withUrl('https://github.com/lobehub/lobehub'))).toBe('lobehub/lobehub');
+    expect(repositorySlug(withUrl('https://github.com/northcx/northcx'))).toBe('northcx/northcx');
   });
 
   it('drops a .git suffix', () => {
-    expect(repositorySlug(withUrl('https://github.com/lobehub/lobe.id.git'))).toBe(
-      'lobehub/lobe.id',
+    expect(repositorySlug(withUrl('https://github.com/northcx/mail.example.com.git'))).toBe(
+      'northcx/mail.example.com',
     );
   });
 
@@ -72,7 +72,9 @@ describe('selectionWithFolder', () => {
 });
 
 describe('projectStartEnvironmentId', () => {
-  const git = { sources: [{ kind: 'git' as const, url: 'https://github.com/lobehub/lobe-write' }] };
+  const git = {
+    sources: [{ kind: 'git' as const, url: 'https://github.com/northcx/northcx-write' }],
+  };
 
   it('is the project environment that checks out a repository', () => {
     expect(projectStartEnvironmentId([{ configuration: git, id: 'env-project' }])).toBe(

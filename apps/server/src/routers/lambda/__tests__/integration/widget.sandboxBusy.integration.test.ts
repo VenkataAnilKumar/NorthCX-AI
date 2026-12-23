@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { widgetRuns, widgets } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { and, eq } from 'drizzle-orm';
@@ -14,7 +14,7 @@ import { widgetRouter } from '../../widget';
 import { signedCallbackRequest } from './callbackRequest';
 import { cleanupTestUser, createTestUser } from './setup';
 
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
@@ -74,7 +74,7 @@ const statScript = {
  * stale-lease recovery, instead of closing as failed until its next slot.
  */
 describe('widget scheduled runs when the sandbox is busy', { timeout: 60_000 }, () => {
-  let db: LobeChatDatabase;
+  let db: NorthCXDatabase;
   let ownerId: string;
 
   // The first call migrates the in-memory database; keep it out of the per-test hook budget.

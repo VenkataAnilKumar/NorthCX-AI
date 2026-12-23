@@ -30,7 +30,7 @@ vi.mock('@/database/models/topic', () => ({
 const account = {
   agentId: 'agt_1',
   id: 'acc_1',
-  identifier: 'agent@lobe.id',
+  identifier: 'agent@mail.example.com',
   kind: 'mail',
   userId: 'user_1',
   workspaceId: null,
@@ -44,7 +44,7 @@ const message = {
   subject: 'Re: hello',
   text: 'ping',
   threadKey: '<root@example.com>',
-  to: 'agent@lobe.id',
+  to: 'agent@mail.example.com',
 } as any;
 
 const waker = createAgentInboundWaker({} as any);

@@ -31,7 +31,7 @@ beforeEach(() => {
     composioServers: [],
     connectors: [],
     installedPlugins: [],
-    lobehubSkillServers: [],
+    northcxSkillServers: [],
     uninstalledBuiltinTools: [],
   } as any);
 });
@@ -42,7 +42,7 @@ afterEach(() => {
 
 describe('createBrowserContextFactProviders', () => {
   it('reports no connector features when the server config store is not mounted', () => {
-    expect(resolveBrowserConnectorFeatures()).toEqual({ composio: false, lobehubSkill: false });
+    expect(resolveBrowserConnectorFeatures()).toEqual({ composio: false, northcxSkill: false });
   });
 
   it('reuses the prefetched agent list and only queries when it is missing', async () => {
@@ -100,13 +100,13 @@ describe('createBrowserContextFactProviders', () => {
     ]);
   });
 
-  it('treats only active Composio connections and every installed LobeHub skill provider as connected', async () => {
+  it('treats only active Composio connections and every installed NorthCX skill provider as connected', async () => {
     useToolStore.setState({
       composioServers: [
         { identifier: 'gmail', status: ComposioServerStatus.ACTIVE },
         { identifier: 'slack', status: ComposioServerStatus.PENDING_AUTH },
       ],
-      lobehubSkillServers: [{ identifier: 'linear', isConnected: false }],
+      northcxSkillServers: [{ identifier: 'linear', isConnected: false }],
     } as any);
 
     const connected = await createBrowserContextFactProviders().listConnectedConnectorIds!();
@@ -115,10 +115,10 @@ describe('createBrowserContextFactProviders', () => {
   });
 
   it('reports the builtins the user uninstalled', async () => {
-    useToolStore.setState({ uninstalledBuiltinTools: ['lobe-gone'] } as any);
+    useToolStore.setState({ uninstalledBuiltinTools: ['northcx-gone'] } as any);
 
     await expect(createBrowserContextFactProviders().listUninstalledBuiltinIds!()).resolves.toEqual(
-      ['lobe-gone'],
+      ['northcx-gone'],
     );
   });
 

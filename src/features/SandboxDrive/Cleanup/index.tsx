@@ -28,7 +28,7 @@ const styles = stylex.create({
     borderTopStyle: 'solid',
     borderTopWidth: 1,
     bottom: 0,
-    paddingBlock: densityTokens['--lobe-density-content-gap'],
+    paddingBlock: densityTokens['--northcx-density-content-gap'],
     position: 'sticky',
   },
   bar: {

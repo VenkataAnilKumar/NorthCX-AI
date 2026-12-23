@@ -1,10 +1,10 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { UserMemoryModel } from '../model';
 
-const createModel = () => new UserMemoryModel({} as LobeChatDatabase, 'surface-test-user');
+const createModel = () => new UserMemoryModel({} as NorthCXDatabase, 'surface-test-user');
 
 const functionMembers = (target: object) =>
   Object.getOwnPropertyNames(target)

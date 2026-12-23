@@ -3,10 +3,10 @@ import { createInMemoryLinqWebhookDedupeStore } from '@northcx/agent-address-lin
 import type { EmailMessageDetail, EmailWebhookEvent } from '@northcx/agent-address-mail';
 import {
   checkInboundEmail,
-  LobeMailApiClient,
-  LobeMailApiError,
   markdownToHtml,
   markdownToPlainText,
+  NorthCXMailApiClient,
+  NorthCXMailApiError,
   parseRawHeaders,
   stripQuotedReply,
   verifyAgentMailSignature,
@@ -94,7 +94,7 @@ const messageIdOf = (detail: { id?: string } | null | undefined): string => deta
 export const createAgentMailProvider = (
   config: AgentMailProviderConfig,
 ): AgentAccountProvider<'mail'> => {
-  const client = new LobeMailApiClient({
+  const client = new NorthCXMailApiClient({
     apiKey: config.apiKey,
     baseUrl: config.apiBaseUrl,
     fetchImpl: config.fetchImpl,
@@ -163,7 +163,7 @@ export const createAgentMailProvider = (
         .catch((error) => {
           // A prefix the provider refuses is the caller's to fix, not a broken server: answer it
           // as the conflict it is, with the provider's own reason, instead of a generic 500.
-          if (error instanceof LobeMailApiError && error.status === 409)
+          if (error instanceof NorthCXMailApiError && error.status === 409)
             throw new AgentAccountError('identifier_taken', error.detail || error.message);
           throw error;
         });
@@ -215,7 +215,7 @@ export const createAgentMailProvider = (
       } catch (error) {
         // Release is idempotent by contract: an inbox that is already gone is
         // exactly the state a release asks for, so a retried revoke succeeds.
-        if (error instanceof LobeMailApiError && error.status === 404) return;
+        if (error instanceof NorthCXMailApiError && error.status === 404) return;
         throw error;
       }
     },

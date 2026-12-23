@@ -9,11 +9,11 @@ import { getCacheScope } from '@/libs/swr/useCacheScope';
 import { documentService } from '@/services/document';
 import { useGlobalStore } from '@/store/global';
 import type { StoreSetter } from '@/store/types';
-import { type LobeDocument } from '@/types/document';
+import { type NorthCXDocument } from '@/types/document';
 
 import { type PageState } from './initialState';
 import {
-  documentItemToLobeDocument,
+  documentItemToNorthCXDocument,
   isTempPageId,
   PAGE_LIST_KEY,
   pageDetailResource,
@@ -55,25 +55,25 @@ export class PagePrivateAction {
     });
     this.detail = createReplicaSlice(pageDetailResource, {
       actionPrefix: 'pageDetail',
-      entity: singleEntity<LobeDocument>((doc) => doc.id),
+      entity: singleEntity<NorthCXDocument>((doc) => doc.id),
       fetcher: async (pageId) => {
         const document = await documentService.getDocumentById(pageId);
-        return document ? documentItemToLobeDocument(document) : undefined;
+        return document ? documentItemToNorthCXDocument(document) : undefined;
       },
       get,
       // A miss keeps whatever is cached — the list may still hold the row.
       merge: (incoming) => incoming,
       set,
       stateKey: 'pageDetailReplica',
-      view: recordLens<PageState, LobeDocument>('pageDetailMap'),
+      view: recordLens<PageState, NorthCXDocument>('pageDetailMap'),
     });
     this.section = createReplicaSlice(pageSectionResource, {
       actionPrefix: 'pageSection',
-      entity: arrayEntity<LobeDocument>((doc) => doc.id),
+      entity: arrayEntity<NorthCXDocument>((doc) => doc.id),
       get,
       set,
       stateKey: 'pageSectionReplica',
-      view: recordLens<PageState, LobeDocument[]>('pageSectionMap'),
+      view: recordLens<PageState, NorthCXDocument[]>('pageSectionMap'),
     });
     this.sectionList = createReplicaSlice(pageSectionListResource, {
       actionPrefix: 'pageSectionList',
@@ -83,7 +83,7 @@ export class PagePrivateAction {
       view: recordLens<PageState, PageSectionListValue>('pageSectionListMap'),
     });
     // A rename or delete in the editor reaches the sidebar sections' rows too.
-    this.entity = linkReplicaEntity<LobeDocument>([
+    this.entity = linkReplicaEntity<NorthCXDocument>([
       this.list,
       this.detail,
       this.section,
@@ -91,7 +91,7 @@ export class PagePrivateAction {
     ]);
   }
 
-  insertListRow = (doc: LobeDocument): void => {
+  insertListRow = (doc: NorthCXDocument): void => {
     if (this.#get().pageListMap[PAGE_LIST_KEY]) {
       this.list.insertHead(PAGE_LIST_KEY, [doc]);
       return;
@@ -113,7 +113,7 @@ export class PagePrivateAction {
     );
   };
 
-  replaceListRow = (tempId: string, doc: LobeDocument): void => {
+  replaceListRow = (tempId: string, doc: NorthCXDocument): void => {
     this.list.update(PAGE_LIST_KEY, (data) =>
       data ? { ...data, items: data.items.map((item) => (item.id === tempId ? doc : item)) } : data,
     );

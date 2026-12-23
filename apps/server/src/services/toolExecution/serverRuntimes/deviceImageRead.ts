@@ -6,11 +6,11 @@ import debug from 'debug';
 import { basename, dirname, isAbsolute } from 'pathe';
 
 import { businessFileUploadCheck } from '@/business/server/lambda-routers/file';
-import type { LobeChatDatabase, Transaction } from '@/database/type';
+import type { NorthCXDatabase, Transaction } from '@/database/type';
 import { deviceGateway } from '@/server/services/deviceGateway';
 import { FileService } from '@/server/services/file';
 
-const log = debug('lobe-server:device-image-read');
+const log = debug('northcx-server:device-image-read');
 
 /** What `readLocalImageFile` returns when the device could not upload the image. */
 const UPLOAD_UNAVAILABLE = /^\[Image: [^\n]*\] \(upload unavailable/;
@@ -30,7 +30,7 @@ interface DeviceImageReadContext {
   deviceWorkspaceId?: string;
   /** The workspace the uploaded file belongs to. */
   getContentWorkspaceId: () => Promise<string | undefined>;
-  serverDB?: LobeChatDatabase;
+  serverDB?: NorthCXDatabase;
   userId: string;
 }
 
@@ -38,7 +38,7 @@ interface DeviceImageReadContext {
  * Lets the model see an image the device could only name.
  *
  * `readFile` on a device uploads an image with the device's own credentials. A
- * LobeHub-managed device never gives those to a tool (`getToolAuth` in
+ * NorthCX-managed device never gives those to a tool (`getToolAuth` in
  * `lh connect`), so its image reads come back as an
  * `[Image: …] (upload unavailable …)` placeholder and the model cannot see an
  * image it has just made. The server reads the same file over the gateway and

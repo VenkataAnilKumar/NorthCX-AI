@@ -56,8 +56,8 @@ const styles = stylex.create({
   previewLines: {
     overflowY: 'auto',
     flex: '1',
-    paddingBlock: densityTokens['--lobe-density-content-gap'],
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingBlock: densityTokens['--northcx-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
   },
   note: { backgroundColor: 'transparent', backgroundImage: 'none' },
   noteDivider: {

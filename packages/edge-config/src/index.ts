@@ -4,7 +4,7 @@ import { redisEnv } from '@/envs/redis';
 
 import type { EdgeConfigData, EdgeConfigKeys } from './types';
 
-const debug = createDebug('lobe-server:edge-config');
+const debug = createDebug('northcx-server:edge-config');
 
 /**
  * Reads Edge Config items from the internal Redis: the values of the items that are set.

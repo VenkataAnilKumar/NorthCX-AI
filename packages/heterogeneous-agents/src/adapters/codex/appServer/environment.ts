@@ -7,10 +7,10 @@ import type { ThreadStartParams } from './protocol';
  * The workspace is run-scoped too: runs from different workspaces share one app-server.
  */
 const CODEX_PROVENANCE_KEYS = [
-  'LOBEHUB_AGENT_ID',
-  'LOBEHUB_OPERATION_ID',
-  'LOBEHUB_TOPIC_ID',
-  'LOBEHUB_WORKSPACE_ID',
+  'NORTHCX_AGENT_ID',
+  'NORTHCX_OPERATION_ID',
+  'NORTHCX_TOPIC_ID',
+  'NORTHCX_WORKSPACE_ID',
 ] as const;
 
 const isProvenanceKey = (key: string) => (CODEX_PROVENANCE_KEYS as readonly string[]).includes(key);

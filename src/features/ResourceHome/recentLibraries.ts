@@ -7,8 +7,8 @@ import { useSyncExternalStore } from 'react';
  * globally unique and the section intersects them with the active scope's
  * list, so one map serves every workspace.
  */
-const STORAGE_KEY = 'LOBE_DOCS_RECENT_LIBRARIES';
-const CHANGE_EVENT = 'lobe-docs-recent-libraries';
+const STORAGE_KEY = 'NORTHCX_DOCS_RECENT_LIBRARIES';
+const CHANGE_EVENT = 'northcx-docs-recent-libraries';
 /** Visits kept; older entries fall off so the map stays bounded. */
 const MAX_ENTRIES = 50;
 

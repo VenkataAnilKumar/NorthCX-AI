@@ -1,7 +1,7 @@
 name = "no-transactions-in-models"
 builtInAgent = "basic-structured"
 instruction = """
-You are reviewing one file from the LobeHub database package's models layer (packages/database/src/models).
+You are reviewing one file from the NorthCX database package's models layer (packages/database/src/models).
 
 Team rule: the models layer holds one Model class per aggregate. An aggregate is a root table plus the rows it owns. When a write path composes SEVERAL AGGREGATES in one transaction — for example binding a project directory by upserting an environment, its instance, a project link and a directory row, each of which has a lifecycle of its own — that flow belongs in a Repository under packages/database/src/repositories, not in a Model. Models own their aggregate; repositories own cross-aggregate units of work and compose the models.
 

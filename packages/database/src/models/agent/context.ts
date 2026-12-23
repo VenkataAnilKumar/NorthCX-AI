@@ -1,4 +1,4 @@
-import type { LobeAgentAgencyConfig } from '@northcx/types';
+import type { NorthCXAgentAgencyConfig } from '@northcx/types';
 import { DEFAULT_WORKSPACE_AGENT_SELECTION_POLICIES } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import type { SQL } from 'drizzle-orm';
@@ -15,7 +15,7 @@ import {
   documents,
   sessions,
 } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { NorthCXDatabase, Transaction } from '../../type';
 import {
   collectBoundDeviceIds,
   sanitizeAgencyConfigsForWorkspace,
@@ -34,32 +34,32 @@ export interface AgentModelContext {
   agentsToSessionsOwnership: () => SQL | undefined;
   assertFixedExecutionTarget: (
     agentWorkspaceId: string | null,
-    agencyConfig: LobeAgentAgencyConfig | null | undefined,
+    agencyConfig: NorthCXAgentAgencyConfig | null | undefined,
     visibility?: AgentVisibility | null,
   ) => Promise<void>;
   assertWorkspaceDeviceBinding: (
     agentWorkspaceId: string | null,
-    agencyConfig: PartialDeep<LobeAgentAgencyConfig> | null | undefined,
-    storedConfig?: LobeAgentAgencyConfig | null,
+    agencyConfig: PartialDeep<NorthCXAgentAgencyConfig> | null | undefined,
+    storedConfig?: NorthCXAgentAgencyConfig | null,
   ) => Promise<void>;
   collectBoundDeviceIds: (
-    agencyConfig: PartialDeep<LobeAgentAgencyConfig> | null | undefined,
+    agencyConfig: PartialDeep<NorthCXAgentAgencyConfig> | null | undefined,
   ) => string[];
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   documentsOwnership: () => SQL | undefined;
   ownership: () => SQL | undefined;
   sanitizeAgencyConfigForWorkspace: (
-    db: LobeChatDatabase | Transaction,
+    db: NorthCXDatabase | Transaction,
     targetWorkspaceId: string,
-    agencyConfigs: Array<LobeAgentAgencyConfig | null | undefined>,
+    agencyConfigs: Array<NorthCXAgentAgencyConfig | null | undefined>,
     options?: { viewerUserId?: string },
-  ) => Promise<Array<LobeAgentAgencyConfig | null>>;
+  ) => Promise<Array<NorthCXAgentAgencyConfig | null>>;
   sessionsOwnership: () => SQL | undefined;
   trashScope: () => SQL | undefined;
   userId: string;
   withWorkspaceSelectionPolicyDefaults: (
-    agencyConfig: LobeAgentAgencyConfig | null | undefined,
-  ) => LobeAgentAgencyConfig | null | undefined;
+    agencyConfig: NorthCXAgentAgencyConfig | null | undefined,
+  ) => NorthCXAgentAgencyConfig | null | undefined;
   workspaceId?: string;
 }
 
@@ -131,8 +131,8 @@ export const createAgentModelContext = ({
      * on the intentionally different legacy fallbacks for missing values.
      */
     withWorkspaceSelectionPolicyDefaults: (
-      agencyConfig: LobeAgentAgencyConfig | null | undefined,
-    ): LobeAgentAgencyConfig | null | undefined => {
+      agencyConfig: NorthCXAgentAgencyConfig | null | undefined,
+    ): NorthCXAgentAgencyConfig | null | undefined => {
       if (!ctx.workspaceId) return agencyConfig;
 
       return {
@@ -142,7 +142,7 @@ export const createAgentModelContext = ({
     },
 
     collectBoundDeviceIds: (
-      agencyConfig: PartialDeep<LobeAgentAgencyConfig> | null | undefined,
+      agencyConfig: PartialDeep<NorthCXAgentAgencyConfig> | null | undefined,
     ): string[] => collectBoundDeviceIds(agencyConfig),
 
     /**
@@ -150,11 +150,11 @@ export const createAgentModelContext = ({
      * `sanitizeAgencyConfigsForWorkspace` in `utils/agencyConfigDevices`.
      */
     sanitizeAgencyConfigForWorkspace: (
-      db: LobeChatDatabase | Transaction,
+      db: NorthCXDatabase | Transaction,
       targetWorkspaceId: string,
-      agencyConfigs: Array<LobeAgentAgencyConfig | null | undefined>,
+      agencyConfigs: Array<NorthCXAgentAgencyConfig | null | undefined>,
       options?: { viewerUserId?: string },
-    ): Promise<Array<LobeAgentAgencyConfig | null>> =>
+    ): Promise<Array<NorthCXAgentAgencyConfig | null>> =>
       sanitizeAgencyConfigsForWorkspace(db, targetWorkspaceId, agencyConfigs, options),
 
     /**
@@ -175,8 +175,8 @@ export const createAgentModelContext = ({
      */
     assertWorkspaceDeviceBinding: async (
       agentWorkspaceId: string | null,
-      agencyConfig: PartialDeep<LobeAgentAgencyConfig> | null | undefined,
-      storedConfig?: LobeAgentAgencyConfig | null,
+      agencyConfig: PartialDeep<NorthCXAgentAgencyConfig> | null | undefined,
+      storedConfig?: NorthCXAgentAgencyConfig | null,
     ): Promise<void> => {
       if (!agentWorkspaceId) return;
       const existing = new Set(ctx.collectBoundDeviceIds(storedConfig));
@@ -220,7 +220,7 @@ export const createAgentModelContext = ({
      */
     assertFixedExecutionTarget: async (
       agentWorkspaceId: string | null,
-      agencyConfig: LobeAgentAgencyConfig | null | undefined,
+      agencyConfig: NorthCXAgentAgencyConfig | null | undefined,
       visibility?: AgentVisibility | null,
     ): Promise<void> => {
       if (!agentWorkspaceId || agencyConfig?.executionTargetSelectionPolicy !== 'fixed') return;

@@ -11,12 +11,12 @@ import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfi
 import { useToolStore } from '@/store/tool';
 import {
   composioStoreSelectors,
-  lobehubSkillStoreSelectors,
   mcpStoreSelectors,
+  northcxSkillStoreSelectors,
   pluginSelectors,
 } from '@/store/tool/selectors';
 import { ComposioServerStatus } from '@/store/tool/slices/composioStore/types';
-import { LobehubSkillStatus } from '@/store/tool/slices/lobehubSkillStore/types';
+import { NorthCXSkillStatus } from '@/store/tool/slices/northcxSkillStore/types';
 
 import type { InstallPluginParams } from '../../types';
 
@@ -32,7 +32,7 @@ const InstallPluginIntervention = memo<BuiltinInterventionProps<InstallPluginPar
     const { identifier, source } = args;
     const { t } = useTranslation('chat');
     const isComposioEnabled = useServerConfigStore(serverConfigSelectors.enableComposio);
-    const isLobehubSkillEnabled = useServerConfigStore(serverConfigSelectors.enableLobehubSkill);
+    const isNorthCXSkillEnabled = useServerConfigStore(serverConfigSelectors.enableNorthCXSkill);
 
     // Tool store selectors
     const isPluginInstalled = useToolStore((s) => pluginSelectors.isPluginInstalled(identifier)(s));
@@ -42,9 +42,9 @@ const InstallPluginIntervention = memo<BuiltinInterventionProps<InstallPluginPar
       composioStoreSelectors.getServers(s).find((srv) => srv.identifier === identifier),
     );
 
-    // Get LobehubSkill server state
-    const lobehubSkillServer = useToolStore((s) =>
-      lobehubSkillStoreSelectors.getServers(s).find((srv) => srv.identifier === identifier),
+    // Get NorthCXSkill server state
+    const northcxSkillServer = useToolStore((s) =>
+      northcxSkillStoreSelectors.getServers(s).find((srv) => srv.identifier === identifier),
     );
 
     // Get Market MCP plugin info
@@ -57,13 +57,13 @@ const InstallPluginIntervention = memo<BuiltinInterventionProps<InstallPluginPar
 
     const connector = resolveConnectorCatalogItem(identifier, {
       composio: isComposioEnabled,
-      lobehub: isLobehubSkillEnabled,
+      northcx: isNorthCXSkillEnabled,
     });
     const composioAppInfo = connector?.type === 'composio' ? connector.serverType : undefined;
     const isComposio = source === 'official' && !!composioAppInfo;
 
-    const lobehubSkillProviderInfo = connector?.type === 'lobehub' ? connector.provider : undefined;
-    const isLobehubSkill = source === 'official' && !!lobehubSkillProviderInfo;
+    const northcxSkillProviderInfo = connector?.type === 'northcx' ? connector.provider : undefined;
+    const isNorthCXSkill = source === 'official' && !!northcxSkillProviderInfo;
 
     // Render success state (already installed)
     if (isPluginInstalled) {
@@ -73,20 +73,20 @@ const InstallPluginIntervention = memo<BuiltinInterventionProps<InstallPluginPar
           align="center"
           gap={12}
           style={{
-            background: 'var(--lobe-fill-tertiary)',
+            background: 'var(--northcx-fill-tertiary)',
             borderRadius: 8,
             padding: 16,
           }}
         >
-          <CheckCircle size="1em" style={{ color: 'var(--lobe-success-6)' }} />
+          <CheckCircle size="1em" style={{ color: 'var(--northcx-success-6)' }} />
           <Flexbox gap={4}>
             <span style={{ fontWeight: 600 }}>
-              {isComposio || isLobehubSkill
+              {isComposio || isNorthCXSkill
                 ? t('agentBuilder.installPlugin.connectedAndEnabled')
                 : t('agentBuilder.installPlugin.installedAndEnabled')}
             </span>
-            <span style={{ color: 'var(--lobe-text-secondary)', fontSize: 12 }}>
-              {composioAppInfo?.label || lobehubSkillProviderInfo?.label || identifier}
+            <span style={{ color: 'var(--northcx-text-secondary)', fontSize: 12 }}>
+              {composioAppInfo?.label || northcxSkillProviderInfo?.label || identifier}
             </span>
           </Flexbox>
         </Flexbox>
@@ -101,7 +101,7 @@ const InstallPluginIntervention = memo<BuiltinInterventionProps<InstallPluginPar
       return (
         <Flexbox
           gap={12}
-          style={{ background: 'var(--lobe-fill-tertiary)', borderRadius: 8, padding: 16 }}
+          style={{ background: 'var(--northcx-fill-tertiary)', borderRadius: 8, padding: 16 }}
         >
           <Flexbox horizontal align="center" gap={12}>
             {icon ? (
@@ -118,9 +118,11 @@ const InstallPluginIntervention = memo<BuiltinInterventionProps<InstallPluginPar
             <Flexbox flex={1} gap={4}>
               <Flexbox horizontal align="center" gap={8}>
                 <span style={{ fontWeight: 600 }}>{composioAppInfo?.label || identifier}</span>
-                <span style={{ color: 'var(--lobe-text-tertiary)', fontSize: 12 }}>Composio</span>
+                <span style={{ color: 'var(--northcx-text-tertiary)', fontSize: 12 }}>
+                  Composio
+                </span>
               </Flexbox>
-              <span style={{ color: 'var(--lobe-text-secondary)', fontSize: 12 }}>
+              <span style={{ color: 'var(--northcx-text-secondary)', fontSize: 12 }}>
                 {isPendingAuth
                   ? t('agentBuilder.installPlugin.requiresAuth')
                   : t('agentBuilder.installPlugin.clickApproveToConnect')}
@@ -131,24 +133,24 @@ const InstallPluginIntervention = memo<BuiltinInterventionProps<InstallPluginPar
       );
     }
 
-    // Render LobehubSkill provider
-    if (isLobehubSkill) {
+    // Render NorthCXSkill provider
+    if (isNorthCXSkill) {
       const icon =
-        typeof lobehubSkillProviderInfo?.icon === 'string'
-          ? lobehubSkillProviderInfo.icon
+        typeof northcxSkillProviderInfo?.icon === 'string'
+          ? northcxSkillProviderInfo.icon
           : undefined;
       const isNotConnected =
-        !lobehubSkillServer || lobehubSkillServer.status !== LobehubSkillStatus.CONNECTED;
+        !northcxSkillServer || northcxSkillServer.status !== NorthCXSkillStatus.CONNECTED;
 
       return (
         <Flexbox
           gap={12}
-          style={{ background: 'var(--lobe-fill-tertiary)', borderRadius: 8, padding: 16 }}
+          style={{ background: 'var(--northcx-fill-tertiary)', borderRadius: 8, padding: 16 }}
         >
           <Flexbox horizontal align="center" gap={12}>
             {icon ? (
               <img
-                alt={lobehubSkillProviderInfo?.label || identifier}
+                alt={northcxSkillProviderInfo?.label || identifier}
                 height={40}
                 src={icon}
                 style={{ borderRadius: 8 }}
@@ -160,13 +162,13 @@ const InstallPluginIntervention = memo<BuiltinInterventionProps<InstallPluginPar
             <Flexbox flex={1} gap={4}>
               <Flexbox horizontal align="center" gap={8}>
                 <span style={{ fontWeight: 600 }}>
-                  {lobehubSkillProviderInfo?.label || identifier}
+                  {northcxSkillProviderInfo?.label || identifier}
                 </span>
-                <span style={{ color: 'var(--lobe-text-tertiary)', fontSize: 12 }}>
+                <span style={{ color: 'var(--northcx-text-tertiary)', fontSize: 12 }}>
                   NorthCX Skill
                 </span>
               </Flexbox>
-              <span style={{ color: 'var(--lobe-text-secondary)', fontSize: 12 }}>
+              <span style={{ color: 'var(--northcx-text-secondary)', fontSize: 12 }}>
                 {isNotConnected
                   ? t('agentBuilder.installPlugin.requiresAuth')
                   : t('agentBuilder.installPlugin.clickApproveToConnect')}
@@ -186,7 +188,7 @@ const InstallPluginIntervention = memo<BuiltinInterventionProps<InstallPluginPar
     return (
       <Flexbox
         gap={12}
-        style={{ background: 'var(--lobe-fill-tertiary)', borderRadius: 8, padding: 16 }}
+        style={{ background: 'var(--northcx-fill-tertiary)', borderRadius: 8, padding: 16 }}
       >
         <Flexbox horizontal align="center" gap={12}>
           {pluginIcon && typeof pluginIcon === 'string' && pluginIcon.startsWith('http') ? (
@@ -203,9 +205,11 @@ const InstallPluginIntervention = memo<BuiltinInterventionProps<InstallPluginPar
           <Flexbox flex={1} gap={4}>
             <Flexbox horizontal align="center" gap={8}>
               <span style={{ fontWeight: 600 }}>{pluginName}</span>
-              <span style={{ color: 'var(--lobe-text-tertiary)', fontSize: 12 }}>{pluginType}</span>
+              <span style={{ color: 'var(--northcx-text-tertiary)', fontSize: 12 }}>
+                {pluginType}
+              </span>
             </Flexbox>
-            <span style={{ color: 'var(--lobe-text-secondary)', fontSize: 12 }}>
+            <span style={{ color: 'var(--northcx-text-secondary)', fontSize: 12 }}>
               {t('agentBuilder.installPlugin.clickApproveToInstall')}
             </span>
           </Flexbox>

@@ -153,7 +153,7 @@ describe('environment stop between tool steps', () => {
       },
     ]);
     await fixture.step([
-      { ...call(), identifier: 'lobe-web-browsing', apiName: 'search', executor: 'server' },
+      { ...call(), identifier: 'northcx-web-browsing', apiName: 'search', executor: 'server' },
     ]);
     expect(fixture.execute).not.toHaveBeenCalled();
     expect(dispatchClient).not.toHaveBeenCalled();

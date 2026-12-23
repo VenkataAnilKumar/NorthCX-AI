@@ -15,7 +15,7 @@ import { redisService } from '@/server/services/redis';
 import { canWriteScmScope, sanitizeReturnTo } from '@/server/services/scm/scope';
 import { redirectToPath } from '@/server/utils/redirectToPath';
 
-const log = debug('lobe-server:linear:callback');
+const log = debug('northcx-server:linear:callback');
 
 /** Where the user lands after connecting; the page reads `installed=…` or `error=…`. */
 export const LINEAR_SETTINGS_PATH = '/settings/integrations/linear';
@@ -47,7 +47,7 @@ export const linearCallback = async (c: Context): Promise<Response> => {
   const statePayload = state ? await redisService.linear.consumeOAuthState(state) : null;
   if (!statePayload) return redirectToSettings({ error: 'invalid_state' });
 
-  const { lobeUserId: userId, returnTo } = statePayload;
+  const { northcxUserId: userId, returnTo } = statePayload;
   const workspaceId = statePayload.workspaceId ?? null;
 
   const session = await auth.api.getSession({ headers: c.req.raw.headers }).catch((error) => {

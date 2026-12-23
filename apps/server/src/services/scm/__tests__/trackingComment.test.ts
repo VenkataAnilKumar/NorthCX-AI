@@ -18,10 +18,10 @@ const marker = {
 describe('tracking comment', () => {
   it('hides the identity in a link reference definition that round-trips', () => {
     const body = buildTrackingComment({ marker, updatedAt: new Date('2026-09-20T15:12:00Z') });
-    expect(body.startsWith('[lobehub]: #')).toBe(true);
+    expect(body.startsWith('[northcx]: #')).toBe(true);
     expect(parseTrackingMarker(body)).toEqual(marker);
     expect(parseTrackingMarker('just a comment')).toBeNull();
-    expect(parseTrackingMarker('[lobehub]: #not-base64-json')).toBeNull();
+    expect(parseTrackingMarker('[northcx]: #not-base64-json')).toBeNull();
     expect(encodeTrackingMarker(marker)).not.toContain('scr_1');
   });
 

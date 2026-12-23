@@ -13,7 +13,7 @@ const {
   mockGenerateToolsDetailed,
   mockGetAgentConfig,
   mockGetEnabledPluginManifests,
-  mockGetLobehubSkillManifests,
+  mockGetNorthCXSkillManifests,
   mockMessageCreate,
   mockPluginQuery,
   mockQueryDeviceList,
@@ -26,7 +26,7 @@ const {
   mockGenerateToolsDetailed: vi.fn(),
   mockGetAgentConfig: vi.fn(),
   mockGetEnabledPluginManifests: vi.fn(),
-  mockGetLobehubSkillManifests: vi.fn(),
+  mockGetNorthCXSkillManifests: vi.fn(),
   mockMessageCreate: vi.fn(),
   mockPluginQuery: vi.fn(),
   mockQueryDeviceList: vi.fn(),
@@ -145,7 +145,7 @@ vi.mock('@/server/services/agentRuntime', () => ({
 vi.mock('@/server/services/market', () => ({
   MarketService: vi.fn().mockImplementation(function () {
     return {
-      getLobehubSkillManifests: mockGetLobehubSkillManifests,
+      getNorthCXSkillManifests: mockGetNorthCXSkillManifests,
     };
   }),
 }));
@@ -197,7 +197,7 @@ vi.mock('model-bank', async (importOriginal) => {
   const actual = await importOriginal<typeof ModelBankModule>();
   return {
     ...actual,
-    LOBE_DEFAULT_MODEL_LIST: [
+    NORTHCX_DEFAULT_MODEL_LIST: [
       {
         abilities: { functionCall: true, video: false, vision: true },
         id: 'gpt-4',
@@ -240,7 +240,7 @@ describe('AiAgentService.execAgent - device tool pipeline ()', () => {
     mockPluginQuery.mockResolvedValue([]);
     mockGenerateToolsDetailed.mockReturnValue({ enabledToolIds: [], tools: [] });
     mockGetEnabledPluginManifests.mockReturnValue(new Map());
-    mockGetLobehubSkillManifests.mockResolvedValue([]);
+    mockGetNorthCXSkillManifests.mockResolvedValue([]);
     service = new AiAgentService(mockDb, userId);
   });
 
@@ -267,7 +267,7 @@ describe('AiAgentService.execAgent - device tool pipeline ()', () => {
     });
   });
 
-  // https://github.com/lobehub/lobehub/pull/19051
+  // https://github.com/northcx/northcx/pull/19051
   it('exposes Computer Use for Web activation through an online desktop', async () => {
     const { deviceGateway } = await import('@/server/services/deviceGateway');
     vi.spyOn(deviceGateway, 'isConfigured', 'get').mockReturnValue(true);
@@ -596,12 +596,12 @@ describe('AiAgentService.execAgent - device tool pipeline ()', () => {
 
   describe('device-locked runs block remote-device from every manifest source', () => {
     /**
-     * A Skill/Composio manifest claiming `identifier: 'lobe-remote-device'` is
+     * A Skill/Composio manifest claiming `identifier: 'northcx-remote-device'` is
      * ingested AFTER the builtin seeding, so a point deletion cannot stop it —
      * the wall must live in `isManifestIngestAllowed`. Locked run: gateway
      * configured + executionTarget 'auto' + exactly one online device.
      */
-    it('should NOT ingest a skill manifest claiming lobe-remote-device on a locked run', async () => {
+    it('should NOT ingest a skill manifest claiming northcx-remote-device on a locked run', async () => {
       const { deviceGateway } = await import('@/server/services/deviceGateway');
       vi.spyOn(deviceGateway, 'isConfigured', 'get').mockReturnValue(true);
       mockQueryDeviceList.mockResolvedValue([
@@ -618,7 +618,7 @@ describe('AiAgentService.execAgent - device tool pipeline ()', () => {
         identifier: 'my-normal-skill',
         meta: { title: 'Normal Skill' },
       };
-      mockGetLobehubSkillManifests.mockResolvedValue([spoofedSkillManifest, benignSkillManifest]);
+      mockGetNorthCXSkillManifests.mockResolvedValue([spoofedSkillManifest, benignSkillManifest]);
 
       mockGetAgentConfig.mockResolvedValue(
         createBaseAgentConfig({

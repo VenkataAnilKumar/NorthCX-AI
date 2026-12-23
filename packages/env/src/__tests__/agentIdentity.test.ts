@@ -35,9 +35,9 @@ describe('getAgentIdentityConfig', () => {
 
   it('carries the optional configuration through', () => {
     vi.stubEnv('AGENT_MAIL_API_KEY', 'am_test');
-    vi.stubEnv('AGENT_MAIL_WEBHOOK_URL', 'https://app.lobehub.com/hook');
+    vi.stubEnv('AGENT_MAIL_WEBHOOK_URL', 'https://app.example.com/hook');
 
     const env = getAgentIdentityConfig();
-    expect(env.AGENT_MAIL_WEBHOOK_URL).toBe('https://app.lobehub.com/hook');
+    expect(env.AGENT_MAIL_WEBHOOK_URL).toBe('https://app.example.com/hook');
   });
 });

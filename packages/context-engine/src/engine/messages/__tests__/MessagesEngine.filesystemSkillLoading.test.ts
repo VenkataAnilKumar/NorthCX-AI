@@ -19,7 +19,7 @@ const createParams = (
     } as UIChatMessage,
   ],
   model: 'gemini-4-neon',
-  provider: 'lobehub',
+  provider: 'northcx',
   skillsConfig: {
     enabledSkills: [
       {
@@ -45,7 +45,7 @@ const systemPromptFor = async (
 
 describe('MessagesEngine filesystem skill loading instruction', () => {
   it('routes a filesystem skill through activateSkill when the run was sent Skills', async () => {
-    const system = await systemPromptFor(['builtin-skills', 'lobe-local-system']);
+    const system = await systemPromptFor(['builtin-skills', 'northcx-local-system']);
 
     expect(system).toContain('load it with activateSkill by name');
     expect(system).not.toContain('calling the readFile tool');
@@ -54,11 +54,11 @@ describe('MessagesEngine filesystem skill loading instruction', () => {
   it('names the Skill Store for linked skills only when the run can reach it', async () => {
     const withoutStore = await systemPromptFor(['builtin-skills']);
     const withStore = await systemPromptFor(
-      ['builtin-skills', 'lobe-skill-store'],
+      ['builtin-skills', 'northcx-skill-store'],
       [
         {
           api: [{ description: 'Import a skill', name: 'importSkill', parameters: {} }],
-          identifier: 'lobe-skill-store',
+          identifier: 'northcx-skill-store',
           meta: { title: 'Skill Store' },
           type: 'builtin',
         },
@@ -73,7 +73,7 @@ describe('MessagesEngine filesystem skill loading instruction', () => {
     // A Custom-mode agent or a goal turn gets exactly its pinned tools. With
     // local-system pinned and Skills not, requiring `activateSkill` and
     // forbidding readFile left the advertised skill with no way to be opened.
-    const system = await systemPromptFor(['lobe-local-system']);
+    const system = await systemPromptFor(['northcx-local-system']);
 
     expect(system).toContain('calling the readFile tool on its `location` path');
     expect(system).not.toContain('do not bypass activation with readFile');
@@ -83,7 +83,7 @@ describe('MessagesEngine filesystem skill loading instruction', () => {
     // A run that deferred the skill APIs still has Skills enabled; requiring
     // `activateSkill` there would point at a function the model was not sent.
     const system = await systemPromptFor(
-      ['builtin-skills', 'lobe-local-system'],
+      ['builtin-skills', 'northcx-local-system'],
       [
         {
           api: [{ description: 'Run a command', name: 'runCommand', parameters: {} }],

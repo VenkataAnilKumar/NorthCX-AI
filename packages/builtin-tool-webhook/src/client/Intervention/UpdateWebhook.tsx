@@ -18,7 +18,11 @@ const UpdateWebhookIntervention = ({ args }: BuiltinInterventionProps<UpdateWebh
   const destination = useDestinationLabel();
   const { data: target } = useWebhookTarget(args?.webhookId);
   const onOff = (value: boolean) =>
-    t(value ? 'builtins.lobe-webhook.intervention.on' : 'builtins.lobe-webhook.intervention.off');
+    t(
+      value
+        ? 'builtins.northcx-webhook.intervention.on'
+        : 'builtins.northcx-webhook.intervention.off',
+    );
 
   return (
     <Flexbox gap={4} paddingBlock={4}>
@@ -26,32 +30,34 @@ const UpdateWebhookIntervention = ({ args }: BuiltinInterventionProps<UpdateWebh
         <Text weight={500}>{target?.name?.trim() || tAgent('webhook.defaultName')}</Text>
       </Flexbox>
       {args?.name !== undefined && (
-        <Row label={t('builtins.lobe-webhook.intervention.name')}>{args.name}</Row>
+        <Row label={t('builtins.northcx-webhook.intervention.name')}>{args.name}</Row>
       )}
       {args?.instructions !== undefined && (
-        <Row label={t('builtins.lobe-webhook.intervention.instructions')}>{args.instructions}</Row>
+        <Row label={t('builtins.northcx-webhook.intervention.instructions')}>
+          {args.instructions}
+        </Row>
       )}
       {args?.topicMode !== undefined && (
-        <Row label={t('builtins.lobe-webhook.intervention.topicMode')}>
+        <Row label={t('builtins.northcx-webhook.intervention.topicMode')}>
           {tAgent(args.topicMode === 'reuse' ? 'webhook.topicMode.reuse' : 'webhook.topicMode.new')}
         </Row>
       )}
       {args?.deliverTo !== undefined && (
-        <Row label={t('builtins.lobe-webhook.intervention.destination.label')}>
+        <Row label={t('builtins.northcx-webhook.intervention.destination.label')}>
           {destination(args.deliverTo)}
         </Row>
       )}
       {args?.autoApprove !== undefined && (
-        <Row label={t('builtins.lobe-webhook.intervention.autoApprove')}>
+        <Row label={t('builtins.northcx-webhook.intervention.autoApprove')}>
           {onOff(args.autoApprove)}
         </Row>
       )}
       {args?.paused !== undefined && (
-        <Row label={t('builtins.lobe-webhook.intervention.state')}>
+        <Row label={t('builtins.northcx-webhook.intervention.state')}>
           {t(
             args.paused
-              ? 'builtins.lobe-webhook.intervention.pause'
-              : 'builtins.lobe-webhook.intervention.resume',
+              ? 'builtins.northcx-webhook.intervention.pause'
+              : 'builtins.northcx-webhook.intervention.resume',
           )}
         </Row>
       )}

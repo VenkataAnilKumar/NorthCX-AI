@@ -2,17 +2,17 @@
 import type { Mock } from 'vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { LobeChatGPTAI } from './index';
+import { NorthCXGPTAI } from './index';
 
 vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: vi.fn().mockResolvedValue([]),
 }));
 
-describe('LobeChatGPTAI', () => {
-  let instance: InstanceType<typeof LobeChatGPTAI>;
+describe('NorthCXGPTAI', () => {
+  let instance: InstanceType<typeof NorthCXGPTAI>;
 
   beforeEach(() => {
-    instance = new LobeChatGPTAI({
+    instance = new NorthCXGPTAI({
       apiKey: 'access-token',
       chatgptAccountId: 'account-id',
     });
@@ -32,8 +32,8 @@ describe('LobeChatGPTAI', () => {
     expect(headers).toEqual(
       expect.objectContaining({
         'ChatGPT-Account-Id': 'account-id',
-        'User-Agent': 'LobeHub/2.3.11',
-        'originator': 'lobehub',
+        'User-Agent': 'NorthCX/2.3.11',
+        'originator': 'northcx',
         'session-id': expect.any(String),
         'version': '2.3.11',
       }),
@@ -42,7 +42,7 @@ describe('LobeChatGPTAI', () => {
 
   it('pins the session-id header to the prompt cache key so each step reuses the cache', async () => {
     const send = async () => {
-      const runtime = new LobeChatGPTAI({ apiKey: 'access-token', chatgptAccountId: 'account-id' });
+      const runtime = new NorthCXGPTAI({ apiKey: 'access-token', chatgptAccountId: 'account-id' });
       const create = vi
         .spyOn(runtime['client'].responses, 'create')
         .mockResolvedValue(new ReadableStream() as never);
@@ -57,7 +57,7 @@ describe('LobeChatGPTAI', () => {
     const first = await send();
     const second = await send();
 
-    expect(first.key).toBe('lobe:user-id:gpt-6.2-sol');
+    expect(first.key).toBe('northcx:user-id:gpt-6.2-sol');
     expect(first.sessionId).toBe(first.key);
     expect(second.sessionId).toBe(first.sessionId);
   });
@@ -327,7 +327,7 @@ describe('LobeChatGPTAI', () => {
   // resolves the logical model, so the gate lives in `prepareRequest`, which
   // receives the mapped model.
   it('strips reasoning.mode when modelIdMapping maps onto a rejecting model', async () => {
-    const mapped = new LobeChatGPTAI({
+    const mapped = new NorthCXGPTAI({
       apiKey: 'access-token',
       chatgptAccountId: 'account-id',
       modelIdMapping: { 'gpt-5.6-sol': 'gpt-6.1-sol' },
@@ -347,7 +347,7 @@ describe('LobeChatGPTAI', () => {
   });
 
   it('keeps reasoning.mode when modelIdMapping maps onto a supporting model', async () => {
-    const mapped = new LobeChatGPTAI({
+    const mapped = new NorthCXGPTAI({
       apiKey: 'access-token',
       chatgptAccountId: 'account-id',
       modelIdMapping: { 'gpt-6.1-sol': 'gpt-5.6-sol' },

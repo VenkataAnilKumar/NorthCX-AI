@@ -1,7 +1,7 @@
 name = "no-unguarded-response-field"
 builtInAgent = "basic-structured"
 instruction = """
-You are reviewing one React component or hook file from the LobeHub web client.
+You are reviewing one React component or hook file from the NorthCX web client.
 
 Why this rule exists: the web client does not ship in lockstep with the server it talks to. The desktop renderer updates on its own channel, a canary client reaches a cloud that has not deployed yet, and a self-hosted server can be months older than the client. Whenever the server adds a field to a response, some live client meets a server that does not send it. The incident behind this rule: an acceptance bundle gained `pullRequests`, the header did `pullRequests.length > 0`, an older server sent no such field, and `Cannot read properties of undefined (reading 'length')` took down the whole route. A client read of a response collection must therefore survive the field being absent.
 

@@ -18,7 +18,7 @@ import {
 
 import type { AgentInboxMessageItem, NewAgentInboxMessage } from '../schemas';
 import { agentInboxMessages, agentMails, signalDecisions } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { agentUsableBy } from '../utils/agent-access';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 
@@ -143,11 +143,11 @@ const summaryColumns = {
  * the source record; reads that need it join through {@link entryColumns}.
  */
 export class AgentInboxModel {
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private userId: string;
   private workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;
@@ -180,7 +180,7 @@ export class AgentInboxModel {
    * known — the item belongs to whoever owns the account.
    */
   static deliver = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     params: DeliverInboxItemParams,
     scope: { userId: string; workspaceId?: string },
   ): Promise<DeliverInboxItemResult> => {
@@ -221,7 +221,7 @@ export class AgentInboxModel {
 
   /** One item with its content, unscoped — for the inbound edge and the waker. */
   static findEntry = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
   ): Promise<AgentInboxEntry | undefined> => {
     const [row] = await db
@@ -239,7 +239,7 @@ export class AgentInboxModel {
    * {@link deliver}: the waker learns the account from the webhook.
    */
   static findThreadTopicId = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     params: { accountId: string; threadKey: string },
   ): Promise<string | undefined> => {
     const [row] = await db
@@ -267,7 +267,7 @@ export class AgentInboxModel {
    * on a still-unread item — left by a worker that died — can be taken over. A
    * wake that succeeds marks the item read, so a finished wake never repeats.
    */
-  static claimWake = async (db: LobeChatDatabase, id: string): Promise<boolean> => {
+  static claimWake = async (db: NorthCXDatabase, id: string): Promise<boolean> => {
     const rows = await db
       .update(agentInboxMessages)
       .set({ wakeClaimedAt: sql`now()` })
@@ -302,7 +302,7 @@ export class AgentInboxModel {
    * {@link findEntries}.
    */
   static claimDigest = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     params: { accountId: string; limit: number; since: Date },
   ): Promise<string[]> => {
     const waiting = and(
@@ -358,7 +358,7 @@ export class AgentInboxModel {
   };
 
   /** Several items with their content, unscoped, oldest first — for the digest run. */
-  static findEntries = async (db: LobeChatDatabase, ids: string[]): Promise<AgentInboxEntry[]> => {
+  static findEntries = async (db: NorthCXDatabase, ids: string[]): Promise<AgentInboxEntry[]> => {
     if (ids.length === 0) return [];
 
     return db
@@ -370,7 +370,7 @@ export class AgentInboxModel {
   };
 
   /** {@link releaseWake} for every item of a digest run that did not start, in one statement. */
-  static releaseWakes = async (db: LobeChatDatabase, ids: string[]): Promise<void> => {
+  static releaseWakes = async (db: NorthCXDatabase, ids: string[]): Promise<void> => {
     if (ids.length === 0) return;
 
     await db
@@ -381,7 +381,7 @@ export class AgentInboxModel {
 
   /** {@link markWoken} for every item of one digest run, in one statement. */
   static markManyWoken = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     ids: string[],
     topicId: string | undefined,
   ): Promise<void> => {
@@ -400,7 +400,7 @@ export class AgentInboxModel {
    * Whether a topic was opened or continued by mail from outside. Unscoped:
    * the runtime asks while gating a send, keyed by the run's own topic.
    */
-  static isInboxTopic = async (db: LobeChatDatabase, topicId: string): Promise<boolean> => {
+  static isInboxTopic = async (db: NorthCXDatabase, topicId: string): Promise<boolean> => {
     const [row] = await db
       .select({ id: agentInboxMessages.id })
       .from(agentInboxMessages)
@@ -411,7 +411,7 @@ export class AgentInboxModel {
   };
 
   /** Give a wake claim back after the wake failed, so the provider's retry can wake it. */
-  static releaseWake = async (db: LobeChatDatabase, id: string): Promise<void> => {
+  static releaseWake = async (db: NorthCXDatabase, id: string): Promise<void> => {
     await db
       .update(agentInboxMessages)
       .set({ wakeClaimedAt: null })
@@ -423,7 +423,7 @@ export class AgentInboxModel {
    * read, and the topic it ran in is remembered so its thread can continue there.
    */
   static markWoken = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
     topicId: string | undefined,
   ): Promise<void> => {
@@ -683,7 +683,7 @@ export class AgentInboxModel {
       .limit(params.limit ?? 10);
   };
 
-  static unreadCountForAgent = async (db: LobeChatDatabase, agentId: string): Promise<number> => {
+  static unreadCountForAgent = async (db: NorthCXDatabase, agentId: string): Promise<number> => {
     const [row] = await db
       .select({ value: count() })
       .from(agentInboxMessages)
@@ -698,7 +698,7 @@ export class AgentInboxModel {
    * rate-limit wakes before any user is known.
    */
   static countRecent = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     params: { accountId: string; from?: string; since: Date },
   ): Promise<number> => {
     const conditions = [

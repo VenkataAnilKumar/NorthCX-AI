@@ -2,7 +2,7 @@ import { AgentRuntimeErrorType, RequestTrigger } from '@northcx/types';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { ChatMethodOptions } from '../../types';
-import type { LobeRuntimeAI } from '../BaseAI';
+import type { NorthCXRuntimeAI } from '../BaseAI';
 import { createRouterRuntime } from './createRuntime';
 
 const encoder = new TextEncoder();
@@ -83,7 +83,7 @@ const createRuntime = (
 ) => {
   let calls = 0;
 
-  class MockRuntime implements LobeRuntimeAI {
+  class MockRuntime implements NorthCXRuntimeAI {
     chat = async (_payload: unknown, options?: ChatMethodOptions) => {
       calls += 1;
       return createImageModelResponse(options, {
@@ -95,7 +95,7 @@ const createRuntime = (
 
   const finished = vi.fn();
   const Runtime = createRouterRuntime({
-    id: 'lobehub',
+    id: 'northcx',
     isImageOutputModel,
     onRouteAttemptFinished: finished,
     routers: [
@@ -194,7 +194,7 @@ describe('createRouterRuntime image-output stream fallback', () => {
 
   it('does not fall back when the policy hook rejects the interrupted image attempt', async () => {
     let calls = 0;
-    class MockRuntime implements LobeRuntimeAI {
+    class MockRuntime implements NorthCXRuntimeAI {
       chat = async (_payload: unknown, options?: ChatMethodOptions) => {
         calls += 1;
         return createImageModelResponse(options, { label: `attempt-${calls}` });
@@ -202,7 +202,7 @@ describe('createRouterRuntime image-output stream fallback', () => {
     }
     const shouldFallbackChatAttempt = vi.fn().mockResolvedValue(false);
     const Runtime = createRouterRuntime({
-      id: 'lobehub',
+      id: 'northcx',
       isImageOutputModel: () => true,
       onRouteAttemptFinished: vi.fn(),
       routers: [

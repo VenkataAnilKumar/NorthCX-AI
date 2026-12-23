@@ -5,7 +5,7 @@ import { formatUsd } from '@northcx/utils';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ModelIcon } from '@/components/LobeIcons';
+import { ModelIcon } from '@/components/NorthCXIcons';
 import { AgentModelBreakdownTableSkeleton } from '@/components/Skeleton/AgentStatistics';
 import { ICON_SIZE } from '@/const/iconSize';
 import type { AgentUsageBilling, AgentUsageModelRow } from '@/types/usage/usageRecord';

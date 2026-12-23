@@ -27,11 +27,11 @@ vi.mock('@/server/services/topicCredential', async (importOriginal) => ({
 const { isPersonSession, vaultRouter } = await import('../vault');
 
 const operationClaims = {
-  aud: 'urn:lobehub:hetero-operation',
+  aud: 'urn:northcx:hetero-operation',
   capabilities: ['caller:act', 'vault:request'],
   exp: Math.floor(Date.now() / 1000) + 3600,
   iat: Math.floor(Date.now() / 1000),
-  iss: 'urn:lobehub:internal',
+  iss: 'urn:northcx:internal',
   jti: 'jti-1',
   operation_id: 'op_run',
   purpose: 'hetero-operation',
@@ -121,7 +121,7 @@ describe('vaultRouter', () => {
       // caller-token check refuses first when it cannot vouch for the run).
       for (const [ctx, code] of [
         [{ apiKeyScopes: null }, 'FORBIDDEN'],
-        [{ oidcAuth: { sub: 'user-1' }, oidcClientId: 'lobehub-cli' }, 'FORBIDDEN'],
+        [{ oidcAuth: { sub: 'user-1' }, oidcClientId: 'northcx-cli' }, 'FORBIDDEN'],
         [{ oidcAuth: operationClaims }, 'UNAUTHORIZED'],
       ] as const)
         await expectCode(
@@ -149,16 +149,16 @@ describe('vaultRouter', () => {
     it.each([
       ['a browser session', {}, true],
       [
-        'the LobeHub desktop app',
-        { oidcAuth: { sub: 'u' }, oidcClientId: 'lobehub-desktop' },
+        'the NorthCX desktop app',
+        { oidcAuth: { sub: 'u' }, oidcClientId: 'northcx-desktop' },
         true,
       ],
       ['the Lobot mobile app', { oidcAuth: { sub: 'u' }, oidcClientId: 'lobot-mobile' }, true],
-      ['the lh CLI login', { oidcAuth: { sub: 'u' }, oidcClientId: 'lobehub-cli' }, false],
+      ['the lh CLI login', { oidcAuth: { sub: 'u' }, oidcClientId: 'northcx-cli' }, false],
       ['an API key', { apiKeyScopes: ['*'] }, false],
       [
         "a run's token, whatever client it names",
-        { oidcAuth: { purpose: 'hetero-operation', sub: 'u' }, oidcClientId: 'lobehub-desktop' },
+        { oidcAuth: { purpose: 'hetero-operation', sub: 'u' }, oidcClientId: 'northcx-desktop' },
         false,
       ],
     ])('%s → %s', (_, ctx, expected) => {

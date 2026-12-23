@@ -9,7 +9,7 @@ import {
   type SandboxMode,
   type SandboxStorageClaim,
 } from '@northcx/builtin-tool-cloud-sandbox';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import debug from 'debug';
 
 import { getSandboxStorageAccess } from '@/business/server/sandboxStorageAccess';
@@ -30,7 +30,7 @@ import type { SandboxSessionSpecification } from './types';
 const driveUnavailableMessage =
   'This sandbox drive is no longer writable. Choose a cloud machine or temporary sandbox to continue.';
 
-const log = debug('lobe-server:sandbox:session');
+const log = debug('northcx-server:sandbox:session');
 
 export type SandboxPlacementFallback =
   'directoryMissing' | 'instanceRebuildRequired' | 'instanceUnavailable' | 'rootNotAllowed';
@@ -139,7 +139,7 @@ interface SandboxSessionConfigInput {
    * means no plan and no preferences to read, which is exactly the shape of
    * "not entitled" — so the run stays ephemeral rather than half-configured.
    */
-  serverDB?: LobeChatDatabase;
+  serverDB?: NorthCXDatabase;
   /**
    * Optional shared read of the topic row. Callers that already hold one for
    * the same request and scope pass it so this call does not read it again.

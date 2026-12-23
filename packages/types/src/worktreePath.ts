@@ -1,7 +1,7 @@
 /**
  * Derive the target directory for a new worktree under the central root
- * `<homeDir>/.lobehub/worktrees/<repoKey>/<branchFolder>`, e.g. `/code/lobehub`
- * + `feat/x` → `/Users/me/.lobehub/worktrees/lobehub-1a2b3c4d/feat-x`. `repoKey`
+ * `<homeDir>/.northcx/worktrees/<repoKey>/<branchFolder>`, e.g. `/code/northcx`
+ * + `feat/x` → `/Users/me/.northcx/worktrees/northcx-1a2b3c4d/feat-x`. `repoKey`
  * is the repo folder name plus a short hash of the source path, so two repos
  * that share a name never land in the same folder. Preserves the source path's
  * separator so Windows paths stay intact, and folds ref-illegal characters in
@@ -22,7 +22,7 @@
  */
 const isSep = (ch: string): boolean => ch === '/' || ch === '\\';
 
-const WORKTREE_ROOT_SEGMENTS = ['.lobehub', 'worktrees'] as const;
+const WORKTREE_ROOT_SEGMENTS = ['.northcx', 'worktrees'] as const;
 
 /** Folder used when the branch folds to nothing (empty or all illegal characters). */
 const EMPTY_BRANCH_FOLDER = 'worktree';
@@ -45,9 +45,9 @@ export interface DeriveWorktreePathOptions {
   /** Home directory of the machine that owns the repo; omitted → sibling layout. */
   homeDir?: string;
   /**
-   * A branch namespace (e.g. `lobehub`) to leave out of the folder name:
-   * `lobehub/quiet-hill` lands in `…/quiet-hill` instead of
-   * `…/lobehub-quiet-hill`. Only a leading `<prefix>/` segment is dropped, so any
+   * A branch namespace (e.g. `northcx`) to leave out of the folder name:
+   * `northcx/quiet-hill` lands in `…/quiet-hill` instead of
+   * `…/northcx-quiet-hill`. Only a leading `<prefix>/` segment is dropped, so any
    * other name (`feat/foo` → `feat-foo`) folds exactly as before.
    */
   stripBranchPrefix?: string;
@@ -104,10 +104,10 @@ export const deriveWorktreePath = (
 
 /**
  * Whether `path` is a worktree folder inside the central root, i.e. it has the
- * `.lobehub/worktrees/<repoKey>/<branchFolder>` shape {@link deriveWorktreePath}
+ * `.northcx/worktrees/<repoKey>/<branchFolder>` shape {@link deriveWorktreePath}
  * produces (or a folder nested under one). Matches on path segments, not
  * anchored to a home directory, so it works for a remote device whose home is
- * unknown, with either separator; a `.lobehub/worktrees/<a>/<b>` folder at any
+ * unknown, with either separator; a `.northcx/worktrees/<a>/<b>` folder at any
  * depth counts.
  */
 export const isCentralWorktreePath = (path: string | undefined): boolean => {

@@ -97,7 +97,7 @@ export interface ToolCallResult {
 
 export interface MCPToolCallResult {
   content: string;
-  /** Set by the LobeHub durable client transport after host-side archive finalization. */
+  /** Set by the NorthCX durable client transport after host-side archive finalization. */
   contentFinalized?: boolean;
   error?: any;
   state: ToolCallResult;

@@ -25,7 +25,7 @@ const styles = stylex.create({
   },
   row: {
     paddingBlock: 10,
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderBlockEndWidth: { 'default': 1, ':last-child': 0 },
     borderBlockEndStyle: 'solid',
     borderBlockEndColor: cssVar.colorBorderSecondary,

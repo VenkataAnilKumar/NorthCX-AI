@@ -52,7 +52,7 @@ export type IFeatureFlagsState = {
   /**
    * @deprecated The `agent_gateway_mux_mobile` flag is retired. Always equals
    * `ENABLE_BUSINESS_FEATURES` (the value Cloud already served) because
-   * released LobeHub Mobile clients still read it to pick the v2 gateway
+   * released NorthCX Mobile clients still read it to pick the v2 gateway
    * socket. Remove once those clients are no longer supported.
    */
   enableGatewayMuxMobile: boolean;
@@ -109,7 +109,7 @@ export type IFeatureFlagsState = {
   /**
    * @deprecated The `voice_dictation` flag is retired: dictation is on wherever
    * business features are. Always equals `ENABLE_BUSINESS_FEATURES` (the value
-   * Cloud already served) because released LobeHub Mobile clients still read
+   * Cloud already served) because released NorthCX Mobile clients still read
    * it. Web reads `serverConfig.enableBusinessFeatures`. Remove once those
    * clients are no longer supported.
    */
@@ -117,7 +117,7 @@ export type IFeatureFlagsState = {
   /**
    * @deprecated The `workspace` flag is retired: workspaces are on wherever
    * business features are. Always equals `ENABLE_BUSINESS_FEATURES` (the value
-   * Cloud already served) because released LobeHub Mobile clients still read
+   * Cloud already served) because released NorthCX Mobile clients still read
    * it. Web reads `serverConfig.enableBusinessFeatures`; the server reads
    * `ENABLE_BUSINESS_FEATURES`. Remove once those clients are no longer
    * supported.
@@ -221,17 +221,17 @@ export interface GlobalServerConfig {
    * Whether Gateway mode is available for app-level agent execution.
    */
   enableGatewayMode?: boolean;
-  enableLobehubSkill?: boolean;
   enableMagicLink?: boolean;
   enableMarketTrustedClient?: boolean;
   enableMultimodalUnderstanding?: boolean;
-  /** Pages collaborate live through the gateway's document rooms (LobeHub Cloud). */
+  enableNorthCXSkill?: boolean;
+  /** Pages collaborate live through the gateway's document rooms (NorthCX Cloud). */
   enablePageCollab?: boolean;
   enableUploadFileToServer?: boolean;
-  /** Workspace pages collaborate live through the gateway's durable rooms (LobeHub Cloud). */
+  /** Workspace pages collaborate live through the gateway's durable rooms (NorthCX Cloud). */
   enableWorkspacePageCollab?: boolean;
   /**
-   * Origin of `EDGE_URL`, else of `LOBEHUB_URL`, when set without a path: the host the
+   * Origin of `EDGE_URL`, else of `NORTHCX_URL`, when set without a path: the host the
    * server builds `/f/:id` file links on. It may differ from the host the client runs on, so the client
    * counts it as this app when it recognizes file links.
    */

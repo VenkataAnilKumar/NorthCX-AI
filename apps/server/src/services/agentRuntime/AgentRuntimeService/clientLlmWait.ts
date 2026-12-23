@@ -27,7 +27,7 @@ import { CLIENT_LLM_WAIT_CAPABILITY } from '@/server/modules/AgentRuntime/llmRel
 import { CLIENT_WAIT_ROW_WRITE_ATTEMPTS } from './constants';
 import type { AgentRuntimeServiceContext } from './types';
 
-const log = debug('lobe-server:agent-runtime-service');
+const log = debug('northcx-server:agent-runtime-service');
 
 /** What this module reads off the service. */
 export type ClientLlmWaitDeps = Pick<
@@ -50,7 +50,7 @@ export type ClientLlmWaitDeps = Pick<
 
 /**
  * Park a step that failed because no client could run its LLM call — the
- * provider is reachable only from the user's device and no LobeHub client
+ * provider is reachable only from the user's device and no NorthCX client
  * took the call (a schedule, a bot, a CLI run, every tab closed). The run
  * waits in `waiting_for_client` on the state the step started from, its
  * assistant row says why, and an expiry check is armed. `undefined` when the

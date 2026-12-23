@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { messages, topics, users, workspaces } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { and, eq, inArray, isNotNull } from 'drizzle-orm';
@@ -16,7 +16,7 @@ import { HeteroOperationPrincipalError } from '@/server/services/heterogeneousAg
 
 import { topicRouter } from '../../topic';
 
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
@@ -38,11 +38,11 @@ const conversation = 'tpc_opReadConvo1';
 
 /** A real `hetero-operation` claim set, classified by the real middleware. */
 const operationClaims = {
-  aud: 'urn:lobehub:hetero-operation',
+  aud: 'urn:northcx:hetero-operation',
   capabilities: ['hetero:ingest', 'hetero:finish', 'hetero:intervention:read'],
   exp: Math.floor(Date.now() / 1000) + 3600,
   iat: Math.floor(Date.now() / 1000),
-  iss: 'urn:lobehub:internal',
+  iss: 'urn:northcx:internal',
   jti: 'jti-op-read',
   operation_id: 'op_read_1',
   purpose: 'hetero-operation',
@@ -92,7 +92,7 @@ describe('topic.getTopicTranscriptOperation', () => {
         workspaceId: workspace,
       },
       {
-        content: 'clone lobehub, lobehub-market and lobehub-cloud',
+        content: 'clone northcx, lobehub-market and northcx-cloud',
         id: 'op-read-named-body',
         role: 'user',
         topicId: 'tpc_opReadNamed1',
@@ -124,7 +124,7 @@ describe('topic.getTopicTranscriptOperation', () => {
     );
     expect(result.topic).toMatchObject({ id: 'tpc_opReadNamed1', title: 'Referenced' });
     expect(result.items).toEqual([
-      expect.objectContaining({ content: 'clone lobehub, lobehub-market and lobehub-cloud' }),
+      expect.objectContaining({ content: 'clone northcx, lobehub-market and northcx-cloud' }),
     ]);
   });
 

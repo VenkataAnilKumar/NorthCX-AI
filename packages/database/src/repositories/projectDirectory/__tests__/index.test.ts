@@ -93,12 +93,12 @@ describe('ProjectDirectoryRepository.bind', () => {
   it('records GitHub configuration and keeps the instance snapshot stable', async () => {
     const directory = await repo.bind({
       ...base,
-      repositoryUrl: 'git@github.com:lobehub/lobehub.git',
+      repositoryUrl: 'git@github.com:northcx/northcx.git',
     });
     const row = await directoryModel.resolve(directory.id);
     expect(row.configuration).toEqual(
       expect.objectContaining({
-        sources: [{ kind: 'git', url: 'https://github.com/lobehub/lobehub' }],
+        sources: [{ kind: 'git', url: 'https://github.com/northcx/northcx' }],
       }),
     );
     await db
@@ -133,7 +133,7 @@ describe('ProjectDirectoryRepository.bind', () => {
   it('resolves the instance configuration snapshot, not later environment edits', async () => {
     const directory = await repo.bind({
       ...base,
-      repositoryUrl: 'https://github.com/lobehub/lobehub',
+      repositoryUrl: 'https://github.com/northcx/northcx',
     });
     const row = await directoryModel.resolve(directory.id);
     await db
@@ -142,7 +142,7 @@ describe('ProjectDirectoryRepository.bind', () => {
       .where(eq(environments.id, row.environmentId));
     expect((await directoryModel.resolve(directory.id)).configuration).toEqual(
       expect.objectContaining({
-        sources: [{ kind: 'git', url: 'https://github.com/lobehub/lobehub' }],
+        sources: [{ kind: 'git', url: 'https://github.com/northcx/northcx' }],
       }),
     );
   });

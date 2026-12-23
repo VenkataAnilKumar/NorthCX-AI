@@ -99,7 +99,7 @@ non-blocking items on repeat review unless the user asks.
 
 ## Step 8 — Offer legacy hand-off tasks
 
-When `Hand off to owner` is non-empty, ask once whether to create all, some, or no LobeHub tasks.
+When `Hand off to owner` is non-empty, ask once whether to create all, some, or no NorthCX tasks.
 Create nothing before approval. On approval, create them with `lh task create` and include location, culprit,
 scenario, likelihood, and verification evidence.
 

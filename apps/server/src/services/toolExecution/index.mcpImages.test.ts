@@ -30,7 +30,7 @@ vi.mock('./serverRuntimes/resolveWorkspaceScope', () => ({
 }));
 
 const screenshot = 'c2NyZWVuc2hvdC1ieXRlcw==';
-const storedUrl = 'https://app.lobehub.com/f/file_k9xykGzhcdG9';
+const storedUrl = 'https://app.example.com/f/file_k9xykGzhcdG9';
 const blocks = [
   { text: 'Screenshot taken', type: 'text' },
   { data: screenshot, mimeType: 'image/png', type: 'image' },

@@ -49,7 +49,7 @@ const templates = [
 describe('email templates', () => {
   it.each(templates)('mails no upstream name or link: $subject', ({ html, subject, text }) => {
     for (const part of [html, subject, text]) {
-      expect(part).not.toMatch(/lobe(?:hub|chat|objects)|Lobe AI|discord/i);
+      expect(part).not.toMatch(/northcx(?:hub|chat|objects)|NorthCX AI|discord/i);
     }
   });
 
@@ -133,7 +133,7 @@ describe('email templates under custom branding', () => {
 
     for (const { html, subject, text } of rendered) {
       for (const part of [html, subject, text]) {
-        expect(part).not.toMatch(/LobeHub|LobeChat|Lobe AI/);
+        expect(part).not.toMatch(/NorthCX|NorthCX|NorthCX AI/);
       }
       expect(html).toContain('Acme');
       expect(html).not.toContain('NorthCX');

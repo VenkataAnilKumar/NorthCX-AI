@@ -11,7 +11,7 @@ import debug from 'debug';
 
 import type { DeviceClientGetter } from './types';
 
-const log = debug('lobe-server:device-gateway');
+const log = debug('northcx-server:device-gateway');
 
 /**
  * Discover device skills, optionally including a bound project's skills and

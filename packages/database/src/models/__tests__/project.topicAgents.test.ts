@@ -6,13 +6,13 @@ import { getTestDB } from '../../core/getTestDB';
 import { deleteTestUsers } from '../../core/testCleanup';
 import { ProjectRepository } from '../../repositories/project';
 import { agents, projectAgents, projects, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AgentModel } from '../agent';
 import type { CreateProjectInput } from '../project';
 import { ProjectModel } from '../project';
 import { TopicModel } from '../topic';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'project-topic-agents-user';
 let projectIdentifierSequence = 0;
 
@@ -91,8 +91,8 @@ describe('project members from project topics', () => {
     ).toHaveLength(before.length);
   });
 
-  /** @example Review: a project whose main agent was cleared is led by LobeAI. */
-  it('never adds LobeAI as a member when it leads a project with a cleared main agent', async () => {
+  /** @example Review: a project whose main agent was cleared is led by NorthCXAI. */
+  it('never adds NorthCXAI as a member when it leads a project with a cleared main agent', async () => {
     const project = await createProject(repo, { name: 'Cleared' });
     await serverDB
       .update(projects)
@@ -101,7 +101,7 @@ describe('project members from project topics', () => {
     const inbox = (await new AgentModel(serverDB, userId).getBuiltinAgent(INBOX_SESSION_ID))!;
     const agent = await new AgentModel(serverDB, userId).create({ title: 'Codex' });
 
-    await topicModel.create({ agentId: inbox.id, projectId: project.id, title: 'Ask LobeAI' });
+    await topicModel.create({ agentId: inbox.id, projectId: project.id, title: 'Ask NorthCXAI' });
     await topicModel.create({ agentId: agent.id, projectId: project.id, title: 'Build' });
 
     const members = await memberIds(model, project.id);

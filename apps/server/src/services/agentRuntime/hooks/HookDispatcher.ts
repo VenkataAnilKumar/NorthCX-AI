@@ -24,7 +24,7 @@ import type {
 } from './types';
 import { createWebhookPayloadBuilder } from './webhookPayload';
 
-const log = debug('lobe-server:hook-dispatcher');
+const log = debug('northcx-server:hook-dispatcher');
 
 export class CriticalHookDeliveryError extends Error {
   constructor(

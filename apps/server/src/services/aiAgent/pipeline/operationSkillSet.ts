@@ -1,8 +1,8 @@
-import { builtinSkills, LobeHubIdentifier } from '@northcx/builtin-skills';
+import { builtinSkills, NorthCXIdentifier } from '@northcx/builtin-skills';
 import { getAgentScopedBuiltinSkills } from '@northcx/builtin-skills/agentScoped';
 import type { OperationSkillSet } from '@northcx/context-engine';
 import { mentionsTopic } from '@northcx/context-engine';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { assembleSkillPool } from '@northcx/mecha';
 import { resourcesTreePrompt } from '@northcx/prompts';
 import {
@@ -30,12 +30,12 @@ import { filterSkillsByShareGate } from '../shareGate';
 import type { ExecRunContext, ResolvedWorkspaceInit } from '../types';
 import type { ToolDiscoveryResult } from './toolDiscovery';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 export interface OperationSkillSetDeps {
   agentDocumentsService: AgentDocumentsService;
   agentModel: AgentModel;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   userId: string;
   workspaceId?: string;
 }
@@ -50,7 +50,7 @@ export interface OperationSkillSetInput {
    */
   autoSkillIds: string[];
   /**
-   * The run has the cloud sandbox tool (`lobe-cloud-sandbox` in its enabled
+   * The run has the cloud sandbox tool (`northcx-cloud-sandbox` in its enabled
    * tools) — where connector CLIs get the user's credentials. Passed to the
    * business connector skill decision ({@link resolveConnectorSkillIds}).
    */
@@ -463,8 +463,8 @@ export const buildOperationSkillSet = async (
         shareAllowedIds: shareAllowedSkillIds,
         skillActivateMode: agentConfig.chatConfig?.skillActivateMode,
         // Reading another topic (`<refer_topic>` or a raw `tpc_` id) goes through `lh topic view`,
-        // which the lobehub skill teaches.
-        turnSkillIds: mentionsTopic([{ content: prompt ?? '' }]) ? [LobeHubIdentifier] : [],
+        // which the northcx skill teaches.
+        turnSkillIds: mentionsTopic([{ content: prompt ?? '' }]) ? [NorthCXIdentifier] : [],
       },
     );
   } catch (error) {

@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { UserChannelPreferences, UserToolConfig } from '@northcx/types';
 
 import { UserModel } from '@/database/models/user';
@@ -12,7 +12,7 @@ import { UserModel } from '@/database/models/user';
  * falls back to the server default channel order.
  */
 export const getUserChannelPreferences = async (
-  serverDB: LobeChatDatabase,
+  serverDB: NorthCXDatabase,
   userId: string,
 ): Promise<UserChannelPreferences | undefined> => {
   try {

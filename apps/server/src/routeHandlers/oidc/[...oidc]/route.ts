@@ -11,7 +11,7 @@ import {
 import { getOIDCProvider } from '@/server/services/oidc/oidcProvider';
 import type { RouteRequest } from '@/server/utils/routeRequest';
 
-const log = debug('lobe-oidc:route'); // Create a debug instance with a namespace
+const log = debug('northcx-oidc:route'); // Create a debug instance with a namespace
 
 const handler = async (req: RouteRequest) => {
   const requestUrl = new URL(req.url);
@@ -89,7 +89,7 @@ const handler = async (req: RouteRequest) => {
     });
   } catch (error) {
     // Surface the real stack to production logs. A debug `log()` only writes to the
-    // `lobe-oidc:route` namespace, which is disabled in production, so 500s otherwise
+    // `northcx-oidc:route` namespace, which is disabled in production, so 500s otherwise
     // land with no application-layer error signature (monitoring blind spot).
     console.error(`[OIDC Route] Error handling ${req.method} ${requestUrl.pathname}:`, error);
     return new Response(`Internal Server Error: ${(error as Error).message}`, { status: 500 });

@@ -76,7 +76,7 @@ const registerFromOutcome = async (
     metadata: outcome.metadata,
     title: outcome.title,
     toolCallId,
-    toolIdentifier: 'lobe-canvas',
+    toolIdentifier: 'northcx-canvas',
     toolName: 'createCanvas',
   });
 };
@@ -93,7 +93,7 @@ describe('CanvasToolServiceImpl', () => {
 
     const outcome = await service.create({
       description: 'Up 23%',
-      files: [{ content: page('<lobe-tag>x</lobe-tag>'), path: 'index.html' }],
+      files: [{ content: page('<northcx-tag>x</northcx-tag>'), path: 'index.html' }],
       title: 'Cost report',
     });
 
@@ -227,7 +227,7 @@ describe('CanvasToolServiceImpl', () => {
     const store = memoryStore();
     const owner = setup({ store, workspaceId });
     const outcome = await owner.service.create({
-      files: [{ content: page('<lobe-tag>x</lobe-tag>'), path: 'index.html' }],
+      files: [{ content: page('<northcx-tag>x</northcx-tag>'), path: 'index.html' }],
       title: 'Shared',
     });
     if (!outcome.ok) throw new Error('save failed');
@@ -236,7 +236,7 @@ describe('CanvasToolServiceImpl', () => {
       metadata: outcome.metadata,
       title: outcome.title,
       toolCallId: 'call-shared',
-      toolIdentifier: 'lobe-canvas',
+      toolIdentifier: 'northcx-canvas',
       toolName: 'createCanvas',
       visibility: 'public',
     });
@@ -248,7 +248,7 @@ describe('CanvasToolServiceImpl', () => {
       edits: [{ newText: 'y', oldText: '>x<', path: 'index.html' }],
     });
 
-    expect(read?.texts[0].content).toContain('<lobe-tag>x</lobe-tag>');
+    expect(read?.texts[0].content).toContain('<northcx-tag>x</northcx-tag>');
     expect(update).toMatchObject({ ok: false });
     expect(update.ok === false && update.error).toContain('owner');
   });

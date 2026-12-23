@@ -20,28 +20,28 @@ const desktopTabRoutes: RouteObject[] = [
   },
 ];
 
-const desktop = { appOrigin: 'https://lobehub.com', desktopTabRoutes };
-const web = { appOrigin: 'https://lobehub.com' };
+const desktop = { appOrigin: 'https://example.com', desktopTabRoutes };
+const web = { appOrigin: 'https://example.com' };
 
 describe('resolveNotificationAction', () => {
   it('opens a workspace invite in the system browser on desktop', () => {
     expect(resolveNotificationAction('/invite/tok_123', desktop)).toEqual({
       type: 'external',
-      url: 'https://lobehub.com/invite/tok_123',
+      url: 'https://example.com/invite/tok_123',
     });
   });
 
   it('keeps the query string of a path the tab routers cannot serve', () => {
     expect(resolveNotificationAction('/waitlist/workspace?from=inbox', desktop)).toEqual({
       type: 'external',
-      url: 'https://lobehub.com/waitlist/workspace?from=inbox',
+      url: 'https://example.com/waitlist/workspace?from=inbox',
     });
   });
 
   it('opens a reserved root the tab routers would read as a workspace slug externally', () => {
     expect(resolveNotificationAction('/onboarding', desktop)).toEqual({
       type: 'external',
-      url: 'https://lobehub.com/onboarding',
+      url: 'https://example.com/onboarding',
     });
   });
 

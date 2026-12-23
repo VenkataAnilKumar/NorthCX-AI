@@ -1,4 +1,4 @@
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { parseDataUri } from '@northcx/model-runtime';
 import { ssrfSafeFetch } from '@northcx/ssrf-safe-fetch';
 import type { ImageGenerationLayer } from '@northcx/types';
@@ -16,7 +16,7 @@ import { calculateThumbnailDimensions } from '@/utils/number';
 import { getYYYYmmddHHMMss } from '@/utils/time';
 import { inferFileExtensionFromImageUrl } from '@/utils/url';
 
-const log = debug('lobe-image:generation-service');
+const log = debug('northcx-image:generation-service');
 
 /**
  * Fetch image buffer and MIME type from URL or base64 data
@@ -152,7 +152,7 @@ export class GenerationService {
   private fileService: FileService;
   private generationTopicModel: GenerationTopicModel;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.fileService = new FileService(db, userId, workspaceId);
     this.generationTopicModel = new GenerationTopicModel(db, userId, workspaceId);
   }

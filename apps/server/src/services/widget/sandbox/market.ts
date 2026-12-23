@@ -15,7 +15,7 @@ import {
   type WidgetSandboxRunResult,
 } from './types';
 
-const log = debug('lobe-server:widget:sandbox');
+const log = debug('northcx-server:widget:sandbox');
 
 type SandboxClient = Pick<MarketSDK['sandbox'], 'run'>;
 

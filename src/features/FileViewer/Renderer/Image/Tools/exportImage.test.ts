@@ -171,7 +171,7 @@ describe('loadReadableImage', () => {
     vi.stubGlobal('fetch', fetchMock);
     const resolveProxyUrl = vi.fn(async () => 'https://s3/files/a.png?sig=2');
 
-    await loadReadableImage('https://app.lobehub.com/f/file_abc', { resolveProxyUrl });
+    await loadReadableImage('https://app.example.com/f/file_abc', { resolveProxyUrl });
 
     expect(resolveProxyUrl).toHaveBeenCalledWith('file_abc');
     expect(fetchMock).toHaveBeenCalledWith(

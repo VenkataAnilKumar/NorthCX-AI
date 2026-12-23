@@ -36,7 +36,7 @@ const styles = stylex.create({
     borderBlockStartColor: cssVar.colorBorderSecondary,
     borderBlockStartStyle: 'solid',
     borderBlockStartWidth: 1,
-    paddingBlockStart: densityTokens['--lobe-density-content-gap'],
+    paddingBlockStart: densityTokens['--northcx-density-content-gap'],
   },
   fill: {
     backgroundColor: cssVar.colorPrimary,

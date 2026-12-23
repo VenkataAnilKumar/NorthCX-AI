@@ -3,24 +3,15 @@ import { describe, expect, it } from 'vitest';
 import { resolveMessengerInstallHref } from './installHref';
 
 describe('resolveMessengerInstallHref', () => {
-  it('keeps official cloud installs on the app login origin', () => {
-    expect(resolveMessengerInstallHref('discord', 'https://lobehub.com')).toBe(
-      'https://app.lobehub.com/api/agent/messenger/discord/install',
-    );
-    expect(resolveMessengerInstallHref('slack', 'https://lobehub.com/')).toBe(
-      'https://app.lobehub.com/api/agent/messenger/slack/install',
-    );
-  });
-
   it('preserves the configured self-hosted install origin and path prefix', () => {
-    expect(resolveMessengerInstallHref('slack', 'https://chat.example.com/lobe/')).toBe(
-      'https://chat.example.com/lobe/api/agent/messenger/slack/install',
+    expect(resolveMessengerInstallHref('slack', 'https://chat.example.com/northcx/')).toBe(
+      'https://chat.example.com/northcx/api/agent/messenger/slack/install',
     );
   });
 
   it('builds against the desktop remote server URL and tolerates trailing slashes', () => {
-    expect(resolveMessengerInstallHref('slack', 'https://app.lobehub.com/')).toBe(
-      'https://app.lobehub.com/api/agent/messenger/slack/install',
+    expect(resolveMessengerInstallHref('slack', 'https://app.example.com/')).toBe(
+      'https://app.example.com/api/agent/messenger/slack/install',
     );
   });
 

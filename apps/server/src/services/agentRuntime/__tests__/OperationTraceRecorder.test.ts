@@ -50,7 +50,7 @@ describe('OperationTraceRecorder', () => {
         afterStepSignalEvents: [],
         agentState: {
           messages: [],
-          world: { agent: { model: 'claude-sonnet-4-6', provider: 'lobehub' } },
+          world: { agent: { model: 'claude-sonnet-4-6', provider: 'northcx' } },
         },
         beforeStepSignalEvents: [],
         currentContext: { phase: 'user_input' },
@@ -63,7 +63,7 @@ describe('OperationTraceRecorder', () => {
 
       const saved = store.savePartial.mock.calls[0][1];
       expect(saved.model).toBe('claude-sonnet-4-6');
-      expect(saved.provider).toBe('lobehub');
+      expect(saved.provider).toBe('northcx');
       expect(typeof saved.startedAt).toBe('number');
       expect(saved.steps).toHaveLength(1);
     });
@@ -76,7 +76,7 @@ describe('OperationTraceRecorder', () => {
         agentState: {
           messages: [],
           modelRuntimeConfig: { model: 'deepseek-v4-flash', provider: 'deepseek' },
-          world: { agent: { model: 'gpt-6.1-sol', provider: 'lobehub' } },
+          world: { agent: { model: 'gpt-6.1-sol', provider: 'northcx' } },
         },
         beforeStepSignalEvents: [],
         currentContext: { phase: 'user_input' },
@@ -269,7 +269,7 @@ describe('OperationTraceRecorder', () => {
     it('writes the canonical snapshot and removes the partial on success', async () => {
       store.loadPartial.mockResolvedValue({
         model: 'claude-sonnet-4-6',
-        provider: 'lobehub',
+        provider: 'northcx',
         startedAt: 1000,
         steps: [
           {

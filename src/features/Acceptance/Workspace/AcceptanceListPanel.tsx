@@ -94,9 +94,9 @@ import type { ReportPanelExpand } from './useReportPanelExpand';
 
 const PANEL_MIN = 260;
 const PANEL_MAX = 420;
-const ACCEPTANCE_LIST_FILTER_STORAGE_KEY = 'lobehub-acceptance-list-filter';
-const ACCEPTANCE_LIST_FACETS_STORAGE_KEY = 'lobehub-acceptance-list-facets';
-const ACCEPTANCE_GROUP_MODE_STORAGE_KEY = 'lobehub-acceptance-group-mode';
+const ACCEPTANCE_LIST_FILTER_STORAGE_KEY = 'northcx-acceptance-list-filter';
+const ACCEPTANCE_LIST_FACETS_STORAGE_KEY = 'northcx-acceptance-list-facets';
+const ACCEPTANCE_GROUP_MODE_STORAGE_KEY = 'northcx-acceptance-group-mode';
 /** Pull the next page before the sentinel is actually on screen. */
 const LOAD_MORE_ROOT_MARGIN = '240px';
 type BatchSuccessKey =
@@ -119,13 +119,13 @@ const styles = stylex.create({
     flex: 'none',
     paddingBlockStart: '14px',
     paddingBlockEnd: '6px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
   },
   headWithBrand: {
     flex: 'none',
     paddingBlockStart: 0,
     paddingBlockEnd: '6px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
   },
   titleRow: {
     display: 'flex',
@@ -205,7 +205,7 @@ const styles = stylex.create({
     gap: '10px',
     alignItems: 'flex-start',
     paddingBlock: '24px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
   },
   searchEmptyMsg: {
     fontSize: '12px',
@@ -218,7 +218,7 @@ const styles = stylex.create({
     flexDirection: 'column',
     gap: '2px',
     paddingBlockStart: '6px',
-    paddingBlockEnd: densityTokens['--lobe-density-card-padding'],
+    paddingBlockEnd: densityTokens['--northcx-density-card-padding'],
     paddingInline: '8px',
   },
   groupList: { display: 'flex', flexDirection: 'column', gap: '2px' },
@@ -226,14 +226,14 @@ const styles = stylex.create({
     display: 'inline-flex',
     gap: '8px',
     alignItems: 'center',
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     color: cssVar.colorTextSecondary,
   },
   emptyState: {
     height: '100%',
     minHeight: '240px',
     paddingBlock: '24px',
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
   retryBtn: {
     cursor: 'pointer',

@@ -1,5 +1,5 @@
 import type { ReplicaStorage } from 'local-replica';
-import type { LobeDefaultAiModelListItem } from 'model-bank';
+import type { NorthCXDefaultAiModelListItem } from 'model-bank';
 
 import { AppIndexedDBStorage, defineReplica, stableQueryKey } from '@/libs/replica';
 import { aiProviderService } from '@/services/aiProvider';
@@ -84,7 +84,7 @@ export const aiProviderRuntimeStateQueryKey = (params: AiProviderRuntimeStatePar
  * flat fields by the slice lens.
  */
 export type AiProviderRuntimeStateView = AiProviderRuntimeState & {
-  builtinAiModelList: LobeDefaultAiModelListItem[];
+  builtinAiModelList: NorthCXDefaultAiModelListItem[];
   enabledAsrModelList?: EnabledProviderWithModels[];
   enabledChatModelList?: EnabledProviderWithModels[];
   enabledEmbeddingModelList?: EnabledProviderWithModels[];

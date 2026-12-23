@@ -5,11 +5,11 @@ import debug from 'debug';
 
 import { SignalModel } from '@/database/models/signal';
 import { SignalDecisionModel } from '@/database/models/signalDecision';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { BOT_WAKE_PIPELINE_VERSION } from './BotMessageRouter/wakeDecision';
 
-const log = debug('lobe-server:bot:no-reply-label');
+const log = debug('northcx-server:bot:no-reply-label');
 
 /** `signal_decision_labels.source` for a label the agent itself produced by staying silent. */
 export const NO_REPLY_LABEL_SOURCE = 'agent:no_reply';
@@ -36,7 +36,7 @@ export interface RecordNoReplyLabelParams {
  * Returns the label written, or `undefined` when there was no decision to attach it to.
  */
 export const recordNoReplyLabel = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   params: RecordNoReplyLabelParams,
 ): Promise<string | undefined> => {
   const { applicationId, noReply, operationId, platform, platformThreadId, userMessageId } = params;

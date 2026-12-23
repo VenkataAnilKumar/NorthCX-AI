@@ -1,4 +1,4 @@
-import { COMPOSIO_APP_TYPES, LOBEHUB_SKILL_PROVIDERS } from '@northcx/const';
+import { COMPOSIO_APP_TYPES, NORTHCX_SKILL_PROVIDERS } from '@northcx/const';
 import { type UserCredSummary } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
@@ -14,7 +14,7 @@ const cred = (patch: Partial<UserCredSummary>): UserCredSummary => ({
   ...patch,
 });
 
-const connector = (id: string) => LOBEHUB_SKILL_PROVIDERS.find((p) => p.id === id)!.icon;
+const connector = (id: string) => NORTHCX_SKILL_PROVIDERS.find((p) => p.id === id)!.icon;
 
 describe('credSiteIcon', () => {
   it("shows an OAuth item's provider logo", () => {

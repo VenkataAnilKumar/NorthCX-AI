@@ -20,11 +20,11 @@ const DeleteFiles = memo<BuiltinInterventionProps<DeleteFilesParams>>(({ args })
     <Flexbox gap={8}>
       <Alert
         showIcon
-        title={t('builtins.lobe-cloud-sandbox.deleteFiles.irreversible')}
+        title={t('builtins.northcx-cloud-sandbox.deleteFiles.irreversible')}
         type={'error'}
         variant={'soft'}
       />
-      <Text>{t('builtins.lobe-cloud-sandbox.deleteFiles.title', { count: paths.length })}</Text>
+      <Text>{t('builtins.northcx-cloud-sandbox.deleteFiles.title', { count: paths.length })}</Text>
       <Flexbox gap={4}>
         {paths.map((path) => (
           <Text code ellipsis as={'span'} fontSize={12} key={path}>

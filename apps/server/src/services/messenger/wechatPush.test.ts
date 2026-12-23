@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import {
   consumeSendCredits,
   enqueuePendingPush,
@@ -141,8 +141,8 @@ class FakeRedis implements WechatWindowRedis {
 
 const APP = 'bot@im.wechat';
 const WECHAT_USER = 'alice@im.wechat';
-const LOBE_USER = 'user-1';
-const serverDB = { kind: 'db' } as unknown as LobeChatDatabase;
+const NORTHCX_USER = 'user-1';
+const serverDB = { kind: 'db' } as unknown as NorthCXDatabase;
 
 const safeLink = { applicationId: APP, id: 'link-1' };
 const decryptedLink = {
@@ -166,13 +166,13 @@ beforeEach(() => {
 const helloWechatPush = (): Parameters<typeof sendProactiveWechatMessage>[0] => ({
   content: 'hello',
   serverDB,
-  userId: LOBE_USER,
+  userId: NORTHCX_USER,
 });
 
 const freshWechatPush = (): Parameters<typeof sendProactiveWechatMessage>[0] => ({
   content: 'fresh push',
   serverDB,
-  userId: LOBE_USER,
+  userId: NORTHCX_USER,
 });
 
 describe('sendProactiveWechatMessage', () => {
@@ -199,7 +199,7 @@ describe('sendProactiveWechatMessage', () => {
       ],
       content: 'here is the video',
       serverDB,
-      userId: LOBE_USER,
+      userId: NORTHCX_USER,
     });
 
     expect(result.status).toBe('sent');
@@ -230,7 +230,7 @@ describe('sendProactiveWechatMessage', () => {
       ],
       content: 'here is the video',
       serverDB,
-      userId: LOBE_USER,
+      userId: NORTHCX_USER,
     });
 
     expect(result.status).toBe('sent');
@@ -257,7 +257,7 @@ describe('sendProactiveWechatMessage', () => {
       ],
       content: 'text plus attachment',
       serverDB,
-      userId: LOBE_USER,
+      userId: NORTHCX_USER,
     });
 
     expect(result).toEqual({ reason: 'quota_exhausted', status: 'queued' });
@@ -321,12 +321,12 @@ describe('sendProactiveWechatMessage', () => {
     const finalSend = await sendProactiveWechatMessage({
       content: 'final available send',
       serverDB,
-      userId: LOBE_USER,
+      userId: NORTHCX_USER,
     });
     const queued = await sendProactiveWechatMessage({
       content: 'wait for next window',
       serverDB,
-      userId: LOBE_USER,
+      userId: NORTHCX_USER,
     });
 
     expect(finalSend).toEqual({ remaining: 0, status: 'sent' });
@@ -379,7 +379,7 @@ describe('sendProactiveWechatMessage', () => {
       ],
       content: 'here is the video',
       serverDB,
-      userId: LOBE_USER,
+      userId: NORTHCX_USER,
     });
 
     expect(result).toEqual({ reason: 'send_failed', status: 'queued' });
@@ -409,7 +409,7 @@ describe('sendProactiveWechatMessage', () => {
       ],
       content: 'here you go',
       serverDB,
-      userId: LOBE_USER,
+      userId: NORTHCX_USER,
     });
 
     expect(result).toEqual({ reason: 'send_failed', status: 'queued' });
@@ -432,7 +432,7 @@ describe('sendProactiveWechatMessage', () => {
       ],
       content: 'here you go',
       serverDB,
-      userId: LOBE_USER,
+      userId: NORTHCX_USER,
     });
 
     expect(result).toEqual({ reason: 'send_failed', status: 'queued' });
@@ -463,7 +463,7 @@ describe('getWechatPushWindowStatus', () => {
   it('reports unlinked users with a closed window', async () => {
     mockFindByPlatform.mockResolvedValueOnce(undefined);
 
-    const status = await getWechatPushWindowStatus({ serverDB, userId: LOBE_USER });
+    const status = await getWechatPushWindowStatus({ serverDB, userId: NORTHCX_USER });
 
     expect(status).toMatchObject({ linked: false, queued: 0, remaining: 0, windowOpen: false });
   });
@@ -474,7 +474,7 @@ describe('getWechatPushWindowStatus', () => {
       platformUserId: WECHAT_USER,
     });
 
-    const status = await getWechatPushWindowStatus({ serverDB, userId: LOBE_USER });
+    const status = await getWechatPushWindowStatus({ serverDB, userId: NORTHCX_USER });
 
     expect(status).toMatchObject({
       expiresInSeconds: null,
@@ -493,7 +493,7 @@ describe('getWechatPushWindowStatus', () => {
     await consumeSendCredits(redis, APP, WECHAT_USER, 3);
     await enqueuePendingPush(redis, APP, WECHAT_USER, { content: 'later', enqueuedAt: 1 });
 
-    const status = await getWechatPushWindowStatus({ serverDB, userId: LOBE_USER });
+    const status = await getWechatPushWindowStatus({ serverDB, userId: NORTHCX_USER });
 
     expect(status).toMatchObject({
       expiresInSeconds: 86_400,

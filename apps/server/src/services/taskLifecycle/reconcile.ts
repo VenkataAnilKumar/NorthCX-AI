@@ -6,7 +6,7 @@ import type { OrphanedRunningTopic } from '@/database/models/task';
 import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
 import { TaskRunClaimRepo } from '@/database/repositories/taskRunClaim';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { formatErrorForState } from '@/server/modules/AgentRuntime/formatErrorForState';
 import { resolveFailedRunStatus } from '@/server/services/goal/recoveryPolicy';
 
@@ -65,7 +65,7 @@ export interface ReconcileOrphanedRunsResult {
  * run, the error brief, the verify boundary.
  */
 export const reconcileOrphanedTaskRuns = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   options: ReconcileOrphanedRunsOptions = {},
 ): Promise<ReconcileOrphanedRunsResult> => {
   const staleBefore = options.staleBefore ?? new Date(Date.now() - ORPHANED_RUN_GRACE_MS);
@@ -111,7 +111,7 @@ export const reconcileOrphanedTaskRuns = async (
  * `running` is precisely the shape this reconciliation exists to remove.
  */
 const settleOrphanedRun = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   row: OrphanedRunningTopic,
 ): Promise<boolean> => {
   const errorMessage = resolveOrphanedRunError(row);
@@ -166,7 +166,7 @@ const settleOrphanedRun = async (
  * that far stays settled; only a Task still `running` gets its run handed back.
  */
 const handBackClaimedRun = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   row: OrphanedRunningTopic,
   runStatus: string,
   claimRepo: TaskRunClaimRepo,
@@ -262,7 +262,7 @@ export interface SettledRunQuery {
  * failures are fenced — the sweep never settles a successful or interrupted run.
  */
 export const isRunAlreadySettled = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId: string | undefined,
   { operationId, reason, taskId, topicId }: SettledRunQuery,

@@ -3,7 +3,7 @@ import type { TaskItem } from '@northcx/types';
 import { DocumentModel } from '@/database/models/document';
 import { TaskModel } from '@/database/models/task';
 import type { TaskCommentItem, TaskDependencyItem, TaskDocumentItem } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { taskRouter } from '@/server/routers/lambda/task';
 
 import { BaseService } from '../common/base.service';
@@ -43,7 +43,7 @@ export class TaskAdvancedRestService extends BaseService {
   private readonly ctx: { userId: string; workspaceId?: string };
   private readonly taskModel: TaskModel;
 
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
     this.ctx = { userId: this.userId, workspaceId };
     this.taskModel = new TaskModel(db, this.userId, workspaceId);

@@ -3,7 +3,7 @@
  *
  * SWR keeps request state in memory only. The removed persistence layer (a
  * tiered SWR cache provider writing to the local database `swr-cache`
- * collection and `lobechat-swr-cache:*` localStorage entries) must not come
+ * collection and `northcx-swr-cache:*` localStorage entries) must not come
  * back: the app's provider installs no cache provider and writes nothing.
  */
 import 'fake-indexeddb/auto';
@@ -53,7 +53,7 @@ const FORMERLY_PERSISTED_KEYS = [
   ['agent:list', true],
   ['recent:topicList', 10],
   ['taskTemplate:daily', 'en-US'],
-  ['modelConfig:lobehub'],
+  ['modelConfig:northcx'],
 ] as const;
 
 const fetchPayload = async () => ({ rows: ['payload'] });

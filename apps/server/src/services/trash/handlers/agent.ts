@@ -10,7 +10,7 @@ import { TopicModel } from '@/database/models/topic';
 import { TrashModel } from '@/database/models/trash';
 import { AgentStorageReleaseRepository } from '@/database/repositories/agentStorageRelease';
 import type { AgentItem, FileItem } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { SoftDeleteOptions } from '@/database/utils/softDelete';
 
 import { MESSAGE_TITLE_LENGTH } from './message';
@@ -101,7 +101,7 @@ export const agentHandler: TrashHandler = {
    */
   purge: async (ctx, root) => {
     const releasedFiles = await ctx.db.transaction(async (tx): Promise<FileItem[]> => {
-      const db = tx as unknown as LobeChatDatabase;
+      const db = tx as unknown as NorthCXDatabase;
       const agentModel = new AgentModel(db, ctx.userId, ctx.workspaceId);
 
       const agentIds = await agentModel.lockTrashedForPurge([root.resourceId]);

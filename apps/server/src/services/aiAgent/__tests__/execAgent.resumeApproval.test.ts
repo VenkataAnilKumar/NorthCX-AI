@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type * as ModelBankModule from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -195,7 +195,7 @@ vi.mock('@/database/models/agentOperation', () => ({
 vi.mock('@/server/services/market', () => ({
   MarketService: vi.fn().mockImplementation(function () {
     return {
-      getLobehubSkillManifests: vi.fn().mockResolvedValue([]),
+      getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
     };
   }),
 }));
@@ -233,7 +233,7 @@ vi.mock('model-bank', async (importOriginal) => {
   const actual = await importOriginal<typeof ModelBankModule>();
   return {
     ...actual,
-    LOBE_DEFAULT_MODEL_LIST: [
+    NORTHCX_DEFAULT_MODEL_LIST: [
       {
         abilities: { functionCall: true, vision: true },
         id: 'gpt-4',
@@ -261,7 +261,7 @@ describe('AiAgentService.execAgent - resumeApproval', () => {
   const pendingToolPlugin = {
     apiName: 'runCommand',
     arguments: '{"command":"echo"}',
-    identifier: 'lobe-local-system',
+    identifier: 'northcx-local-system',
     intervention: { status: 'pending' },
     toolCallId: 'call_xyz',
     type: 'builtin',
@@ -294,8 +294,8 @@ describe('AiAgentService.execAgent - resumeApproval', () => {
     mockUpdateToolMessage.mockResolvedValue(undefined);
     // `MessageModel` is fully mocked above, so the service never touches the
     // raw `db` arg — cast an empty stub through `unknown` to satisfy the
-    // `LobeChatDatabase` parameter type without dragging the real schema.
-    service = new AiAgentService({} as unknown as LobeChatDatabase, 'user-1');
+    // `NorthCXDatabase` parameter type without dragging the real schema.
+    service = new AiAgentService({} as unknown as NorthCXDatabase, 'user-1');
   });
 
   const baseParams = {
@@ -314,7 +314,7 @@ describe('AiAgentService.execAgent - resumeApproval', () => {
           ...pendingToolPlugin,
           apiName: 'authorizeDeviceCredential',
           arguments: JSON.stringify(ref),
-          identifier: 'lobe-creds',
+          identifier: 'northcx-creds',
           intervention: { operationId: 'op-parked', status: 'pending' },
           userId: 'user-1',
         });
@@ -367,7 +367,7 @@ describe('AiAgentService.execAgent - resumeApproval', () => {
                 apiName: 'runCommand',
                 arguments: '{"command":"echo"}',
                 id: 'call_xyz',
-                identifier: 'lobe-local-system',
+                identifier: 'northcx-local-system',
               }),
               parentMessageId: 'tool-msg-1',
               skipCreateToolMessage: true,

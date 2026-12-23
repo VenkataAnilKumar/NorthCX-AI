@@ -2,7 +2,7 @@ import { type IntegrationEndpoint, type IntegrationEndpointKey } from './integra
 
 /**
  * The one-prompt integration: a ready-to-paste instruction for a coding agent
- * (Claude Code, Codex, …) that wires LobeHub sign-in into the user's project.
+ * (Claude Code, Codex, …) that wires NorthCX sign-in into the user's project.
  * The template is per flow; the values are this app's real credentials and
  * endpoints, so the pasted prompt works without editing.
  */

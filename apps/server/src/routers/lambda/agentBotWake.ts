@@ -20,7 +20,7 @@ import {
   SCOPE_READ_MAX_LIMIT,
   SignalDecisionModel,
 } from '@/database/models/signalDecision';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { router } from '@/libs/trpc/lambda';
 import { BOT_WAKE_FOLLOWUP_REASONS } from '@/server/services/bot/BotMessageRouter/wakeDecision';
 import { NO_REPLY_LABEL_SOURCE } from '@/server/services/bot/noReplyLabel';
@@ -41,7 +41,7 @@ const SILENCE_LABELS = new Set<SignalDecisionLabel>(['false_wake', 'dup_wake']);
 
 interface BotScopeCtx {
   agentBotProviderModel: Pick<AgentBotProviderModel, 'findById'>;
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
 }
 
 /**

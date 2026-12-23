@@ -341,7 +341,7 @@ describe('serverMessagesEngine', () => {
         model: 'claude-fable-5',
         modelDisplayName: 'Fable 5',
         modelKnowledgeCutoff: '2026-01',
-        provider: 'lobehub',
+        provider: 'northcx',
         systemRole: 'You are a helpful assistant',
       });
 
@@ -609,7 +609,7 @@ describe('serverMessagesEngine', () => {
               apiName: 'readFile',
               arguments: JSON.stringify({ path: '/a.ts' }),
               id: 'call-readFile',
-              identifier: 'lobe-local-system',
+              identifier: 'northcx-local-system',
               type: 'builtin',
             },
           ],
@@ -620,7 +620,7 @@ describe('serverMessagesEngine', () => {
           plugin: {
             apiName: 'readFile',
             arguments: JSON.stringify({ path: '/a.ts' }),
-            identifier: 'lobe-local-system',
+            identifier: 'northcx-local-system',
           },
           pluginState: { loc: [0, 200], path: '/a.ts' },
           role: 'tool',
@@ -635,7 +635,7 @@ describe('serverMessagesEngine', () => {
               apiName: 'writeFile',
               arguments: JSON.stringify({ path: '/a.ts' }),
               id: 'call-writeFile',
-              identifier: 'lobe-local-system',
+              identifier: 'northcx-local-system',
               type: 'builtin',
             },
           ],
@@ -646,7 +646,7 @@ describe('serverMessagesEngine', () => {
           plugin: {
             apiName: 'writeFile',
             arguments: JSON.stringify({ path: '/a.ts' }),
-            identifier: 'lobe-local-system',
+            identifier: 'northcx-local-system',
           },
           pluginState: { path: '/a.ts', success: true },
           role: 'tool',

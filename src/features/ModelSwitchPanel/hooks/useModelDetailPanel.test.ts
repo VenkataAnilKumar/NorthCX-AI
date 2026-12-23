@@ -137,9 +137,9 @@ const renderModelDetailPanelHook = (
 ) =>
   renderHook(() =>
     useModelDetailPanel({
-      enabledList: createEnabledList('lobehub', basePricing),
+      enabledList: createEnabledList('northcx', basePricing),
       modelId: 'test-model',
-      provider: 'lobehub',
+      provider: 'northcx',
       t,
       ...params,
     }),
@@ -154,10 +154,10 @@ describe('useModelDetailPanel', () => {
     useBusinessModelPricingMock.mockReturnValue(({ pricing }: { pricing?: Pricing }) => pricing);
   });
 
-  it('applies business pricing before formatting LobeHub USD prices', () => {
+  it('applies business pricing before formatting NorthCX USD prices', () => {
     useBusinessModelPricingMock.mockReturnValue(
       ({ pricing, model, provider }: { model?: string; pricing?: Pricing; provider?: string }) =>
-        provider === 'lobehub' && model === 'test-model' ? discountedPricing : pricing,
+        provider === 'northcx' && model === 'test-model' ? discountedPricing : pricing,
     );
 
     const { result } = renderModelDetailPanelHook();
@@ -176,7 +176,7 @@ describe('useModelDetailPanel', () => {
 
   it('formats original unit prices for tiered and lookup units', () => {
     const { result } = renderModelDetailPanelHook({
-      enabledList: createEnabledList('lobehub', unitPricing),
+      enabledList: createEnabledList('northcx', unitPricing),
     });
 
     expect(result.current.formatUnitPrice(unitPricing.units[0])).toEqual({
@@ -191,7 +191,7 @@ describe('useModelDetailPanel', () => {
 
   it('shows the prices read side by side with the same decimals', () => {
     const { result } = renderModelDetailPanelHook({
-      enabledList: createEnabledList('lobehub', subCentPricing),
+      enabledList: createEnabledList('northcx', subCentPricing),
     });
 
     // `$0.075` and `$0.30` would put their decimal points apart in one column
@@ -201,7 +201,7 @@ describe('useModelDetailPanel', () => {
 
   it('pads unit rows only against rows priced in the same unit', () => {
     const { result } = renderModelDetailPanelHook({
-      enabledList: createEnabledList('lobehub', subCentPricing),
+      enabledList: createEnabledList('northcx', subCentPricing),
     });
     const [input, output, image] = subCentPricing.units;
 
@@ -213,7 +213,7 @@ describe('useModelDetailPanel', () => {
 
   it('reads an empty price table as -- rather than a lone dash', () => {
     const { result } = renderModelDetailPanelHook({
-      enabledList: createEnabledList('lobehub', emptyLookupPricing),
+      enabledList: createEnabledList('northcx', emptyLookupPricing),
     });
 
     expect(result.current.formatUnitPrice(emptyLookupPricing.units[0]).current).toBe('--');
@@ -236,7 +236,7 @@ describe('useModelDetailPanel', () => {
 
   it('uses the enabled model list hook when no list is provided', () => {
     useEnabledChatModelsMock.mockReturnValue(
-      createEnabledList('lobehub', basePricing, {
+      createEnabledList('northcx', basePricing, {
         abilities: { reasoning: true },
       }),
     );

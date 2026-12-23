@@ -4,11 +4,11 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { COMPOSIO_APP_TYPES } from './composio';
-import { LOBEHUB_SKILL_PROVIDERS } from './lobehubSkill';
+import { NORTHCX_SKILL_PROVIDERS } from './northcxSkill';
 
 const PUBLIC_DIR = path.resolve(__dirname, '../../../public');
 
-const urlIcons = [...COMPOSIO_APP_TYPES, ...LOBEHUB_SKILL_PROVIDERS].flatMap(({ icon, label }) =>
+const urlIcons = [...COMPOSIO_APP_TYPES, ...NORTHCX_SKILL_PROVIDERS].flatMap(({ icon, label }) =>
   typeof icon === 'string' ? [{ icon, label }] : [],
 );
 

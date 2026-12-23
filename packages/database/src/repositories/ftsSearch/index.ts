@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { PgSearchFtsSearchBackend } from './pgSearch';
 import type {
   FtsSearchBackendFilters,
@@ -55,7 +55,7 @@ export class FtsSearchRepo {
   private scope: FtsSearchBackendScope;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     callerAgentVisibility?: 'private' | 'public' | null,

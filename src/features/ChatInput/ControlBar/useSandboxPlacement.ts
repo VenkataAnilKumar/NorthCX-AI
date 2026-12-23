@@ -9,7 +9,7 @@ import {
 } from '@/store/chat/pendingSandboxSelection';
 import { topicSelectors } from '@/store/chat/selectors';
 
-const log = debug('lobe-client:sandbox:placement');
+const log = debug('northcx-client:sandbox:placement');
 
 /**
  * Where a conversation's cloud sandbox works, and what it starts from. Nothing

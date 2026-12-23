@@ -1,4 +1,4 @@
-import type * as LobeConst from '@northcx/const';
+import type * as NorthCXConst from '@northcx/const';
 import { pluginPrompts } from '@northcx/prompts';
 import type { ToolManifest } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -9,7 +9,7 @@ import { MCPService } from './index';
 
 vi.mock('@/libs/mcp');
 vi.mock('@northcx/const', async (importOriginal) => ({
-  ...(await importOriginal<typeof LobeConst>()),
+  ...(await importOriginal<typeof NorthCXConst>()),
   isDesktop: true,
 }));
 

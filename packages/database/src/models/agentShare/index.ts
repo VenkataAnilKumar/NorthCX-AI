@@ -22,7 +22,7 @@ import type {
   NormalizedAgentShareConfig,
 } from '../../schemas';
 import { agents, agentShareGrants, agentShares, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { agentShareAdmits } from '../../utils/agentShareAdmits';
 import type { AgentShareAuthorizationState } from '../../utils/agentShareAuthorization';
 import { diffAgentShareAuthorization } from '../../utils/agentShareAuthorization';
@@ -100,7 +100,7 @@ interface LockedAgentSnapshot {
 
 interface AgentShareModelOptions {
   /** Re-check Workspace share authority after the Agent row lock is acquired. */
-  authorizeMutation?: (tx: LobeChatDatabase, agentId: string) => Promise<void>;
+  authorizeMutation?: (tx: NorthCXDatabase, agentId: string) => Promise<void>;
   /** Told about every authorization change this model's mutations make. */
   onAuthorizationChange?: AgentShareAuthorizationObserver;
 }
@@ -121,13 +121,13 @@ const getShareSlugRejection = (
 
 export class AgentShareModel {
   private authorizeMutation?: AgentShareModelOptions['authorizeMutation'];
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private onAuthorizationChange?: AgentShareAuthorizationObserver;
   private userId: string;
   private workspaceId?: string;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     options: AgentShareModelOptions = {},
@@ -178,7 +178,7 @@ export class AgentShareModel {
    * this lock, closing the owner-handover race between authorization and write.
    */
   static lockScopedAgentRow = async (
-    tx: LobeChatDatabase,
+    tx: NorthCXDatabase,
     agentId: string,
     params: { userId: string; workspaceId?: string },
   ): Promise<LockedAgentSnapshot | null> => {
@@ -215,7 +215,7 @@ export class AgentShareModel {
    * automatically at commit/rollback.
    */
   private static isShareSlugTaken = async (
-    tx: LobeChatDatabase,
+    tx: NorthCXDatabase,
     slug: string,
     agentId: string,
   ): Promise<boolean> => {
@@ -241,7 +241,7 @@ export class AgentShareModel {
    * throws: a seed failure must not fail the share creation itself.
    */
   private static seedSlugFromAgent = async (
-    tx: LobeChatDatabase,
+    tx: NorthCXDatabase,
     share: AgentShareItem,
     agentSlug: string | null,
   ): Promise<AgentShareItem> => {
@@ -262,7 +262,7 @@ export class AgentShareModel {
 
   /** The share fields authorization snapshots are drawn from, read under the caller's Agent row lock. */
   private static readAuthorizationState = async (
-    tx: LobeChatDatabase,
+    tx: NorthCXDatabase,
     agentId: string,
   ): Promise<AgentShareAuthorizationState | null> => {
     const [share] = await tx
@@ -283,7 +283,7 @@ export class AgentShareModel {
    * not read twice.
    */
   private static observeShareMutation = async <T>(
-    tx: LobeChatDatabase,
+    tx: NorthCXDatabase,
     observer: AgentShareAuthorizationObserver | undefined,
     params: {
       actorUserId: string;
@@ -309,11 +309,11 @@ export class AgentShareModel {
    */
   private withScopedAgentLock = async <T>(
     agentId: string,
-    mutation: (tx: LobeChatDatabase, agent: LockedAgentSnapshot) => Promise<T>,
+    mutation: (tx: NorthCXDatabase, agent: LockedAgentSnapshot) => Promise<T>,
     notice?: AgentShareAuthorizationNotice,
   ): Promise<T | null> =>
     this.db.transaction(async (transaction) => {
-      const tx = transaction as LobeChatDatabase;
+      const tx = transaction as NorthCXDatabase;
       const agent = await AgentShareModel.lockScopedAgentRow(tx, agentId, {
         userId: this.userId,
         workspaceId: this.workspaceId,
@@ -392,7 +392,7 @@ export class AgentShareModel {
    * Agent's instructions, tools, credentials, or visitor conversations.
    */
   static listWorkspaceSharesForAudit = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     workspaceId: string,
     options: { limit: number; offset: number },
   ) =>
@@ -420,7 +420,7 @@ export class AgentShareModel {
    * may inspect the state and explicitly republish later.
    */
   static forceDisableWorkspaceShare = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     workspaceId: string,
     shareId: string,
     options: AgentShareModelOptions & {
@@ -429,7 +429,7 @@ export class AgentShareModel {
     },
   ) =>
     db.transaction(async (transaction) => {
-      const tx = transaction as LobeChatDatabase;
+      const tx = transaction as NorthCXDatabase;
       const [share] = await tx
         .select({ agentId: agentShares.agentId })
         .from(agentShares)
@@ -635,7 +635,7 @@ export class AgentShareModel {
    * other reader of `agentShares.shareConfig`.
    */
   static readCurrentVisitorCaps = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     agentId: string,
   ): Promise<
     Pick<
@@ -677,7 +677,7 @@ export class AgentShareModel {
    * lock keyed by share id (same pattern as the slug barrier), released
    * automatically at commit/rollback.
    */
-  static lockUploadAdmission = async (tx: LobeChatDatabase, shareId: string): Promise<void> => {
+  static lockUploadAdmission = async (tx: NorthCXDatabase, shareId: string): Promise<void> => {
     await tx.execute(
       sql`SELECT pg_advisory_xact_lock(hashtext(${`agent_share_upload:${shareId}`}))`,
     );
@@ -705,7 +705,7 @@ export class AgentShareModel {
    * unauthorized too by the caller (fail closed, never fail open).
    */
   static isRunStillAuthorized = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     params: { agentId: string; shareId: string; visitorUserId?: string },
   ): Promise<boolean> => {
     const [share] = await db
@@ -729,7 +729,7 @@ export class AgentShareModel {
 
   /** {@link admits} for a share already read: one grant lookup when it is a `card` share. */
   static admitsVisitor = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     share: { shareId: string; visibility: string },
     visitorUserId: string,
   ): Promise<boolean> => {
@@ -756,7 +756,7 @@ export class AgentShareModel {
    * undo the withdrawal. Returns whether the person holds a live grant afterwards.
    */
   static grant = async (
-    db: Pick<LobeChatDatabase, 'insert'>,
+    db: Pick<NorthCXDatabase, 'insert'>,
     params: { issuedAt: Date; shareId: string; source: AgentShareGrantSource; userId: string },
   ): Promise<boolean> => {
     const { issuedAt, ...values } = params;
@@ -774,7 +774,7 @@ export class AgentShareModel {
       .returning({ id: agentShareGrants.id });
     if (row) return true;
     // Neither inserted nor restored: the grant is either already live or revoked after this card.
-    const [live] = await (db as LobeChatDatabase)
+    const [live] = await (db as NorthCXDatabase)
       .select({ id: agentShareGrants.id })
       .from(agentShareGrants)
       .where(
@@ -816,7 +816,7 @@ export class AgentShareModel {
    * {@link grantByRequest}), rather than a card they added the Agent from.
    */
   static requestGrantedUserIds = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     shareId: string,
     userIds: string[],
   ): Promise<string[]> => {
@@ -910,7 +910,7 @@ export class AgentShareModel {
     grantId: string,
     options: {
       handOverTo?: (
-        tx: LobeChatDatabase,
+        tx: NorthCXDatabase,
       ) => Promise<{ channelId: string; grantId: string } | undefined>;
     } = {},
   ): Promise<'card_restored' | 'handed_over' | 'withdrawn' | false> =>
@@ -964,13 +964,13 @@ export class AgentShareModel {
    * Resolve public share metadata and derive ownership and billing scope from
    * the Agent. Sharing prevents transfers, so no separate tenancy snapshot is needed.
    */
-  static findByShareId = async (db: LobeChatDatabase, shareId: string) => {
+  static findByShareId = async (db: NorthCXDatabase, shareId: string) => {
     if (!isUuid(shareId)) return null;
 
     const [share] = await db
       .select({
         // Server-side only: which harness runs the Agent decides which grants
-        // apply (a Claude Code / Codex Agent has no LobeHub tools).
+        // apply (a Claude Code / Codex Agent has no NorthCX tools).
         agentAgencyConfig: agents.agencyConfig,
         agentAvatar: agents.avatar,
         agentBackgroundColor: agents.backgroundColor,
@@ -1032,7 +1032,7 @@ export class AgentShareModel {
    * — callers must run their own access check (see
    * `findByShareIdWithAccessCheck`) before exposing the result.
    */
-  static findBySlugOrId = async (db: LobeChatDatabase, slugOrId: string) => {
+  static findBySlugOrId = async (db: NorthCXDatabase, slugOrId: string) => {
     if (isUuid(slugOrId)) {
       return AgentShareModel.findByShareId(db, slugOrId);
     }
@@ -1053,7 +1053,7 @@ export class AgentShareModel {
   };
 
   /** Increment the successful page-view counter after access has been granted. */
-  static incrementUserViewCount = async (db: LobeChatDatabase, shareId: string) => {
+  static incrementUserViewCount = async (db: NorthCXDatabase, shareId: string) => {
     await db
       .update(agentShares)
       .set({ userViewCount: sql`${agentShares.userViewCount} + 1` })
@@ -1085,7 +1085,7 @@ export class AgentShareModel {
 
   /** Resolve a share and enforce private-share owner access. */
   static findByShareIdWithAccessCheck = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     shareId: string,
     viewerId: string,
   ): Promise<AgentShareData> => {

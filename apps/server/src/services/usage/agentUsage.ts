@@ -85,8 +85,8 @@ const isRelayOperation = (operation: ClassifiedOperation) => {
 };
 
 /**
- * Rows that may come from a heterogeneous run. `lobehub` rows are only candidates:
- * native calls to LobeHub's own provider store it too, so their operation decides.
+ * Rows that may come from a heterogeneous run. `northcx` rows are only candidates:
+ * native calls to NorthCX's own provider store it too, so their operation decides.
  */
 export const mayBeHeterogeneousUsageRow = (row: ClassifiedRow, heterogeneousAgent: boolean) =>
   row.provider
@@ -109,7 +109,7 @@ export const isHeterogeneousUsageRow = (
   if (!row.provider) return heterogeneousAgent;
   if (cliProviders.has(row.provider)) return true;
   if (isServerDefaultHeterogeneousReportedModel(row.model ?? undefined)) return true;
-  // A `lobehub` row is a relay run only with relay provenance: a CLI session id.
+  // A `northcx` row is a relay run only with relay provenance: a CLI session id.
   return (
     row.provider === SERVER_DEFAULT_HETEROGENEOUS_PROVIDER &&
     !!(row.metadata as MessageMetadata | null)?.heteroSessionId

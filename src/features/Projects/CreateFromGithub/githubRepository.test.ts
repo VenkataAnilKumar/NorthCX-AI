@@ -4,31 +4,31 @@ import { parseGithubRepository } from './githubRepository';
 
 describe('parseGithubRepository', () => {
   const expected = {
-    fullName: 'lobehub/lobe-chat',
-    name: 'lobe-chat',
-    url: 'https://github.com/lobehub/lobe-chat',
+    fullName: 'northcx/workspace',
+    name: 'workspace',
+    url: 'https://github.com/northcx/workspace',
   };
 
   it.each([
-    'https://github.com/lobehub/lobe-chat',
-    'https://github.com/lobehub/lobe-chat.git',
-    'https://github.com/lobehub/lobe-chat/',
-    '  https://github.com/lobehub/lobe-chat  ',
-    'git@github.com:lobehub/lobe-chat.git',
-    'lobehub/lobe-chat',
+    'https://github.com/northcx/workspace',
+    'https://github.com/northcx/workspace.git',
+    'https://github.com/northcx/workspace/',
+    '  https://github.com/northcx/workspace  ',
+    'git@github.com:northcx/workspace.git',
+    'northcx/workspace',
   ])('reads %s', (value) => {
     expect(parseGithubRepository(value)).toEqual(expected);
   });
 
   it.each([
     '',
-    'lobe-chat',
-    'http://github.com/lobehub/lobe-chat',
-    'https://gitlab.com/lobehub/lobe-chat',
-    'https://token@github.com/lobehub/lobe-chat',
-    'https://github.com/lobehub/lobe-chat/tree/main',
-    'https://github.com/lobehub/lobe-chat?tab=readme',
-    'https://github.com/lobehub',
+    'northcx',
+    'http://github.com/northcx/workspace',
+    'https://gitlab.com/northcx/workspace',
+    'https://token@github.com/northcx/workspace',
+    'https://github.com/northcx/workspace/tree/main',
+    'https://github.com/northcx/workspace?tab=readme',
+    'https://github.com/northcx',
     'not a url',
   ])('rejects %s', (value) => {
     expect(parseGithubRepository(value)).toBeNull();

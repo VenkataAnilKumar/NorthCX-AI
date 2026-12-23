@@ -26,7 +26,7 @@ import { useToolStore } from '@/store/tool';
 import {
   agentSkillsSelectors,
   composioStoreSelectors,
-  lobehubSkillStoreSelectors,
+  northcxSkillStoreSelectors,
   pluginSelectors,
 } from '@/store/tool/selectors';
 import { ComposioServerStatus } from '@/store/tool/slices/composioStore';
@@ -36,9 +36,9 @@ import {
   isIntegrationInConnectorTab,
 } from '@/store/tool/slices/connector';
 import type { ConnectorWithTools } from '@/store/tool/slices/connector/types';
-import { LobehubSkillStatus } from '@/store/tool/slices/lobehubSkillStore/types';
+import { NorthCXSkillStatus } from '@/store/tool/slices/northcxSkillStore/types';
 import { densityTokens } from '@/styles/density.stylex';
-import { type LobeToolType } from '@/types/tool/tool';
+import { type NorthCXToolType } from '@/types/tool/tool';
 
 import AgentConnectorItem from './AgentConnectorItem';
 import AgentSkillItem from './AgentSkillItem';
@@ -55,8 +55,8 @@ import {
   matchesIntegrationKeyword,
   partitionByInstalled,
 } from './connectorSections';
-import LobehubSkillItem from './LobehubSkillItem';
 import McpSkillItem from './McpSkillItem';
+import NorthCXSkillItem from './NorthCXSkillItem';
 import PageSectionHeading from './PageSectionHeading';
 import { privateTabState } from './privateTabState';
 import type { ToolDetailType } from './SkillDetail';
@@ -70,7 +70,7 @@ const styles = stylex.create({
     display: 'flex',
     gap: '4px',
     alignItems: 'center',
-    paddingBlockStart: densityTokens['--lobe-density-content-gap'],
+    paddingBlockStart: densityTokens['--northcx-density-content-gap'],
     paddingBlockEnd: '4px',
     paddingInline: '4px',
     fontSize: '12px',
@@ -140,10 +140,10 @@ const SkillList = memo<SkillListProps>(
     const [refreshing, setRefreshing] = useState(false);
     const isPage = useSkillListVariant() === 'page';
 
-    const isLobehubSkillEnabled = useServerConfigStore(serverConfigSelectors.enableLobehubSkill);
+    const isNorthCXSkillEnabled = useServerConfigStore(serverConfigSelectors.enableNorthCXSkill);
     const { showMarket } = useServerConfigStore(featureFlagsSelectors);
     const isComposioEnabled = useServerConfigStore(serverConfigSelectors.enableComposio);
-    const allLobehubSkillServers = useToolStore(lobehubSkillStoreSelectors.getServers, isEqual);
+    const allNorthCXSkillServers = useToolStore(northcxSkillStoreSelectors.getServers, isEqual);
     const allComposioServers = useToolStore(composioStoreSelectors.getServers, isEqual);
     const installedPluginList = useToolStore(pluginSelectors.installedPluginMetaList, isEqual);
     const marketAgentSkills = useToolStore(agentSkillsSelectors.getMarketAgentSkills, isEqual);
@@ -171,9 +171,9 @@ const SkillList = memo<SkillListProps>(
     );
     const isAgentBoundInit = useToolStore((s) => s.isAgentBoundInit);
     const fetchAgentBoundConnectors = useToolStore((s) => s.fetchAgentBoundConnectors);
-    const [useFetchLobehubSkillConnections, useFetchUserComposioConnections, useFetchAgentSkills] =
+    const [useFetchNorthCXSkillConnections, useFetchUserComposioConnections, useFetchAgentSkills] =
       useToolStore((s) => [
-        s.useFetchLobehubSkillConnections,
+        s.useFetchNorthCXSkillConnections,
         s.useFetchUserComposioConnections,
         s.useFetchAgentSkills,
       ]);
@@ -183,22 +183,22 @@ const SkillList = memo<SkillListProps>(
     // of a fake-empty list (each hook syncs into the store only on success —
     //
     const isConnectorView = viewMode !== 'skill';
-    const lobehubSkillsSWR = useFetchLobehubSkillConnections(
-      isLobehubSkillEnabled && viewMode !== 'mcp',
+    const northcxSkillsSWR = useFetchNorthCXSkillConnections(
+      isNorthCXSkillEnabled && viewMode !== 'mcp',
     );
     const composioSWR = useFetchUserComposioConnections(isComposioEnabled && viewMode !== 'mcp');
     const agentSkillsSWR = useFetchAgentSkills(viewMode === 'skill');
     const skillsError =
       viewMode === 'skill'
         ? agentSkillsSWR.error
-        : (lobehubSkillsSWR.error ?? composioSWR.error ?? connectorsSWR.error);
+        : (northcxSkillsSWR.error ?? composioSWR.error ?? connectorsSWR.error);
     const reloadSkills = () => {
       if (!isConnectorView) {
         void agentSkillsSWR.mutate();
         return;
       }
       if (viewMode !== 'mcp') {
-        void lobehubSkillsSWR.mutate();
+        void northcxSkillsSWR.mutate();
         void composioSWR.mutate();
       }
       void connectorsSWR.mutate();
@@ -216,8 +216,8 @@ const SkillList = memo<SkillListProps>(
       if (isConnectorView && !isAgentBoundInit) fetchAgentBoundConnectors();
     }, [isConnectorView, isAgentBoundInit, fetchAgentBoundConnectors]);
 
-    const getLobehubSkillServerByProvider = (providerId: string) => {
-      return allLobehubSkillServers.find((server) => server.identifier === providerId);
+    const getNorthCXSkillServerByProvider = (providerId: string) => {
+      return allNorthCXSkillServers.find((server) => server.identifier === providerId);
     };
 
     const getComposioServerByIdentifier = (identifier: string) => {
@@ -227,8 +227,8 @@ const SkillList = memo<SkillListProps>(
     const connectionState = {
       isComposioActive: (identifier: string) =>
         getComposioServerByIdentifier(identifier)?.status === ComposioServerStatus.ACTIVE,
-      isLobehubConnected: (providerId: string) =>
-        getLobehubSkillServerByProvider(providerId)?.status === LobehubSkillStatus.CONNECTED,
+      isNorthCXConnected: (providerId: string) =>
+        getNorthCXSkillServerByProvider(providerId)?.status === NorthCXSkillStatus.CONNECTED,
     };
 
     // The connector catalog contains OAuth integrations, connected first.
@@ -239,13 +239,13 @@ const SkillList = memo<SkillListProps>(
         : buildIntegrationItems({
             ...connectionState,
             pageOnlyProviderIds: CONNECTOR_PAGE_IDS,
-            connectorAvailability: { composio: isComposioEnabled, lobehub: isLobehubSkillEnabled },
+            connectorAvailability: { composio: isComposioEnabled, northcx: isNorthCXSkillEnabled },
           });
 
     // Each workspace tab lists its own pool. Built-in tools, plugins and agent
     // connectors carry no visibility and stay with the shared pool; a connector
     // row lists under the tab of its visibility, and an OAuth integration
-    // (Composio, LobeHub) under the tabs of its connector rows.
+    // (Composio, NorthCX) under the tabs of its connector rows.
     const isPrivateTab = isConnectorView && visibility === 'private';
     const inTab = (c: ConnectorWithTools) => isInConnectorTab(c, visibility);
     const customConnectors = allCustomConnectors.filter(inTab);
@@ -293,7 +293,7 @@ const SkillList = memo<SkillListProps>(
       setRefreshing(true);
       const requests = isConnectorView
         ? [
-            ...(viewMode === 'mcp' ? [] : [lobehubSkillsSWR.mutate(), composioSWR.mutate()]),
+            ...(viewMode === 'mcp' ? [] : [northcxSkillsSWR.mutate(), composioSWR.mutate()]),
             connectorsSWR.mutate(),
             fetchAgentBoundConnectors(),
           ]
@@ -415,18 +415,18 @@ const SkillList = memo<SkillListProps>(
 
     const renderIntegration = (item: IntegrationItem) => {
       switch (item.type) {
-        case 'lobehub': {
+        case 'northcx': {
           return (
-            <LobehubSkillItem
-              connectable={isLobehubSkillEnabled}
+            <NorthCXSkillItem
+              connectable={isNorthCXSkillEnabled}
               isSelected={selectedIdentifier === item.provider.id}
               key={item.provider.id}
               openWhenDisconnected={hasConnectorPage(item.provider.id)}
               provider={item.provider}
-              server={getLobehubSkillServerByProvider(item.provider.id)}
+              server={getNorthCXSkillServerByProvider(item.provider.id)}
               onDelete={onDeleteSelected}
               onSelect={
-                onSelect ? () => onSelect(item.provider.id, 'lobehub-connector') : undefined
+                onSelect ? () => onSelect(item.provider.id, 'northcx-connector') : undefined
               }
             />
           );
@@ -460,7 +460,7 @@ const SkillList = memo<SkillListProps>(
           key={plugin.identifier}
           runtimeType={plugin.runtimeType}
           title={plugin.title || plugin.identifier}
-          type={plugin.type as LobeToolType}
+          type={plugin.type as NorthCXToolType}
           onSelect={onSelect ? () => onSelect(plugin.identifier, 'plugin') : undefined}
         />
       )),
@@ -473,7 +473,7 @@ const SkillList = memo<SkillListProps>(
           key={c.id}
           runtimeType="mcp"
           title={c.name || c.identifier}
-          type={'plugin' as LobeToolType}
+          type={'plugin' as NorthCXToolType}
           onSelect={onSelect ? () => onSelect(c.identifier, 'mcp-connector') : undefined}
         />
       )),
@@ -492,7 +492,7 @@ const SkillList = memo<SkillListProps>(
             key={c.id}
             runtimeType="mcp"
             title={c.name || c.identifier}
-            type={'customPlugin' as LobeToolType}
+            type={'customPlugin' as NorthCXToolType}
             description={
               brokenAccounts > 0 ? <AccountsNeedReauth count={brokenAccounts} /> : undefined
             }
@@ -510,7 +510,7 @@ const SkillList = memo<SkillListProps>(
           key={plugin.identifier}
           runtimeType={plugin.runtimeType}
           title={plugin.title || plugin.identifier}
-          type={plugin.type as LobeToolType}
+          type={plugin.type as NorthCXToolType}
           onSelect={onSelect ? () => onSelect(plugin.identifier, 'mcp-connector') : undefined}
         />
       )),
@@ -680,7 +680,7 @@ const SkillList = memo<SkillListProps>(
 
     // Connectors view: tools / MCP items (API-level permissions).
     // Skills view: prompt / agent-based skills.
-    // Skills view only shows agent-based community skills; LobeHub / Composio
+    // Skills view only shows agent-based community skills; NorthCX / Composio
     // OAuth connectors live exclusively in the Connectors view.
     const hasCommunitySkills = !isConnectorView && marketAgentSkills.length > 0;
     const communityToolCount = visibleCommunityMCPs.length + visibleMarketplaceConnectors.length;

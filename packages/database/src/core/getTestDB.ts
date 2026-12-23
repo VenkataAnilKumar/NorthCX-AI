@@ -7,7 +7,7 @@ import { Pool as NodePool } from 'pg';
 import { serverDBEnv } from '@/config/db';
 
 import * as schema from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { createPGlite, migrationsFolder, readPGliteSnapshot } from './pgliteSnapshot';
 
 const isServerDBMode = process.env.TEST_SERVER_DB === '1';
@@ -76,13 +76,13 @@ export const getTestDatabaseUrl = (): Promise<string> => {
  * has called `getTestDB()` yet. Lets per-file cleanup skip a database nothing has written to,
  * instead of creating and migrating one just to empty it.
  */
-export const getOpenedTestServerDB = (): LobeChatDatabase | null =>
-  testServerDB as unknown as LobeChatDatabase | null;
+export const getOpenedTestServerDB = (): NorthCXDatabase | null =>
+  testServerDB as unknown as NorthCXDatabase | null;
 
-export const getTestDB = async (): Promise<LobeChatDatabase> => {
+export const getTestDB = async (): Promise<NorthCXDatabase> => {
   // Server DB mode (node-postgres)
   if (isServerDBMode) {
-    if (testServerDB) return testServerDB as unknown as LobeChatDatabase;
+    if (testServerDB) return testServerDB as unknown as NorthCXDatabase;
 
     const connectionString = await getTestDatabaseUrl();
     const client = new NodePool({ connectionString });
@@ -90,11 +90,11 @@ export const getTestDB = async (): Promise<LobeChatDatabase> => {
 
     await nodeMigrate(testServerDB, { migrationsFolder });
 
-    return testServerDB as unknown as LobeChatDatabase;
+    return testServerDB as unknown as NorthCXDatabase;
   }
 
   // Client DB mode (PGlite)
-  if (testClientDB) return testClientDB as unknown as LobeChatDatabase;
+  if (testClientDB) return testClientDB as unknown as NorthCXDatabase;
 
   const snapshot = readPGliteSnapshot();
   const pglite = createPGlite(snapshot);
@@ -104,5 +104,5 @@ export const getTestDB = async (): Promise<LobeChatDatabase> => {
   // pg_search migrations skip themselves when the extension is unavailable, as in PGlite.
   if (!snapshot) await pgliteMigrate(testClientDB, { migrationsFolder });
 
-  return testClientDB as unknown as LobeChatDatabase;
+  return testClientDB as unknown as NorthCXDatabase;
 };

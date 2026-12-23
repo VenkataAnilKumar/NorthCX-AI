@@ -39,7 +39,7 @@ const createUpdateInspector = (apiName: LayerUpdateApiName, displayName: string)
     return (
       <div className={inspectorTextStyles.root}>
         <span className={cx((isArgumentsStreaming || isLoading) && shinyTextStyles.shinyText)}>
-          {t(`builtins.lobe-user-memory.apiName.${apiName}` as const)}
+          {t(`builtins.northcx-user-memory.apiName.${apiName}` as const)}
         </span>
       </div>
     );
@@ -59,7 +59,7 @@ const createRemoveInspector = (
     ({ args, partialArgs, isArgumentsStreaming, isLoading, pluginState }) => {
       const { t } = useTranslation('plugin');
       const id = args?.id || partialArgs?.id;
-      const title = t(`builtins.lobe-user-memory.apiName.${apiName}` as const);
+      const title = t(`builtins.northcx-user-memory.apiName.${apiName}` as const);
 
       if (isArgumentsStreaming && !id) {
         return (

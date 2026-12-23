@@ -13,7 +13,7 @@ import { extractSelfIterationCompletionPayload } from '@/server/services/agentSi
 import { buildLifecycleEvent, extractErrorMessage } from './lifecycleEvent';
 import type { CompletionLifecycleDeps, SignalEvent } from './types';
 
-const log = debug('lobe-server:completion-lifecycle');
+const log = debug('northcx-server:completion-lifecycle');
 
 /**
  * Whether a lifecycle event's `metadata` belongs to an Agent Share visitor

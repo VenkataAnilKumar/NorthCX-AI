@@ -66,7 +66,7 @@ const styles = stylex.create({
   },
   caption: {
     'display': 'flex',
-    'gap': densityTokens['--lobe-density-section-gap'],
+    'gap': densityTokens['--northcx-density-section-gap'],
     'alignItems': 'center',
     'color': cssVar.colorTextTertiary,
     'whiteSpace': 'nowrap',

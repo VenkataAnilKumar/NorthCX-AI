@@ -18,7 +18,7 @@ import type {
   TaskCommentItem,
 } from '../../schemas/task';
 import { taskDependencies, tasks } from '../../schemas/task';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import type { SoftDeleteOptions } from '../../utils/softDelete';
 import { ProjectModel } from '../project';
 import type { TaskListFilterOptions, TaskListOptions } from '../taskListFilters';
@@ -52,12 +52,12 @@ export { isTaskIdentifierUniqueViolation, taskActivityActor } from './utils';
 
 export class TaskModel {
   private readonly userId: string;
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly workspaceId?: string;
   /** The scope handed to the helper modules in this directory. */
   private readonly ctx: TaskModelContext;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;
@@ -157,7 +157,7 @@ export class TaskModel {
     if (data.assigneeAgentId === undefined) return rows.writeRow(this.ctx, this.db, id, data);
 
     return this.db.transaction(async (tx) => {
-      const runner = tx as LobeChatDatabase;
+      const runner = tx as NorthCXDatabase;
       const [before] = await runner
         .select({ assigneeAgentId: tasks.assigneeAgentId, config: tasks.config })
         .from(tasks)
@@ -515,12 +515,12 @@ export class TaskModel {
     return scheduling.findStuckTasks(this.db, taskOwnership(this.ctx));
   }
 
-  static async getScheduledTasks(db: LobeChatDatabase): Promise<TaskItem[]> {
+  static async getScheduledTasks(db: NorthCXDatabase): Promise<TaskItem[]> {
     return scheduling.getScheduledTasks(db);
   }
 
   static async swapDispatchedScheduleOccurrence(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     taskId: string,
     expected: string | null,
     next: string | null,
@@ -528,19 +528,19 @@ export class TaskModel {
     return scheduling.swapDispatchedScheduleOccurrence(db, taskId, expected, next);
   }
 
-  static async findStuckTasks(db: LobeChatDatabase): Promise<TaskItem[]> {
+  static async findStuckTasks(db: NorthCXDatabase): Promise<TaskItem[]> {
     return scheduling.findStuckTasks(db);
   }
 
   static async findOrphanedRunningTopics(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     options: { limit?: number; staleBefore: Date },
   ): Promise<OrphanedRunningTopic[]> {
     return scheduling.findOrphanedRunningTopics(db, options);
   }
 
   static async findInterruptedRunningTopics(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     options: { limit?: number; staleBefore: Date },
   ): Promise<InterruptedRunningTopic[]> {
     return scheduling.findInterruptedRunningTopics(db, options);
@@ -735,7 +735,7 @@ export class TaskModel {
     if (!touched) return this.update(id, data);
 
     return this.db.transaction(async (tx) => {
-      const runner = tx as LobeChatDatabase;
+      const runner = tx as NorthCXDatabase;
       const [before] = await runner
         .select({
           assigneeAgentId: tasks.assigneeAgentId,

@@ -51,8 +51,8 @@ describe('ToolMessageReorder', () => {
           {
             function: {
               arguments:
-                '{"query":"LobeChat","searchEngines":["brave","google","duckduckgo","qwant"]}',
-              name: 'lobe-web-browsing____searchWithSearXNG',
+                '{"query":"NorthCX","searchEngines":["brave","google","duckduckgo","qwant"]}',
+              name: 'northcx-web-browsing____searchWithSearXNG',
             },
             id: 'call_6xCmrOtFOyBAcqpqO1TGfw2B',
             type: 'function',
@@ -60,8 +60,8 @@ describe('ToolMessageReorder', () => {
           {
             function: {
               arguments:
-                '{"query":"LobeChat","searchEngines":["brave","google","duckduckgo","qwant"]}',
-              name: 'lobe-web-browsing____searchWithSearXNG',
+                '{"query":"NorthCX","searchEngines":["brave","google","duckduckgo","qwant"]}',
+              name: 'northcx-web-browsing____searchWithSearXNG',
             },
             id: 'tool_call_nXxXHW8Z',
             type: 'function',
@@ -70,28 +70,28 @@ describe('ToolMessageReorder', () => {
       },
       {
         content: '[]',
-        name: 'lobe-web-browsing____searchWithSearXNG',
+        name: 'northcx-web-browsing____searchWithSearXNG',
         role: 'tool',
         tool_call_id: 'call_6xCmrOtFOyBAcqpqO1TGfw2B',
       },
       {
-        content: 'LobeHub 是一个专注于设计和开发现代人工智能生成内容（AIGC）工具和组件的团队。',
+        content: 'NorthCX 是一个专注于设计和开发现代人工智能生成内容（AIGC）工具和组件的团队。',
         role: 'assistant',
       },
       {
         content: '[]',
-        name: 'lobe-web-browsing____searchWithSearXNG',
+        name: 'northcx-web-browsing____searchWithSearXNG',
         role: 'tool',
         tool_call_id: 'tool_call_nXxXHW8Z',
       },
       {
         content: '[]',
-        name: 'lobe-web-browsing____searchWithSearXNG',
+        name: 'northcx-web-browsing____searchWithSearXNG',
         role: 'tool',
         tool_call_id: 'tool_call_2f3CEKz9',
       },
       {
-        content: '### LobeHub 智能AI聚合神器\n\nLobeHub 是一个强大的AI聚合平台',
+        content: '### NorthCX 智能AI聚合神器\n\nNorthCX 是一个强大的AI聚合平台',
         role: 'assistant',
       },
     ];
@@ -112,8 +112,8 @@ describe('ToolMessageReorder', () => {
           {
             function: {
               arguments:
-                '{"query":"LobeChat","searchEngines":["brave","google","duckduckgo","qwant"]}',
-              name: 'lobe-web-browsing____searchWithSearXNG',
+                '{"query":"NorthCX","searchEngines":["brave","google","duckduckgo","qwant"]}',
+              name: 'northcx-web-browsing____searchWithSearXNG',
             },
             id: 'call_6xCmrOtFOyBAcqpqO1TGfw2B',
             type: 'function',
@@ -121,8 +121,8 @@ describe('ToolMessageReorder', () => {
           {
             function: {
               arguments:
-                '{"query":"LobeChat","searchEngines":["brave","google","duckduckgo","qwant"]}',
-              name: 'lobe-web-browsing____searchWithSearXNG',
+                '{"query":"NorthCX","searchEngines":["brave","google","duckduckgo","qwant"]}',
+              name: 'northcx-web-browsing____searchWithSearXNG',
             },
             id: 'tool_call_nXxXHW8Z',
             type: 'function',
@@ -131,22 +131,22 @@ describe('ToolMessageReorder', () => {
       },
       {
         content: '[]',
-        name: 'lobe-web-browsing____searchWithSearXNG',
+        name: 'northcx-web-browsing____searchWithSearXNG',
         role: 'tool',
         tool_call_id: 'call_6xCmrOtFOyBAcqpqO1TGfw2B',
       },
       {
         content: '[]',
-        name: 'lobe-web-browsing____searchWithSearXNG',
+        name: 'northcx-web-browsing____searchWithSearXNG',
         role: 'tool',
         tool_call_id: 'tool_call_nXxXHW8Z',
       },
       {
-        content: 'LobeHub 是一个专注于设计和开发现代人工智能生成内容（AIGC）工具和组件的团队。',
+        content: 'NorthCX 是一个专注于设计和开发现代人工智能生成内容（AIGC）工具和组件的团队。',
         role: 'assistant',
       },
       {
-        content: '### LobeHub 智能AI聚合神器\n\nLobeHub 是一个强大的AI聚合平台',
+        content: '### NorthCX 智能AI聚合神器\n\nNorthCX 是一个强大的AI聚合平台',
         role: 'assistant',
       },
     ]);
@@ -274,7 +274,7 @@ describe('ToolMessageReorder', () => {
     // Kimi (via zeabur / nvidia / moonshot) numbers tool calls per response, so
     // every step of a run calls `…runCommand:0`; OpenRouter DeepSeek does the
     // same with `call_0`. Each step's call and result are distinct.
-    const RUN_COMMAND = 'lobe-local-system____runCommand';
+    const RUN_COMMAND = 'northcx-local-system____runCommand';
     const REUSED_ID = `${RUN_COMMAND}:0`;
 
     const step = (n: number, result?: string) => [
@@ -460,7 +460,7 @@ describe('ToolMessageReorder', () => {
     const multimodalContent = [
       { text: '[Image: screenshot.png]', type: 'text' },
       {
-        image_url: { detail: 'auto', url: 'https://app.lobehub.com/f/file_abc' },
+        image_url: { detail: 'auto', url: 'https://app.example.com/f/file_abc' },
         type: 'image_url',
       },
     ];
@@ -525,7 +525,7 @@ describe('ToolMessageReorder', () => {
         content: '',
         tool_calls: [
           {
-            function: { arguments: '{}', name: 'lobe-local-system____runCommand' },
+            function: { arguments: '{}', name: 'northcx-local-system____runCommand' },
             id: 'call_1',
             type: 'function',
           },
@@ -547,7 +547,7 @@ describe('ToolMessageReorder', () => {
       reason: 'tool_result_missing',
       success: false,
       synthetic: true,
-      tool: 'lobe-local-system____runCommand',
+      tool: 'northcx-local-system____runCommand',
     });
     // Structured fields must stay machine-readable, not flattened into prose.
     expect(parsed.reason).toBeDefined();

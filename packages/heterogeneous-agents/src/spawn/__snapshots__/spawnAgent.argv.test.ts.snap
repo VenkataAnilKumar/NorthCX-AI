@@ -287,9 +287,9 @@ exports[`lh hetero exec argv > codex: run context env 1`] = `
   "--skip-git-repo-check",
   "--dangerously-bypass-approvals-and-sandbox",
   "-c",
-  "shell_environment_policy.set.LOBEHUB_AGENT_ID="agent-1"",
+  "shell_environment_policy.set.NORTHCX_AGENT_ID="agent-1"",
   "-c",
-  "shell_environment_policy.set.LOBEHUB_OPERATION_ID="op-1"",
+  "shell_environment_policy.set.NORTHCX_OPERATION_ID="op-1"",
   "--model",
   "caller-model",
 ]

@@ -10,10 +10,10 @@ const stylexDevStyleId = '__stylex_virtual__';
 const stylexCssUpdateEvent = 'stylex:css-update';
 
 // Kept dependency-free: the Next dev HTML rewriter (src/libs/spaHtml) imports it.
-export const stylexProxiedDevCssModuleId = 'virtual:lobe-stylex-dev-css';
+export const stylexProxiedDevCssModuleId = 'virtual:northcx-stylex-dev-css';
 
 /** Leading comment of the dev CSS response that carries the rule-store version it reflects. */
-export const stylexDevCssVersionMarker = 'lobe-stylex-version:';
+export const stylexDevCssVersionMarker = 'northcx-stylex-version:';
 
 /**
  * Upper bound a module waits for its CSS, so a broken dev CSS endpoint never
@@ -162,7 +162,7 @@ export interface StylexDevCssOptions {
  */
 export function stylexProxiedDevCssPlugin(options?: StylexDevCssOptions): Plugin {
   const resolvedId = `\0${stylexProxiedDevCssModuleId}`;
-  const resolvedRuntimeId = `\0lobe-${stylexDevRuntimeId}`;
+  const resolvedRuntimeId = `\0northcx-${stylexDevRuntimeId}`;
   return {
     apply: 'serve',
     configureServer(server) {
@@ -187,7 +187,7 @@ export function stylexProxiedDevCssPlugin(options?: StylexDevCssOptions): Plugin
       // the shim instance the StyleX modules import instead.
       if (id === resolvedRuntimeId) return `import ${JSON.stringify(stylexProxiedDevCssModuleId)};`;
     },
-    name: 'lobe-stylex-dev-css',
+    name: 'northcx-stylex-dev-css',
     resolveId(id) {
       if (id === stylexProxiedDevCssModuleId || id === resolvedId) return resolvedId;
       if (options && id.includes(stylexDevRuntimeId)) return resolvedRuntimeId;
@@ -200,4 +200,4 @@ export function stylexProxiedDevCssPlugin(options?: StylexDevCssOptions): Plugin
  * any import() that reaches it, waits until the page has applied those rules.
  */
 export const stylexDevCssWaitCode = (version: number) =>
-  `\nimport { waitForStylexCss as __lobeWaitForStylexCss } from ${JSON.stringify(stylexProxiedDevCssModuleId)};\nawait __lobeWaitForStylexCss(${version});\n`;
+  `\nimport { waitForStylexCss as __northcxWaitForStylexCss } from ${JSON.stringify(stylexProxiedDevCssModuleId)};\nawait __northcxWaitForStylexCss(${version});\n`;

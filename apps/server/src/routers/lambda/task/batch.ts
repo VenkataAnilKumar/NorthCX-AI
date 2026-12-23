@@ -2,7 +2,7 @@ import type { TaskItem } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { router } from '@/libs/trpc/lambda';
 import { TaskBatchService } from '@/server/services/task/batch';
 import { TASK_BATCH_MAX_IDS, TASK_BATCH_STATUSES } from '@/server/services/task/batchLimits';
@@ -15,7 +15,7 @@ const idsInput = z.object({
 });
 
 const batchService = (ctx: {
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: string | null;
 }) => new TaskBatchService(ctx.serverDB, ctx.userId, ctx.workspaceId ?? undefined);
@@ -45,7 +45,7 @@ const revertValues = z.object({
 });
 
 const revertService = (ctx: {
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: string | null;
 }) => new TaskBatchRevertService(ctx.serverDB, ctx.userId, ctx.workspaceId ?? undefined);

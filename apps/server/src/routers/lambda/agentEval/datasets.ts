@@ -16,7 +16,7 @@ import {
   previewDatasetPackage,
   readDatasetPackageUpload,
 } from './datasetPackages';
-import { assertDatasetDeletable, assertDatasetMove } from './lobeBenchMembership';
+import { assertDatasetDeletable, assertDatasetMove } from './northcxBenchMembership';
 import { agentEvalProcedure, agentEvalProcedureWrite } from './procedures';
 import { evalConfigSchema, evalTestCaseContentSchema, rubricTypeSchema } from './schemas';
 

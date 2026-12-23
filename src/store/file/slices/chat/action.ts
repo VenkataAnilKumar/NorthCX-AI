@@ -579,7 +579,7 @@ export class FileActionImpl {
     // Code / Codex, etc.) the agent can parse any file via scripts/terminal, so the
     // whitelist must not apply there. We key off the conversation's own agent id rather
     // than the global current agent, because the chat input can be scoped to a different
-    // agent than activeAgentId (e.g. another desktop tab). See lobehub/lobehub#15770.
+    // agent than activeAgentId (e.g. another desktop tab). See northcx/northcx#15770.
     //
     // A share VISITOR never has the creator's agent in their agent store, so
     // the selectors below would always say "plain chat" by accident. Make it

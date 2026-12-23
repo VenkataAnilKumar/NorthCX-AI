@@ -1,4 +1,3 @@
-import { CREDITS_PER_DOLLAR, USD_TO_CNY } from '../../../const/currency';
 import debug from 'debug';
 import type {
   FixedPricingUnit,
@@ -10,7 +9,9 @@ import type {
   TieredPricingUnit,
 } from 'model-bank';
 
-const log = debug('lobe-cost:computeVideoCost');
+import { CREDITS_PER_DOLLAR, USD_TO_CNY } from '../../../const/currency';
+
+const log = debug('northcx-cost:computeVideoCost');
 
 export interface VideoGenerationParams {
   [key: string]: unknown;

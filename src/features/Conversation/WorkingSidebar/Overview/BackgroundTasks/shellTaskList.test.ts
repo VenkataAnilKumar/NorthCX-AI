@@ -22,7 +22,7 @@ const followUp = (
   apiName: string,
   args: Record<string, unknown>,
   pluginState: Record<string, unknown>,
-  identifier = 'lobe-local-system',
+  identifier = 'northcx-local-system',
   createdAt: unknown = 900,
 ) => ({
   createdAt,
@@ -50,7 +50,7 @@ describe('collectShellFollowUps', () => {
         'killCommand',
         { commandId: 'cmd-1' },
         { commandId: 'cmd-1', success: true },
-        'lobe-cloud-sandbox',
+        'northcx-cloud-sandbox',
         '2026-01-01T00:00:00.000Z',
       ),
     ]);

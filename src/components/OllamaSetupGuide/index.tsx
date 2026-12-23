@@ -2,7 +2,7 @@ import { Flexbox, Highlighter, Snippet, Steps, Tabs } from '@lobehub/ui';
 import { memo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
-import { ProviderCombine } from '@/components/LobeIcons';
+import { ProviderCombine } from '@/components/NorthCXIcons';
 
 const stepsStyles = {
   description: { marginBlockEnd: 24 },

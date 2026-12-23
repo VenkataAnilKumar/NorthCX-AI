@@ -90,7 +90,7 @@ describe('toAppMessage', () => {
 });
 
 describe('toCallToolResult', () => {
-  it('returns the raw MCP result without the LobeHub mcpApp marker', () => {
+  it('returns the raw MCP result without the NorthCX mcpApp marker', () => {
     const result = toCallToolResult({
       content: 'sunny',
       state: {

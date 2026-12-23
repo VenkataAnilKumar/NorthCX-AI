@@ -7,7 +7,7 @@ import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { agentAccounts, agents, users, workspaces } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { AgentAccountService } from '../index';
 import { createAgentMailProvider } from '../providers/agentMail';
@@ -24,7 +24,7 @@ vi.mock('@/server/services/resourcePermission', () => ({
   assertCanPerformResourceAction,
 }));
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'agent-identity-service-user';
 const agentId = 'agent-identity-service-agent';
@@ -47,7 +47,7 @@ const mailDetail = (overrides: Partial<EmailMessageDetail> = {}): EmailMessageDe
   cc: [],
   codes: [],
   direction: 'inbound',
-  envelope: { from: 'human@example.com', to: 'agent-7@lobe.id' },
+  envelope: { from: 'human@example.com', to: 'agent-7@mail.example.com' },
   error: null,
   from: { address: 'human@example.com', name: 'Human' },
   html: null,
@@ -65,7 +65,7 @@ const mailDetail = (overrides: Partial<EmailMessageDetail> = {}): EmailMessageDe
   status: 'received',
   subject: 'Hello',
   text: 'the answer',
-  to: [{ address: 'agent-7@lobe.id' }],
+  to: [{ address: 'agent-7@mail.example.com' }],
   ...overrides,
 });
 
@@ -78,10 +78,15 @@ const createMailFetch = () => {
     calls.push({ method, path: pathname });
 
     if (method === 'POST' && pathname === '/v1/inboxes') {
-      return json({ address: 'agent-7@lobe.id', clientId: 'cli_1', id: 'inb_1', metadata: {} });
+      return json({
+        address: 'agent-7@mail.example.com',
+        clientId: 'cli_1',
+        id: 'inb_1',
+        metadata: {},
+      });
     }
     if (method === 'POST' && pathname === '/v1/webhooks') {
-      return json({ id: 'wh_1', secret: WEBHOOK_SECRET, url: 'https://app.lobehub.com/hook' });
+      return json({ id: 'wh_1', secret: WEBHOOK_SECRET, url: 'https://app.example.com/hook' });
     }
     if (method === 'DELETE' && pathname === '/v1/inboxes/inb_1') {
       return new Response(null, { status: 204 });
@@ -105,14 +110,14 @@ const buildService = (fetchImpl: typeof fetch) => {
       apiBaseUrl: 'https://mail.example.com',
       apiKey: 'am_svc',
       fetchImpl,
-      webhookUrl: 'https://app.lobehub.com/hook',
+      webhookUrl: 'https://app.example.com/hook',
     }),
   );
 
   return new AgentAccountService(serverDB, userId, { gateKeeper, registry });
 };
 
-const inboundBody = (address = 'agent-7@lobe.id', eventId = 'evt_1') =>
+const inboundBody = (address = 'agent-7@mail.example.com', eventId = 'evt_1') =>
   JSON.stringify({
     createdAt: '2026-10-02T00:00:00.000Z',
     data: { inbox: { address, clientId: 'cli_1', id: 'inb_1' }, message: { id: 'msg_in_1' } },
@@ -158,7 +163,7 @@ describe('AgentAccountService — provisioning', () => {
       agentId,
       capabilities: { receive: true, send: true },
       hasCredential: true,
-      identifier: 'agent-7@lobe.id',
+      identifier: 'agent-7@mail.example.com',
       kind: 'mail',
       provider: 'agent-mail',
       // Opened synchronously, so the persisted row is live — the settings page
@@ -210,7 +215,7 @@ describe('AgentAccountService — provisioning', () => {
       service.create({
         agentId,
         capabilities: { receive: true, send: true },
-        identifier: 'someone-else@lobe.id',
+        identifier: 'someone-else@mail.example.com',
         kind: 'mail',
         metadata: { inboxId: 'inb_someone_else' },
         provider: 'agent-mail',
@@ -234,7 +239,7 @@ describe('AgentAccountService — provisioning', () => {
       service.create({
         agentId,
         capabilities: { receive: true, send: true },
-        identifier: 'someone-else@lobe.id',
+        identifier: 'someone-else@mail.example.com',
         kind: 'mail',
         metadata: { inboxId: 'inb_someone_else' },
         provider: 'agent-mail',
@@ -306,7 +311,7 @@ describe('AgentAccountService — provisioning', () => {
 
     const account = await service.provision({ agentId, provider: 'agent-mail' });
 
-    expect(account).toMatchObject({ agentId, identifier: 'agent-7@lobe.id' });
+    expect(account).toMatchObject({ agentId, identifier: 'agent-7@mail.example.com' });
     expect(calls.some((c) => c.method === 'DELETE')).toBe(false);
     expect(await service.list()).toHaveLength(1);
   });
@@ -336,7 +341,7 @@ describe('AgentAccountService — provisioning', () => {
     const retry = await service.provision({ agentId, provider: 'agent-mail' });
 
     expect(retry.id).toBe(first.id);
-    expect(retry.identifier).toBe('agent-7@lobe.id');
+    expect(retry.identifier).toBe('agent-7@mail.example.com');
     // The live row already stores the first webhook's secret: the retry must
     // not register a second webhook whose secret nothing would store.
     expect(calls.filter((c) => c.method === 'POST' && c.path === '/v1/webhooks')).toHaveLength(1);
@@ -370,7 +375,7 @@ describe('AgentAccountService — provisioning', () => {
 
     const second = await service.provision({ agentId, provider: 'agent-mail' });
 
-    expect(second.identifier).toBe('agent-7@lobe.id');
+    expect(second.identifier).toBe('agent-7@mail.example.com');
     expect(second.status).not.toBe('revoked');
     expect(second.id).not.toBe(first.id);
   });
@@ -482,7 +487,7 @@ describe('AgentAccountService — actions', () => {
       kind: 'service',
       provider: 'user',
     });
-    await expect(service.update(mounted.id, { metadata: { org: 'lobehub' } })).resolves.toBe(
+    await expect(service.update(mounted.id, { metadata: { org: 'northcx' } })).resolves.toBe(
       mounted.id,
     );
   });
@@ -495,12 +500,12 @@ describe('AgentAccountService — actions', () => {
     // Settings are the owner's, not the provider's: patchable on an issued account.
     await expect(
       service.update(created.id, {
-        settings: { wake: { mode: 'on', wakeSenders: [' CEO@LobeHub.com '] } },
+        settings: { wake: { mode: 'on', wakeSenders: [' CEO@NorthCX.com '] } },
       }),
     ).resolves.toBe(created.id);
     expect(await service.get(created.id)).toMatchObject({
       metadata: { clientId: 'cli_1', inboxId: 'inb_1' },
-      settings: { wake: { mode: 'on', wakeSenders: ['ceo@lobehub.com'] } },
+      settings: { wake: { mode: 'on', wakeSenders: ['ceo@example.com'] } },
     });
 
     await expect(
@@ -672,7 +677,7 @@ describe('AgentAccountService — inbound routing', () => {
     expect(outcome.message).toMatchObject({
       from: 'human@example.com',
       providerMessageId: 'msg_in_1',
-      to: 'agent-7@lobe.id',
+      to: 'agent-7@mail.example.com',
     });
   });
 
@@ -736,7 +741,7 @@ describe('AgentAccountService — inbound routing', () => {
     await service.provision({ agentId, provider: 'agent-mail' });
 
     const outcome = await service.handleInbound('agent-mail', {
-      body: inboundBody('nobody@lobe.id'),
+      body: inboundBody('nobody@mail.example.com'),
       headers: {},
     });
 

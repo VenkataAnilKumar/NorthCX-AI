@@ -5,7 +5,7 @@ import { DEFAULT_LIST_TASK_LIMIT } from './listTasks';
 import { systemPrompt } from './systemRole';
 import { TaskApiName } from './types';
 
-export const TaskIdentifier = 'lobe-task';
+export const TaskIdentifier = 'northcx-task';
 
 export const TaskManifest: BuiltinToolManifest = {
   api: [
@@ -56,7 +56,7 @@ export const TaskManifest: BuiltinToolManifest = {
           },
           provider: {
             description:
-              'Provider ID for `model` (e.g. "lobehub", "openai"). Pass it together with model when known; omit to let the server resolve it from the assignee agent.',
+              'Provider ID for `model` (e.g. "northcx", "openai"). Pass it together with model when known; omit to let the server resolve it from the assignee agent.',
             type: 'string',
           },
           sortOrder: {
@@ -125,7 +125,7 @@ export const TaskManifest: BuiltinToolManifest = {
                 },
                 provider: {
                   description:
-                    'Provider ID for `model` (e.g. "lobehub", "openai"). Pass it together with model when known; omit to let the server resolve it from the assignee agent.',
+                    'Provider ID for `model` (e.g. "northcx", "openai"). Pass it together with model when known; omit to let the server resolve it from the assignee agent.',
                   type: 'string',
                 },
                 sortOrder: {
@@ -346,7 +346,7 @@ export const TaskManifest: BuiltinToolManifest = {
           },
           provider: {
             description:
-              'Provider ID for the task model (e.g. "lobehub", "openai"). Pass null to clear it.',
+              'Provider ID for the task model (e.g. "northcx", "openai"). Pass null to clear it.',
             type: ['string', 'null'],
           },
           removeDependencies: {
@@ -440,7 +440,7 @@ export const TaskManifest: BuiltinToolManifest = {
         properties: {
           channelDelivery: {
             description:
-              "Post each run's final answer (text and any cards it draws) to a Channel as the assignee Agent's message, besides returning it here. Pass {} for where you are answering now (this Channel, and this Thread if you are in one); give channelId (from lobe-channel listChannels) for another Channel, and threadId for one of its Threads, else its main timeline. The assignee Agent must be an active member there. Pass null to stop posting.",
+              "Post each run's final answer (text and any cards it draws) to a Channel as the assignee Agent's message, besides returning it here. Pass {} for where you are answering now (this Channel, and this Thread if you are in one); give channelId (from northcx-channel listChannels) for another Channel, and threadId for one of its Threads, else its main timeline. The assignee Agent must be an active member there. Pass null to stop posting.",
             properties: {
               channelId: { type: 'string' },
               threadId: { type: 'string' },

@@ -1,4 +1,4 @@
-import { getComposioAppByIdentifier, getLobehubSkillProviderById } from '@northcx/const';
+import { getComposioAppByIdentifier, getNorthCXSkillProviderById } from '@northcx/const';
 import type { BuiltinServerRuntimeOutput } from '@northcx/types';
 
 import { buildInjectCredsResult } from '../injectResult';
@@ -9,7 +9,7 @@ import type {
   InjectCredsToSandboxParams,
   RequestCredsInputParams,
 } from '../types';
-import { LOBEHUB_OAUTH_PROVIDER_LIST } from '../types';
+import { NORTHCX_OAUTH_PROVIDER_LIST } from '../types';
 
 /**
  * Service interface for Credentials operations
@@ -142,10 +142,10 @@ export class CredsExecutionRuntime {
       const { provider } = args;
 
       // Get provider config for display name
-      const providerConfig = getLobehubSkillProviderById(provider);
+      const providerConfig = getNorthCXSkillProviderById(provider);
       if (!providerConfig) {
         return {
-          content: `Unknown OAuth provider: ${provider}. Available providers: ${LOBEHUB_OAUTH_PROVIDER_LIST}`,
+          content: `Unknown OAuth provider: ${provider}. Available providers: ${NORTHCX_OAUTH_PROVIDER_LIST}`,
           error: {
             message: `Unknown OAuth provider: ${provider}`,
             type: 'UnknownProvider',

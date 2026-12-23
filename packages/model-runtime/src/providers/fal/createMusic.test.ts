@@ -3,7 +3,7 @@ import { AgentRuntimeErrorType } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildFalMusicInput, parseFalMusicOutput, toFalMusicErrorType } from './createMusic';
-import { LobeFalAI } from './index';
+import { NorthCXFalAI } from './index';
 
 vi.mock('@fal-ai/client', () => ({
   createFalClient: vi.fn(() => ({ queue: {} })),
@@ -151,8 +151,8 @@ describe('toFalMusicErrorType', () => {
   });
 });
 
-describe('LobeFalAI music', () => {
-  const runtime = () => new LobeFalAI({ apiKey: 'test-key' });
+describe('NorthCXFalAI music', () => {
+  const runtime = () => new NorthCXFalAI({ apiKey: 'test-key' });
 
   it('submits to the queue and returns a pending task keyed by the request path', async () => {
     fetchMock.mockResolvedValueOnce(json({ request_id: 'req-1', status: 'IN_QUEUE' }));

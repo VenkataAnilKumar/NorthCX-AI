@@ -1,6 +1,6 @@
 import { isAgentShareVisitorHeteroType, isHeterogeneousAgentModelId } from '@northcx/const';
-import type { LobeChatDatabase } from '@northcx/database';
-import type { DeviceClient, LobeAgentAgencyConfig, RequestTrigger } from '@northcx/types';
+import type { NorthCXDatabase } from '@northcx/database';
+import type { DeviceClient, NorthCXAgentAgencyConfig, RequestTrigger } from '@northcx/types';
 import {
   ChatErrorType,
   DENY_TOOL_PERMISSIONS_RUNTIME,
@@ -16,8 +16,8 @@ import type { AgentShareGate } from '../shareGate';
 import { type AgentRunSystemInfoRead, probeAgentRunRuntimes } from './codexDeviceRuntime';
 
 export interface AssertShareHeteroAllowedParams {
-  agencyConfig?: LobeAgentAgencyConfig;
-  db: LobeChatDatabase;
+  agencyConfig?: NorthCXAgentAgencyConfig;
+  db: NorthCXDatabase;
   heterogeneousType?: string;
   model: string;
   /** The creator, whose devices the run uses. */

@@ -1,4 +1,4 @@
-import { getComposioAppByIdentifier, getLobehubSkillProviderById } from '@northcx/const';
+import { getComposioAppByIdentifier, getNorthCXSkillProviderById } from '@northcx/const';
 import type { BuiltinToolContext, BuiltinToolResult } from '@northcx/types';
 import { BaseExecutor } from '@northcx/types';
 import debug from 'debug';
@@ -19,9 +19,9 @@ import type {
   InjectCredsToSandboxParams,
   RequestCredsInputParams,
 } from '../types';
-import { CredsApiName, LOBEHUB_OAUTH_PROVIDER_LIST } from '../types';
+import { CredsApiName, NORTHCX_OAUTH_PROVIDER_LIST } from '../types';
 
-const log = debug('lobe-creds:executor');
+const log = debug('northcx-creds:executor');
 
 class CredsExecutor extends BaseExecutor<typeof CredsApiName> {
   readonly identifier = CredsIdentifier;
@@ -152,11 +152,11 @@ class CredsExecutor extends BaseExecutor<typeof CredsApiName> {
       const { provider } = params;
 
       // Get provider config for display name
-      const providerConfig = getLobehubSkillProviderById(provider);
+      const providerConfig = getNorthCXSkillProviderById(provider);
       if (!providerConfig) {
         return {
           error: {
-            message: `Unknown OAuth provider: ${provider}. Available providers: ${LOBEHUB_OAUTH_PROVIDER_LIST}`,
+            message: `Unknown OAuth provider: ${provider}. Available providers: ${NORTHCX_OAUTH_PROVIDER_LIST}`,
             type: 'UnknownProvider',
           },
           success: false,
@@ -253,7 +253,7 @@ class CredsExecutor extends BaseExecutor<typeof CredsApiName> {
         if (event.origin !== window.location.origin) return;
 
         if (
-          event.data?.type === 'LOBEHUB_SKILL_AUTH_SUCCESS' &&
+          event.data?.type === 'NORTHCX_SKILL_AUTH_SUCCESS' &&
           event.data?.provider === provider
         ) {
           cleanup();

@@ -67,7 +67,7 @@ export const formatConsoleArgs = (args: unknown[]): string => {
 /**
  * Desktop only: the main process records every renderer console line into
  * `renderer.jsonl` from Electron's `console-message` event, which carries the raw
- * format string and its arguments joined by spaces (`%clobe-store %c… %s color: …`).
+ * format string and its arguments joined by spaces (`%cnorthcx-store %c… %s color: …`).
  * The argument boundaries are gone by then, so `debug` output is formatted here,
  * before it reaches the console. DevTools shows these lines without colors.
  */

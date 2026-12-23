@@ -19,7 +19,7 @@ const styles = stylex.create({
     borderBlockStartWidth: 1,
     borderBlockStartStyle: 'solid',
     borderBlockStartColor: cssVar.colorBorderSecondary,
-    paddingBlockStart: densityTokens['--lobe-density-content-gap'],
+    paddingBlockStart: densityTokens['--northcx-density-content-gap'],
     whiteSpace: 'pre-wrap',
     overflowWrap: 'anywhere',
   },
@@ -62,7 +62,7 @@ export const DatasetPackagePreview = ({
           <Tag>{t('dataset.import.package.cases', { count: preview.caseCount })}</Tag>
           <Tag>{t('dataset.import.package.environments', { count: preview.environmentCount })}</Tag>
           {preview.release && (
-            <Tag>{t('lobeBench.dataset.release', { release: preview.release })}</Tag>
+            <Tag>{t('northcxBench.dataset.release', { release: preview.release })}</Tag>
           )}
         </Flexbox>
         <Text fontSize={13} type="secondary">

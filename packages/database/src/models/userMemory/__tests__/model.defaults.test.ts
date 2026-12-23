@@ -10,7 +10,7 @@ import {
   userMemoriesIdentities,
   users,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { UserMemoryActivityModel } from '../activity';
 import { UserMemoryContextModel } from '../context';
 import { UserMemoryIdentityModel } from '../identity';
@@ -18,7 +18,7 @@ import { UserMemoryModel } from '../model';
 
 const userId = 'memory-defaults-test-user';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 let memoryModel: UserMemoryModel;
 
 beforeEach(async () => {

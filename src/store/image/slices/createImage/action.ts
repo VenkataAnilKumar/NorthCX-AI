@@ -1,7 +1,7 @@
 import { toast } from '@lobehub/ui';
 import { t } from 'i18next';
 
-import { handleLobeHubModelDeprecatedError } from '@/business/client/handleLobeHubModelDeprecatedError';
+import { handleNorthCXModelDeprecatedError } from '@/business/client/handleNorthCXModelDeprecatedError';
 import { isGenerationPromptModerationError } from '@/business/client/isGenerationPromptModerationError';
 import { imageService } from '@/services/image';
 import { type StoreSetter } from '@/store/types';
@@ -110,7 +110,7 @@ export class CreateImageActionImpl {
       if (isGenerationPromptModerationError(error)) {
         this.#set({ blockedPrompt: parameters.prompt }, false, 'createImage/promptBlocked');
       }
-      handleLobeHubModelDeprecatedError(error);
+      handleNorthCXModelDeprecatedError(error);
       throw error;
     } finally {
       // 8. Reset all creating states
@@ -178,7 +178,7 @@ export class CreateImageActionImpl {
       if (isGenerationPromptModerationError(error)) {
         toast.error(t('generation.promptModeration.blocked', { ns: 'common' }));
       }
-      handleLobeHubModelDeprecatedError(error);
+      handleNorthCXModelDeprecatedError(error);
       throw error;
     } finally {
       this.#set({ isCreating: false }, false, 'recreateImage/endCreateImage');

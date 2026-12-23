@@ -17,7 +17,7 @@ import type { AssistantContentBlock, UIChatMessage, WorkSummaryItem } from '@nor
 import { z } from 'zod';
 
 import { TopicModel } from '@/database/models/topic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { getServerFeatureFlagsStateFromRuntimeConfig } from '@/server/featureFlags';
 
 import { readMessagesByCursor } from './messagesByCursor';
@@ -62,7 +62,7 @@ export type TopicPreviewItem =
   | { reason: TopicPreviewSkipReason; status: 'skipped'; topicId: string };
 
 interface TopicPreviewsContext {
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: string | null;
 }

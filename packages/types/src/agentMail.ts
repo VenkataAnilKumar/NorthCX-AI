@@ -5,8 +5,8 @@ export interface AgentMailAddress {
 }
 
 /**
- * An attachment as the mail provider (lobe.id) holds it. Only the descriptor
- * is stored in LobeHub; the bytes stay with the provider and are fetched
+ * An attachment as the mail provider (mail.example.com) holds it. Only the descriptor
+ * is stored in NorthCX; the bytes stay with the provider and are fetched
  * through it by `providerMessageId` + `index`.
  */
 export interface AgentMailAttachment {

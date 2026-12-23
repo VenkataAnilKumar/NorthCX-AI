@@ -12,7 +12,7 @@ import {
   isResourceAccessLevelAllowed,
   knowledgeBases,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { notTrashed } from '@/database/utils/softDelete';
 import {
   getWorkspaceScopedPermissionMatches,
@@ -91,7 +91,7 @@ export const isAccessLevelAllowed = (
  * without caller scoping. Authorization is applied by the action evaluator.
  */
 export const getResourceMeta = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   resourceType: PermissionResourceType,
   resourceId: string,
 ): Promise<ResourceMeta | null> => {
@@ -135,7 +135,7 @@ export const getResourceMeta = async (
  * and never re-fetched.
  */
 const resolveAgentBuiltinMarkers = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   resourceId: string,
 ): Promise<{ slug: string | null; virtual: boolean | null }> => {
   const [row] = await db
@@ -156,7 +156,7 @@ const resolveAgentBuiltinMarkers = async (
  * `agents.user_id` records an accident of timing rather than authorship, and no
  * `resource_permissions` row is ever written for them (their effective General
  * access falls back to the resource default). Treating them as creator-owned locks
- * every other member out of the Agent Builder, of Lobe AI's config page, and of
+ * every other member out of the Agent Builder, of NorthCX AI's config page, and of
  * the Page Copilot's own settings, so they are governed by workspace
  * capability instead: anyone holding `agent:update:{owner,all}` may
  * read/use/configure them, while destructive and ownership actions (delete /
@@ -167,7 +167,7 @@ const resolveAgentBuiltinMarkers = async (
  * reserved slug before `AgentModel.stripReservedSlug` existed would also match.
  * `agents_slug_workspace_id_unique` allows only one row per slug per workspace,
  * which means such a row is already what `getBuiltinAgent` resolves as that
- * workspace's Lobe AI / builder — every member is already chatting with it, so
+ * workspace's NorthCX AI / builder — every member is already chatting with it, so
  * letting them configure it is not an escalation beyond what the row already is.
  * Distinguishing the two shapes for real needs a provisioning-only marker
  * (a column written solely by `getBuiltinAgent`) plus a backfill; that is a schema
@@ -213,7 +213,7 @@ const getRequiredAccessLevel = (
  */
 export const canPerformResourceAction = async (params: {
   action: ResourceAccessAction;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /** A shared minimum level may skip duplicate reads only for the `view` action. */
   effectiveAccessLevel?: ResourceAccessLevel;
   grantedPermissions?: readonly string[];
@@ -382,7 +382,7 @@ export const assertCanPerformResourceAction = async (
  * client execution would resolve different models or bind the creator's device.
  */
 export const isResourceAuthorOrAdmin = async (params: {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   grantedPermissions?: readonly string[];
   meta: ResourceMeta;
   resourceType: PermissionResourceType;
@@ -406,7 +406,7 @@ export const isResourceAuthorOrAdmin = async (params: {
 };
 
 export const canManageResourcePermission = async (params: {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   grantedPermissions?: readonly string[];
   meta: ResourceMeta;
   resourceId: string;
@@ -417,7 +417,7 @@ export const canManageResourcePermission = async (params: {
 
 /** Backward-compatible helper for the first three edit call sites. */
 export const assertCanEditResource = async (params: {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   resourceId: string;
   resourceType: PermissionResourceType;
   userId: string;

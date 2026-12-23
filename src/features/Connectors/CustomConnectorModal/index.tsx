@@ -1,7 +1,7 @@
 import {
   type ConnectorVisibility,
-  type LobeToolCustomPlugin,
   type McpConnectVia,
+  type NorthCXToolCustomPlugin,
 } from '@northcx/types';
 import { connectorConnectVia, connectorDeviceBinding } from '@northcx/utils/mcpEndpoint';
 import isEqual from 'fast-deep-equal';
@@ -204,7 +204,7 @@ const CustomConnectorModal = memo<CustomConnectorModalProps>(
     //
     // Migration mode skips the fetch — the legacy `customParams.mcp` blob is
     // already in the shape DevModal expects, so we hand it through unchanged.
-    const editValue = useMemo((): LobeToolCustomPlugin | undefined => {
+    const editValue = useMemo((): NorthCXToolCustomPlugin | undefined => {
       if (isMigrationMode) {
         if (!legacyPlugin) return undefined;
         const legacyTitle = legacyPlugin.customParams?.name ?? legacyPlugin.manifest?.meta?.title;
@@ -328,7 +328,7 @@ const CustomConnectorModal = memo<CustomConnectorModalProps>(
     };
 
     const handleSave = async (
-      value: LobeToolCustomPlugin,
+      value: NorthCXToolCustomPlugin,
       ctx?: { oauthPopup?: Window | null },
     ) => {
       // ── Migration mode ────────────────────────────────────────────────────

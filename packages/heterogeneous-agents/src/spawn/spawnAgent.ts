@@ -28,7 +28,7 @@ import { readClaudeCodeSessionCost } from '../adapters/claudeCode/sessionCost';
 import { prepareClaudeCodeSystemPrompt } from '../adapters/claudeCode/systemPrompt';
 import { readCodexSessionModel, resolveCodexInitialModel } from '../adapters/codex/modelResolution';
 import {
-  buildCodexLobeHubContextArgs,
+  buildCodexNorthCXContextArgs,
   type CodexJwtFile,
   createCodexJwtFile,
 } from '../adapters/codex/shellEnv';
@@ -107,8 +107,8 @@ export interface SpawnAgentOptions {
    * then reported once at process exit instead of at every `result`.
    */
   liveInput?: boolean;
-  /** `false`: a run answering a LobeHub conversation gets no `lh` guide skill. */
-  lobeHubCli?: boolean;
+  /** `false`: a run answering a NorthCX conversation gets no `lh` guide skill. */
+  northcxHubCli?: boolean;
   /**
    * Optional tee for the child's RAW stdout bytes, invoked synchronously for
    * every chunk BEFORE the adapter sees it. The pipeline still consumes stdout
@@ -149,7 +149,7 @@ export interface SpawnAgentOptions {
   signal?: AbortSignal;
   /**
    * (Claude Code only) Text appended to the agent's own system prompt on every
-   * launch, resumed ones included: the LobeHub agent's core instruction and the
+   * launch, resumed ones included: the NorthCX agent's core instruction and the
    * platform rules the dispatcher adds to it. Unlike the prompt's system
    * context it never shows as words the user said. Ignored by a Claude Code
    * too old to take it; see `prepareClaudeCodeSystemPrompt`.
@@ -377,15 +377,15 @@ export const spawnAgent = async (options: SpawnAgentOptions): Promise<SpawnAgent
     return spawnDroidAcpAgent(options, command, cwd);
   }
 
-  // A run answering a LobeHub conversation (`lh hetero exec --topic`) gets the
+  // A run answering a NorthCX conversation (`lh hetero exec --topic`) gets the
   // `lh` guide as a Claude Code skill rather than in the user's turn. The
   // caller's env, not the inherited one: a standalone run nested inside some
   // other conversation is not answering it.
   const runtime = getHarnessRuntime(options.agentType);
-  const lobeHubCli =
+  const northcxHubCli =
     runtime.prepareConversationInput &&
-    options.env?.LOBEHUB_TOPIC_ID &&
-    options.lobeHubCli !== false
+    options.env?.NORTHCX_TOPIC_ID &&
+    options.northcxHubCli !== false
       ? await runtime.prepareConversationInput(options.prompt, {
           extraArgs: options.extraArgs ?? [],
           resumed: Boolean(options.resumeSessionId),
@@ -399,7 +399,7 @@ export const spawnAgent = async (options: SpawnAgentOptions): Promise<SpawnAgent
           version: options.commandVersion,
         })
       : undefined;
-  const pendingInput = buildAgentInput(options.agentType, lobeHubCli.prompt, {
+  const pendingInput = buildAgentInput(options.agentType, northcxHubCli.prompt, {
     ...options.inputOptions,
     signal: options.signal ?? options.inputOptions?.signal,
   });
@@ -417,7 +417,7 @@ export const spawnAgent = async (options: SpawnAgentOptions): Promise<SpawnAgent
   void Promise.resolve(promptPlan.stdin).catch(() => {});
   const inputPlan = {
     ...promptPlan,
-    args: [...lobeHubCli.args, ...(systemPrompt?.args ?? []), ...promptPlan.args],
+    args: [...northcxHubCli.args, ...(systemPrompt?.args ?? []), ...promptPlan.args],
   };
   const childEnv: NodeJS.ProcessEnv = getHeterogeneousAgentSpawnEnv(
     options.agentType,
@@ -431,8 +431,8 @@ export const spawnAgent = async (options: SpawnAgentOptions): Promise<SpawnAgent
   let codexJwtFile: CodexJwtFile | undefined;
   try {
     codexJwtFile =
-      options.agentType === 'codex' && childEnv.LOBEHUB_JWT
-        ? await createCodexJwtFile(childEnv.LOBEHUB_JWT)
+      options.agentType === 'codex' && childEnv.NORTHCX_JWT
+        ? await createCodexJwtFile(childEnv.NORTHCX_JWT)
         : undefined;
     const handle = await spawnCliAgent(options, command, cwd, inputPlan, childEnv, codexJwtFile);
     if (systemPrompt) void handle.exit.then(systemPrompt.cleanup, systemPrompt.cleanup);
@@ -467,7 +467,7 @@ const spawnCliAgent = async (
   const args = getHarnessArgsBuilder(options.agentType)({
     configArgs:
       options.agentType === 'codex'
-        ? [...buildCodexLobeHubContextArgs(childEnv), ...(codexJwtFile?.args ?? [])]
+        ? [...buildCodexNorthCXContextArgs(childEnv), ...(codexJwtFile?.args ?? [])]
         : undefined,
     cwd,
     extraArgs: options.extraArgs ?? [],

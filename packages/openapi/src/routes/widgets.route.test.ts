@@ -71,13 +71,13 @@ const OTHER_WORKSPACE = 'ws_r11_widgets_other';
 const MISSING = '00000000-0000-4000-8000-000000000000';
 
 const KEYS = {
-  agentOnly: 'sk-lh-r11wagentonly001',
-  ownerAll: 'sk-lh-r11wownerall0001',
-  ownerRead: 'sk-lh-r11wownerread001',
-  ownerWrite: 'sk-lh-r11wownerwrite01',
-  publishOnly: 'sk-lh-r11wpublishonly1',
-  stranger: 'sk-lh-r11wstranger0001',
-  workspace: 'sk-lh-r11wworkspace001',
+  agentOnly: 'sk-ncx-r11wagentonly001',
+  ownerAll: 'sk-ncx-r11wownerall0001',
+  ownerRead: 'sk-ncx-r11wownerread001',
+  ownerWrite: 'sk-ncx-r11wownerwrite01',
+  publishOnly: 'sk-ncx-r11wpublishonly1',
+  stranger: 'sk-ncx-r11wstranger0001',
+  workspace: 'sk-ncx-r11wworkspace001',
 } as const;
 
 const SCRIPT = 'console.log(JSON.stringify({ type: "stat", value: 42 }))';

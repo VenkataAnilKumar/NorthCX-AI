@@ -87,7 +87,7 @@ const seedParkedRun = async ({
   await db.insert(messagePlugins).values({
     apiName: 'askUserQuestion',
     id: cardId,
-    identifier: 'lobe-user-interaction',
+    identifier: 'northcx-user-interaction',
     intervention: { batchId, itemIndex: 0, operationId, status: 'pending', stepIndex: 1 },
     toolCallId: 'call_1',
     userId,
@@ -430,7 +430,7 @@ describe('ParkedInterventionExpiry (real database)', () => {
     await db.insert(messagePlugins).values({
       apiName: 'askUserQuestion',
       id: liveCardId,
-      identifier: 'lobe-user-interaction',
+      identifier: 'northcx-user-interaction',
       intervention: { batchId, itemIndex: 1, operationId, status: 'pending', stepIndex: 1 },
       toolCallId: 'call_2',
       userId,

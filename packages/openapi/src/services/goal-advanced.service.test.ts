@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { GoalAdvancedRestService } from './goal-advanced.service';
 
@@ -70,7 +70,7 @@ describe('GoalAdvancedRestService workspace role', () => {
   });
 
   it('hands the resolved workspace role to the goal procedures', async () => {
-    const service = new GoalAdvancedRestService({} as LobeChatDatabase, CALLER, WORKSPACE, 'owner');
+    const service = new GoalAdvancedRestService({} as NorthCXDatabase, CALLER, WORKSPACE, 'owner');
 
     await service.closeGoal('goal-1', 'achieved');
 
@@ -84,7 +84,7 @@ describe('GoalAdvancedRestService workspace role', () => {
 
   it('passes no role in personal scope, where the model already scopes by owner', async () => {
     findByIdMock.mockResolvedValue({ id: 'goal-1', userId: CALLER });
-    const service = new GoalAdvancedRestService({} as LobeChatDatabase, CALLER);
+    const service = new GoalAdvancedRestService({} as NorthCXDatabase, CALLER);
 
     await service.closeGoal('goal-1', 'achieved');
 

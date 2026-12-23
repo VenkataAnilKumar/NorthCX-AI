@@ -5,7 +5,7 @@ import { resolveConnectorPageView } from './connectorPageView';
 const ready = { available: true, hasProvider: true, hasServer: false, isInitialLoading: false };
 
 describe('resolveConnectorPageView', () => {
-  it('hides the account on a deployment without LobeHub connectors', () => {
+  it('hides the account on a deployment without NorthCX connectors', () => {
     expect(resolveConnectorPageView({ ...ready, available: false })).toBe('hidden');
     expect(resolveConnectorPageView({ ...ready, hasProvider: false })).toBe('hidden');
   });

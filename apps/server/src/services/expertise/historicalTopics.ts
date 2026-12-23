@@ -22,7 +22,7 @@ import {
 } from 'drizzle-orm';
 
 import { ExpertiseModel } from '@/database/models/expertise';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { notShareVisitorMessage, notShareVisitorTopic } from '@/database/utils/shareVisitor';
 import { notTrashed } from '@/database/utils/softDelete';
 
@@ -57,7 +57,7 @@ const messageScopeWhere = (scope: HistoricalTopicScope) =>
  * Postgres to walk every message the user owns; both arms here start from an agent index.
  */
 export const historicalTopicCandidates = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: HistoricalTopicScope,
   agentId: string,
 ) => {
@@ -99,7 +99,7 @@ export const historicalTopicCandidates = (
 
 /** Counts historical topics so the UI can explain the scope before scheduling the backfill. */
 export const countHistoricalTopics = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: HistoricalTopicScope,
   agentId: string,
 ) => {
@@ -111,7 +111,7 @@ export const countHistoricalTopics = async (
 
 /** Lists existing conversations owned by this agent in chronological order for full backfill. */
 export const listHistoricalTopics = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: HistoricalTopicScope,
   agentId: string,
   options: { cursor?: HistoricalTopicCursor; limit?: number } = {},
@@ -149,7 +149,7 @@ export const listHistoricalTopics = async (
  * and whether every currently bound domain has already practiced on each topic.
  */
 export const listHistoricalTopicSummaries = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: HistoricalTopicScope,
   agentId: string,
   options: { cursor?: HistoricalTopicCursor; limit?: number; search?: string } = {},
@@ -245,7 +245,7 @@ export const listHistoricalTopicSummaries = async (
  * runs replay oldest-to-newest along the growth curve.
  */
 export const resolveHistoricalTopicSelection = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: HistoricalTopicScope,
   agentId: string,
   options: HistoricalTopicSelectionOptions,

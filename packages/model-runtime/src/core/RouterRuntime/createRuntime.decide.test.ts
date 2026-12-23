@@ -2,7 +2,7 @@ import { AgentRuntimeErrorType, RequestTrigger } from '@northcx/types';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { DecisionBooleanAnswer, DecisionRefusalAnswer } from '../../types';
-import type { LobeRuntimeAI } from '../BaseAI';
+import type { NorthCXRuntimeAI } from '../BaseAI';
 import { ModelRuntime } from '../ModelRuntime';
 import { createRouterRuntime } from './createRuntime';
 
@@ -12,8 +12,8 @@ vi.mock('../../utils/getModelPricing', async (importOriginal) => ({
   getModelType,
 }));
 
-vi.mock('../../providers/lobehub', () => ({
-  LobeHubAI: class LobeHubAI {},
+vi.mock('../../providers/northcx', () => ({
+  NorthCXAI: class NorthCXAI {},
 }));
 
 describe('createRouterRuntime decide', () => {
@@ -22,7 +22,7 @@ describe('createRouterRuntime decide', () => {
     vi.unstubAllEnvs();
   });
 
-  it('should route decide calls and record the lobehub route attempt', async () => {
+  it('should route decide calls and record the northcx route attempt', async () => {
     vi.stubEnv('NODE_ENV', 'development');
     const decision = {
       answers: { refund: { probability: 0.9, type: 'boolean' } },
@@ -31,12 +31,12 @@ describe('createRouterRuntime decide', () => {
     const mockDecide = vi.fn().mockResolvedValue(decision);
     const onRouteAttempt = vi.fn().mockResolvedValue(undefined);
 
-    class MockRuntime implements LobeRuntimeAI {
+    class MockRuntime implements NorthCXRuntimeAI {
       decide = mockDecide;
     }
 
     const Runtime = createRouterRuntime({
-      id: 'lobehub',
+      id: 'northcx',
       onRouteAttempt,
       routers: [
         {
@@ -83,7 +83,7 @@ describe('createRouterRuntime decide', () => {
   });
 
   it('should reject decide when the matched runtime cannot decide', async () => {
-    class MockRuntime implements LobeRuntimeAI {}
+    class MockRuntime implements NorthCXRuntimeAI {}
 
     const Runtime = createRouterRuntime({
       id: 'test-runtime',
@@ -110,13 +110,13 @@ describe('createRouterRuntime decide', () => {
       q0: { evidence: 'Wants money back.', refused: false, value: 0.9 },
     });
 
-    class MockRuntime implements LobeRuntimeAI {
+    class MockRuntime implements NorthCXRuntimeAI {
       decide = mockDecide;
       generateObject = mockGenerateObject;
     }
 
     const Runtime = createRouterRuntime({
-      id: 'lobehub',
+      id: 'northcx',
       routers: [
         {
           apiType: 'openai',
@@ -146,7 +146,7 @@ describe('createRouterRuntime decide', () => {
     );
 
     expect(result.answers.refund).toEqual({ probability: 0.9, type: 'boolean' });
-    expect(result.providerMetadata?.lobehub?.decisionMode).toBe('emulated');
+    expect(result.providerMetadata?.northcx?.decisionMode).toBe('emulated');
     expect(mockDecide).not.toHaveBeenCalled();
     expect(mockGenerateObject).toHaveBeenCalledWith(
       expect.objectContaining({ model: 'gpt-5-mini' }),

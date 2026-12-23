@@ -47,7 +47,7 @@ const pack = (): AgentEvalDatasetPackage => ({
   ],
   dataset: { name: 'Synthetic package', evalMode: 'equals' },
   environments: [{ key: 'world', name: 'Synthetic environment', config: { memory: {} } }],
-  format: 'lobehub-eval-dataset',
+  format: 'northcx-eval-dataset',
   version: 1,
 });
 const params = () => ({ package: pack(), sha256: 'a'.repeat(64) });
@@ -81,7 +81,7 @@ describe('dataset package import transaction', () => {
       unused: { name: 'Unused', url: 'https://unused.example/mcp' },
     };
     input.package.environments[0].connectionBindings = {
-      notion: { connectionKey: 'private', transport: 'lobe-bench' },
+      notion: { connectionKey: 'private', transport: 'northcx-bench' },
     };
     await secureRepo.importPackage(input);
     await secureRepo.importPackage(input);
@@ -93,7 +93,7 @@ describe('dataset package import transaction', () => {
       expect(environment.config.mock?.services).toEqual(['notion']);
       expect(environment.config.connectorBindings?.notion).toEqual({
         connectorId: `env:${environment.id}:notion`,
-        transport: 'lobe-bench',
+        transport: 'northcx-bench',
       });
       const stored = environment.config.connections?.notion;
       expect(stored).toMatchObject({ name: 'Private mock', url: 'https://private.example/mcp' });
@@ -198,7 +198,11 @@ describe('dataset package import transaction', () => {
       .where(eq(agentEvalDatasets.id, first.datasetId));
     expect(dataset).toMatchObject({
       userId,
-      metadata: { custom: true, kind: 'lobe-bench', importedPackage: { sha256: params().sha256 } },
+      metadata: {
+        custom: true,
+        kind: 'northcx-bench',
+        importedPackage: { sha256: params().sha256 },
+      },
     });
   });
 
@@ -218,7 +222,7 @@ describe('dataset package import transaction', () => {
     }
   });
 
-  it('rejects foreign, system, workspace and non-LobeBench personal benchmarks', async () => {
+  it('rejects foreign, system, workspace and non-NorthCXBench personal benchmarks', async () => {
     const rows = await db
       .insert(agentEvalBenchmarks)
       .values([
@@ -227,7 +231,7 @@ describe('dataset package import transaction', () => {
           identifier: 'foreign',
           userId: otherId,
           rubrics: [],
-          metadata: { kind: 'lobe-bench' },
+          metadata: { kind: 'northcx-bench' },
         },
         {
           name: 'System',
@@ -235,7 +239,7 @@ describe('dataset package import transaction', () => {
           userId: null,
           isSystem: true,
           rubrics: [],
-          metadata: { kind: 'lobe-bench' },
+          metadata: { kind: 'northcx-bench' },
         },
         {
           name: 'Workspace',
@@ -243,7 +247,7 @@ describe('dataset package import transaction', () => {
           userId,
           workspaceId,
           rubrics: [],
-          metadata: { kind: 'lobe-bench' },
+          metadata: { kind: 'northcx-bench' },
         },
         { name: 'Ordinary', identifier: 'ordinary', userId, rubrics: [] },
       ])
@@ -265,7 +269,7 @@ describe('dataset package import transaction', () => {
         workspaceId,
         isSystem: false,
         rubrics: [],
-        metadata: { kind: 'lobe-bench' },
+        metadata: { kind: 'northcx-bench' },
       })
       .returning();
     const result = await new AgentEvalDatasetPackageRepo(db, userId, workspaceId).importPackage({
@@ -283,7 +287,7 @@ describe('dataset package import transaction', () => {
     });
   });
 
-  it('accepts an empty ordinary dataset without changing its identity or turning it into LobeBench', async () => {
+  it('accepts an empty ordinary dataset without changing its identity or turning it into NorthCXBench', async () => {
     const [dataset] = await db
       .insert(agentEvalDatasets)
       .values({

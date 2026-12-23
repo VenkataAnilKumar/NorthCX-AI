@@ -36,7 +36,7 @@ const styles = stylex.create({
     userSelect: 'none',
     paddingBlockStart: '8px',
     paddingBlockEnd: '10px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: cssVar.colorFillSecondary,

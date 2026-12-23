@@ -1,7 +1,7 @@
 import { and, eq, inArray, ne, type SQL, sql } from 'drizzle-orm';
 
 import { tasks } from '../schemas/task';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { buildWorkspaceWhere } from '../utils/workspace';
 import { RUNNABLE_AUTOMATION } from './taskListFilters';
 
@@ -12,11 +12,11 @@ import { RUNNABLE_AUTOMATION } from './taskListFilters';
  * either lands first (and the archive matches no row) or sees the archive.
  */
 export class TaskArchiveModel {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
   private readonly workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

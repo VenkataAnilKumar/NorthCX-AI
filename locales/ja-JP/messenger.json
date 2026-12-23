@@ -203,7 +203,7 @@
   "verify.confirm.defaultAgent": "デフォルトエージェント",
   "verify.confirm.defaultAgentMarketplaceHint": "メッセージはまずここにルーティングされます。ボット内の /agents またはマーケットプレイス → アプリからいつでも切り替えられます。",
   "verify.confirm.defaultAgentPlaceholder": "エージェントを選択",
-  "verify.confirm.fields.lobeHubAccount": "NorthCX アカウント",
+  "verify.confirm.fields.northcxHubAccount": "NorthCX アカウント",
   "verify.confirm.fields.platformAccount": "{{platform}} アカウント",
   "verify.confirm.fields.workspace": "ワークスペース",
   "verify.confirm.noAgents": "まだエージェントがありません。NorthCX で作成してから戻ってリンクを完了してください。",
@@ -222,7 +222,7 @@
   "verify.error.unlinkBeforeRelink": "この NorthCX アカウントは、このプラットフォーム上の別のアカウントにすでにリンクされています。新しいアカウントをリンクする前に、マーケットプレイス → アプリで現在のアカウントを切断してください。",
   "verify.signInCta": "サインインして続行",
   "verify.signInRequired": "リンクを確認するには NorthCX にサインインしてください。",
-  "verify.success.backToLobeHub": "NorthCXに戻る",
+  "verify.success.backToNorthCX": "NorthCXに戻る",
   "verify.success.description": "アカウントが {{platform}} に接続されました。{{platform}} を開き、最初のメッセージを送信してください。",
   "verify.success.openBot": "{{platform}} で開く",
   "verify.success.title": "リンクが成功しました！"

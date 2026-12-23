@@ -89,11 +89,11 @@ export const CreateTasksRender = memo<BuiltinRenderProps<CreateTasksParams, Crea
       <Block variant={'outlined'} width={'100%'}>
         <div {...stylex.props(styles.header)}>
           <span {...stylex.props(styles.headerCount)}>
-            {t('builtins.lobe-task.createTasks.count', { count: rows.length })}
+            {t('builtins.northcx-task.createTasks.count', { count: rows.length })}
           </span>
           {failedCount > 0 && (
             <span {...stylex.props(styles.failedBadge)}>
-              {t('builtins.lobe-task.createTasks.failedCount', { count: failedCount })}
+              {t('builtins.northcx-task.createTasks.failedCount', { count: failedCount })}
             </span>
           )}
         </div>

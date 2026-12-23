@@ -28,7 +28,7 @@ export interface RecentChannelHistory {
 
 /**
  * Identity of the conversation the bot is currently replying in, expressed in
- * the exact terms the `lobe-message` tool takes.
+ * the exact terms the `northcx-message` tool takes.
  *
  * Without this the model holds a `readMessages` tool whose `channelId` is a
  * required parameter it has no way to fill: most platforms have no
@@ -177,11 +177,11 @@ export const formatBotPlatformContext = ({
     '<self_improvement>',
     'When someone here tells you how to do better — corrects a mistake, says what to do next time, or gives a standing rule — make the change durable in this same turn. A promise only said in chat ("next time I will…") is lost when this run ends.',
     'Pick where it goes by what the lesson is (activate the tool first if it is not loaded):',
-    "- When you should step in, in this channel → your bot duties (`botWakeDuties`): `lobe-message` getBotDetail → updateBot. Only the bot's owner may change bot settings; if updateBot refuses, put the rule in your system prompt instead.",
+    "- When you should step in, in this channel → your bot duties (`botWakeDuties`): `northcx-message` getBotDetail → updateBot. Only the bot's owner may change bot settings; if updateBot refuses, put the rule in your system prompt instead.",
     '- How you talk here (tone, length, emoji) → your bot reply style: `replyStyle` for every channel, `channelReplyStyles` for one channel, `replyEmojis` for the emoji you may use; same tools and owner rule as the duties.',
-    '- How you work, wherever you are asked → your system prompt: `lobe-agent-management` getAgentDetail → updatePrompt, with your own id from `current_agent`.',
-    '- A multi-step procedure or checklist you will reuse → `lobe-agent-documents` createDocument with hintIsSkill=true.',
-    '- Facts, references or a longer spec → `lobe-agent-documents` createDocument; when it must be read before some task, also say so in your system prompt.',
+    '- How you work, wherever you are asked → your system prompt: `northcx-agent-management` getAgentDetail → updatePrompt, with your own id from `current_agent`.',
+    '- A multi-step procedure or checklist you will reuse → `northcx-agent-documents` createDocument with hintIsSkill=true.',
+    '- Facts, references or a longer spec → `northcx-agent-documents` createDocument; when it must be read before some task, also say so in your system prompt.',
     'Read the current content first and edit in place: keep everything you did not mean to change, and do not add a rule that is already there.',
     'Then say in one line what you changed and where. If nothing could be saved (no tool, or it refused), say the lesson was not saved — never claim you will remember it.',
     '</self_improvement>',
@@ -208,7 +208,7 @@ export const formatBotPlatformContext = ({
     lines.push(
       '',
       `<current_conversation platform="${sanitize(currentChannel.platformId)}" channelId="${sanitize(currentChannel.id)}">`,
-      'These are the EXACT argument values for any `lobe-message` call that targets the conversation you are currently in:',
+      'These are the EXACT argument values for any `northcx-message` call that targets the conversation you are currently in:',
       `- \`platform\`: "${sanitize(currentChannel.platformId)}"`,
       `- \`channelId\`: "${sanitize(currentChannel.id)}"`,
       '',
@@ -218,7 +218,7 @@ export const formatBotPlatformContext = ({
           ]
         : []),
       'NEVER ask the user for a chat / channel / group ID, and never call `listChannels` to look up the current one — it is right here.',
-      'When a `lobe-message` send targets this conversation, omit `botId` / `messengerInstallationId` — the runtime already knows which connection this conversation uses.',
+      'When a `northcx-message` send targets this conversation, omit `botId` / `messengerInstallationId` — the runtime already knows which connection this conversation uses.',
       '</current_conversation>',
     );
   }

@@ -17,13 +17,13 @@ import {
   messages,
   topics,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { notTrashed } from '@/database/utils/softDelete';
 
 import { AgentRuntimeService } from './AgentRuntimeService';
 import { GroupMemberAnchorNotFoundError } from './AgentRuntimeService/groupMember';
 
-const log = debug('lobe-server:parked-intervention-expiry');
+const log = debug('northcx-server:parked-intervention-expiry');
 
 /**
  * How long a run may wait for a human answer before it is ended.
@@ -31,7 +31,7 @@ const log = debug('lobe-server:parked-intervention-expiry');
  * Nothing else ever ends such a run: the question card stays `pending`, the
  * operation stays `waiting_for_human`, and the topic stays `waitingForHuman`
  * for as long as nobody answers. Clients older than the polling backoff
- * (lobehub#23745) refetch the whole message page every 2 s while any card is
+ * (northcx#23745) refetch the whole message page every 2 s while any card is
  * pending, so one open tab on an unanswered question cost ~78 GB of egress a
  * day (T-14797).
  *
@@ -108,7 +108,7 @@ type Candidate = Awaited<ReturnType<ParkedInterventionExpiry['listExpired']>>[nu
  * step (`AgentStateManager`), long before a run qualifies here.
  */
 export class ParkedInterventionExpiry {
-  constructor(private readonly db: LobeChatDatabase) {}
+  constructor(private readonly db: NorthCXDatabase) {}
 
   async sweep(params?: ExpireParkedInterventionsParams): Promise<ExpireParkedInterventionsResult> {
     const staleBefore = new Date(Date.now() - (params?.ttlMs ?? PARKED_INTERVENTION_TTL_MS));

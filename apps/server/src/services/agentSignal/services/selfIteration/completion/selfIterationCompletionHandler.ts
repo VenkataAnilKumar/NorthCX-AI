@@ -15,7 +15,7 @@ import {
 } from './buildSelfIterationReceipts';
 import type { SelfIterationCompletionPayload } from './extractCompletionPayload';
 
-const log = debug('lobe-server:completion-lifecycle');
+const log = debug('northcx-server:completion-lifecycle');
 
 /** Daily Brief deps for nightly reviews that only recorded ideas. */
 export interface SelfIterationIdeasBriefOptions {

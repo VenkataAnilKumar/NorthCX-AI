@@ -27,7 +27,7 @@ const styles = stylex.create({
   modeButton: { fontSize: cssVar.fontSizeSM, color: cssVar.colorTextSecondary },
   modeButtonDisabled: { cursor: 'not-allowed', opacity: 0.5 },
   title: {
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     fontWeight: 500,
     lineHeight: 1.4,
     color: cssVar.colorText,

@@ -13,10 +13,10 @@ import {
   generationTopics,
   users,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import type { GenerationModel as GenerationModelType } from '../generation';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const mockGetFileAccessUrl = vi.fn();
 const mockGetFullFileUrl = vi.fn();

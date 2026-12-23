@@ -109,7 +109,7 @@ const signIn = async () => {
   if (!client) throw new Error(`Expected client ${NATIVE_CLIENT_ID} to be registered`);
   const grant = new provider.Grant({ accountId: USER_ID, clientId: NATIVE_CLIENT_ID });
   grant.addOIDCScope('openid profile offline_access');
-  grant.addResourceScope('urn:lobehub:chat', 'openid profile offline_access');
+  grant.addResourceScope('urn:northcx:chat', 'openid profile offline_access');
   const grantId = await grant.save();
 
   const verifier = randomBytes(32).toString('base64url');
@@ -121,7 +121,7 @@ const signIn = async () => {
     grantId,
     gty: 'authorization_code',
     redirectUri: REDIRECT_URI,
-    resource: 'urn:lobehub:chat',
+    resource: 'urn:northcx:chat',
     scope: 'openid profile offline_access',
   }).save();
 

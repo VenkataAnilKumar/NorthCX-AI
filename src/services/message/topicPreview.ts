@@ -2,7 +2,7 @@ import debug from 'debug';
 
 import { lambdaClient } from '@/libs/trpc/client';
 
-const log = debug('lobe-client:topic-preview');
+const log = debug('northcx-client:topic-preview');
 
 export const TOPIC_PREVIEW_TTL_MS = 60_000;
 export const TOPIC_PREVIEW_MAX_ENTRIES = 50;

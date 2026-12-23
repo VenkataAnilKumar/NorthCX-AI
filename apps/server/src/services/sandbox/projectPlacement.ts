@@ -1,18 +1,18 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { ChatTopicMetadata } from '@northcx/types';
 import debug from 'debug';
 
 import { AgentModel } from '@/database/models/agent';
 import { ProjectEnvironmentRepository } from '@/database/repositories/projectEnvironment';
 
-const log = debug('lobe-server:sandbox:project-placement');
+const log = debug('northcx-server:sandbox:project-placement');
 
 export type ProjectTopicSandbox = Pick<ChatTopicMetadata, 'sandboxEnvironmentId'>;
 
 export interface ProjectTopicSandboxInput {
   /** The agent the conversation runs; a workspace-public one applies published environments only. */
   agentId?: string;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /** Ignored: a project has one environment. Kept for older clients. */
   environmentId?: string;
   projectId: string;

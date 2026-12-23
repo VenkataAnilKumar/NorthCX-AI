@@ -20,7 +20,7 @@ import {
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { MessageModel } from '@/database/models/message';
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { createStreamEventManager } from '@/server/modules/AgentRuntime/factory';
 import { mapAgentInterventionStateTRPCError } from '@/server/routers/lambda/_helpers/agentInterventionError';
 import type { AiAgentService } from '@/server/services/aiAgent';
@@ -33,7 +33,7 @@ import {
 
 import { mergeContinuationUserInterventionConfig } from './continuationInterventionConfig';
 
-const log = debug('lobe-server:ai-agent-router');
+const log = debug('northcx-server:ai-agent-router');
 
 /** Each expected claim is a separate plugin read; a large batch must not open them all at once. */
 const TOOL_PLUGIN_LOOKUP_CONCURRENCY = 5;
@@ -49,7 +49,7 @@ export interface AgentInterventionDispatchContext {
    * continuation always executes as the run owner.
    */
   aiAgentService: AiAgentService;
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   /**
    * Present when a share VISITOR resolved an intervention on their own share
    * run (`shareChat.resolveInterventionBySource`). Rebuilt from the live share row by

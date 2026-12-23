@@ -51,7 +51,7 @@ class HeyApiRegistry<T> {
     get(key?: string): T {
         const instance = this.instances.get(key ?? this.defaultKey);
         if (!instance) {
-            throw new Error(`No SDK client found. Create one with "new LobeHub()" to fix this error.`);
+            throw new Error(`No SDK client found. Create one with "new NorthCX()" to fix this error.`);
         }
         return instance;
     }
@@ -828,7 +828,7 @@ export class Audio extends HeyApiClient {
     /**
      * Create speech
      *
-     * OpenAI-compatible text-to-speech. Point an OpenAI SDK at `/api/v1` and call `audio.speech.create`. `model` takes `provider/model` (for example `lobehub/speech-2.8-hd`) or a bare model id; the optional `provider` and `params` (emotion, pitch, volume, sampleRate) are NorthCX extensions. Returns the audio bytes; usage is reported in `X-LobeHub-*` headers. API keys need the `generation:write` scope (keys issued with `model:invoke` are also accepted). Synthesis errors use OpenAI's `{ error: { message, type, code, param } }` body; authentication and permission errors use the platform `ApiError` envelope.
+     * OpenAI-compatible text-to-speech. Point an OpenAI SDK at `/api/v1` and call `audio.speech.create`. `model` takes `provider/model` (for example `northcx/speech-2.8-hd`) or a bare model id; the optional `provider` and `params` (emotion, pitch, volume, sampleRate) are NorthCX extensions. Returns the audio bytes; usage is reported in `X-NorthCX-*` headers. API keys need the `generation:write` scope (keys issued with `model:invoke` are also accepted). Synthesis errors use OpenAI's `{ error: { message, type, code, param } }` body; authentication and permission errors use the platform `ApiError` envelope.
      *
      * **API key scopes:** `generation:write`.
      */
@@ -2443,7 +2443,7 @@ export class Imports extends HeyApiClient {
     /**
      * Import account or workspace data
      *
-     * Imports data into your account (or, with `X-Workspace-Id`, the workspace — owner only). Send a `json` export inline with `source: "export"` (spread its `data` and `schemaHash`), a legacy LobeChat config with `source: "legacy"`, or point at one of your uploaded files with `source: "file"`. Rows that already exist are skipped and rows that cannot be written are counted under `errors`; when the import cannot run at all the call answers 422 and nothing is written. Needs a full-access API key.
+     * Imports data into your account (or, with `X-Workspace-Id`, the workspace — owner only). Send a `json` export inline with `source: "export"` (spread its `data` and `schemaHash`), a legacy NorthCX config with `source: "legacy"`, or point at one of your uploaded files with `source: "file"`. Rows that already exist are skipped and rows that cannot be written are counted under `errors`; when the import cannot run at all the call answers 422 and nothing is written. Needs a full-access API key.
      *
      * **API key scopes:** a full-access API key (`*`).
      */
@@ -7258,15 +7258,15 @@ export class Bots extends HeyApiClient {
     }
 }
 
-export class LobeHub extends HeyApiClient {
-    public static readonly __registry: HeyApiRegistry<LobeHub> = new HeyApiRegistry<LobeHub>();
+export class NorthCX extends HeyApiClient {
+    public static readonly __registry: HeyApiRegistry<NorthCX> = new HeyApiRegistry<NorthCX>();
     
     constructor(args?: {
         client?: Client;
         key?: string;
     }) {
         super(args);
-        LobeHub.__registry.set(this, args?.key);
+        NorthCX.__registry.set(this, args?.key);
     }
     
     private _health?: Health;

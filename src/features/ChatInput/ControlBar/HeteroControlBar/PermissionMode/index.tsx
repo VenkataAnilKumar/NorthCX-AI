@@ -58,7 +58,7 @@ const styles = stylex.create({
     color: cssVar.colorWarning,
   },
   title: {
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     fontWeight: 500,
     lineHeight: 1.4,
     color: cssVar.colorText,

@@ -90,7 +90,7 @@ export const findHeteroExecProcesses = (operationId: string): Promise<HeteroExec
     );
   });
 
-const OPERATION_ENV_KEY = 'LOBEHUB_OPERATION_ID';
+const OPERATION_ENV_KEY = 'NORTHCX_OPERATION_ID';
 
 /** One process seen in the OS process table, reduced to what ownership matching needs. */
 export interface OperationProcessCandidate {
@@ -109,7 +109,7 @@ export interface OperationProcessCandidate {
 /**
  * Whether a process belongs to the operation: either its `lh hetero exec`
  * wrapper, or any descendant whose environment carries
- * `LOBEHUB_OPERATION_ID=<id>` (the native agent and its tools inherit it from
+ * `NORTHCX_OPERATION_ID=<id>` (the native agent and its tools inherit it from
  * `lh hetero exec`).
  */
 export const isOperationProcess = (

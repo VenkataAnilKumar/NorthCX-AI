@@ -28,7 +28,7 @@ interface TickPayload {
 }
 
 /**
- * Widget scheduler tick. Meant to run as a QStash Schedule (`lobe-widget-tick`).
+ * Widget scheduler tick. Meant to run as a QStash Schedule (`northcx-widget-tick`).
  * It is deliberately not created by `scripts/serverLauncher/startServer.js`:
  * a per-minute schedule alone burns most of a free QStash plan's daily quota
  * and starves the task/goal schedules, so self-hosted deployments register it

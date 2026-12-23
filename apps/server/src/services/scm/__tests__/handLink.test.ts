@@ -34,7 +34,7 @@ vi.mock('@/server/workflows/expertiseRejection', () => ({
 const serverDB = await getTestDB();
 const author = 'scm-hand-link-author';
 const bot = 'scm-hand-link-bot';
-const pr = parseChangeRequestUrl('https://github.com/lobehub/lobehub/pull/21560')!;
+const pr = parseChangeRequestUrl('https://github.com/northcx/northcx/pull/21560')!;
 
 let workspaceId: string;
 
@@ -128,7 +128,7 @@ describe('hand-linked pull requests', () => {
   it('matches the row whatever casing the pasted URL uses', async () => {
     const acceptance = await botAcceptance();
     const row = await authorRow('open');
-    const shouted = parseChangeRequestUrl('https://github.com/LobeHub/LobeHub/pull/21560')!;
+    const shouted = parseChangeRequestUrl('https://github.com/NorthCX/NorthCX/pull/21560')!;
 
     await linkHandPullRequest(serverDB, acceptance, shouted);
     expect((await ScmChangeRequestModel.findById(serverDB, row.id))?.acceptanceId).toBe(

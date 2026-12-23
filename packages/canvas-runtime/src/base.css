@@ -1,4 +1,4 @@
-@layer lobe-canvas-base {
+@layer northcx-canvas-base {
   html {
     color-scheme: light dark;
   }
@@ -48,14 +48,14 @@
       header,
       footer,
       aside,
-      [data-lobe-canvas-flow]
+      [data-northcx-canvas-flow]
     )
     > *
     + * {
     margin-block-start: 16px;
   }
 
-  /* Page typography is for the HTML a model writes; built-in components (lobe-* classes) keep their own. */
+  /* Page typography is for the HTML a model writes; built-in components (northcx-* classes) keep their own. */
   :is(h1, h2, h3, h4):not([class*='lobe-']) {
     margin-block: 24px 8px;
     font-weight: var(--lobe-font-weight-strong);
@@ -125,88 +125,88 @@
     color: var(--lobe-color-text-secondary);
   }
 
-  lobe-flex,
-  lobe-grid,
-  lobe-card,
-  lobe-tabs,
-  lobe-accordion,
-  lobe-alert,
-  lobe-table,
-  lobe-steps,
-  lobe-descriptions,
-  lobe-code,
-  lobe-mermaid,
-  lobe-area-chart,
-  lobe-bar-chart,
-  lobe-line-chart,
-  lobe-scatter-chart,
-  lobe-radar-chart,
-  lobe-donut-chart,
-  lobe-bar-list,
-  lobe-tracker,
-  lobe-heatmap,
-  lobe-funnel-chart,
-  lobe-divider,
-  lobe-section,
-  lobe-callout,
-  lobe-quote,
-  lobe-link-card,
-  lobe-empty,
-  lobe-math[block],
-  lobe-stat-group,
-  lobe-comparison-table,
-  lobe-timeline,
-  lobe-agenda,
-  lobe-list,
-  lobe-entity-card,
-  lobe-image-gallery,
-  lobe-gauge,
-  lobe-treemap,
-  lobe-sankey-chart,
-  lobe-candlestick-chart,
-  lobe-category-bar,
-  lobe-textarea,
-  lobe-progress,
-  lobe-select,
-  lobe-input,
-  lobe-slider,
-  lobe-switch,
-  lobe-segmented,
-  lobe-radio-group,
-  lobe-chip-select,
-  lobe-date-picker,
-  lobe-combobox {
+  northcx-flex,
+  northcx-grid,
+  northcx-card,
+  northcx-tabs,
+  northcx-accordion,
+  northcx-alert,
+  northcx-table,
+  northcx-steps,
+  northcx-descriptions,
+  northcx-code,
+  northcx-mermaid,
+  northcx-area-chart,
+  northcx-bar-chart,
+  northcx-line-chart,
+  northcx-scatter-chart,
+  northcx-radar-chart,
+  northcx-donut-chart,
+  northcx-bar-list,
+  northcx-tracker,
+  northcx-heatmap,
+  northcx-funnel-chart,
+  northcx-divider,
+  northcx-section,
+  northcx-callout,
+  northcx-quote,
+  northcx-link-card,
+  northcx-empty,
+  northcx-math[block],
+  northcx-stat-group,
+  northcx-comparison-table,
+  northcx-timeline,
+  northcx-agenda,
+  northcx-list,
+  northcx-entity-card,
+  northcx-image-gallery,
+  northcx-gauge,
+  northcx-treemap,
+  northcx-sankey-chart,
+  northcx-candlestick-chart,
+  northcx-category-bar,
+  northcx-textarea,
+  northcx-progress,
+  northcx-select,
+  northcx-input,
+  northcx-slider,
+  northcx-switch,
+  northcx-segmented,
+  northcx-radio-group,
+  northcx-chip-select,
+  northcx-date-picker,
+  northcx-combobox {
     display: block;
   }
 
-  [data-lobe-canvas-slot] {
+  [data-northcx-canvas-slot] {
     display: contents;
   }
 
-  [data-lobe-canvas-card-body] > [data-lobe-canvas-flow] > :first-child {
+  [data-northcx-canvas-card-body] > [data-northcx-canvas-flow] > :first-child {
     margin-block-start: 0;
   }
 
-  [data-lobe-canvas-card-body] > [data-lobe-canvas-flow] > :last-child {
+  [data-northcx-canvas-card-body] > [data-northcx-canvas-flow] > :last-child {
     margin-block-end: 0;
   }
 
   /* macOS overlay scrollbars stay hidden until scrolled, so a wide table or diagram read
      as clipped. Styling the scrollbar switches Chromium to an always-visible one. */
-  :is(lobe-table, lobe-mermaid, lobe-code, pre) ::-webkit-scrollbar,
-  :is([data-lobe-canvas-mermaid], pre)::-webkit-scrollbar {
+  :is(northcx-table, northcx-mermaid, northcx-code, pre) ::-webkit-scrollbar,
+  :is([data-northcx-canvas-mermaid], pre)::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
 
-  :is(lobe-table, lobe-mermaid, lobe-code, pre) ::-webkit-scrollbar-thumb,
-  :is([data-lobe-canvas-mermaid], pre)::-webkit-scrollbar-thumb {
+  :is(northcx-table, northcx-mermaid, northcx-code, pre) ::-webkit-scrollbar-thumb,
+  :is([data-northcx-canvas-mermaid], pre)::-webkit-scrollbar-thumb {
     border-radius: 4px;
     background: var(--lobe-color-fill);
   }
 
-  :is(lobe-table, lobe-mermaid, lobe-code, pre) ::-webkit-scrollbar-track,
-  :is([data-lobe-canvas-mermaid], pre)::-webkit-scrollbar-track {
+  :is(northcx-table, northcx-mermaid, northcx-code, pre) ::-webkit-scrollbar-track,
+  :is([data-northcx-canvas-mermaid], pre)::-webkit-scrollbar-track {
     background: transparent;
   }
 
@@ -214,12 +214,12 @@
     display: none !important;
   }
 
-  [data-lobe-canvas-root] {
+  [data-northcx-canvas-root] {
     display: contents;
   }
 }
 
-@layer lobe-canvas-base {
+@layer northcx-canvas-base {
   pre {
     overflow: auto;
 
@@ -238,15 +238,15 @@
   }
 }
 
-@layer lobe-canvas-base {
-  [data-lobe-canvas-code] {
+@layer northcx-canvas-base {
+  [data-northcx-canvas-code] {
     overflow: hidden;
     border: 1px solid var(--lobe-color-border-secondary);
     border-radius: var(--lobe-border-radius);
     background: var(--lobe-color-fill-quaternary);
   }
 
-  [data-lobe-canvas-code-header] {
+  [data-northcx-canvas-code-header] {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -261,13 +261,13 @@
   }
 
   /* the highlighter writes the theme background on the <pre> as an inline style */
-  [data-lobe-canvas-code] pre {
+  [data-northcx-canvas-code] pre {
     border: 0;
     border-radius: 0;
     background: transparent !important;
   }
 
-  [data-lobe-canvas-mermaid] {
+  [data-northcx-canvas-mermaid] {
     overflow-x: auto;
     padding: 16px;
     border: 1px solid var(--lobe-color-border-secondary);
@@ -276,19 +276,19 @@
 
   /* pele caps the SVG at max-width:100% inline; a wide diagram shrunk to the pane leaves
      unreadable text, so keep its natural size and scroll instead */
-  [data-lobe-canvas-mermaid] svg {
+  [data-northcx-canvas-mermaid] svg {
     display: block;
     max-width: none !important;
     margin-inline: auto;
   }
 }
 
-@layer lobe-canvas-base {
+@layer northcx-canvas-base {
   body {
     background: var(--lobe-a2ui-floor, var(--lobe-color-bg-layout));
   }
 
-  [data-lobe-canvas-card] {
+  [data-northcx-canvas-card] {
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -305,14 +305,14 @@
     box-shadow: var(--lobe-a2ui-card-shadow, none);
   }
 
-  [data-lobe-canvas-card-title] {
+  [data-northcx-canvas-card-title] {
     font-weight: 600;
     line-height: 1.5;
     color: var(--lobe-color-text);
   }
 
-  [data-lobe-canvas-card] [data-lobe-canvas-card],
-  [data-lobe-canvas-card='filled'] {
+  [data-northcx-canvas-card] [data-northcx-canvas-card],
+  [data-northcx-canvas-card='filled'] {
     gap: 8px;
 
     padding-block: 12px;
@@ -324,7 +324,7 @@
     box-shadow: none;
   }
 
-  [data-lobe-canvas-card='borderless'] {
+  [data-northcx-canvas-card='borderless'] {
     padding: 0;
     border: 0;
     background: transparent;
@@ -332,82 +332,82 @@
   }
 
   /* an inline-size container has no content width, so a grid inside a flex row would shrink to 0 */
-  lobe-grid {
+  northcx-grid {
     container-type: inline-size;
     width: 100%;
   }
 
-  [data-lobe-canvas-grid] {
-    --lobe-canvas-columns: 2;
+  [data-northcx-canvas-grid] {
+    --northcx-canvas-columns: 2;
 
     display: grid;
-    grid-template-columns: repeat(var(--lobe-canvas-columns), minmax(0, 1fr));
+    grid-template-columns: repeat(var(--northcx-canvas-columns), minmax(0, 1fr));
     gap: 12px;
     min-width: 0;
   }
 
-  [data-lobe-canvas-grid] > [data-lobe-canvas-slot] > * {
+  [data-northcx-canvas-grid] > [data-northcx-canvas-slot] > * {
     min-width: 0;
     margin-block-start: 0;
   }
 
-  [data-lobe-canvas-card-body] {
+  [data-northcx-canvas-card-body] {
     min-width: 0;
   }
 
-  [data-lobe-canvas-grid='1'] {
-    --lobe-canvas-columns: 1;
+  [data-northcx-canvas-grid='1'] {
+    --northcx-canvas-columns: 1;
   }
 
-  [data-lobe-canvas-grid='3'] {
-    --lobe-canvas-columns: 3;
+  [data-northcx-canvas-grid='3'] {
+    --northcx-canvas-columns: 3;
   }
 
-  [data-lobe-canvas-grid='4'] {
-    --lobe-canvas-columns: 4;
+  [data-northcx-canvas-grid='4'] {
+    --northcx-canvas-columns: 4;
   }
 
   @container (max-width: 520px) {
-    [data-lobe-canvas-grid='4'] {
-      --lobe-canvas-columns: 2;
+    [data-northcx-canvas-grid='4'] {
+      --northcx-canvas-columns: 2;
     }
   }
 
   @container (max-width: 400px) {
-    [data-lobe-canvas-grid='3'] {
-      --lobe-canvas-columns: 2;
+    [data-northcx-canvas-grid='3'] {
+      --northcx-canvas-columns: 2;
     }
   }
 
   @container (max-width: 440px) {
-    [data-lobe-canvas-grid='2'] {
-      --lobe-canvas-columns: 1;
+    [data-northcx-canvas-grid='2'] {
+      --northcx-canvas-columns: 1;
     }
   }
 
   @container (max-width: 260px) {
-    [data-lobe-canvas-grid] {
-      --lobe-canvas-columns: 1;
+    [data-northcx-canvas-grid] {
+      --northcx-canvas-columns: 1;
     }
   }
 
-  [data-lobe-canvas-code],
-  [data-lobe-canvas-mermaid] {
+  [data-northcx-canvas-code],
+  [data-northcx-canvas-mermaid] {
     border-radius: var(--lobe-a2ui-radius, 14px);
     background: var(--lobe-a2ui-surface, var(--lobe-color-bg-container));
     box-shadow: var(--lobe-a2ui-card-shadow, none);
   }
 }
 
-@layer lobe-canvas-base {
-  [data-lobe-canvas-card-body] [data-lobe-canvas-block] > * {
+@layer northcx-canvas-base {
+  [data-northcx-canvas-card-body] [data-northcx-canvas-block] > * {
     padding: 0;
     border-color: transparent;
     background: transparent;
     box-shadow: none;
   }
 
-  .lobe-canvas-chart {
+  .northcx-canvas-chart {
     box-sizing: border-box;
     max-width: 100%;
   }
@@ -428,26 +428,26 @@
     background: color-mix(in srgb, var(--lobe-color-primary) 16%, transparent);
   }
 
-  [data-lobe-canvas-card-body] .lobe-canvas-chart {
+  [data-northcx-canvas-card-body] .northcx-canvas-chart {
     padding: 0;
     border-color: transparent;
     background: transparent;
     box-shadow: none;
   }
 
-  [data-lobe-canvas-card-body] .lobe-dashboard-stat-card {
+  [data-northcx-canvas-card-body] .lobe-dashboard-stat-card {
     border-color: transparent;
     background: var(--lobe-color-fill-tertiary);
     box-shadow: none;
   }
 }
 
-@layer lobe-canvas-base {
-  [data-lobe-canvas-muted] {
+@layer northcx-canvas-base {
+  [data-northcx-canvas-muted] {
     color: var(--lobe-color-text-secondary);
   }
 
-  [data-lobe-canvas-math='block'] {
+  [data-northcx-canvas-math='block'] {
     overflow-x: auto;
 
     box-sizing: border-box;
@@ -461,26 +461,26 @@
     background: var(--lobe-a2ui-surface, var(--lobe-color-bg-container));
   }
 
-  [data-lobe-canvas-card-body] [data-lobe-canvas-math='block'] {
+  [data-northcx-canvas-card-body] [data-northcx-canvas-math='block'] {
     padding: 0;
     border: 0;
     background: transparent;
   }
 
-  [data-lobe-canvas-avatar-name] {
+  [data-northcx-canvas-avatar-name] {
     overflow: hidden;
     font-weight: 500;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  lobe-avatar,
-  lobe-avatar-group,
-  lobe-rating {
+  northcx-avatar,
+  northcx-avatar-group,
+  northcx-rating {
     display: block;
   }
 
-  [data-lobe-canvas-quote] {
+  [data-northcx-canvas-quote] {
     position: relative;
 
     overflow: hidden;
@@ -499,7 +499,7 @@
     );
   }
 
-  [data-lobe-canvas-quote] blockquote {
+  [data-northcx-canvas-quote] blockquote {
     margin: 0;
     padding: 0;
     border: 0;
@@ -512,39 +512,40 @@
     letter-spacing: -0.015em;
   }
 
-  [data-lobe-canvas-quote] figcaption {
+  [data-northcx-canvas-quote] figcaption {
     margin-block-start: 12px;
     font-size: 12px;
   }
 
-  [data-lobe-canvas-quote-author] {
+  [data-northcx-canvas-quote-author] {
     font-weight: 500;
     color: var(--lobe-color-text);
   }
 
-  [data-lobe-canvas-quote-mark] {
+  [data-northcx-canvas-quote-mark] {
     position: absolute;
     inset-block-start: 12px;
     inset-inline-end: 16px;
 
     width: 32px;
     height: 32px;
+
     color: color-mix(in srgb, var(--lobe-color-primary) 15%, transparent);
   }
 
-  [data-lobe-canvas-kbd],
-  [data-lobe-canvas-kbd-keys] {
+  [data-northcx-canvas-kbd],
+  [data-northcx-canvas-kbd-keys] {
     display: inline-flex;
     gap: 8px;
     align-items: center;
     font-size: 12.5px;
   }
 
-  [data-lobe-canvas-kbd-keys] {
+  [data-northcx-canvas-kbd-keys] {
     gap: 4px;
   }
 
-  [data-lobe-canvas-kbd] kbd {
+  [data-northcx-canvas-kbd] kbd {
     min-width: 24px;
     padding-block: 2px;
     padding-inline: 6px;
@@ -560,7 +561,7 @@
     background: var(--lobe-color-fill-quaternary);
   }
 
-  [data-lobe-canvas-link-card] {
+  [data-northcx-canvas-link-card] {
     cursor: pointer;
 
     display: flex;
@@ -585,11 +586,11 @@
     transition: border-color 150ms ease;
   }
 
-  [data-lobe-canvas-link-card]:hover {
+  [data-northcx-canvas-link-card]:hover {
     border-color: var(--lobe-color-border);
   }
 
-  [data-lobe-canvas-link-card-text] {
+  [data-northcx-canvas-link-card-text] {
     display: flex;
     flex: 1;
     flex-direction: column;
@@ -598,7 +599,7 @@
     min-width: 0;
   }
 
-  [data-lobe-canvas-link-card-domain] {
+  [data-northcx-canvas-link-card-domain] {
     display: flex;
     gap: 6px;
     align-items: center;
@@ -607,7 +608,7 @@
     color: var(--lobe-color-text-secondary);
   }
 
-  [data-lobe-canvas-link-card-title] {
+  [data-northcx-canvas-link-card-title] {
     overflow: hidden;
 
     font-size: 13.5px;
@@ -617,7 +618,7 @@
     white-space: nowrap;
   }
 
-  [data-lobe-canvas-link-card-description] {
+  [data-northcx-canvas-link-card-description] {
     overflow: hidden;
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -628,7 +629,7 @@
     color: var(--lobe-color-text-secondary);
   }
 
-  [data-lobe-canvas-link-card] img {
+  [data-northcx-canvas-link-card] img {
     flex: none;
 
     width: 72px;

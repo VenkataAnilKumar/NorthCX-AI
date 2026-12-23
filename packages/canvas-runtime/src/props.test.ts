@@ -26,9 +26,9 @@ describe('parseAttributeValue', () => {
 describe('readProps', () => {
   it('prefers attributes and falls back to JSON child data', () => {
     const el = host(
-      `<lobe-bar-list unit="ms"><script type="application/json" data-prop="data">[{"name":"a","value":1}]</script></lobe-bar-list>`,
+      `<northcx-bar-list unit="ms"><script type="application/json" data-prop="data">[{"name":"a","value":1}]</script></northcx-bar-list>`,
     );
-    const spec = CANVAS_COMPONENT_MAP.get('lobe-bar-list')!;
+    const spec = CANVAS_COMPONENT_MAP.get('northcx-bar-list')!;
 
     expect(readProps(el, spec, readJsonChildren(el))).toEqual({
       data: [{ name: 'a', value: 1 }],
@@ -40,12 +40,12 @@ describe('readProps', () => {
 describe('readChildItems', () => {
   it('reads option-like children with their label and nodes', () => {
     const el = host(
-      `<lobe-select value="b"><lobe-option value="a">A</lobe-option><lobe-option value="b" disabled>B</lobe-option></lobe-select>`,
+      `<northcx-select value="b"><northcx-option value="a">A</northcx-option><northcx-option value="b" disabled>B</northcx-option></northcx-select>`,
     );
 
     expect(readChildItems(el).map(({ attrs, label, tag }) => ({ attrs, label, tag }))).toEqual([
-      { attrs: { value: 'a' }, label: 'A', tag: 'lobe-option' },
-      { attrs: { disabled: '', value: 'b' }, label: 'B', tag: 'lobe-option' },
+      { attrs: { value: 'a' }, label: 'A', tag: 'northcx-option' },
+      { attrs: { disabled: '', value: 'b' }, label: 'B', tag: 'northcx-option' },
     ]);
   });
 });

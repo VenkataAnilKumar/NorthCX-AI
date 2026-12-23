@@ -1,5 +1,5 @@
 import type {
-  LobeAgentAgencyConfig,
+  NorthCXAgentAgencyConfig,
   WorkingDirConfig,
   WorkingDirConfigValue,
 } from '@northcx/types';
@@ -16,7 +16,7 @@ interface ResolveTargetDeviceIdOptions {
  * remote share one resolution model.
  */
 export const resolveTargetDeviceId = (
-  agencyConfig: LobeAgentAgencyConfig | undefined,
+  agencyConfig: NorthCXAgentAgencyConfig | undefined,
   currentDeviceId: string | undefined,
   { workspaceScoped = false }: ResolveTargetDeviceIdOptions = {},
 ): string | undefined => {
@@ -55,7 +55,7 @@ const toWorkingDirConfig = (
  * next pick a directory (which writes the new per-device map).
  */
 export const resolveAgentWorkingDirectoryConfig = (params: {
-  agencyConfig?: LobeAgentAgencyConfig;
+  agencyConfig?: NorthCXAgentAgencyConfig;
   currentDeviceId?: string;
   deviceDefaultCwd?: string;
   fallback?: string;

@@ -3,7 +3,7 @@ import { TRPCError } from '@trpc/server';
 import type { ConnectorModel, DecryptedConnector } from '@/database/models/connector';
 import type { ConnectorMetadata } from '@/database/schemas';
 import { ConnectorStatus } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { hasWorkspaceScopedPermission } from '@/server/services/workspacePermission';
 
 import { isWorkspaceNonOwner } from './assertWorkspaceRowManageable';
@@ -27,7 +27,7 @@ import { isWorkspaceNonOwner } from './assertWorkspaceRowManageable';
 export async function upsertConnectorEntry(
   ctx: {
     connectorModel: ConnectorModel;
-    serverDB: LobeChatDatabase;
+    serverDB: NorthCXDatabase;
     userId: string;
     workspaceId?: string | null;
     workspaceRole?: string;

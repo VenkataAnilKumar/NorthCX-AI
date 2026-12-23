@@ -1,5 +1,5 @@
 import type { ToolCallHookEvent } from '@northcx/agent-runtime';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { EvalConnectorSnapshots } from '@northcx/types';
 import debug from 'debug';
 
@@ -10,13 +10,13 @@ import {
 
 import type { AgentHook } from '../hooks';
 
-const log = debug('lobe-server:eval-connector-hook');
+const log = debug('northcx-server:eval-connector-hook');
 
 export const EVAL_CONNECTOR_HOOK_ID = 'eval-connector-bindings';
 
 /** Credentials stay in connection storage and are resolved afresh for each call. */
 export const createEvalConnectorHook = (
-  deps: { db: LobeChatDatabase; userId: string; workspaceId?: string },
+  deps: { db: NorthCXDatabase; userId: string; workspaceId?: string },
   snapshots: EvalConnectorSnapshots,
   context: { attemptId?: string; caseId?: string; legacyIdentifiers?: string[] },
 ): AgentHook => ({

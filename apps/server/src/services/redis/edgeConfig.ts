@@ -4,7 +4,7 @@ import pMap from 'p-map';
 
 import { getInternalRedisClient } from './client';
 
-const debug = createDebug('lobe-server:edge-config');
+const debug = createDebug('northcx-server:edge-config');
 
 /**
  * Each Edge Config item lives in its own Redis string key, `edge-config:<item>`,

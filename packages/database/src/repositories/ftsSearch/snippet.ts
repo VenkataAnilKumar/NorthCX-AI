@@ -1,7 +1,7 @@
 import { inArray, sql } from 'drizzle-orm';
 
 import { documents } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 const SNIPPET_MAX_LEAD_CHARS = 40;
 const SNIPPET_MAX_TERMS = 16;
@@ -56,7 +56,7 @@ export const buildMatchSnippet = (
 };
 
 export const loadDocumentSnippets = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   documentIds: string[],
   query: string,
 ): Promise<Map<string, string>> => {

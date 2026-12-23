@@ -21,12 +21,12 @@ import {
   messages,
   users,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { AgentGroupRepository } from '../../agentGroup';
 import { ProjectRepository } from '../../project';
 import { ProjectCoordinatorRepository } from '../../projectCoordinator';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'agent-hard-delete-user';
 
 let agentModel: AgentModel;

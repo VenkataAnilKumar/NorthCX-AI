@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { SkillImporter } from './importer';
@@ -36,7 +36,7 @@ vi.mock('@northcx/ssrf-safe-fetch', () => ({ ssrfSafeFetch: mocks.ssrfSafeFetch 
 
 const url = 'https://market.example/skills/new/SKILL.md';
 const options = { identifier: 'new', overwrite: false, source: 'market' as const };
-const importer = () => new SkillImporter({} as LobeChatDatabase, 'owner', 'scope');
+const importer = () => new SkillImporter({} as NorthCXDatabase, 'owner', 'scope');
 
 beforeEach(() => {
   vi.resetAllMocks();

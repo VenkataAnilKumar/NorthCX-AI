@@ -92,10 +92,10 @@ const STRANGER = 'r6-text-stranger';
 const WORKSPACE = 'r6-text-ws';
 
 const KEYS = {
-  modelInvoke: 'sk-lh-r6textmodelinvk1',
-  read: 'sk-lh-r6textgenread001',
-  workspace: 'sk-lh-r6textworkspace1',
-  write: 'sk-lh-r6textgenwrite01',
+  modelInvoke: 'sk-ncx-r6textmodelinvk1',
+  read: 'sk-ncx-r6textgenread001',
+  workspace: 'sk-ncx-r6textworkspace1',
+  write: 'sk-ncx-r6textgenwrite01',
 } as const;
 
 const SCHEMA = {
@@ -280,7 +280,7 @@ describe('text generation', () => {
         messages: [{ content: 'Earlier question', role: 'user' }],
         model: 'deepseek-flash',
         prompt: 'One word?',
-        provider: 'lobehub',
+        provider: 'northcx',
         system: 'Be brief.',
         temperature: 0,
       },
@@ -292,7 +292,7 @@ describe('text generation', () => {
     expect(TextGenerationSchema.parse(body.data)).toEqual({
       finishReason: 'stop',
       model: 'deepseek-flash',
-      provider: 'lobehub',
+      provider: 'northcx',
       reasoning: 'The user wants one word.',
       text: 'Pegboard',
       usage: {
@@ -311,7 +311,7 @@ describe('text generation', () => {
         { content: 'One word?', role: 'user' },
       ],
       model: 'deepseek-flash',
-      provider: 'lobehub',
+      provider: 'northcx',
       temperature: 0,
     });
     expect(holder.calls[0].options.metadata.trigger).toBe('api');
@@ -371,7 +371,7 @@ describe('generation tracing', () => {
     });
     await post(
       'text',
-      { model: 'deepseek-flash', prompt: 'One word?', provider: 'lobehub', system: 'Be brief.' },
+      { model: 'deepseek-flash', prompt: 'One word?', provider: 'northcx', system: 'Be brief.' },
       { key: KEYS.workspace },
     );
     holder.text = async () => {
@@ -387,7 +387,7 @@ describe('generation tracing', () => {
       model: 'deepseek-flash',
       outputTokens: 9,
       payload: { output: 'Pegboard', systemPrompt: 'Be brief.' },
-      provider: 'lobehub',
+      provider: 'northcx',
       scenario: 'api_text_generate',
       success: true,
       trigger: 'api',
@@ -411,7 +411,7 @@ describe('object generation', () => {
       {
         model: 'deepseek-flash',
         prompt: 'A pegboard hook',
-        provider: 'lobehub',
+        provider: 'northcx',
         schema: SCHEMA,
         schemaDescription: 'One concept',
         schemaName: 'concept',
@@ -425,7 +425,7 @@ describe('object generation', () => {
     expect(ObjectGenerationSchema.parse(body.data)).toEqual({
       model: 'deepseek-flash',
       object: { name: 'Peg hook' },
-      provider: 'lobehub',
+      provider: 'northcx',
       usage: null,
     });
     expect(holder.calls[0].input).toMatchObject({
@@ -439,7 +439,7 @@ describe('object generation', () => {
 
     const object = await post(
       'objects',
-      { metadata, model: 'deepseek-flash', prompt: 'A hook', provider: 'lobehub', schema: SCHEMA },
+      { metadata, model: 'deepseek-flash', prompt: 'A hook', provider: 'northcx', schema: SCHEMA },
       { key: KEYS.write },
     );
     holder.text = async () => ({ finishReason: 'stop', text: 'Hi', usage: undefined });
@@ -477,7 +477,7 @@ describe('object generation', () => {
         {
           model: 'deepseek-flash',
           prompt: 'hi',
-          provider: 'lobehub',
+          provider: 'northcx',
           reasoningEffort,
           schema: SCHEMA,
         },
@@ -506,7 +506,7 @@ describe('object generation', () => {
       {
         model: 'deepseek-flash',
         prompt: 'hi',
-        provider: 'lobehub',
+        provider: 'northcx',
         reasoningEffort: 'medium',
         schema: SCHEMA,
       },
@@ -550,7 +550,7 @@ describe('object generation', () => {
 
     const res = await post(
       'objects',
-      { model: 'deepseek-flash', prompt: 'A pegboard hook', provider: 'lobehub', schema: SCHEMA },
+      { model: 'deepseek-flash', prompt: 'A pegboard hook', provider: 'northcx', schema: SCHEMA },
       { key: KEYS.write },
     );
     const body = await json(res);

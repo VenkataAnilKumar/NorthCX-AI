@@ -33,9 +33,9 @@ const run = (apiName: string, args: Record<string, unknown>, steps: unknown[]) =
 
 describe('agentBrowserSessionName', () => {
   it('keys the session by topic and strips unsafe characters', () => {
-    expect(agentBrowserSessionName('tpc_abc-1')).toBe('lobehub-topic-tpc_abc-1');
-    expect(agentBrowserSessionName('../x y')).toBe('lobehub-topic-___x_y');
-    expect(agentBrowserSessionName(undefined)).toBe('lobehub-default');
+    expect(agentBrowserSessionName('tpc_abc-1')).toBe('northcx-topic-tpc_abc-1');
+    expect(agentBrowserSessionName('../x y')).toBe('northcx-topic-___x_y');
+    expect(agentBrowserSessionName(undefined)).toBe('northcx-default');
   });
 });
 
@@ -150,7 +150,7 @@ describe('runAgentBrowserCall', () => {
       state: { title: 'Example Domain', url: 'https://example.com/' },
       success: true,
     });
-    expect(exec).toHaveBeenCalledWith('lobehub-topic-tpc', [['open', 'https://example.com']]);
+    expect(exec).toHaveBeenCalledWith('northcx-topic-tpc', [['open', 'https://example.com']]);
   });
 
   it('returns the snapshot with the page header', async () => {
@@ -215,8 +215,8 @@ describe('runAgentBrowserCall', () => {
       { exec, readFile: vi.fn(), screenshotPath: '/s.png' },
     );
 
-    expect(exec).toHaveBeenNthCalledWith(3, 'lobehub-topic-t', [['get', 'html', '@e5']]);
-    expect(exec).toHaveBeenNthCalledWith(4, 'lobehub-topic-t', [['select', '@e5', 'Banana']]);
+    expect(exec).toHaveBeenNthCalledWith(3, 'northcx-topic-t', [['get', 'html', '@e5']]);
+    expect(exec).toHaveBeenNthCalledWith(4, 'northcx-topic-t', [['select', '@e5', 'Banana']]);
     expect(result).toMatchObject({ content: 'Selected e5 with "Banana".', success: true });
   });
 
@@ -234,7 +234,7 @@ describe('runAgentBrowserCall', () => {
       { exec, readFile: vi.fn(), screenshotPath: '/s.png' },
     );
 
-    expect(exec).toHaveBeenNthCalledWith(4, 'lobehub-default', [['fill', '@e6', 'hello']]);
+    expect(exec).toHaveBeenNthCalledWith(4, 'northcx-default', [['fill', '@e6', 'hello']]);
   });
 
   describe('on a Monaco editor', () => {

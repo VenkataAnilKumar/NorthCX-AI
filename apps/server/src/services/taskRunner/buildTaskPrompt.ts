@@ -24,7 +24,7 @@ import { VerifyCheckResultModel } from '@/database/models/verifyCheckResult';
 import { VerifyCriterionModel } from '@/database/models/verifyCriterion';
 import { VerifyRubricModel } from '@/database/models/verifyRubric';
 import { VerifyRunModel } from '@/database/models/verifyRun';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import {
   buildRoundMarksPrompt,
   reviewIdOfTask,
@@ -292,7 +292,7 @@ const resolveGoalLoopContext = async (
 
 export interface BuildTaskPromptDeps {
   briefModel: BriefModel;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   taskModel: TaskModel;
   taskTopicModel: TaskTopicModel;
   userId: string;

@@ -1,5 +1,5 @@
 import { DEFAULT_MODEL, DEFAULT_PROVIDER } from '@northcx/business-const';
-import type { LobeAgentAgencyConfig, LobeAgentChatConfig } from '@northcx/types';
+import type { NorthCXAgentAgencyConfig, NorthCXAgentChatConfig } from '@northcx/types';
 
 export { DEFAULT_MINI_MODEL, DEFAULT_MODEL } from '@northcx/business-const';
 
@@ -22,7 +22,7 @@ export const DEFAULT_EMBEDDING_MODEL = 'text-embedding-3-small';
  * user never configured.
  */
 export const resolveSubAgentModel = (
-  subagent: LobeAgentAgencyConfig['subagent'],
+  subagent: NorthCXAgentAgencyConfig['subagent'],
   parentModel?: { model?: string | null; provider?: string | null },
 ): { model: string; provider: string } => {
   if (subagent?.model)
@@ -51,8 +51,8 @@ export const resolveSubAgentModel = (
  * silently keep changing the sub-agent's behavior or cost.
  */
 export const getSubAgentChatConfigOverride = (
-  subagent: LobeAgentAgencyConfig['subagent'],
-): Partial<LobeAgentChatConfig> | undefined =>
+  subagent: NorthCXAgentAgencyConfig['subagent'],
+): Partial<NorthCXAgentChatConfig> | undefined =>
   subagent?.model ? (subagent.chatConfig ?? undefined) : undefined;
 
 export const resolveSubAgentChatConfig = <T extends object>(

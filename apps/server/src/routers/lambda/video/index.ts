@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto';
 
 import { BRANDING_PROVIDER } from '@northcx/business-const';
-import { isLobeHubModelAvailable } from '@northcx/business-model-bank/model-config';
+import { isNorthCXModelAvailable } from '@northcx/business-model-bank/model-config';
 import {
   buildMappedBusinessModelFields,
   resolveBusinessModelMapping,
@@ -37,7 +37,7 @@ import {
   type NewGenerationBatch,
 } from '@/database/schemas';
 import { getServerDB } from '@/database/server';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { appEnv } from '@/envs/app';
 import { authedProcedure, router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
@@ -52,7 +52,7 @@ import { AsyncTaskStatus, AsyncTaskType } from '@/types/asyncTask';
 
 import { createVideoTaskSubmitError } from './error';
 
-const log = debug('lobe-video:lambda');
+const log = debug('northcx-video:lambda');
 
 const getVideoGenerationRoute = (value: unknown): VideoGenerationRoute | undefined => {
   if (!isRecord(value) || typeof value.apiType !== 'string') return;
@@ -74,7 +74,7 @@ type ChargeErrorBatch = NonNullable<Awaited<ReturnType<typeof chargeBeforeGenera
  * real failure reason, so fill it in from the persisted rows.
  */
 const withErrorBatchAsyncTaskIds = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   errorBatch: ChargeErrorBatch,
 ): Promise<ChargeErrorBatch> => {
@@ -157,19 +157,19 @@ export const videoRouter = router({
         provider,
       });
 
-      // Reject lobehub model ids that are no longer in the model bank so callers get a
+      // Reject northcx model ids that are no longer in the model bank so callers get a
       // clear error instead of an opaque downstream failure when the resolved channel
       // model is no longer in the model bank.
       if (
         provider === BRANDING_PROVIDER &&
-        !(await isLobeHubModelAvailable(resolvedModelId, 'video', {
+        !(await isNorthCXModelAvailable(resolvedModelId, 'video', {
           getUserEmail: async () => (await UserModel.findById(serverDB, userId))?.email,
         }))
       ) {
         throw new TRPCError({
           cause: { data: { modelType: 'video', requestedModel: model } },
           code: 'BAD_REQUEST',
-          message: ChatErrorType.LobeHubModelDeprecated,
+          message: ChatErrorType.NorthCXModelDeprecated,
         });
       }
 
@@ -422,7 +422,7 @@ export const videoRouter = router({
 
         const callbackBaseUrl = appEnv.WEBHOOK_PROXY_URL || appEnv.APP_URL;
         // Append to the base instead of resolving a root-relative path, which would drop a
-        // reverse-proxy prefix such as `https://host/lobehub`.
+        // reverse-proxy prefix such as `https://host/northcx`.
         const callbackUrl = new URL(
           `${callbackBaseUrl.replace(/\/+$/, '')}/api/webhooks/video/${provider}`,
         );

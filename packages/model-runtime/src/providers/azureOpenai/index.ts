@@ -32,7 +32,7 @@ import {
   systemToUserModels,
 } from '../openai/modelId';
 
-const azureImageLogger = debug('lobe-image:azure');
+const azureImageLogger = debug('northcx-image:azure');
 const azureSearchContextSize = process.env.OPENAI_SEARCH_CONTEXT_SIZE;
 
 /**
@@ -238,7 +238,7 @@ const BaseAzureOpenAI = createOpenAICompatibleRuntime({
   },
 });
 
-export class LobeAzureOpenAI extends BaseAzureOpenAI {
+export class NorthCXAzureOpenAI extends BaseAzureOpenAI {
   private transcriptionClient?: AzureOpenAI;
 
   constructor(options: Record<string, any> = {}) {

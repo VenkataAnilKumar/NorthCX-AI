@@ -106,7 +106,7 @@ export interface MeetingDecision {
 export const MEETING_ACTION_ITEM_STATUSES = ['suggested', 'created', 'dismissed'] as const;
 export type MeetingActionItemStatus = (typeof MEETING_ACTION_ITEM_STATUSES)[number];
 
-/** A to-do extracted from the meeting; becomes a LobeHub task once confirmed. */
+/** A to-do extracted from the meeting; becomes a NorthCX task once confirmed. */
 export interface MeetingActionItem {
   /** Free-text owner the transcript names ("Alice", "我"), before it is mapped to a member. */
   assigneeHint?: string;

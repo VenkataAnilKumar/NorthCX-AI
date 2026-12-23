@@ -23,19 +23,19 @@ beforeEach(() => {
 
 describe('redisService.linear', () => {
   it('hands out an OAuth state that can be consumed once', async () => {
-    const state = await linear.issueOAuthState({ lobeUserId: 'u1', workspaceId: null });
+    const state = await linear.issueOAuthState({ northcxUserId: 'u1', workspaceId: null });
 
     expect(memoryClient.set).toHaveBeenCalledWith(
       `linear_oauth_state:v1:${state}`,
       expect.any(String),
       { ex: 600 },
     );
-    expect(await linear.consumeOAuthState(state!)).toMatchObject({ lobeUserId: 'u1' });
+    expect(await linear.consumeOAuthState(state!)).toMatchObject({ northcxUserId: 'u1' });
     expect(await linear.consumeOAuthState(state!)).toBeNull();
   });
 
   it('cannot start the OAuth flow without Redis', async () => {
     redis.client = null;
-    expect(await linear.issueOAuthState({ lobeUserId: 'u1' })).toBeNull();
+    expect(await linear.issueOAuthState({ northcxUserId: 'u1' })).toBeNull();
   });
 });

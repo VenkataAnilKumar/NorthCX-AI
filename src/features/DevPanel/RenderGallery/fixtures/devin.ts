@@ -9,7 +9,7 @@ export class DevinAcpAdapter extends TraeAcpAdapter {
 }`;
 
 // Devin parks the raw ACP `tool_call_update` in pluginState, whose `content`
-// is a content-block array rather than the plain strings lobe tools report.
+// is a content-block array rather than the plain strings northcx tools report.
 const acpToolState = (kind: string, text: string) => ({
   content: [{ content: { text, type: 'text' }, type: 'content' }],
   kind,

@@ -2,7 +2,7 @@ import debug from 'debug';
 
 import { ScmChangeRequestModel } from '@/database/models/scm';
 import type { AcceptanceItem, ScmChangeRequestItem } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import {
   addPullRequestLink,
   removePullRequestLink,
@@ -12,7 +12,7 @@ import {
 import type { ParsedChangeRequestUrl } from './changeRequestUrl';
 import { ScmControlService } from './ScmControlService';
 
-const log = debug('lobe-server:scm:hand-link');
+const log = debug('northcx-server:scm:hand-link');
 
 type LinkableAcceptance = Pick<AcceptanceItem, 'id' | 'userId' | 'workspaceId'>;
 
@@ -27,7 +27,7 @@ const sameTenant = (row: ScmChangeRequestItem, acceptance: LinkableAcceptance) =
     : !row.workspaceId && row.userId === acceptance.userId;
 
 /** The URL was pasted by a person, so its owner/repo casing may differ from GitHub's. */
-const findRow = (db: LobeChatDatabase, pr: ParsedChangeRequestUrl) =>
+const findRow = (db: NorthCXDatabase, pr: ParsedChangeRequestUrl) =>
   ScmChangeRequestModel.findByIdentityIgnoringCase(db, 'github', pr.repoFullName, pr.number);
 
 /**
@@ -42,7 +42,7 @@ const findRow = (db: LobeChatDatabase, pr: ParsedChangeRequestUrl) =>
  * the hand link itself (see `resolveChangeRequestLinks`).
  */
 export const bindHandLinkedChangeRequest = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   acceptance: LinkableAcceptance,
   pr: ParsedChangeRequestUrl,
 ): Promise<string | null> => {
@@ -60,7 +60,7 @@ export const bindHandLinkedChangeRequest = async (
 
 /** Undo {@link bindHandLinkedChangeRequest} when the hand link is removed. */
 export const unbindHandLinkedChangeRequest = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   acceptance: LinkableAcceptance,
   pr: ParsedChangeRequestUrl,
 ): Promise<void> => {
@@ -77,7 +77,7 @@ export const unbindHandLinkedChangeRequest = async (
  * nothing if an unlink got in between.
  */
 export const catchUpHandLinkedChangeRequest = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   acceptanceId: string,
   rowId: string,
 ): Promise<void> => {
@@ -95,7 +95,7 @@ export const catchUpHandLinkedChangeRequest = async (
 
 /** Record a hand link and bind its provider row in one serialized write, then catch up. */
 export const linkHandPullRequest = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   acceptance: LinkableAcceptance,
   pr: ParsedChangeRequestUrl,
   title?: string,
@@ -114,7 +114,7 @@ export const linkHandPullRequest = async (
 
 /** Remove a hand link and its provider binding together. `false` when it was not linked. */
 export const unlinkHandPullRequest = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   acceptance: LinkableAcceptance,
   pr: ParsedChangeRequestUrl,
 ): Promise<boolean> => {

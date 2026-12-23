@@ -4,9 +4,9 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import {
-  buildCodexLobeHubContextArgs,
+  buildCodexNorthCXContextArgs,
   createCodexJwtFile,
-  LOBEHUB_JWT_FILE_ENV,
+  NORTHCX_JWT_FILE_ENV,
   refreshCodexJwtFiles,
   toTomlBasicString,
 } from './shellEnv';
@@ -20,8 +20,8 @@ const decode = (arg: string) => {
 describe('toTomlBasicString', () => {
   it('quotes plain ids and URLs so Codex never falls back to raw-string parsing', () => {
     expect(toTomlBasicString('op_123')).toBe('"op_123"');
-    expect(toTomlBasicString('https://app.lobehub.com/a?b=c&d=e')).toBe(
-      '"https://app.lobehub.com/a?b=c&d=e"',
+    expect(toTomlBasicString('https://app.example.com/a?b=c&d=e')).toBe(
+      '"https://app.example.com/a?b=c&d=e"',
     );
     // Valid TOML scalars on their own must still arrive as strings.
     expect(toTomlBasicString('123')).toBe('"123"');
@@ -37,36 +37,36 @@ describe('toTomlBasicString', () => {
   });
 });
 
-describe('buildCodexLobeHubContextArgs', () => {
+describe('buildCodexNorthCXContextArgs', () => {
   it('forwards every present run-context var as a shell_environment_policy.set override', () => {
-    const args = buildCodexLobeHubContextArgs({
-      LOBEHUB_AGENT_ID: 'agt_1',
-      LOBEHUB_ASSISTANT_MESSAGE_ID: 'msg_1',
-      LOBEHUB_JWT: 'secret.jwt.token',
-      LOBEHUB_OPERATION_ID: 'op_1',
-      LOBEHUB_SERVER: 'https://app.lobehub.com',
-      LOBEHUB_TASK_ID: 'task_1',
-      LOBEHUB_TOPIC_ID: 'tpc_1',
-      LOBEHUB_WORKSPACE_ID: '',
+    const args = buildCodexNorthCXContextArgs({
+      NORTHCX_AGENT_ID: 'agt_1',
+      NORTHCX_ASSISTANT_MESSAGE_ID: 'msg_1',
+      NORTHCX_JWT: 'secret.jwt.token',
+      NORTHCX_OPERATION_ID: 'op_1',
+      NORTHCX_SERVER: 'https://app.example.com',
+      NORTHCX_TASK_ID: 'task_1',
+      NORTHCX_TOPIC_ID: 'tpc_1',
+      NORTHCX_WORKSPACE_ID: '',
       UNRELATED: 'x',
     });
 
     const flags = args.filter((_, index) => index % 2 === 0);
     expect(new Set(flags)).toEqual(new Set(['-c']));
     expect(args.filter((_, index) => index % 2 === 1).map(decode)).toEqual([
-      { key: 'shell_environment_policy.set.LOBEHUB_AGENT_ID', value: 'agt_1' },
-      { key: 'shell_environment_policy.set.LOBEHUB_ASSISTANT_MESSAGE_ID', value: 'msg_1' },
-      { key: 'shell_environment_policy.set.LOBEHUB_OPERATION_ID', value: 'op_1' },
-      { key: 'shell_environment_policy.set.LOBEHUB_SERVER', value: 'https://app.lobehub.com' },
-      { key: 'shell_environment_policy.set.LOBEHUB_TASK_ID', value: 'task_1' },
-      { key: 'shell_environment_policy.set.LOBEHUB_TOPIC_ID', value: 'tpc_1' },
+      { key: 'shell_environment_policy.set.NORTHCX_AGENT_ID', value: 'agt_1' },
+      { key: 'shell_environment_policy.set.NORTHCX_ASSISTANT_MESSAGE_ID', value: 'msg_1' },
+      { key: 'shell_environment_policy.set.NORTHCX_OPERATION_ID', value: 'op_1' },
+      { key: 'shell_environment_policy.set.NORTHCX_SERVER', value: 'https://app.example.com' },
+      { key: 'shell_environment_policy.set.NORTHCX_TASK_ID', value: 'task_1' },
+      { key: 'shell_environment_policy.set.NORTHCX_TOPIC_ID', value: 'tpc_1' },
     ]);
     expect(args.join(' ')).not.toContain('secret.jwt.token');
-    expect(args.join(' ')).not.toContain('LOBEHUB_JWT');
+    expect(args.join(' ')).not.toContain('NORTHCX_JWT');
   });
 
-  it('returns nothing outside a LobeHub run', () => {
-    expect(buildCodexLobeHubContextArgs({ PATH: '/usr/bin' })).toEqual([]);
+  it('returns nothing outside a NorthCX run', () => {
+    expect(buildCodexNorthCXContextArgs({ PATH: '/usr/bin' })).toEqual([]);
   });
 });
 
@@ -83,7 +83,7 @@ describe('createCodexJwtFile', () => {
       }
       expect(jwtFile.args).toEqual([
         '-c',
-        `shell_environment_policy.set.${LOBEHUB_JWT_FILE_ENV}=${JSON.stringify(jwtFile.path)}`,
+        `shell_environment_policy.set.${NORTHCX_JWT_FILE_ENV}=${JSON.stringify(jwtFile.path)}`,
       ]);
       expect(jwtFile.args.join(' ')).not.toContain('header.payload.sig');
     } finally {

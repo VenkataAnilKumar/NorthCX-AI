@@ -15,16 +15,16 @@ const escapeHtml = (value: string) =>
     .replaceAll('"', '&quot;');
 
 /**
- * Replace the hardcoded LobeHub wordmark in the static loading screen with the
- * custom brand name, so white-label deployments (BRANDING_NAME !== 'LobeHub')
- * never flash the LobeHub logo before the SPA boots. No-op for the default
+ * Replace the hardcoded NorthCX wordmark in the static loading screen with the
+ * custom brand name, so white-label deployments (BRANDING_NAME !== 'NorthCX')
+ * never flash the NorthCX logo before the SPA boots. No-op for the default
  * branding.
  */
 export const customBrandingLoadingScreen = (): Plugin => ({
   name: 'custom-branding-loading-screen',
   transformIndexHtml: {
     handler(html) {
-      if (BRANDING_NAME === 'LobeHub') return html;
+      if (BRANDING_NAME === 'NorthCX') return html;
 
       return html.replace(
         LOADING_BRAND_BLOCK,

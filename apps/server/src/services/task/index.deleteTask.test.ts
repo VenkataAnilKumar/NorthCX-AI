@@ -8,7 +8,7 @@ import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
 import { TopicModel } from '@/database/models/topic';
 import { WorkspaceMemberModel } from '@/database/models/workspaceMember';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { TaskService } from './index';
 
@@ -100,7 +100,7 @@ vi.mock('@/server/services/file/resolveAttachments', () => ({
 }));
 
 describe('TaskService.deleteTask', () => {
-  const db = {} as LobeChatDatabase;
+  const db = {} as NorthCXDatabase;
   const userId = 'user-1';
 
   const mockAgentModel = {

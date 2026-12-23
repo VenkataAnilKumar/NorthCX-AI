@@ -1,6 +1,6 @@
 import { isDesktop } from '@northcx/const';
 import type { McpAppThreadEntry } from '@northcx/const/mcpApp';
-import { connectorToolIdentifier, type LobeTool } from '@northcx/types';
+import { connectorToolIdentifier, type NorthCXTool } from '@northcx/types';
 import {
   connectorDeviceBinding,
   connectorMcpEndpoint,
@@ -82,7 +82,7 @@ export const selectMcpAppEntrypoints = (
    * private agent's own topic runs.
    */
   runRows?: RunConnectorRow[],
-  discoveredPluginManifests?: Record<string, LobeTool['manifest']>,
+  discoveredPluginManifests?: Record<string, NorthCXTool['manifest']>,
 ): AppEntrypoint[] => {
   if (!enabled) return [];
   // Each row under its tool prefix, as the server names it: a private row is

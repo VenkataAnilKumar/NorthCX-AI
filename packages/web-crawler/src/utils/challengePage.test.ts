@@ -44,11 +44,11 @@ describe('isChallengePage', () => {
   it('should keep ordinary pages', () => {
     expect(
       isChallengePage({
-        content: 'LobeHub is an open-source workspace for agents and teams.',
-        title: 'LobeHub',
+        content: 'NorthCX is an open-source workspace for agents and teams.',
+        title: 'NorthCX',
       }),
     ).toBe(false);
-    expect(isChallengePage({ content: '', title: 'LobeHub' })).toBe(false);
+    expect(isChallengePage({ content: '', title: 'NorthCX' })).toBe(false);
     expect(isChallengePage({})).toBe(false);
   });
 

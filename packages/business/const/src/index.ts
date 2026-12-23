@@ -46,7 +46,7 @@ export const AGENT_ONBOARDING_ENABLED = false;
  * matching the format check and are rejected as malformed. A distribution that
  * has issued keys should accept both spellings for a period instead.
  */
-export const API_KEY_PREFIX = 'sk-lh-';
+export const API_KEY_PREFIX = 'sk-ncx-';
 
 export const OFFICIAL_PROVIDER_DISABLE_ERROR = 'The official provider cannot be disabled.';
 

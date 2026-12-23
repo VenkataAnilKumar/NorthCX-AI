@@ -41,12 +41,12 @@ beforeAll(() => {
   writeFileSync(path.join(publicDir, 'favicon.ico'), 'ico');
   mkdirSync(path.join(publicDir, 'static/app-images'), { recursive: true });
   writeFileSync(path.join(publicDir, 'static/app-images/logo.png'), 'png');
-  process.env.LOBE_PUBLIC_DIR = publicDir;
+  process.env.NORTHCX_PUBLIC_DIR = publicDir;
 });
 
 afterAll(() => {
   rmSync(publicDir, { force: true, recursive: true });
-  delete process.env.LOBE_PUBLIC_DIR;
+  delete process.env.NORTHCX_PUBLIC_DIR;
 });
 
 beforeEach(() => {
@@ -207,7 +207,7 @@ describe('SPA entry', () => {
 
     const response = await app.request('/agent?hl=ko-KR');
 
-    expect(response.headers.get('set-cookie')).toMatch(/^LOBE_LOCALE=ko-KR; Path=\//);
+    expect(response.headers.get('set-cookie')).toMatch(/^NORTHCX_LOCALE=ko-KR; Path=\//);
   });
 });
 

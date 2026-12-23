@@ -12,7 +12,7 @@ import type {
 import { CREDITS_PER_DOLLAR, USD_TO_CNY } from '../../../const/currency';
 import { DEFAULT_CACHE_TTL } from '../../protocols/anthropicMessages/resolveCacheTTL';
 
-const log = debug('lobe-cost:computeChatPricing');
+const log = debug('northcx-cost:computeChatPricing');
 
 export interface PricingUnitBreakdown {
   cost: number;

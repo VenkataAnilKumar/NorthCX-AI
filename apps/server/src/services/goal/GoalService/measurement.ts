@@ -10,7 +10,7 @@ import { TRPCError } from '@trpc/server';
 
 import { MetricModel } from '@/database/models/metric';
 import { GoalRepository } from '@/database/repositories/goal';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import {
   compareMetric,
@@ -341,7 +341,7 @@ export const evaluateMetricCriteria = async (
   ctx: GoalServiceContext,
   graph: GoalGraphSnapshot,
   /** Pass a transaction to hold the evidence locks until the caller commits. */
-  db: LobeChatDatabase = ctx.db,
+  db: NorthCXDatabase = ctx.db,
 ): Promise<GoalMetricCriteriaState> => {
   const declared = graph.goal.config?.acceptance?.metrics ?? [];
   const metricModel = new MetricModel(db, ctx.userId, ctx.workspaceId);

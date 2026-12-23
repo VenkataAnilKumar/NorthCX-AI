@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
@@ -68,7 +68,7 @@ const createService = (model = createModel()) => {
     emitOutcome,
     memoryEffort: 'medium',
     memoryModel: model as any,
-    serverDB: {} as LobeChatDatabase,
+    serverDB: {} as NorthCXDatabase,
     userId: 'user-1',
   });
 

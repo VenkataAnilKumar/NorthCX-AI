@@ -1,14 +1,14 @@
 import debug from 'debug';
 
 import type { VerifyRunItem } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { AcceptanceService } from './acceptanceService';
 
 export type { ResolvedTaskAcceptance } from './taskAcceptanceResolution';
 export { resolveTaskAcceptance } from './taskAcceptanceResolution';
 
-const log = debug('lobe-server:verify-task-acceptance');
+const log = debug('northcx-server:verify-task-acceptance');
 
 /**
  * Bind a task-bound verification round to the Acceptance that owns the Task's
@@ -34,7 +34,7 @@ const log = debug('lobe-server:verify-task-acceptance');
 export const attachTaskRunToAcceptance = async <
   T extends Pick<VerifyRunItem, 'acceptanceId' | 'id'>,
 >(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   params: { acceptanceId: string; run: T },
   workspaceId?: string,

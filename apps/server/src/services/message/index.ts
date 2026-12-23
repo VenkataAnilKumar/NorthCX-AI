@@ -5,7 +5,7 @@ import {
   type RevokedDocumentReads,
   withholdRevokedDocumentReads,
 } from '@northcx/context-engine';
-import { type CompressionGroupResult, type LobeChatDatabase } from '@northcx/database';
+import { type CompressionGroupResult, type NorthCXDatabase } from '@northcx/database';
 import { CompressionRepository } from '@northcx/database';
 import { normalizeHeterogeneousMessageError } from '@northcx/heterogeneous-agents/errors';
 import { normalizeChatMessageError } from '@northcx/model-runtime/errors';
@@ -51,7 +51,7 @@ interface QueryOptions {
 }
 
 const { createPrefixedTimingContext, logTiming, toTimingContext } = createTimingHelpers(
-  'lobe-server:chat:lobehub:timing',
+  'northcx-server:chat:northcx:timing',
 );
 
 const logMessageTiming = (
@@ -126,7 +126,7 @@ export class MessageService {
   private compressionAccess: Parameters<typeof loadContextReplays>[0];
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     options: { workTypeOptIn?: WorkTypeOptIn } = {},

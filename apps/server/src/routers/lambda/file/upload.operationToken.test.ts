@@ -37,7 +37,7 @@ vi.mock('@/database/models/file', () => ({
 vi.mock('@/server/services/file', () => ({
   FileService: vi.fn(function () {
     return {
-      getFileAccessUrl: vi.fn(async ({ id }: { id: string }) => `https://lobehub.com/f/${id}`),
+      getFileAccessUrl: vi.fn(async ({ id }: { id: string }) => `https://example.com/f/${id}`),
       getFileMetadata: vi.fn().mockResolvedValue({ contentLength: 100 }),
     };
   }),
@@ -142,7 +142,7 @@ describe('uploadRouter.createFile with a chat run operation token', () => {
   ])('files a tool-result image when the upload %s', async (_label, extra) => {
     await expect(chatRunCaller().createFile({ ...upload, ...extra })).resolves.toEqual({
       id: 'tool-image',
-      url: 'https://lobehub.com/f/tool-image',
+      url: 'https://example.com/f/tool-image',
     });
 
     expect(mocks.create).toHaveBeenCalledWith(

@@ -55,7 +55,7 @@ export const AgentBuilderManifest: BuiltinToolManifest = {
     // ==================== Write Operations ====================
     {
       description:
-        'Install a plugin for the agent. This tool ALWAYS REQUIRES user approval before installation, even in auto-run mode. For MCP marketplace plugins, it will install and enable the plugin. For Composio tools and LobehubSkill providers that need OAuth, it will initiate the connection flow and wait for user to complete authorization.',
+        'Install a plugin for the agent. This tool ALWAYS REQUIRES user approval before installation, even in auto-run mode. For MCP marketplace plugins, it will install and enable the plugin. For Composio tools and NorthCXSkill providers that need OAuth, it will initiate the connection flow and wait for user to complete authorization.',
       // An install adds a third-party endpoint the agent's later runs call
       humanIntervention: 'always',
       name: AgentBuilderApiName.installPlugin,
@@ -68,7 +68,7 @@ export const AgentBuilderManifest: BuiltinToolManifest = {
           },
           source: {
             description:
-              'Plugin source type: "market" for MCP marketplace plugins, "official" for builtin/Composio/LobehubSkill tools',
+              'Plugin source type: "market" for MCP marketplace plugins, "official" for builtin/Composio/NorthCXSkill tools',
             enum: ['market', 'official'],
             type: 'string',
           },
@@ -167,7 +167,7 @@ export const AgentBuilderManifest: BuiltinToolManifest = {
               },
               pluginId: {
                 description:
-                  'The identifier of the plugin to toggle (e.g., "lobe-web-browsing", "lobe-image-generation")',
+                  'The identifier of the plugin to toggle (e.g., "northcx-web-browsing", "northcx-image-generation")',
                 type: 'string',
               },
             },

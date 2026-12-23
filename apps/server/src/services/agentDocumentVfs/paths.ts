@@ -7,8 +7,8 @@ import type {
   AgentDocumentStats,
 } from './types';
 
-export const LOBE_PATH = './lobe';
-export const LOBE_SKILLS_PATH = './lobe/skills';
+export const NORTHCX_PATH = './northcx';
+export const NORTHCX_SKILLS_PATH = './northcx/skills';
 /**
  * Default cap for VFS directory reads while the public API still returns arrays.
  * Keep this near path constants because it is part of the VFS surface, not storage policy.

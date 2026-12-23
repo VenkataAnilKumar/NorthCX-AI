@@ -70,7 +70,7 @@
               "type": "builtin",
               "apiName": "callSubAgents",
               "arguments": "{\"tasks\": [{\"description\": \"Research Hangzhou weather\", \"instruction\": \"Search for Hangzhou weather tomorrow.\"}, {\"description\": \"Research Beijing weather\", \"instruction\": \"Search for Beijing weather tomorrow.\"}]}",
-              "identifier": "lobe-agent",
+              "identifier": "northcx-agent",
               "result": {
                 "content": "Triggered 2 async tasks for execution:\n1. Research Hangzhou weather\n2. Research Beijing weather",
                 "createdAt": 1735526588116,
@@ -213,7 +213,7 @@
           "type": "builtin",
           "apiName": "callSubAgents",
           "arguments": "{\"tasks\": [{\"description\": \"Research Hangzhou weather\", \"instruction\": \"Search for Hangzhou weather tomorrow.\"}, {\"description\": \"Research Beijing weather\", \"instruction\": \"Search for Beijing weather tomorrow.\"}]}",
-          "identifier": "lobe-agent"
+          "identifier": "northcx-agent"
         }
       ],
       "metadata": {
@@ -238,7 +238,7 @@
       "plugin": {
         "apiName": "callSubAgents",
         "arguments": "{\"tasks\": [{\"description\": \"Research Hangzhou weather\", \"instruction\": \"Search for Hangzhou weather tomorrow.\"}, {\"description\": \"Research Beijing weather\", \"instruction\": \"Search for Beijing weather tomorrow.\"}]}",
-        "identifier": "lobe-agent",
+        "identifier": "northcx-agent",
         "type": "builtin"
       },
       "pluginState": {

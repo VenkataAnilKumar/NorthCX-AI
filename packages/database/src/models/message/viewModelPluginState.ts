@@ -10,13 +10,13 @@ import { messagePlugins, messages } from '../../schemas';
 const RUN_COMMAND_TOOLS: [identifier: string, apiName: string][] = [
   ['claude-code', 'Bash'],
   ['codex', 'command_execution'],
-  ['lobe-local-system', 'runCommand'],
+  ['northcx-local-system', 'runCommand'],
   ['opencode', 'bash'],
   ['pi', 'bash'],
 ];
 
 /** Same tool on both hosts, see `grepContentProjector`. */
-const GREP_CONTENT_IDENTIFIERS = ['lobe-cloud-sandbox', 'lobe-local-system'];
+const GREP_CONTENT_IDENTIFIERS = ['northcx-cloud-sandbox', 'northcx-local-system'];
 
 /** See `crawlProjector` (`CRAWL_PREVIEW_CHARS`). */
 const CRAWL_PREVIEW_CHARS = 200;
@@ -28,10 +28,10 @@ const CRAWL_PREVIEW_CHARS = 200;
 export const VIEW_MODEL_REDUCED_TOOLS: string[] = [
   ...RUN_COMMAND_TOOLS.map(([identifier, apiName]) => `${identifier}/${apiName}`),
   ...GREP_CONTENT_IDENTIFIERS.map((identifier) => `${identifier}/grepContent`),
-  'lobe-agent-documents/readDocument',
-  'lobe-local-system/readFile',
-  'lobe-web-browsing/crawlMultiPages',
-  'lobe-web-browsing/crawlSinglePage',
+  'northcx-agent-documents/readDocument',
+  'northcx-local-system/readFile',
+  'northcx-web-browsing/crawlMultiPages',
+  'northcx-web-browsing/crawlSinglePage',
 ];
 
 const isTool = (identifier: string, apiName: string): SQL =>
@@ -102,18 +102,18 @@ export const viewModelPluginState = sql<unknown>`CASE
     OR ${messages.content} = ${LOADING_FLAT}
   THEN ${state}
   WHEN ${anyTool(RUN_COMMAND_TOOLS)} THEN ${state} - 'stdout' - 'output'
-  WHEN ${isTool('lobe-agent-documents', 'readDocument')} THEN ${state} - 'content' - 'xml'
+  WHEN ${isTool('northcx-agent-documents', 'readDocument')} THEN ${state} - 'content' - 'xml'
   WHEN ${messagePlugins.apiName} = 'grepContent'
     AND ${messagePlugins.identifier} IN (${sql.join(
       GREP_CONTENT_IDENTIFIERS.map((identifier) => sql`${identifier}`),
       sql`, `,
     )})
   THEN ${state} - 'matches'
-  WHEN ${isTool('lobe-local-system', 'readFile')}
+  WHEN ${isTool('northcx-local-system', 'readFile')}
     AND jsonb_typeof(${state} -> 'content') = 'string'
     AND jsonb_typeof(${state} -> 'charCount') = 'number'
   THEN ${state} - 'content'
-  WHEN ${messagePlugins.identifier} = 'lobe-web-browsing'
+  WHEN ${messagePlugins.identifier} = 'northcx-web-browsing'
     AND ${messagePlugins.apiName} IN ('crawlSinglePage', 'crawlMultiPages')
     AND jsonb_typeof(${state} -> 'results') = 'array'
     AND jsonb_array_length(${state} -> 'results') > 0

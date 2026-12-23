@@ -1,4 +1,4 @@
-import { lobeHubCliGuideBlock } from '@northcx/heterogeneous-agents/protocol';
+import { northcxHubCliGuideBlock } from '@northcx/heterogeneous-agents/protocol';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { spawnHeteroSandbox } from '../sandboxRunner';
@@ -54,7 +54,7 @@ describe('spawnHeteroSandbox', () => {
       topicId: 'topic-1',
       userId: 'user-1',
     });
-    expect(mockCallTool.mock.calls[0][1].command).toContain("CLAUDE_CODE_ENTRYPOINT='lobehub'");
+    expect(mockCallTool.mock.calls[0][1].command).toContain("CLAUDE_CODE_ENTRYPOINT='northcx'");
     expect(mockCallTool.mock.calls[0][1].command).toContain(
       "CLAUDE_CODE_DISABLE_TERMINAL_TITLE='1'",
     );
@@ -89,7 +89,7 @@ describe('spawnHeteroSandbox', () => {
       marketService: {} as any,
       operationId: 'op-1',
       prompt: 'hi',
-      sandbox: { cwd: 'lobehub-main', environment: 'inst-1', mode: 'persistent' },
+      sandbox: { cwd: 'northcx-main', environment: 'inst-1', mode: 'persistent' },
       topicId: 'topic-1',
       userId: 'user-1',
     });
@@ -97,7 +97,7 @@ describe('spawnHeteroSandbox', () => {
     expect(mockCallTool.mock.calls[0][1].command).not.toContain('--cwd');
     expect(mockCreateSandboxService).toHaveBeenCalledWith(
       expect.objectContaining({
-        sandboxCwd: 'lobehub-main',
+        sandboxCwd: 'northcx-main',
         sandboxInstanceId: 'inst-1',
         sandboxMode: 'persistent',
       }),
@@ -144,7 +144,7 @@ describe('spawnHeteroSandbox', () => {
     expect(command).not.toContain('"$(touch /tmp/pwned)"');
   });
 
-  it('introduces the LobeHub CLI to a run that starts a new session', async () => {
+  it('introduces the NorthCX CLI to a run that starts a new session', async () => {
     await spawnHeteroSandbox({
       agentType: 'claude-code',
       assistantMessageId: 'msg-1',
@@ -157,7 +157,7 @@ describe('spawnHeteroSandbox', () => {
     });
 
     const payload = JSON.parse(decodeStdinPayload(mockCallTool.mock.calls[0][1].command));
-    expect(payload).toEqual([lobeHubCliGuideBlock, { text: 'hi', type: 'text' }]);
+    expect(payload).toEqual([northcxHubCliGuideBlock, { text: 'hi', type: 'text' }]);
   });
 
   it('gives a runtimePrompt none run no lh guide and tells lh to load none', async () => {
@@ -193,7 +193,7 @@ describe('spawnHeteroSandbox', () => {
     expect(JSON.parse(decodeStdinPayload(mockCallTool.mock.calls[0][1].command))).toBe('hi');
   });
 
-  it('injects LOBEHUB_WORKSPACE_ID when the topic belongs to a workspace', async () => {
+  it('injects NORTHCX_WORKSPACE_ID when the topic belongs to a workspace', async () => {
     await spawnHeteroSandbox({
       agentType: 'claude-code',
       assistantMessageId: 'msg-1',
@@ -203,11 +203,11 @@ describe('spawnHeteroSandbox', () => {
       prompt: 'hi',
       topicId: 'topic-1',
       userId: 'user-1',
-      workspaceId: 'ws-lobehub',
+      workspaceId: 'ws-northcx',
     });
 
     const command = mockCallTool.mock.calls[0][1].command;
-    expect(command).toContain("LOBEHUB_WORKSPACE_ID='ws-lobehub'");
+    expect(command).toContain("NORTHCX_WORKSPACE_ID='ws-northcx'");
   });
 
   it('does not inject Claude Code entrypoint env for codex runs', async () => {

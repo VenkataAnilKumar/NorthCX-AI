@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { agentShareFileAccessScope } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -30,7 +30,7 @@ vi.mock('@/server/services/file', () => ({
   FileService: vi.fn().mockImplementation(function () {
     return { getFileAccessUrl: mocks.getFileAccessUrl, getFullFileUrl: mocks.getFullFileUrl };
   }),
-  getFileProxyUrl: (fileId: string) => `https://app.lobehub.com/f/${fileId}`,
+  getFileProxyUrl: (fileId: string) => `https://app.example.com/f/${fileId}`,
 }));
 
 describe('resolveAttachmentMetadata', () => {
@@ -53,14 +53,14 @@ describe('resolveAttachmentMetadata', () => {
     );
 
     const result = await resolveAttachmentMetadata({
-      db: {} as LobeChatDatabase,
+      db: {} as NorthCXDatabase,
       fileIds: ['file_historical'],
       userId: 'user-1',
     });
 
     expect(result).toEqual([
       {
-        downloadUrl: 'https://app.lobehub.com/f/file_historical',
+        downloadUrl: 'https://app.example.com/f/file_historical',
         fileType: 'application/pdf',
         id: 'file_historical',
         name: 'report.pdf',
@@ -84,10 +84,10 @@ describe('resolveAttachmentMetadata', () => {
         url: 'agent-share/cat.png',
       },
     ]);
-    mocks.getFileAccessUrl.mockResolvedValue('https://app.lobehub.com/f/file-visitor');
+    mocks.getFileAccessUrl.mockResolvedValue('https://app.example.com/f/file-visitor');
 
     const result = await resolveAttachmentsByFileIds({
-      db: {} as LobeChatDatabase,
+      db: {} as NorthCXDatabase,
       fileAccessScope,
       fileIds: ['file-visitor'],
       userId: 'creator-1',
@@ -101,7 +101,7 @@ describe('resolveAttachmentMetadata', () => {
         alt: 'cat.png',
         id: 'file-visitor',
         mimeType: 'image/png',
-        url: 'https://app.lobehub.com/f/file-visitor',
+        url: 'https://app.example.com/f/file-visitor',
       },
     ]);
   });
@@ -120,11 +120,11 @@ describe('resolveAttachmentMetadata', () => {
         url: 'agent-share/report.pdf',
       },
     ]);
-    mocks.getFileAccessUrl.mockResolvedValue('https://app.lobehub.com/f/file-visitor-pdf');
+    mocks.getFileAccessUrl.mockResolvedValue('https://app.example.com/f/file-visitor-pdf');
     mocks.parseFile.mockResolvedValue({ content: 'Visitor report' });
 
     const result = await resolveAttachmentsByFileIds({
-      db: {} as LobeChatDatabase,
+      db: {} as NorthCXDatabase,
       fileAccessScope,
       fileIds: ['file-visitor-pdf'],
       userId: 'creator-1',
@@ -140,14 +140,14 @@ describe('resolveAttachmentMetadata', () => {
     mocks.findByIds.mockResolvedValue([
       { fileType: 'text/csv', id: 'file-big', name: 'big.csv', size: 42, url: 'files/big.csv' },
     ]);
-    mocks.getFileAccessUrl.mockResolvedValue('https://app.lobehub.com/f/file-big');
+    mocks.getFileAccessUrl.mockResolvedValue('https://app.example.com/f/file-big');
     mocks.parseFile.mockResolvedValue({
       content: 'head',
       metadata: { originalCharCount: 9_000_000, truncated: true },
     });
 
     const result = await resolveAttachmentsByFileIds({
-      db: {} as LobeChatDatabase,
+      db: {} as NorthCXDatabase,
       fileIds: ['file-big'],
       userId: 'user-1',
     });
@@ -169,19 +169,19 @@ describe('resolveAttachmentMetadata', () => {
       'https://storage.example.com/files/c.png?X-Amz-Signature=rotating',
     );
     mocks.getFileAccessUrl.mockImplementation(
-      async (file: { id: string }) => `https://app.lobehub.com/f/${file.id}`,
+      async (file: { id: string }) => `https://app.example.com/f/${file.id}`,
     );
     mocks.parseFile.mockResolvedValue({ content: 'notes' });
 
     const result = await resolveAttachmentsByFileIds({
-      db: {} as LobeChatDatabase,
+      db: {} as NorthCXDatabase,
       fileIds: ['file-image', 'file-doc'],
       userId: 'user-1',
     });
 
     expect(result.imageList.map((image) => image.url)).toEqual([
-      'https://app.lobehub.com/f/file-image',
+      'https://app.example.com/f/file-image',
     ]);
-    expect(result.fileList.map((file) => file.url)).toEqual(['https://app.lobehub.com/f/file-doc']);
+    expect(result.fileList.map((file) => file.url)).toEqual(['https://app.example.com/f/file-doc']);
   });
 });

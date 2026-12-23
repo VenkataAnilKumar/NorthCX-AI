@@ -12,7 +12,7 @@ import {
   useState,
 } from 'react';
 
-import { LobeAnalyticsProviderWrapper } from '@/components/Analytics/LobeAnalyticsProviderWrapper';
+import { NorthCXAnalyticsProviderWrapper } from '@/components/Analytics/NorthCXAnalyticsProviderWrapper';
 import { DragUploadProvider } from '@/components/DragUploadZone/DragUploadProvider';
 import { isDesktop } from '@/const/version';
 import { useDevDockMounted } from '@/hooks/useDevDockMounted';
@@ -120,12 +120,12 @@ const SPAGlobalProvider = memo<PropsWithChildren>(({ children }) => {
             <DragUploadProvider>
               <LazyMotion features={domMax}>
                 <TooltipGroup layoutAnimation={false}>
-                  <LobeAnalyticsProviderWrapper>
+                  <NorthCXAnalyticsProviderWrapper>
                     <PrePaintSignal>
                       <BuiltinAgentInitialization />
                       <DevDockLayout>{children}</DevDockLayout>
                     </PrePaintSignal>
-                  </LobeAnalyticsProviderWrapper>
+                  </NorthCXAnalyticsProviderWrapper>
                 </TooltipGroup>
                 <ModalHost />
                 <ToastHost />

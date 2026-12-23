@@ -3,7 +3,7 @@ import debug from 'debug';
 import pMap from 'p-map';
 
 import { ScmInstallationModel } from '@/database/models/scm';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { scmEnv } from '@/envs/scm';
 
 import { findGitHubInstallationFor } from './cloneCredential';
@@ -12,7 +12,7 @@ import {
   listGitHubInstallationRepositoryDetails,
 } from './github/app';
 
-const log = debug('lobe-server:scm:repositories');
+const log = debug('northcx-server:scm:repositories');
 
 interface ScmScope {
   userId: string;
@@ -27,7 +27,7 @@ export class ScmRepositoriesUnavailableError extends Error {
   }
 }
 
-const liveGitHubInstallations = async (db: LobeChatDatabase, scope: ScmScope) =>
+const liveGitHubInstallations = async (db: NorthCXDatabase, scope: ScmScope) =>
   (await ScmInstallationModel.listByScope(db, scope)).filter(
     (item) => item.provider === 'github' && !item.suspendedAt,
   );
@@ -41,7 +41,7 @@ const liveGitHubInstallations = async (db: LobeChatDatabase, scope: ScmScope) =>
  * every one fails is that an error.
  */
 export const listScopeGitHubRepositories = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: ScmScope,
 ): Promise<{
   configured: boolean;
@@ -102,7 +102,7 @@ export const listScopeGitHubRepositories = async (
  * At `limit` the list may be partial.
  */
 export const listScopeGitHubRepositoryBranches = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: ScmScope,
   params: { limit: number; repoFullName: string },
 ): Promise<string[] | null> => {

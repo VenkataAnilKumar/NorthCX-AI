@@ -1,7 +1,7 @@
 name = "no-inferred-service-types"
 builtInAgent = "basic-structured"
 instruction = """
-You are reviewing one TypeScript file from the LobeHub web client (`src/`).
+You are reviewing one TypeScript file from the NorthCX web client (`src/`).
 
 Team rule, from the owner's review rejection of `type ProjectListResponse = Awaited<ReturnType<typeof projectService.listAll>>`: "这类写法是不合理的， 应该都换成写到 types 包里面，然后直接声明，而不是用Await 。"
 

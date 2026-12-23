@@ -3,11 +3,11 @@ import type { BuildOptions, ModulePreloadOptions, Plugin } from 'vite';
 
 import { canvasRuntime } from './canvasRuntime';
 import { viteCompletionSounds } from './completionSounds';
-import { lobeIconImports } from './lobeIconImports';
-import { lobeUiImports } from './lobeUiImports';
 import { viteLocalAssets } from './localAssets';
 import { viteMarkdownImport } from './markdownImport';
 import { viteNodeModuleStub } from './nodeModuleStub';
+import { northcxIconImports } from './northcxIconImports';
+import { northcxUiImports } from './northcxUiImports';
 import { optionalPeerDepAssets } from './optionalPeerDepAssets';
 import { vitePlatformResolve } from './platformResolve';
 import { stylexPlugin, stylexTokenModules } from './stylex';
@@ -394,7 +394,7 @@ export const createEntrySetLabeler = (entries: Record<string, string>) => {
 };
 
 // @lobehub/ui members on the first-screen path of dist/desktop, measured with
-// bundle-size-gate --type entry-graph. lobeUiImports splits the barrel into one
+// bundle-size-gate --type entry-graph. northcxUiImports splits the barrel into one
 // module per member; folding the eager ones back into one chunk keeps the heavy
 // members (Markdown, Mermaid, EmojiPicker, Highlighter, Image) on lazy routes.
 const UI_CORE_MEMBER_RE =
@@ -532,7 +532,7 @@ export function sharedRendererPlugins(options: SharedRendererOptions) {
     isDev &&
       ({
         enforce: 'pre',
-        name: 'lobe-dev-editor-provider',
+        name: 'northcx-dev-editor-provider',
         resolveId(source, importer) {
           if (source !== '@lobehub/editor/react/EditorProvider') return null;
           return this.resolve('@lobehub/editor/react', importer, { skipSelf: true });
@@ -540,7 +540,7 @@ export function sharedRendererPlugins(options: SharedRendererOptions) {
       } satisfies Plugin),
 
     isDev && {
-      name: 'lobe-dev-strip-manifest',
+      name: 'northcx-dev-strip-manifest',
       transformIndexHtml: {
         order: 'pre' as const,
         handler: (html: string) => html.replace(/\s*<link\s+rel="manifest"[^>]*>\s*/i, '\n    '),
@@ -549,16 +549,16 @@ export function sharedRendererPlugins(options: SharedRendererOptions) {
 
     stylexPlugin({ overlaySrcDirs: options.stylexOverlaySrcDirs }),
     react(),
-    ...(options.platform === 'desktop' ? [] : [...lobeIconImports(), ...lobeUiImports()]),
+    ...(options.platform === 'desktop' ? [] : [...northcxIconImports(), ...northcxUiImports()]),
   ];
 }
 
 /**
- * `LOBE_REACT_PROFILING=1` builds the renderer against React's profiling build,
+ * `NORTHCX_REACT_PROFILING=1` builds the renderer against React's profiling build,
  * so `<Profiler>` callbacks fire in a production bundle. Render-budget E2E runs
- * read the counts through `window.__LOBE_RENDER_PROFILE__`.
+ * read the counts through `window.__NORTHCX_RENDER_PROFILE__`.
  */
-export const isReactProfilingBuild = () => process.env.LOBE_REACT_PROFILING === '1';
+export const isReactProfilingBuild = () => process.env.NORTHCX_REACT_PROFILING === '1';
 
 /**
  * Only `react-dom/client` is swapped: `react-dom/profiling` re-exports the client

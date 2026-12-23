@@ -3,7 +3,7 @@ import debug from 'debug';
 import { IoRedisRedisProvider } from './redis';
 import { type BaseRedisProvider, type RedisConfig } from './types';
 
-const log = debug('lobe:redis');
+const log = debug('northcx:redis');
 
 export const isRedisDisabledByEnv = () => !!process.env.DISABLE_REDIS;
 

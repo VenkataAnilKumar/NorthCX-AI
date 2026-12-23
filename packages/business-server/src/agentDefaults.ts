@@ -1,6 +1,6 @@
-import type { LobeAgentConfig } from '@northcx/types';
+import type { NorthCXAgentConfig } from '@northcx/types';
 
-export type PersonalAgentDefaults = Partial<Pick<LobeAgentConfig, 'model' | 'provider'>>;
+export type PersonalAgentDefaults = Partial<Pick<NorthCXAgentConfig, 'model' | 'provider'>>;
 
 /**
  * Business extension point for account-level Agent defaults in personal scope.

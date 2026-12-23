@@ -350,7 +350,7 @@ describe('submitWorktreeTurn', () => {
             git: {
               activeWorktree: path,
               autoCreated: true,
-              branch: 'lobehub/late',
+              branch: 'northcx/late',
               ownerNonce: 'saved-nonce',
             },
             path: input.worktree.sourcePath,

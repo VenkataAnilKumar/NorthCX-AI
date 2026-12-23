@@ -1,6 +1,6 @@
 import { type AgentState, createAgentRuntimeExecutors } from '@northcx/agent-runtime';
 import type { ToolsEngine } from '@northcx/context-engine';
-import type { LobeAgentConfig, MessageMetadata } from '@northcx/types';
+import type { MessageMetadata, NorthCXAgentConfig } from '@northcx/types';
 
 import type { ResolvedAgentConfig } from '@/services/chat/mecha';
 import type { ChatStore } from '@/store/chat/store';
@@ -40,7 +40,7 @@ export const createClientRuntimeExecutors = (context: {
         resolveHost(instruction, state, runtimeContext),
         instruction,
         context.get,
-        (state.world?.agent as LobeAgentConfig | undefined)?.chatConfig?.toolResultMaxLength ??
+        (state.world?.agent as NorthCXAgentConfig | undefined)?.chatConfig?.toolResultMaxLength ??
           context.agentConfig.chatConfig?.toolResultMaxLength,
       );
       return execute(prepared, state, runtimeContext);

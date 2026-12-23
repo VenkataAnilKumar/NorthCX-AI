@@ -1,4 +1,4 @@
-import { LobeHubConnectionError, LobeHubTimeoutError } from './errors';
+import { NorthCXConnectionError, NorthCXTimeoutError } from './errors';
 
 export const IDEMPOTENCY_KEY_HEADER = 'Idempotency-Key';
 
@@ -108,8 +108,8 @@ const holdRequest = (response: Response, request: Request) => {
 /**
  * Wrap `fetch` with a per-attempt timeout (until the response headers arrive)
  * and retries with exponential backoff on 408/429/5xx, network failures and a
- * keyed POST's in-flight 409, honoring `Retry-After`. Network failures surface as `LobeHubConnectionError`
- * and timeouts as `LobeHubTimeoutError`; a caller abort stays an `AbortError`.
+ * keyed POST's in-flight 409, honoring `Retry-After`. Network failures surface as `NorthCXConnectionError`
+ * and timeouts as `NorthCXTimeoutError`; a caller abort stays an `AbortError`.
  */
 export const createTransport = (
   baseFetch: typeof globalThis.fetch,
@@ -156,8 +156,8 @@ export const createTransport = (
       } catch (error) {
         if (callerSignal.aborted) throw error;
         failure = timedOut
-          ? new LobeHubTimeoutError(timeout)
-          : new LobeHubConnectionError(error instanceof Error ? error.message : undefined, {
+          ? new NorthCXTimeoutError(timeout)
+          : new NorthCXConnectionError(error instanceof Error ? error.message : undefined, {
               cause: error,
             });
       } finally {

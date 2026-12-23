@@ -40,11 +40,11 @@ export interface AgentCredentialStoreOptions {
 }
 
 /**
- * `~/.lobehub/agent-credentials`, shared by the desktop app and `lh connect`.
+ * `~/.northcx/agent-credentials`, shared by the desktop app and `lh connect`.
  * The desktop passes Electron's home path; the CLI uses the OS one.
  */
 export const defaultAgentCredentialRootDir = (homeDir: string = os.homedir()) =>
-  path.join(homeDir, '.lobehub', 'agent-credentials');
+  path.join(homeDir, '.northcx', 'agent-credentials');
 
 /**
  * Where one provider's credential and managed profile live. Only

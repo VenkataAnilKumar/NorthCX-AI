@@ -11,7 +11,7 @@
  * listens on its own root, so hosts need no wiring. `detail` is the range's
  * on-screen box, so the clamp can tell a clipped match from a visible one.
  */
-export const REVEAL_IN_PAGE_EVENT = 'lobe:reveal-in-page';
+export const REVEAL_IN_PAGE_EVENT = 'northcx:reveal-in-page';
 
 export type RevealInPageEvent = CustomEvent<{ bottom: number; top: number }>;
 

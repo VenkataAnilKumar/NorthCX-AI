@@ -6,7 +6,7 @@ import { validateDatasetPackage } from './datasetPackageSchema';
 const example = () => ({
   cases: [{ content: { expected: 'hello', input: 'Reply with hello.' }, key: 'greeting' }],
   dataset: { evalMode: 'equals', name: 'Synthetic examples' },
-  format: 'lobehub-eval-dataset',
+  format: 'northcx-eval-dataset',
   version: 1,
 });
 
@@ -54,7 +54,7 @@ describe('dataset package schema', () => {
     for (const pack of [
       { ...example(), version: 2 },
       { ...example(), userId: 'somebody-else' },
-      { ...example(), dataset: { name: 'System', metadata: { kind: 'lobe-bench' } } },
+      { ...example(), dataset: { name: 'System', metadata: { kind: 'northcx-bench' } } },
       { ...example(), cases: [{ ...example().cases[0], environmentId: 'database-row' }] },
     ])
       expect(() => validateDatasetPackage(pack)).toThrow('Invalid dataset package');

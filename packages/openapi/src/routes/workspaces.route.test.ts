@@ -168,14 +168,14 @@ app.use('*', userAuthMiddleware);
 app.use('*', workspaceAuthMiddleware);
 app.route('/workspaces', WorkspaceRoutes);
 
-/** `sk-lh-` + 16 lowercase alphanumerics — the format the auth middleware checks. */
+/** `sk-ncx-` + 16 lowercase alphanumerics — the format the auth middleware checks. */
 const KEYS = {
-  member: 'sk-lh-r9wsmemberfull01',
-  outsider: 'sk-lh-r9wsoutsider0001',
-  ownerFull: 'sk-lh-r9wsownerfull001',
-  ownerPersonal: 'sk-lh-r9wsownerperson1',
-  ownerRead: 'sk-lh-r9wsownerread001',
-  ownerWrite: 'sk-lh-r9wsownerwrite01',
+  member: 'sk-ncx-r9wsmemberfull01',
+  outsider: 'sk-ncx-r9wsoutsider0001',
+  ownerFull: 'sk-ncx-r9wsownerfull001',
+  ownerPersonal: 'sk-ncx-r9wsownerperson1',
+  ownerRead: 'sk-ncx-r9wsownerread001',
+  ownerWrite: 'sk-ncx-r9wsownerwrite01',
 } as const;
 
 const call = (

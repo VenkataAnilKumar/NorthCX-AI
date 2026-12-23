@@ -1,8 +1,8 @@
 import {
   getSystemPrompt as getActivatorSystemPrompt,
   getSystemPromptForShareVisitor as getActivatorSystemPromptForShareVisitor,
-  LobeActivatorIdentifier,
-  LobeActivatorManifest,
+  NorthCXActivatorIdentifier,
+  NorthCXActivatorManifest,
 } from '@northcx/builtin-tool-activator';
 import {
   LegacySkillsIdentifier,
@@ -11,7 +11,7 @@ import {
   SkillsIdentifier,
   SkillsManifest,
 } from '@northcx/builtin-tool-skills';
-import { generateToolsFromManifest, type LobeToolManifest } from '@northcx/context-engine';
+import { generateToolsFromManifest, type NorthCXToolManifest } from '@northcx/context-engine';
 import type { UIChatMessage } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
@@ -24,16 +24,16 @@ const authoringApis = [
   SkillsApiName.updateSkill,
 ];
 
-const webBrowsingManifest: LobeToolManifest = {
+const webBrowsingManifest: NorthCXToolManifest = {
   api: [{ description: 'Search the web', name: 'search', parameters: {} }],
-  identifier: 'lobe-web-browsing',
+  identifier: 'northcx-web-browsing',
   meta: { description: 'Web search', title: 'Web Browsing' },
   type: 'builtin',
 };
 
-const skillStoreManifest: LobeToolManifest = {
+const skillStoreManifest: NorthCXToolManifest = {
   api: [{ description: 'Import a skill', name: 'importFromMarket', parameters: {} }],
-  identifier: 'lobe-skill-store',
+  identifier: 'northcx-skill-store',
   meta: { description: 'Skill Store', title: 'Skill Store' },
   type: 'builtin',
 };
@@ -46,30 +46,30 @@ type ToolSet = DeferUnusedSkillsToolParams['toolSet'] & {
 };
 
 const buildToolSet = (
-  skillsManifest: LobeToolManifest = { ...SkillsManifest } as LobeToolManifest,
+  skillsManifest: NorthCXToolManifest = { ...SkillsManifest } as NorthCXToolManifest,
 ): ToolSet => {
-  const manifestMap: Record<string, LobeToolManifest> = {
-    [LobeActivatorIdentifier]: { ...LobeActivatorManifest },
+  const manifestMap: Record<string, NorthCXToolManifest> = {
+    [NorthCXActivatorIdentifier]: { ...NorthCXActivatorManifest },
     [SkillsIdentifier]: skillsManifest,
-    'lobe-skill-store': { ...skillStoreManifest },
-    'lobe-web-browsing': { ...webBrowsingManifest },
+    'northcx-skill-store': { ...skillStoreManifest },
+    'northcx-web-browsing': { ...webBrowsingManifest },
   };
 
   return {
     activatableToolIds: [],
-    enabledToolIds: [LobeActivatorIdentifier, SkillsIdentifier, 'lobe-web-browsing'],
+    enabledToolIds: [NorthCXActivatorIdentifier, SkillsIdentifier, 'northcx-web-browsing'],
     executorMap: {},
     manifestMap,
     sourceMap: {
-      [LobeActivatorIdentifier]: 'builtin',
+      [NorthCXActivatorIdentifier]: 'builtin',
       [SkillsIdentifier]: 'builtin',
-      'lobe-skill-store': 'builtin',
-      'lobe-web-browsing': 'builtin',
+      'northcx-skill-store': 'builtin',
+      'northcx-web-browsing': 'builtin',
     },
     tools: [
-      ...generateToolsFromManifest(manifestMap[LobeActivatorIdentifier]),
+      ...generateToolsFromManifest(manifestMap[NorthCXActivatorIdentifier]),
       ...generateToolsFromManifest(manifestMap[SkillsIdentifier]),
-      ...generateToolsFromManifest(manifestMap['lobe-web-browsing']),
+      ...generateToolsFromManifest(manifestMap['northcx-web-browsing']),
     ],
   };
 };
@@ -109,9 +109,9 @@ describe('deferUnusedSkillsTool', () => {
 
     // The always-on shell is still enabled and callable.
     expect(toolSet.enabledToolIds).toEqual([
-      LobeActivatorIdentifier,
+      NorthCXActivatorIdentifier,
       SkillsIdentifier,
-      'lobe-web-browsing',
+      'northcx-web-browsing',
     ]);
     expect(skillsToolNames(toolSet)).toEqual([
       skillsTool(SkillsApiName.runCommand),
@@ -134,19 +134,19 @@ describe('deferUnusedSkillsTool', () => {
     expect(toolSet.deferredManifestMap).toEqual({ [SkillsIdentifier]: fullManifest });
 
     // Other tools are untouched.
-    expect(toolSet.tools.some((t) => t.function.name.startsWith('lobe-web-browsing____'))).toBe(
+    expect(toolSet.tools.some((t) => t.function.name.startsWith('northcx-web-browsing____'))).toBe(
       true,
     );
 
     // The activator stops pointing at `activateSkill` but keeps skill store discovery.
-    const activatorRole = toolSet.manifestMap[LobeActivatorIdentifier].systemRole;
+    const activatorRole = toolSet.manifestMap[NorthCXActivatorIdentifier].systemRole;
     expect(activatorRole).toBe(getActivatorSystemPrompt({ withSkills: false }));
     expect(activatorRole).toContain('<skill_store_discovery>');
     expect(activatorRole).not.toContain('activateSkill');
   });
 
   it('keeps only file export on a routed device without skills', () => {
-    const deviceManifest = resolveSkillsManifest({ executionEnv: 'device' }) as LobeToolManifest;
+    const deviceManifest = resolveSkillsManifest({ executionEnv: 'device' }) as NorthCXToolManifest;
     const params = buildParams({ toolSet: buildToolSet(deviceManifest) });
     const { toolSet } = params;
 
@@ -167,8 +167,8 @@ describe('deferUnusedSkillsTool', () => {
     expectUntouched(
       buildParams({
         operationSkillSet: {
-          enabledPluginIds: ['lobehub'],
-          skills: [{ description: 'CLI', identifier: 'lobehub', name: 'LobeHub' }],
+          enabledPluginIds: ['northcx'],
+          skills: [{ description: 'CLI', identifier: 'northcx', name: 'NorthCX' }],
         },
       }),
     );
@@ -267,7 +267,7 @@ describe('deferUnusedSkillsTool', () => {
           {
             content: 'Skill loaded',
             id: 't-1',
-            plugin: { apiName: 'activateTools', identifier: LobeActivatorIdentifier },
+            plugin: { apiName: 'activateTools', identifier: NorthCXActivatorIdentifier },
             pluginState: { activatedSkills: [{ id: 'skl_1', name: 'pptx' }], activatedTools: [] },
             role: 'tool',
           } as unknown as UIChatMessage,
@@ -291,8 +291,8 @@ describe('deferUnusedSkillsTool', () => {
   it('drops builtin-skills completely on share runs with 0 surviving skills and updates activator', () => {
     const params = buildParams({ isShareRun: true });
     const { toolSet } = params;
-    toolSet.manifestMap[LobeActivatorIdentifier] = {
-      ...LobeActivatorManifest,
+    toolSet.manifestMap[NorthCXActivatorIdentifier] = {
+      ...NorthCXActivatorManifest,
       systemRole: getActivatorSystemPromptForShareVisitor({ withSkills: true }),
     };
 
@@ -303,19 +303,19 @@ describe('deferUnusedSkillsTool', () => {
     expect(toolSet.sourceMap[SkillsIdentifier]).toBeUndefined();
     // A visitor cannot install skills, so nothing is kept for later.
     expect(toolSet.deferredManifestMap).toBeUndefined();
-    expect(toolSet.manifestMap[LobeActivatorIdentifier].systemRole).toBe(
+    expect(toolSet.manifestMap[NorthCXActivatorIdentifier].systemRole).toBe(
       getActivatorSystemPromptForShareVisitor({ withSkills: false }),
     );
   });
 
-  it('also drops lobe-activator on share runs when no other activatable tools remain', () => {
+  it('also drops northcx-activator on share runs when no other activatable tools remain', () => {
     const params = buildParams({ isShareRun: true });
     const { toolSet } = params;
-    delete toolSet.manifestMap['lobe-skill-store'];
+    delete toolSet.manifestMap['northcx-skill-store'];
 
     expect(deferUnusedSkillsTool(params)).toBe(true);
     expect(toolSet.manifestMap[SkillsIdentifier]).toBeUndefined();
-    expect(toolSet.manifestMap[LobeActivatorIdentifier]).toBeUndefined();
-    expect(toolSet.enabledToolIds).not.toContain(LobeActivatorIdentifier);
+    expect(toolSet.manifestMap[NorthCXActivatorIdentifier]).toBeUndefined();
+    expect(toolSet.enabledToolIds).not.toContain(NorthCXActivatorIdentifier);
   });
 });

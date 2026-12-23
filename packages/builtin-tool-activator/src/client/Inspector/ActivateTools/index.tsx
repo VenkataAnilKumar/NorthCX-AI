@@ -60,7 +60,7 @@ export const ActivateToolsInspector = memo<
     return (
       <div className={inspectorTextStyles.root}>
         <span className={shinyTextStyles.shinyText}>
-          {t('builtins.lobe-activator.apiName.activateTools')}
+          {t('builtins.northcx-activator.apiName.activateTools')}
         </span>
         {identifiers && identifiers.length > 0 && (
           <span {...stylex.props(styles.tools)}>
@@ -87,13 +87,13 @@ export const ActivateToolsInspector = memo<
       gap={8}
       style={{ flexWrap: 'wrap' }}
     >
-      <span>{t('builtins.lobe-activator.apiName.activateTools')}</span>
+      <span>{t('builtins.northcx-activator.apiName.activateTools')}</span>
       {hasNotFound && (
         <Tooltip title={notFoundTitle}>
           <Flexbox horizontal className={stylex.props(styles.notFoundHint).className} gap={4}>
             <Icon color={cssVar.colorWarning} icon={AlertTriangle} />
             <span>
-              {t('builtins.lobe-activator.inspector.activateTools.notFoundCount', {
+              {t('builtins.northcx-activator.inspector.activateTools.notFoundCount', {
                 count: notFoundList.length,
               })}
             </span>

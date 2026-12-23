@@ -1,6 +1,6 @@
 /**
  * Everything an Agent can do in a Channel, written once for both runtimes: a native run calls the
- * builtin `lobe-channel` tools, an external runtime (Claude Code, Codex…) runs `lh` commands. Each
+ * builtin `northcx-channel` tools, an external runtime (Claude Code, Codex…) runs `lh` commands. Each
  * capability says when to use it and what to say afterwards; only how it is called differs. Both
  * tool guides are generated from this list (`buildChannelToolGuide`), so a rule added for one
  * runtime reaches the other, and tests on each side check every tool and command is listed here.
@@ -30,12 +30,12 @@ interface ChannelCapability {
   group: ChannelCapabilityGroup;
   /** When to use it and what to say afterwards. */
   guide: (context: GuideContext) => string;
-  /** The `lobe-channel` APIs it covers; absent when there is no builtin tool. */
+  /** The `northcx-channel` APIs it covers; absent when there is no builtin tool. */
   native?: string[];
   /** How the native guide names it, when not by its APIs (`readMessages with threadId`). */
   nativeLabel?: string;
   /**
-   * The `lobe-channel` APIs a capability without its own (`native`) needs, so a guide restricted
+   * The `northcx-channel` APIs a capability without its own (`native`) needs, so a guide restricted
    * to some APIs leaves it out when they are missing. Absent means it needs none.
    */
   nativeRequires?: string[];
@@ -134,7 +134,7 @@ const capabilities: Record<ChannelCapabilityId, ChannelCapability> = {
     cli: '`lh connector request <identifier> [--reason <text>]` (a server outside the catalog also takes `--url <https MCP endpoint> --name <name>`)',
     group: 'conversation',
     guide: ({ pick }) =>
-      `When the person asks you to connect an app or MCP server, or the task needs a connector that is not connected, post a card they connect with one click; never paste an authorization link or ask for a key in chat.${pick({ native: ' In a Channel this card replaces the authorization links of other tools: do not use initiateOAuthConnect or connectComposioService (lobe-creds) here, whatever their guidance says.' })} Then say in your answer that the card is there; the connector is usable from your next turn once they connect it.`,
+      `When the person asks you to connect an app or MCP server, or the task needs a connector that is not connected, post a card they connect with one click; never paste an authorization link or ask for a key in chat.${pick({ native: ' In a Channel this card replaces the authorization links of other tools: do not use initiateOAuthConnect or connectComposioService (northcx-creds) here, whatever their guidance says.' })} Then say in your answer that the card is there; the connector is usable from your next turn once they connect it.`,
     native: ['requestConnector'],
     title: 'Need a connector',
   },
@@ -277,7 +277,7 @@ const ids = Object.keys(capabilities) as ChannelCapabilityId[];
 /** Options of {@link buildChannelToolGuide}. */
 export interface ChannelToolGuideOptions {
   /**
-   * Native only: the `lobe-channel` APIs the run can call, when a policy (an Agent Share visitor
+   * Native only: the `northcx-channel` APIs the run can call, when a policy (an Agent Share visitor
    * run) narrows the tool. Capabilities needing any other API are left out, and so are the
    * sentences of the rest that send the model to one of them. Absent means every API.
    */
@@ -309,7 +309,7 @@ type GroupHeading = string | ((context: GuideContext) => string);
 
 const GROUP_HEADINGS: Record<ChannelCapabilityGroup, Record<ChannelRuntime, GroupHeading>> = {
   conversation: {
-    cli: 'You reach this Channel with the `lh` CLI (when LOBEHUB_CLI is set, run that executable instead of the global `lh`). Add `--json` to every command.',
+    cli: 'You reach this Channel with the `lh` CLI (when NORTHCX_CLI is set, run that executable instead of the global `lh`). Add `--json` to every command.',
     native: ({ has }) =>
       `You can read the public history of your current NorthCX Channel conversation on demand${has('sendMessage') ? ", and ask Agents in your requester's other Channels" : ''}.`,
   },

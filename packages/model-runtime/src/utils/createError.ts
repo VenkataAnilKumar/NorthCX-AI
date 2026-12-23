@@ -4,12 +4,12 @@ import type {
   CreateImageErrorPayload,
   CreateVideoErrorPayload,
 } from '../types';
-import type { ILobeAgentRuntimeErrorType } from '../types/error';
+import type { INorthCXAgentRuntimeErrorType } from '../types/error';
 
 export const AgentRuntimeError = {
   chat: (error: ChatCompletionErrorPayload): ChatCompletionErrorPayload => error,
   createError: (
-    errorType: ILobeAgentRuntimeErrorType | string | number,
+    errorType: INorthCXAgentRuntimeErrorType | string | number,
     error?: any,
   ): AgentInitErrorPayload => ({ error, errorType }),
   createImage: (error: CreateImageErrorPayload): CreateImageErrorPayload => error,

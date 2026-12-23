@@ -8,7 +8,7 @@ import { StaleToolResultTrimProcessor } from './StaleToolResultTrim';
 const user = { content: 'next', role: 'user' };
 const web = (apiName: string, content: string): Message => ({
   content,
-  plugin: { apiName, identifier: 'lobe-web-browsing' },
+  plugin: { apiName, identifier: 'northcx-web-browsing' },
   role: 'tool',
   tool_call_id: `call-${apiName}`,
 });
@@ -231,7 +231,7 @@ describe('closed-turn web history budget', () => {
     const closed = [...messages, user];
     for (const config of [
       { enabled: false },
-      { protectedToolIdentifiers: ['lobe-web-browsing'] },
+      { protectedToolIdentifiers: ['northcx-web-browsing'] },
     ]) {
       expect(
         (await new StaleToolResultTrimProcessor(config).process(context(closed))).messages,

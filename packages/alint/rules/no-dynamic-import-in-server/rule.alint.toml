@@ -1,7 +1,7 @@
 name = "no-dynamic-import-in-server"
 builtInAgent = "basic-structured"
 instruction = """
-You are reviewing one TypeScript file from the LobeHub backend (server runtime, routers, services, database package, agent runtime).
+You are reviewing one TypeScript file from the NorthCX backend (server runtime, routers, services, database package, agent runtime).
 
 Team rule: backend code uses static top-level `import` declarations. `await import('...')` / `import('...')` expressions in backend code hide the dependency graph from the bundler and the circular-import checker, defer module errors to request time, and make cold paths slow on the first request. Splitting bundles is a client concern, not a server one.
 

@@ -6,14 +6,14 @@ import {
   isAgentShareModelRestrictionExempt,
   isHeterogeneousAgentModelId,
 } from '@northcx/const';
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import {
   type AgentItem,
   type AgentShareAuthorizationObserver,
   type CreateAgentConfig,
   isLiveAgentShareVisibility,
-  type LobeAgentChatConfig,
-  type LobeAgentConfig,
+  type NorthCXAgentChatConfig,
+  type NorthCXAgentConfig,
   parsePlatformAgentSlug,
   type PlatformAgentSummary,
   toPlatformAgentSlug,
@@ -64,7 +64,7 @@ interface DefaultAgentConfigLayers {
   userDefault?: Awaited<ReturnType<UserModel['getUserSettingsDefaultAgentConfig']>>;
 }
 
-const log = debug('lobe-agent:service');
+const log = debug('northcx-agent:service');
 
 /**
  * Whether a config patch can change what a shared agent's model restriction sees: the model
@@ -81,7 +81,7 @@ const touchesShareModel = (value: PartialDeep<AgentItem>): boolean =>
  * Agent config with required id field.
  * Used when returning agent config from database (id is always present).
  */
-export type AgentConfigWithId = LobeAgentConfig &
+export type AgentConfigWithId = NorthCXAgentConfig &
   Partial<Pick<AgentItem, 'createdAt'>> &
   Pick<AgentItem, 'id' | 'slug' | 'userId' | 'visibility' | 'workspaceId'> & {
     /**
@@ -89,7 +89,7 @@ export type AgentConfigWithId = LobeAgentConfig &
      * merged chatConfig. The LLM context hints need it to re-apply explicit
      * sub-agent reasoning choices over the user's model-instance defaults.
      */
-    subAgentChatConfigOverride?: Partial<LobeAgentChatConfig>;
+    subAgentChatConfigOverride?: Partial<NorthCXAgentChatConfig>;
     /** The run's own choice over the user's model setting; see `InternalExecAgentParams`. */
     preserveThinkingOverride?: boolean | null;
   };
@@ -107,12 +107,12 @@ interface AgentWelcomeData {
  */
 export class AgentService {
   private readonly userId: string;
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly agentModel: AgentModel;
   private readonly userModel: UserModel;
   private readonly workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.userId = userId;
     this.db = db;
     this.workspaceId = workspaceId;
@@ -175,7 +175,7 @@ export class AgentService {
    * Returns the resolved selection to pin, or `undefined` when there is nothing to check.
    * A locally executed CLI agent (Claude Code, Codex, …) is exempt (`isAgentShareModelRestrictionExempt`): it runs on the
    * creator's device and calls none of `provider`'s models. The decision reads the effective
-   * driver, the stored one merged with the patch, so switching back to LobeHub
+   * driver, the stored one merged with the patch, so switching back to NorthCX
    * (`heterogeneousProvider: null`) is checked as usual, and a real provider saved next to the
    * driver is checked too, since clearing the driver would make it the native selection.
    */
@@ -234,7 +234,7 @@ export class AgentService {
       );
     }
     return this.db.transaction(async (transaction) => {
-      const tx = transaction as LobeChatDatabase;
+      const tx = transaction as NorthCXDatabase;
       if (
         !(await AgentShareModel.lockScopedAgentRow(tx, agentId, {
           userId: this.userId,
@@ -306,7 +306,7 @@ export class AgentService {
    * and replaces its cached entry, so a snapshot missing the avatar clobbers a
    * previously correct one and the UI falls back to the default robot avatar.
    */
-  private applyBuiltinIdentity<T extends LobeAgentConfig>(config: T, fallbackSlug?: string): T {
+  private applyBuiltinIdentity<T extends NorthCXAgentConfig>(config: T, fallbackSlug?: string): T {
     const slug = (config as { slug?: string | null }).slug ?? fallbackSlug;
     const identity = { slug };
     const normalizedConfig = {
@@ -404,7 +404,7 @@ export class AgentService {
       defaultAgentConfig,
     )!;
 
-    // `LobeAgentConfig` types both as optional even though `DEFAULT_AGENT_CONFIG`
+    // `NorthCXAgentConfig` types both as optional even though `DEFAULT_AGENT_CONFIG`
     // always supplies them; the fallbacks are those same constants.
     return { model: merged.model ?? DEFAULT_MODEL, provider: merged.provider ?? DEFAULT_PROVIDER };
   }
@@ -451,7 +451,7 @@ export class AgentService {
   private mergeDefaultConfig(
     agent: any,
     defaults: DefaultAgentConfigLayers,
-  ): LobeAgentConfig | null {
+  ): NorthCXAgentConfig | null {
     if (!agent) return null;
 
     return mergeAgentDefaultConfig(agent, {

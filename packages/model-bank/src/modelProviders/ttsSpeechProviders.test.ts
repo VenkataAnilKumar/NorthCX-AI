@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { LOBE_DEFAULT_MODEL_LIST } from '../aiModels';
+import { NORTHCX_DEFAULT_MODEL_LIST } from '../aiModels';
 import { ModelProvider } from '../const/modelProvider';
 import DoubaoSpeechProviderCard from './doubaospeech';
 import FishAudioProviderCard from './fishaudio';
@@ -56,7 +56,7 @@ describe.each([
   });
 
   it('contributes only TTS cards to the default model list', () => {
-    const cards = LOBE_DEFAULT_MODEL_LIST.filter((item) => item.providerId === id);
+    const cards = NORTHCX_DEFAULT_MODEL_LIST.filter((item) => item.providerId === id);
 
     expect(cards.map((item) => item.id)).toEqual(models);
     expect(

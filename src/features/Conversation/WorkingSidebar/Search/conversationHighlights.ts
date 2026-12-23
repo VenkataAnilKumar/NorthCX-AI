@@ -9,8 +9,8 @@ import { clearHighlights, setHighlightRanges, supportsHighlightApi } from '@/uti
 export { findKeywordRanges, supportsHighlightApi } from '@/utils/findInDom';
 
 export const TOPIC_SEARCH_HIGHLIGHT = {
-  active: 'lobe-topic-search-active',
-  all: 'lobe-topic-search',
+  active: 'northcx-topic-search-active',
+  all: 'northcx-topic-search',
 } as const;
 
 export const paintTopicSearchHighlights = (all: Range[], active: Range[]) => {

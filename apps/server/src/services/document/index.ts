@@ -5,7 +5,7 @@ import {
   CUSTOM_FOLDER_FILE_TYPE,
   HTML_DOCUMENT_FILE_TYPE,
 } from '@northcx/const';
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { type DocumentItem } from '@northcx/database/schemas';
 import { documents, files } from '@northcx/database/schemas';
 import type { DocumentAccessScope, DocumentWriteSource, FileAccessScope } from '@northcx/types';
@@ -28,7 +28,7 @@ import { isValidEditorData } from '@/libs/editor/isValidEditorData';
 import { normalizeEditorDataDiffNodes } from '@/libs/editor/normalizeDiffNodes';
 import { toDatabaseTRPCError } from '@/libs/trpc/middleware/databaseError';
 import { diffAddedMentionUserIds } from '@/server/utils/documentMentions';
-import { type LobeDocument } from '@/types/document';
+import { type NorthCXDocument } from '@/types/document';
 
 import { EditLockService } from '../editLock';
 import { FileService } from '../file';
@@ -54,7 +54,7 @@ import type {
 } from './types';
 import { assertDocumentWriteWithinLimit } from './writeLimit';
 
-const log = debug('lobe-chat:service:document');
+const log = debug('northcx:service:document');
 
 type DocumentParsePhase = 'parse' | 'persist';
 
@@ -99,14 +99,14 @@ export class DocumentService {
   private fileServiceInstance?: FileService;
   private knowledgeBaseModel: KnowledgeBaseModel;
   private editLockService: EditLockService;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private callerAgentVisibility?: 'private' | 'public' | null;
   private documentAccessScope: DocumentAccessScope;
 
   private workspaceId?: string;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     callerAgentVisibility?: 'private' | 'public' | null,
@@ -710,7 +710,7 @@ export class DocumentService {
   async updateDocument(id: string, params: UpdateDocumentParams): Promise<UpdateDocumentResult> {
     let changed = false;
     const result = await this.db.transaction(async (tx) => {
-      const transactionDb = tx as unknown as LobeChatDatabase;
+      const transactionDb = tx as unknown as NorthCXDatabase;
       const documentModel = new DocumentModel(
         transactionDb,
         this.userId,
@@ -912,7 +912,7 @@ export class DocumentService {
   /**
    * Parse file and create a document for page editor (without page tags)
    */
-  async parseDocument(fileId: string): Promise<LobeDocument> {
+  async parseDocument(fileId: string): Promise<NorthCXDocument> {
     const { filePath, file, cleanup } = await this.fileService.downloadFileToLocal(
       fileId,
       undefined,
@@ -955,7 +955,7 @@ export class DocumentService {
         totalLineCount: cleanContent.split('\n').length,
       });
 
-      return document as LobeDocument;
+      return document as NorthCXDocument;
     } catch (error) {
       throw documentParseFailure(error, fileId, 'parseDocument', phase);
     } finally {
@@ -976,10 +976,10 @@ export class DocumentService {
   async parseFile(
     fileId: string,
     accessScope: FileAccessScope = ordinaryFileAccessScope,
-  ): Promise<LobeDocument> {
+  ): Promise<NorthCXDocument> {
     // Idempotent: return existing document if already parsed
     const existingDoc = await this.documentModel.findByFileId(fileId, accessScope);
-    if (existingDoc) return existingDoc as LobeDocument;
+    if (existingDoc) return existingDoc as NorthCXDocument;
 
     const { filePath, file, cleanup } = await this.fileService.downloadFileToLocal(
       fileId,
@@ -1022,7 +1022,7 @@ export class DocumentService {
           sql`SELECT pg_advisory_xact_lock(hashtext(${`parseFile:${fileId}`})::bigint)`,
         );
 
-        const transactionDb = tx as unknown as LobeChatDatabase;
+        const transactionDb = tx as unknown as NorthCXDatabase;
         const transactionDocumentModel = new DocumentModel(
           transactionDb,
           this.userId,
@@ -1052,7 +1052,7 @@ export class DocumentService {
         });
       });
 
-      return document as LobeDocument;
+      return document as NorthCXDocument;
     } catch (error) {
       throw documentParseFailure(error, fileId, 'parseFile', phase);
     } finally {

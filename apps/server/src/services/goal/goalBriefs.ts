@@ -5,7 +5,7 @@ import { and, eq, isNull, sql } from 'drizzle-orm';
 
 import { BriefModel } from '@/database/models/brief';
 import { acceptances, briefs } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 /** Option ids the coordinator writes; anything else is the main Agent's or the planner's. */
 const COORDINATOR_OPTION_LABELS: Record<string, string> = {
@@ -65,11 +65,11 @@ interface DecisionInput {
  */
 export class GoalBriefService {
   private briefModel: BriefModel;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private userId: string;
   private workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

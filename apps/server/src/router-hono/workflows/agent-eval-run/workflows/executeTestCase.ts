@@ -7,7 +7,7 @@ import { AgentEvalRunWorkflow, type ExecuteTestCasePayload } from '@/server/work
 import { resolveAgentEvalRunWorkspace } from '@/server/workflows/agentEvalRun/utils';
 import { runStep } from '@/server/workflows/step';
 
-const log = debug('lobe-server:workflows:execute-test-case');
+const log = debug('northcx-server:workflows:execute-test-case');
 
 /**
  * Execute test case workflow - manages K executions of a single test case

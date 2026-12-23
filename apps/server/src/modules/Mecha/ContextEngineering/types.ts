@@ -12,7 +12,7 @@ import type {
   FileContent,
   GroupAgentBuilderContext,
   KnowledgeBaseInfo,
-  LobeToolManifest,
+  NorthCXToolManifest,
   PlanTodoConfig,
   ProjectInstructionFile,
   RevokedDocumentReads,
@@ -65,7 +65,7 @@ export interface ServerToolsConfig {
   /** Tool identifiers that must be removed from historical tool calls in this runtime scope */
   disabledToolIdentifiers?: string[];
   /** Tool manifests with systemRole and API definitions */
-  manifests?: LobeToolManifest[];
+  manifests?: NorthCXToolManifest[];
   /** Enabled tool IDs (kept for compatibility) */
   tools?: string[];
 }

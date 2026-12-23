@@ -22,11 +22,11 @@ describe('GeneralChatAgent tool call budget (llm_result phase)', () => {
   const BUDGET = 20;
 
   const toolManifestMap = {
-    'lobe-local-system': {
+    'northcx-local-system': {
       api: [{ name: 'readFile', parameters: { properties: {}, type: 'object' } }],
-      identifier: 'lobe-local-system',
+      identifier: 'northcx-local-system',
     },
-    'lobe-user-memory': {
+    'northcx-user-memory': {
       api: [
         {
           maxCallsPerOperation: BUDGET,
@@ -34,7 +34,7 @@ describe('GeneralChatAgent tool call budget (llm_result phase)', () => {
           parameters: { properties: {}, type: 'object' },
         },
       ],
-      identifier: 'lobe-user-memory',
+      identifier: 'northcx-user-memory',
     },
   };
 
@@ -84,7 +84,7 @@ describe('GeneralChatAgent tool call budget (llm_result phase)', () => {
     // A new query every call: the argument-keyed repeat guard never sees a repeat.
     arguments: JSON.stringify({ queries: [`rephrased question ${index}`] }),
     id: `search-${index}`,
-    identifier: 'lobe-user-memory',
+    identifier: 'northcx-user-memory',
     type: 'builtin',
   });
 
@@ -92,7 +92,7 @@ describe('GeneralChatAgent tool call budget (llm_result phase)', () => {
     apiName: 'readFile',
     arguments: JSON.stringify({ path: `/repo/file-${index}.ts` }),
     id: `read-${index}`,
-    identifier: 'lobe-local-system',
+    identifier: 'northcx-local-system',
     type: 'builtin',
   });
 

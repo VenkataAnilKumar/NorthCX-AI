@@ -17,7 +17,7 @@ const DeprecatedModelError = memo<DeprecatedModelErrorProps>(({ requestedModel }
     <BaseErrorForm
       avatar={<Icon icon={AlertTriangle} size={ICON_SIZE.xxl} />}
       title={t('fetchError.title')}
-      desc={t('response.LobeHubModelDeprecated', {
+      desc={t('response.NorthCXModelDeprecated', {
         model: requestedModel ?? '-',
       })}
     />

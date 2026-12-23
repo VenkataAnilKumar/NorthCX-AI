@@ -1,11 +1,11 @@
-name: lobehub
+name: northcx
 services:
-  lobe:
+  northcx:
     image: northcx-workspace
     build: ../..
     container_name: northcx-workspace
     ports:
-      - '${LOBE_PORT}:3210'
+      - '${NORTHCX_PORT}:3210'
     depends_on:
       postgresql:
         condition: service_healthy
@@ -18,13 +18,13 @@ services:
     environment:
       - 'KEY_VAULTS_SECRET=${KEY_VAULTS_SECRET}'
       - 'AUTH_SECRET=${AUTH_SECRET}'
-      - 'DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD}@postgresql:5432/${LOBE_DB_NAME}'
+      - 'DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD}@postgresql:5432/${NORTHCX_DB_NAME}'
       - 'ES_REINDEX_STATE_DIR=/app/.elasticsearch-reindex'
       - 'INTERNAL_APP_URL=http://localhost:3210'
       - 'S3_ENDPOINT=${S3_ENDPOINT}'
       # S3_ENDPOINT is opened by browsers; server-side S3 requests stay on the Compose network
       - 'S3_INTERNAL_ENDPOINT=http://rustfs:9000'
-      - 'S3_BUCKET=${RUSTFS_LOBE_BUCKET}'
+      - 'S3_BUCKET=${RUSTFS_NORTHCX_BUCKET}'
       - 'S3_ENABLE_PATH_STYLE=1'
       - 'S3_ACCESS_KEY=${RUSTFS_ACCESS_KEY}'
       - 'S3_ACCESS_KEY_ID=${RUSTFS_ACCESS_KEY}'
@@ -33,7 +33,7 @@ services:
       - 'S3_SET_ACL=0'
       - 'SEARXNG_URL=http://searxng:8080'
       - 'REDIS_URL=redis://redis:6379'
-      - 'REDIS_PREFIX=lobechat'
+      - 'REDIS_PREFIX=northcx'
       - 'REDIS_TLS=0'
     env_file:
       - .env
@@ -41,11 +41,11 @@ services:
       - 'fts-search-reindex-state:/app/.elasticsearch-reindex'
     restart: always
     networks:
-      - lobe-network
+      - northcx-network
 
   postgresql:
     image: paradedb/paradedb:latest-pg17
-    container_name: lobe-postgres
+    container_name: northcx-postgres
     # Optional: Remove or change these ports if:
     # - You don't need external database access
     # - The ports conflict with other services on your host
@@ -64,11 +64,11 @@ services:
       - -c
       - jit=off
     environment:
-      - 'POSTGRES_DB=${LOBE_DB_NAME}'
+      - 'POSTGRES_DB=${NORTHCX_DB_NAME}'
       - 'POSTGRES_PASSWORD=${POSTGRES_PASSWORD}'
     healthcheck:
       # Probe over TCP: during first-time initialization the image runs a temporary server that
-      # only listens on the Unix socket, so a socket probe reports ready while LobeHub's TCP
+      # only listens on the Unix socket, so a socket probe reports ready while NorthCX's TCP
       # connections are still refused.
       test: ['CMD-SHELL', 'pg_isready -U postgres -h 127.0.0.1']
       interval: 5s
@@ -78,11 +78,11 @@ services:
       start_period: 60s
     restart: always
     networks:
-      - lobe-network
+      - northcx-network
 
   redis:
     image: redis:7-alpine
-    container_name: lobe-redis
+    container_name: northcx-redis
     # Optional: Remove or change these ports if:
     # - You don't need external access
     # - The ports conflict with other services on your host
@@ -98,11 +98,11 @@ services:
       retries: 5
     restart: always
     networks:
-      - lobe-network
+      - northcx-network
 
   rustfs:
     image: rustfs/rustfs:latest
-    container_name: lobe-rustfs
+    container_name: northcx-rustfs
     ports:
       - '${RUSTFS_PORT}:9000'
       - '${RUSTFS_ADMIN_PORT}:9001'
@@ -125,11 +125,11 @@ services:
     command:
       ['--access-key', '${RUSTFS_ACCESS_KEY}', '--secret-key', '${RUSTFS_SECRET_KEY}', '/data']
     networks:
-      - lobe-network
+      - northcx-network
 
   rustfs-init:
     image: rustfs/rc:latest
-    container_name: lobe-rustfs-init
+    container_name: northcx-rustfs-init
     depends_on:
       rustfs:
         condition: service_healthy
@@ -137,27 +137,27 @@ services:
       - ./bucket.config.json:/bucket.config.json:ro
     entrypoint: /bin/sh
     # Browsers upload through presigned URLs on the RustFS origin, so the bucket also needs a CORS rule
-    command: -c ' set -eux; echo "S3_ACCESS_KEY=${RUSTFS_ACCESS_KEY}, S3_SECRET_KEY=${RUSTFS_SECRET_KEY}"; rc --version; rc alias set rustfs "http://rustfs:9000" "${RUSTFS_ACCESS_KEY}" "${RUSTFS_SECRET_KEY}"; rc ls rustfs || true; rc mb "rustfs/lobe" --ignore-existing; rc admin info cluster rustfs || true; rc anonymous set-json "/bucket.config.json" "rustfs/lobe"; printf "%s" "<CORSConfiguration><CORSRule><AllowedOrigin>*</AllowedOrigin><AllowedMethod>GET</AllowedMethod><AllowedMethod>PUT</AllowedMethod><AllowedMethod>HEAD</AllowedMethod><AllowedHeader>*</AllowedHeader><ExposeHeader>ETag</ExposeHeader><MaxAgeSeconds>3600</MaxAgeSeconds></CORSRule></CORSConfiguration>" | rc bucket cors set "rustfs/lobe" -; '
+    command: -c ' set -eux; echo "S3_ACCESS_KEY=${RUSTFS_ACCESS_KEY}, S3_SECRET_KEY=${RUSTFS_SECRET_KEY}"; rc --version; rc alias set rustfs "http://rustfs:9000" "${RUSTFS_ACCESS_KEY}" "${RUSTFS_SECRET_KEY}"; rc ls rustfs || true; rc mb "rustfs/northcx" --ignore-existing; rc admin info cluster rustfs || true; rc anonymous set-json "/bucket.config.json" "rustfs/northcx"; printf "%s" "<CORSConfiguration><CORSRule><AllowedOrigin>*</AllowedOrigin><AllowedMethod>GET</AllowedMethod><AllowedMethod>PUT</AllowedMethod><AllowedMethod>HEAD</AllowedMethod><AllowedHeader>*</AllowedHeader><ExposeHeader>ETag</ExposeHeader><MaxAgeSeconds>3600</MaxAgeSeconds></CORSRule></CORSConfiguration>" | rc bucket cors set "rustfs/northcx" -; '
     restart: 'no'
     networks:
-      - lobe-network
+      - northcx-network
 
   searxng:
     image: searxng/searxng
-    container_name: lobe-searxng
+    container_name: northcx-searxng
     volumes:
       - './searxng-settings.yml:/etc/searxng/settings.yml'
     environment:
       - 'SEARXNG_SETTINGS_FILE=/etc/searxng/settings.yml'
     restart: always
     networks:
-      - lobe-network
+      - northcx-network
     env_file:
       - .env
 
   # ---------------------------------------------------------------------------
-  # Optional: self-hosted single-node Elasticsearch for LobeHub full-text search.
-  # Disabled by default; LobeHub keeps using PostgreSQL pg_search unless you opt in.
+  # Optional: self-hosted single-node Elasticsearch for NorthCX full-text search.
+  # Disabled by default; NorthCX keeps using PostgreSQL pg_search unless you opt in.
   # Enable with COMPOSE_PROFILES in .env; .env.example lists the steps.
   #
   # Resources: the JVM heap below (ES_JAVA_OPTS, default 1 GB) should stay at or
@@ -172,22 +172,22 @@ services:
   # `build.args` below, then run `docker compose up -d --build`.
   # ---------------------------------------------------------------------------
   elasticsearch:
-    image: lobehub-elasticsearch-icu:9.5.2
+    image: northcx-elasticsearch-icu:9.5.2
     build:
       context: ./elasticsearch
       args:
         ELASTICSEARCH_VERSION: 9.5.2
-    container_name: lobe-elasticsearch
+    container_name: northcx-elasticsearch
     # Only this profile starts the bundled node. The reindex and sync services
     # below deliberately do not depend on it, so the same services also work
     # against an external Elasticsearch (ES_URL + ES_API_KEY in .env) without
     # building or starting a local node.
     profiles: [elasticsearch]
     # Intentionally no `ports`: security is disabled, so this node must stay
-    # reachable only from services on lobe-network. Never publish 9200.
+    # reachable only from services on northcx-network. Never publish 9200.
     environment:
       - 'discovery.type=single-node'
-      - 'cluster.name=lobehub'
+      - 'cluster.name=northcx'
       - 'xpack.security.enabled=false'
       - 'xpack.ml.enabled=false'
       - 'ingest.geoip.downloader.enabled=false'
@@ -210,7 +210,7 @@ services:
       start_period: 90s
     restart: always
     networks:
-      - lobe-network
+      - northcx-network
 
   # One-off full backfill / status command for the optional Elasticsearch path.
   # It never starts with `docker compose up`; run it explicitly, for example:
@@ -227,7 +227,7 @@ services:
       postgresql:
         condition: service_healthy
     environment:
-      - 'DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD}@postgresql:5432/${LOBE_DB_NAME}'
+      - 'DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD}@postgresql:5432/${NORTHCX_DB_NAME}'
       - 'ES_REINDEX_STATE_DIR=/app/.elasticsearch-reindex'
     env_file:
       - .env
@@ -239,7 +239,7 @@ services:
     command: ['--status']
     restart: 'no'
     networks:
-      - lobe-network
+      - northcx-network
 
   # Long-running incremental sync worker for the optional Elasticsearch path.
   # Start it only after the backfill status is ready_for_incremental_sync by
@@ -249,13 +249,13 @@ services:
   # also exits and is restarted until the Elasticsearch target is reachable.
   fts-search-sync:
     image: northcx-workspace
-    container_name: lobe-fts-search-sync
+    container_name: northcx-fts-search-sync
     profiles: [elasticsearch-sync]
     depends_on:
       postgresql:
         condition: service_healthy
     environment:
-      - 'DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD}@postgresql:5432/${LOBE_DB_NAME}'
+      - 'DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD}@postgresql:5432/${NORTHCX_DB_NAME}'
       - 'FTS_SEARCH_SYNC_ENABLED=true'
       - 'MIGRATION_DB=1'
     env_file:
@@ -270,10 +270,10 @@ services:
     stop_grace_period: 2m
     restart: always
     networks:
-      - lobe-network
+      - northcx-network
 
 networks:
-  lobe-network:
+  northcx-network:
     driver: bridge
 
 volumes:

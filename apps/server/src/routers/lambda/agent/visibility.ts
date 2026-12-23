@@ -9,7 +9,7 @@ import { ResourcePermissionModel } from '@/database/models/resourcePermission';
 import { TaskModel } from '@/database/models/task';
 import type { ResourceAccessLevel } from '@/database/schemas';
 import { DEFAULT_RESOURCE_ACCESS_LEVELS, RESOURCE_ACCESS_LEVELS_BY_TYPE } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { router } from '@/libs/trpc/lambda';
 import {
   assertCanPerformResourceAction,
@@ -27,7 +27,7 @@ import { agentProcedure } from './procedures';
  * paths guard it, as group publishing guards private member agents.
  */
 const assertNoPrivateConnectorBindings = async (
-  ctx: { serverDB: LobeChatDatabase; userId: string; workspaceId?: string | null },
+  ctx: { serverDB: NorthCXDatabase; userId: string; workspaceId?: string | null },
   agentId: string,
 ) => {
   if (!ctx.workspaceId) return;
@@ -92,7 +92,7 @@ export const visibilityRouter = router({
     }),
   /**
    * Bidirectional visibility switch. Rules:
-   * - builtin agents (LobeAI etc., identified by slug) can never change
+   * - builtin agents (NorthCXAI etc., identified by slug) can never change
    *   visibility — the workspace copy must stay shared;
    * - only the agent's creator may pull a published agent back to private
    *: a workspace owner demoting another member's agent would

@@ -41,7 +41,7 @@ describe('preference list loader wiring', () => {
       await import('@/routes/(main)/memory/preferences/preferencesLoader');
 
     const args = {
-      request: new Request('https://app.lobehub.com/memory/preferences?q=foo'),
+      request: new Request('https://app.example.com/memory/preferences?q=foo'),
     } as LoaderFunctionArgs;
 
     await expect(preferenceListLoader(args)).resolves.toBeNull();

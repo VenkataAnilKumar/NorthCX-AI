@@ -1,11 +1,11 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import * as queryModule from '../query';
 import { UserMemoryQueryModel } from '../query';
 
-const createModel = () => new UserMemoryQueryModel({} as LobeChatDatabase, 'surface-test-user');
+const createModel = () => new UserMemoryQueryModel({} as NorthCXDatabase, 'surface-test-user');
 
 const functionMembers = (target: object) =>
   Object.getOwnPropertyNames(target)

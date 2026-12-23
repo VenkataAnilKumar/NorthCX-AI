@@ -1,11 +1,11 @@
 import { and, eq, sql } from 'drizzle-orm';
 
 import { goalSubscriptions } from '../schemas/goalSubscription';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 
 /** Subscription binding lifecycle; callers authorize and lock the owning Goal. */
 export class GoalSubscriptionModel {
-  constructor(private readonly db: LobeChatDatabase) {}
+  constructor(private readonly db: NorthCXDatabase) {}
 
   /** Privileged primitive: call only after authorizing and locking the owning Goal. */
   disableForGoal = async (goalId: string) => {

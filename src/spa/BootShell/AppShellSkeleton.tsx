@@ -26,12 +26,6 @@ import { sx } from '@/styles/sx';
 import { readBootShellGeometry } from './geometry';
 import { useLoadingHint } from './useLoadingHint';
 
-// antd emits its design tokens as `.lobe-vars{--ant-*: …}` — a plain global
-// class rule, not a `:root` one. The shell renders outside `AppTheme`, so it has
-// to opt into that class itself or every `var(--lobe-*)` below resolves to its
-// fallback.
-const CSS_VAR_CLASS = 'lobe-vars';
-
 export const APP_SHELL_FALLBACK_ID = 'app-shell-fallback';
 
 /**
@@ -144,7 +138,7 @@ const AppShellSkeleton = memo<AppShellSkeletonProps>(({ id }) => {
   );
 
   return (
-    <div aria-hidden id={id} {...sx(styles.root, CSS_VAR_CLASS, fallback.root)}>
+    <div aria-hidden id={id} {...sx(styles.root, fallback.root)}>
       {isDesktop && (
         <div {...sx(styles.dragRegion, electronStylish.draggable, { height: TITLE_BAR_HEIGHT })} />
       )}

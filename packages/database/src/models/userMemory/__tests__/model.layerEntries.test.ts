@@ -11,7 +11,7 @@ import {
   userMemoriesPreferences,
   users,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { UserMemoryModel } from '../model';
 
 const userId = 'memory-layer-entries-user';
@@ -19,7 +19,7 @@ const otherUserId = 'memory-layer-entries-other-user';
 
 let memoryModel: UserMemoryModel;
 let otherModel: UserMemoryModel;
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 beforeEach(async () => {
   await serverDB.delete(userMemoriesActivities);

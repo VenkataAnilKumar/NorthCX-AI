@@ -388,9 +388,9 @@ describe('CodexThreadSession', () => {
   });
 
   const provenance = (operationId: string) => ({
-    LOBEHUB_AGENT_ID: 'agent',
-    LOBEHUB_OPERATION_ID: operationId,
-    LOBEHUB_TOPIC_ID: 'topic',
+    NORTHCX_AGENT_ID: 'agent',
+    NORTHCX_OPERATION_ID: operationId,
+    NORTHCX_TOPIC_ID: 'topic',
   });
   const runWithProvenance = (session: CodexThreadSession, operationId: string) =>
     session.run({
@@ -419,7 +419,7 @@ describe('CodexThreadSession', () => {
       expect(threadRequests.at(-1)?.params).toMatchObject({
         config: {
           shell_environment_policy: {
-            set: { LOBEHUB_OPERATION_ID: 'op-b', LOBEHUB_TOPIC_ID: 'topic' },
+            set: { NORTHCX_OPERATION_ID: 'op-b', NORTHCX_TOPIC_ID: 'topic' },
           },
         },
       });
@@ -442,10 +442,10 @@ describe('CodexThreadSession', () => {
 
       const resume = harness.requests.filter(({ method }) => method === 'thread/resume');
       expect(resume.at(-1)?.params).toMatchObject({
-        config: { shell_environment_policy: { set: { LOBEHUB_OPERATION_ID: 'new' } } },
+        config: { shell_environment_policy: { set: { NORTHCX_OPERATION_ID: 'new' } } },
       });
       expect(harness.registeredResumeParams()).toMatchObject({
-        config: { shell_environment_policy: { set: { LOBEHUB_OPERATION_ID: 'new' } } },
+        config: { shell_environment_policy: { set: { NORTHCX_OPERATION_ID: 'new' } } },
       });
     } finally {
       session.close();

@@ -164,7 +164,7 @@ const createRuntimeContext = () => ({
 
 /**
  * `lark-cli` in the `builtin-skills` sandbox shell: commands get the user's
- * Feishu connector credentials like `lobe-cloud-sandbox` ones do
+ * Feishu connector credentials like `northcx-cloud-sandbox` ones do
  * (`preprocessLarkCliCommand`), since the `lark-cli` skill runs through both.
  */
 describe('skillsRuntime lark-cli', () => {

@@ -36,9 +36,9 @@ const styles = stylex.create({
   option: {
     cursor: 'pointer',
     display: 'flex',
-    gap: densityTokens['--lobe-density-space-md'],
+    gap: densityTokens['--northcx-density-space-md'],
     alignItems: 'center',
-    paddingBlock: densityTokens['--lobe-density-space-xs'],
+    paddingBlock: densityTokens['--northcx-density-space-xs'],
     paddingInline: '8px',
     borderRadius: sidebarRow.radius,
     transition: 'background-color 0.2s',
@@ -69,7 +69,7 @@ const styles = stylex.create({
     backgroundColor: { 'default': null, ':hover': 'transparent' },
     backgroundImage: { 'default': null, ':hover': 'none' },
   },
-  optionCompact: { gap: '8px', paddingBlock: densityTokens['--lobe-density-space-xs'] },
+  optionCompact: { gap: '8px', paddingBlock: densityTokens['--northcx-density-space-xs'] },
   /* A dense row keeps a plain-text description to one line; the full text
      stays on hover. A composed description (status plus an action) keeps
      its own flex layout. */

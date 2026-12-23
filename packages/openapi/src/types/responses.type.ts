@@ -117,7 +117,7 @@ export const FunctionToolSchema = z.object({
 export type FunctionTool = z.infer<typeof FunctionToolSchema>;
 
 export const HostedToolSchema = z.object({
-  type: z.string().startsWith('lobe-'),
+  type: z.string().startsWith('northcx-'),
 });
 export type HostedTool = z.infer<typeof HostedToolSchema>;
 
@@ -512,7 +512,7 @@ const ResponseFunctionToolSchema = z
 const ResponseHostedToolSchema = z
   .object({
     strict: z.null(),
-    /** A LobeHub hosted tool id (`lobe-…`). */
+    /** A NorthCX hosted tool id (`northcx-…`). */
     type: z.string(),
   })
   .strict();

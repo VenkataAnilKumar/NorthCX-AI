@@ -4,12 +4,12 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../core/getTestDB';
 import { goalEvents, goalNodeDecisions, goalNodes, users } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { createProxyTestDB } from './__tests__/_proxyTestDB';
 import { GoalModel } from './goal';
 import { GoalGraphModel } from './goalGraph';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'goal-graph-guards-user';
 const graphModel = new GoalGraphModel(serverDB, userId);

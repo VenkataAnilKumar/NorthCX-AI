@@ -9,7 +9,7 @@ const tool = (
   partial: Partial<ChatToolPayloadWithResult> & { apiName: string; id: string },
 ): ChatToolPayloadWithResult => ({
   arguments: '{}',
-  identifier: 'lobe-cloud-sandbox',
+  identifier: 'northcx-cloud-sandbox',
   type: 'builtin',
   ...partial,
 });

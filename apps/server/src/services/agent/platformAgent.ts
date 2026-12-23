@@ -9,7 +9,7 @@ import pMap from 'p-map';
 
 import { getPlatformAgentDefinition } from '@/business/server/platformAgents';
 
-const log = debug('lobe-agent:platform-agent');
+const log = debug('northcx-agent:platform-agent');
 
 const builtinSkillIds = new Set(builtinSkills.map((skill) => skill.identifier));
 

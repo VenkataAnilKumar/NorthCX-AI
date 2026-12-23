@@ -280,7 +280,10 @@ describe('lambdaClient transport lanes', () => {
   it('sends a call with one-shot relay headers unbatched, with its headers', async () => {
     fetchMock.mockImplementation(respondByLane);
     const relay = {
-      headers: { 'x-lobe-client-id': 'tab-1', 'x-lobe-llm-relay-channel': 'llmcall:u:abcdefgh' },
+      headers: {
+        'x-northcx-client-id': 'tab-1',
+        'x-northcx-llm-relay-channel': 'llmcall:u:abcdefgh',
+      },
     };
 
     await Promise.all([
@@ -290,13 +293,13 @@ describe('lambdaClient transport lanes', () => {
 
     expect(fetchMock).toHaveBeenCalledTimes(2);
     const relayed = fetchMock.mock.calls.find(([, init]) =>
-      new Headers((init as RequestInit).headers).has('x-lobe-llm-relay-channel'),
+      new Headers((init as RequestInit).headers).has('x-northcx-llm-relay-channel'),
     );
     expect(relayed).toBeDefined();
     expect(String(relayed![0])).not.toContain('batch=1');
     const headers = new Headers((relayed![1] as RequestInit).headers);
-    expect(headers.get('x-lobe-llm-relay-channel')).toBe('llmcall:u:abcdefgh');
-    expect(headers.get('x-lobe-client-id')).toBe('tab-1');
+    expect(headers.get('x-northcx-llm-relay-channel')).toBe('llmcall:u:abcdefgh');
+    expect(headers.get('x-northcx-client-id')).toBe('tab-1');
   });
 });
 

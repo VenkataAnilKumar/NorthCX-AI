@@ -3,7 +3,7 @@ import type { ToolActivationPlan } from '@northcx/types';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { ChatCompletionTool, OpenAIChatMessage } from '../../../types';
-import { LobeDeepSeekAnthropicAI, LobeDeepSeekOpenAI } from '../index';
+import { NorthCXDeepSeekAnthropicAI, NorthCXDeepSeekOpenAI } from '../index';
 import { anthropicBaseURL, defaultOpenAIBaseURL } from './testUtils';
 
 const fn = (name: string): ChatCompletionTool => ({
@@ -15,8 +15,8 @@ const fn = (name: string): ChatCompletionTool => ({
   type: 'function',
 });
 
-const activator = fn('lobe-activator____activateTools');
-const search = fn('lobe-web-browsing____search');
+const activator = fn('northcx-activator____activateTools');
+const search = fn('northcx-web-browsing____search');
 const notion = fn('notion____createPage____mcp');
 
 const baseSystem = 'You are a helpful assistant.';
@@ -49,12 +49,12 @@ const buildRun = (): Step[] => {
     { content: baseSystem, role: 'system' },
     { content: 'Find the release notes and file them in Notion.', role: 'user' },
   ];
-  const searchResult = 'Activated lobe-web-browsing.';
+  const searchResult = 'Activated northcx-web-browsing.';
   const notionResult = 'Activated notion.';
   const history2 = (system: string): OpenAIChatMessage[] => [
     { content: system, role: 'system' },
     turn1[1],
-    activationCall('call_activate_search', 'lobe-web-browsing'),
+    activationCall('call_activate_search', 'northcx-web-browsing'),
     { content: searchResult, role: 'tool', tool_call_id: 'call_activate_search' },
   ];
   const history3 = (system: string): OpenAIChatMessage[] => [
@@ -142,7 +142,7 @@ const runSteps = async (runtime: { chat: (...args: any[]) => Promise<Response> }
 };
 
 const captureOpenAI = async (options: Record<string, unknown> = {}) => {
-  const runtime = new LobeDeepSeekOpenAI({
+  const runtime = new NorthCXDeepSeekOpenAI({
     apiKey: 'test',
     baseURL: defaultOpenAIBaseURL,
     ...options,
@@ -155,7 +155,7 @@ const captureOpenAI = async (options: Record<string, unknown> = {}) => {
 };
 
 const captureAnthropic = async (options: Record<string, unknown> = {}) => {
-  const runtime = new LobeDeepSeekAnthropicAI({
+  const runtime = new NorthCXDeepSeekAnthropicAI({
     apiKey: 'test',
     baseURL: anthropicBaseURL,
     ...options,

@@ -2,7 +2,7 @@ import { desc, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
 
 import { verifyRuns } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 const LOOPBACK_HOSTS = new Set(['127.0.0.1', '[::1]', 'localhost']);
 
@@ -22,7 +22,7 @@ export const previewUrlSchema = z
   .max(2000)
   .refine(isPreviewUrl, 'Preview URL must be https, or http on a loopback address');
 
-export const recordPreviewUrl = async (db: LobeChatDatabase, acceptanceId: string, url: string) => {
+export const recordPreviewUrl = async (db: NorthCXDatabase, acceptanceId: string, url: string) => {
   const [run] = await db
     .select({ id: verifyRuns.id, roundIndex: verifyRuns.roundIndex })
     .from(verifyRuns)

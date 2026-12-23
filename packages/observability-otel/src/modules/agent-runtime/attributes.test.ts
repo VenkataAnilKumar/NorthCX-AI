@@ -33,8 +33,8 @@ describe('agent-runtime attribute builders', () => {
       'gen_ai.provider.name': 'openai',
       'gen_ai.request.model': 'gpt-5',
       'gen_ai.conversation.id': 'topic_abc',
-      'lobehub.agent.operation.id': 'op_xyz',
-      'lobehub.agent.step.index': 0,
+      'northcx.agent.operation.id': 'op_xyz',
+      'northcx.agent.step.index': 0,
     });
     expect(attrs).not.toHaveProperty('gen_ai.agent.description');
   });
@@ -50,8 +50,8 @@ describe('agent-runtime attribute builders', () => {
     expect(attrs).toEqual({
       'gen_ai.usage.input_tokens': 1000,
       'gen_ai.usage.output_tokens': 200,
-      'lobehub.agent.step.count': 5,
-      'lobehub.agent.completion_reason': 'done',
+      'northcx.agent.step.count': 5,
+      'northcx.agent.completion_reason': 'done',
     });
   });
 
@@ -111,9 +111,9 @@ describe('agent-runtime attribute builders', () => {
       'gen_ai.tool.name': 'web_search',
       'gen_ai.tool.type': 'function',
       'gen_ai.tool.call.id': 'call_42',
-      'lobehub.tool.source': 'builtin',
-      'lobehub.agent.operation.id': 'op_xyz',
-      'lobehub.agent.step.index': 1,
+      'northcx.tool.source': 'builtin',
+      'northcx.agent.operation.id': 'op_xyz',
+      'northcx.agent.step.index': 1,
     });
   });
 
@@ -124,8 +124,8 @@ describe('agent-runtime attribute builders', () => {
     });
 
     expect(attrs).toEqual({
-      'lobehub.tool.success': false,
-      'lobehub.tool.attempts': 2,
+      'northcx.tool.success': false,
+      'northcx.tool.attempts': 2,
     });
   });
 
@@ -144,19 +144,19 @@ describe('agent-runtime attribute builders', () => {
     });
 
     expect(attrs).toMatchObject({
-      'lobehub.context.message_count': 12,
-      'lobehub.context.knowledge_injected': true,
-      'lobehub.context.knowledge_count': 3,
-      'lobehub.context.history_compressed': false,
-      'lobehub.context.memory_injected': true,
-      'lobehub.context.system_role_length': 1024,
-      'lobehub.context.tool_count': 7,
-      'lobehub.context.has_images': true,
-      'lobehub.agent.operation.id': 'op_xyz',
-      'lobehub.agent.step.index': 0,
+      'northcx.context.message_count': 12,
+      'northcx.context.knowledge_injected': true,
+      'northcx.context.knowledge_count': 3,
+      'northcx.context.history_compressed': false,
+      'northcx.context.memory_injected': true,
+      'northcx.context.system_role_length': 1024,
+      'northcx.context.tool_count': 7,
+      'northcx.context.has_images': true,
+      'northcx.agent.operation.id': 'op_xyz',
+      'northcx.agent.step.index': 0,
     });
-    expect(attrs).not.toHaveProperty('lobehub.context.token_usage');
-    expect(attrs).not.toHaveProperty('lobehub.context.window_ratio');
+    expect(attrs).not.toHaveProperty('northcx.context.token_usage');
+    expect(attrs).not.toHaveProperty('northcx.context.window_ratio');
   });
 
   it('formats span names per gen_ai convention', () => {

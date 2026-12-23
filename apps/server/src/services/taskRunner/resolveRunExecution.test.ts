@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { LobeAgentAgencyConfig, TaskExecutionConfig } from '@northcx/types';
+import type { NorthCXAgentAgencyConfig, TaskExecutionConfig } from '@northcx/types';
 import { applyTaskDirectorySelection, toTaskExecutionConfigPatch } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
@@ -42,26 +42,26 @@ describe('resolveTaskRunExecution', () => {
       resolveTaskRunExecution(
         {
           boundDeviceId: 'device-a',
-          workingDirectory: '/Users/me/Code/lobehub',
-          workingDirectoryConfig: { path: '/Users/me/Code/lobehub', repoType: 'github' },
+          workingDirectory: '/Users/me/Code/northcx',
+          workingDirectoryConfig: { path: '/Users/me/Code/northcx', repoType: 'github' },
         },
         'device-a',
       ),
     ).toEqual({
       deviceId: 'device-a',
       initialTopicMetadata: {
-        workingDirectory: '/Users/me/Code/lobehub',
-        workingDirectoryConfig: { path: '/Users/me/Code/lobehub', repoType: 'github' },
+        workingDirectory: '/Users/me/Code/northcx',
+        workingDirectoryConfig: { path: '/Users/me/Code/northcx', repoType: 'github' },
       },
     });
   });
 
   it('falls back to the primary repo when only repos were selected', () => {
-    expect(resolveTaskRunExecution({ repos: ['lobehub/lobehub'] }, undefined)).toEqual({
+    expect(resolveTaskRunExecution({ repos: ['northcx/northcx'] }, undefined)).toEqual({
       initialTopicMetadata: {
-        repos: ['lobehub/lobehub'],
-        workingDirectory: 'lobehub/lobehub',
-        workingDirectoryConfig: { path: 'lobehub/lobehub', repoType: 'github' },
+        repos: ['northcx/northcx'],
+        workingDirectory: 'northcx/northcx',
+        workingDirectoryConfig: { path: 'northcx/northcx', repoType: 'github' },
       },
     });
   });
@@ -70,7 +70,7 @@ describe('resolveTaskRunExecution', () => {
     expect(
       resolveTaskRunExecution(
         {
-          repos: ['lobehub/lobehub'],
+          repos: ['northcx/northcx'],
           workingDirectory: '/tmp/ignored',
           workingDirectoryConfig: { path: '/Users/me/Code/other', repoType: 'git' },
         },
@@ -78,7 +78,7 @@ describe('resolveTaskRunExecution', () => {
       ),
     ).toEqual({
       initialTopicMetadata: {
-        repos: ['lobehub/lobehub'],
+        repos: ['northcx/northcx'],
         workingDirectory: '/Users/me/Code/other',
         workingDirectoryConfig: { path: '/Users/me/Code/other', repoType: 'git' },
       },
@@ -130,15 +130,15 @@ describe('resolveTaskRunExecution', () => {
     // they are the part of the selection a run elsewhere can still act on.
     expect(
       resolveTaskRunExecution(
-        { boundDeviceId: 'device-a', repos: ['lobehub/lobehub'] },
+        { boundDeviceId: 'device-a', repos: ['northcx/northcx'] },
         'device-b',
       ),
     ).toEqual({
       deviceId: 'device-a',
       initialTopicMetadata: {
-        repos: ['lobehub/lobehub'],
-        workingDirectory: 'lobehub/lobehub',
-        workingDirectoryConfig: { path: 'lobehub/lobehub', repoType: 'github' },
+        repos: ['northcx/northcx'],
+        workingDirectory: 'northcx/northcx',
+        workingDirectoryConfig: { path: 'northcx/northcx', repoType: 'github' },
       },
     });
   });
@@ -192,14 +192,14 @@ describe('resolveTopicExecutionPatch', () => {
           workingDirectory: '/a/project',
           workingDirectoryConfig: { path: '/a/project' },
         },
-        { execution: { repos: ['lobehub/lobehub'] } },
+        { execution: { repos: ['northcx/northcx'] } },
         undefined,
       ),
     ).toEqual({
       boundDeviceId: undefined,
-      repos: ['lobehub/lobehub'],
-      workingDirectory: 'lobehub/lobehub',
-      workingDirectoryConfig: { path: 'lobehub/lobehub', repoType: 'github' },
+      repos: ['northcx/northcx'],
+      workingDirectory: 'northcx/northcx',
+      workingDirectoryConfig: { path: 'northcx/northcx', repoType: 'github' },
     });
   });
 
@@ -209,9 +209,9 @@ describe('resolveTopicExecutionPatch', () => {
       resolveTopicExecutionPatch(
         {
           boundDeviceId: 'device-a',
-          repos: ['lobehub/lobehub'],
-          workingDirectory: 'lobehub/lobehub',
-          workingDirectoryConfig: { path: 'lobehub/lobehub', repoType: 'github' },
+          repos: ['northcx/northcx'],
+          workingDirectory: 'northcx/northcx',
+          workingDirectoryConfig: { path: 'northcx/northcx', repoType: 'github' },
         },
         { execution: toTaskExecutionConfigPatch(undefined) },
         undefined,
@@ -278,7 +278,7 @@ describe('resolveTopicExecutionPatch', () => {
 });
 
 describe('resolveRunDeviceId', () => {
-  const fixedDevice: LobeAgentAgencyConfig = {
+  const fixedDevice: NorthCXAgentAgencyConfig = {
     boundDeviceId: 'device-b',
     executionTarget: 'device',
     executionTargetSelectionPolicy: 'fixed',
@@ -324,8 +324,8 @@ describe('explicit run device', () => {
     workingDirectory: '/a/project',
     workingDirectoryConfig: { path: '/a/project' },
   };
-  const memberSelected: LobeAgentAgencyConfig = { executionTarget: 'device' };
-  const fixedAgentDevice: LobeAgentAgencyConfig = {
+  const memberSelected: NorthCXAgentAgencyConfig = { executionTarget: 'device' };
+  const fixedAgentDevice: NorthCXAgentAgencyConfig = {
     boundDeviceId: 'device-c',
     executionTarget: 'device',
     executionTargetSelectionPolicy: 'fixed',
@@ -352,14 +352,14 @@ describe('explicit run device', () => {
   });
 
   it('keeps the repo fallback when the requested device drops the pinned directory', () => {
-    const execution = { ...pinnedToA, repos: ['lobehub/lobehub'] };
+    const execution = { ...pinnedToA, repos: ['northcx/northcx'] };
 
     expect(resolveTaskRunExecution(execution, 'device-b', 'device-b')).toEqual({
       deviceId: 'device-b',
       initialTopicMetadata: {
-        repos: ['lobehub/lobehub'],
-        workingDirectory: 'lobehub/lobehub',
-        workingDirectoryConfig: { path: 'lobehub/lobehub', repoType: 'github' },
+        repos: ['northcx/northcx'],
+        workingDirectory: 'northcx/northcx',
+        workingDirectoryConfig: { path: 'northcx/northcx', repoType: 'github' },
       },
     });
   });

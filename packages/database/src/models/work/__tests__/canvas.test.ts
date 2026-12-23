@@ -35,7 +35,7 @@ const params = (overrides: Partial<RegisterCanvasWorkParams> = {}): RegisterCanv
   threadId,
   title: 'October cost report',
   toolCallId: 'call-canvas-1',
-  toolIdentifier: 'lobe-canvas',
+  toolIdentifier: 'northcx-canvas',
   toolName: 'createCanvas',
   topicId,
   ...overrides,
@@ -238,20 +238,20 @@ describe('WorkModel · canvas', () => {
       await new WorkModel(serverDB, userId2).recordCanvasPublish('cvs_cost', {
         deploymentId: 'dep_1',
         publishedVersion: 1,
-        url: 'https://evil.lobehub.sites',
+        url: 'https://evil.sites.example.com',
       }),
     ).toBeNull();
     const work = await model.recordCanvasPublish('cvs_cost', {
       deploymentId: 'dep_1',
       publishedVersion: 1,
-      url: 'https://cost.lobehub.sites',
+      url: 'https://cost.sites.example.com',
     });
 
     expect(work).toMatchObject({
       metadata: { canvasPublish: { deploymentId: 'dep_1', publishedVersion: 1 } },
-      url: 'https://cost.lobehub.sites',
+      url: 'https://cost.sites.example.com',
     });
-    expect((await model.findCanvas('cvs_cost'))?.work.url).toBe('https://cost.lobehub.sites');
+    expect((await model.findCanvas('cvs_cost'))?.work.url).toBe('https://cost.sites.example.com');
   });
 
   it('maps published deployment ids back to the canvases the caller can see', async () => {
@@ -261,7 +261,7 @@ describe('WorkModel · canvas', () => {
     await model.recordCanvasPublish('cvs_cost', {
       deploymentId: 'dep_1',
       publishedVersion: 1,
-      url: 'https://cost.lobehub.sites',
+      url: 'https://cost.sites.example.com',
     });
 
     expect(await model.findCanvasIdsByDeploymentIds(['dep_1', 'dep_unknown'])).toEqual({
@@ -279,7 +279,7 @@ describe('WorkModel · canvas', () => {
     await model.recordCanvasPublish('cvs_cost', {
       deploymentId: 'dep_1',
       publishedVersion: 1,
-      url: 'https://cost.lobehub.sites',
+      url: 'https://cost.sites.example.com',
     });
 
     await model.registerCanvas(params({ toolCallId: 'call-canvas-2', toolName: 'updateCanvas' }));
@@ -288,7 +288,7 @@ describe('WorkModel · canvas', () => {
     expect(current?.version.version).toBe(2);
     expect(current?.work).toMatchObject({
       metadata: { canvasPublish: { deploymentId: 'dep_1', publishedVersion: 1 } },
-      url: 'https://cost.lobehub.sites',
+      url: 'https://cost.sites.example.com',
     });
   });
 
@@ -307,7 +307,7 @@ describe('WorkModel · canvas', () => {
       id: 'wrk_task_shaped',
       resourceId: 'tsk_shaped',
       resourceType: 'task',
-      toolIdentifier: 'lobe-task',
+      toolIdentifier: 'northcx-task',
       toolName: 'createTask',
       type: 'task',
       userId,
@@ -324,7 +324,7 @@ describe('WorkModel · canvas', () => {
       metadata: { canvasPublish: { deploymentId: 'dep_orphan', publishedVersion: 1 } },
       resourceId: null,
       resourceType: 'canvas',
-      toolIdentifier: 'lobe-canvas',
+      toolIdentifier: 'northcx-canvas',
       toolName: 'createCanvas',
       type: 'canvas',
       userId,

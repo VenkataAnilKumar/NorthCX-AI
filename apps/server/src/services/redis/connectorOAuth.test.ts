@@ -17,7 +17,7 @@ const memoryClient = {
 const completion = {
   connectorId: 'c1',
   linkId: 'lnk_a',
-  lobeUserId: 'u1',
+  northcxUserId: 'u1',
   outcome: 'created' as const,
 };
 

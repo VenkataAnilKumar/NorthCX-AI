@@ -6,7 +6,7 @@ import {
   applyWorkingDirByDevicePatch,
   isChatGroupSessionId,
   isSharedExecutionTarget,
-  type LobeAgentAgencyConfig,
+  type NorthCXAgentAgencyConfig,
 } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import { t } from 'i18next';
@@ -40,8 +40,8 @@ import { getUserStoreState } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 import type {
   AgentItem,
-  LobeAgentChatConfig,
-  LobeAgentConfig,
+  NorthCXAgentChatConfig,
+  NorthCXAgentConfig,
   RuntimeEnvConfig,
 } from '@/types/agent';
 import { merge } from '@/utils/merge';
@@ -103,7 +103,7 @@ interface AgentMetaUpdateOptions {
  */
 export const mergeAgentConfig = (
   current: PartialDeep<AgentItem> | undefined,
-  config: PartialDeep<LobeAgentConfig>,
+  config: PartialDeep<NorthCXAgentConfig>,
   options?: { replaceWorkingDirDeviceIds?: string[]; workingDirByDeviceSnapshot?: boolean },
 ): PartialDeep<AgentItem> => {
   const { value } = produce({ value: current ?? {} }, (draft) => {
@@ -195,7 +195,7 @@ export class AgentSliceActionImpl {
     this.#config = createReplicaSlice(agentConfigResource, {
       actionPrefix: 'agentConfig',
       fetcher: async ({ agentId }) =>
-        (await agentService.getAgentConfigById(agentId)) as LobeAgentConfig | null,
+        (await agentService.getAgentConfigById(agentId)) as NorthCXAgentConfig | null,
       get,
       // A successful fetch that resolves to null means the agent doesn't
       // exist or the caller lost access (e.g. a workspace agent switched back
@@ -261,7 +261,7 @@ export class AgentSliceActionImpl {
     scope: string,
     data: PartialDeep<AgentItem>,
   ): void => {
-    this.#config.replace({ agentId }, data as LobeAgentConfig, scope);
+    this.#config.replace({ agentId }, data as NorthCXAgentConfig, scope);
   };
 
   #toAgentConfigSyncResult = (sync: ReplicaSyncResult, agentId: string): AgentConfigSyncResult => ({
@@ -434,7 +434,7 @@ export class AgentSliceActionImpl {
   };
 
   updateAgentChatConfig = async (
-    config: Partial<LobeAgentChatConfig>,
+    config: Partial<NorthCXAgentChatConfig>,
     options?: AgentConfigUpdateOptions,
   ): Promise<void> => {
     const { activeAgentId } = this.#get();
@@ -446,7 +446,7 @@ export class AgentSliceActionImpl {
 
   updateAgentChatConfigById = async (
     agentId: string,
-    config: Partial<LobeAgentChatConfig>,
+    config: Partial<NorthCXAgentChatConfig>,
     options?: AgentConfigUpdateOptions,
   ): Promise<void> => {
     if (!agentId) return;
@@ -455,7 +455,7 @@ export class AgentSliceActionImpl {
   };
 
   updateAgentConfig = async (
-    config: PartialDeep<LobeAgentConfig>,
+    config: PartialDeep<NorthCXAgentConfig>,
     options?: AgentConfigUpdateOptions,
   ): Promise<void> => {
     const { activeAgentId } = this.#get();
@@ -467,7 +467,7 @@ export class AgentSliceActionImpl {
 
   updateAgentConfigById = async (
     agentId: string,
-    config: PartialDeep<LobeAgentConfig>,
+    config: PartialDeep<NorthCXAgentConfig>,
     options?: AgentConfigUpdateOptions,
   ): Promise<void> => {
     if (!agentId) return;
@@ -586,7 +586,7 @@ export class AgentSliceActionImpl {
         // requested by the home input, a side-panel copilot, or another
         // open tab — must NOT hijack `activeAgentId` away from the routed
         // agent, which would otherwise flash the conversation header/welcome
-        // back to the inbox ("Lobe AI") agent. A response of a previous scope
+        // back to the inbox ("NorthCX AI") agent. A response of a previous scope
         // never lands in `agentMap`, so it adopts nothing either.
         if (!this.#get().activeAgentId && this.#get().agentMap[agentId]) {
           this.#set({ activeAgentId: data.id }, false, 'fetchAgentConfig');
@@ -852,7 +852,7 @@ export class AgentSliceActionImpl {
    */
   internal_dispatchAgentMap = (
     id: string,
-    config: PartialDeep<LobeAgentConfig>,
+    config: PartialDeep<NorthCXAgentConfig>,
     options?: { replaceWorkingDirDeviceIds?: string[]; workingDirByDeviceSnapshot?: boolean },
   ): void => {
     this.#config.update(id, (current) => mergeAgentConfig(current, config, options), {
@@ -862,9 +862,9 @@ export class AgentSliceActionImpl {
 
   #mergeLatestAgencyConfigPatch = (
     id: string,
-    data: PartialDeep<LobeAgentConfig>,
+    data: PartialDeep<NorthCXAgentConfig>,
     replaceWorkingDirDeviceIds: string[] = [],
-  ): PartialDeep<LobeAgentConfig> => {
+  ): PartialDeep<NorthCXAgentConfig> => {
     const agencyConfigPatch = data.agencyConfig;
     if (!agencyConfigPatch) return data;
 
@@ -872,7 +872,7 @@ export class AgentSliceActionImpl {
     const agencyConfig = merge(
       currentAgencyConfig ?? {},
       agencyConfigPatch,
-    ) as PartialDeep<LobeAgentAgencyConfig>;
+    ) as PartialDeep<NorthCXAgentAgencyConfig>;
 
     // Settings editors may spread a stale agencyConfig. Only directory edits
     // explicitly identify devices whose selections should be written.
@@ -890,7 +890,7 @@ export class AgentSliceActionImpl {
 
   optimisticUpdateAgentConfig = async (
     id: string,
-    data: PartialDeep<LobeAgentConfig>,
+    data: PartialDeep<NorthCXAgentConfig>,
     signal?: AbortSignal,
     options?: AgentConfigUpdateOptions,
   ): Promise<void> => {
@@ -964,7 +964,7 @@ export class AgentSliceActionImpl {
     const previous = this.#get().agentMap[id];
 
     // 1. Optimistic update - meta fields are at the top level of agent config
-    internal_dispatchAgentMap(id, meta as PartialDeep<LobeAgentConfig>);
+    internal_dispatchAgentMap(id, meta as PartialDeep<NorthCXAgentConfig>);
     updateSaveStatus('saving');
 
     try {
@@ -984,7 +984,7 @@ export class AgentSliceActionImpl {
         internal_dispatchAgentMap(id, confirmedMeta);
         const confirmed = this.#get().agentMap[id];
         if (confirmed) this.#replaceConfirmedAgentConfig(id, scope, confirmed);
-        await this.#get().internal_refreshAgentConfig(id, confirmed as LobeAgentConfig, scope);
+        await this.#get().internal_refreshAgentConfig(id, confirmed as NorthCXAgentConfig, scope);
         void revalidateReplica(agentListResource);
         this.#get().invalidateAvailableAgents();
       }
@@ -1006,7 +1006,7 @@ export class AgentSliceActionImpl {
 
   internal_refreshAgentConfig = async (
     id: string,
-    updatedAgent?: LobeAgentConfig,
+    updatedAgent?: NorthCXAgentConfig,
     scope = getCacheScope(),
   ): Promise<void> => {
     /** Keep related agent and builtin-agent snapshots current after a successful edit. */

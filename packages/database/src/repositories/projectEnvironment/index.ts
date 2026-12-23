@@ -11,7 +11,7 @@ import {
   projects,
   projectWorkingDirectories,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 /** The project columns its environment is derived from. */
 export interface ProjectEnvironmentOwner {
@@ -81,7 +81,7 @@ export const mergeRepositories = (
  */
 export class ProjectEnvironmentRepository {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}
@@ -155,7 +155,7 @@ export class ProjectEnvironmentRepository {
    * out, any other starts with nothing to check out.
    */
   static async createForProject(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     project: ProjectEnvironmentOwner,
     configuration: EnvironmentConfiguration = {},
   ): Promise<EnvironmentItem> {
@@ -203,7 +203,7 @@ export class ProjectEnvironmentRepository {
    * 5. Its name follows the project's.
    */
   static async ensure(
-    database: LobeChatDatabase,
+    database: NorthCXDatabase,
     project: ProjectEnvironmentOwner,
   ): Promise<EnvironmentItem> {
     const [settled] = await database
@@ -215,7 +215,7 @@ export class ProjectEnvironmentRepository {
       return settled;
 
     return database.transaction(async (tx) => {
-      const db = tx as LobeChatDatabase;
+      const db = tx as NorthCXDatabase;
       // Two first reads of the same project must not both make one.
       await db
         .select({ id: projects.id })
@@ -354,7 +354,7 @@ export class ProjectEnvironmentRepository {
    * link is a non-default one kept for a folder it shares with another project.
    */
   private static async isSettled(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     project: ProjectEnvironmentOwner,
     own: EnvironmentItem,
   ) {
@@ -391,7 +391,7 @@ export class ProjectEnvironmentRepository {
    * because another project uses the same folder.
    */
   private static async foldersHeldBy(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     projectId: string,
     environmentIds: string[],
   ): Promise<Set<string>> {
@@ -417,7 +417,7 @@ export class ProjectEnvironmentRepository {
   }
 
   private static async linkedElsewhere(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     environmentId: string,
     projectId: string,
   ) {
@@ -442,7 +442,7 @@ export class ProjectEnvironmentRepository {
    * too stays: moving it would take the folder away from that project.
    */
   private static async moveFolders(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     projectId: string,
     environmentId: string,
     fromEnvironmentIds: string[],

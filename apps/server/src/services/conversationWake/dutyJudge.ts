@@ -23,7 +23,7 @@ import type {
 import type { CreateWakeClassifyOptions } from './classify';
 import { createRuntimeCache, ProbabilitySchema, toPromptInput } from './classify';
 
-const log = debug('lobe-server:bot:wake-duty');
+const log = debug('northcx-server:bot:wake-duty');
 
 const DutySchema = z.object({
   duty: z.string().optional(),

@@ -1,6 +1,6 @@
 // @vitest-environment node
 import type { AgentState } from '@northcx/agent-runtime';
-import { LobeActivatorManifest } from '@northcx/builtin-tool-activator';
+import { NorthCXActivatorManifest } from '@northcx/builtin-tool-activator';
 import { AgentDocumentsManifest } from '@northcx/builtin-tool-agent-documents';
 import { AgentEmailManifest } from '@northcx/builtin-tool-agent-email';
 import { CloudSandboxManifest } from '@northcx/builtin-tool-cloud-sandbox';
@@ -9,7 +9,7 @@ import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
 import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
 import {
   generateToolsFromManifest,
-  type LobeToolManifest,
+  type NorthCXToolManifest,
   ToolResolver,
 } from '@northcx/context-engine';
 import type { UIChatMessage } from '@northcx/types';
@@ -23,8 +23,8 @@ import { createToolActivationResolver } from './serverToolActivationContext';
 it.each([AgentDocumentsManifest, AgentEmailManifest])(
   'keeps the correct system context when activating $identifier',
   async (manifest) => {
-    const activator = LobeActivatorManifest as LobeToolManifest;
-    const documents = manifest as LobeToolManifest;
+    const activator = NorthCXActivatorManifest as NorthCXToolManifest;
+    const documents = manifest as NorthCXToolManifest;
     const operationToolSet = {
       enabledToolIds: [activator.identifier],
       manifestMap: { [activator.identifier]: activator, [documents.identifier]: documents },
@@ -114,8 +114,8 @@ it.each([AgentDocumentsManifest, AgentEmailManifest])(
 );
 
 it('keeps the clock out of both initial and canonical system prompts when activating web-browsing', async () => {
-  const activator = LobeActivatorManifest as LobeToolManifest;
-  const webBrowsing = WebBrowsingManifest as LobeToolManifest;
+  const activator = NorthCXActivatorManifest as NorthCXToolManifest;
+  const webBrowsing = WebBrowsingManifest as NorthCXToolManifest;
   const operationToolSet = {
     enabledToolIds: [activator.identifier],
     manifestMap: { [activator.identifier]: activator, [webBrowsing.identifier]: webBrowsing },
@@ -182,7 +182,7 @@ it.each<{
   additionalVariables: Record<string, string>;
   expectedHydrated: string[];
   forbiddenRaw: string[];
-  manifest: LobeToolManifest;
+  manifest: NorthCXToolManifest;
 }>([
   {
     additionalVariables: {
@@ -192,13 +192,13 @@ it.each<{
     },
     expectedHydrated: ['/workspace/demo', 'darwin(arm64)'],
     forbiddenRaw: ['{{workingDirectory}}', '{{platform}}', '{{arch}}'],
-    manifest: LocalSystemManifest as LobeToolManifest,
+    manifest: LocalSystemManifest as NorthCXToolManifest,
   },
   {
     additionalVariables: {},
     expectedHydrated: ['Files from previous sessions may not persist'],
     forbiddenRaw: ['{{sandbox_workspace}}', '{{sandbox_session_files}}'],
-    manifest: CloudSandboxManifest as LobeToolManifest,
+    manifest: CloudSandboxManifest as NorthCXToolManifest,
   },
   {
     additionalVariables: {
@@ -209,12 +209,12 @@ it.each<{
     },
     expectedHydrated: ['Current user: Alice', '- github (oauth)', '{{KEY}}_ACCESS_TOKEN'],
     forbiddenRaw: ['{{username}}', '{{CREDS_LIST}}', '{{creds_sandbox_reachable}}'],
-    manifest: CredsManifest as LobeToolManifest,
+    manifest: CredsManifest as NorthCXToolManifest,
   },
 ])(
   'hydrates templated placeholders and anchors inline additions for $manifest.identifier',
   async ({ additionalVariables, expectedHydrated, forbiddenRaw, manifest }) => {
-    const activator = LobeActivatorManifest as LobeToolManifest;
+    const activator = NorthCXActivatorManifest as NorthCXToolManifest;
     const operationToolSet = {
       enabledToolIds: [activator.identifier],
       manifestMap: { [activator.identifier]: activator, [manifest.identifier]: manifest },

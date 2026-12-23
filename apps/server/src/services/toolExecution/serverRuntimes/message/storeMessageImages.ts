@@ -5,7 +5,7 @@ import type {
   MessageImageResolver,
   MessageToolImage,
 } from '@northcx/builtin-tool-message/executionRuntime';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { ssrfSafeFetch } from '@northcx/ssrf-safe-fetch';
 import { readBlobWithLimit } from '@northcx/utils/imageToBase64';
 import debug from 'debug';
@@ -15,7 +15,7 @@ import { FileService } from '@/server/services/file';
 
 import { resolveContentWorkspaceId } from '../resolveWorkspaceScope';
 
-const log = debug('lobe-server:message-runtime:images');
+const log = debug('northcx-server:message-runtime:images');
 
 /**
  * Hosts whose attachment URLs are public and need no credentials. Slack (`url_private`) and the
@@ -91,7 +91,7 @@ const download = async (candidate: MessageImageCandidate) => {
  */
 export const createMessageImageStore = (context: {
   agentId?: string;
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: string | null;
 }): MessageImageResolver => {

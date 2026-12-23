@@ -1,5 +1,5 @@
 import { checkCanvasStorageQuota } from '@/business/server/canvasStorage';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { FileService } from '@/server/services/file';
 
 import { type CanvasBlobStore, CanvasStorageService } from './storage';
@@ -17,7 +17,7 @@ export const createFileServiceBlobStore = (fileService: FileService): CanvasBlob
 });
 
 export const createCanvasStorageService = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId?: string,
 ) =>

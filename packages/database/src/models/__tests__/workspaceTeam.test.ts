@@ -9,10 +9,10 @@ import {
   workspaceTeamMembers,
   workspaceTeams,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { deriveTeamIdentifier, WorkspaceTeamModel } from '../workspaceTeam';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const ownerId = 'wt-owner';
 const memberId = 'wt-member';

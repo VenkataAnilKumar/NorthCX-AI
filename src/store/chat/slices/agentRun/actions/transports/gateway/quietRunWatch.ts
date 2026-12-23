@@ -6,7 +6,7 @@
  * terminal frame lost while the socket stays open (a dropped gateway push, a
  * hub that never forwarded it) raises no such signal, so the topic kept showing
  * "Task is running on the server" until a full reload, which then showed the
- * persisted reply at once (lobehub#24202). The check is the same
+ * persisted reply at once (northcx#24202). The check is the same
  * server-confirmed one, so a run that is only quiet — a long reasoning pass, a
  * slow tool — reads as still running and the transport keeps waiting.
  */

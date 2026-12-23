@@ -11,7 +11,7 @@ import type { MarketService } from '@/server/services/market';
 import { SkillImportError } from './errors';
 import type { SkillImporter } from './importer';
 
-const log = debug('lobe-chat:service:skill-ensure');
+const log = debug('northcx:service:skill-ensure');
 
 const logEnsureFailure = (
   identifier: string,

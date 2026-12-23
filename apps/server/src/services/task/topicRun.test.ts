@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { TopicRunService } from './topicRun';
 
@@ -21,7 +21,7 @@ describe('TopicRunService', () => {
   // inside the transaction too.
   const db = {
     transaction: async (fn: (tx: unknown) => Promise<unknown>) => fn(db),
-  } as unknown as LobeChatDatabase;
+  } as unknown as NorthCXDatabase;
   const userId = 'user-1';
   const topicId = 'tpc-1';
 

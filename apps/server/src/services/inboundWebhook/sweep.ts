@@ -3,7 +3,7 @@ import { and, eq, inArray, lt, or } from 'drizzle-orm';
 import { getServerDB } from '@/database/core/db-adaptor';
 import { InboundWebhookModel } from '@/database/models/inboundWebhook';
 import { signals } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { redisService } from '@/server/services/redis';
 import { afterUnscoped } from '@/server/utils/scheduleAfterResponse';
@@ -25,7 +25,7 @@ export const FEATURE_OFF_RECHECK_MS = 15 * 60_000;
  * later, so a long run of them cannot fill the front of every sweep's bounded scan and starve the
  * rows behind it. They are maintained within that delay once the feature is back on.
  */
-async function dueForMaintenance(db: LobeChatDatabase) {
+async function dueForMaintenance(db: NorthCXDatabase) {
   const enabledFor = createKindGate();
   const actionable: Awaited<ReturnType<typeof InboundWebhookModel.queryMaintenance>> = [];
   const skippedIds: string[] = [];
@@ -52,7 +52,7 @@ async function dueForMaintenance(db: LobeChatDatabase) {
   return actionable;
 }
 
-export async function sweepInboundWebhooks(db: LobeChatDatabase) {
+export async function sweepInboundWebhooks(db: NorthCXDatabase) {
   const rows = await dueForMaintenance(db);
   const gateKeeper = rows.length ? await KeyVaultsGateKeeper.initWithEnvKey() : undefined;
   let maintained = 0;

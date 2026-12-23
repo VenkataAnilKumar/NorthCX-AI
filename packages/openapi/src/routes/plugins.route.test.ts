@@ -44,11 +44,11 @@ const STRANGER = 'r7-plugins-stranger';
 const WORKSPACE = 'r7-plugins-ws';
 
 const KEYS = {
-  chatOnly: 'sk-lh-r7plugchatonly01',
-  ownerRead: 'sk-lh-r7plugownerread1',
-  ownerWrite: 'sk-lh-r7plugownerwrit1',
-  stranger: 'sk-lh-r7plugstranger01',
-  workspace: 'sk-lh-r7plugworkspace1',
+  chatOnly: 'sk-ncx-r7plugchatonly01',
+  ownerRead: 'sk-ncx-r7plugownerread1',
+  ownerWrite: 'sk-ncx-r7plugownerwrit1',
+  stranger: 'sk-ncx-r7plugstranger01',
+  workspace: 'sk-ncx-r7plugworkspace1',
 } as const;
 
 const call = (

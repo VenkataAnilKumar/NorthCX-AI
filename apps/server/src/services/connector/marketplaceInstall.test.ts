@@ -252,13 +252,13 @@ describe('installMarketplaceMcpConnector', () => {
 
     const outcome = await installMarketplaceMcpConnector(scope, 'remote-mcp', {
       ...httpManifest,
-      deploymentOptions: [httpOption({ headers: { 'X-Client': 'lobehub' } })],
+      deploymentOptions: [httpOption({ headers: { 'X-Client': 'northcx' } })],
     });
 
     expect(outcome).toEqual({ status: 'installed' });
     expect(mcpService.listRawTools).toHaveBeenCalledWith(
       expect.objectContaining({
-        headers: { 'X-Client': 'lobehub' },
+        headers: { 'X-Client': 'northcx' },
         name: 'remote-mcp',
         type: 'http',
         url: 'https://mcp.example.com/mcp',
@@ -273,7 +273,7 @@ describe('installMarketplaceMcpConnector', () => {
       status: 'connected',
     });
     expect(connector.metadata).toMatchObject({
-      customHeaders: { 'X-Client': 'lobehub' },
+      customHeaders: { 'X-Client': 'northcx' },
       marketplaceInstalled: true,
     });
     expect(await pluginRows()).toEqual([]);

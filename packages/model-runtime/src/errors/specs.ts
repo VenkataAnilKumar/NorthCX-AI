@@ -1,23 +1,23 @@
-import type { ILobeAgentRuntimeErrorType } from '@northcx/types';
+import type { INorthCXAgentRuntimeErrorType } from '@northcx/types';
 import { AgentRuntimeErrorType, ChatErrorType } from '@northcx/types';
 
 import type { ErrorAttribution, ErrorCategory, ErrorSeverity } from './taxonomy';
 
 /**
  * Cloud-only business codes live in `ChatErrorType` (not `AgentRuntimeErrorType`)
- * because they're emitted solely by the managed LobeHub Cloud gateway. They're
+ * because they're emitted solely by the managed NorthCX Cloud gateway. They're
  * still classified here, distinguished by the `9` tier digit of their
  * `numericId` (e.g. `E2902`). See `CLOUD_TIER_DIGIT` in `./taxonomy`.
  */
 export type CloudErrorCode =
   | typeof ChatErrorType.FreePlanLimit
   | typeof ChatErrorType.InsufficientBudgetForModel
-  | typeof ChatErrorType.LobeHubModelDeprecated
+  | typeof ChatErrorType.NorthCXModelDeprecated
   | typeof ChatErrorType.SubscriptionPlanLimit
   | typeof ChatErrorType.WorkspaceModelRestricted;
 
 /** Every code the spec table can classify. */
-export type SpecErrorCode = CloudErrorCode | ILobeAgentRuntimeErrorType;
+export type SpecErrorCode = CloudErrorCode | INorthCXAgentRuntimeErrorType;
 
 export interface ErrorCodeSpec {
   attribution: ErrorAttribution;
@@ -374,8 +374,8 @@ export const ERROR_CODE_SPECS: SpecMap = {
     description: 'A user-attached file exceeds the size limit for inlining into the model request.',
   },
   // —— Cloud-only (tier 9) ——
-  [ChatErrorType.LobeHubModelDeprecated]: {
-    code: ChatErrorType.LobeHubModelDeprecated,
+  [ChatErrorType.NorthCXModelDeprecated]: {
+    code: ChatErrorType.NorthCXModelDeprecated,
     numericId: 4901,
     category: 'request',
     severity: 'warning',
@@ -851,7 +851,7 @@ export const ERROR_CODE_SPECS: SpecMap = {
  * `getErrorCodeSpec('QuotaLimitReached')` still resolve to the spec for
  * `RateLimitExceeded` so older callers and stored error records keep working.
  */
-const CODE_ALIASES: Record<string, ILobeAgentRuntimeErrorType> = {
+const CODE_ALIASES: Record<string, INorthCXAgentRuntimeErrorType> = {
   [AgentRuntimeErrorType.QuotaLimitReached]: AgentRuntimeErrorType.RateLimitExceeded,
   // The context-engine throws `PipelineError` (its `error.name`), which lands
   // in stored error records as `errorType: 'PipelineError'`. Resolve it to the

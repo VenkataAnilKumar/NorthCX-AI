@@ -3,7 +3,7 @@ import type {
   AgentItem,
   AgentModelOverride,
   HeterogeneousProviderConfig,
-  LobeAgentAgencyConfig,
+  NorthCXAgentAgencyConfig,
 } from '@northcx/types';
 import {
   applyMemberModelOverrideToHeterogeneousProvider,
@@ -17,7 +17,7 @@ import { useUserStore } from '@/store/user';
 import { userProfileSelectors, workspaceUserSettingsSelectors } from '@/store/user/selectors';
 
 interface CallerHeterogeneousProviderSources {
-  agencyConfig?: Pick<LobeAgentAgencyConfig, 'heterogeneousProvider' | 'modelSelectionPolicy'>;
+  agencyConfig?: Pick<NorthCXAgentAgencyConfig, 'heterogeneousProvider' | 'modelSelectionPolicy'>;
   agent?: Pick<Partial<AgentItem>, 'slug' | 'virtual' | 'visibility' | 'workspaceId'>;
   /** Author or Workspace admin (see `getRuntimeCanManageAgent` / `useAgentManagementAccess`). */
   canManage: boolean;

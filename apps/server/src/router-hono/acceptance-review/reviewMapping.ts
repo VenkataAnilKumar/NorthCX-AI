@@ -10,7 +10,7 @@ import type {
 import { inArray } from 'drizzle-orm';
 
 import { users } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { createEvidenceFileResolver } from '@/server/services/verify/evidenceFiles';
 
 export interface ReviewProjection {
@@ -21,7 +21,7 @@ export interface ReviewProjection {
   task?: { id: string; identifier: string | null; name: string | null } | null;
 }
 
-export const loadAuthors = async (db: LobeChatDatabase, ids: (string | null)[]) => {
+export const loadAuthors = async (db: NorthCXDatabase, ids: (string | null)[]) => {
   const unique = [...new Set(ids.filter((id): id is string => Boolean(id)))];
   const rows = unique.length
     ? await db
@@ -43,7 +43,7 @@ export const loadAuthors = async (db: LobeChatDatabase, ids: (string | null)[]) 
 };
 
 export const screenshotResolver = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   ownerUserId: string,
   workspaceId: string | null,
 ) => {

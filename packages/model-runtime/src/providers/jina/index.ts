@@ -14,7 +14,7 @@ export const params = {
     chatCompletion: () => process.env.DEBUG_JINA_CHAT_COMPLETION === '1',
   },
   models: async ({ client }) => {
-    const { LOBE_DEFAULT_MODEL_LIST } = await import('model-bank');
+    const { NORTHCX_DEFAULT_MODEL_LIST } = await import('model-bank');
 
     const reasoningKeywords = ['deepsearch'];
 
@@ -23,7 +23,7 @@ export const params = {
 
     return modelList
       .map((model) => {
-        const knownModel = LOBE_DEFAULT_MODEL_LIST.find(
+        const knownModel = NORTHCX_DEFAULT_MODEL_LIST.find(
           (m) => model.id.toLowerCase() === m.id.toLowerCase(),
         );
 
@@ -45,4 +45,4 @@ export const params = {
   provider: ModelProvider.Jina,
 } satisfies OpenAICompatibleFactoryOptions;
 
-export const LobeJinaAI = createOpenAICompatibleRuntime(params);
+export const NorthCXJinaAI = createOpenAICompatibleRuntime(params);

@@ -11,11 +11,11 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { KnowledgeBaseModel } from '../knowledgeBase';
 import { createProxyTestDB } from './_proxyTestDB';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'kb-coverage-user';
 const memberId = 'kb-coverage-member';

@@ -7,7 +7,7 @@ import { getServerDB } from '@/database/core/db-adaptor';
 import { AgentModel } from '@/database/models/agent';
 import type { SafeMessengerAccountLink } from '@/database/models/messengerAccountLink';
 import { MessengerAccountLinkModel } from '@/database/models/messengerAccountLink';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AgentBridgeService } from '@/server/services/bot/AgentBridgeService';
 import { buildBotContext } from '@/server/services/bot/buildBotContext';
 import { isWholeGroupChatThreadId } from '@/server/services/bot/isWholeGroupChatThreadId';
@@ -25,12 +25,12 @@ import type { MessengerRouterDeps } from './types';
 import { parseCommand, userIsWorkspaceMember } from './utils';
 import { handleChannelJoin } from './welcome';
 
-const log = debug('lobe-server:messenger:router');
+const log = debug('northcx-server:messenger:router');
 
 export function registerHandlers(
   deps: MessengerRouterDeps,
   bot: Chat<any>,
-  serverDB: LobeChatDatabase,
+  serverDB: NorthCXDatabase,
   client: PlatformClient,
   binder: MessengerPlatformBinder,
   creds: InstallationCredentials,
@@ -410,7 +410,7 @@ export function registerHandlers(
 
   // Channel-join welcome (Slack `member_joined_channel`). Counterpart to the
   // App Home `Messages`-tab welcome in `handleAppHomeOpened` — the marketplace
-  // listing reviewers also test the `/invite @LobeHub` entry point, so the
+  // listing reviewers also test the `/invite @NorthCX` entry point, so the
   // bot must speak up the first time it lands in a channel. Other events
   // (regular members joining) are filtered out by the `botUserId` check.
   bot.onMemberJoinedChannel(async (event) => {
@@ -444,7 +444,7 @@ export async function dispatchToAgent(
   const bridge = new AgentBridgeService(serverDB, link.userId, link.workspaceId ?? undefined);
 
   // Messenger account-link routing already binds platform sender →
-  // LobeHub user; the dispatch only fires for the linked sender. So
+  // NorthCX user; the dispatch only fires for the linked sender. So
   // `isOwner` is true iff the inbound message's `author.userId` matches
   // the linked `platformUserId`. `buildBotContext` enforces the
   // fail-closed default (never trust when either side is missing).

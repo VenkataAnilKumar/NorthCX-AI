@@ -19,7 +19,7 @@ import {
 } from 'drizzle-orm';
 
 import { messages, topicAnalyses, type TopicAnalysisItem, topics } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { notTrashed } from '../utils/softDelete';
 import { topicSummaryEligibleMessage } from './topicSummary';
 
@@ -82,7 +82,7 @@ export const decodeReviewedTopicAnalysisCursor = (
 /** Topic classifications owned by one user, scoped to a workspace when given. */
 export class TopicAnalysisModel {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}
@@ -249,7 +249,7 @@ export class TopicAnalysisModel {
 
   /** The analysis of a topic under a taxonomy version, whoever owns the topic. */
   static findByTopicVersion = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     topicId: string,
     taxonomyVersion: string,
   ): Promise<TopicAnalysisItem | undefined> => {
@@ -272,7 +272,7 @@ export class TopicAnalysisModel {
    * analysis under that taxonomy version.
    */
   static setReview = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     { review, source, taxonomyVersion, topicId }: SetTopicAnalysisReviewParams,
   ): Promise<TopicAnalysisItem | null> => {
     const next = review
@@ -295,7 +295,7 @@ export class TopicAnalysisModel {
    * source's review time, or by the later of both sources' when no source is given.
    */
   static listReviewed = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     { cursor, limit, source, taxonomyVersion }: ListReviewedTopicAnalysesParams,
   ): Promise<{ items: TopicAnalysisItem[]; nextCursor: string | null }> => {
     const after = cursor ? decodeReviewedTopicAnalysisCursor(cursor) : null;

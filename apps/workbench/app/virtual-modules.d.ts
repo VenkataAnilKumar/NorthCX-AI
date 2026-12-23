@@ -5,4 +5,4 @@ declare module 'virtual:react-router/server-build' {
   export = build;
 }
 
-declare module 'virtual:lobe-stylex-dev-css' {}
+declare module 'virtual:northcx-stylex-dev-css' {}

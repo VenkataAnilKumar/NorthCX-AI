@@ -37,7 +37,7 @@ const styles = stylex.create({
     backgroundColor: cssVar.colorFillQuaternary,
     borderRadius: cssVar.borderRadius,
     paddingBlock: '8px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
   },
 });
 

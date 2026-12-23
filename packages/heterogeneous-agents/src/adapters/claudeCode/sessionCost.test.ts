@@ -69,7 +69,7 @@ describe('readTranscriptSessionCost', () => {
   });
 
   it('returns undefined for a transcript without cost-state or a missing file', async () => {
-    // a transcript LobeHub rebuilt after CC's GC carries no cost-state
+    // a transcript NorthCX rebuilt after CC's GC carries no cost-state
     const file = await writeTranscript([turn('a'), turn('b')]);
 
     expect(await readTranscriptSessionCost(file)).toBeUndefined();

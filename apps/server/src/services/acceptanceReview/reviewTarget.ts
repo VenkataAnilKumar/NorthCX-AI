@@ -1,6 +1,6 @@
 import { acceptanceReviewFromResource, siteReviewFromResource } from '@northcx/const';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { findSiteForOrigin } from '@/server/services/projectReview/sites';
 
 import { resolveReviewAccess } from './access';
@@ -25,7 +25,7 @@ export type ReviewTarget =
     };
 
 export async function describeReviewTarget(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string | null | undefined,
   resource: unknown,
 ): Promise<ReviewTarget> {

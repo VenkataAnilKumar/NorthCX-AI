@@ -8,7 +8,7 @@ import {
   applyModelExtendParams,
   resolveEffectiveReasoningChatConfig,
 } from '@northcx/model-runtime/utils/modelExtendParams';
-import type { LobeAgentChatConfig } from '@northcx/types';
+import type { NorthCXAgentChatConfig } from '@northcx/types';
 import { normalizeAgentChatConfigMode } from '@northcx/types';
 import debug from 'debug';
 import {
@@ -298,7 +298,7 @@ export const resolveModelParams = async (
   providers: ModelParamsProviders,
 ): Promise<ResolvedModelParams> => {
   const { model, provider } = request;
-  const chatConfig: LobeAgentChatConfig | undefined = request.agent.chatConfig ?? undefined;
+  const chatConfig: NorthCXAgentChatConfig | undefined = request.agent.chatConfig ?? undefined;
   const extendParamList = await resolveModelExtendParamList(request, providers);
   const {
     canonicalModelCard,
@@ -312,13 +312,13 @@ export const resolveModelParams = async (
 
   const modelKnowledgeCutoff =
     modelCard?.knowledgeCutoff ??
-    (provider === ModelProvider.LobeHub ? canonicalModelCard?.knowledgeCutoff : undefined) ??
+    (provider === ModelProvider.NorthCX ? canonicalModelCard?.knowledgeCutoff : undefined) ??
     undefined;
   // A user-set display name wins, matching the client list merge.
   const modelDisplayName =
     userModelRow?.displayName ??
     modelCard?.displayName ??
-    (provider === ModelProvider.LobeHub ? canonicalModelCard?.displayName : undefined) ??
+    (provider === ModelProvider.NorthCX ? canonicalModelCard?.displayName : undefined) ??
     undefined;
 
   const modelChatConfig = await resolveModelChatConfig(request, providers, {
@@ -334,7 +334,7 @@ export const resolveModelParams = async (
       : (preserveThinkingOverride ?? undefined);
   // A model with an effort control always resolves, so its card default is sent
   // even when nothing else is configured.
-  const effectiveChatConfig: LobeAgentChatConfig | undefined =
+  const effectiveChatConfig: NorthCXAgentChatConfig | undefined =
     chatConfig || modelChatConfig || subAgentChatConfigOverride || modelReasoningEffort
       ? resolveEffectiveReasoningChatConfig({
           agentChatConfig: chatConfig ?? {},

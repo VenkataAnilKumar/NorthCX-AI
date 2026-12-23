@@ -1,5 +1,5 @@
 import { PageAgentIdentifier } from '@northcx/builtin-tool-page-agent';
-import type { LobeToolManifest, MessagesEngineParams } from '@northcx/context-engine';
+import type { MessagesEngineParams, NorthCXToolManifest } from '@northcx/context-engine';
 import { ModelProvider } from 'model-bank/modelProvider';
 
 import type { ContextSnapshot } from './types';
@@ -15,7 +15,7 @@ const toolAnchoringProviders = new Set<string>([
   ModelProvider.OpenAI,
   ModelProvider.ChatGPT,
   ModelProvider.DeepSeek,
-  ModelProvider.LobeHub,
+  ModelProvider.NorthCX,
 ]);
 
 const CURRENT_DATE_LINE = /Current date: \d{4}-\d{2}-\d{2}/g;
@@ -26,10 +26,10 @@ const CURRENT_DATE_LINE = /Current date: \d{4}-\d{2}-\d{2}/g;
  * sees one consistent "today".
  */
 const pinManifestDates = (
-  manifests: LobeToolManifest[] | undefined,
+  manifests: NorthCXToolManifest[] | undefined,
   clock: Date,
   timezone: string,
-): LobeToolManifest[] | undefined => {
+): NorthCXToolManifest[] | undefined => {
   if (!manifests) return manifests;
   const date = new Intl.DateTimeFormat('en-CA', {
     day: '2-digit',

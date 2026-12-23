@@ -10,7 +10,7 @@ import { FileModel } from '@/database/models/file';
 import { PushLiveActivityModel, PushTokenModel } from '@/database/models/pushToken';
 import { TopicModel } from '@/database/models/topic';
 import { agentOperations, messages, messagesFiles, pushTokens, topics } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { TopicAccessRow } from '@/server/routers/lambda/_helpers/conversationResourceGuard';
 import {
   assertCanUseTopicTargets,
@@ -174,7 +174,7 @@ export class ImRestService extends BaseService {
   private readonly oauthClientId?: string;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string | null,
     workspaceId?: string,
     caller: { apiKeyId?: string; oauthClientId?: string } = {},

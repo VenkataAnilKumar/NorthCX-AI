@@ -9,7 +9,7 @@ describe('resolveBriefArtifactTarget', () => {
     // The id is an `agent_documents` id: opened as a page it is a 404.
     expect(
       resolveBriefArtifactTarget(
-        { id: SKILL_AGENT_DOCUMENT_ID, kind: 'skill', title: 'LOBE Marker Cleanup' },
+        { id: SKILL_AGENT_DOCUMENT_ID, kind: 'skill', title: 'NORTHCX Marker Cleanup' },
         'agt_reviewed',
       ),
     ).toEqual({ agentDocumentId: SKILL_AGENT_DOCUMENT_ID, agentId: 'agt_reviewed', type: 'skill' });

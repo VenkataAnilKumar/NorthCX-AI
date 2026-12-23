@@ -16,7 +16,7 @@ while (Date.now() < end);
 process.send({ type: 'result', value: 'done' });
 `;
 
-const SHARED_RUNNER_KEY = Symbol.for('lobehub.fileParse.sharedRunner');
+const SHARED_RUNNER_KEY = Symbol.for('northcx.fileParse.sharedRunner');
 
 let dir: string;
 let workerPath: string;

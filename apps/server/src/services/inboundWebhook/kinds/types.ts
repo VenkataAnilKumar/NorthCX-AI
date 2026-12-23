@@ -12,11 +12,11 @@ import type {
   InboundWebhookView,
   InboundWebhookViewOf,
 } from '@/database/models/inboundWebhook';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { resolveForegroundInterventionConfig } from '@/server/services/aiAgent/foregroundIntervention';
 
 export interface InboundWebhookContext<K extends InboundWebhookKind = InboundWebhookKind> {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /** Request-local kind gate snapshot, evaluated for row.userId by a batch/check caller. */
   featureEnabled?: boolean;
   model: InboundWebhookModel;

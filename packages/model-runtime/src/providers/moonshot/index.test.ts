@@ -6,9 +6,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   anthropicParams,
   fetchMoonshotModels,
-  LobeMoonshotAI,
-  LobeMoonshotAnthropicAI,
-  LobeMoonshotOpenAI,
+  NorthCXMoonshotAI,
+  NorthCXMoonshotAnthropicAI,
+  NorthCXMoonshotOpenAI,
 } from './index';
 
 const { loadModelsMock } = vi.hoisted(() => ({
@@ -30,7 +30,7 @@ beforeEach(() => {
   loadModelsMock.mockResolvedValue([]);
 });
 
-describe('LobeMoonshotAI', () => {
+describe('NorthCXMoonshotAI', () => {
   const createRuntime = ({
     baseURL,
     sdkType,
@@ -38,7 +38,7 @@ describe('LobeMoonshotAI', () => {
     baseURL?: string;
     sdkType?: string;
   } = {}) =>
-    new LobeMoonshotAI({
+    new NorthCXMoonshotAI({
       apiKey: 'test',
       ...(baseURL ? { baseURL } : {}),
       ...(sdkType ? { sdkType } : {}),
@@ -66,35 +66,35 @@ describe('LobeMoonshotAI', () => {
       const router = await resolveRouter();
 
       expect(router.apiType).toBe('openai');
-      expect(router.runtime).toBe(LobeMoonshotOpenAI);
+      expect(router.runtime).toBe(NorthCXMoonshotOpenAI);
     });
 
     it('should route to OpenAI format when baseURL ends with /v1', async () => {
       const router = await resolveRouter(defaultOpenAIBaseURL);
 
       expect(router.apiType).toBe('openai');
-      expect(router.runtime).toBe(LobeMoonshotOpenAI);
+      expect(router.runtime).toBe(NorthCXMoonshotOpenAI);
     });
 
     it('should route to Anthropic format when baseURL ends with /anthropic', async () => {
       const router = await resolveRouter(anthropicBaseURL);
 
       expect(router.apiType).toBe('anthropic');
-      expect(router.runtime).toBe(LobeMoonshotAnthropicAI);
+      expect(router.runtime).toBe(NorthCXMoonshotAnthropicAI);
     });
 
     it('should route to Anthropic format when baseURL ends with /anthropic/', async () => {
       const router = await resolveRouter(`${anthropicBaseURL}/`);
 
       expect(router.apiType).toBe('anthropic');
-      expect(router.runtime).toBe(LobeMoonshotAnthropicAI);
+      expect(router.runtime).toBe(NorthCXMoonshotAnthropicAI);
     });
 
     it('should route to Anthropic format when sdkType is anthropic', async () => {
       const router = await resolveRouter('https://aihubmix.com/v1/messages', 'anthropic');
 
       expect(router.apiType).toBe('anthropic');
-      expect(router.runtime).toBe(LobeMoonshotAnthropicAI);
+      expect(router.runtime).toBe(NorthCXMoonshotAnthropicAI);
     });
 
     it('should normalize /v1/messages before creating an Anthropic SDK runtime', async () => {
@@ -102,10 +102,10 @@ describe('LobeMoonshotAI', () => {
         'https://aihubmix.com/v1/messages',
         'anthropic',
       );
-      const runtime = new LobeMoonshotAnthropicAI({ apiKey: 'test', baseURL: option.baseURL });
+      const runtime = new NorthCXMoonshotAnthropicAI({ apiKey: 'test', baseURL: option.baseURL });
 
       expect(option.baseURL).toBe('https://aihubmix.com');
-      expect(runtime).toBeInstanceOf(LobeMoonshotAnthropicAI);
+      expect(runtime).toBeInstanceOf(NorthCXMoonshotAnthropicAI);
       expect((runtime as any).baseURL).toBe('https://aihubmix.com');
     });
 
@@ -114,10 +114,10 @@ describe('LobeMoonshotAI', () => {
         'https://api.moonshot.cn/anthropic/v1/messages',
         'anthropic',
       );
-      const runtime = new LobeMoonshotAnthropicAI({ apiKey: 'test', baseURL: option.baseURL });
+      const runtime = new NorthCXMoonshotAnthropicAI({ apiKey: 'test', baseURL: option.baseURL });
 
       expect(option.baseURL).toBe(anthropicBaseURL);
-      expect(runtime).toBeInstanceOf(LobeMoonshotAnthropicAI);
+      expect(runtime).toBeInstanceOf(NorthCXMoonshotAnthropicAI);
       expect((runtime as any).baseURL).toBe(anthropicBaseURL);
     });
 
@@ -125,7 +125,7 @@ describe('LobeMoonshotAI', () => {
       const router = await resolveRouter(anthropicBaseURL, 'openai');
 
       expect(router.apiType).toBe('openai');
-      expect(router.runtime).toBe(LobeMoonshotOpenAI);
+      expect(router.runtime).toBe(NorthCXMoonshotOpenAI);
     });
 
     it('should reject unsupported sdkType values', async () => {
@@ -183,8 +183,8 @@ describe('LobeMoonshotAI', () => {
   });
 });
 
-describe('LobeMoonshotOpenAI', () => {
-  let instance: InstanceType<typeof LobeMoonshotOpenAI>;
+describe('NorthCXMoonshotOpenAI', () => {
+  let instance: InstanceType<typeof NorthCXMoonshotOpenAI>;
 
   const getLastRequestPayload = () => {
     const calls = ((instance as any).client.chat.completions.create as Mock).mock.calls;
@@ -192,7 +192,7 @@ describe('LobeMoonshotOpenAI', () => {
   };
 
   beforeEach(() => {
-    instance = new LobeMoonshotOpenAI({ apiKey: 'test' });
+    instance = new NorthCXMoonshotOpenAI({ apiKey: 'test' });
 
     vi.spyOn((instance as any).client.chat.completions, 'create').mockResolvedValue(
       new ReadableStream() as any,
@@ -205,8 +205,8 @@ describe('LobeMoonshotOpenAI', () => {
 
   describe('init', () => {
     it('should correctly initialize with an API key', async () => {
-      const runtime = new LobeMoonshotOpenAI({ apiKey: 'test_api_key' });
-      expect(runtime).toBeInstanceOf(LobeMoonshotOpenAI);
+      const runtime = new NorthCXMoonshotOpenAI({ apiKey: 'test_api_key' });
+      expect(runtime).toBeInstanceOf(NorthCXMoonshotOpenAI);
       expect((runtime as any).baseURL).toEqual(defaultOpenAIBaseURL);
     });
   });
@@ -553,7 +553,7 @@ describe('LobeMoonshotOpenAI', () => {
         );
 
         const payload = getLastRequestPayload();
-        expect(payload.prompt_cache_key).toBe('lobe:user-abc:kimi-k2.6');
+        expect(payload.prompt_cache_key).toBe('northcx:user-abc:kimi-k2.6');
       });
 
       it('should not inject prompt_cache_key when user is not provided', async () => {
@@ -569,8 +569,8 @@ describe('LobeMoonshotOpenAI', () => {
   });
 });
 
-describe('LobeMoonshotAnthropicAI', () => {
-  let instance: InstanceType<typeof LobeMoonshotAnthropicAI>;
+describe('NorthCXMoonshotAnthropicAI', () => {
+  let instance: InstanceType<typeof NorthCXMoonshotAnthropicAI>;
 
   const getLastRequestPayload = () => {
     const calls = ((instance as any).client.messages.create as Mock).mock.calls;
@@ -578,7 +578,7 @@ describe('LobeMoonshotAnthropicAI', () => {
   };
 
   beforeEach(() => {
-    instance = new LobeMoonshotAnthropicAI({ apiKey: 'test' });
+    instance = new NorthCXMoonshotAnthropicAI({ apiKey: 'test' });
 
     vi.spyOn((instance as any).client.messages, 'create').mockResolvedValue(
       new ReadableStream() as any,
@@ -591,8 +591,8 @@ describe('LobeMoonshotAnthropicAI', () => {
 
   describe('init', () => {
     it('should correctly initialize with an API key', async () => {
-      const runtime = new LobeMoonshotAnthropicAI({ apiKey: 'test_api_key' });
-      expect(runtime).toBeInstanceOf(LobeMoonshotAnthropicAI);
+      const runtime = new NorthCXMoonshotAnthropicAI({ apiKey: 'test_api_key' });
+      expect(runtime).toBeInstanceOf(NorthCXMoonshotAnthropicAI);
       expect((runtime as any).baseURL).toEqual(anthropicBaseURL);
     });
   });

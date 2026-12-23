@@ -1,8 +1,8 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type {
   AgentDeviceOverride,
   DeviceBoundAgentItem,
-  LobeAgentAgencyConfig,
+  NorthCXAgentAgencyConfig,
 } from '@northcx/types';
 import { resolveAgentAgencyConfig } from '@northcx/types';
 import pMap from 'p-map';
@@ -19,12 +19,12 @@ const PERMISSION_LOOKUP_CONCURRENCY = 5;
  * honoured by the `device` and `local` targets: it intentionally lingers after
  * switching to the sandbox or `none`, and `auto` treats it as stale.
  */
-const routedDeviceId = (config: LobeAgentAgencyConfig | undefined): string | undefined =>
+const routedDeviceId = (config: NorthCXAgentAgencyConfig | undefined): string | undefined =>
   config?.executionTarget === 'device' || config?.executionTarget === 'local'
     ? config.boundDeviceId
     : undefined;
 
-const routesToDevice = (config: LobeAgentAgencyConfig | undefined, deviceId: string) =>
+const routesToDevice = (config: NorthCXAgentAgencyConfig | undefined, deviceId: string) =>
   routedDeviceId(config) === deviceId;
 
 /**
@@ -79,7 +79,7 @@ const resolveManagedAgentIds = async ({
   userId,
 }: {
   candidates: DeviceBindingCandidate[];
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   overrides: Record<string, AgentDeviceOverride>;
   userId: string;
 }): Promise<Set<string>> => {
@@ -125,7 +125,7 @@ export const loadDeviceBoundAgents = async ({
   userId,
   workspaceId,
 }: {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   deviceId: string;
   userId: string;
   workspaceId?: string;
@@ -189,7 +189,7 @@ export const loadAgentDeviceBindings = async ({
   workspaceId,
 }: {
   agentIds: string[];
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   userId: string;
   workspaceId?: string;
 }): Promise<Record<string, string>> => {

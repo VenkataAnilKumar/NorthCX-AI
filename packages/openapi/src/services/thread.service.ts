@@ -4,7 +4,7 @@ import { and, eq, isNull } from 'drizzle-orm';
 import { MessageModel } from '@/database/models/message';
 import { ThreadModel } from '@/database/models/thread';
 import { messages, threads, topics } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { assertCanUseTopicTargets } from '@/server/routers/lambda/_helpers/conversationResourceGuard';
 import { assertCreatorTopicTargets } from '@/server/routers/lambda/_helpers/shareVisitorTargetGuard';
 import { markdownToTxt } from '@/utils/markdownToTxt';
@@ -31,7 +31,7 @@ const THREAD_COLUMNS = {
  * addressed through its topic, so a thread id from another topic is a 404.
  */
 export class ThreadService extends BaseService {
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
   }
 

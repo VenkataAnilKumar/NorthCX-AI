@@ -8,7 +8,7 @@ import { eq, sql } from 'drizzle-orm';
 
 import type { ScmChangeRequestItem } from '@/database/schemas';
 import { acceptances } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import type { ParsedChangeRequestUrl } from '../scm/changeRequestUrl';
 
@@ -53,7 +53,7 @@ export const removePullRequestLink = (
  * (or a concurrent rename). Returns `null` when `update` declines.
  */
 export const updateAcceptancePullRequests = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   acceptanceId: string,
   update: (links: AcceptancePullRequestLink[] | undefined) => AcceptancePullRequestLink[] | null,
   /**
@@ -61,7 +61,7 @@ export const updateAcceptancePullRequests = async (
    * the same row lock — so an overlapping link and unlink of one PR cannot
    * leave the links and those writes disagreeing.
    */
-  alongside?: (tx: LobeChatDatabase) => Promise<void>,
+  alongside?: (tx: NorthCXDatabase) => Promise<void>,
 ): Promise<AcceptancePullRequestLink[] | null> =>
   db.transaction(async (tx) => {
     const [row] = await tx
@@ -80,7 +80,7 @@ export const updateAcceptancePullRequests = async (
         updatedAt: new Date(),
       })
       .where(eq(acceptances.id, acceptanceId));
-    await alongside?.(tx as unknown as LobeChatDatabase);
+    await alongside?.(tx as unknown as NorthCXDatabase);
     return next;
   });
 

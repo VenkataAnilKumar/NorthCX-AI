@@ -8,7 +8,7 @@ import { AiAgentService } from '@/server/services/aiAgent';
 
 import { resolveOperationOwner } from './resolveOperationOwner';
 
-const log = debug('lobe-server:agent:shell-expire');
+const log = debug('northcx-server:agent:shell-expire');
 
 interface ShellExpireBody {
   operationId?: string;

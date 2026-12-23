@@ -1,6 +1,6 @@
 export type TTSServer = 'openai';
 
-export interface LobeAgentTTSConfig {
+export interface NorthCXAgentTTSConfig {
   showAllLocaleVoice?: boolean;
   ttsService: TTSServer;
   voice: {

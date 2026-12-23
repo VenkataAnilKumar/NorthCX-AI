@@ -44,7 +44,7 @@ describe('internal JWT key rotation', () => {
   });
 
   const signToken = (key: (typeof keys)[keyof typeof keys], kid: string | null = key.kid) =>
-    new SignJWT({ purpose: 'lobe-internal-call' })
+    new SignJWT({ purpose: 'northcx-internal-call' })
       .setProtectedHeader(kid === null ? { alg: 'RS256' } : { alg: 'RS256', kid })
       .setIssuedAt()
       .setExpirationTime('5m')
@@ -57,8 +57,8 @@ describe('internal JWT key rotation', () => {
       purpose: 'hetero-operation',
     })
       .setProtectedHeader(kid === null ? { alg: 'RS256' } : { alg: 'RS256', kid })
-      .setIssuer('urn:lobehub:internal')
-      .setAudience('urn:lobehub:hetero-operation')
+      .setIssuer('urn:northcx:internal')
+      .setAudience('urn:northcx:hetero-operation')
       .setSubject('user-1')
       .setJti('jwt-1')
       .setIssuedAt()
@@ -142,7 +142,7 @@ describe('internal JWT key rotation', () => {
       const { validateInternalJWT } = await import('./internalJwt');
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
       const iat = Math.floor(Date.now() / 1000) - 60;
-      const token = await new SignJWT({ purpose: 'lobe-internal-call' })
+      const token = await new SignJWT({ purpose: 'northcx-internal-call' })
         .setProtectedHeader({ alg: 'RS256', kid: keys.new.kid })
         .setIssuedAt(iat)
         .setExpirationTime(iat + 5)

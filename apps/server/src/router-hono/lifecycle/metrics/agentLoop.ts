@@ -3,10 +3,10 @@
  * through two process-wide keys instead of an import, like the database pool registry: route
  * bundles and this lifecycle can live in different module contexts.
  *
- * - `Symbol.for('lobehub.agentLoopObservation')`: the OSS registry, created by the first agent step.
+ * - `Symbol.for('northcx.agentLoopObservation')`: the OSS registry, created by the first agent step.
  *   Read at call time; absent before any step ran (or on an OSS build without it), when every
  *   call here is a no-op.
- * - `Symbol.for('lobehub.agentLoopObservers')`: observers this lifecycle owns. The OSS code hands
+ * - `Symbol.for('northcx.agentLoopObservers')`: observers this lifecycle owns. The OSS code hands
  *   them a summary of every step, delivery, run stop and step-lock heartbeat. The executing-runs
  *   gauge reads the registry's `active` phases at scrape time.
  *
@@ -15,8 +15,8 @@
  */
 import { Counter, Gauge, Histogram, type Registry } from '@prometheus-io/client';
 
-const OBSERVATION_KEY = Symbol.for('lobehub.agentLoopObservation');
-const OBSERVERS_KEY = Symbol.for('lobehub.agentLoopObservers');
+const OBSERVATION_KEY = Symbol.for('northcx.agentLoopObservation');
+const OBSERVERS_KEY = Symbol.for('northcx.agentLoopObservers');
 
 type IoResource = 'db' | 'redis' | 's3';
 
@@ -155,60 +155,60 @@ export const installAgentLoopMetrics = (registers: Registry[]) => {
     buckets: AGENT_PHASE_BUCKETS,
     help: 'Agent step phase duration per step (wall clock). `runStep` holds the LLM call and tool execution; `llm.*` and `tool` are parts of it; `untimed` is step time outside any phase.',
     labelNames: ['phase'] as const,
-    name: 'lobehub_agent_step_phase_seconds',
+    name: 'northcx_agent_step_phase_seconds',
     registers,
   });
   const steps = new Counter({
     help: 'Agent steps by how they ended: executed ran the LLM or tools; the others returned before that.',
     labelNames: ['exit'] as const,
-    name: 'lobehub_agent_steps_total',
+    name: 'northcx_agent_steps_total',
     registers,
   });
   const ioSeconds = new Counter({
     help: 'Time agent steps spent in database statements, Redis commands and S3 requests, by the step phase that issued them.',
     labelNames: ['phase', 'resource'] as const,
-    name: 'lobehub_agent_step_io_seconds_total',
+    name: 'northcx_agent_step_io_seconds_total',
     registers,
   });
   const ioCalls = new Counter({
     help: 'Database statements, Redis commands and S3 requests issued by agent steps, by step phase.',
     labelNames: ['phase', 'resource'] as const,
-    name: 'lobehub_agent_step_io_calls_total',
+    name: 'northcx_agent_step_io_calls_total',
     registers,
   });
   const cpuSeconds = new Counter({
     help: 'Main-thread time of known synchronous stretches inside agent steps (trace encode, replay parse, message diff, ...).',
     labelNames: ['name'] as const,
-    name: 'lobehub_agent_step_cpu_seconds_total',
+    name: 'northcx_agent_step_cpu_seconds_total',
     registers,
   });
   const ttft = new Histogram({
     buckets: AGENT_PHASE_BUCKETS,
     help: 'Time from the start of an agent LLM call to its first streamed chunk.',
-    name: 'lobehub_agent_llm_ttft_seconds',
+    name: 'northcx_agent_llm_ttft_seconds',
     registers,
   });
   const deliveries = new Counter({
     help: 'Queue deliveries of the agent step endpoint by outcome: executed, re-queued or 429 on a held step lock, a stale or skipped step, ...',
     labelNames: ['outcome'] as const,
-    name: 'lobehub_agent_deliveries_total',
+    name: 'northcx_agent_deliveries_total',
     registers,
   });
   const queueLag = new Histogram({
     buckets: AGENT_QUEUE_LAG_BUCKETS,
-    help: 'Agent step delivery lag: arrival minus the publish time and its requested delay. Includes queue retries (see lobehub_agent_delivery_retries_total).',
-    name: 'lobehub_agent_delivery_queue_lag_seconds',
+    help: 'Agent step delivery lag: arrival minus the publish time and its requested delay. Includes queue retries (see northcx_agent_delivery_retries_total).',
+    name: 'northcx_agent_delivery_queue_lag_seconds',
     registers,
   });
   const retries = new Counter({
     help: 'Agent step deliveries that were queue retries (Upstash-Retried > 0).',
-    name: 'lobehub_agent_delivery_retries_total',
+    name: 'northcx_agent_delivery_retries_total',
     registers,
   });
   const heartbeat = new Histogram({
     buckets: AGENT_HEARTBEAT_BUCKETS,
     help: 'Actual interval between agent step lock heartbeats (scheduled every 30 s); longer means the event loop was blocked.',
-    name: 'lobehub_agent_step_lock_heartbeat_interval_seconds',
+    name: 'northcx_agent_step_lock_heartbeat_interval_seconds',
     registers,
   });
 
@@ -217,20 +217,20 @@ export const installAgentLoopMetrics = (registers: Registry[]) => {
       this.set(countExecutingAgentRuns());
     },
     help: 'Agent runs with a step executing on this Pod at scrape time (in an LLM call, a tool, a DB write, ...). Runs queued between steps or waiting for a human, an async tool or a client are not counted. Sum over Pods for the cluster.',
-    name: 'lobehub_agent_runs_executing',
+    name: 'northcx_agent_runs_executing',
     registers,
   });
   const runsStopped = new Counter({
     help: 'Agent runs that stopped on this Pod, by state status: done, error and interrupted end the run; waiting_* park it until a human, an async tool or a client resumes it (a resumed run counts again when it stops).',
     labelNames: ['status'] as const,
-    name: 'lobehub_agent_runs_stopped_total',
+    name: 'northcx_agent_runs_stopped_total',
     registers,
   });
   const runWall = new Histogram({
     buckets: AGENT_RUN_WALL_BUCKETS,
     help: 'Wall time of agent runs that ended (done, error, interrupted), from creation to the end, waits included.',
     labelNames: ['status'] as const,
-    name: 'lobehub_agent_run_wall_seconds',
+    name: 'northcx_agent_run_wall_seconds',
     registers,
   });
 

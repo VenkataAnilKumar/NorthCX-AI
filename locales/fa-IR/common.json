@@ -79,7 +79,7 @@
   "cmdk.askAIHeadingEmpty": "یک ویژگی هوش مصنوعی انتخاب کنید",
   "cmdk.askAgentHeading": "پرسیدن از نماینده",
   "cmdk.askAgentPlaceholder": "از {{agent}} چیزی بپرسید...",
-  "cmdk.askLobeAI": "پرسیدن از NorthCX AI",
+  "cmdk.askNorthCXAI": "پرسیدن از NorthCX AI",
   "cmdk.communitySupport": "پشتیبانی انجمن",
   "cmdk.contactUs": "تماس با ما",
   "cmdk.context.agent": "عامل",

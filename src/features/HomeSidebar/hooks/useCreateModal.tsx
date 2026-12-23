@@ -231,7 +231,7 @@ const SkillInstalledPanel = memo<SkillInstalledPanelProps>(({ onClose, onOpenSki
           </Button>
         )}
         <Button variant={'primary'} onClick={onClose}>
-          {t('createModal.skillSuggestion.actions.tryInLobeAI')}
+          {t('createModal.skillSuggestion.actions.tryInNorthCXAI')}
         </Button>
       </Flexbox>
     </Flexbox>
@@ -335,7 +335,7 @@ export interface CreateAgentModalProps {
   onCreateBlank: (options?: CreateAgentModalSubmitOptions) => Promise<void> | void;
   onOpenSkills?: (identifier: string) => void;
   onSubmit: (prompt: string, options?: CreateAgentModalSubmitOptions) => Promise<void> | void;
-  onTryInLobeAI?: () => Promise<void> | void;
+  onTryInNorthCXAI?: () => Promise<void> | void;
   type: 'agent' | 'group';
   /**
    * Shows the "Private / Workspace" field, starting from this context (the
@@ -353,7 +353,7 @@ export const CreateAgentModal = memo<CreateAgentModalProps>(
     onOpenSkills,
     onSubmit,
     onCreateBlank,
-    onTryInLobeAI,
+    onTryInNorthCXAI,
     visibility,
   }) => {
     const { t } = useTranslation('chat');
@@ -518,13 +518,13 @@ export const CreateAgentModal = memo<CreateAgentModalProps>(
       [onOpenSkills, trackSkillSuggestionAction],
     );
 
-    const handleTryInLobeAI = useCallback(() => {
+    const handleTryInNorthCXAI = useCallback(() => {
       if (installedSkill) {
-        trackSkillSuggestionAction('try_in_lobeai_clicked', installedSkill.identifier);
-        void onTryInLobeAI?.();
+        trackSkillSuggestionAction('try_in_northcxai_clicked', installedSkill.identifier);
+        void onTryInNorthCXAI?.();
       }
       handleClose();
-    }, [handleClose, installedSkill, onTryInLobeAI, trackSkillSuggestionAction]);
+    }, [handleClose, installedSkill, onTryInNorthCXAI, trackSkillSuggestionAction]);
 
     const handleCreateBlank = useCallback(async () => {
       if (loading) return;
@@ -580,7 +580,7 @@ export const CreateAgentModal = memo<CreateAgentModalProps>(
             </Flexbox>
             <SkillInstalledPanel
               skill={installedSkill}
-              onClose={handleTryInLobeAI}
+              onClose={handleTryInNorthCXAI}
               onOpenSkills={onOpenSkills ? handleOpenInstalledSkill : undefined}
             />
           </Flexbox>

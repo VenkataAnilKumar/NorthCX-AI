@@ -15,7 +15,7 @@ const makeExecutor = (onDocumentsMutated: (params: { documentId?: string }) => v
 const ctx = (apiName: string, success: boolean): ToolAfterCallContext =>
   ({
     apiName,
-    identifier: 'lobe-agent-documents',
+    identifier: 'northcx-agent-documents',
     params: {},
     result: { success },
     toolCallId: 'call_1',

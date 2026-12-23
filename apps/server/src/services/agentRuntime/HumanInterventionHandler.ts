@@ -2,11 +2,11 @@ import type { AgentRuntimeContext } from '@northcx/agent-runtime';
 import debug from 'debug';
 
 import type { MessageModel } from '@/database/models/message';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { hookDispatcher } from './hooks';
 
-const log = debug('lobe-server:human-intervention-handler');
+const log = debug('northcx-server:human-intervention-handler');
 
 export interface InterventionInput {
   approvedToolCall?: any;
@@ -39,7 +39,7 @@ export interface InterventionResult {
  */
 export class HumanInterventionHandler {
   constructor(
-    private readonly serverDB: LobeChatDatabase,
+    private readonly serverDB: NorthCXDatabase,
     private readonly messageModel: MessageModel,
   ) {}
 

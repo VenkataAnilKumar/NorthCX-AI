@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createProjectToolService } from '../toolService';
@@ -77,7 +77,7 @@ const directory = (id: string, sortOrder: number, deviceId = 'dev-1') => ({
 });
 
 const create = (topicId?: string) =>
-  createProjectToolService({} as LobeChatDatabase, {
+  createProjectToolService({} as NorthCXDatabase, {
     projectId: 'project-1',
     topicId,
     userId: 'user-1',
@@ -156,7 +156,7 @@ describe('createProjectToolService', () => {
 
 describe('write permission', () => {
   const inWorkspace = () =>
-    createProjectToolService({} as LobeChatDatabase, {
+    createProjectToolService({} as NorthCXDatabase, {
       projectId: 'project-1',
       userId: 'user-1',
       workspaceId: 'ws-1',
@@ -218,7 +218,7 @@ describe('switchRunner', () => {
     state.stat = { exists: true, isDirectory: true };
 
     await expect(
-      createProjectToolService({} as LobeChatDatabase, {
+      createProjectToolService({} as NorthCXDatabase, {
         projectId: 'project-1',
         topicId: 'topic-1',
         userId: 'user-1',
@@ -264,7 +264,7 @@ describe('switchToPersonalDevice', () => {
     scope: 'workspace',
   };
   const createInWorkspace = (topicId?: string) =>
-    createProjectToolService({} as LobeChatDatabase, {
+    createProjectToolService({} as NorthCXDatabase, {
       projectId: 'project-1',
       topicId,
       userId: 'user-1',

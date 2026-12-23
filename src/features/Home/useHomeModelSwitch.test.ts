@@ -14,7 +14,7 @@ const testState = vi.hoisted(() => ({
     canDisplayModel: true,
     canSelectModel: true,
     model: 'shared-model',
-    provider: 'lobehub',
+    provider: 'northcx',
     selectModel: vi.fn(),
     selectionLockReason: undefined as 'fixedByAgent' | 'useOnly' | undefined,
     usesWorkspaceMemberSelection: false,
@@ -42,7 +42,7 @@ vi.mock('@/store/agent/selectors', () => ({
   },
 }));
 
-const target = { model: 'minimax-m3.1-flash', provider: 'lobehub' };
+const target = { model: 'minimax-m3.1-flash', provider: 'northcx' };
 
 describe('useHomeModelSwitch', () => {
   beforeEach(() => {
@@ -54,7 +54,7 @@ describe('useHomeModelSwitch', () => {
       canDisplayModel: true,
       canSelectModel: true,
       model: 'shared-model',
-      provider: 'lobehub',
+      provider: 'northcx',
       selectModel: vi.fn().mockResolvedValue(true),
       selectionLockReason: undefined,
       usesWorkspaceMemberSelection: false,

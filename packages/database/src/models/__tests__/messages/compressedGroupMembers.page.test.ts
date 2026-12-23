@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { messageGroups, messages, topics, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { MessageModel } from '../../message';
 import { MAX_COMPRESSED_GROUP_MEMBERS } from '../../message/groupNodes';
 
@@ -16,7 +16,7 @@ const groupId = 'page-group';
 const idOf = (i: number) => `pg-${String(i).padStart(4, '0')}`;
 
 let messageModel: MessageModel;
-let serverDB: LobeChatDatabase;
+let serverDB: NorthCXDatabase;
 
 /**
  * A group of `total` alternating user/assistant members, `stepMs` apart (0

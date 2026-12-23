@@ -6,7 +6,7 @@ import {
   REQUEST_TOPIC_ID_HEADER,
   REQUEST_TRIGGER_HEADER,
 } from '@northcx/const';
-import type { LobeToolManifest } from '@northcx/context-engine';
+import type { NorthCXToolManifest } from '@northcx/context-engine';
 import { type FetchSSEOptions } from '@northcx/fetch-sse';
 import { fetchSSE, standardizeAnimationStyle } from '@northcx/fetch-sse';
 import type { ChatCompletionErrorPayload } from '@northcx/model-runtime';
@@ -81,7 +81,7 @@ export interface GetChatCompletionPayload extends Partial<Omit<ChatStreamPayload
   attachmentPreviewFileIds?: string[];
   contextReplay?: ContextReplayInput;
   discoveryExcludedToolIds?: string[];
-  discoveryManifests?: Record<string, LobeToolManifest>;
+  discoveryManifests?: Record<string, NorthCXToolManifest>;
   groupId?: string;
   messages: UIChatMessage[];
   /**

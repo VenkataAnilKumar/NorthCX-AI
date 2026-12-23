@@ -1,6 +1,6 @@
 # @northcx/sdk
 
-Official TypeScript SDK for the [LobeHub REST API](https://app.lobehub.com/api/v1/docs), generated from the OpenAPI spec in [`packages/openapi`](../openapi) via [@hey-api/openapi-ts](https://heyapi.dev).
+Official TypeScript SDK for the [NorthCX REST API](https://app.example.com/api/v1/docs), generated from the OpenAPI spec in [`packages/openapi`](../openapi) via [@hey-api/openapi-ts](https://heyapi.dev).
 
 Resource-style methods with full typing — every path, parameter, request body, and response comes from `openapi.yml` — plus a hand-written layer for workspaces, retries, typed errors, pagination, streaming and uploads. The HTTP runtime is inlined (zero dependencies). See [`CHANGELOG.md`](./CHANGELOG.md) for release notes and [`examples/`](./examples) for runnable scripts.
 
@@ -13,18 +13,18 @@ npm install @northcx/sdk
 ## Usage
 
 ```ts
-import { createLobeHub } from '@northcx/sdk';
+import { createNorthCX } from '@northcx/sdk';
 
-const lobehub = createLobeHub({
-  // LobeHub API Key (`sk-lh-...`) or an OIDC JWT
-  apiKey: process.env.LOBEHUB_API_KEY!,
+const northcx = createNorthCX({
+  // NorthCX API Key (`sk-ncx-...`) or an OIDC JWT
+  apiKey: process.env.NORTHCX_API_KEY!,
 });
 
-const me = await lobehub.users.me();
-const { data, error } = await lobehub.agents.list({ query: { limit: 20 } });
-const agent = await lobehub.agents.get({ path: { id: 'agt_...' } });
+const me = await northcx.users.me();
+const { data, error } = await northcx.agents.list({ query: { limit: 20 } });
+const agent = await northcx.agents.get({ path: { id: 'agt_...' } });
 
-await lobehub.topics.create({ body: { agentId: 'agt_...', title: 'Planning' } });
+await northcx.topics.create({ body: { agentId: 'agt_...', title: 'Planning' } });
 ```
 
 Every method resolves to `{ data, error, request, response }`: `data` is the response body (the `{ success, data, timestamp }` envelope for most routes) and `error` is set instead when the API answers with an error — see [Errors](#errors).
@@ -32,7 +32,7 @@ Every method resolves to `{ data, error, request, response }`: `data` is the res
 Point the client at another deployment with `baseURL`, and pass any other client option (custom `fetch`, `headers`, …):
 
 ```ts
-const lobehub = createLobeHub({ apiKey: 'sk-lh-...', baseURL: 'http://localhost:3010' });
+const northcx = createNorthCX({ apiKey: 'sk-ncx-...', baseURL: 'http://localhost:3010' });
 ```
 
 Raw spec types are exported from `@northcx/sdk` and `@northcx/sdk/types`.
@@ -108,7 +108,7 @@ Raw spec types are exported from `@northcx/sdk` and `@northcx/sdk/types`.
 Pass `workspaceId` to act inside a workspace: every request then carries `X-Workspace-Id`. A per-call header still wins.
 
 ```ts
-const team = createLobeHub({ apiKey: process.env.LOBEHUB_API_KEY!, workspaceId: 'ws_...' });
+const team = createNorthCX({ apiKey: process.env.NORTHCX_API_KEY!, workspaceId: 'ws_...' });
 await team.agents.list(); // the workspace's agents
 
 await team.agents.list({ headers: { 'X-Workspace-Id': 'ws_other' } });
@@ -118,16 +118,16 @@ A personal API key cannot send the header (403 `workspace_mismatch`); a workspac
 
 ## Errors
 
-An error answer comes back as a `LobeHubAPIError` with `status`, `code` (stable, see `ApiErrorCode` — branch on it, not on `message`), `requestId` (quote it when reporting an issue), `details` (one `{ path, message }` per field for `validation_error`), `headers` and the raw `body`. Network failures are `LobeHubConnectionError`, and `LobeHubTimeoutError` when the [`timeout`](#retries-and-timeouts) runs out.
+An error answer comes back as a `NorthCXAPIError` with `status`, `code` (stable, see `ApiErrorCode` — branch on it, not on `message`), `requestId` (quote it when reporting an issue), `details` (one `{ path, message }` per field for `validation_error`), `headers` and the raw `body`. Network failures are `NorthCXConnectionError`, and `NorthCXTimeoutError` when the [`timeout`](#retries-and-timeouts) runs out.
 
 By default methods do not throw:
 
 ```ts
-import { LobeHubAPIError } from '@northcx/sdk';
+import { NorthCXAPIError } from '@northcx/sdk';
 
-const { data, error } = await lobehub.agents.get({ path: { id } });
+const { data, error } = await northcx.agents.get({ path: { id } });
 if (error) {
-  if (error instanceof LobeHubAPIError && error.code === 'not_found') return null;
+  if (error instanceof NorthCXAPIError && error.code === 'not_found') return null;
   throw error;
 }
 ```
@@ -135,13 +135,13 @@ if (error) {
 Opt into throwing per call with `throwOnError: true`, or for the whole client — then every method rejects with the error and `data` is typed as always present:
 
 ```ts
-const lobehub = createLobeHub({ apiKey, throwOnError: true });
+const northcx = createNorthCX({ apiKey, throwOnError: true });
 
 try {
-  const { data } = await lobehub.agents.get({ path: { id } });
+  const { data } = await northcx.agents.get({ path: { id } });
   console.log(data.data.title);
 } catch (error) {
-  if (error instanceof LobeHubAPIError) console.error(error.status, error.code, error.requestId);
+  if (error instanceof NorthCXAPIError) console.error(error.status, error.code, error.requestId);
 }
 ```
 
@@ -152,13 +152,13 @@ Requests that are safe to resend are retried up to `maxRetries` times (default 2
 `timeout` (default 10 minutes, `0` disables) bounds the wait for the response headers of each attempt. Both work on the client and per call:
 
 ```ts
-const lobehub = createLobeHub({ apiKey, maxRetries: 4, timeout: 30_000 });
+const northcx = createNorthCX({ apiKey, maxRetries: 4, timeout: 30_000 });
 
-await lobehub.agents.list({ maxRetries: 0, timeout: 5000 });
+await northcx.agents.list({ maxRetries: 0, timeout: 5000 });
 
 // The server runs a keyed request once and replays its answer for repeats,
 // so the key also makes this POST retryable.
-await lobehub.agents.create({
+await northcx.agents.create({
   body: { title: 'Researcher' },
   idempotencyKey: crypto.randomUUID(),
 });
@@ -169,7 +169,7 @@ await lobehub.agents.create({
 List endpoints answer `{ hasMore, nextCursor }` pages. `paginate` walks all of them and yields the items (`items`, or the endpoint's own key such as `agents`):
 
 ```ts
-for await (const agent of lobehub.paginate(lobehub.agents.list, { query: { limit: 100 } })) {
+for await (const agent of northcx.paginate(northcx.agents.list, { query: { limit: 100 } })) {
   console.log(agent.id, agent.title);
 }
 ```
@@ -181,7 +181,7 @@ The method can be passed unbound; query parameters other than `cursor` are sent 
 `responses.stream` starts a response with `stream: true` and yields typed OpenResponses events (`ResponseStreamEvent`, generated from the spec). `finalResponse()` drains it and resolves with the response object of the last event; `abort()` (or breaking out of the loop) closes the connection.
 
 ```ts
-const stream = lobehub.responses.stream({ input: 'Summarize my week', model: 'agt_...' });
+const stream = northcx.responses.stream({ input: 'Summarize my week', model: 'agt_...' });
 
 for await (const event of stream) {
   if (event.type === 'response.output_text.delta') process.stdout.write(event.delta);
@@ -190,7 +190,7 @@ for await (const event of stream) {
 ```
 
 ```ts
-const response = await lobehub.responses.stream({ input, model }).finalResponse();
+const response = await northcx.responses.stream({ input, model }).finalResponse();
 console.log(response.output_text);
 ```
 
@@ -203,7 +203,7 @@ console.log(response.output_text);
 - `runs.wait(id)` polls until the run finishes or waits on you, following `continuedByRunId` into the run that continues after an intervention.
 
 ```ts
-const stream = await lobehub.runs.createAndStream({
+const stream = await northcx.runs.createAndStream({
   agentId: 'agt_...',
   approvalMode: 'manual',
   input: 'Clean up the stale branches',
@@ -213,11 +213,11 @@ for await (const event of stream) {
   if (event.type === 'intervention.requested') {
     for (const intervention of event.data.interventions) {
       // Approve the tool call; the agent carries on as a new run.
-      const { data } = await lobehub.runs.resolveIntervention({
+      const { data } = await northcx.runs.resolveIntervention({
         body: { action: 'approve' },
         path: { id: stream.runId, interventionId: intervention.id },
       });
-      console.log(await lobehub.runs.wait(data.data.continuedByRunId));
+      console.log(await northcx.runs.wait(data.data.continuedByRunId));
     }
   }
 }
@@ -230,9 +230,9 @@ Runs need the `run:read` / `run:write` scopes; starting or resuming one also nee
 `files.upload` takes a `File`, a `Blob`, raw bytes (`Buffer`, `Uint8Array`, `ArrayBuffer`) or a local file path (Node, Bun, Deno), plus the other upload fields:
 
 ```ts
-await lobehub.files.upload('./report.pdf', { knowledgeBaseId: 'kb_...' });
-await lobehub.files.upload(new File([text], 'notes.md', { type: 'text/markdown' }));
-await lobehub.files.upload(buffer, { name: 'image.png', type: 'image/png' });
+await northcx.files.upload('./report.pdf', { knowledgeBaseId: 'kb_...' });
+await northcx.files.upload(new File([text], 'notes.md', { type: 'text/markdown' }));
+await northcx.files.upload(buffer, { name: 'image.png', type: 'image/png' });
 ```
 
 The file name defaults to the `File` name or the path's base name, and the type to the `Blob` type.
@@ -242,12 +242,12 @@ The file name defaults to the `File` name or the path's base name, and the type 
 `text.generate` and `objects.generate` run one completion and answer at once — the REST twins of `lh generate text` and `lh generate json`. A reasoning model's reasoning comes back in `reasoning`, never inside `text`; `objects.generate` returns an object that matches your JSON Schema, or 422 when the model's reply does not:
 
 ```ts
-const { data: text } = await lobehub.text.generate({
-  body: { model: 'deepseek-flash', provider: 'lobehub', prompt: 'Name a pegboard use.' },
+const { data: text } = await northcx.text.generate({
+  body: { model: 'deepseek-flash', provider: 'northcx', prompt: 'Name a pegboard use.' },
 });
 console.log(text?.data.text);
 
-const { data: concept } = await lobehub.objects.generate({
+const { data: concept } = await northcx.objects.generate({
   body: {
     prompt: 'A pegboard headphone hanger',
     schema: {
@@ -265,10 +265,10 @@ console.log(concept?.data.object);
 `images.generate` and `videos.generate` start image / video generations (API keys need `generation:write`). Images wait for the result by default; videos answer at once with pending generations. `generations.wait` polls `GET /generations/{id}` until the generation is `success` or `error` and resolves with its final state; it rejects with `GenerationWaitTimeoutError` after `timeout` (10 minutes by default).
 
 ```ts
-const { data } = await lobehub.videos.generate({
+const { data } = await northcx.videos.generate({
   body: { model: 'seedance-1-0-pro', prompt: 'Waves at sunset', provider: 'volcengine' },
 });
-const video = await lobehub.generations.wait(data!.data.generations[0].id, {
+const video = await northcx.generations.wait(data!.data.generations[0].id, {
   onPoll: (generation) => console.log(generation.status),
   pollInterval: 5000,
 });
@@ -278,26 +278,26 @@ else console.error(video.error?.message);
 
 ### Signing in with OAuth (native apps)
 
-Public clients registered in LobeHub's OIDC provider (`example-mobile`, `toby`, …) sign in with authorization code + PKCE. Open the authorize URL in the system browser session (`ASWebAuthenticationSession`, Custom Tabs), then exchange the callback:
+Public clients registered in NorthCX's OIDC provider (`example-mobile`, `toby`, …) sign in with authorization code + PKCE. Open the authorize URL in the system browser session (`ASWebAuthenticationSession`, Custom Tabs), then exchange the callback:
 
 ```ts
 import {
   createAuthorizationUrl,
-  createLobeHub,
+  createNorthCX,
   createPkcePair,
   exchangeAuthorizationCode,
   parseAuthorizationCallback,
   refreshAccessToken,
 } from '@northcx/sdk';
 
-const client = { clientId: 'toby', redirectUri: 'https://app.lobehub.com/oidc/callback/toby' };
+const client = { clientId: 'toby', redirectUri: 'https://app.example.com/oidc/callback/toby' };
 const pkce = await createPkcePair(); // or create it natively where crypto.subtle is missing
 const url = createAuthorizationUrl({ ...client, codeChallenge: pkce.challenge, state });
 
 const code = parseAuthorizationCallback(callbackUrl, state);
 let tokens = await exchangeAuthorizationCode({ ...client, code, codeVerifier: pkce.verifier });
 
-const lobehub = createLobeHub({
+const northcx = createNorthCX({
   accessToken: async () => {
     if (tokens.expiresAt - Date.now() < 60_000) {
       tokens = await refreshAccessToken({
@@ -310,7 +310,7 @@ const lobehub = createLobeHub({
 });
 ```
 
-Refresh tokens rotate, so persist the one returned by every refresh. A `LobeHubOAuthError` with `code: 'invalid_grant'` means the user has to sign in again.
+Refresh tokens rotate, so persist the one returned by every refresh. A `NorthCXOAuthError` with `code: 'invalid_grant'` means the user has to sign in again.
 
 ## Development
 

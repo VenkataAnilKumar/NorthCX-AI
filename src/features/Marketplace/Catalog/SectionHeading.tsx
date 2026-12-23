@@ -27,15 +27,15 @@ const styles = stylex.create({
     display: 'inline-flex',
     flexShrink: 0,
     justifyContent: 'center',
-    minHeight: densityTokens['--lobe-density-control-height'],
-    minWidth: densityTokens['--lobe-density-control-height'],
+    minHeight: densityTokens['--northcx-density-control-height'],
+    minWidth: densityTokens['--northcx-density-control-height'],
   },
   root: {
     alignItems: 'center',
     display: 'flex',
     gap: 12,
     justifyContent: 'space-between',
-    minHeight: densityTokens['--lobe-density-control-height'],
+    minHeight: densityTokens['--northcx-density-control-height'],
   },
 });
 

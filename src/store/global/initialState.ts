@@ -840,7 +840,7 @@ export const INITIAL_STATUS = {
   workingSidebarWidth: 360,
 } satisfies SystemStatus;
 
-const statusStorage = new AsyncLocalStorage<SystemStatus>('LOBE_SYSTEM_STATUS');
+const statusStorage = new AsyncLocalStorage<SystemStatus>('NORTHCX_SYSTEM_STATUS');
 
 /** Keeps only `key → boolean` entries of a persisted value of unknown shape. */
 const restoreBooleanRecord = (value: unknown): Record<string, boolean> | undefined => {

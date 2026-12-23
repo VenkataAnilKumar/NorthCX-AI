@@ -1,9 +1,9 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 
 export interface DefaultChannelParams {
   /** The main Agent of the new workspace or project. */
   agentId: string;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   projectId?: string;
   userId: string;
   workspaceId?: string;
@@ -12,7 +12,7 @@ export interface DefaultChannelParams {
 export interface AgentDirectChannelParams {
   /** The Agent its creator just made. */
   agentId: string;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   userId: string;
   workspaceId?: string;
 }
@@ -36,7 +36,7 @@ export const createDefaultChannel = async (_params: DefaultChannelParams): Promi
  * nothing.
  */
 export const leaveProjectChannels = async (
-  _db: LobeChatDatabase,
+  _db: NorthCXDatabase,
   _projectId: string,
   _agentId: string,
 ): Promise<void> => {};
@@ -46,7 +46,7 @@ export const leaveProjectChannels = async (
  * what `remove` returned. The default only calls `remove`.
  */
 export const deleteProjectKeepingChannels = <T>(
-  _db: LobeChatDatabase,
+  _db: NorthCXDatabase,
   _projectId: string,
   remove: () => Promise<T | null>,
 ): Promise<T | null> => remove();

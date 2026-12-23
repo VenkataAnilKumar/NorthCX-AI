@@ -3,7 +3,7 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { LobeHub } from './generated/sdk.gen';
+import { NorthCX } from './generated/sdk.gen';
 
 const methodsOf = (instance: object) =>
   Object.getOwnPropertyNames(Object.getPrototypeOf(instance))
@@ -12,8 +12,8 @@ const methodsOf = (instance: object) =>
 
 /** `resource → methods` of the generated SDK, read off the class itself. */
 const generatedResources = () => {
-  const root = new LobeHub();
-  const getters = Object.entries(Object.getOwnPropertyDescriptors(LobeHub.prototype))
+  const root = new NorthCX();
+  const getters = Object.entries(Object.getOwnPropertyDescriptors(NorthCX.prototype))
     .filter(([, descriptor]) => descriptor.get)
     .map(([name]) => name);
   return Object.fromEntries(

@@ -14,7 +14,7 @@ import { TaskModel } from '@/database/models/task';
 import { VerifyRunModel } from '@/database/models/verifyRun';
 import { agents, topics } from '@/database/schemas';
 import type { AcceptanceItem } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { notifyAcceptance } from '@/server/services/acceptanceReview/events';
 import {
   findProjectReviewScope,
@@ -35,7 +35,7 @@ import { assertCanUseWorkspaceAgent } from './workspaceAgentGuard';
 type RepairContext = Exclude<
   Parameters<typeof taskRouter.createCaller>[0],
   (...args: never[]) => unknown
-> & { serverDB: LobeChatDatabase; userId: string; workspaceId?: string | null };
+> & { serverDB: NorthCXDatabase; userId: string; workspaceId?: string | null };
 
 /** Read actual runtime state; a finished turn is not a claim that the feedback is resolved. */
 export async function readAcceptanceRepair(
@@ -71,7 +71,7 @@ export async function readAcceptanceRepair(
   return repair;
 }
 
-async function rootCommentIds(db: LobeChatDatabase, acceptanceId: string, ids: string[]) {
+async function rootCommentIds(db: NorthCXDatabase, acceptanceId: string, ids: string[]) {
   if (!ids.length) return [];
   const rows = await new AcceptanceCommentModel(db).listByAcceptance(acceptanceId);
   const parents = new Map(rows.map((row) => [row.id, row.parentCommentId]));
@@ -79,7 +79,7 @@ async function rootCommentIds(db: LobeChatDatabase, acceptanceId: string, ids: s
 }
 
 async function snapshotFeedback(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   service: AcceptanceService,
   acceptance: AcceptanceItem,
 ) {

@@ -12,7 +12,7 @@ import {
   wsCompatProcedure,
 } from '@/business/server/trpc-middlewares/workspaceAuth';
 import { DASHBOARD_MAX_ITEMS, DashboardModel } from '@/database/models/dashboard';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { DashboardService } from '@/server/services/dashboard';
@@ -120,7 +120,7 @@ export const dashboardRouter = router({
 
         const workspaceId = ctx.workspaceId ?? undefined;
         const data = await ctx.serverDB.transaction(async (tx) => {
-          const txDB = tx as LobeChatDatabase;
+          const txDB = tx as NorthCXDatabase;
           const board = await new DashboardModel(txDB, ctx.userId, workspaceId).create(boardInput);
           const item = await new DashboardService(txDB, ctx.userId, workspaceId).placeWidget(
             board.id,

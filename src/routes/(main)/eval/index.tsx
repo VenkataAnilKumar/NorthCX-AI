@@ -102,7 +102,7 @@ const EvalOverview = memo(() => {
   const { t } = useTranslation('eval');
   const { compact, tokens } = useDensity();
   // The Evaluation Lab shows its own benchmarks, datasets and experiments;
-  // Lobe Bench's live in the same tables and have their own pages.
+  // NorthCX Bench's live in the same tables and have their own pages.
   const benchmarkList = useEvalStore(benchmarkSelectors.agentBenchmarkList);
   const useFetchBenchmarks = useEvalStore((s) => s.useFetchBenchmarks);
   const useFetchAllDatasets = useEvalStore((s) => s.useFetchAllDatasets);

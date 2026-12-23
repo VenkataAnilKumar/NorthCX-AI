@@ -16,7 +16,7 @@ import { migrate as pgliteMigrate } from 'drizzle-orm/pglite/migrator';
  * contention that first `getTestDB()` call intermittently exceeded the 10s
  * hook timeout. Restoring the dump takes ~0.2s.
  */
-export const PGLITE_SNAPSHOT_ENV = 'LOBE_TEST_PGLITE_SNAPSHOT';
+export const PGLITE_SNAPSHOT_ENV = 'NORTHCX_TEST_PGLITE_SNAPSHOT';
 
 export const migrationsFolder = join(__dirname, '../../migrations');
 

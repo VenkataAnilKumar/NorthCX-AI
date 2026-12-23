@@ -21,7 +21,7 @@ import { useOpenDashboard } from './useOpenDashboard';
 const styles = stylex.create({
   label: { fontSize: '12px', fontWeight: 600, color: cssVar.colorTextSecondary },
   preview: {
-    padding: densityTokens['--lobe-density-content-gap'],
+    padding: densityTokens['--northcx-density-content-gap'],
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: cssVar.colorBorderSecondary,

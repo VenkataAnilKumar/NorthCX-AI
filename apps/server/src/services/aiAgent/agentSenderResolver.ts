@@ -5,7 +5,7 @@ import { AgentOperationModel } from '@/database/models/agentOperation';
 import { ChatGroupModel } from '@/database/models/chatGroup';
 import { MessageModel } from '@/database/models/message';
 import { TopicModel } from '@/database/models/topic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { resolveAgentSenderFromOperation } from './sourceAttribution';
 
@@ -16,7 +16,7 @@ import { resolveAgentSenderFromOperation } from './sourceAttribution';
  * Same trust and shareability rules as the service's own resolution.
  */
 export const resolveAgentSender = (
-  ctx: { db: LobeChatDatabase; userId: string; workspaceId?: null | string },
+  ctx: { db: NorthCXDatabase; userId: string; workspaceId?: null | string },
   params: { destinationAgentId: string; sourceOperationId?: string },
 ): Promise<AgentSenderMetadata | undefined> => {
   const workspaceId = ctx.workspaceId ?? undefined;

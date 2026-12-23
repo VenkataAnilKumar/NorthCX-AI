@@ -5,7 +5,7 @@ import { AcceptanceModel } from '@/database/models/acceptance';
 import { VerifyCheckResultModel } from '@/database/models/verifyCheckResult';
 import { VerifyRunModel } from '@/database/models/verifyRun';
 import type { VerifyCheckResultItem, VerifyRunItem } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 /** Consecutive attempts that may fail the same way before a person is asked. */
 export const REPEATED_FAILURE_LIMIT = 2;
@@ -84,7 +84,7 @@ export const isVerificationStalled = (
 
 /** Reads the Task's acceptance rounds and applies {@link isVerificationStalled}. */
 export const readVerificationStall = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   owner: { userId: string; workspaceId?: string },
   taskId: string,
   since?: Date,

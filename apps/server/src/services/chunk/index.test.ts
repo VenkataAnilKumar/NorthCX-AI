@@ -203,7 +203,7 @@ describe('ChunkService', () => {
       expect(mockCreateAsyncCaller).not.toHaveBeenCalled();
     });
 
-    // https://github.com/lobehub/lobehub/issues/19620
+    // https://github.com/northcx/northcx/issues/19620
     it('should not create a chunking task for a format no chunking loader can parse', async () => {
       mockFileModelFindById.mockResolvedValue({
         id: 'dwg-file',

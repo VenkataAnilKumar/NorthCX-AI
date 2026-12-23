@@ -29,10 +29,10 @@ import {
 import { memo, useCallback, useMemo } from 'react';
 
 import { ICON_SIZE } from '@/const/iconSize';
-import { benchmarkHomePath } from '@/features/LobeBench/experimentNavigation';
+import { benchmarkHomePath } from '@/features/NorthCXBench/experimentNavigation';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useEvalStore } from '@/store/eval';
-import { isLobeBenchKind } from '@/store/eval/kinds';
+import { isNorthCXBenchKind } from '@/store/eval/kinds';
 
 const SYSTEM_ICONS = [
   LoaderPinwheel,
@@ -69,27 +69,29 @@ const BenchmarkHead = memo<{ id: string }>(({ id }) => {
   const name = benchmark?.name || benchmarkList.find((b: any) => b.id === id)?.name;
   const Icon = useMemo(() => getSystemIcon(id), [id]);
 
-  const onLobeBench = isLobeBenchKind(benchmarkList.find((b: any) => b.id === id) ?? benchmark);
+  const onNorthCXBench = isNorthCXBenchKind(
+    benchmarkList.find((b: any) => b.id === id) ?? benchmark,
+  );
 
   const handleClick = useCallback(() => {
-    navigate(benchmarkHomePath(id, onLobeBench));
-  }, [id, navigate, onLobeBench]);
+    navigate(benchmarkHomePath(id, onNorthCXBench));
+  }, [id, navigate, onNorthCXBench]);
 
   const handleBenchmarkSwitch = useCallback(
     (benchmarkId: string) => {
       setTimeout(() => {
-        navigate(benchmarkHomePath(benchmarkId, onLobeBench));
+        navigate(benchmarkHomePath(benchmarkId, onNorthCXBench));
       }, 0);
     },
-    [navigate, onLobeBench],
+    [navigate, onNorthCXBench],
   );
 
   const menuItems = useMemo<DropdownItem[]>(() => {
     if (!benchmarkList || benchmarkList.length === 0) return [];
 
-    // The switcher stays on one side: a Lobe Bench benchmark offers the other
-    // Lobe Bench benchmarks, an Evaluation Lab benchmark the Evaluation Lab's.
-    const sameSide = benchmarkList.filter((b: any) => isLobeBenchKind(b) === onLobeBench);
+    // The switcher stays on one side: a NorthCX Bench benchmark offers the other
+    // NorthCX Bench benchmarks, an Evaluation Lab benchmark the Evaluation Lab's.
+    const sameSide = benchmarkList.filter((b: any) => isNorthCXBenchKind(b) === onNorthCXBench);
 
     return sameSide.map((b: any) => ({
       icon: (
@@ -105,7 +107,7 @@ const BenchmarkHead = memo<{ id: string }>(({ id }) => {
       onClick: () => handleBenchmarkSwitch(b.id),
       style: b.id === id ? { backgroundColor: cssVar.controlItemBgActive } : {},
     }));
-  }, [benchmarkList, handleBenchmarkSwitch, id, onLobeBench]);
+  }, [benchmarkList, handleBenchmarkSwitch, id, onNorthCXBench]);
 
   return (
     <Block

@@ -29,13 +29,13 @@ describe('MCP UI compatibility', () => {
   it('overrides individual extension fields without dropping other fields', () => {
     expect(
       resolveMcpUiToolMeta({
-        'lobehub/ui': { preferredModelDisplayMode: 'inline' },
+        'northcx/ui': { preferredModelDisplayMode: 'inline' },
         'openai/ui': { entrypoints: [{ type: 'thread' }], preferredModelDisplayMode: 'fullscreen' },
       }),
     ).toEqual({ entrypoints: [{ type: 'thread' }], preferredModelDisplayMode: 'inline' });
     expect(
       resolveMcpUiResourceMeta({
-        'lobehub/ui': { preferredDisplayMode: 'inline' },
+        'northcx/ui': { preferredDisplayMode: 'inline' },
         'openai/ui': {
           availableDisplayModes: ['inline', 'fullscreen'],
           preferredDisplayMode: 'fullscreen',
@@ -47,7 +47,7 @@ describe('MCP UI compatibility', () => {
   it('discards invalid declarations and invalid overrides', () => {
     expect(
       resolveMcpUiToolMeta({
-        'lobehub/ui': { preferredModelDisplayMode: 'pip' },
+        'northcx/ui': { preferredModelDisplayMode: 'pip' },
         'openai/ui': {
           entrypoints: [{ type: 'unknown' }, { type: 'file', extensions: [123] }],
           preferredModelDisplayMode: 'fullscreen',
@@ -124,7 +124,7 @@ describe('MCP UI compatibility', () => {
       'openai/visibility',
       'openai/widgetAccessible',
       'openai/ui',
-      'lobehub/ui',
+      'northcx/ui',
     ]) {
       Object.defineProperty(meta, key, {
         get: () => {
@@ -140,7 +140,7 @@ describe('MCP UI compatibility', () => {
 
   it('uses resource listing compatibility metadata only when enabled', () => {
     const meta = {
-      'lobehub/ui': { availableDisplayModes: ['fullscreen'] },
+      'northcx/ui': { availableDisplayModes: ['fullscreen'] },
       'openai/widgetPrefersBorder': false,
     };
     const listing = [{ _meta: meta, uri: 'ui://app' }];

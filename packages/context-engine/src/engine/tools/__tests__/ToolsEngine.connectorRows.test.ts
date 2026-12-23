@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
 import { ToolsEngine } from '../ToolsEngine';
-import type { LobeToolManifest } from '../types';
+import type { NorthCXToolManifest } from '../types';
 
-const row = (identifier: string, id: string, toolName: string): LobeToolManifest => ({
+const row = (identifier: string, id: string, toolName: string): NorthCXToolManifest => ({
   api: [{ description: toolName, name: toolName, parameters: {} }],
   connector: { id, identifier: 'github' },
   identifier,

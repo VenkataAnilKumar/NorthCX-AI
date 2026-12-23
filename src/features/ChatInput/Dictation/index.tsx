@@ -33,7 +33,7 @@ const styles = stylex.create({
     backgroundImage: 'none',
   },
   // The emotion version stacked `&&` to outrank the action button's own colors; the
-  // button's lobe-ui styles are layered, so plain StyleX rules win without it.
+  // button's @lobehub/ui styles are layered, so plain StyleX rules win without it.
   listening: {
     color: {
       'default': `contrast-color(${cssVar.colorPrimary})`,

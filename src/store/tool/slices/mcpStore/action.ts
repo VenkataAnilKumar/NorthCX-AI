@@ -47,7 +47,7 @@ import { installMarketplaceConnector } from './installMarketplaceConnector';
 import { installOAuthPlugin } from './installOAuthPlugin';
 import { MCP_PLUGIN_LIST_KEY, type MCPPluginListParams, mcpPluginListResource } from './projection';
 
-const log = debug('lobe-mcp:store:action');
+const log = debug('northcx-mcp:store:action');
 
 const n = setNamespace('mcpStore');
 
@@ -239,7 +239,7 @@ export class PluginMCPStoreActionImpl {
     let data: any;
     let result: CheckMcpInstallResult | undefined;
     let connection: any;
-    const userAgent = `LobeHub Desktop/${CURRENT_VERSION}`;
+    const userAgent = `NorthCX Desktop/${CURRENT_VERSION}`;
     const oauthPopup = options.oauthPopup;
 
     try {

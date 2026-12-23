@@ -43,7 +43,7 @@ export interface OwnedWorktreeCleanup {
 
 export interface OwnedWorktree {
   /**
-   * The branch the worktree was created on (`lobehub/…`). Absent only on a
+   * The branch the worktree was created on (`northcx/…`). Absent only on a
    * record backfilled from a topic that had already moved away from it; the
    * device reports it back when the cleanup runs.
    */

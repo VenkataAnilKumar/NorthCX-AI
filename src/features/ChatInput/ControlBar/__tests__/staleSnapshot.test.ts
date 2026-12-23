@@ -6,22 +6,22 @@ import { resolveStaleSnapshot } from '../staleSnapshot';
 // pointing at it. The live git probe then reads nothing, so everything the bar
 // can still show comes from this snapshot — including the way out of it.
 const deadWorktree = {
-  activeWorktree: '/tmp/lobehub-wt-subtask',
+  activeWorktree: '/tmp/northcx-wt-subtask',
   branch: 'feat/task-list-subtask-nesting',
   isWorktree: true,
 };
 
 describe('resolveStaleSnapshot', () => {
   it('surfaces the recorded branch and worktree', () => {
-    const view = resolveStaleSnapshot({ git: deadWorktree, path: '/tmp/lobehub-wt-subtask' });
+    const view = resolveStaleSnapshot({ git: deadWorktree, path: '/tmp/northcx-wt-subtask' });
 
     expect(view.branch).toBe('feat/task-list-subtask-nesting');
-    expect(view.worktreePath).toBe('/tmp/lobehub-wt-subtask');
+    expect(view.worktreePath).toBe('/tmp/northcx-wt-subtask');
     expect(view.isWorktree).toBe(true);
   });
 
   it('labels the chip with the recorded branch', () => {
-    const view = resolveStaleSnapshot({ git: deadWorktree, path: '/tmp/lobehub-wt-subtask' });
+    const view = resolveStaleSnapshot({ git: deadWorktree, path: '/tmp/northcx-wt-subtask' });
 
     expect(view.label).toBe('feat/task-list-subtask-nesting');
   });
@@ -30,32 +30,32 @@ describe('resolveStaleSnapshot', () => {
     const view = resolveStaleSnapshot({
       git: { activeWorktree: '/tmp/agent-gateway-wt-asa', isWorktree: true },
       path: '/tmp/agent-gateway-wt-asa',
-      sourcePath: '/Users/me/code/lobehub',
+      sourcePath: '/Users/me/code/northcx',
     });
 
     expect(view.label).toBe('agent-gateway-wt-asa');
-    expect(view.reset?.targetPath).toBe('/Users/me/code/lobehub');
+    expect(view.reset?.targetPath).toBe('/Users/me/code/northcx');
   });
 
   it('names the missing worktree in the explanation', () => {
-    const view = resolveStaleSnapshot({ git: deadWorktree, path: '/tmp/lobehub-wt-subtask' });
+    const view = resolveStaleSnapshot({ git: deadWorktree, path: '/tmp/northcx-wt-subtask' });
 
     expect(view.explanation).toEqual({
       key: 'workingDirectory.staleWorktreeSnapshot',
-      values: { name: 'lobehub-wt-subtask' },
+      values: { name: 'northcx-wt-subtask' },
     });
   });
 
   it('offers a way back to the source repo, named after it', () => {
     const view = resolveStaleSnapshot({
       git: deadWorktree,
-      path: '/tmp/lobehub-wt-subtask',
-      sourcePath: '/Users/me/code/lobehub',
+      path: '/tmp/northcx-wt-subtask',
+      sourcePath: '/Users/me/code/northcx',
     });
 
     // Committing the source path is what drops `git.activeWorktree`, so the
     // target must be the repo root itself — not the dead checkout.
-    expect(view.reset).toEqual({ name: 'lobehub', targetPath: '/Users/me/code/lobehub' });
+    expect(view.reset).toEqual({ name: 'northcx', targetPath: '/Users/me/code/northcx' });
   });
 
   it('offers no way back when the recorded source repo is itself the dead path', () => {
@@ -78,11 +78,11 @@ describe('resolveStaleSnapshot', () => {
     const view = resolveStaleSnapshot({
       git: { activeWorktree: '/tmp/wt-legacy', branch: 'fix/x' },
       path: '/tmp/wt-legacy',
-      sourcePath: '/Users/me/code/lobehub',
+      sourcePath: '/Users/me/code/northcx',
     });
 
     expect(view.isWorktree).toBe(true);
     expect(view.explanation.values).toEqual({ name: 'wt-legacy' });
-    expect(view.reset?.targetPath).toBe('/Users/me/code/lobehub');
+    expect(view.reset?.targetPath).toBe('/Users/me/code/northcx');
   });
 });

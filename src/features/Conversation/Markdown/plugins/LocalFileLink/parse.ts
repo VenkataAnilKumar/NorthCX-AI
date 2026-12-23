@@ -1,4 +1,4 @@
-export const LOBE_LOCAL_FILE_LINK_TAG = 'lobeLocalFileLink';
+export const NORTHCX_LOCAL_FILE_LINK_TAG = 'northcxLocalFileLink';
 
 export interface ParsedLocalFileHref {
   column?: number;

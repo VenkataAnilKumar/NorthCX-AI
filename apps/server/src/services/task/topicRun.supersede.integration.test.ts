@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { getTestDB } from '@northcx/database/test-utils';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -24,7 +24,7 @@ const userId = 'topic-run-supersede-integration-user';
 
 // Module-level, like the database model tests: the first call migrates a
 // fresh database, which can outlast a hook timeout on a loaded CI shard.
-const db: LobeChatDatabase = await getTestDB();
+const db: NorthCXDatabase = await getTestDB();
 
 const T0 = new Date('2026-11-01T10:38:03Z');
 const at = (seconds: number) => new Date(T0.getTime() + seconds * 1000);

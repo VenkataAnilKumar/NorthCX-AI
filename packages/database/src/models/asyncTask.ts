@@ -9,15 +9,15 @@ import { and, desc, eq, inArray, lt, or, sql } from 'drizzle-orm';
 
 import type { AsyncTaskSelectItem, NewAsyncTaskItem } from '../schemas';
 import { asyncTasks } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 
 export class AsyncTaskModel {
   private userId: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.userId = userId;
     this.db = db;
     this.workspaceId = workspaceId;
@@ -52,7 +52,7 @@ export class AsyncTaskModel {
     });
   };
 
-  static findByInferenceId = async (db: LobeChatDatabase, inferenceId: string) => {
+  static findByInferenceId = async (db: NorthCXDatabase, inferenceId: string) => {
     return db.query.asyncTasks.findFirst({
       where: eq(asyncTasks.inferenceId, inferenceId),
     });
@@ -68,7 +68,7 @@ export class AsyncTaskModel {
    * @returns `true` when this caller owns the completion, `false` when it was already claimed or finalized
    */
   static claimVideoCompletion = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     taskId: string,
     completionEventId?: string,
   ) => {

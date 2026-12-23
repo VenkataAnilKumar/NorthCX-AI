@@ -8,7 +8,7 @@ const CREDENTIAL_DISCOVERY_TIMEOUT_MS = 3_000;
 export const listCredentialFacts = async (market: MarketSDK, workspaceId?: string | null) => {
   const creds = workspaceId ? market.organizations.creds({ workspaceId }) : market.creds;
   const result = await creds.list({
-    headers: { 'x-lobe-credential-view': 'metadata' },
+    headers: { 'x-northcx-credential-view': 'metadata' },
     signal: AbortSignal.timeout(CREDENTIAL_DISCOVERY_TIMEOUT_MS),
   });
   return (result?.data ?? [])

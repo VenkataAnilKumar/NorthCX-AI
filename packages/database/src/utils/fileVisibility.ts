@@ -4,7 +4,7 @@ import { and, eq, exists, isNull, notExists, notInArray, or, sql } from 'drizzle
 import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 
 import { files } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 
 /** Agent-share provenance is an access boundary, not a file origin. */
 export const notAgentShareFile = (metadata: AnyPgColumn) =>
@@ -36,7 +36,7 @@ export const fileMatchesAccessScope = (metadata: AnyPgColumn, accessScope: FileA
 
 /** Match a file-derived document against the caller's explicit access scope. */
 export const fileReferenceMatchesAccessScope = (
-  db: Pick<LobeChatDatabase, 'select'>,
+  db: Pick<NorthCXDatabase, 'select'>,
   fileId: AnyPgColumn,
   accessScope: FileAccessScope,
 ) =>
@@ -56,6 +56,6 @@ export const fileReferenceMatchesAccessScope = (
 
 /** Exclude a document derived from an agent-share attachment. */
 export const notAgentShareFileReference = (
-  db: Pick<LobeChatDatabase, 'select'>,
+  db: Pick<NorthCXDatabase, 'select'>,
   fileId: AnyPgColumn,
 ) => fileReferenceMatchesAccessScope(db, fileId, ordinaryFileAccessScope);

@@ -3,7 +3,7 @@ import { REVIEW_PREDICT_PROMPT_VERSION } from '@northcx/prompts';
 import sharp from 'sharp';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { GATE_REVIEW_MAX_VISUALS, VerifyReviewPredictorService } from '../reviewPredictor';
 
@@ -77,7 +77,7 @@ const params = {
   checkResultId: 'r1',
   modelConfig: { model: 'review-model', provider: 'review-provider' },
 };
-const review = () => new VerifyReviewPredictorService({} as LobeChatDatabase, 'u1');
+const review = () => new VerifyReviewPredictorService({} as NorthCXDatabase, 'u1');
 
 describe('Goal review evidence', () => {
   it('uses original text and records generation provenance', async () => {

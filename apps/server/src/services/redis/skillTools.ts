@@ -17,7 +17,7 @@ export const skillTools = {
     );
     return readThroughRedis(
       await getRedisServiceClient('sendPathCache'),
-      RedisKeys.sendPathCache.lobehubSkillTools(scope.userId, scope.providerId, identity),
+      RedisKeys.sendPathCache.northcxSkillTools(scope.userId, scope.providerId, identity),
       fetch,
       {
         // Only a successful live probe is worth remembering: the fallback

@@ -9,7 +9,7 @@ import type {
   GenerateObjectPayload,
 } from '../../types';
 import { readRouteAttemptIdentity } from '../../types';
-import type { LobeRuntimeAI } from '../BaseAI';
+import type { NorthCXRuntimeAI } from '../BaseAI';
 import { createRouterRuntime } from './createRuntime';
 
 const usage: ModelUsage = { cost: 0.001, totalInputTokens: 10, totalOutputTokens: 5 };
@@ -17,7 +17,7 @@ const usage: ModelUsage = { cost: 0.001, totalInputTokens: 10, totalOutputTokens
 /** Channel `channel-a` fails after reporting usage; `channel-b` serves the request. */
 const createFallbackRuntime = (method: 'embeddings' | 'generateObject') => {
   const calls = { count: 0 };
-  class MockRuntime implements LobeRuntimeAI {
+  class MockRuntime implements NorthCXRuntimeAI {
     async embeddings(_payload: EmbeddingsPayload, options?: EmbeddingsOptions) {
       return this.respond(options, [[0.1]]);
     }
@@ -38,7 +38,7 @@ const createFallbackRuntime = (method: 'embeddings' | 'generateObject') => {
   }
 
   const Runtime = createRouterRuntime({
-    id: 'lobehub',
+    id: 'northcx',
     routers: [
       {
         apiType: 'openai',
@@ -85,11 +85,11 @@ describe('createRouterRuntime usage attribution', () => {
   );
 
   it('exposes the serving attempt identity to callers billing after createImage returns', async () => {
-    class MockRuntime implements LobeRuntimeAI {
+    class MockRuntime implements NorthCXRuntimeAI {
       createImage = vi.fn(async (_payload: CreateImagePayload) => ({ imageUrl: 'https://img' }));
     }
     const Runtime = createRouterRuntime({
-      id: 'lobehub',
+      id: 'northcx',
       routers: [
         {
           apiType: 'openai',

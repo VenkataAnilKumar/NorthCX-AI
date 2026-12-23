@@ -8,7 +8,7 @@ import type {
 import { and, eq, inArray } from 'drizzle-orm';
 
 import { acceptances, tasks, verifyEvidence } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { appEnv } from '@/envs/app';
 import { AcceptanceService, buildAcceptanceCheckUnion } from '@/server/services/verify';
 import { createEvidenceFileResolver } from '@/server/services/verify/evidenceFiles';
@@ -58,7 +58,7 @@ const emptyProjection = (phase: AcceptanceReviewPhase): ReviewProjectionResult =
 });
 
 export const projectReview = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   review: AcceptanceReview,
   marks: Pick<AcceptanceReviewMark, 'id'>[],
   options: { evidence?: boolean } = {},

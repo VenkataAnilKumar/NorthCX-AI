@@ -178,7 +178,7 @@ vi.mock('@/database/models/thread', () => ({
 vi.mock('@/server/services/market', () => ({
   MarketService: vi.fn().mockImplementation(function () {
     return {
-      getLobehubSkillManifests: vi.fn().mockResolvedValue([]),
+      getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
       market: {
         creds: {
           get: vi.fn(),
@@ -309,7 +309,7 @@ describe('AiAgentService.execAgent - hetero runs keep the composer-authored user
         arguments: { path: '/repo/README.md' },
         capturedAt: '2026-10-20T00:00:00.000Z',
         content: '# Readme',
-        identifier: 'lobe-local-system',
+        identifier: 'northcx-local-system',
         snapshotId: 'snapshot-1',
         success: true,
         toolCallId: 'call-1',

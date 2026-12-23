@@ -573,7 +573,7 @@ describe('FileManagerActions', () => {
       expect(parseSpy).not.toHaveBeenCalled();
     });
 
-    // https://github.com/lobehub/lobehub/issues/19620
+    // https://github.com/northcx/northcx/issues/19620
     it('should skip auto-embed for formats no chunking loader can parse', async () => {
       const { result } = renderHook(() => useStore());
 

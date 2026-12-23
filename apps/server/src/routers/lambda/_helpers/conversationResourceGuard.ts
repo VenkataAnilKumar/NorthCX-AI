@@ -4,7 +4,7 @@ import { inArray } from 'drizzle-orm';
 
 import { RbacModel } from '@/database/models/rbac';
 import { agentsToSessions, messages, topics } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import {
   assertCanPerformResourceAction,
   canPerformResourceAction,
@@ -15,7 +15,7 @@ import { resolveWorkspaceGrantedPermissions } from '@/server/services/workspaceP
 import { getWorkspaceAgentParentGroupIds } from './workspaceAgentGuard';
 
 export interface ConversationGuardCtx {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   grantedPermissions?: readonly string[];
   userId: string;
   workspaceId?: string | null;
@@ -217,7 +217,7 @@ export interface TopicAccessRow {
 export type TopicAccessRef = string | TopicAccessRow;
 
 const loadTopicAccessRows = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   refs: readonly TopicAccessRef[],
 ): Promise<TopicAccessRow[]> => {
   const loaded: TopicAccessRow[] = [];

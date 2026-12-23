@@ -26,7 +26,7 @@ import {
 } from '../topicStartReservation';
 import type { InternalExecAgentParams } from '../types';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 export interface TopicStartDeps {
   agentOperationModel: AgentOperationModel;

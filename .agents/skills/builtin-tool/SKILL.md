@@ -1,6 +1,6 @@
 ---
 name: builtin-tool
-description: 'Use for LobeHub builtin agent tools: manifests, executors, runtimes, inspectors, renders, streaming and intervention.'
+description: 'Use for NorthCX builtin agent tools: manifests, executors, runtimes, inspectors, renders, streaming and intervention.'
 ---
 
 # Builtin Tool Authoring Guide
@@ -39,7 +39,7 @@ A builtin tool is a package the agent runtime can call. It ships **five faces**:
 
 ## Top-Level Design Principles
 
-1. **`builtin-<domain>` identifier is permanent.** New tools use the `builtin-` prefix; existing `lobe-*` tools are migrated over time. The identifier is stored in message history and saved agent configs, so a rename keeps a `Legacy<Name>Identifier` alias registered everywhere the old id can still arrive — the skills tool (`lobe-skills` → `builtin-skills`) is the example, see [tool-design.md → Identifier rules](references/tool-design.md#identifier-rules). API renames likewise keep legacy keys (the `// Legacy aliases` entries in `packages/builtin-tool-local-system/src/client/Inspector/index.ts`). Get it right the first time.
+1. **`builtin-<domain>` identifier is permanent.** New tools use the `builtin-` prefix; existing `northcx-*` tools are migrated over time. The identifier is stored in message history and saved agent configs, so a rename keeps a `Legacy<Name>Identifier` alias registered everywhere the old id can still arrive — the skills tool (`northcx-skills` → `builtin-skills`) is the example, see [tool-design.md → Identifier rules](references/tool-design.md#identifier-rules). API renames likewise keep legacy keys (the `// Legacy aliases` entries in `packages/builtin-tool-local-system/src/client/Inspector/index.ts`). Get it right the first time.
 2. **ApiName is an `as const` object**, not a TS enum. It doubles as the runtime list `BaseExecutor` iterates over.
 3. **Three result fields, three audiences:**
    - `content: string` → the LLM reads it

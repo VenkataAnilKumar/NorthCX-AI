@@ -1,4 +1,4 @@
-export { LobeActivatorManifest } from '../manifest';
+export { NorthCXActivatorManifest } from '../manifest';
 export * from '../types';
-export { LobeActivatorInspectors } from './Inspector';
-export { LobeActivatorRenders } from './Render';
+export { NorthCXActivatorInspectors } from './Inspector';
+export { NorthCXActivatorRenders } from './Render';

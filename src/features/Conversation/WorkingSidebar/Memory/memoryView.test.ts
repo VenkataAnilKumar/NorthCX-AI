@@ -67,7 +67,7 @@ describe('findMemoryIndex', () => {
 describe('shortenMemoryDir', () => {
   it('shows the home directory as ~ and folds the project key', () => {
     expect(
-      shortenMemoryDir('/home/ubuntu/.claude/projects/-home-ubuntu-develop-lobe-admin/memory'),
+      shortenMemoryDir('/home/ubuntu/.claude/projects/-home-ubuntu-develop-northcx-admin/memory'),
     ).toBe('~/.claude/projects/…/memory');
     expect(shortenMemoryDir('/Users/me/.claude/projects/-Users-me-repo/memory')).toBe(
       '~/.claude/projects/…/memory',

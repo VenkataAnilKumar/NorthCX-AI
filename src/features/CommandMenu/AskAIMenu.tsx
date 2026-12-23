@@ -23,14 +23,14 @@ import { useCommandMenu } from './useCommandMenu';
 const AskAIMenu = memo(() => {
   const { t } = useTranslation(['common', 'chat', 'home']);
   const navigate = useWorkspaceAwareNavigate();
-  const { handleAskLobeAI, handleAIPainting, closeCommandMenu } = useCommandMenu();
+  const { handleAskNorthCXAI, handleAIPainting, closeCommandMenu } = useCommandMenu();
   const { search } = useCommandMenuContext();
   const inboxTitle = useAgentStore(agentSelectors.inboxAgentDisplayName);
   const inboxAvatar = useAgentStore(agentSelectors.inboxAgentAvatar);
 
   // Get agent list (limit to first 20 items for simplicity)
   const allAgents = useHomeStore(homeAgentListSelectors.allAgents);
-  // Lobe AI has its own fixed row above, so its list item is left out.
+  // NorthCX AI has its own fixed row above, so its list item is left out.
   const agents = allAgents
     .filter((item) => item.type === 'agent' && item.slug !== INBOX_SESSION_ID)
     .slice(0, 20);
@@ -68,7 +68,7 @@ const AskAIMenu = memo(() => {
 
   return (
     <Command.Group heading={heading}>
-      <Command.Item value="lobe-ai" onSelect={handleAskLobeAI}>
+      <Command.Item value="northcx-ai" onSelect={handleAskNorthCXAI}>
         <Avatar emojiScaleWithBackground avatar={inboxAvatar} shape="square" size={18} />
         <div className={styles.itemContent}>
           <div className={styles.itemLabel}>{inboxTitle}</div>

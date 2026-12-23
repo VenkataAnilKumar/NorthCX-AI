@@ -33,7 +33,7 @@ export interface UserMessengerConnectionParams {
   userId: string;
 }
 
-const log = debug('lobe-server:service:gateway');
+const log = debug('northcx-server:service:gateway');
 
 /**
  * Lazy-register a per-user messenger connection on the gateway and return

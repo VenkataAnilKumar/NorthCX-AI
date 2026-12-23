@@ -28,14 +28,14 @@ const {
   mockRefreshSeed,
   mockSetRefreshSeed,
   mockUseFetchBriefs,
-  mockUseFetchLobehubConnectorConnections,
+  mockUseFetchNorthCXConnectorConnections,
   mockUseFetchUserComposioConnections,
   mockUseResolvedInterestKeys,
 } = vi.hoisted(() => ({
   mockRefreshSeed: { value: '' },
   mockSetRefreshSeed: vi.fn(),
   mockUseFetchBriefs: vi.fn(),
-  mockUseFetchLobehubConnectorConnections: vi.fn(),
+  mockUseFetchNorthCXConnectorConnections: vi.fn(),
   mockUseFetchUserComposioConnections: vi.fn(),
   mockUseResolvedInterestKeys: vi.fn(),
 }));
@@ -72,7 +72,7 @@ vi.mock('@/store/brief', () => ({
 vi.mock('@/store/tool', () => ({
   useToolStore: (selector: (state: any) => unknown) =>
     selector({
-      useFetchLobehubSkillConnections: mockUseFetchLobehubConnectorConnections,
+      useFetchNorthCXSkillConnections: mockUseFetchNorthCXConnectorConnections,
       useFetchUserComposioConnections: mockUseFetchUserComposioConnections,
     }),
 }));
@@ -446,7 +446,7 @@ describe('useDailyBriefRecommendationsUI', () => {
       { ...template, connectors: [null], id: 103 },
       {
         ...template,
-        connectors: [{ identifier: 'nonexistent-x', required: true, source: 'lobehub' }],
+        connectors: [{ identifier: 'nonexistent-x', required: true, source: 'northcx' }],
         id: 104,
       },
       { category: 'engineering', cronPattern: '0 9 * * *', id: 'oss-intel-daily', interests: [] },
@@ -470,7 +470,7 @@ describe('useDailyBriefRecommendationsUI', () => {
     await waitFor(() => expect(taskTemplateService.listDailyRecommend).toHaveBeenCalled());
     await waitFor(() => expect(result.current).toEqual({ mode: 'hidden' }));
     expect(mockUseFetchUserComposioConnections).toHaveBeenCalledWith(false);
-    expect(mockUseFetchLobehubConnectorConnections).toHaveBeenCalledWith(false);
+    expect(mockUseFetchNorthCXConnectorConnections).toHaveBeenCalledWith(false);
   });
 
   it('logs a failed first load and hides instead of rendering an empty state', async () => {

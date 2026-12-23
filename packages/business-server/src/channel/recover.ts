@@ -1,7 +1,7 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 
 /**
  * Bounded recovery of collaboration channel work, invoked by the runtime recovery sweep. The
  * default has nothing to recover.
  */
-export const recoverChannels = async (_db: LobeChatDatabase): Promise<void> => {};
+export const recoverChannels = async (_db: NorthCXDatabase): Promise<void> => {};

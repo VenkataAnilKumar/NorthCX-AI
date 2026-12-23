@@ -34,7 +34,7 @@ describe('applyShareAutoAgentGrants', () => {
     );
 
     expect(toolGrants).toEqual(
-      expect.arrayContaining([{ identifier: 'mcp-pinned' }, { identifier: 'lobe-calculator' }]),
+      expect.arrayContaining([{ identifier: 'mcp-pinned' }, { identifier: 'northcx-calculator' }]),
     );
     expect(toolGrants?.map((grant) => grant.identifier)).not.toContain('skill-a');
     expect(skillGrants).toEqual(['skill-a', 'skill-b']);
@@ -54,13 +54,13 @@ describe('applyShareAutoAgentGrants', () => {
     const { toolGrants } = applyShareAutoAgentGrants(
       {
         autoGrantAgentTools: true,
-        toolGrants: [{ apis: ['search'], identifier: 'lobe-web-browsing' }],
+        toolGrants: [{ apis: ['search'], identifier: 'northcx-web-browsing' }],
       },
       agent,
     );
 
-    expect(toolGrants?.filter((grant) => grant.identifier === 'lobe-web-browsing')).toEqual([
-      { apis: ['search'], identifier: 'lobe-web-browsing' },
+    expect(toolGrants?.filter((grant) => grant.identifier === 'northcx-web-browsing')).toEqual([
+      { apis: ['search'], identifier: 'northcx-web-browsing' },
     ]);
   });
 
@@ -100,12 +100,12 @@ describe('resolveShareAutoAgentGrants', () => {
 
   it('opens a connected connector the Agent has no entry for, unless it is turned off', async () => {
     listShareActivatableExtensionIds.mockResolvedValue(['mcp-connected', 'mcp-off']);
-    const listLobehubSkillProviderIds = vi.fn();
+    const listNorthCXSkillProviderIds = vi.fn();
 
     const resolved = await resolveShareAutoAgentGrants(gate({ autoGrantAgentTools: true }), {
       agent: { ...runAgent, disabledPluginIds: ['mcp-off'] },
       db: {} as any,
-      listLobehubSkillProviderIds,
+      listNorthCXSkillProviderIds,
       userId: 'owner',
     });
 
@@ -113,7 +113,7 @@ describe('resolveShareAutoAgentGrants', () => {
     expect(toolIds).toContain('mcp-connected');
     expect(toolIds).not.toContain('mcp-off');
     expect(listShareActivatableExtensionIds).toHaveBeenCalledWith(
-      expect.objectContaining({ agentId: 'agent-1', listLobehubSkillProviderIds }),
+      expect.objectContaining({ agentId: 'agent-1', listNorthCXSkillProviderIds }),
     );
   });
 
@@ -167,7 +167,7 @@ describe('resolveShareAutoAgentGrants', () => {
       agent: {
         ...runAgent,
         autoSkillIds: ['mcp-auto', 'skill-auto'],
-        disabledPluginIds: ['lobe-calculator', 'skill-off'],
+        disabledPluginIds: ['northcx-calculator', 'skill-off'],
       },
       db: {} as any,
       userId: 'owner',
@@ -175,7 +175,7 @@ describe('resolveShareAutoAgentGrants', () => {
 
     const toolIds = resolved.shareConfig.toolGrants?.map((grant) => grant.identifier);
     expect(toolIds).toContain('mcp-auto');
-    expect(toolIds).not.toContain('lobe-calculator');
+    expect(toolIds).not.toContain('northcx-calculator');
     expect(listShareGrantableSkills.mock.calls[0][0].agentConfig.plugins).toEqual(
       expect.arrayContaining([
         { identifier: 'skill-auto', mode: 'auto' },
@@ -236,10 +236,10 @@ describe('resolveShareAutoAgentGrants', () => {
 
       const toolIds = resolved.shareConfig.toolGrants?.map((grant) => grant.identifier) ?? [];
       expect(toolIds).toContain('mcp-pinned');
-      expect(toolIds).toContain('lobe-web-browsing');
+      expect(toolIds).toContain('northcx-web-browsing');
       expect(toolIds).not.toContain('mcp-connected');
-      expect(toolIds).not.toContain('lobe-calculator');
-      expect(toolIds).not.toContain('lobe-image-generation');
+      expect(toolIds).not.toContain('northcx-calculator');
+      expect(toolIds).not.toContain('northcx-image-generation');
     }
   });
 });

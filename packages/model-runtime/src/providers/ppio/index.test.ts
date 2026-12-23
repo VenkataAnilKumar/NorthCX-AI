@@ -5,13 +5,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { testProvider } from '../../providerTestUtils';
 import models from './fixtures/models.json';
-import { LobePPIOAI } from './index';
+import { NorthCXPPIOAI } from './index';
 
 const provider = ModelProvider.PPIO;
 const defaultBaseURL = 'https://api.ppinfra.com/v3/openai';
 
 testProvider({
-  Runtime: LobePPIOAI,
+  Runtime: NorthCXPPIOAI,
   provider,
   defaultBaseURL,
   chatDebugEnv: 'DEBUG_PPIO_CHAT_COMPLETION',
@@ -21,10 +21,10 @@ testProvider({
 // Mock the console.error to avoid polluting test output
 vi.spyOn(console, 'error').mockImplementation(() => {});
 
-let instance: InstanceType<typeof LobePPIOAI>;
+let instance: InstanceType<typeof NorthCXPPIOAI>;
 
 beforeEach(() => {
-  instance = new LobePPIOAI({ apiKey: 'test' });
+  instance = new NorthCXPPIOAI({ apiKey: 'test' });
 
   // Use vi.spyOn to mock the chat.completions.create method
   vi.spyOn(instance['client'].chat.completions, 'create').mockResolvedValue(

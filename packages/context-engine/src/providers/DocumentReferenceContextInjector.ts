@@ -28,7 +28,7 @@ export interface DocumentReferenceItem {
 
 export interface DocumentReferenceContextInjectorConfig {
   /**
-   * Whether this request is sent the lobe-agent-documents tool. Without it the hint
+   * Whether this request is sent the northcx-agent-documents tool. Without it the hint
    * must not promise a `readDocument` call the model cannot make.
    */
   canReadDocuments?: boolean;
@@ -40,7 +40,7 @@ const escapeAttr = (value: string) =>
   value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 
 const READABLE_HINT =
-  'The user referenced the following agent documents. Use their content as context. When a document is marked truncated, earlier_turn or unavailable, read it in full with the lobe-agent-documents readDocument tool using its id.';
+  'The user referenced the following agent documents. Use their content as context. When a document is marked truncated, earlier_turn or unavailable, read it in full with the northcx-agent-documents readDocument tool using its id.';
 const UNREADABLE_HINT =
   'The user referenced the following agent documents. Use their content as context. A document marked truncated only includes its beginning, and one marked earlier_turn or unavailable has no content here; you cannot read more of them in this conversation, so tell the user when the answer depends on the missing part.';
 

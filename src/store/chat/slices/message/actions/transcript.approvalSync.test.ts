@@ -221,14 +221,14 @@ describe('pending approval message polling', () => {
       apiName: 'askUserQuestion',
       arguments: '{}',
       id: 'call-1',
-      identifier: 'lobe-agent',
+      identifier: 'northcx-agent',
       type: 'builtin',
     };
     const activate = {
       apiName: 'activateTools',
       arguments: '{}',
       id: 'call-2',
-      identifier: 'lobe-activator',
+      identifier: 'northcx-activator',
       type: 'builtin',
     };
     const owner: UIChatMessage = {

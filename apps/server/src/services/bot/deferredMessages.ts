@@ -6,7 +6,7 @@ import { redisService } from '@/server/services/redis';
 
 import { getOriginMessageId, isReplayMessage } from './mergeMessages';
 
-const log = debug('lobe-server:bot:deferred-messages');
+const log = debug('northcx-server:bot:deferred-messages');
 
 /**
  * Cross-process queue for inbound bot messages that arrive while the thread's

@@ -9,7 +9,7 @@ import { FileModel } from '@/database/models/file';
 import { VerifyRunModel } from '@/database/models/verifyRun';
 import { files } from '@/database/schemas/file';
 import { verifyCheckResults, verifyEvidence, verifyRuns } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { buildWorkspaceWhere } from '@/database/utils/workspace';
 import type { FileService } from '@/server/services/file';
 
@@ -21,7 +21,7 @@ export interface PurgePreview {
 }
 
 const listRunIds = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId: string | undefined,
   acceptanceIds: string[],
@@ -41,7 +41,7 @@ const listRunIds = async (
 
 /** Evidence rows of the given rounds (inside) or of every other round (outside). */
 const evidenceRows = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   runIds: string[],
   where: 'inside' | 'outside',
   extra?: SQL,
@@ -68,7 +68,7 @@ const evidenceRows = (
  * payload file and, for terminal evidence, the stdout / stderr / recording files
  * its record names. A file another round still cites survives the purge.
  */
-const listExclusiveEvidenceFileIds = async (db: LobeChatDatabase, runIds: string[]) => {
+const listExclusiveEvidenceFileIds = async (db: NorthCXDatabase, runIds: string[]) => {
   if (runIds.length === 0) return [];
   const candidates = [
     ...new Set((await evidenceRows(db, runIds, 'inside')).flatMap(verifyEvidenceFileIds)),
@@ -99,7 +99,7 @@ const listExclusiveEvidenceFileIds = async (db: LobeChatDatabase, runIds: string
 };
 
 const listRetainedHashes = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   rows: { fileHash: string | null; id: string }[],
 ) => {
   const hashes = rows.map((row) => row.fileHash).filter((hash): hash is string => Boolean(hash));
@@ -120,7 +120,7 @@ const listRetainedHashes = async (
 };
 
 const purgeFiles = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   fileService: FileService,
   userId: string,
   workspaceId: string | undefined,
@@ -155,7 +155,7 @@ const purgeFiles = async (
 };
 
 export const previewAcceptancePurge = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId: string | undefined,
   acceptanceIds: string[],
@@ -196,7 +196,7 @@ export const previewAcceptancePurge = async (
 };
 
 export const purgeAcceptance = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   fileService: FileService,
   userId: string,
   workspaceId: string | undefined,
@@ -224,7 +224,7 @@ export const purgeAcceptance = async (
 };
 
 export const purgeVerifyRun = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   fileService: FileService,
   userId: string,
   workspaceId: string | undefined,

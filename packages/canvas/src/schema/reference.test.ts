@@ -21,7 +21,7 @@ describe('buildCanvasComponentReference', () => {
   it('lists the icon names once, after the components', () => {
     const icons = reference.slice(reference.indexOf('## Icons'));
 
-    expect(reference.indexOf('## Icons')).toBeGreaterThan(reference.lastIndexOf('### <lobe-'));
+    expect(reference.indexOf('## Icons')).toBeGreaterThan(reference.lastIndexOf('### <northcx-'));
     expect(icons).toContain('trending-up');
     expect(icons).toContain('coins');
     expect(reference.split('trending-up').length - 1).toBe(1);
@@ -29,7 +29,7 @@ describe('buildCanvasComponentReference', () => {
 
   it('explains where option-like children may appear', () => {
     expect(reference).toContain(
-      'Only inside <lobe-select>, <lobe-segmented>, <lobe-radio-group>, <lobe-chip-select>, <lobe-combobox>.',
+      'Only inside <northcx-select>, <northcx-segmented>, <northcx-radio-group>, <northcx-chip-select>, <northcx-combobox>.',
     );
   });
 });

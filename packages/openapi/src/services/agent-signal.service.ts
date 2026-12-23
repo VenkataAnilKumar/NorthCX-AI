@@ -3,7 +3,7 @@ import type {
   AgentSignalSourceEventInput,
 } from '@northcx/agent-signal/source';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { enqueueAgentSignalSourceEvent } from '@/server/services/agentSignal';
 import {
   type AgentSignalReceiptRollbackResult,
@@ -38,7 +38,7 @@ type ClientSourceEventInput = AgentSignalSourceEventInput<ClientSourceType>;
  * the in-app producers use, so routing, dedupe and receipts behave identically.
  */
 export class AgentSignalRestService extends BaseService {
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
   }
 

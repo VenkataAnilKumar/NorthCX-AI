@@ -9,7 +9,7 @@ import {
 } from './ownedWorktree';
 
 const NOW = () => '2026-11-17T00:00:00.000Z';
-const WT = '/Users/me/.lobehub/worktrees/repo-1a2b3c4d/quiet-hill';
+const WT = '/Users/me/.northcx/worktrees/repo-1a2b3c4d/quiet-hill';
 
 describe('claimAutoCreatedWorktree', () => {
   it('records the worktree the app created, with its branch and device', () => {
@@ -21,7 +21,7 @@ describe('claimAutoCreatedWorktree', () => {
             activeWorktree: WT,
             autoCreated: true,
             autoCreatedAt: '2026-11-16T00:00:00.000Z',
-            branch: 'lobehub/quiet-hill',
+            branch: 'northcx/quiet-hill',
           },
           path: '/code/repo',
           sessionPath: WT,
@@ -32,7 +32,7 @@ describe('claimAutoCreatedWorktree', () => {
 
     expect(claimed.ownedWorktrees).toEqual([
       {
-        branch: 'lobehub/quiet-hill',
+        branch: 'northcx/quiet-hill',
         createdAt: '2026-11-16T00:00:00.000Z',
         deviceId: 'dev-1',
         path: WT,
@@ -124,7 +124,7 @@ describe('resolveOwnedWorktrees (backfill for existing topics)', () => {
         {
           boundDeviceId: 'dev-1',
           workingDirectoryConfig: {
-            git: { activeWorktree: WT, autoCreated: true, branch: 'lobehub/quiet-hill' },
+            git: { activeWorktree: WT, autoCreated: true, branch: 'northcx/quiet-hill' },
             path: '/code/repo',
           },
         },
@@ -132,7 +132,7 @@ describe('resolveOwnedWorktrees (backfill for existing topics)', () => {
       ),
     ).toEqual([
       {
-        branch: 'lobehub/quiet-hill',
+        branch: 'northcx/quiet-hill',
         createdAt: NOW(),
         deviceId: 'dev-1',
         path: WT,

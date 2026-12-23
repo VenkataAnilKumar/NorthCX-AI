@@ -99,13 +99,13 @@ const DocumentCard = memo<DocumentCardProps>(({ content, documentId, readonly, t
             <CopyButton
               content={content}
               size={'small'}
-              title={t('builtins.lobe-notebook.actions.copy')}
+              title={t('builtins.northcx-notebook.actions.copy')}
             />
             {documentId && !readonly && (
               <ActionIcon
                 icon={PencilLine}
                 size={'small'}
-                title={t('builtins.lobe-notebook.actions.edit')}
+                title={t('builtins.northcx-notebook.actions.edit')}
                 onClick={handleToggle}
               />
             )}
@@ -131,8 +131,8 @@ const DocumentCard = memo<DocumentCardProps>(({ content, documentId, readonly, t
           onClick={handleToggle}
         >
           {isExpanded
-            ? t('builtins.lobe-notebook.actions.collapse')
-            : t('builtins.lobe-notebook.actions.expand')}
+            ? t('builtins.northcx-notebook.actions.collapse')
+            : t('builtins.northcx-notebook.actions.expand')}
         </Button>
       )}
     </Flexbox>

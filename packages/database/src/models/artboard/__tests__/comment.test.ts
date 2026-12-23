@@ -11,12 +11,12 @@ import {
   workspaceMembers,
   workspaces,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { ArtboardCommentError, ArtboardCommentModel } from '../comment';
 import { ArtboardModel } from '../index';
 import { ArtboardStructureModel } from '../structure';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'artboard-comment-user';
 const otherUserId = 'artboard-comment-other';

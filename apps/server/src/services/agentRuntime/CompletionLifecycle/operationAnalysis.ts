@@ -3,14 +3,14 @@ import debug from 'debug';
 import { analyzeOperation, isOperationAnalysisEnabled } from '@/business/server/operationAnalysis';
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { OperationAnalysisModel } from '@/database/models/operationAnalysis';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { after } from '@/server/utils/scheduleAfterResponse';
 
-const log = debug('lobe-server:completion-lifecycle:operation-analysis');
+const log = debug('northcx-server:completion-lifecycle:operation-analysis');
 
 export interface OperationClassificationTarget {
   agentId?: string;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   operationId: string;
   topicId?: string;
   userId: string;

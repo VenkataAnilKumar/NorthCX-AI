@@ -21,7 +21,7 @@ export default async function setup() {
   const existing = process.env[PGLITE_SNAPSHOT_ENV];
   if (existing && existsSync(existing)) return;
 
-  const filePath = join(tmpdir(), `lobe-pglite-snapshot-${process.pid}.tar`);
+  const filePath = join(tmpdir(), `northcx-pglite-snapshot-${process.pid}.tar`);
   await writeMigratedPGliteSnapshot(filePath);
   process.env[PGLITE_SNAPSHOT_ENV] = filePath;
 

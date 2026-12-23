@@ -4,14 +4,14 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { projectMembers, projects, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { ProjectMemberModel, ProjectSiteModel } from '../projectReview';
 
 const userId = 't863-proj-review-user';
 const workspaceId = 't863-proj-review-ws';
 const projectId = 't863-proj-review-project';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const sites = new ProjectSiteModel(serverDB);
 const members = new ProjectMemberModel(serverDB);

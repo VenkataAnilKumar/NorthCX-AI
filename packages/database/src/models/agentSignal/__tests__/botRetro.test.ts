@@ -12,11 +12,11 @@ import {
   topics,
   users,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { createProxyTestDB } from '../../__tests__/_proxyTestDB';
 import { AgentBotRetroModel } from '../botRetro';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'bot-retro-user';
 const otherUserId = 'bot-retro-other-user';
@@ -271,7 +271,7 @@ describe('AgentBotRetroModel', () => {
         apiName: 'vent',
         arguments: '{"category":"platform_bug","summary":"search 500s"}',
         id: 'v-1',
-        identifier: 'lobe-agent',
+        identifier: 'northcx-agent',
         state: { recorded: true, ventId: 'v-1' },
         userId,
       },
@@ -279,16 +279,16 @@ describe('AgentBotRetroModel', () => {
         apiName: 'vent',
         arguments: '{}',
         id: 'v-2',
-        identifier: 'lobe-agent',
+        identifier: 'northcx-agent',
         state: { recorded: false },
         userId,
       },
-      { apiName: 'vent', arguments: '{}', id: 'v-old', identifier: 'lobe-agent', userId },
+      { apiName: 'vent', arguments: '{}', id: 'v-old', identifier: 'northcx-agent', userId },
       {
         apiName: 'callSubAgent',
         arguments: '{}',
         id: 'not-vent',
-        identifier: 'lobe-agent',
+        identifier: 'northcx-agent',
         userId,
       },
     ]);

@@ -19,21 +19,21 @@ export const params = {
   constructorOptions: {
     defaultHeaders: {
       'X-Title': 'NorthCX',
-      'x-Request-Id': uniqueId('lobe-chat-'),
+      'x-Request-Id': uniqueId('northcx-'),
     },
   },
   debug: {
     chatCompletion: () => process.env.DEBUG_HIGRESS_CHAT_COMPLETION === '1',
   },
   models: async ({ client }) => {
-    const { LOBE_DEFAULT_MODEL_LIST } = await import('model-bank');
+    const { NORTHCX_DEFAULT_MODEL_LIST } = await import('model-bank');
 
     const modelsPage = (await client.models.list()) as any;
     const modelList: HigressModelCard[] = modelsPage.data;
 
     return modelList
       .map((model) => {
-        const knownModel = LOBE_DEFAULT_MODEL_LIST.find(
+        const knownModel = NORTHCX_DEFAULT_MODEL_LIST.find(
           (m) => model.id.toLowerCase() === m.id.toLowerCase(),
         );
 
@@ -64,4 +64,4 @@ export const params = {
   provider: ModelProvider.Higress,
 } satisfies OpenAICompatibleFactoryOptions;
 
-export const LobeHigressAI = createOpenAICompatibleRuntime(params);
+export const NorthCXHigressAI = createOpenAICompatibleRuntime(params);

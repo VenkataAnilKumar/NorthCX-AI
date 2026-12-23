@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { eq } from 'drizzle-orm';
 
 import { agentOperations } from '@/database/schemas/agentOperations';
@@ -20,7 +20,7 @@ export interface OperationOwner {
  * the device cannot resend — so fall back to the durable row.
  */
 export async function resolveOperationOwner(
-  serverDB: LobeChatDatabase,
+  serverDB: NorthCXDatabase,
   operationId: string,
 ): Promise<OperationOwner | undefined> {
   const metadata = await new AgentRuntimeCoordinator().getOperationMetadata(operationId);

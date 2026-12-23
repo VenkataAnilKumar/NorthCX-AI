@@ -34,7 +34,7 @@ const PULL_REQUEST = {
   state: 'MERGED',
   statusCheckRollup: [{ conclusion: 'SUCCESS' }],
   title: 'feat: import local sessions',
-  url: 'https://github.com/lobehub/lobehub/pull/17101',
+  url: 'https://github.com/northcx/northcx/pull/17101',
 };
 
 const NORMALIZED_PULL_REQUEST = {
@@ -48,7 +48,7 @@ const NORMALIZED_PULL_REQUEST = {
   reviewDecision: 'APPROVED',
   state: 'MERGED',
   title: 'feat: import local sessions',
-  url: 'https://github.com/lobehub/lobehub/pull/17101',
+  url: 'https://github.com/northcx/northcx/pull/17101',
 };
 
 interface ShellFixture {
@@ -204,19 +204,19 @@ describe('getLinkedPullRequest', () => {
         {
           ...PULL_REQUEST,
           headRefName: 'feat/x',
-          headRepository: { name: 'lobehub' },
+          headRepository: { name: 'northcx' },
           headRepositoryOwner: { login: 'contributor' },
         },
       ],
-      remoteUrl: 'git@github.com:contributor/lobehub.git\n',
+      remoteUrl: 'git@github.com:contributor/northcx.git\n',
     });
 
     const result = await getLinkedPullRequest({ branch: 'feat/x', path: '/repo' });
 
-    expect(result.remoteRepoFullName).toBe('contributor/lobehub');
+    expect(result.remoteRepoFullName).toBe('contributor/northcx');
     expect(result.pullRequest).toMatchObject({
       headRefName: 'feat/x',
-      headRepoFullName: 'contributor/lobehub',
+      headRepoFullName: 'contributor/northcx',
     });
     expect(childProcessMocks.execFileAsync).toHaveBeenCalledWith(
       'gh',

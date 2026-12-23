@@ -1,6 +1,6 @@
 import type { SkillItem, SkillListItem, SkillManifest } from '@northcx/types';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { agentSkillsRouter } from '@/server/routers/lambda/agentSkills';
 
 import { BaseService } from '../common/base.service';
@@ -72,7 +72,7 @@ export class SkillRestService extends BaseService {
   private readonly ctx: { userId: string; workspaceId?: string; workspaceRole?: string };
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string | null,
     workspaceId?: string,
     workspaceRole?: string,

@@ -14,7 +14,7 @@ Schemas live in `protocol.ts`; keep the docs, the schemas and `protocol.test.ts`
   `:botId` is the Bot ID, or the provider row UUID (`/api/v1/bots/{id}`), resolved to the Bot ID.
   The generic `/api/agent/webhooks/webhook/:appId` route reaches the same adapter.
 - Signature (`signature.ts`):
-  `X-LobeHub-Signature: v1=<hex HMAC-SHA256(secret, "<ts>.<raw body>")>`, `X-LobeHub-Timestamp`.
+  `X-NorthCX-Signature: v1=<hex HMAC-SHA256(secret, "<ts>.<raw body>")>`, `X-NorthCX-Timestamp`.
   ±300 s window; several space-separated signatures are accepted (rotation).
 - Body ≤ 256 KB. `type: "ping"` → 200 without dispatch; `type: "message"` → Chat SDK `processMessage`.
 - Thread id: `webhook:<direct|group>:<uri(conversationId)>[:<uri(threadId)>]`. `isDM` = direct;
@@ -31,6 +31,6 @@ Schemas live in `protocol.ts`; keep the docs, the schemas and `protocol.test.ts`
   408 / 429, same event id. Other statuses are final. A final failure throws
   `BotWebhookCallbackError`, so the reply path reports it instead of dropping it silently.
 - `supportsMessageEdit: false`: no per-step progress edits; only the final reply is posted.
-- `lobe-message` tool: `sendMessage` only (`service.ts`); everything else is listed in
+- `northcx-message` tool: `sendMessage` only (`service.ts`); everything else is listed in
   `PLATFORM_UNSUPPORTED_MESSAGE_APIS.webhook`, so the model is never offered an operation that can
   only fail.

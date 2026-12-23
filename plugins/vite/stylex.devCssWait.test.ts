@@ -51,7 +51,7 @@ describe('stylexPlugin dev transform', () => {
     const result = await transform.call(environment('dev', 'client'), source, file('a'));
 
     expect(result?.code).toContain(`from "${stylexProxiedDevCssModuleId}"`);
-    expect(result?.code).toMatch(/await __lobeWaitForStylexCss\(\d+\);\n$/);
+    expect(result?.code).toMatch(/await __northcxWaitForStylexCss\(\d+\);\n$/);
   });
 
   it('leaves build output, server modules and rule-free modules unchanged', async () => {
@@ -62,7 +62,7 @@ describe('stylexPlugin dev transform', () => {
     const plain = await transform.call(environment('dev', 'client'), plainSource, file('d'));
 
     for (const result of [build, server, plain]) {
-      expect(result?.code).not.toContain('__lobeWaitForStylexCss');
+      expect(result?.code).not.toContain('__northcxWaitForStylexCss');
     }
   });
 });

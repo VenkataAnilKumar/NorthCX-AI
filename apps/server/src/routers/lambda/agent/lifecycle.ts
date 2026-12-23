@@ -99,7 +99,7 @@ export const lifecycleRouter = router({
     }),
   /**
    * Count the agents matching the conditions of queryAgents — other virtual
-   * rows excluded, and the inbox (Lobe AI) counted only when the caller passes
+   * rows excluded, and the inbox (NorthCX AI) counted only when the caller passes
    * `includeInbox: true`. Lets paginated callers report real totals.
    */
   countAgents: agentProcedure
@@ -304,7 +304,7 @@ export const lifecycleRouter = router({
     }),
   /**
    * Query the user's agents with optional keyword filter — other virtual rows
-   * excluded, and the inbox (Lobe AI) included and flagged with `isInbox` only
+   * excluded, and the inbox (NorthCX AI) included and flagged with `isInbox` only
    * when the caller passes `includeInbox: true`; `tag` keeps only agents
    * carrying that tag.
    * Returns agents with minimal info (id, name, title, description, avatar,
@@ -351,7 +351,7 @@ export const lifecycleRouter = router({
       }),
     )
     .mutation(async ({ input, ctx }) => {
-      // Builtin agents (Lobe AI) are the scope's defaults. A trashed row would
+      // Builtin agents (NorthCX AI) are the scope's defaults. A trashed row would
       // keep holding its unique slug, so the default could never be recreated.
       // Clients hide Delete on them; this is the backstop for older clients,
       // the CLI and agent tools.

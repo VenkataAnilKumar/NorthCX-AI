@@ -9,13 +9,13 @@ import {
   verifyReviewPredictions,
   verifyRuns,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AgentOperationModel } from '../agentOperation';
 import { VerifyCheckResultModel } from '../verifyCheckResult';
 import { VerifyReviewPredictionModel } from '../verifyReviewPrediction';
 import { VerifyRunModel } from '../verifyRun';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'verify-prediction-test-user';
 const operationId = 'verify-prediction-test-op';
@@ -246,7 +246,7 @@ describe('VerifyReviewPredictionModel.listByRuns', () => {
 
     const rows = await model.listByRuns([runId]);
     expect(rows).toHaveLength(2);
-    expect([...rows.map((r) => r.checkItemId)].sort()).toEqual(['a', 'b']);
+    expect(rows.map((r) => r.checkItemId).sort()).toEqual(['a', 'b']);
     expect(rows.every((r) => r.verifyRunId === runId)).toBe(true);
 
     const otherModel = new VerifyReviewPredictionModel(serverDB, 'someone-else');
@@ -278,7 +278,7 @@ describe('VerifyReviewPredictionModel.listByCheckResult', () => {
 
     const rows = await model.listByCheckResult(resultIds[0]);
     expect(rows).toHaveLength(2);
-    expect([...rows.map((r) => r.model)].sort()).toEqual(['deepseek-v4-pro', 'gemini-3.6-flash']);
+    expect(rows.map((r) => r.model).sort()).toEqual(['deepseek-v4-pro', 'gemini-3.6-flash']);
 
     expect(await model.listByCheckResult(resultIds[1])).toHaveLength(0);
 

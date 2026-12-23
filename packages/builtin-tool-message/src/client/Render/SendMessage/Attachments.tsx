@@ -64,9 +64,9 @@ const styles = stylex.create({
 });
 
 const REASON_KEY = {
-  'over-budget-no-link': 'builtins.lobe-message.send.reason.overBudget',
-  'source-unavailable': 'builtins.lobe-message.send.reason.sourceUnavailable',
-  'upload-failed': 'builtins.lobe-message.send.reason.uploadFailed',
+  'over-budget-no-link': 'builtins.northcx-message.send.reason.overBudget',
+  'source-unavailable': 'builtins.northcx-message.send.reason.sourceUnavailable',
+  'upload-failed': 'builtins.northcx-message.send.reason.uploadFailed',
 } as const satisfies Record<SendAttachmentFailure['reason'], string>;
 
 /** Wraps a tile in a new-tab link when there is somewhere to go. */
@@ -114,7 +114,7 @@ const FileCard = memo<{ row: AttachmentRow }>(({ row: { attachment, failure } })
   const href = failure ? undefined : attachmentHref(attachment);
   // An unknown reason (a newer server) still reads as a plain "not delivered".
   const reason: string | undefined = failure
-    ? t(REASON_KEY[failure.reason] ?? 'builtins.lobe-message.send.notDelivered')
+    ? t(REASON_KEY[failure.reason] ?? 'builtins.northcx-message.send.notDelivered')
     : undefined;
   const meta = reason ?? fileTypeLabel(attachment);
 

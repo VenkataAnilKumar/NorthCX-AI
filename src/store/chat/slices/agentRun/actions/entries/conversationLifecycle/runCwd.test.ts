@@ -10,21 +10,21 @@ vi.mock('@northcx/const', async (importOriginal) => ({
 
 const worktree: WorkingDirConfig = {
   git: {
-    activeWorktree: '/Users/me/.lobehub/worktrees/lobehub-0000beef/quiet-hill',
+    activeWorktree: '/Users/me/.northcx/worktrees/northcx-0000beef/quiet-hill',
     autoCreated: true,
     autoCreatedAt: '2026-11-17T00:00:00.000Z',
-    branch: 'lobehub/quiet-hill',
+    branch: 'northcx/quiet-hill',
   },
-  path: '/code/lobehub',
+  path: '/code/northcx',
   repoType: 'github',
-  sessionPath: '/Users/me/.lobehub/worktrees/lobehub-0000beef/quiet-hill',
+  sessionPath: '/Users/me/.northcx/worktrees/northcx-0000beef/quiet-hill',
 };
 
 const base = {
   agencyConfig: {
     boundDeviceId: 'dev-1',
     executionTarget: 'device' as const,
-    workingDirByDevice: { 'dev-1': { path: '/code/lobehub' } },
+    workingDirByDevice: { 'dev-1': { path: '/code/northcx' } },
   },
   chatConfig: undefined,
   currentDeviceId: 'dev-local',
@@ -78,7 +78,7 @@ describe('resolveSendRunCwd with a pinned worktree', () => {
     const result = await resolveSendRunCwd({
       ...base,
       existingTopic,
-      stagedDirectoryPath: '/code/lobehub',
+      stagedDirectoryPath: '/code/northcx',
     });
 
     expect(result.workingDirectoryConfig).toEqual(worktree);
@@ -99,6 +99,6 @@ describe('resolveSendRunCwd with a pinned worktree', () => {
 
   it('keeps the agent default for topics without a pinned directory', async () => {
     const result = await resolveSendRunCwd(base);
-    expect(result.workingDirectoryConfig).toEqual({ path: '/code/lobehub' });
+    expect(result.workingDirectoryConfig).toEqual({ path: '/code/northcx' });
   });
 });

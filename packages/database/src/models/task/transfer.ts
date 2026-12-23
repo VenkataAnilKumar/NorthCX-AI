@@ -10,7 +10,7 @@ import {
   tasks,
 } from '../../schemas/task';
 import { taskLabelLinks } from '../../schemas/taskLabel';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { type CheckpointTaskRelocation, remapCheckpointConfig } from './checkpoint';
 import type { TaskModelContext } from './context';
 import { collectTaskSubtree } from './tree';
@@ -21,7 +21,7 @@ import { DEFAULT_TASK_IDENTIFIER_PREFIX } from './utils';
  * scope. Returns the next available seq baseline.
  */
 export const nextSeqIn = async (
-  runner: LobeChatDatabase,
+  runner: NorthCXDatabase,
   targetWorkspaceId: string | null,
   targetUserId: string,
 ): Promise<number> => {
@@ -59,7 +59,7 @@ export const transferTo = async (
   targetVisibility?: 'private' | 'public',
 ): Promise<{ taskIds: string[] }> => {
   return ctx.db.transaction(async (trx) => {
-    const subtree = await collectTaskSubtree(ctx, taskId, trx as LobeChatDatabase);
+    const subtree = await collectTaskSubtree(ctx, taskId, trx as NorthCXDatabase);
     if (subtree.length === 0) throw new Error('Task not found');
 
     const ids = subtree.map((t) => t.id);
@@ -70,7 +70,7 @@ export const transferTo = async (
       targetWorkspaceId && targetVisibility ? { visibility: targetVisibility } : {};
 
     // Reallocate identifier + seq in target scope to avoid collisions.
-    const baseSeq = await nextSeqIn(trx as LobeChatDatabase, targetWorkspaceId, targetUserId);
+    const baseSeq = await nextSeqIn(trx as NorthCXDatabase, targetWorkspaceId, targetUserId);
     const relocations = subtree.map((task, index) => ({
       source: task,
       target: { id: task.id, identifier: `T-${baseSeq + index}` },
@@ -79,7 +79,7 @@ export const transferTo = async (
     for (const [idx, task] of subtree.entries()) {
       const seq = baseSeq + idx;
       const identifier = `T-${seq}`;
-      await (trx as LobeChatDatabase)
+      await (trx as NorthCXDatabase)
         .update(tasks)
         .set({
           // Clear cross-scope refs: agent / topic may be invalid in new scope.
@@ -100,19 +100,19 @@ export const transferTo = async (
     // task's visibility (see schema comments on task_deps / task_docs /
     // task_comments) so cascade the new visibility here too.
     const ownershipUpdate = { userId: targetUserId, workspaceId: targetWorkspaceId };
-    await (trx as LobeChatDatabase)
+    await (trx as NorthCXDatabase)
       .update(taskDependencies)
       .set({ ...ownershipUpdate, ...visibilityUpdate })
       .where(inArray(taskDependencies.taskId, ids));
-    await (trx as LobeChatDatabase)
+    await (trx as NorthCXDatabase)
       .update(taskDocuments)
       .set({ ...ownershipUpdate, ...visibilityUpdate })
       .where(inArray(taskDocuments.taskId, ids));
-    await (trx as LobeChatDatabase)
+    await (trx as NorthCXDatabase)
       .update(taskComments)
       .set({ ...ownershipUpdate, ...visibilityUpdate })
       .where(inArray(taskComments.taskId, ids));
-    await (trx as LobeChatDatabase)
+    await (trx as NorthCXDatabase)
       .update(taskActivities)
       .set({ ...ownershipUpdate, ...visibilityUpdate })
       .where(inArray(taskActivities.taskId, ids));
@@ -125,12 +125,12 @@ export const transferTo = async (
     if (sameLabelScope) {
       // Re-own the kept links like the other child rows, so deleting the
       // previous owner (user_id cascades) does not drop live assignments.
-      await (trx as LobeChatDatabase)
+      await (trx as NorthCXDatabase)
         .update(taskLabelLinks)
         .set(ownershipUpdate)
         .where(inArray(taskLabelLinks.taskId, ids));
     } else {
-      await (trx as LobeChatDatabase)
+      await (trx as NorthCXDatabase)
         .delete(taskLabelLinks)
         .where(inArray(taskLabelLinks.taskId, ids));
     }
@@ -153,7 +153,7 @@ export const copyToWorkspace = async (
   targetVisibility?: 'private' | 'public',
 ): Promise<{ rootId: string }> => {
   return ctx.db.transaction(async (trx) => {
-    const subtree = await collectTaskSubtree(ctx, taskId, trx as LobeChatDatabase);
+    const subtree = await collectTaskSubtree(ctx, taskId, trx as NorthCXDatabase);
     if (subtree.length === 0) throw new Error('Task not found');
 
     // Visibility only applies when landing in a workspace.
@@ -168,7 +168,7 @@ export const copyToWorkspace = async (
     const queue: string[] = [taskId];
     const seen = new Set<string>();
 
-    let seq = await nextSeqIn(trx as LobeChatDatabase, targetWorkspaceId, targetUserId);
+    let seq = await nextSeqIn(trx as NorthCXDatabase, targetWorkspaceId, targetUserId);
 
     while (queue.length > 0) {
       const currentId = queue.shift()!;
@@ -184,7 +184,7 @@ export const copyToWorkspace = async (
       /* v8 ignore stop */
 
       const identifier = `${DEFAULT_TASK_IDENTIFIER_PREFIX}-${seq}`;
-      const inserted = (await (trx as LobeChatDatabase)
+      const inserted = (await (trx as NorthCXDatabase)
         .insert(tasks)
         .values({
           assigneeAgentId: null,
@@ -238,7 +238,7 @@ export const copyToWorkspace = async (
     }
 
     for (const original of subtree) {
-      await (trx as LobeChatDatabase)
+      await (trx as NorthCXDatabase)
         .update(tasks)
         .set({
           config: remapCheckpointConfig(

@@ -21,7 +21,7 @@ export interface InboxIdentity {
 /**
  * The default assistant is renameable — when the user gives it a name (and
  * optionally a role title), the prompt must introduce that identity instead of
- * the hardcoded "Lobe", or the assistant answers "who are you?" with the
+ * the hardcoded "NorthCX", or the assistant answers "who are you?" with the
  * product default no matter what it is called.
  */
 export const createSystemRole = ({ name, title }: InboxIdentity = {}) => {

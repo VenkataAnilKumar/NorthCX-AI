@@ -67,7 +67,7 @@ const round = (ms: number) => Math.round(ms);
 type LateMeasurement =
   | { bytes: number; kind: 'io'; ms: number; phase: string; resource: IoResource }
   | { kind: 'cpu'; ms: number; name: string };
-const LATE_KEY = Symbol.for('lobehub.agentLoopObservation.late');
+const LATE_KEY = Symbol.for('northcx.agentLoopObservation.late');
 const LATE_OPERATION_LIMIT = 500;
 const LATE_PER_OPERATION_LIMIT = 100;
 const lateMeasurements = (): Map<string, LateMeasurement[]> =>

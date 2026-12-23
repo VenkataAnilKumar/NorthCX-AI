@@ -16,7 +16,7 @@ const styles = stylex.create({
   label: { flex: 'none', fontSize: '12px', color: cssVar.colorTextSecondary },
   row: {
     display: 'flex',
-    gap: densityTokens['--lobe-density-section-gap'],
+    gap: densityTokens['--northcx-density-section-gap'],
     alignItems: 'center',
     justifyContent: 'space-between',
     minWidth: '0',

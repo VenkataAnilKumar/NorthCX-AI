@@ -4,7 +4,7 @@ import { and, desc, eq, gte, inArray, isNull, lt, notInArray, type SQL, sql } fr
 import { agents } from '../schemas/agent';
 import type { BriefItem, NewBrief } from '../schemas/task';
 import { briefs, tasks } from '../schemas/task';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { normalizeInboxAgentAvatar, normalizeInboxAgentTitle } from '../utils/inboxAgent';
 import { notTrashed } from '../utils/softDelete';
 import { buildWorkspacePayload } from '../utils/workspace';
@@ -24,10 +24,10 @@ export interface UnresolvedBriefRow {
 
 export class BriefModel {
   private readonly userId: string;
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

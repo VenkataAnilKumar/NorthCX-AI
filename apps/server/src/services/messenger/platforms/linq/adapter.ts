@@ -86,7 +86,7 @@ export interface LinqChatAdapterConfig {
 }
 
 /**
- * Chat SDK adapter over LobeHub's shared Linq number pool.
+ * Chat SDK adapter over NorthCX's shared Linq number pool.
  *
  * Signature verification and replay de-duplication already ran in the
  * messenger webhook gate, so this adapter only turns a verified

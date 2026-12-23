@@ -22,7 +22,7 @@ import { timeCpu, timeIo } from '@/server/utils/agentLoopObservation';
 const compressZstd = promisify(zstdCompress);
 const decompressZstd = promisify(zstdDecompress);
 
-const log = debug('lobe-server:agent-tracing:s3');
+const log = debug('northcx-server:agent-tracing:s3');
 
 /** A conditional write the store refused because the object changed underneath. */
 const isPreconditionFailed = (error: unknown): boolean => {

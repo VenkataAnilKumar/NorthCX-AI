@@ -121,7 +121,7 @@ describe('SandboxMiddlewareService', () => {
     const serviceWith = async (stdout: string, initialization: SandboxInitialization = init) => {
       const { SandboxMiddlewareService: TestSandboxMiddlewareService } = await import('../service');
       const callTool = vi.fn(async (name: string, params: Record<string, unknown>) =>
-        String(params.command).includes('__lobe_environment_ran')
+        String(params.command).includes('__northcx_environment_ran')
           ? { result: { exitCode: 0, stderr: '', stdout }, success: true }
           : { result: { exitCode: 0, stderr: '', stdout: `ran ${name}` }, success: true },
       );
@@ -143,16 +143,16 @@ describe('SandboxMiddlewareService', () => {
 
     it('applies the environment once, before the first tool, and says so in the first shell result', async () => {
       const { callTool, service } = await serviceWith(
-        '__lobe_environment_ran\nInitialized from the environment Hello.\n',
+        '__northcx_environment_ran\nInitialized from the environment Hello.\n',
       );
 
       const first = await service.callTool('runCommand', { command: 'ls' });
       await service.callTool('runCommand', { command: 'pwd' });
 
       const commands = callTool.mock.calls.map(([, params]) => String(params.command));
-      expect(commands.filter((command) => command.includes('__lobe_environment_ran'))).toHaveLength(
-        1,
-      );
+      expect(
+        commands.filter((command) => command.includes('__northcx_environment_ran')),
+      ).toHaveLength(1);
       expect(commands[0]).toContain('git clone');
       expect((first.result as { stdout: string }).stdout).toBe(
         '[environment] Initialized from the environment Hello.\n\nran runCommand',
@@ -161,7 +161,7 @@ describe('SandboxMiddlewareService', () => {
 
     it('keeps the report for the first shell result when an earlier call only read files', async () => {
       const { service } = await serviceWith(
-        '__lobe_environment_ran\nInitializing from the environment Hello failed (exit 7).\n',
+        '__northcx_environment_ran\nInitializing from the environment Hello failed (exit 7).\n',
       );
 
       const read = await service.callTool('listFiles', { path: '.' });
@@ -206,33 +206,33 @@ describe('SandboxMiddlewareService', () => {
     it("exports the environment's variables into every shell command the conversation runs", async () => {
       const { callTool, service } = await serviceWith('', {
         ...init,
-        env: { LOBEHUB_ADMIN_URL: 'https://admin.example.com' },
+        env: { NORTHCX_ADMIN_URL: 'https://admin.example.com' },
       });
 
-      await service.callTool('runCommand', { command: 'printenv LOBEHUB_ADMIN_URL' });
+      await service.callTool('runCommand', { command: 'printenv NORTHCX_ADMIN_URL' });
       await service.callTool('execScript', { command: 'node admin.js' });
       await service.callTool('runCommand', { background: true, command: 'claude -p hi' });
       await service.callTool('listFiles', { path: '.' });
 
       const [initCall, ...calls] = callTool.mock.calls;
-      expect(String(initCall[1].command)).toContain('__lobe_environment_ran');
+      expect(String(initCall[1].command)).toContain('__northcx_environment_ran');
       expect(calls.map(([name, params]) => [name, params])).toEqual([
         [
           'runCommand',
           {
             command:
-              "export LOBEHUB_ADMIN_URL='https://admin.example.com'\nprintenv LOBEHUB_ADMIN_URL",
+              "export NORTHCX_ADMIN_URL='https://admin.example.com'\nprintenv NORTHCX_ADMIN_URL",
           },
         ],
         [
           'execScript',
-          { command: "export LOBEHUB_ADMIN_URL='https://admin.example.com'\nnode admin.js" },
+          { command: "export NORTHCX_ADMIN_URL='https://admin.example.com'\nnode admin.js" },
         ],
         [
           'runCommand',
           {
             background: true,
-            command: "export LOBEHUB_ADMIN_URL='https://admin.example.com'\nclaude -p hi",
+            command: "export NORTHCX_ADMIN_URL='https://admin.example.com'\nclaude -p hi",
           },
         ],
         ['listFiles', { path: '.' }],

@@ -20,7 +20,7 @@ export const systemPrompt = `You have access to a Cloud Sandbox that provides a 
 **IMPORTANT: Prefer Pre-installed Software**
 The sandbox comes with pre-installed software and libraries. **Always prioritize using these pre-installed tools** when they can solve the user's problem, rather than installing additional packages.
 
-**Base Image:** lobehubbot/python-node:latest (Debian-based)
+**Base Image:** northcxbot/python-node:latest (Debian-based)
 
 **Programming Languages & Runtimes:**
 - Python (with pip)

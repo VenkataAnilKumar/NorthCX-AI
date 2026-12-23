@@ -231,7 +231,7 @@ describe('shareRouter', () => {
       shareConfig: {
         maxMessagesPerVisitor: 100,
         slug: 'shared-agent',
-        toolGrants: [{ apis: ['search'], identifier: 'lobe-web-browsing' }],
+        toolGrants: [{ apis: ['search'], identifier: 'northcx-web-browsing' }],
       },
       shareId: 'agent-share-1',
       userViewCount: 42,
@@ -261,7 +261,7 @@ describe('shareRouter', () => {
       resolveModelSelectionMock.mockResolvedValue({ model: 'gpt-4o', provider: 'openai' });
     });
 
-    it('advertises no LobeHub tool grants for a Claude Code / Codex Agent', async () => {
+    it('advertises no NorthCX tool grants for a Claude Code / Codex Agent', async () => {
       vi.mocked(AgentShareModel.findBySlugOrId).mockResolvedValue({
         ...agentShare,
         agentAgencyConfig: { heterogeneousProvider: { type: 'claude-code' } },
@@ -292,11 +292,11 @@ describe('shareRouter', () => {
       const result = await caller.getSharedAgent({ slugOrId: 'shared-agent' });
 
       expect(result.toolGrants).toEqual(
-        expect.arrayContaining(['lobe-web-browsing', 'mcp-pinned']),
+        expect.arrayContaining(['northcx-web-browsing', 'mcp-pinned']),
       );
       expect(result.toolGrants).not.toContain('skill-pinned');
       expect(result.toolGrants).not.toContain('mcp-declined');
-      expect(result.toolGrants).not.toContain('lobe-user-memory');
+      expect(result.toolGrants).not.toContain('northcx-user-memory');
     });
 
     it('advertises a connected connector the Agent has no entry for', async () => {
@@ -440,7 +440,7 @@ describe('shareRouter', () => {
           maxMessagesPerVisitor: 100,
         },
         // Identifier only: the granted API list is owner-facing configuration.
-        toolGrants: ['lobe-web-browsing'],
+        toolGrants: ['northcx-web-browsing'],
         // Derived from the agent's model abilities; the model itself stays hidden.
         uploadAbility: { audio: false, image: true, video: false },
         visibility: 'link',

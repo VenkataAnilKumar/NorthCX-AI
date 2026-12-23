@@ -36,7 +36,7 @@ import ScheduledSendChip from './ScheduledSendChip';
 import { shouldShowHeteroModelSelector } from './shouldShowHeteroModelSelector';
 
 // Heterogeneous agents (e.g. Claude Code) bring their own toolchain and memory,
-// so most LobeHub-side pickers don't apply — no built-in left action fits, and
+// so most NorthCX-side pickers don't apply — no built-in left action fits, and
 // the bar is composed entirely from `extraActionItems`: a hetero-only `+` menu
 // (uploads, formatting toolbar, "Send later"), then the CLI model + thinking-effort
 // selector. Both sit in the input's bottom-left corner, where the agent composer

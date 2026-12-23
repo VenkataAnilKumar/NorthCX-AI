@@ -5,7 +5,7 @@ export interface HtmlPageShareButtonProps {
   title: string;
 }
 
-/** Shares an HTML page as a public site (lobe.page). Cloud only. */
+/** Shares an HTML page as a public site (pages.example.com). Cloud only. */
 export default function HtmlPageShareButton(_props: HtmlPageShareButtonProps) {
   return null;
 }

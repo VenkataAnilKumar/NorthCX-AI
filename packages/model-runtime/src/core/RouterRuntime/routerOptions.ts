@@ -13,7 +13,7 @@ import type {
   CreateVideoResult,
   HandleCreateVideoWebhookPayload,
   HandleCreateVideoWebhookResult,
-  ILobeAgentRuntimeErrorType,
+  INorthCXAgentRuntimeErrorType,
 } from '../../types';
 import type {
   CreateImageOptions,
@@ -76,15 +76,15 @@ export interface RouterInstance {
   runtime?: RuntimeClass;
 }
 
-// OpenAI SDK v6 widened `apiKey` to `string | ApiKeySetter`; lobehub only ever
+// OpenAI SDK v6 widened `apiKey` to `string | ApiKeySetter`; northcx only ever
 // passes a plain string, so narrow it back to keep `.trim()` / string assignments valid.
-export type LobeClientOptions = Omit<ClientOptions, 'apiKey'> & { apiKey?: string };
-export type ConstructorOptions<T extends Record<string, any> = any> = LobeClientOptions & T;
+export type NorthCXClientOptions = Omit<ClientOptions, 'apiKey'> & { apiKey?: string };
+export type ConstructorOptions<T extends Record<string, any> = any> = NorthCXClientOptions & T;
 
 export type Routers =
   | RouterInstance[]
   | ((
-      options: LobeClientOptions & Record<string, any>,
+      options: NorthCXClientOptions & Record<string, any>,
       runtimeContext: RouterRuntimeRequestContext,
     ) => RouterInstance[] | Promise<RouterInstance[]>);
 
@@ -140,7 +140,7 @@ export interface CreateRouterRuntimeOptions<T extends Record<string, any> = any>
     handleStreamBizErrorType?: (error: {
       message: string;
       name: string;
-    }) => ILobeAgentRuntimeErrorType | undefined;
+    }) => INorthCXAgentRuntimeErrorType | undefined;
     handleTransformResponseToStream?: (
       data: OpenAI.ChatCompletion,
     ) => ReadableStream<OpenAI.ChatCompletionChunk>;
@@ -162,8 +162,8 @@ export interface CreateRouterRuntimeOptions<T extends Record<string, any> = any>
   };
   defaultHeaders?: Record<string, any>;
   errorType?: {
-    bizError: ILobeAgentRuntimeErrorType;
-    invalidAPIKey: ILobeAgentRuntimeErrorType;
+    bizError: INorthCXAgentRuntimeErrorType;
+    invalidAPIKey: INorthCXAgentRuntimeErrorType;
   };
   handleCreateVideoWebhook?: (
     payload: HandleCreateVideoWebhookPayload,

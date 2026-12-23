@@ -1,15 +1,15 @@
-export const LOBE_LINK_TAG = 'lobeLink';
+export const NORTHCX_LINK_TAG = 'northcxLink';
 
-export type LobeLinkKind = 'github' | 'linear' | 'email' | 'generic';
+export type NorthCXLinkKind = 'github' | 'linear' | 'email' | 'generic';
 
-export interface ParsedLobeLink {
+export interface ParsedNorthCXLink {
   /**
    * Canonical label used when the link has no author-provided text, e.g.
-   * `lobehub/lobehub#15554` / `TST-10001` / `@lobehub/ui` / the full URL.
+   * `northcx/northcx#15554` / `TST-10001` / `@lobehub/ui` / the full URL.
    */
   canonicalLabel: string;
   /** Host for generic links, used to fetch a favicon. */
-  kind: LobeLinkKind;
+  kind: NorthCXLinkKind;
 }
 
 const stripWww = (host: string) => host.replace(/^www\./, '');
@@ -44,7 +44,7 @@ const figmaFileName = (segments: string[]): string | undefined => {
  * - Citation links (`citation-1`), footnote refs, anchors and relative paths
  *   return `null` and keep the default link renderer untouched.
  */
-export const parseLobeLink = (href?: string): ParsedLobeLink | null => {
+export const parseNorthCXLink = (href?: string): ParsedNorthCXLink | null => {
   if (!href) return null;
 
   if (href.startsWith('/')) {

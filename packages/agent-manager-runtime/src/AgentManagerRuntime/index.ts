@@ -317,7 +317,7 @@ export class AgentManagerRuntime {
       }
 
       // The merged config may contain extra fields from the DB agent row
-      // (e.g., description, tags) that aren't on LobeAgentConfig type
+      // (e.g., description, tags) that aren't on NorthCXAgentConfig type
       const raw = config as Record<string, any>;
 
       // Heterogeneous agents (Claude Code / Codex / …) bring their own toolset

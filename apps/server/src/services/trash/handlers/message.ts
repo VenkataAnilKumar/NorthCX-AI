@@ -4,7 +4,7 @@ import { MessageModel } from '@/database/models/message';
 import { TopicModel } from '@/database/models/topic';
 import type { TrashRegisterEntry } from '@/database/models/trash';
 import { FileDeletionRepository } from '@/database/repositories/fileDeletion';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { SoftDeleteOptions } from '@/database/utils/softDelete';
 
 import {
@@ -65,7 +65,7 @@ export const messageHandler: TrashHandler = {
     ];
 
     const removedFiles = await ctx.db.transaction(async (tx) => {
-      const db = tx as unknown as LobeChatDatabase;
+      const db = tx as unknown as NorthCXDatabase;
       const fileDeletion = new FileDeletionRepository(db, ctx.userId, ctx.workspaceId);
       const toolResultFileIds = await fileDeletion.findToolResultImageFileIds({ messageIds });
 

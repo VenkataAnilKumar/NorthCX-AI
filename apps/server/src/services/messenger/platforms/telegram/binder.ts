@@ -41,7 +41,7 @@ const buildSwitchKeyboard = (
     },
   ]);
 
-const log = debug('lobe-server:messenger:telegram');
+const log = debug('northcx-server:messenger:telegram');
 
 const buildVerifyImUrl = (params: {
   appUrl: string;
@@ -130,7 +130,7 @@ export class MessengerTelegramBinder implements MessengerPlatformBinder {
       return;
     }
 
-    // The verify-im button takes the user back into LobeHub for the auth /
+    // The verify-im button takes the user back into NorthCX for the auth /
     // session-bound binding flow, so it must use APP_URL — same as every other
     // app-side redirect — not the webhook tunnel URL. (Tunnel URLs are only
     // used for inbound platform → server webhooks.)

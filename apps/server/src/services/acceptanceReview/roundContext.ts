@@ -4,7 +4,7 @@ import pMap from 'p-map';
 
 import { AcceptanceReviewModel } from '@/database/models/acceptanceReview';
 import { acceptanceReviews, users } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { createEvidenceFileResolver } from '@/server/services/verify/evidenceFiles';
 
 const NAME_EXCERPT = 30;
@@ -18,7 +18,7 @@ export const reviewIdOfTask = (config: unknown): string | undefined => {
   return typeof reviewId === 'string' ? reviewId : undefined;
 };
 
-export const loadReviewerName = async (db: LobeChatDatabase, userId: string | null) => {
+export const loadReviewerName = async (db: NorthCXDatabase, userId: string | null) => {
   if (!userId) return 'A reviewer';
   const [row] = await db
     .select({ fullName: users.fullName, username: users.username })
@@ -29,7 +29,7 @@ export const loadReviewerName = async (db: LobeChatDatabase, userId: string | nu
 };
 
 export const countRound = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   review: Pick<AcceptanceReview, 'id' | 'siteId' | 'submittedAt' | 'userId'>,
 ) => {
   if (!review.userId || !review.submittedAt) return 1;
@@ -76,7 +76,7 @@ export const buildRoundInstruction = (
     .join('\n\n');
 
 export const buildRoundMarksPrompt = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   reviewId: string,
   viewer: { userId: string; workspaceId?: string },
 ) => {

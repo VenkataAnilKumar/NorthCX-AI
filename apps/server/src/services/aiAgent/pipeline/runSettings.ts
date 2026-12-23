@@ -12,7 +12,7 @@ import type { RunFacts } from '../runFacts';
 import { timezoneFromSettings } from '../sentAt';
 import type { AgentShareGate } from '../shareGate';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 export interface RunSettingsInput {
   agentConfig: AgentConfigWithId;

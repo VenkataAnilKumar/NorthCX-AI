@@ -1,7 +1,7 @@
 import { getToolStoreState } from '@/store/tool';
 import { composioStoreSelectors } from '@/store/tool/selectors';
 import { ComposioServerStatus } from '@/store/tool/slices/composioStore/types';
-import { LobehubSkillStatus } from '@/store/tool/slices/lobehubSkillStore/types';
+import { NorthCXSkillStatus } from '@/store/tool/slices/northcxSkillStore/types';
 
 /**
  * Open a Composio OAuth popup and wait until the connection is active, the
@@ -81,17 +81,17 @@ export const openComposioOAuthWindowAndWait = (
 };
 
 /**
- * Open a LobeHub Skill OAuth popup and wait for the callback page message,
+ * Open a NorthCX Skill OAuth popup and wait for the callback page message,
  * the popup closing, or the polling timeout.
  */
-export const openLobehubSkillOAuthWindowAndWait = (
+export const openNorthCXSkillOAuthWindowAndWait = (
   redirectUrl: string,
   provider: string,
 ): Promise<{ cancelled: boolean; success: boolean }> => {
   const checkAuthStatus = async (): Promise<boolean> => {
     try {
-      const server = await getToolStoreState().checkLobehubSkillStatus(provider);
-      return server?.status === LobehubSkillStatus.CONNECTED;
+      const server = await getToolStoreState().checkNorthCXSkillStatus(provider);
+      return server?.status === NorthCXSkillStatus.CONNECTED;
     } catch {
       return false;
     }
@@ -124,9 +124,9 @@ export const openLobehubSkillOAuthWindowAndWait = (
 
     messageHandler = async (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
-      if (event.data?.type === 'LOBEHUB_SKILL_AUTH_SUCCESS' && event.data?.provider === provider) {
-        const server = await getToolStoreState().checkLobehubSkillStatus(provider);
-        const isConnected = server?.status === LobehubSkillStatus.CONNECTED;
+      if (event.data?.type === 'NORTHCX_SKILL_AUTH_SUCCESS' && event.data?.provider === provider) {
+        const server = await getToolStoreState().checkNorthCXSkillStatus(provider);
+        const isConnected = server?.status === NorthCXSkillStatus.CONNECTED;
         resolveOnce({ cancelled: false, success: isConnected });
       }
     };

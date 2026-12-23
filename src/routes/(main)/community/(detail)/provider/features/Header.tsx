@@ -5,7 +5,7 @@ import { GlobeIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ProviderCombine } from '@/components/LobeIcons';
+import { ProviderCombine } from '@/components/NorthCXIcons';
 
 import { useDetailContext } from './DetailProvider';
 

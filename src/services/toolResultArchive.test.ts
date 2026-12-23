@@ -52,7 +52,7 @@ describe('archiveToolResultViaServer', () => {
   });
 
   it('applies the local limit to web searches but leaves both paged crawl results intact', async () => {
-    const params = { content: 'first\nsecond', identifier: 'lobe-web-browsing', limit: 5 };
+    const params = { content: 'first\nsecond', identifier: 'northcx-web-browsing', limit: 5 };
     const run = (apiName: string) => archiveToolResultViaServer({ ...params, apiName });
 
     expect(await run('search')).toContain('first\n[Showing lines 1-1 of 2');

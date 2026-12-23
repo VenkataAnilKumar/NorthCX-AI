@@ -4,7 +4,7 @@ import { and, eq, inArray, sql } from 'drizzle-orm';
 import { goals } from '../schemas/goal';
 import { goalNodes } from '../schemas/goalGraph';
 import { acceptances } from '../schemas/verify';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { buildWorkspaceWhere } from '../utils/workspace';
 
 /**
@@ -43,11 +43,11 @@ export const goalSignedOffSql = sql<boolean>`EXISTS (
  * archive matches no row) or sees the archive under the row lock and refuses.
  */
 export class GoalArchiveModel {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
   private readonly workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

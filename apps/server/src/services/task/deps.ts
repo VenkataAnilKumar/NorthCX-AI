@@ -1,7 +1,7 @@
 import type { AgentModel } from '@/database/models/agent';
 import type { TaskModel } from '@/database/models/task';
 import type { TaskTopicModel } from '@/database/models/taskTopic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 /**
  * What the `TaskService` sub-domain modules read from the service.
@@ -15,7 +15,7 @@ import type { LobeChatDatabase } from '@/database/type';
  */
 export interface TaskServiceDeps {
   agentModel: AgentModel;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   taskModel: TaskModel;
   taskTopicModel: TaskTopicModel;
   userId: string;

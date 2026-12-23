@@ -15,8 +15,8 @@ import {
   getActivePluginIds,
   getOptedInPluginIds,
   getWorkingDirEffectivePath,
-  type LobeAgentAgencyConfig,
-  type LobeAgentTTSConfig,
+  type NorthCXAgentAgencyConfig,
+  type NorthCXAgentTTSConfig,
   type RuntimeEnvConfig,
 } from '@northcx/types';
 
@@ -59,7 +59,7 @@ const getAgentSystemRoleById =
 
 const getAgentTTSById =
   (agentId: string) =>
-  (s: AgentStoreState): LobeAgentTTSConfig =>
+  (s: AgentStoreState): NorthCXAgentTTSConfig =>
     agentSelectors.getAgentConfigById(agentId)(s)?.tts || DEFAUTT_AGENT_TTS_CONFIG;
 
 const getAgentTTSVoiceById =
@@ -204,7 +204,7 @@ const getAgentBuilderContextById =
  */
 const getAgencyConfigById =
   (agentId: string) =>
-  (s: AgentStoreState): LobeAgentAgencyConfig | undefined =>
+  (s: AgentStoreState): NorthCXAgentAgencyConfig | undefined =>
     agentSelectors.getAgentConfigById(agentId)(s)?.agencyConfig;
 
 /**
@@ -229,7 +229,7 @@ const isAgentHostedById =
 
 /**
  * Whether the agent's core instruction (`systemRole`) reaches the model it runs
- * on: every LobeHub agent, and a heterogeneous one that appends it to its own
+ * on: every NorthCX agent, and a heterogeneous one that appends it to its own
  * system prompt (Claude Code) — by agentId.
  */
 const isAgentSystemRoleAppliedById =

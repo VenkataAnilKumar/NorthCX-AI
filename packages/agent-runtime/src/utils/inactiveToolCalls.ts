@@ -1,5 +1,5 @@
 const PLUGIN_SCHEMA_SEPARATOR = '____';
-const ACTIVATE_TOOLS_NAME = 'lobe-activator____activateTools';
+const ACTIVATE_TOOLS_NAME = 'northcx-activator____activateTools';
 
 interface ManifestLike {
   api?: Array<{ name?: string }>;
@@ -10,12 +10,12 @@ interface ManifestLike {
  * needs activating, or `undefined` for a genuine typo.
  *
  * In agent mode on-demand builtins (Agent Management, Task, Creds, ...) stay
- * out of the offered functions until `lobe-activator____activateTools` loads
+ * out of the offered functions until `northcx-activator____activateTools` loads
  * them, even when the agent pins them. The model can still name one exactly:
  * an earlier turn called it, and the activation that made it callable fell out
  * of the history window, so the next operation does not restore it. Telling
  * that model to "copy a name exactly" sends it back to the same exact name
- * until the unresolved-name budget ends the run (lobehub#23684).
+ * until the unresolved-name budget ends the run (northcx#23684).
  *
  * Only counts as inactive when the run's manifest map (the discovery pool)
  * holds the identifier, its manifest declares the API, the tool is not already

@@ -12,7 +12,7 @@ export interface AgentEvalDatasetPackageConnection {
 
 export type AgentEvalDatasetPackageConnectionBindings = Record<
   string,
-  { connectionKey: string; transport?: 'mcp' | 'lobe-bench' }
+  { connectionKey: string; transport?: 'mcp' | 'northcx-bench' }
 >;
 
 export interface AgentEvalDatasetPackageBindings {
@@ -78,7 +78,7 @@ export interface AgentEvalDatasetPackage {
     key: string;
     name: string;
   }>;
-  format: 'lobehub-eval-dataset';
+  format: 'northcx-eval-dataset';
   version: 1;
 }
 

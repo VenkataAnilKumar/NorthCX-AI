@@ -1,6 +1,6 @@
 ---
 name: design-prototype
-description: 'Use for interactive HTML prototypes (交互原型) with the real LobeHub UI stack. Excludes production UI implementation.'
+description: 'Use for interactive HTML prototypes (交互原型) with the real NorthCX UI stack. Excludes production UI implementation.'
 ---
 
 # Design Prototype
@@ -16,8 +16,8 @@ of a prototype, not its code style.
 ## How it works
 
 ```
-one-time (~2s, cached):   scripts/build-runtime.sh  →  lobe-prototype-runtime.js (IIFE global)
-                                                       + lobe-prototype-runtime.css
+one-time (~2s, cached):   scripts/build-runtime.sh  →  northcx-prototype-runtime.js (IIFE global)
+                                                       + northcx-prototype-runtime.css
                                                        + vendored babel.min.js
 per prototype (no build): single HTML  =  <link css> + <script runtime> + babel-standalone
                           + <script type="text/babel"> with production-style React
@@ -29,7 +29,7 @@ per prototype (no build): single HTML  =  <link css> + <script runtime> + babel-
   construction.
 - `entry.mjs` also imports `@lobehub/ui/theme.css` + `global.css` + `style.css` (the same
   three the app loads in `src/layout/GlobalProvider/AppTheme.tsx`); esbuild emits them
-  as `lobe-prototype-runtime.css`, linked from the template's `<head>`.
+  as `northcx-prototype-runtime.css`, linked from the template's `<head>`.
 - A 3-line `window.require` shim + babel's `transform-modules-commonjs` lets the
   prototype keep real `import` statements.
 - Theming is CSS attributes, not a provider: the template's head script calls
@@ -53,7 +53,7 @@ per prototype (no build): single HTML  =  <link css> + <script runtime> + babel-
    bash .agents/skills/design-prototype/scripts/build-runtime.sh /tmp/my-proto
    ```
 
-   Skip if `lobe-prototype-runtime.{js,css}` + `babel.min.js` are already there and the
+   Skip if `northcx-prototype-runtime.{js,css}` + `babel.min.js` are already there and the
    design-system versions haven't bumped. The first run downloads `babel.min.js` from
    unpkg (pinned); later runs reuse it.
 
@@ -125,7 +125,7 @@ entry and rebuild (\~2s). Size ≈ 17MB JS + 0.3MB CSS (fine from disk).
   any unlayered CSS in the prototype's `<style>` beats them. Override through
   `className` / `style` / `classNames` / `styles` slot props, not global selectors
   like `button { … }`.
-- **Keep the `<link>` to `lobe-prototype-runtime.css`** — without it components render
+- **Keep the `<link>` to `northcx-prototype-runtime.css`** — without it components render
   unstyled and `--lobe-*` tokens are undefined.
 - **babel must stay the raw UMD file** (unpkg/jsdelivr). esm.sh rewrites it to ESM
   and a classic `<script src>` chokes on `export`.

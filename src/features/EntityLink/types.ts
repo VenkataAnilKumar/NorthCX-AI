@@ -1,11 +1,11 @@
 import { type ReactNode } from 'react';
 
-import { type LobeLinkKind } from './parse';
+import { type NorthCXLinkKind } from './parse';
 
-/** Properties the rehype pass stamps onto a rewritten `<lobeLink>` element. */
+/** Properties the rehype pass stamps onto a rewritten `<northcxLink>` element. */
 export interface EntityLinkProperties {
   linkHref?: string;
-  linkKind?: LobeLinkKind;
+  linkKind?: NorthCXLinkKind;
   linkLabel?: string;
 }
 

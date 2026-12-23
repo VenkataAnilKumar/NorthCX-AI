@@ -4,12 +4,12 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { agents, goalEdges, goalNodeDecisions, goalNodes, goals, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { GOAL_SWEEP_BACKOFF_BASE_MS, GOAL_SWEEP_BACKOFF_MAX_MS, GoalModel } from '../goal';
 import { GoalGraphModel } from '../goalGraph';
 import { TaskModel } from '../task';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'goal-model-test-user-id';
 const otherUserId = 'goal-model-test-user-2';

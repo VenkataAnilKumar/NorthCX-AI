@@ -7,7 +7,7 @@ import path from 'node:path';
  * Codex does not hand its own process env to the commands it runs: every shell
  * command gets an env built from `[shell_environment_policy]` (codex-rs
  * `protocol/src/shell_environment.rs` `populate_env`). With `inherit = "core"`
- * only PATH/HOME/USER/… survive, so the LobeHub run context injected into the
+ * only PATH/HOME/USER/… survive, so the NorthCX run context injected into the
  * Codex process never reaches `lh` inside the agent's shell. `set` entries are
  * applied after `inherit` and the default/custom excludes, so passing the
  * context as `-c shell_environment_policy.set.<KEY>=<value>` reaches the shell
@@ -15,25 +15,25 @@ import path from 'node:path';
  * (`include_only` still filters `set` entries; a user who narrows the shell
  * env that far has opted out of passing anything through.)
  */
-export const CODEX_LOBEHUB_CONTEXT_ENV_KEYS = [
-  'LOBEHUB_AGENT_ID',
-  'LOBEHUB_ASSISTANT_MESSAGE_ID',
+export const CODEX_NORTHCX_CONTEXT_ENV_KEYS = [
+  'NORTHCX_AGENT_ID',
+  'NORTHCX_ASSISTANT_MESSAGE_ID',
   // The desktop's bundled `lh`, for shells that resolve an older global one first.
-  'LOBEHUB_CLI',
-  'LOBEHUB_OPERATION_ID',
-  'LOBEHUB_SERVER',
-  'LOBEHUB_TASK_ID',
-  'LOBEHUB_TOPIC_ID',
-  'LOBEHUB_WORKSPACE_ID',
+  'NORTHCX_CLI',
+  'NORTHCX_OPERATION_ID',
+  'NORTHCX_SERVER',
+  'NORTHCX_TASK_ID',
+  'NORTHCX_TOPIC_ID',
+  'NORTHCX_WORKSPACE_ID',
 ] as const;
 
 /**
  * Points the CLI at a 0600 file holding the run's JWT. The token itself never
  * goes into Codex argv (readable by any local user through `ps`); only this
- * path does. The `lh` CLI prefers it over an inherited `LOBEHUB_JWT` (only the
- * file follows token renewals) unless `LOBEHUB_JWT` is set empty.
+ * path does. The `lh` CLI prefers it over an inherited `NORTHCX_JWT` (only the
+ * file follows token renewals) unless `NORTHCX_JWT` is set empty.
  */
-export const LOBEHUB_JWT_FILE_ENV = 'LOBEHUB_JWT_FILE';
+export const NORTHCX_JWT_FILE_ENV = 'NORTHCX_JWT_FILE';
 
 const CODEX_SHELL_ENV_SET_PREFIX = 'shell_environment_policy.set.';
 
@@ -63,17 +63,17 @@ export const buildCodexShellEnvSetArgs = (key: string, value: string): string[] 
 ];
 
 /**
- * `-c` overrides that forward the non-secret LobeHub run context present in
- * `env` into Codex's shell commands. Never includes `LOBEHUB_JWT`.
+ * `-c` overrides that forward the non-secret NorthCX run context present in
+ * `env` into Codex's shell commands. Never includes `NORTHCX_JWT`.
  */
-export const buildCodexLobeHubContextArgs = (env: Record<string, string | undefined>): string[] =>
-  CODEX_LOBEHUB_CONTEXT_ENV_KEYS.flatMap((key) => {
+export const buildCodexNorthCXContextArgs = (env: Record<string, string | undefined>): string[] =>
+  CODEX_NORTHCX_CONTEXT_ENV_KEYS.flatMap((key) => {
     const value = env[key];
     return value ? buildCodexShellEnvSetArgs(key, value) : [];
   });
 
 export interface CodexJwtFile {
-  /** `-c` override exposing the file path as `LOBEHUB_JWT_FILE` in Codex's shell. */
+  /** `-c` override exposing the file path as `NORTHCX_JWT_FILE` in Codex's shell. */
   args: string[];
   /** Remove the file and its private directory. Idempotent and never throws. */
   cleanup: () => Promise<void>;
@@ -111,7 +111,7 @@ export const refreshCodexJwtFiles = async (jwt: string): Promise<void> => {
  * host process dying first (SIGKILL aside).
  */
 export const createCodexJwtFile = async (jwt: string): Promise<CodexJwtFile> => {
-  const dir = await mkdtemp(path.join(tmpdir(), 'lobehub-codex-'));
+  const dir = await mkdtemp(path.join(tmpdir(), 'northcx-codex-'));
   const filePath = path.join(dir, 'jwt');
   let removed = false;
   const removeSync = () => {
@@ -136,7 +136,7 @@ export const createCodexJwtFile = async (jwt: string): Promise<CodexJwtFile> => 
 
   liveJwtFiles.add(filePath);
   return {
-    args: buildCodexShellEnvSetArgs(LOBEHUB_JWT_FILE_ENV, filePath),
+    args: buildCodexShellEnvSetArgs(NORTHCX_JWT_FILE_ENV, filePath),
     cleanup: async () => {
       process.off('exit', removeSync);
       if (removed) return;

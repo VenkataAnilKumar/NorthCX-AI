@@ -70,11 +70,11 @@ describe('oidcAuth middleware', () => {
  */
 describe('oidcAuth with a device run caller token', () => {
   const callerToken = (overrides: Record<string, unknown> = {}) => ({
-    aud: 'urn:lobehub:hetero-operation',
+    aud: 'urn:northcx:hetero-operation',
     capabilities: ['caller:act', 'hetero:ingest', 'hetero:finish'],
     exp: 2,
     iat: 1,
-    iss: 'urn:lobehub:internal',
+    iss: 'urn:northcx:internal',
     jti: 'jti-1',
     operation_id: 'op-1',
     purpose: 'hetero-operation',
@@ -159,11 +159,11 @@ describe('publicProcedure with an operation token', () => {
   const createPublicCaller = createCallerFactory(publicRouter);
 
   const operationToken = (overrides: Record<string, unknown> = {}) => ({
-    aud: 'urn:lobehub:hetero-operation',
+    aud: 'urn:northcx:hetero-operation',
     capabilities: ['hetero:ingest', 'hetero:finish', 'work:write'],
     exp: 2,
     iat: 1,
-    iss: 'urn:lobehub:internal',
+    iss: 'urn:northcx:internal',
     jti: 'jti-1',
     operation_id: 'op-1',
     purpose: 'hetero-operation',

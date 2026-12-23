@@ -276,20 +276,20 @@ describe('AgentDocumentVfsService', () => {
       content: '# Writer',
       name: 'SKILL.md',
       namespace: 'agent',
-      path: './lobe/skills/agent/skills/writer/SKILL.md',
+      path: './northcx/skills/agent/skills/writer/SKILL.md',
       type: 'file',
     });
     mockAgentDocumentModel.listByParentAndFilename.mockResolvedValue([]);
     mockAgentDocumentModel.create.mockResolvedValue(fileDoc('writer.md', 'writer-doc'));
 
     const service = new AgentDocumentVfsService(db, userId);
-    const node = await service.rename('./lobe/skills/agent/skills/writer', './writer.md', {
+    const node = await service.rename('./northcx/skills/agent/skills/writer', './writer.md', {
       agentId: 'agent-1',
     });
 
     expect(mockSkillMount.get).toHaveBeenCalledWith({
       agentId: 'agent-1',
-      path: './lobe/skills/agent/skills/writer/SKILL.md',
+      path: './northcx/skills/agent/skills/writer/SKILL.md',
       topicId: undefined,
     });
     expect(mockAgentDocumentModel.create).toHaveBeenCalledWith(
@@ -300,7 +300,7 @@ describe('AgentDocumentVfsService', () => {
     );
     expect(mockSkillMount.delete).toHaveBeenCalledWith({
       agentId: 'agent-1',
-      path: './lobe/skills/agent/skills/writer/SKILL.md',
+      path: './northcx/skills/agent/skills/writer/SKILL.md',
       topicId: undefined,
     });
     expect(node).toEqual(expect.objectContaining({ path: './writer.md' }));
@@ -337,8 +337,8 @@ describe('AgentDocumentVfsService', () => {
     const service = new AgentDocumentVfsService(db, userId);
     const ctx = { agentId: 'agent-1' };
 
-    await expect(service.rename('./a.md', './lobe/a.md', ctx)).rejects.toThrow(
-      'Cannot rename to reserved path: ./lobe/a.md',
+    await expect(service.rename('./a.md', './northcx/a.md', ctx)).rejects.toThrow(
+      'Cannot rename to reserved path: ./northcx/a.md',
     );
     await expect(service.rename('./a.md', './b.md', ctx)).rejects.toThrow(
       'Path already exists: ./b.md',

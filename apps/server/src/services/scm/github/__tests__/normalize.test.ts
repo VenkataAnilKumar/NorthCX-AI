@@ -25,9 +25,9 @@ describe('normalizeGitHubEvent', () => {
         metadata: { mergeable: 'true', repoPrivate: false },
         number: 19_719,
         provider: 'github',
-        repoFullName: 'lobehub/lobehub',
+        repoFullName: 'northcx/northcx',
         state: 'open',
-        url: 'https://github.com/lobehub/lobehub/pull/19719',
+        url: 'https://github.com/northcx/northcx/pull/19719',
       });
       expect(event.occurredAt).toEqual(new Date('2026-09-20T06:00:00Z'));
     });
@@ -158,13 +158,13 @@ describe('normalizeGitHubEvent', () => {
             reportedAt: '2026-09-20T06:05:00Z',
             startedAt: '2026-09-20T06:01:00Z',
             status: 'completed',
-            url: 'https://github.com/lobehub/lobehub/runs/2',
+            url: 'https://github.com/northcx/northcx/runs/2',
           },
         ],
         headSha: 'a'.repeat(40),
         installationId: '90001',
         numbers: [19_719],
-        repoFullName: 'lobehub/lobehub',
+        repoFullName: 'northcx/northcx',
         type: 'checks',
       });
     });
@@ -212,12 +212,12 @@ describe('normalizeGitHubEvent', () => {
         action: 'created',
         installation: {
           accountExternalId: '1',
-          accountLogin: 'lobehub',
+          accountLogin: 'northcx',
           accountType: 'organization',
           installationId: '90001',
           metadata: { events: ['pull_request', 'check_run'], permissions: { checks: 'write' } },
           provider: 'github',
-          repositories: [{ externalId: '601000001', fullName: 'lobehub/lobehub', private: false }],
+          repositories: [{ externalId: '601000001', fullName: 'northcx/northcx', private: false }],
           repositorySelection: 'selected',
         },
         type: 'installation',
@@ -228,9 +228,9 @@ describe('normalizeGitHubEvent', () => {
       expect(
         normalizeGitHubEvent('installation_repositories', fx.installationRepositoriesEvent()),
       ).toEqual({
-        added: [{ externalId: '601000002', fullName: 'lobehub/lobehub-cloud', private: true }],
+        added: [{ externalId: '601000002', fullName: 'northcx/northcx-cloud', private: true }],
         installationId: '90001',
-        removed: [{ externalId: '601000001', fullName: 'lobehub/lobehub', private: false }],
+        removed: [{ externalId: '601000001', fullName: 'northcx/northcx', private: false }],
         type: 'installation_repositories',
       });
     });
@@ -250,7 +250,7 @@ describe('describeGitHubDelivery', () => {
       action: 'opened',
       installationId: '90001',
       number: 19_719,
-      repoFullName: 'lobehub/lobehub',
+      repoFullName: 'northcx/northcx',
     });
   });
 

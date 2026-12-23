@@ -444,7 +444,7 @@ describe('syncConnectorToolsById', () => {
       vi.mocked(mcpService.listRawTools).mockResolvedValue([
         {
           _meta: {
-            'lobehub/ui': { entrypoints: [{ type: 'thread' }] },
+            'northcx/ui': { entrypoints: [{ type: 'thread' }] },
             'ui': { resourceUri: 'ui://board', visibility: ['model', 'app'] },
           },
           description: '',

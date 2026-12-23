@@ -12,12 +12,12 @@ import {
 import { RequestTrigger, type SignalDecisionVerdict } from '@northcx/types';
 import debug from 'debug';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AiGenerationService } from '@/server/services/aiGeneration';
 
 import { recordSignalDecision } from '../persistence/recordDecision';
 
-const log = debug('lobe-server:agent-signal:self-evolution-route');
+const log = debug('northcx-server:agent-signal:self-evolution-route');
 
 /** `signals.source` / persistence key of every routing decision. */
 export const SELF_EVOLUTION_ROUTE_SOURCE = 'self-evolution-route';
@@ -94,7 +94,7 @@ const isTarget = (value: string): value is SelfEvolutionRouteTarget =>
  */
 export class SelfEvolutionRouteService {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}

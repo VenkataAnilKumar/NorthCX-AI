@@ -2,7 +2,7 @@ import { isWorkspaceReadableVisibility } from '@northcx/const/verify';
 
 import { WorkspaceMemberModel } from '@/database/models/workspaceMember';
 import type { AcceptanceItem } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 /**
  * Workspace roles that may decide on a teammate's acceptance: everyone with
@@ -15,7 +15,7 @@ const DECIDER_ROLES = new Set(['owner', 'admin', 'member']);
 const isDeciderRole = (role?: string | null) => Boolean(role && DECIDER_ROLES.has(role));
 
 export interface AcceptanceScopeCtx {
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId?: string | null;
 }
 

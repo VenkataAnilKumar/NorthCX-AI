@@ -59,11 +59,11 @@ type OpenAIErrorType =
 
 /** Usage headers are custom, so browsers only expose them when listed here. */
 const USAGE_HEADERS = [
-  'X-LobeHub-Audio-Format',
-  'X-LobeHub-Cost',
-  'X-LobeHub-Provider',
-  'X-LobeHub-Usage-Characters',
-  'X-LobeHub-Usage-Tokens',
+  'X-NorthCX-Audio-Format',
+  'X-NorthCX-Cost',
+  'X-NorthCX-Provider',
+  'X-NorthCX-Usage-Characters',
+  'X-NorthCX-Usage-Tokens',
 ];
 
 const isInlineFormat = (format: string): format is (typeof INLINE_TTS_AUDIO_FORMATS)[number] =>
@@ -79,7 +79,7 @@ const errorTypeForStatus = (status: number): OpenAIErrorType => {
 
 /**
  * OpenAI-compatible text-to-speech, so external apps (desktop pets, bots) can call
- * LobeHub with an OpenAI SDK pointed at `/api/v1`.
+ * NorthCX with an OpenAI SDK pointed at `/api/v1`.
  */
 export class AudioController extends BaseController {
   /**
@@ -133,17 +133,17 @@ export class AudioController extends BaseController {
       const headers: Record<string, string> = {
         'Access-Control-Expose-Headers': USAGE_HEADERS.join(', '),
         'Content-Type': result.mimeType,
-        'X-LobeHub-Audio-Format': result.format,
-        'X-LobeHub-Provider': provider,
+        'X-NorthCX-Audio-Format': result.format,
+        'X-NorthCX-Provider': provider,
       };
       const { usage } = result;
       if (usage?.inputCharacters !== undefined) {
-        headers['X-LobeHub-Usage-Characters'] = String(usage.inputCharacters);
+        headers['X-NorthCX-Usage-Characters'] = String(usage.inputCharacters);
       }
       if (usage?.totalTokens !== undefined) {
-        headers['X-LobeHub-Usage-Tokens'] = String(usage.totalTokens);
+        headers['X-NorthCX-Usage-Tokens'] = String(usage.totalTokens);
       }
-      if (usage?.cost !== undefined) headers['X-LobeHub-Cost'] = String(usage.cost);
+      if (usage?.cost !== undefined) headers['X-NorthCX-Cost'] = String(usage.cost);
 
       return new Response(result.audio, { headers, status: 200 });
     } catch (error) {

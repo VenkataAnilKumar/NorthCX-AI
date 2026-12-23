@@ -35,11 +35,11 @@ describe('classifyGoalFailure', () => {
   it('reads a missing working directory as a setup problem naming the path', () => {
     expect(
       classifyGoalFailure(
-        'Working directory does not exist: /Users/user/CodeProjects/LobeHub/lobehub',
+        'Working directory does not exist: /Users/user/CodeProjects/NorthCX/northcx',
       ),
     ).toEqual({
       class: 'environment',
-      problem: { kind: 'workingDirectory', path: '/Users/user/CodeProjects/LobeHub/lobehub' },
+      problem: { kind: 'workingDirectory', path: '/Users/user/CodeProjects/NorthCX/northcx' },
     });
   });
 

@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AgentDocumentModel } from '@/database/models/agentDocuments';
@@ -45,7 +45,7 @@ const buildModelStub = () => {
 };
 
 describe('AgentDocumentsService empty-parse shell tolerance', () => {
-  const db = {} as LobeChatDatabase;
+  const db = {} as NorthCXDatabase;
   const userId = 'user-1';
   let mockModel: Record<string, any>;
 

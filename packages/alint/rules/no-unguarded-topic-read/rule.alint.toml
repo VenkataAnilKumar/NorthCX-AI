@@ -1,7 +1,7 @@
 name = "no-unguarded-topic-read"
 builtInAgent = "basic-structured"
 instruction = """
-You are reviewing one TypeScript file from LobeHub's backend: tRPC routers, server services and modules, or OpenAPI services.
+You are reviewing one TypeScript file from NorthCX's backend: tRPC routers, server services and modules, or OpenAPI services.
 
 Mandatory exclusion gate BEFORE producing any finding (these override the reporting criteria below):
 1. Skip a topic id that the caller did not supply: the run's or operation's own conversation (`state.origin.topicId`, `ctx.topicId`, an operation principal's `topicId`, `operation.topicId`), an id read from a server-stored row (webhook config, cron job, task, goal state), or an id created in this method. Those were authorized when the run or row was created.

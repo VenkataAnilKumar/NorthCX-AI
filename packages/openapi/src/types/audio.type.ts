@@ -3,7 +3,7 @@ import { z } from 'zod';
 /** Formats an OpenAI client may ask for; only the compressed ones are served inline. */
 export const OPENAI_SPEECH_FORMATS = ['mp3', 'opus', 'aac', 'flac', 'wav', 'pcm'] as const;
 
-/** LobeHub's standard TTS params, checked against the model card before synthesis. */
+/** NorthCX's standard TTS params, checked against the model card before synthesis. */
 export const SpeechParamsSchema = z
   .object({
     emotion: z.string().min(1).optional(),
@@ -15,7 +15,7 @@ export const SpeechParamsSchema = z
 
 /**
  * Body of `POST /api/v1/audio/speech`: OpenAI's `audio.speech.create` request, plus the
- * optional LobeHub `provider` and `params` extensions.
+ * optional NorthCX `provider` and `params` extensions.
  */
 export const SpeechRequestSchema = z.object({
   /**
@@ -24,7 +24,7 @@ export const SpeechRequestSchema = z.object({
    */
   input: z.string().min(1).max(4096),
   instructions: z.string().optional(),
-  /** `provider/model` (for example `lobehub/speech-2.8-hd`), or a bare model id. */
+  /** `provider/model` (for example `northcx/speech-2.8-hd`), or a bare model id. */
   model: z.string().min(1),
   params: SpeechParamsSchema.optional(),
   /** Explicit provider; wins over a `provider/` prefix in `model`. */

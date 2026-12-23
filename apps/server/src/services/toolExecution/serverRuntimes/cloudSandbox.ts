@@ -19,7 +19,7 @@ import { resolveContentWorkspaceId } from './resolveWorkspaceScope';
 import { createSandboxMarketService } from './sandboxMarket';
 import { type ServerRuntimeRegistration } from './types';
 
-const log = debug('lobe-server:cloud-sandbox');
+const log = debug('northcx-server:cloud-sandbox');
 
 /** Sandbox tools whose `command` param can carry an `lh` invocation. */
 const SHELL_TOOL_NAMES = new Set(['execScript', 'runCommand']);
@@ -35,9 +35,9 @@ const SHELL_TOOL_NAMES = new Set(['execScript', 'runCommand']);
  *
  * `isShareVisitor` (set from `context.agentShareVisitor`, see the factory
  * below) disables the shim entirely: a share visitor's run executes under the
- * creator's identity, so the shim's `LOBEHUB_JWT=…` `lh` wrapper would
+ * creator's identity, so the shim's `NORTHCX_JWT=…` `lh` wrapper would
  * otherwise hand a JWT scoped to the CREATOR's own account into a shell the
- * VISITOR fully controls. `lobe-cloud-sandbox` is allowlisted for share
+ * VISITOR fully controls. `northcx-cloud-sandbox` is allowlisted for share
  * visitors specifically because this shim is skipped for them — see
  * `AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS` in `@northcx/builtin-tools`.
  */
@@ -151,7 +151,7 @@ export const cloudSandboxRuntime: ServerRuntimeRegistration = {
     // The workspace this run belongs to. `context.workspaceId` is empty on the
     // dispatch and resume paths, which is most of them: a workspace agent's
     // tool call then resolved its topic in the personal scope, found nothing,
-    // and ran ephemeral — the conversation said "Lobehub Dev" while `pwd`
+    // and ran ephemeral — the conversation said "NorthCX Dev" while `pwd`
     // answered `/workspace` and the clone went somewhere nothing reads.
     //
     // Recovered once and used for everything this runtime builds, because the

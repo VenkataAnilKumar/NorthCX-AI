@@ -8,7 +8,7 @@ import { TaskModel } from '@/database/models/task';
 import { VerifyCheckResultModel } from '@/database/models/verifyCheckResult';
 import { VerifyEvidenceModel } from '@/database/models/verifyEvidence';
 import { VerifyRunModel } from '@/database/models/verifyRun';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { createVerifierAgentRunner } from './agentVerifier';
 import { settledCarriedItemIds } from './carryForward';
@@ -24,11 +24,11 @@ import { VERIFY_ABANDONED_MS } from './staleness';
 import { VerifyStatusService } from './statusService';
 import { attachTaskRunToAcceptance, resolveTaskAcceptance } from './taskAcceptance';
 
-const log = debug('lobe-server:verify-lifecycle');
+const log = debug('northcx-server:verify-lifecycle');
 const MAX_TASK_DOCUMENT_CHARS = 80_000;
 
 export const resolveVerificationDeliverable = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   deliverable: string,
   taskId?: string | null,
@@ -72,7 +72,7 @@ type VerifiedOperation = NonNullable<Awaited<ReturnType<AgentOperationModel['fin
  * spawn verifiers and drive the task the same way.
  */
 const judgeClaimedRun = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   params: {
     deliverable: string;
@@ -144,7 +144,7 @@ const judgeClaimedRun = async (
  * evidence phase: the builder's evidence is already on the round.
  */
 export const redriveClaimedVerification = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   params: { deliverable: string; operationId: string },
   workspaceId?: string,
@@ -191,7 +191,7 @@ export interface RunVerifyOnCompletionParams {
  * those items degrade gracefully (skipped / no repair).
  */
 const executeVerifyLifecycle = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   params: RunVerifyOnCompletionParams,
   workspaceId?: string,
@@ -365,7 +365,7 @@ const executeVerifyLifecycle = async (
 };
 
 export const runVerifyOnCompletion = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   params: RunVerifyOnCompletionParams,
   workspaceId?: string,
@@ -378,7 +378,7 @@ export const runVerifyOnCompletion = async (
  * reported as done.
  */
 export const runVerifyOnCompletionFromQueue = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   params: RunVerifyOnCompletionParams,
   workspaceId?: string,
@@ -386,7 +386,7 @@ export const runVerifyOnCompletionFromQueue = async (
 
 /** The only entry point allowed to advance a task run out of evidence collection. */
 export const runVerifyAfterEvidenceSubmission = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   params: RunVerifyOnCompletionParams,
   workspaceId?: string,

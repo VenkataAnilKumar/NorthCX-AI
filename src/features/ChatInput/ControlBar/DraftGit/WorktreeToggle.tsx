@@ -50,7 +50,7 @@ interface WorktreeToggleProps {
 
 /**
  * The new-topic composer's "New worktree" switch. On, the first send cuts a
- * new `lobehub/…` branch from the picked branch into its own worktree and runs
+ * new `northcx/…` branch from the picked branch into its own worktree and runs
  * the topic there, leaving this directory untouched. Remembered per directory.
  *
  * The icon is a sideways Split: one line in from the left, forking into two

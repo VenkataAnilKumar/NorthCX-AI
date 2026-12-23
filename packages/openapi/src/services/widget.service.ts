@@ -1,7 +1,7 @@
 import type { WidgetOutput } from '@northcx/types';
 
 import type { WidgetRow, WidgetRunRow, WidgetVersionRow } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { widgetRouter } from '@/server/routers/lambda/widget';
 
 import { BaseService } from '../common/base.service';
@@ -109,7 +109,7 @@ export const toWidgetRun = (row: WidgetRunRow): WidgetRunResponse => ({
 export class WidgetRestService extends BaseService {
   private readonly caller: ReturnType<typeof widgetRouter.createCaller>;
 
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
     this.caller = widgetRouter.createCaller({ userId: this.userId, workspaceId });
   }

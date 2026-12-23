@@ -2,10 +2,15 @@ import { describe, expect, it } from 'vitest';
 
 import { isBareLinkLabel, isEntityIdLabel, parseInternalLink } from './internalLink';
 
+const ORIGIN = 'https://app.example.com';
+
 describe('parseInternalLink', () => {
-  it('parses official agent document links', () => {
+  it('parses agent document links on the current origin', () => {
     expect(
-      parseInternalLink('https://app.lobehub.com/agent/agt_agent/docs/document?mode=preview#title'),
+      parseInternalLink(
+        'https://app.example.com/agent/agt_agent/docs/document?mode=preview#title',
+        ORIGIN,
+      ),
     ).toEqual({
       agentId: 'agt_agent',
       documentId: 'docs_document',
@@ -23,7 +28,7 @@ describe('parseInternalLink', () => {
   });
 
   it('parses global and agent-scoped tasks', () => {
-    expect(parseInternalLink('https://app.lobehub.com/task/T-198')).toEqual({
+    expect(parseInternalLink('https://app.example.com/task/T-198', ORIGIN)).toEqual({
       pathname: '/task/T-198',
       taskId: 'T-198',
       type: 'task',
@@ -37,7 +42,7 @@ describe('parseInternalLink', () => {
   });
 
   it('ignores the readable title slug tail when resolving a task link', () => {
-    expect(parseInternalLink('https://app.lobehub.com/task/T-198/ship-the-thing')).toEqual({
+    expect(parseInternalLink('https://app.example.com/task/T-198/ship-the-thing', ORIGIN)).toEqual({
       pathname: '/task/T-198/ship-the-thing',
       taskId: 'T-198',
       type: 'task',
@@ -53,36 +58,34 @@ describe('parseInternalLink', () => {
   });
 
   it('parses verification report links', () => {
-    expect(parseInternalLink('https://app.lobehub.com/verify/run-1')).toEqual({
+    expect(parseInternalLink('https://app.example.com/verify/run-1', ORIGIN)).toEqual({
       pathname: '/verify/run-1',
       runId: 'run-1',
       type: 'verify',
     });
-    expect(parseInternalLink('/lobe-team/verify/run-2', undefined, ['lobe-team'])).toEqual({
-      pathname: '/lobe-team/verify/run-2',
+    expect(parseInternalLink('/northcx-team/verify/run-2', undefined, ['northcx-team'])).toEqual({
+      pathname: '/northcx-team/verify/run-2',
       runId: 'run-2',
       type: 'verify',
-      workspaceSlug: 'lobe-team',
+      workspaceSlug: 'northcx-team',
     });
   });
 
   it('parses acceptance links as dedicated entities', () => {
-    expect(parseInternalLink('https://app.lobehub.com/acceptance/acceptance-1')).toEqual({
+    expect(parseInternalLink('https://app.example.com/acceptance/acceptance-1', ORIGIN)).toEqual({
       acceptanceId: 'acceptance-1',
       pathname: '/acceptance/acceptance-1',
       type: 'acceptance',
     });
     expect(
-      parseInternalLink('/lobe-team/acceptance/acceptance-2', undefined, ['lobe-team']),
+      parseInternalLink('/northcx-team/acceptance/acceptance-2', undefined, ['northcx-team']),
     ).toEqual({
       acceptanceId: 'acceptance-2',
-      pathname: '/lobe-team/acceptance/acceptance-2',
+      pathname: '/northcx-team/acceptance/acceptance-2',
       type: 'acceptance',
-      workspaceSlug: 'lobe-team',
+      workspaceSlug: 'northcx-team',
     });
-    expect(
-      parseInternalLink('https://lobehub.com/acceptance/acceptance-3', 'https://app.lobehub.com'),
-    ).toEqual({
+    expect(parseInternalLink('https://app.example.com/acceptance/acceptance-3', ORIGIN)).toEqual({
       acceptanceId: 'acceptance-3',
       pathname: '/acceptance/acceptance-3',
       type: 'acceptance',
@@ -90,7 +93,7 @@ describe('parseInternalLink', () => {
   });
 
   it('parses goal links, global and agent-scoped, as dedicated entities', () => {
-    expect(parseInternalLink('https://app.lobehub.com/goal/goal_JekDW3il7s4H')).toEqual({
+    expect(parseInternalLink('https://app.example.com/goal/goal_JekDW3il7s4H', ORIGIN)).toEqual({
       goalId: 'goal_JekDW3il7s4H',
       pathname: '/goal/goal_JekDW3il7s4H',
       type: 'goal',
@@ -101,33 +104,35 @@ describe('parseInternalLink', () => {
       pathname: '/agent/agt_1/goal/goal_abc',
       type: 'goal',
     });
-    expect(parseInternalLink('/lobe-team/goal/goal_abc', undefined, ['lobe-team'])).toEqual({
+    expect(parseInternalLink('/northcx-team/goal/goal_abc', undefined, ['northcx-team'])).toEqual({
       goalId: 'goal_abc',
-      pathname: '/lobe-team/goal/goal_abc',
+      pathname: '/northcx-team/goal/goal_abc',
       type: 'goal',
-      workspaceSlug: 'lobe-team',
+      workspaceSlug: 'northcx-team',
     });
   });
 
   it('parses workspace-prefixed entity paths', () => {
     expect(
-      parseInternalLink('/lobe-team/agent/agt_agent/docs/docs_document', undefined, ['lobe-team']),
+      parseInternalLink('/northcx-team/agent/agt_agent/docs/docs_document', undefined, [
+        'northcx-team',
+      ]),
     ).toEqual({
       agentId: 'agt_agent',
       documentId: 'docs_document',
-      pathname: '/lobe-team/agent/agt_agent/docs/docs_document',
+      pathname: '/northcx-team/agent/agt_agent/docs/docs_document',
       type: 'document',
-      workspaceSlug: 'lobe-team',
+      workspaceSlug: 'northcx-team',
     });
   });
 
   it('normalizes away the active workspace slug so the link opens in-context', () => {
     expect(
       parseInternalLink(
-        'https://app.lobehub.com/lobehub/page/docs_LgOiA6TLUUKQro6L',
-        'app://renderer',
-        ['lobehub'],
-        'lobehub',
+        'https://app.example.com/northcx/page/docs_LgOiA6TLUUKQro6L',
+        ORIGIN,
+        ['northcx'],
+        'northcx',
       ),
     ).toEqual({
       documentId: 'docs_LgOiA6TLUUKQro6L',
@@ -139,12 +144,15 @@ describe('parseInternalLink', () => {
   it('keeps the slug of a workspace other than the active one', () => {
     expect(
       parseInternalLink(
-        '/lobe-team/page/docs_document',
+        '/northcx-team/page/docs_document',
         undefined,
-        ['lobe-team', 'lobehub'],
-        'lobehub',
+        ['northcx-team', 'northcx'],
+        'northcx',
       ),
-    ).toMatchObject({ pathname: '/lobe-team/page/docs_document', workspaceSlug: 'lobe-team' });
+    ).toMatchObject({
+      pathname: '/northcx-team/page/docs_document',
+      workspaceSlug: 'northcx-team',
+    });
   });
 
   it('accepts the current self-hosted origin', () => {
@@ -156,69 +164,56 @@ describe('parseInternalLink', () => {
       type: 'task',
     });
     expect(
-      parseInternalLink('https://app.lobehub.com/task/T-200', 'https://chat.example.com'),
+      parseInternalLink('https://app.example.com/task/T-200', 'https://chat.example.com'),
     ).toBeNull();
   });
 
-  it('accepts official links from the Electron renderer origin', () => {
-    expect(parseInternalLink('https://app.lobehub.com/task/T-201', 'app://renderer')).toEqual({
-      pathname: '/task/T-201',
-      taskId: 'T-201',
-      type: 'task',
-    });
-    expect(
-      parseInternalLink('https://lobehub.com/acceptance/acceptance-4', 'app://renderer'),
-    ).toEqual({
-      acceptanceId: 'acceptance-4',
-      pathname: '/acceptance/acceptance-4',
-      type: 'acceptance',
-    });
-  });
-
   it('parses artboard page links, workspace-prefixed or not', () => {
-    expect(parseInternalLink('https://app.lobehub.com/resource/artboards/art_1')).toEqual({
+    expect(parseInternalLink('https://app.example.com/resource/artboards/art_1', ORIGIN)).toEqual({
       artboardId: 'art_1',
       pathname: '/resource/artboards/art_1',
       type: 'artboard',
     });
     expect(
       parseInternalLink(
-        'https://app.lobehub.com/lobehub/resource/artboards/art_2',
-        'https://app.lobehub.com',
-        ['lobehub'],
-        'lobehub',
+        'https://app.example.com/northcx/resource/artboards/art_2',
+        ORIGIN,
+        ['northcx'],
+        'northcx',
       ),
     ).toEqual({ artboardId: 'art_2', pathname: '/resource/artboards/art_2', type: 'artboard' });
     expect(
-      parseInternalLink('/lobe-team/resource/artboards/art_3', undefined, ['lobe-team']),
+      parseInternalLink('/northcx-team/resource/artboards/art_3', undefined, ['northcx-team']),
     ).toEqual({
       artboardId: 'art_3',
-      pathname: '/lobe-team/resource/artboards/art_3',
+      pathname: '/northcx-team/resource/artboards/art_3',
       type: 'artboard',
-      workspaceSlug: 'lobe-team',
+      workspaceSlug: 'northcx-team',
     });
   });
 
   it('parses the standalone /artboards/:id links the CLI prints', () => {
-    expect(parseInternalLink('https://app.lobehub.com/artboards/art_1')).toEqual({
+    expect(parseInternalLink('https://app.example.com/artboards/art_1', ORIGIN)).toEqual({
       artboardId: 'art_1',
       pathname: '/artboards/art_1',
       type: 'artboard',
     });
     expect(
       parseInternalLink(
-        'https://app.lobehub.com/lobehub/artboards/art_2',
-        'https://app.lobehub.com',
-        ['lobehub'],
-        'lobehub',
+        'https://app.example.com/northcx/artboards/art_2',
+        ORIGIN,
+        ['northcx'],
+        'northcx',
       ),
     ).toEqual({ artboardId: 'art_2', pathname: '/artboards/art_2', type: 'artboard' });
-    expect(parseInternalLink('/lobe-team/artboards/art_3', undefined, ['lobe-team'])).toEqual({
-      artboardId: 'art_3',
-      pathname: '/lobe-team/artboards/art_3',
-      type: 'artboard',
-      workspaceSlug: 'lobe-team',
-    });
+    expect(parseInternalLink('/northcx-team/artboards/art_3', undefined, ['northcx-team'])).toEqual(
+      {
+        artboardId: 'art_3',
+        pathname: '/northcx-team/artboards/art_3',
+        type: 'artboard',
+        workspaceSlug: 'northcx-team',
+      },
+    );
   });
 
   it('keeps other resource pages as SPA routes', () => {
@@ -226,18 +221,20 @@ describe('parseInternalLink', () => {
       pathname: '/resource/artboards',
       type: 'route',
     });
-    expect(parseInternalLink('/lobe-team/resource/library', undefined, ['lobe-team'])).toEqual({
-      pathname: '/lobe-team/resource/library',
+    expect(
+      parseInternalLink('/northcx-team/resource/library', undefined, ['northcx-team']),
+    ).toEqual({
+      pathname: '/northcx-team/resource/library',
       type: 'route',
-      workspaceSlug: 'lobe-team',
+      workspaceSlug: 'northcx-team',
     });
   });
 
   it('preserves workspace context for workspace-prefixed SPA routes', () => {
-    expect(parseInternalLink('/lobe-team/tasks', undefined, ['lobe-team'])).toEqual({
-      pathname: '/lobe-team/tasks',
+    expect(parseInternalLink('/northcx-team/tasks', undefined, ['northcx-team'])).toEqual({
+      pathname: '/northcx-team/tasks',
       type: 'route',
-      workspaceSlug: 'lobe-team',
+      workspaceSlug: 'northcx-team',
     });
   });
 
@@ -268,7 +265,7 @@ describe('parseInternalLink', () => {
       pathname: '/agent/inbox',
       type: 'route',
     });
-    expect(parseInternalLink('https://app.lobehub.com/settings/profile')).toEqual({
+    expect(parseInternalLink('https://app.example.com/settings/profile', ORIGIN)).toEqual({
       pathname: '/settings/profile',
       type: 'route',
     });
@@ -277,7 +274,7 @@ describe('parseInternalLink', () => {
   it('leaves same-origin backend and framework links to the browser', () => {
     expect(parseInternalLink('/api/agent/stream?operationId=op_1')).toBeNull();
     expect(parseInternalLink('/f/generated-file-id')).toBeNull();
-    expect(parseInternalLink('https://app.lobehub.com/f/generated-file-id')).toBeNull();
+    expect(parseInternalLink('https://app.example.com/f/generated-file-id', ORIGIN)).toBeNull();
     expect(parseInternalLink('/trpc/lambda')).toBeNull();
     expect(parseInternalLink('/webapi/chat')).toBeNull();
     expect(parseInternalLink('/_next/static/chunks/app.js')).toBeNull();
@@ -299,7 +296,7 @@ describe('isBareLinkLabel', () => {
   it('treats a label that IS the address as bare', () => {
     expect(isBareLinkLabel('/acceptance/acc_1', '/acceptance/acc_1')).toBe(true);
     expect(
-      isBareLinkLabel('https://app.lobehub.com/task/tsk_1', 'https://app.lobehub.com/task/tsk_1'),
+      isBareLinkLabel('https://app.example.com/task/tsk_1', 'https://app.example.com/task/tsk_1'),
     ).toBe(true);
   });
 

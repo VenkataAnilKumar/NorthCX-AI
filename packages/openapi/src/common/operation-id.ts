@@ -1,7 +1,7 @@
 /**
  * Readable `operationId`s: `<resource>.<method>`, e.g. `agents.list`,
  * `files.uploadBatch`. The SDK nests on these two parts verbatim
- * (`lobehub.agents.list()`), so an operationId is also a public SDK method name
+ * (`northcx.agents.list()`), so an operationId is also a public SDK method name
  * and must never change once shipped.
  *
  * `<resource>` is the camelCased first static path segment after `/api/v1`. The method

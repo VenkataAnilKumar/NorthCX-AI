@@ -28,10 +28,10 @@ beforeEach(() => {
 describe('openTrustedExternalUrl', () => {
   describe('web', () => {
     it('opens a new detached tab via window.open', () => {
-      openTrustedExternalUrl('https://github.com/lobehub/lobehub/pull/19676');
+      openTrustedExternalUrl('https://github.com/northcx/northcx/pull/19676');
 
       expect(windowOpen).toHaveBeenCalledWith(
-        'https://github.com/lobehub/lobehub/pull/19676',
+        'https://github.com/northcx/northcx/pull/19676',
         '_blank',
         'noopener,noreferrer',
       );
@@ -45,10 +45,10 @@ describe('openTrustedExternalUrl', () => {
     });
 
     it('hands the URL to the electron main process', () => {
-      openTrustedExternalUrl('https://github.com/lobehub/lobehub/pull/19676');
+      openTrustedExternalUrl('https://github.com/northcx/northcx/pull/19676');
 
       expect(electronSystemService.openExternalLink).toHaveBeenCalledWith(
-        'https://github.com/lobehub/lobehub/pull/19676',
+        'https://github.com/northcx/northcx/pull/19676',
       );
       expect(windowOpen).not.toHaveBeenCalled();
     });

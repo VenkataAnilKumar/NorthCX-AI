@@ -179,7 +179,7 @@ export const clearTaskReposSelection = (
  * Drop the directory axis entirely.
  *
  * Used when the run's TARGET changes, because the two axes describe the same
- * thing in different units: `lobehub/lobehub` is a cloud repo, `/srv/app` is a
+ * thing in different units: `northcx/northcx` is a cloud repo, `/srv/app` is a
  * directory on one machine. Carrying either one across a target change would
  * leave a selection that silently describes a machine the run is no longer on.
  */
@@ -197,7 +197,7 @@ export const clearTaskDirectorySelection = (
  *
  * Re-selecting the target already in force is a NO-OP — the same reference comes
  * back — because the directory is dropped only when the target actually CHANGES:
- * the two axes describe the same thing in different units (`lobehub/lobehub` is
+ * the two axes describe the same thing in different units (`northcx/northcx` is
  * a cloud repo, `/srv/app` is a path on one machine), so a change invalidates the
  * directory, while re-picking the checked row must not delete one the task
  * legitimately keeps. That case is real: a task following an agent that is bound

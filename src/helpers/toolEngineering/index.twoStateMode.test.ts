@@ -23,7 +23,7 @@ vi.mock('@/store/tool', () => ({
     composioServers: [],
     connectors: [],
     installedPlugins: [],
-    lobehubSkillServers: [],
+    northcxSkillServers: [],
     uninstalledBuiltinTools: [],
     uninstalledBuiltinToolsReplica: { entries: {} },
   }),

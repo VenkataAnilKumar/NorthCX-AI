@@ -13,10 +13,10 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { getTopicDeviceId, TopicModel } from '../topic';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'topic-model-test-user';
 const otherUserId = 'topic-model-test-other-user';
@@ -1508,14 +1508,14 @@ describe('TopicModel', () => {
       const topic = await topicModel.create({
         metadata: { reasoningConfig: { reasoningEffort: 'max' }, workingDirectory: '/w' },
         model: 'glm-5.2',
-        provider: 'lobehub',
+        provider: 'northcx',
         title: 'pin',
       });
 
       const [updated] = await topicModel.updateModelPin(topic.id, {
         metadata: { reasoningConfig: { reasoningEffort: 'low' } },
         model: 'deepseek-v4-flash',
-        provider: 'lobehub',
+        provider: 'northcx',
       });
 
       expect(updated.model).toBe('deepseek-v4-flash');

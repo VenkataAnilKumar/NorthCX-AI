@@ -16,7 +16,7 @@ const Links = memo<LinksProps>(({ agentId, imageTopicId, topicId }) => {
     <Flexbox horizontal gap={8}>
       <span onClick={() => navigate(`/agent/${agentId}/${topicId}`)}>open</span>
       <span onClick={() => navigate(`/image?topic=${imageTopicId}`)}>image</span>
-      <a href={'https://github.com/lobehub/lobehub'} rel="noreferrer" target="_blank">
+      <a href={'https://github.com/northcx/northcx'} rel="noreferrer" target="_blank">
         repo
       </a>
     </Flexbox>

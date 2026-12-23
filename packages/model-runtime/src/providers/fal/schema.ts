@@ -181,7 +181,7 @@ const sendsRequiredInputs = (
 };
 
 /**
- * Map a fal image endpoint's input schema to the image generation parameters lobehub renders.
+ * Map a fal image endpoint's input schema to the image generation parameters northcx renders.
  * Only fields the runtime knows how to send are exposed (see `createImage`'s parameter map);
  * returns undefined for endpoints without a text prompt or with a required input the runtime does
  * not send, which the generation page cannot drive.
@@ -270,7 +270,7 @@ export const falInputSchemaToImageParameters = (
 };
 
 /**
- * Map a fal video endpoint's input schema to the video generation parameters lobehub renders.
+ * Map a fal video endpoint's input schema to the video generation parameters northcx renders.
  * Field names follow `buildGenericFalVideoInput`, so every exposed parameter reaches fal. Returns
  * undefined for endpoints without a prompt or with a required input the runtime does not send.
  */

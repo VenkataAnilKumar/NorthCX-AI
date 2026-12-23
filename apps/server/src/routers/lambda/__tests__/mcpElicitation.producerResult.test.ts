@@ -7,7 +7,7 @@ import { afterAll, afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { getTestDB } from '@/database/core/getTestDB';
 import { MessageModel } from '@/database/models/message';
 import { agentOperations, agents, topics, users } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AgentDocumentVfsService } from '@/server/services/agentDocumentVfs';
 import { McpElicitationService } from '@/server/services/mcp/elicitation/McpElicitationService';
 
@@ -33,7 +33,7 @@ const probes = vi.hoisted(() => ({
 vi.mock('@/server/services/agentRuntime', () => ({
   AgentRuntimeService: class {
     constructor(
-      private db: LobeChatDatabase,
+      private db: NorthCXDatabase,
       private userId: string,
       private options: { workspaceId?: string },
     ) {}

@@ -32,7 +32,7 @@ export const formatDingTalkThreadId = ({ id, type }: DingTalkConversation): stri
   `${DINGTALK_THREAD_PREFIX}:${type}:${id}`;
 
 /**
- * Accept the forms a model may hand the `lobe-message` tool as `channelId`:
+ * Accept the forms a model may hand the `northcx-message` tool as `channelId`:
  * the full thread id (`dingtalk:group:cid…`), a typed id (`single:staff1`,
  * `group:cid…`), or a bare id, which is taken as a group conversation because
  * every `openConversationId` the bot sees comes from a group.

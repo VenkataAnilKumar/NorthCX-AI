@@ -21,7 +21,7 @@ import {
   works,
   workVersions,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { TrashService } from '../index';
 import { withClockPastBudgetAfterFirstRead } from './clock';
@@ -34,7 +34,7 @@ const deletedKeys = vi.hoisted(() => [] as string[]);
 // Object storage is the only fake: the reference-safe file cleanup runs on the real model.
 // `FileModel` is read when a service is constructed, long after the hoisted factory ran.
 vi.mock('@/server/services/file', () => ({
-  FileService: vi.fn(function (db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  FileService: vi.fn(function (db: NorthCXDatabase, userId: string, workspaceId?: string) {
     return {
       deleteFile: async (key: string) => {
         deletedKeys.push(key);
@@ -52,7 +52,7 @@ vi.mock('@/server/services/file', () => ({
   }),
 }));
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'storage-release-user';
 
@@ -290,7 +290,7 @@ describe('storage release on permanent delete', () => {
         id: 'work-collection',
         resourceType: 'collection',
         title: 'Moodboard',
-        toolIdentifier: 'lobehub-cli',
+        toolIdentifier: 'northcx-cli',
         toolName: 'work',
         type: 'collection',
         userId,
@@ -299,7 +299,7 @@ describe('storage release on permanent delete', () => {
       await serverDB.insert(workVersions).values({
         changeType: 'created',
         metadata: { collection: { items: [{ fileId: 'file-collected-image', url: 'u' }] } },
-        toolIdentifier: 'lobehub-cli',
+        toolIdentifier: 'northcx-cli',
         toolName: 'work',
         version: 1,
         workId: 'work-collection',

@@ -27,7 +27,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => {
 
 vi.mock('@/hooks/useIsMobile', () => ({ useIsMobile: () => mocks.isMobile }));
 
-const shareUrl = 'https://app.lobehub.com/share/t/abc123';
+const shareUrl = 'https://app.example.com/share/t/abc123';
 
 const tile = (platform: string) =>
   document.querySelector<HTMLButtonElement>(`button[data-platform="${platform}"]`)!;
@@ -218,7 +218,7 @@ describe('SocialShare', () => {
       await waitFor(() => expect(screen.getByTestId(testId)).toBeInTheDocument());
 
       rerender(
-        <SocialShare shareUrl={'https://app.lobehub.com/share/t/other'} title={'Other topic'} />,
+        <SocialShare shareUrl={'https://app.example.com/share/t/other'} title={'Other topic'} />,
       );
       expect(screen.queryByTestId(testId)).not.toBeInTheDocument();
       expect(screen.queryByTestId('qrcode')).not.toBeInTheDocument();

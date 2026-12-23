@@ -8,8 +8,8 @@ import {
   type ModelExtendParams,
   resolveDefaultEnableAdaptiveThinkingForModel,
 } from '@northcx/model-runtime/utils/modelExtendParams';
-import type { LobeAgentChatConfig } from '@northcx/types';
-import type { EnabledAiModel, LobeDefaultAiModelListItem } from 'model-bank';
+import type { NorthCXAgentChatConfig } from '@northcx/types';
+import type { EnabledAiModel, NorthCXDefaultAiModelListItem } from 'model-bank';
 import { getChatCardImageResolutions } from 'model-bank/aiModel';
 
 import { aiModelSelectors, getAiInfraStoreState } from '@/store/aiInfra';
@@ -19,7 +19,7 @@ import { topicSelectors } from '@/store/chat/selectors';
 export type { ModelExtendParams };
 export { resolveDefaultEnableAdaptiveThinkingForModel };
 
-const toModelCard = (item: EnabledAiModel | LobeDefaultAiModelListItem) => ({
+const toModelCard = (item: EnabledAiModel | NorthCXDefaultAiModelListItem) => ({
   abilities: item.abilities,
   deploymentName: item.config?.deploymentName,
   displayName: item.displayName,
@@ -96,14 +96,14 @@ export const createBrowserModelParamsProviders = ({
 export interface BrowserModelParamsContext {
   /** The answering agent; a group topic's pin only counts for it. */
   agentId?: string;
-  chatConfig: LobeAgentChatConfig;
+  chatConfig: NorthCXAgentChatConfig;
   /** The group the run belongs to, when any. */
   groupId?: string;
   model: string;
   provider: string;
   searchDecision?: ModelParamsRequest['searchDecision'];
   /** Raw sub-agent chatConfig override; explicit reasoning fields here win. */
-  subAgentChatConfigOverride?: Partial<LobeAgentChatConfig>;
+  subAgentChatConfigOverride?: Partial<NorthCXAgentChatConfig>;
   topicId?: string;
 }
 

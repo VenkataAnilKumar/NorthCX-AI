@@ -31,8 +31,8 @@ const styles = stylex.create({
   pageBody: { paddingBlockStart: '0', paddingBlockEnd: '24px', paddingInline: '0' },
   // 8px under the header + 12px: the Codex 20px from description to view tabs.
   pageTabs: {
-    paddingBlockStart: densityTokens['--lobe-density-content-gap'],
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingBlockStart: densityTokens['--northcx-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
   },
   header: {
     display: 'flex',
@@ -41,7 +41,7 @@ const styles = stylex.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     height: sidebarRow.headerHeight,
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
     borderBlockEndWidth: '1px',
     borderBlockEndStyle: 'solid',
     borderBlockEndColor: cssVar.colorBorderSecondary,
@@ -191,7 +191,7 @@ const LeftPanel = memo<LeftPanelProps>(
                 : t('skillView.skills', 'Skills')}
             </Text>
 
-            {/* lobe-design-ignore LOBE-DIV-CLICK: not a control; keeps header button clicks from reaching the panel */}
+            {/* northcx-design-ignore NORTHCX-DIV-CLICK: not a control; keeps header button clicks from reaching the panel */}
             <div style={{ display: 'flex', gap: 6 }} onClick={(e) => e.stopPropagation()}>
               {isConnectorView ? (
                 // Connector view: single action to add a custom OAuth connector.

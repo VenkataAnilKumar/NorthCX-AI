@@ -27,9 +27,9 @@ const installedAll = (ids: string[]): EnsureMarketSkillResult[] =>
   ids.map((identifier) => ({ identifier, status: 'installed' }));
 
 const builtinToolId = builtinToolSelectors.installedAllMetaList(initialState)[0].identifier;
-const connectorItem = getConnectorCatalog({ composio: true, lobehub: true })[0];
+const connectorItem = getConnectorCatalog({ composio: true, northcx: true })[0];
 const connectorId =
-  connectorItem.type === 'lobehub'
+  connectorItem.type === 'northcx'
     ? connectorItem.provider.id
     : connectorItem.serverType.identifier;
 

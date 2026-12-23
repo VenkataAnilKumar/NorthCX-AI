@@ -1,7 +1,7 @@
 import type { AgentState } from '@northcx/agent-runtime';
 
 import { TopicModel } from '@/database/models/topic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { createStreamEventManager } from '@/server/modules/AgentRuntime/factory';
 import { InMemoryStreamEventManager } from '@/server/modules/AgentRuntime/InMemoryStreamEventManager';
 import type {
@@ -49,7 +49,7 @@ export class ResponsesService extends BaseService {
   private readonly oauthClientId?: string;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string | null,
     workspaceId?: string,
     caller: { apiKeyId?: string; oauthClientId?: string } = {},
@@ -288,14 +288,14 @@ export class ResponsesService extends BaseService {
 
   /**
    * Decode internal tool name format to display name.
-   * - lobe-client-fn____get_weather → get_weather
-   * - lobe-cloud-sandbox____executeCode → lobe-cloud-sandbox/executeCode
+   * - northcx-client-fn____get_weather → get_weather
+   * - northcx-cloud-sandbox____executeCode → northcx-cloud-sandbox/executeCode
    * - my-plugin____myApi____mcp → my-plugin/myApi (legacy 3-segment still tolerated)
    */
   private decodeToolName(rawName: string): string {
     const SEPARATOR = '____';
-    if (rawName.startsWith(`lobe-client-fn${SEPARATOR}`)) {
-      return rawName.slice(`lobe-client-fn${SEPARATOR}`.length);
+    if (rawName.startsWith(`northcx-client-fn${SEPARATOR}`)) {
+      return rawName.slice(`northcx-client-fn${SEPARATOR}`.length);
     }
     const parts = rawName.split(SEPARATOR);
     if (parts.length >= 2) {
@@ -817,7 +817,7 @@ export class ResponsesService extends BaseService {
                 if (!existing) {
                   // First time seeing this tool call — emit output_item.added
                   const fcItemId = `fc_${responseId}_${itemCounter++}`;
-                  const isClientTool = toolCall.identifier === 'lobe-client-fn';
+                  const isClientTool = toolCall.identifier === 'northcx-client-fn';
                   const toolDisplayName = isClientTool
                     ? toolCall.apiName
                     : `${toolCall.identifier}/${toolCall.apiName}`;

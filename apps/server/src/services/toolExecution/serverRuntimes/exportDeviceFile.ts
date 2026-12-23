@@ -7,7 +7,7 @@ import { dirname, isAbsolute, resolve } from 'pathe';
 
 import { businessFileUploadCheck } from '@/business/server/lambda-routers/file';
 import { DeviceModel } from '@/database/models/device';
-import type { LobeChatDatabase, Transaction } from '@/database/type';
+import type { NorthCXDatabase, Transaction } from '@/database/type';
 import { deviceGateway, isPathWithinRoot } from '@/server/services/deviceGateway';
 import type { FileService } from '@/server/services/file';
 
@@ -15,7 +15,7 @@ const NO_WORKING_DIRECTORY_RELATIVE_PATH_MESSAGE =
   'This device run has no working directory, so a relative path has nothing to resolve against. Pass the absolute path of the file on the device (print it with `realpath <file>`, or `Resolve-Path <file>` in PowerShell).';
 
 interface DeviceExportParams {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   deviceId: string;
   deviceWorkspaceId?: string;
   filename: string;

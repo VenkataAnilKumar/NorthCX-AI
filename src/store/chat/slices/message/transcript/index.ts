@@ -43,7 +43,7 @@ import { bucketOfKey, createTranscriptLens } from './lens';
 import { type HeadRequestBoundary, mergeFetchedMessagesWithLocalState } from './mergeFetched';
 import { applyStreamingWorks } from './streamingWorks';
 
-const log = debug('lobe-store:message-transcript');
+const log = debug('northcx-store:message-transcript');
 
 export interface InterventionSnapshot {
   dbMessages: UIChatMessage[];

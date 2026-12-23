@@ -20,7 +20,7 @@ vi.mock('./Comments/hooks', () => ({
 vi.mock('./Comments/discussionTimeline', () => ({ countDiscussionMessages: () => 0 }));
 vi.mock('@/services/verify', () => ({ verifyService: { setAcceptanceVisibility: vi.fn() } }));
 // Desktop renders from `app://renderer`; shared links must use the server origin instead.
-vi.mock('@/hooks/useAppOrigin', () => ({ useAppOrigin: () => 'https://app.lobehub.com' }));
+vi.mock('@/hooks/useAppOrigin', () => ({ useAppOrigin: () => 'https://app.example.com' }));
 
 // Everything else in the page is out of scope here: the test is about which
 // header controls the main SPA mounts, not how the record's body renders.
@@ -93,7 +93,7 @@ describe('AcceptanceOverview sharing', () => {
     fireEvent.click(await screen.findByText('report.actions.copyLink'));
 
     await vi.waitFor(() =>
-      expect(writeText).toHaveBeenCalledWith('https://app.lobehub.com/acceptance/acc-1'),
+      expect(writeText).toHaveBeenCalledWith('https://app.example.com/acceptance/acc-1'),
     );
   });
 

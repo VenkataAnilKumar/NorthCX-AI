@@ -1,6 +1,6 @@
 // @vitest-environment node
 /**
- * TTSService → initModelRuntimeFromDB → ModelRuntime → LobeFishAudioAI → fetch, with only
+ * TTSService → initModelRuntimeFromDB → ModelRuntime → NorthCXFishAudioAI → fetch, with only
  * the provider row, the server env and the network mocked, so provider='fishaudio' runs
  * through the same code a tRPC / OpenAPI request does.
  */
@@ -201,12 +201,12 @@ describe('TTSService with provider fishaudio', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('caps Fish Audio models routed through the LobeHub provider too', async () => {
+  it('caps Fish Audio models routed through the NorthCX provider too', async () => {
     await expect(
       service.synthesize({
         input: 'a'.repeat(INLINE_TTS_MAX_INPUT_CHARACTERS + 1),
         model: 'drama-3',
-        provider: 'lobehub',
+        provider: 'northcx',
       }),
     ).rejects.toMatchObject({ name: 'TTSRequestError', reason: 'invalid_params' });
     expect(fetchMock).not.toHaveBeenCalled();

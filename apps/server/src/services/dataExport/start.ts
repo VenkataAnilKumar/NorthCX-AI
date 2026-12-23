@@ -1,7 +1,7 @@
 import type { DataExportView } from '@northcx/types';
 import { sql } from 'drizzle-orm';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { createAsyncCaller } from '@/server/routers/async';
 import { after } from '@/server/utils/scheduleAfterResponse';
 
@@ -16,7 +16,7 @@ import { DataExportService, toDataExportView } from './index';
  * minutes; the caller only waits for the task row.
  */
 export const startDataExport = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId: string | undefined,
 ): Promise<DataExportView> => {
@@ -28,7 +28,7 @@ export const startDataExport = async (
     await tx.execute(
       sql`SELECT pg_advisory_xact_lock(hashtext(${`dataExport:${workspaceId ?? userId}`})::bigint)`,
     );
-    const scoped = new DataExportService(tx as unknown as LobeChatDatabase, userId, workspaceId);
+    const scoped = new DataExportService(tx as unknown as NorthCXDatabase, userId, workspaceId);
     const running = await scoped.findRunning();
     return running ? toDataExportView(running) : scoped.createTask();
   });

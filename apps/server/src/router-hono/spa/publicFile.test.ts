@@ -10,7 +10,7 @@ import { compressResponse, type PublicFile, servePublicFile } from './publicFile
 let dir: string;
 let script: PublicFile;
 let image: PublicFile;
-const scriptText = 'export const value = "lobehub";\n'.repeat(200);
+const scriptText = 'export const value = "northcx";\n'.repeat(200);
 
 const fileAt = (filePath: string): PublicFile => {
   const stats = statSync(filePath);

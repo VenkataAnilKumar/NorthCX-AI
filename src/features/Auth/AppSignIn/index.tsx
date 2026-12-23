@@ -7,7 +7,7 @@ import { findAppSignInPage } from '@/utils/oidcAppSignIn';
 
 /**
  * `/signin/:app` and `/signup/:app`: the sign-in pages of an app listed in
- * `BUSINESS_OIDC_APP_SIGN_INS`. Any other path under them goes to the LobeHub page, query kept.
+ * `BUSINESS_OIDC_APP_SIGN_INS`. Any other path under them goes to the NorthCX page, query kept.
  */
 const AppSignIn = () => {
   const { pathname, search } = useLocation();

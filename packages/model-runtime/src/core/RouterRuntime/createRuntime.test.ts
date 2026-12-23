@@ -1,11 +1,11 @@
 import { AgentRuntimeErrorType, RequestTrigger } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { LobeVertexAI } from '../../providers/vertexai';
+import { NorthCXVertexAI } from '../../providers/vertexai';
 import type { ChatMethodOptions, OnFinishData } from '../../types';
 import type { ModelRuntimeDiagnostics } from '../../types/providerDiagnostics';
 import { getRuntimeSignatureScopeSource } from '../../utils/signatureScope';
-import type { LobeRuntimeAI } from '../BaseAI';
+import type { NorthCXRuntimeAI } from '../BaseAI';
 import { createRouterRuntime } from './createRuntime';
 import type { RouterInstance, RouterOptions } from './routerOptions';
 
@@ -56,7 +56,7 @@ describe('createRouterRuntime', () => {
     });
 
     it('should create UniformRuntime class with valid routers', () => {
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = vi.fn();
         models = vi.fn();
         embeddings = vi.fn();
@@ -75,7 +75,7 @@ describe('createRouterRuntime', () => {
       const mockConstructor = vi.fn();
       let signatureScopeSource;
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         constructor(options: any) {
           mockConstructor(options);
         }
@@ -125,7 +125,7 @@ describe('createRouterRuntime', () => {
     it('should call chat on the correct runtime based on model', async () => {
       const mockChat = vi.fn().mockResolvedValue('chat-response');
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = mockChat;
       }
 
@@ -139,15 +139,15 @@ describe('createRouterRuntime', () => {
       expect(mockChat).toHaveBeenCalledWith(payload, undefined);
     });
 
-    it('should attach route attempt metadata for lobehub runtime only', async () => {
+    it('should attach route attempt metadata for northcx runtime only', async () => {
       const mockChat = vi.fn().mockResolvedValue('chat-response');
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = mockChat;
       }
 
       const Runtime = createRouterRuntime({
-        id: 'lobehub',
+        id: 'northcx',
         routers: [
           {
             apiType: 'openai',
@@ -168,23 +168,23 @@ describe('createRouterRuntime', () => {
           apiType: 'openai',
           channelId: 'channel-1',
           optionIndex: 0,
-          providerId: 'lobehub',
+          providerId: 'northcx',
           success: true,
           totalOptions: 1,
         }),
       );
     });
 
-    it('should throw in development when lobehub route attempt is missing trigger', async () => {
+    it('should throw in development when northcx route attempt is missing trigger', async () => {
       vi.stubEnv('NODE_ENV', 'development');
       const mockChat = vi.fn().mockResolvedValue('chat-response');
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = mockChat;
       }
 
       const Runtime = createRouterRuntime({
-        id: 'lobehub',
+        id: 'northcx',
         routers: [
           {
             apiType: 'openai',
@@ -203,16 +203,16 @@ describe('createRouterRuntime', () => {
       expect(mockChat).not.toHaveBeenCalled();
     });
 
-    it('should forward transcribe metadata so lobehub route attempts carry the trigger', async () => {
+    it('should forward transcribe metadata so northcx route attempts carry the trigger', async () => {
       vi.stubEnv('NODE_ENV', 'development');
       const mockTranscribe = vi.fn().mockResolvedValue({ text: 'hello' });
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         transcribe = mockTranscribe;
       }
 
       const Runtime = createRouterRuntime({
-        id: 'lobehub',
+        id: 'northcx',
         routers: [
           {
             apiType: 'openai',
@@ -236,16 +236,16 @@ describe('createRouterRuntime', () => {
       expect(metadata.routeAttempt).toEqual(expect.objectContaining({ success: true }));
     });
 
-    it('should throw in development when lobehub route attempt is missing user', async () => {
+    it('should throw in development when northcx route attempt is missing user', async () => {
       vi.stubEnv('NODE_ENV', 'development');
       const mockChat = vi.fn().mockResolvedValue('chat-response');
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = mockChat;
       }
 
       const Runtime = createRouterRuntime({
-        id: 'lobehub',
+        id: 'northcx',
         routers: [
           {
             apiType: 'openai',
@@ -270,12 +270,12 @@ describe('createRouterRuntime', () => {
       const mockChat = vi.fn().mockResolvedValue('chat-response');
       const onRouteAttempt = vi.fn().mockResolvedValue(undefined);
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = mockChat;
       }
 
       const Runtime = createRouterRuntime({
-        id: 'lobehub',
+        id: 'northcx',
         onRouteAttempt,
         routers: [
           {
@@ -307,12 +307,12 @@ describe('createRouterRuntime', () => {
       const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
       const mockChat = vi.fn().mockResolvedValue('chat-response');
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = mockChat;
       }
 
       const Runtime = createRouterRuntime({
-        id: 'lobehub',
+        id: 'northcx',
         routers: [
           {
             apiType: 'openai',
@@ -335,10 +335,10 @@ describe('createRouterRuntime', () => {
       expect(consoleError).not.toHaveBeenCalled();
     });
 
-    it('should not attach route attempt metadata for non-lobehub runtime', async () => {
+    it('should not attach route attempt metadata for non-northcx runtime', async () => {
       const mockChat = vi.fn().mockResolvedValue('chat-response');
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = mockChat;
       }
 
@@ -356,7 +356,7 @@ describe('createRouterRuntime', () => {
       const mockError = new Error('API Error');
       const mockChat = vi.fn().mockRejectedValue(mockError);
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = mockChat;
       }
 
@@ -394,7 +394,7 @@ describe('createRouterRuntime', () => {
       const mockError = new Error('API Error');
       const mockChat = vi.fn().mockRejectedValue(mockError);
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = mockChat;
       }
 
@@ -418,7 +418,7 @@ describe('createRouterRuntime', () => {
     it('should call models method on first runtime', async () => {
       const mockModels = vi.fn().mockResolvedValue(['model-1', 'model-2']);
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         models = mockModels;
       }
 
@@ -441,12 +441,12 @@ describe('createRouterRuntime', () => {
     });
 
     it('should use the baseURL-matched runtime client for functional model discovery', async () => {
-      class OpenAIRuntime implements LobeRuntimeAI {
+      class OpenAIRuntime implements NorthCXRuntimeAI {
         client = { provider: 'openai-compatible' };
         models = vi.fn();
       }
 
-      class AnthropicRuntime implements LobeRuntimeAI {
+      class AnthropicRuntime implements NorthCXRuntimeAI {
         client = { provider: 'anthropic-compatible' };
         models = vi.fn();
       }
@@ -487,7 +487,7 @@ describe('createRouterRuntime', () => {
     it('should call embeddings on the correct runtime based on model', async () => {
       const mockEmbeddings = vi.fn().mockResolvedValue('embeddings-response');
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         embeddings = mockEmbeddings;
       }
 
@@ -507,7 +507,7 @@ describe('createRouterRuntime', () => {
     it('should call textToSpeech on the correct runtime based on model', async () => {
       const mockTextToSpeech = vi.fn().mockResolvedValue('speech-response');
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         textToSpeech = mockTextToSpeech;
       }
 
@@ -525,7 +525,7 @@ describe('createRouterRuntime', () => {
 
   describe('dynamic routers configuration', () => {
     it('should support function-based routers configuration', async () => {
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = vi.fn().mockResolvedValue('chat-response');
         models = vi.fn();
         embeddings = vi.fn();
@@ -634,7 +634,7 @@ describe('createRouterRuntime', () => {
     ])(
       'should forward request pricing context to dynamic routers for %s',
       async (_method, call) => {
-        class MockRuntime implements LobeRuntimeAI {
+        class MockRuntime implements NorthCXRuntimeAI {
           chat = vi.fn().mockResolvedValue('chat-response');
           createImage = vi.fn().mockResolvedValue({ imageUrl: 'image-url' });
           createVideo = vi.fn().mockResolvedValue({ inferenceId: 'video-id' });
@@ -689,7 +689,7 @@ describe('createRouterRuntime', () => {
     it('should support async function-based routers configuration', async () => {
       const mockChat = vi.fn().mockResolvedValue('async-chat-response');
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = mockChat;
       }
 
@@ -780,7 +780,7 @@ describe('createRouterRuntime', () => {
       const final = vi.fn();
       let calls = 0;
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = async (_payload: unknown, options?: ChatMethodOptions) => {
           calls += 1;
           options!.diagnostics!.providerRequest = {
@@ -808,7 +808,7 @@ describe('createRouterRuntime', () => {
       }
 
       const Runtime = createRouterRuntime({
-        id: 'lobehub',
+        id: 'northcx',
         onRouteAttempt: returned,
         onRouteAttemptFinished: finished,
         onRouteSuccess,
@@ -883,7 +883,7 @@ describe('createRouterRuntime', () => {
         expect(result.routeRequestManaged).toBe(true);
         return result.optionIndex === 1 ? secondFinish : Promise.resolve();
       });
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = async (_payload: unknown, options?: ChatMethodOptions) => {
           calls += 1;
           return calls === 1
@@ -930,7 +930,7 @@ describe('createRouterRuntime', () => {
       const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
       const onRouteSuccess = vi.fn().mockRejectedValue(error);
       let requestSettled!: Promise<void>;
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = async (_payload: unknown, options?: ChatMethodOptions) =>
           createChatResponse(options, { final: { text: 'answer' }, text: 'answer' });
       }
@@ -961,7 +961,7 @@ describe('createRouterRuntime', () => {
 
     it('settles request work when the streamed response is cancelled', async () => {
       let requestSettled!: Promise<void>;
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = async () => new Response(new ReadableStream());
       }
       const Runtime = createRouterRuntime({
@@ -982,7 +982,7 @@ describe('createRouterRuntime', () => {
     it('settles request work when every provider fails before returning a response', async () => {
       let requestSettled!: Promise<void>;
       const returned = vi.fn().mockResolvedValue(undefined);
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = async () => {
           throw new Error('provider unavailable');
         };
@@ -1011,7 +1011,7 @@ describe('createRouterRuntime', () => {
       const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
       const returned = vi.fn().mockResolvedValue(undefined);
       const finished = vi.fn().mockResolvedValue(undefined);
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = async (_payload: unknown, options?: ChatMethodOptions) =>
           createChatResponse(options, { final: { text: 'answer' }, text: 'answer' });
       }
@@ -1045,7 +1045,7 @@ describe('createRouterRuntime', () => {
       const returned = vi.fn().mockResolvedValue(undefined);
       let calls = 0;
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = async () => {
           calls += 1;
           return Response.json({ id: 'response-1', output: 'answer' });
@@ -1081,7 +1081,7 @@ describe('createRouterRuntime', () => {
 
     it('falls back when the body is interrupted before any output', async () => {
       let calls = 0;
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = async (_payload: unknown, options?: ChatMethodOptions) => {
           calls += 1;
           return calls === 1
@@ -1106,7 +1106,7 @@ describe('createRouterRuntime', () => {
 
     it('surfaces a committed callback error without waiting for stream completion', async () => {
       const callbackError = new Error('consumer callback failed');
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = async (_payload: unknown, options?: ChatMethodOptions) =>
           createChatResponse(options, { text: 'partial' });
       }
@@ -1143,7 +1143,7 @@ describe('createRouterRuntime', () => {
     ] as const)('does not replay after partial %s output', async (_label, partial) => {
       const upstreamError = new Error('disconnected');
       let calls = 0;
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = async (_payload: unknown, options?: ChatMethodOptions) => {
           calls += 1;
           return createChatResponse(options, { ...partial, bodyError: upstreamError });
@@ -1170,7 +1170,7 @@ describe('createRouterRuntime', () => {
       const final = vi.fn();
       const finished = vi.fn();
       let calls = 0;
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = async () => {
           calls += 1;
           return new Response(new ReadableStream({ cancel: cancelled }));
@@ -1207,7 +1207,7 @@ describe('createRouterRuntime', () => {
       const returned = vi.fn().mockResolvedValue(undefined);
       let calls = 0;
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = async (_payload: unknown, options?: ChatMethodOptions) => {
           calls += 1;
           await new Promise<void>((_resolve, reject) => {
@@ -1250,7 +1250,7 @@ describe('createRouterRuntime', () => {
       const final = vi.fn();
       const finished = vi.fn();
       let calls = 0;
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = async (_payload: unknown, options?: ChatMethodOptions) => {
           calls += 1;
           return createChatResponse(options, {
@@ -1285,7 +1285,7 @@ describe('createRouterRuntime', () => {
     it('surfaces one terminal error after every route disconnects before output', async () => {
       const final = vi.fn();
       let calls = 0;
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = async (_payload: unknown, options?: ChatMethodOptions) => {
           calls += 1;
           return createChatResponse(options, { bodyError: new Error(`disconnected-${calls}`) });
@@ -1316,7 +1316,7 @@ describe('createRouterRuntime', () => {
 
     it('keeps stream-terminal fallback disabled unless the router opts in', async () => {
       let calls = 0;
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = async (_payload: unknown, options?: ChatMethodOptions) => {
           calls += 1;
           return createChatResponse(options, { final: { text: '' } });
@@ -1342,7 +1342,7 @@ describe('createRouterRuntime', () => {
       const returned = vi.fn().mockResolvedValue(undefined);
       const final = vi.fn();
       let calls = 0;
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         chat = async (_payload: unknown, options?: ChatMethodOptions) => {
           if (++calls === 1) throw new Error('first channel failed');
           await options?.callback?.onFinal?.({ text: 'answer' });
@@ -1391,7 +1391,7 @@ describe('createRouterRuntime', () => {
     it('should only use raw-audio-compatible routes for audio messages', async () => {
       const attemptedRoutes: string[] = [];
 
-      class CompatibleRuntime implements LobeRuntimeAI {
+      class CompatibleRuntime implements NorthCXRuntimeAI {
         private readonly apiKey: string;
 
         constructor(options: any) {
@@ -1416,11 +1416,11 @@ describe('createRouterRuntime', () => {
         attemptedRoutes.push('vertexai');
         return 'vertex-response';
       });
-      vi.spyOn(LobeVertexAI, 'initFromVertexAI').mockReturnValue({ chat: vertexChat } as any);
+      vi.spyOn(NorthCXVertexAI, 'initFromVertexAI').mockReturnValue({ chat: vertexChat } as any);
 
       const unsupportedChat = vi.fn();
 
-      class UnsupportedRuntime implements LobeRuntimeAI {
+      class UnsupportedRuntime implements NorthCXRuntimeAI {
         chat = unsupportedChat;
       }
 
@@ -1468,7 +1468,7 @@ describe('createRouterRuntime', () => {
     it('should fail closed when no route supports raw audio input', async () => {
       const unsupportedChat = vi.fn();
 
-      class UnsupportedRuntime implements LobeRuntimeAI {
+      class UnsupportedRuntime implements NorthCXRuntimeAI {
         chat = unsupportedChat;
       }
 
@@ -1511,7 +1511,7 @@ describe('createRouterRuntime', () => {
     it('should preserve the original fallback order for text messages', async () => {
       const attemptedKeys: string[] = [];
 
-      class TextRuntime implements LobeRuntimeAI {
+      class TextRuntime implements NorthCXRuntimeAI {
         private readonly apiKey: string;
 
         constructor(options: any) {
@@ -1551,7 +1551,7 @@ describe('createRouterRuntime', () => {
       // Test that errors are caught and re-thrown when all options fail
       const mockChatAlwaysFail = vi.fn().mockRejectedValue(new Error('All failed'));
 
-      class AlwaysFailRuntime implements LobeRuntimeAI {
+      class AlwaysFailRuntime implements NorthCXRuntimeAI {
         chat = mockChatAlwaysFail;
       }
 
@@ -1573,7 +1573,7 @@ describe('createRouterRuntime', () => {
     it('should fallback when a provider reports insufficient account quota', async () => {
       const attemptedKeys: string[] = [];
 
-      class AccountBalanceRuntime implements LobeRuntimeAI {
+      class AccountBalanceRuntime implements NorthCXRuntimeAI {
         private readonly apiKey: string;
 
         constructor(options: { apiKey: string }) {
@@ -1642,7 +1642,7 @@ describe('createRouterRuntime', () => {
     ])('should fallback after $case', async ({ error, errorType }) => {
       const attemptedKeys: string[] = [];
 
-      class RemoteMediaRuntime implements LobeRuntimeAI {
+      class RemoteMediaRuntime implements NorthCXRuntimeAI {
         private readonly apiKey: string;
 
         constructor(options: { apiKey: string }) {
@@ -1705,11 +1705,11 @@ describe('createRouterRuntime', () => {
       const mockChatFail = vi.fn().mockRejectedValue(exceededError);
       const mockChatSuccess = vi.fn().mockResolvedValue('success');
 
-      class FailRuntime implements LobeRuntimeAI {
+      class FailRuntime implements NorthCXRuntimeAI {
         chat = mockChatFail;
       }
 
-      class SuccessRuntime implements LobeRuntimeAI {
+      class SuccessRuntime implements NorthCXRuntimeAI {
         chat = mockChatSuccess;
       }
 
@@ -1745,7 +1745,7 @@ describe('createRouterRuntime', () => {
 
       const mockChatFail = vi.fn().mockRejectedValue(invalidRequestError);
 
-      class FailRuntime implements LobeRuntimeAI {
+      class FailRuntime implements NorthCXRuntimeAI {
         chat = mockChatFail;
       }
 
@@ -1772,7 +1772,7 @@ describe('createRouterRuntime', () => {
 
       const mockChatFail = vi.fn().mockRejectedValue(invalidRequestError);
 
-      class FailRuntime implements LobeRuntimeAI {
+      class FailRuntime implements NorthCXRuntimeAI {
         chat = mockChatFail;
       }
 
@@ -1809,7 +1809,7 @@ describe('createRouterRuntime', () => {
       const mockChatFail = vi.fn().mockRejectedValue(imageDecodeError);
       const onRouteAttempt = vi.fn().mockResolvedValue(undefined);
 
-      class FailRuntime implements LobeRuntimeAI {
+      class FailRuntime implements NorthCXRuntimeAI {
         chat = mockChatFail;
       }
 
@@ -1855,7 +1855,7 @@ describe('createRouterRuntime', () => {
       const mockChatFail = vi.fn().mockRejectedValue(retryableError);
       const onRouteAttempt = vi.fn().mockResolvedValue(undefined);
 
-      class FailRuntime implements LobeRuntimeAI {
+      class FailRuntime implements NorthCXRuntimeAI {
         chat = mockChatFail;
       }
 
@@ -1901,7 +1901,7 @@ describe('createRouterRuntime', () => {
 
       const mockChatFail = vi.fn().mockRejectedValue(invalidSchemaError);
 
-      class FailRuntime implements LobeRuntimeAI {
+      class FailRuntime implements NorthCXRuntimeAI {
         chat = mockChatFail;
       }
 
@@ -1936,7 +1936,7 @@ describe('createRouterRuntime', () => {
 
       const mockChatFail = vi.fn().mockRejectedValue(unsupportedParameterError);
 
-      class FailRuntime implements LobeRuntimeAI {
+      class FailRuntime implements NorthCXRuntimeAI {
         chat = mockChatFail;
       }
 
@@ -1965,11 +1965,11 @@ describe('createRouterRuntime', () => {
       const mockChatSuccess = vi.fn().mockResolvedValue('success');
       const shouldStopFallback = vi.fn().mockResolvedValue(true);
 
-      class FailRuntime implements LobeRuntimeAI {
+      class FailRuntime implements NorthCXRuntimeAI {
         chat = mockChatFail;
       }
 
-      class SuccessRuntime implements LobeRuntimeAI {
+      class SuccessRuntime implements NorthCXRuntimeAI {
         chat = mockChatSuccess;
       }
 
@@ -2014,7 +2014,7 @@ describe('createRouterRuntime', () => {
 
       const mockChatFail = vi.fn().mockRejectedValue(bizError);
 
-      class FailRuntime implements LobeRuntimeAI {
+      class FailRuntime implements NorthCXRuntimeAI {
         chat = mockChatFail;
       }
 
@@ -2043,7 +2043,7 @@ describe('createRouterRuntime', () => {
 
       const mockChatFail = vi.fn().mockRejectedValue(invalidKeyError);
 
-      class FailRuntime implements LobeRuntimeAI {
+      class FailRuntime implements NorthCXRuntimeAI {
         chat = mockChatFail;
       }
 
@@ -2064,7 +2064,7 @@ describe('createRouterRuntime', () => {
     it('should use apiType from option item when specified for fallback', async () => {
       const constructorCalls: any[] = [];
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         constructor(options: any) {
           constructorCalls.push(options);
         }
@@ -2091,11 +2091,11 @@ describe('createRouterRuntime', () => {
         const mockChatOpenAI = vi.fn().mockResolvedValue('openai-response');
         const mockChatAnthropic = vi.fn().mockResolvedValue('anthropic-response');
 
-        class OpenAIRuntime implements LobeRuntimeAI {
+        class OpenAIRuntime implements NorthCXRuntimeAI {
           chat = mockChatOpenAI;
         }
 
-        class AnthropicRuntime implements LobeRuntimeAI {
+        class AnthropicRuntime implements NorthCXRuntimeAI {
           chat = mockChatAnthropic;
         }
 
@@ -2135,11 +2135,11 @@ describe('createRouterRuntime', () => {
         const mockChatOpenAI = vi.fn().mockResolvedValue('openai-response');
         const mockChatAnthropic = vi.fn().mockResolvedValue('anthropic-response');
 
-        class OpenAIRuntime implements LobeRuntimeAI {
+        class OpenAIRuntime implements NorthCXRuntimeAI {
           chat = mockChatOpenAI;
         }
 
-        class AnthropicRuntime implements LobeRuntimeAI {
+        class AnthropicRuntime implements NorthCXRuntimeAI {
           chat = mockChatAnthropic;
         }
 
@@ -2181,11 +2181,11 @@ describe('createRouterRuntime', () => {
       const mockChatFirst = vi.fn().mockResolvedValue('first-response');
       const mockChatLast = vi.fn().mockResolvedValue('last-response');
 
-      class FirstRuntime implements LobeRuntimeAI {
+      class FirstRuntime implements NorthCXRuntimeAI {
         chat = mockChatFirst;
       }
 
-      class LastRuntime implements LobeRuntimeAI {
+      class LastRuntime implements NorthCXRuntimeAI {
         chat = mockChatLast;
       }
 
@@ -2224,11 +2224,11 @@ describe('createRouterRuntime', () => {
       const mockChatSpecific = vi.fn().mockResolvedValue('specific-response');
       const mockChatFallback = vi.fn().mockResolvedValue('fallback-response');
 
-      class SpecificRuntime implements LobeRuntimeAI {
+      class SpecificRuntime implements NorthCXRuntimeAI {
         chat = mockChatSpecific;
       }
 
-      class FallbackRuntime implements LobeRuntimeAI {
+      class FallbackRuntime implements NorthCXRuntimeAI {
         chat = mockChatFallback;
       }
 
@@ -2267,7 +2267,7 @@ describe('createRouterRuntime', () => {
         .fn()
         .mockResolvedValue({ imageUrl: 'https://example.com/image.png' });
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         createImage = mockCreateImage;
       }
 
@@ -2287,7 +2287,7 @@ describe('createRouterRuntime', () => {
         .mockResolvedValue({ imageUrl: 'https://example.com/image.png' });
       const onRouteAttempt = vi.fn().mockResolvedValue(undefined);
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         createImage = mockCreateImage;
       }
 
@@ -2323,7 +2323,7 @@ describe('createRouterRuntime', () => {
     it('should call createVideo on the correct runtime', async () => {
       const mockCreateVideo = vi.fn().mockResolvedValue({ inferenceId: 'job-1' });
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         createVideo = mockCreateVideo;
         getVideoGenerationCapabilities = () => ({ completionModes: ['polling'] as const });
       }
@@ -2342,7 +2342,7 @@ describe('createRouterRuntime', () => {
       const mockCreateVideo = vi.fn().mockResolvedValue({ inferenceId: 'job-1' });
       const sortRouterOptions = vi.fn(({ options }) => options);
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         createVideo = mockCreateVideo;
         getVideoGenerationCapabilities = () => ({ completionModes: ['polling'] as const });
       }
@@ -2372,7 +2372,7 @@ describe('createRouterRuntime', () => {
       const mockCreateVideo = vi.fn().mockResolvedValue({ inferenceId: 'job-1' });
       const onRouteAttempt = vi.fn().mockResolvedValue(undefined);
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         createVideo = mockCreateVideo;
         getVideoGenerationCapabilities = () => ({ completionModes: ['polling'] as const });
       }
@@ -2411,7 +2411,7 @@ describe('createRouterRuntime', () => {
         videoUrl: 'https://example.com/video.mp4',
       });
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         handlePollVideoStatus = mockHandlePollVideoStatus;
       }
 
@@ -2438,7 +2438,7 @@ describe('createRouterRuntime', () => {
     });
 
     it('should resolve the video router from the polling model', async () => {
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         handlePollVideoStatus = vi.fn().mockResolvedValue({
           status: 'success',
           videoUrl: 'https://example.com/video.mp4',
@@ -2471,7 +2471,7 @@ describe('createRouterRuntime', () => {
     });
 
     it('should poll with the same channel that created the video', async () => {
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         private apiKey: string;
 
         constructor(options: { apiKey: string }) {
@@ -2492,7 +2492,7 @@ describe('createRouterRuntime', () => {
       }
 
       const Runtime = createRouterRuntime({
-        id: 'lobehub',
+        id: 'northcx',
         routers: [
           {
             apiType: 'google',
@@ -2530,7 +2530,7 @@ describe('createRouterRuntime', () => {
     it('should create a continuation only through the pinned video channel', async () => {
       const usedKeys: string[] = [];
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         private apiKey: string;
 
         constructor(options: { apiKey: string }) {
@@ -2547,7 +2547,7 @@ describe('createRouterRuntime', () => {
       }
 
       const Runtime = createRouterRuntime({
-        id: 'lobehub',
+        id: 'northcx',
         routers: [
           {
             apiType: 'google',
@@ -2582,7 +2582,7 @@ describe('createRouterRuntime', () => {
     });
 
     it('should resolve the video webhook router from the payload model', async () => {
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         handleCreateVideoWebhook = vi.fn().mockResolvedValue({
           inferenceId: 'interaction-1',
           status: 'completed',
@@ -2622,7 +2622,7 @@ describe('createRouterRuntime', () => {
     it('should call generateObject on the correct runtime', async () => {
       const mockGenerateObject = vi.fn().mockResolvedValue({ name: 'test' });
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         generateObject = mockGenerateObject;
       }
 
@@ -2641,7 +2641,7 @@ describe('createRouterRuntime', () => {
       const mockGenerateObject = vi.fn().mockResolvedValue({ name: 'test' });
       const onRouteAttempt = vi.fn().mockResolvedValue(undefined);
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         generateObject = mockGenerateObject;
       }
 
@@ -2673,7 +2673,7 @@ describe('createRouterRuntime', () => {
     it('should trim apiKey and baseURL', async () => {
       const constructorOptions: any[] = [];
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         constructor(options: any) {
           constructorOptions.push(options);
         }
@@ -2696,7 +2696,7 @@ describe('createRouterRuntime', () => {
     it('should use default apiKey when not provided', async () => {
       const constructorOptions: any[] = [];
 
-      class MockRuntime implements LobeRuntimeAI {
+      class MockRuntime implements NorthCXRuntimeAI {
         constructor(options: any) {
           constructorOptions.push(options);
         }
@@ -2725,7 +2725,7 @@ describe('createRouterRuntime', () => {
     it('should preserve inherited runtime id across nested router runtimes', async () => {
       const constructorOptions: any[] = [];
 
-      class LeafRuntime implements LobeRuntimeAI {
+      class LeafRuntime implements NorthCXRuntimeAI {
         constructor(options: any) {
           constructorOptions.push(options);
         }
@@ -2745,7 +2745,7 @@ describe('createRouterRuntime', () => {
       });
 
       const OuterRuntime = createRouterRuntime({
-        id: 'lobehub',
+        id: 'northcx',
         routers: [
           {
             apiType: 'deepseek',
@@ -2762,13 +2762,13 @@ describe('createRouterRuntime', () => {
         { metadata: { trigger: RequestTrigger.Chat } },
       );
 
-      expect(constructorOptions[0]).toEqual(expect.objectContaining({ id: 'lobehub' }));
+      expect(constructorOptions[0]).toEqual(expect.objectContaining({ id: 'northcx' }));
     });
   });
 
   describe('sortRouterOptions hook', () => {
     const createRecordingRuntime = (attemptedKeys: string[], failKeys: Set<string> = new Set()) =>
-      class RecordingRuntime implements LobeRuntimeAI {
+      class RecordingRuntime implements NorthCXRuntimeAI {
         private apiKey: string;
 
         constructor(options: any) {

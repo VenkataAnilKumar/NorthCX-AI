@@ -14,7 +14,7 @@ import {
   projects,
   users,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { ExpertiseModel } from '../expertise';
 
 /**
@@ -22,7 +22,7 @@ import { ExpertiseModel } from '../expertise';
  * so moving their bodies into sibling modules cannot silently rewire one to another.
  */
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'expertise-characterization-user';
 const foreignUserId = 'expertise-characterization-foreign';
 const runA = '0b6f2a1e-6f0c-4c43-8a54-6c0b2d9f6a01';

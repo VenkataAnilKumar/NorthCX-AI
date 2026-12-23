@@ -1,4 +1,4 @@
-import type { LobeToolManifest, ToolExecutor, ToolSource } from '@northcx/context-engine';
+import type { NorthCXToolManifest, ToolExecutor, ToolSource } from '@northcx/context-engine';
 import type { AgentShareToolGrant } from '@northcx/types';
 
 import type { AgentShareConfig } from '@/database/schemas';
@@ -83,7 +83,7 @@ export interface ShareGateToolSet {
   activatableToolIds: string[];
   enabledToolIds: string[];
   executorMap: Record<string, ToolExecutor>;
-  manifestMap: Record<string, LobeToolManifest>;
+  manifestMap: Record<string, NorthCXToolManifest>;
   sourceMap: Record<string, ToolSource>;
   tools: any[] | undefined;
 }

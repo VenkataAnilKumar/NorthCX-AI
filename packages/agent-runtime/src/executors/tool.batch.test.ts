@@ -54,8 +54,8 @@ describe('batch tool executors', () => {
         payload: {
           parentMessageId: 'assistant-msg-1',
           toolsCalling: [
-            createToolCall('sub-a', 'lobe-agent'),
-            createToolCall('sub-b', 'lobe-agent'),
+            createToolCall('sub-a', 'northcx-agent'),
+            createToolCall('sub-b', 'northcx-agent'),
           ],
         },
         type: 'call_tools_batch',
@@ -175,7 +175,7 @@ describe('batch tool executors', () => {
     const instruction: Extract<AgentInstruction, { type: 'call_tools_batch' }> = {
       payload: {
         parentMessageId: 'assistant-msg-1',
-        toolsCalling: [createToolCall('background-call', 'lobe-agent')],
+        toolsCalling: [createToolCall('background-call', 'northcx-agent')],
       },
       type: 'call_tools_batch',
     };
@@ -579,13 +579,13 @@ describe('batch tool executors', () => {
     // every call reported success. Calls naming the same resource through
     // `serializeBy` queue in emission order; other paths stay concurrent.
     const manifestMap = {
-      'lobe-local-system': {
+      'northcx-local-system': {
         api: [
           { name: 'editFile', serializeBy: 'file_path' },
           { name: 'writeFile', serializeBy: 'path' },
           { name: 'readFile' },
         ],
-        identifier: 'lobe-local-system',
+        identifier: 'northcx-local-system',
       },
     };
 
@@ -593,7 +593,7 @@ describe('batch tool executors', () => {
       apiName,
       arguments: JSON.stringify(args),
       id,
-      identifier: 'lobe-local-system',
+      identifier: 'northcx-local-system',
       type: 'builtin' as const,
     });
 
@@ -683,13 +683,13 @@ describe('batch tool executors', () => {
     // marked `ordered` runs its calls one after another in emission order;
     // everything else in the batch stays concurrent.
     const manifestMap = {
-      'lobe-message': {
+      'northcx-message': {
         api: [
           { name: 'sendMessage', ordered: true },
           { name: 'replyToThread', ordered: true },
           { name: 'readMessages' },
         ],
-        identifier: 'lobe-message',
+        identifier: 'northcx-message',
       },
     };
 
@@ -697,7 +697,7 @@ describe('batch tool executors', () => {
       apiName,
       arguments: '{}',
       id,
-      identifier: 'lobe-message',
+      identifier: 'northcx-message',
       type: 'builtin' as const,
     });
 
@@ -797,8 +797,8 @@ describe('batch tool executors', () => {
           activatedStepTools: [
             {
               activatedAtStep: 0,
-              id: 'lobe-message',
-              manifest: manifestMap['lobe-message'] as any,
+              id: 'northcx-message',
+              manifest: manifestMap['northcx-message'] as any,
               source: 'activator' as any,
             },
           ],
@@ -834,7 +834,7 @@ describe('batch tool executors', () => {
     // capped Redis step blob) — clients only read `workRegistration` as a
     // presence flag.
     const createSkillIntent = () => ({
-      args: { number: 42, repo: 'lobehub/lobehub' },
+      args: { number: 42, repo: 'northcx/northcx' },
       data: { body: 'x'.repeat(500), issues: Array.from({ length: 30 }, (_, i) => ({ id: i })) },
       provider: 'github',
       toolName: 'github.searchIssues',
@@ -962,7 +962,7 @@ describe('batch tool executors', () => {
   });
 
   describe('todo state forwarding', () => {
-    // Todo-mutating tools (lobe-agent createTodos/updateTodos) persist their own
+    // Todo-mutating tools (northcx-agent createTodos/updateTodos) persist their own
     // copy into a plan document that only exists after `createPlan`. Message
     // history is the store that always exists, so the run context must carry it
     // — otherwise `updateTodos` reloads an empty list and silently drops every
@@ -973,7 +973,7 @@ describe('batch tool executors', () => {
           {
             content: 'todo tool result',
             id: 'tool-msg-0',
-            plugin: { apiName: 'createTodos', identifier: 'lobe-agent', type: 'builtin' },
+            plugin: { apiName: 'createTodos', identifier: 'northcx-agent', type: 'builtin' },
             pluginState: {
               todos: {
                 items: [
@@ -992,7 +992,7 @@ describe('batch tool executors', () => {
       const instruction: Extract<AgentInstruction, { type: 'call_tool' }> = {
         payload: {
           parentMessageId: 'assistant-msg-1',
-          toolCalling: createToolCall('tool-call-1', 'lobe-agent'),
+          toolCalling: createToolCall('tool-call-1', 'northcx-agent'),
         },
         type: 'call_tool',
       };
@@ -1049,8 +1049,8 @@ describe('batch tool executors', () => {
         payload: {
           parentMessageId: 'assistant-msg-1',
           toolsCalling: [
-            createToolCall('img-1', 'lobe-image-generation'),
-            createToolCall('img-2', 'lobe-image-generation'),
+            createToolCall('img-1', 'northcx-image-generation'),
+            createToolCall('img-2', 'northcx-image-generation'),
           ],
         },
         type: 'call_tools_batch',

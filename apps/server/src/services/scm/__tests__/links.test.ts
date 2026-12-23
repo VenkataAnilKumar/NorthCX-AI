@@ -25,10 +25,10 @@ const acceptanceId = '0f1e2d3c-4b5a-4c6d-8e9f-0a1b2c3d4e5f';
 describe('parseAcceptanceIds', () => {
   it('finds acceptance ids in any host and de-duplicates them', () => {
     const text = [
-      `- Acceptance: https://app.lobehub.com/acceptance/${acceptanceId}`,
+      `- Acceptance: https://app.example.com/acceptance/${acceptanceId}`,
       `see http://localhost:3010/acceptance/${acceptanceId.toUpperCase()}?r=2`,
-      'and https://app.lobehub.com/acceptance/11111111-2222-4333-8444-555555555555',
-      'not https://app.lobehub.com/acceptance/not-a-uuid',
+      'and https://app.example.com/acceptance/11111111-2222-4333-8444-555555555555',
+      'not https://app.example.com/acceptance/not-a-uuid',
     ].join('\n');
 
     expect(parseAcceptanceIds(text)).toEqual([
@@ -51,9 +51,9 @@ describe('resolveChangeRequestLinks', () => {
 
   const base = {
     number: 19_719,
-    repoFullName: 'lobehub/lobehub',
+    repoFullName: 'northcx/northcx',
     scope: { kind: 'installation', userId, workspaceId: null } as const,
-    url: 'https://github.com/lobehub/lobehub/pull/19719',
+    url: 'https://github.com/northcx/northcx/pull/19719',
   };
 
   /** A workspace plus an active membership for `member`. */
@@ -80,7 +80,7 @@ describe('resolveChangeRequestLinks', () => {
 
     const links = await resolve({
       ...base,
-      body: `Acceptance: https://app.lobehub.com/acceptance/${acceptanceId}`,
+      body: `Acceptance: https://app.example.com/acceptance/${acceptanceId}`,
     });
 
     expect(links).toEqual({ acceptanceId, topicId: topic.id });
@@ -92,9 +92,9 @@ describe('resolveChangeRequestLinks', () => {
       .insert(works)
       .values({
         originTopicId: topic.id,
-        resourceId: 'lobehub/lobehub#19719',
+        resourceId: 'northcx/northcx#19719',
         resourceType: 'github_pull_request',
-        toolIdentifier: 'lobe-local-system',
+        toolIdentifier: 'northcx-local-system',
         toolName: 'runCommand',
         type: 'external',
         userId,
@@ -104,7 +104,7 @@ describe('resolveChangeRequestLinks', () => {
 
     const links = await resolve({
       ...base,
-      body: 'Acceptance: https://app.lobehub.com/acceptance/11111111-2222-4333-8444-555555555555',
+      body: 'Acceptance: https://app.example.com/acceptance/11111111-2222-4333-8444-555555555555',
     });
 
     expect(links).toEqual({ topicId: topic.id, workId: work.id });
@@ -115,9 +115,9 @@ describe('resolveChangeRequestLinks', () => {
       serverDB
         .insert(works)
         .values({
-          resourceId: 'lobehub/lobehub#19719',
+          resourceId: 'northcx/northcx#19719',
           resourceType: 'github_pull_request',
-          toolIdentifier: 'lobe-local-system',
+          toolIdentifier: 'northcx-local-system',
           toolName: 'runCommand',
           type: 'external',
           userId: owner,
@@ -141,7 +141,7 @@ describe('resolveChangeRequestLinks', () => {
     expect(
       await resolve({
         ...base,
-        body: `Acceptance: https://app.lobehub.com/acceptance/${acceptanceId}`,
+        body: `Acceptance: https://app.example.com/acceptance/${acceptanceId}`,
       }),
     ).toEqual({});
 
@@ -159,7 +159,7 @@ describe('resolveChangeRequestLinks', () => {
     await serverDB
       .insert(acceptances)
       .values({ id: acceptanceId, subjectId: 's', subjectType: 'standalone', userId });
-    const body = `Acceptance: https://app.lobehub.com/acceptance/${acceptanceId}`;
+    const body = `Acceptance: https://app.example.com/acceptance/${acceptanceId}`;
 
     expect(
       await resolve({
@@ -199,9 +199,9 @@ describe('resolveChangeRequestLinks', () => {
       .insert(works)
       .values({
         originTopicId: topic.id,
-        resourceId: 'lobehub/lobehub#19719',
+        resourceId: 'northcx/northcx#19719',
         resourceType: 'github_pull_request',
-        toolIdentifier: 'lobe-local-system',
+        toolIdentifier: 'northcx-local-system',
         toolName: 'runCommand',
         type: 'external',
         userId,
@@ -239,7 +239,7 @@ describe('resolveChangeRequestLinks', () => {
 
     const resolved = await resolveChangeRequestLinks(serverDB, {
       ...base,
-      body: `Acceptance: https://app.lobehub.com/acceptance/${acceptanceId}`,
+      body: `Acceptance: https://app.example.com/acceptance/${acceptanceId}`,
       scope: { kind: 'author', userId },
     });
     expect(resolved.links).toEqual({ acceptanceId });
@@ -255,7 +255,7 @@ describe('resolveChangeRequestLinks', () => {
     expect(
       await resolve({
         ...base,
-        body: `Acceptance: https://app.lobehub.com/acceptance/${acceptanceId}`,
+        body: `Acceptance: https://app.example.com/acceptance/${acceptanceId}`,
         scope: { kind: 'author', userId },
       }),
     ).toEqual({});
@@ -270,7 +270,7 @@ describe('resolveChangeRequestLinks', () => {
       userId,
       workspaceId: workspace.id,
     });
-    const body = `Acceptance: https://app.lobehub.com/acceptance/${acceptanceId}`;
+    const body = `Acceptance: https://app.example.com/acceptance/${acceptanceId}`;
     const scope = { kind: 'author', userId } as const;
 
     expect(await resolve({ ...base, body, scope })).toEqual({ acceptanceId });
@@ -295,7 +295,7 @@ describe('resolveChangeRequestLinks', () => {
       userId,
       workspaceId: workspace.id,
     });
-    const body = `Acceptance: https://app.lobehub.com/acceptance/${acceptanceId}`;
+    const body = `Acceptance: https://app.example.com/acceptance/${acceptanceId}`;
     const scope = { kind: 'author', userId } as const;
 
     // Downgraded after creating it: a viewer cannot accept it in the app,
@@ -324,9 +324,9 @@ describe('resolveChangeRequestLinks', () => {
     const [topic] = await serverDB.insert(topics).values({ title: 't', userId }).returning();
     await serverDB.insert(works).values({
       originTopicId: topic.id,
-      resourceId: 'lobehub/lobehub#19719',
+      resourceId: 'northcx/northcx#19719',
       resourceType: 'github_pull_request',
-      toolIdentifier: 'lobe-local-system',
+      toolIdentifier: 'northcx-local-system',
       toolName: 'runCommand',
       type: 'external',
       userId,
@@ -336,7 +336,7 @@ describe('resolveChangeRequestLinks', () => {
 
     const resolved = await resolveChangeRequestLinks(serverDB, {
       ...base,
-      body: `Acceptance: https://app.lobehub.com/acceptance/${acceptanceId}`,
+      body: `Acceptance: https://app.example.com/acceptance/${acceptanceId}`,
       scope: { kind: 'author', userId },
     });
 
@@ -353,8 +353,8 @@ describe('resolveChangeRequestLinks', () => {
       linkedAt: new Date().toISOString(),
       number: 19_719,
       provider: 'github' as const,
-      repoFullName: 'LobeHub/LobeHub',
-      url: 'https://github.com/LobeHub/LobeHub/pull/19719',
+      repoFullName: 'NorthCX/NorthCX',
+      url: 'https://github.com/NorthCX/NorthCX/pull/19719',
     };
     const [topic] = await serverDB
       .insert(topics)
@@ -446,8 +446,8 @@ describe('resolveChangeRequestLinks', () => {
       linkedAt: at,
       number: 19_719,
       provider: 'github' as const,
-      repoFullName: 'lobehub/lobehub',
-      url: 'https://github.com/lobehub/lobehub/pull/19719',
+      repoFullName: 'northcx/northcx',
+      url: 'https://github.com/northcx/northcx/pull/19719',
     });
 
     await serverDB.insert(acceptances).values([
@@ -474,7 +474,7 @@ describe('resolveChangeRequestLinks', () => {
       acceptanceId,
       number: 19_719,
       provider: 'github',
-      repoFullName: 'lobehub/lobehub',
+      repoFullName: 'northcx/northcx',
       state: 'open',
       url: base.url,
       userId,
@@ -505,7 +505,7 @@ describe('resolveChangeRequestLinks', () => {
   describe('resolveChangeRequestOwner', () => {
     const installation = { userId: otherUserId, workspaceId: 'ws-1' };
 
-    it('routes to the LobeHub user who linked the authoring GitHub account', async () => {
+    it('routes to the NorthCX user who linked the authoring GitHub account', async () => {
       // Inserted directly: only the identity's owner matters here, and the
       // credential column needs a key vault the test does not have.
       await serverDB.insert(scmIdentities).values({

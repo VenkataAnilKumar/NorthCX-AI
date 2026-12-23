@@ -3,6 +3,6 @@
 import { createSearchLocalFilesInspector } from '@northcx/shared-tool-ui/inspectors';
 
 export const SearchLocalFilesInspector = createSearchLocalFilesInspector({
-  noResultsKey: 'builtins.lobe-local-system.inspector.noResults',
-  translationKey: 'builtins.lobe-local-system.apiName.searchLocalFiles',
+  noResultsKey: 'builtins.northcx-local-system.inspector.noResults',
+  translationKey: 'builtins.northcx-local-system.apiName.searchLocalFiles',
 });

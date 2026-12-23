@@ -5,11 +5,11 @@ import {
   type ActivateSkillParams,
   type ActivateToolsParams,
   ActivatorApiName,
-  LobeActivatorIdentifier,
+  NorthCXActivatorIdentifier,
 } from '../types';
 
 class ActivatorExecutor extends BaseExecutor<typeof ActivatorApiName> {
-  readonly identifier = LobeActivatorIdentifier;
+  readonly identifier = NorthCXActivatorIdentifier;
   protected readonly apiEnum = ActivatorApiName;
 
   private getRuntime: (ctx: BuiltinToolContext) => ActivatorExecutionRuntime;

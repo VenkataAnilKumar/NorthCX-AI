@@ -1,5 +1,5 @@
 import { type DeviceAttachment } from '@northcx/builtin-tool-remote-device';
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { isManagedCloudDevice, sortDevicesByActivity } from '@northcx/types';
 import debug from 'debug';
 
@@ -10,7 +10,7 @@ import { deviceGateway } from './index';
 import { recordDevicesSeen } from './lastSeen';
 import { filterAuthorizedDevicePresence } from './scopedDevicePresence';
 
-const log = debug('lobe-server:device-scope');
+const log = debug('northcx-server:device-scope');
 
 /**
  * Online devices an agent run may reach, scoped to a SINGLE principal and built
@@ -49,7 +49,7 @@ const log = debug('lobe-server:device-scope');
  * - Registered devices with scoped liveness, plus personal-only transient devices
  */
 export const getScopedOnlineDevices = async (
-  serverDB: LobeChatDatabase,
+  serverDB: NorthCXDatabase,
   userId: string,
   workspaceId?: string,
 ): Promise<DeviceAttachment[]> => {
@@ -151,7 +151,7 @@ export const getScopedOnlineDevices = async (
  * strict pool from `getScopedOnlineDevices`.
  */
 export const getRunSelectableDevices = async (
-  serverDB: LobeChatDatabase,
+  serverDB: NorthCXDatabase,
   userId: string,
   workspaceId?: string,
   /** The run's strict pool, when the caller already read it. */

@@ -15,7 +15,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
  * map does not resolve; nothing under test is replaced. The only stand-in is
  * the identity *provider* SaaS, which operations has not provisioned yet — so
  * this test mounts accounts through the `user` provider instead of calling
- * lobe.id.
+ * mail.example.com.
  *
  * What it pins down:
  * - the collection / item / credential / revoke routes exist and answer the
@@ -70,11 +70,11 @@ const STRANGER = 't594-control-stranger';
 const AGENT = 't594-control-agent';
 const STRANGER_AGENT = 't594-control-stranger-agent';
 
-/** `sk-lh-` + 16 lowercase alphanumerics — the format the auth middleware checks. */
-const CREDENTIAL_KEY = 'sk-lh-t594credfull0001';
-const AGENT_ONLY_KEY = 'sk-lh-t594crednone0001';
-const STRANGER_KEY = 'sk-lh-t594stranger0001';
-const CREDENTIAL_ONLY_KEY = 'sk-lh-t594credonly0001';
+/** `sk-ncx-` + 16 lowercase alphanumerics — the format the auth middleware checks. */
+const CREDENTIAL_KEY = 'sk-ncx-t594credfull0001';
+const AGENT_ONLY_KEY = 'sk-ncx-t594crednone0001';
+const STRANGER_KEY = 'sk-ncx-t594stranger0001';
+const CREDENTIAL_ONLY_KEY = 'sk-ncx-t594credonly0001';
 
 const SECRET = 's3cret-passphrase-do-not-log';
 
@@ -336,7 +336,7 @@ describe('agent account control plane — end to end', () => {
     const res = await call(`/agents/${AGENT}/accounts`, {
       body: JSON.stringify({
         capabilities: { receive: true, send: true },
-        identifier: 'someone-else@lobe.id',
+        identifier: 'someone-else@mail.example.com',
         kind: 'mail',
         metadata: { inboxId: 'inb_someone_else' },
         provider: 'agent-mail',

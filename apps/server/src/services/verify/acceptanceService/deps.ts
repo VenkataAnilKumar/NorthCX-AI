@@ -2,7 +2,7 @@ import type { AcceptanceModel } from '@/database/models/acceptance';
 import type { VerifyCheckResultModel } from '@/database/models/verifyCheckResult';
 import type { VerifyRunModel } from '@/database/models/verifyRun';
 import type { VerifyCheckResultItem, VerifyRunItem } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 /**
  * What the `AcceptanceService` sub-domain modules read from the service.
@@ -19,7 +19,7 @@ export interface AcceptanceServiceDeps {
   acceptanceModel: AcceptanceModel;
   /** Who is credited for the writes; see `AcceptanceService.actorUserId`. */
   actorUserId: string;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   loadRounds: (
     acceptanceId: string,
   ) => Promise<{ results: VerifyCheckResultItem[]; runs: VerifyRunItem[] }>;

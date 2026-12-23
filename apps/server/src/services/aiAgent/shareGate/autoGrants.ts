@@ -6,7 +6,7 @@ import { resolveShareToolGrants } from '@northcx/const';
 import { type AgentPluginEntry, getActivePluginIds, getOptedInPluginIds } from '@northcx/types';
 
 import type { AgentShareConfig } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { listShareActivatableExtensionIds } from '@/server/services/agentShare/activatableExtensions';
 import { listShareGrantableSkills } from '@/server/services/agentShare/grantableSkills';
 
@@ -97,14 +97,14 @@ export const resolveShareAutoAgentGrants = async (
   {
     agent,
     db,
-    listLobehubSkillProviderIds,
+    listNorthCXSkillProviderIds,
     userId,
     workspaceId,
   }: {
     agent: ShareAutoGrantAgent;
-    db: LobeChatDatabase;
-    /** The creator's LobeHub connections, which only the Market knows. */
-    listLobehubSkillProviderIds?: () => Promise<string[]>;
+    db: NorthCXDatabase;
+    /** The creator's NorthCX connections, which only the Market knows. */
+    listNorthCXSkillProviderIds?: () => Promise<string[]>;
     userId: string;
     workspaceId?: string;
   },
@@ -125,7 +125,7 @@ export const resolveShareAutoAgentGrants = async (
       agentCreatedAt: agent.createdAt,
       agentId: gate.agentId,
       db,
-      listLobehubSkillProviderIds,
+      listNorthCXSkillProviderIds,
       userId,
       workspaceId,
     }),

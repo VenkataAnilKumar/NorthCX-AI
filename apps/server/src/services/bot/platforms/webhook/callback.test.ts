@@ -38,10 +38,10 @@ describe('sendBotWebhookEvent', () => {
     const { event } = await run();
 
     expect(postSignedWebhook).toHaveBeenCalledTimes(2);
-    const ids = postSignedWebhook.mock.calls.map(([req]) => req.headers['X-LobeHub-Event-Id']);
+    const ids = postSignedWebhook.mock.calls.map(([req]) => req.headers['X-NorthCX-Event-Id']);
     expect(ids).toEqual([event.id, event.id]);
     const deliveries = postSignedWebhook.mock.calls.map(
-      ([req]) => req.headers['X-LobeHub-Delivery-Id'],
+      ([req]) => req.headers['X-NorthCX-Delivery-Id'],
     );
     expect(deliveries).toEqual([`${event.id}.1`, `${event.id}.2`]);
   });

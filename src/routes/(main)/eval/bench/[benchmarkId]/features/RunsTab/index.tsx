@@ -49,8 +49,10 @@ const RunsTab = memo<RunsTabProps>(({ benchmarkId }) => {
   const runList = useEvalStore(runSelectors.runList(benchmarkId));
   const refreshRuns = useEvalStore((s) => s.refreshRuns);
   useFetchRuns(benchmarkId);
-  const { createRun, lobeBench } = useCreateRun(benchmarkId);
-  const createLabel = lobeBench ? t('lobeBench.benchmark.newExperiment') : t('run.actions.create');
+  const { createRun, northcxBench } = useCreateRun(benchmarkId);
+  const createLabel = northcxBench
+    ? t('northcxBench.benchmark.newExperiment')
+    : t('run.actions.create');
 
   const sortedRuns = useMemo(
     () =>

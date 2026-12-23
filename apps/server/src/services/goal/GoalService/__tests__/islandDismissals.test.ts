@@ -9,14 +9,14 @@ import { describe, expect, it, vi } from 'vitest';
 import { getTestDB } from '@/database/core/getTestDB';
 import { UserModel } from '@/database/models/user';
 import { GoalRepository } from '@/database/repositories/goal';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { GoalCriteriaGeneratorService } from '../../criteriaGenerator';
 import type { GoalBriefService } from '../../goalBriefs';
 import { registerGoalServiceTestCleanup } from '../../testUtils';
 import { GoalService } from '../index';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'goal-service-island-dismissals-user';
 
 registerGoalServiceTestCleanup(serverDB, userId);

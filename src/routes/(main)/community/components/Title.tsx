@@ -13,7 +13,7 @@ import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
 
 import { SCROLL_PARENT_ID } from '../features/const';
 
-const SCROLL_CONTAINER_ID = 'lobe-mobile-scroll-container';
+const SCROLL_CONTAINER_ID = 'northcx-mobile-scroll-container';
 
 const styles = stylex.create({
   more: { display: 'flex', alignItems: 'center', color: cssVar.colorTextSecondary },

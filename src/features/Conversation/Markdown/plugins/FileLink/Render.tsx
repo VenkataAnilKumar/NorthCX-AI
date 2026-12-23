@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 
 import FileIcon from '@/components/FileIcon';
 import { ICON_SIZE } from '@/const/iconSize';
-import { EntityLinkRender, parseLobeLink } from '@/features/EntityLink';
+import { EntityLinkRender, parseNorthCXLink } from '@/features/EntityLink';
 import { useElectronStore } from '@/store/electron';
 import { electronSyncSelectors } from '@/store/electron/selectors';
 import { useFileStore } from '@/store/file';
@@ -180,7 +180,7 @@ const Render = memo<MarkdownElementProps<FileLinkProperties>>(({ node }) => {
         node={{
           properties: {
             linkHref,
-            linkKind: parseLobeLink(linkHref)?.kind ?? 'generic',
+            linkKind: parseNorthCXLink(linkHref)?.kind ?? 'generic',
             linkLabel: label,
           },
         }}

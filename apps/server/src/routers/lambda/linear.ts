@@ -81,7 +81,7 @@ const callLinear = async <T>(fn: () => Promise<T>): Promise<T> => {
 
 /**
  * The Linear integration: connections for the settings page, issue sync for
- * LobeHub projects. Connecting happens through
+ * NorthCX projects. Connecting happens through
  * the OAuth redirect (`/api/webhooks/linear/install`); listing and
  * disconnecting comes through here, scoped to the connections visible in
  * the caller's scope.
@@ -159,7 +159,7 @@ export const linearRouter = router({
   }),
 
   /**
-   * Import (or re-sync) the picked issues into a LobeHub project. Runs in the
+   * Import (or re-sync) the picked issues into a NorthCX project. Runs in the
    * background; poll `listSyncJobs` for the outcome.
    */
   startImport: linearTaskWriteProcedure
@@ -215,7 +215,7 @@ export const linearRouter = router({
     return rows.map((row) => toLinearSyncJobView(row));
   }),
 
-  /** The sync rules a LobeHub project saved. */
+  /** The sync rules a NorthCX project saved. */
   listSyncRules: linearProcedure.input(projectInput).query(async ({ ctx, input }) => {
     await requireProject(ctx, input.projectId);
     const rows = await LinearSyncRuleModel.listByProject(ctx.serverDB, ctx.scope, input.projectId);
@@ -339,7 +339,7 @@ const requireSyncRule = async (ctx: LinearContext, ruleId: string) => {
   return rule;
 };
 
-/** The LobeHub project, if the caller can see it; synced tasks land there. */
+/** The NorthCX project, if the caller can see it; synced tasks land there. */
 const requireProject = async (ctx: LinearContext, projectId: string) => {
   const project = await new ProjectModel(
     ctx.serverDB,

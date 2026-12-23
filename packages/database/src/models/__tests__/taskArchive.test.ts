@@ -5,11 +5,11 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { getTestDB } from '../../core/getTestDB';
 import { users } from '../../schemas';
 import { tasks as tasksTable } from '../../schemas/task';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { TaskModel } from '../task';
 import { TaskArchiveModel } from '../taskArchive';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'task-archive-model-test-user-id';
 const otherUserId = 'task-archive-model-test-other-user-id';

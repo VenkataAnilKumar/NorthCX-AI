@@ -2,7 +2,7 @@
   "name": "@northcx/alint",
   "version": "1.0.0",
   "private": true,
-  "description": "LobeHub alint rule set: model-backed lint rules, calibration fixtures, and CI annotation helpers",
+  "description": "NorthCX alint rule set: model-backed lint rules, calibration fixtures, and CI annotation helpers",
   "type": "module",
   "scripts": {
     "setup": "bun setup.ts",

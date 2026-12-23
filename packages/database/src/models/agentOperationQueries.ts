@@ -1,10 +1,10 @@
 import { and, eq, inArray, type SQL } from 'drizzle-orm';
 
 import { agentOperations } from '../schemas/agentOperations';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 
 export const findScopedOperation = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   ownership: SQL | undefined,
   operationId: string,
 ) => {
@@ -17,7 +17,7 @@ export const findScopedOperation = async (
 };
 
 export const findLiveTopicOperations = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   ownership: SQL | undefined,
   topicId: string,
 ) =>

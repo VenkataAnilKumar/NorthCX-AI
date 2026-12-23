@@ -4,7 +4,7 @@ import debug from 'debug';
 
 import { WidgetModel } from '@/database/models/widget';
 import type { WidgetRow, WidgetRunRow, WidgetVersionRow } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { GoalSubscriptionService } from '../goal/subscriptions';
 import {
@@ -20,13 +20,13 @@ import { redactSecrets, sanitizeStream } from './redact';
 import { isWidgetSandboxBusy, WidgetSandboxError, type WidgetSandboxRunner } from './sandbox/types';
 import { busyDeferralDeadline, runWithBusyRetry } from './sandboxBusy';
 
-const log = debug('lobe-server:widget:execute-run');
+const log = debug('northcx-server:widget:execute-run');
 
 /** How much of stderr a NON_ZERO_EXIT error message quotes. */
 const ERROR_STDERR_TAIL = 500;
 
 export type ResolveWidgetEnv = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: WidgetCredentialScope,
   requirements: NonNullable<WidgetVersionRow['manifest']>['env'],
   options: Pick<ResolveWidgetEnvOptions, 'networkAllow'>,
@@ -87,7 +87,7 @@ interface RunOutcome {
  * script or sandbox failures — they become the outcome's status.
  */
 const runInSandbox = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   { run, version, widget }: ExecuteWidgetRunParams,
   deps: ExecuteWidgetRunDeps,
 ): Promise<RunOutcome> => {
@@ -228,7 +228,7 @@ const runInSandbox = async (
  *    script's author may not read with `CREDENTIALS_FORBIDDEN`, both before
  *    any sandbox call;
  * 2. execute the version's script on the sandbox with the manifest's network
- *    allowlist, plus the credential headers the egress proxy adds for LobeHub
+ *    allowlist, plus the credential headers the egress proxy adds for NorthCX
  *    Market connectors (whose env variables only hold placeholders). When the
  *    account is at its sandbox limits (`SANDBOX_BUSY`), a manual or preview
  *    run retries in process (bounded); a scheduled run is deferred — see
@@ -247,7 +247,7 @@ const runInSandbox = async (
  * Never throws for script or sandbox failures — they become the run's status.
  */
 export const executeWidgetRun = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   params: ExecuteWidgetRunParams,
   deps: ExecuteWidgetRunDeps,
 ): Promise<WidgetRunRow | undefined> => (await executeWidgetRunDetailed(db, params, deps)).run;
@@ -262,7 +262,7 @@ export const executeWidgetRun = async (
  * Past the deadline it closes as `failed` with `SANDBOX_BUSY`.
  */
 export const executeWidgetRunDetailed = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   params: ExecuteWidgetRunParams,
   deps: ExecuteWidgetRunDeps,
 ): Promise<ExecutedWidgetRun> => {
@@ -297,7 +297,7 @@ export const executeWidgetRunDetailed = async (
       },
       async (tx) => {
         if (!outcome.output) return;
-        const transactionalDB = tx as unknown as LobeChatDatabase;
+        const transactionalDB = tx as unknown as NorthCXDatabase;
         try {
           const { primaryMetricId } = await recordWidgetMetrics(transactionalDB, widget, {
             manifest: version.manifest,

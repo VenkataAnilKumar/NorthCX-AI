@@ -4,7 +4,7 @@ import type { CreateVideoOptions } from '../../core/openaiCompatible';
 import type { CreateVideoPayload, CreateVideoResult } from '../../types/video';
 import { AgentRuntimeError } from '../../utils/createError';
 
-const log = createDebug('lobe-video:qwen');
+const log = createDebug('northcx-video:qwen');
 
 interface QwenVideoTaskResponse {
   output: {

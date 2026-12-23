@@ -6,7 +6,7 @@ import { installCanvasProject, installCanvasProjectGlobals } from './install';
 import { prepareCanvasProject } from './prepare';
 
 afterEach(() => {
-  window.dispatchEvent(new Event('lobe-canvas-dispose'));
+  window.dispatchEvent(new Event('northcx-canvas-dispose'));
   vi.restoreAllMocks();
 });
 
@@ -80,7 +80,7 @@ it.each(['lowercase', 'uppercase'])(
     expect(html).toContain('type="importmap"');
     expect(html).toMatch(/script-src[^;]*'wasm-unsafe-eval'/);
     expect(html).not.toContain("'unsafe-eval'");
-    expect(html).toContain('lobe-canvas-project/app.js');
+    expect(html).toContain('northcx-canvas-project/app.js');
     expect(html).toContain('src="blob:null/1#icon"');
     expect(html).not.toContain('href="css/app.css"');
     expect(await blobs.find((blob) => blob.type === 'text/css')!.text()).toContain('blob:null/1');
@@ -92,11 +92,11 @@ it('resolves dynamic resource URLs and releases each project URL once on disposa
   installCanvasProjectGlobals({ 'img/a.svg': 'blob:null/image' }, 'index.html', [
     'blob:null/image',
   ]);
-  const resolve = Reflect.get(window, '__LOBE_CANVAS_URL__');
+  const resolve = Reflect.get(window, '__NORTHCX_CANVAS_URL__');
   expect(resolve('js/main.js', '../img/a.svg#icon').href).toBe('blob:null/image#icon');
   expect(() => resolve('js/main.js', 'https://example.com/a.svg')).toThrow();
-  window.dispatchEvent(new Event('lobe-canvas-dispose'));
-  window.dispatchEvent(new Event('lobe-canvas-dispose'));
+  window.dispatchEvent(new Event('northcx-canvas-dispose'));
+  window.dispatchEvent(new Event('northcx-canvas-dispose'));
   expect(revoke).toHaveBeenCalledExactlyOnceWith('blob:null/image');
-  expect(Reflect.get(window, '__LOBE_CANVAS_URL__')).toBeUndefined();
+  expect(Reflect.get(window, '__NORTHCX_CANVAS_URL__')).toBeUndefined();
 });

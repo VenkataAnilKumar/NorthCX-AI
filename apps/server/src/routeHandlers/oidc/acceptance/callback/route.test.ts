@@ -8,7 +8,7 @@ vi.mock('@/server/services/oidc', () => ({
   OIDCService: { initialize: async () => ({ findAuthorizationCodeResource }) },
 }));
 
-const SITE = 'urn:lobehub:site:psite_7f3k9q2mAbCd:https%3A%2F%2Ffieldnotes.app';
+const SITE = 'urn:northcx:site:psite_7f3k9q2mAbCd:https%3A%2F%2Ffieldnotes.app';
 
 const URL_BASE = 'http://localhost:3010/oidc/acceptance/callback';
 
@@ -45,7 +45,7 @@ describe('GET /oidc/acceptance/callback', () => {
     expect(findAuthorizationCodeResource).toHaveBeenCalledWith('abc123');
     expect(runPage(html, query)).toEqual([
       [
-        { code: 'abc123', state: 'st</script>', type: 'lobehub-acceptance:authorized' },
+        { code: 'abc123', state: 'st</script>', type: 'northcx-acceptance:authorized' },
         'https://fieldnotes.app',
       ],
     ]);
@@ -64,19 +64,19 @@ describe('GET /oidc/acceptance/callback', () => {
 
   it('posts an acceptance code only to the preview origin bound into it', async () => {
     findAuthorizationCodeResource.mockResolvedValue(
-      'urn:lobehub:acceptance:abc:https%3A%2F%2Fpr-12.preview.app',
+      'urn:northcx:acceptance:abc:https%3A%2F%2Fpr-12.preview.app',
     );
     const query = 'code=abc123&state=s';
     expect(runPage(await (await call(query)).text(), query)).toEqual([
       [
-        { code: 'abc123', state: 's', type: 'lobehub-acceptance:authorized' },
+        { code: 'abc123', state: 's', type: 'northcx-acceptance:authorized' },
         'https://pr-12.preview.app',
       ],
     ]);
   });
 
   it('posts nothing for a legacy acceptance code that names no origin', async () => {
-    findAuthorizationCodeResource.mockResolvedValue('urn:lobehub:acceptance:abc');
+    findAuthorizationCodeResource.mockResolvedValue('urn:northcx:acceptance:abc');
     const html = await (await call('code=abc123&state=s')).text();
     expect(html).not.toContain('postMessage');
   });
@@ -90,7 +90,7 @@ describe('GET /oidc/acceptance/callback', () => {
     const deny = async (query: string) => runPage(await (await call(query)).text(), query);
 
     expect(await deny('error=access_denied&state=s1')).toEqual([
-      [{ error: 'access_denied', state: 's1', type: 'lobehub-acceptance:denied' }, '*'],
+      [{ error: 'access_denied', state: 's1', type: 'northcx-acceptance:denied' }, '*'],
     ]);
     expect((await deny('error=invalid_target&state=s2'))[0][0]).toMatchObject({
       error: 'invalid_target',

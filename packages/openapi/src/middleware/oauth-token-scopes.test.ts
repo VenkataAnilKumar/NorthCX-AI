@@ -123,7 +123,7 @@ beforeEach(async () => {
 
 describe('user OAuth tokens', () => {
   it('keeps a first-party sign-in that asked for no API scope unrestricted', async () => {
-    userToken('desktop', 'lobehub-desktop', 'openid profile offline_access');
+    userToken('desktop', 'northcx-desktop', 'openid profile offline_access');
 
     expect((await request('/agents', { token: 'desktop' })).status).toBe(200);
     expect((await request('/agents', { body: { title: 'Writer' }, token: 'desktop' })).status).toBe(

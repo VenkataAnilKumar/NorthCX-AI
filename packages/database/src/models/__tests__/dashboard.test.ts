@@ -13,12 +13,12 @@ import {
   widgets as widgetsTable,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { ScopeLevelError } from '../../utils/scopeLevel';
 import { DASHBOARD_MAX_ITEMS, DashboardItemLimitError, DashboardModel } from '../dashboard';
 import { WidgetModel } from '../widget';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'dashboard-model-user';
 const otherUserId = 'dashboard-model-other-user';

@@ -5,13 +5,13 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { getTestDB } from '../../core/getTestDB';
 import { deleteTestUsers } from '../../core/testCleanup';
 import { projects, users, workspaceMembers, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { ProjectModel } from '../project';
 
 const userId = 'transfer-owner-guard-user';
 const otherUserId = 'transfer-owner-guard-other';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 beforeEach(async () => {
   // Scoped to this file's own users: the cleanup cascades to their projects.

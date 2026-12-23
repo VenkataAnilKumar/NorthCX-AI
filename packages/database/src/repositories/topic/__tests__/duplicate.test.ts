@@ -4,13 +4,13 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { getTestDB } from '../../../core/getTestDB';
 import { TopicModel } from '../../../models/topic';
 import { messagePlugins, messages, sessions, topics, users, workspaces } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { TopicRepository } from '../index';
 
 const userId = 'topic-duplicate-user';
 const userId2 = 'topic-duplicate-user-2';
 const sessionId = 'topic-create-session';
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const topicModel = new TopicModel(serverDB, userId);
 const topicRepo = new TopicRepository(serverDB, userId);
 
@@ -101,7 +101,7 @@ describe('TopicRepository - duplicate', () => {
               status: 'allowed',
             },
           ],
-          repos: ['lobehub/lobehub'],
+          repos: ['northcx/northcx'],
         },
         sessionId,
         title: 'Original Topic',
@@ -110,7 +110,7 @@ describe('TopicRepository - duplicate', () => {
 
       const { topic } = await topicRepo.duplicate(topicId);
 
-      expect(topic.metadata).toEqual({ repos: ['lobehub/lobehub'] });
+      expect(topic.metadata).toEqual({ repos: ['northcx/northcx'] });
     });
 
     it('should duplicate workspace messages created by other members', async () => {

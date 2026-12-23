@@ -47,9 +47,11 @@ describe('internal_createAgentState manifest map', () => {
     vi.spyOn(toolEngineering, 'createAgentToolsEngine').mockReturnValue({
       getAllPluginManifests: () =>
         new Map([[discoverableTool.identifier, discoverableTool.manifest]]),
-      generateToolsDetailed: vi
-        .fn()
-        .mockReturnValue({ enabledManifests: [], enabledToolIds: ['lobe-activator'], tools: [] }),
+      generateToolsDetailed: vi.fn().mockReturnValue({
+        enabledManifests: [],
+        enabledToolIds: ['northcx-activator'],
+        tools: [],
+      }),
     } as any);
     act(() => {
       useToolStore.setState({ builtinTools: [discoverableTool] });
@@ -119,8 +121,8 @@ describe('connectors on the executing client agent', () => {
   it.each(['agent', 'custom'] as const)(
     'applies the target’s overrides and %s mode when activating connectors',
     (mode) => {
-      const run = startTarget(mode, mode === 'custom' ? ['lobe-activator'] : []);
-      expect(run.agentConfig.enabledToolIds).toContain('lobe-activator');
+      const run = startTarget(mode, mode === 'custom' ? ['northcx-activator'] : []);
+      expect(run.agentConfig.enabledToolIds).toContain('northcx-activator');
       for (const id of ids) expect(run.agentConfig.enabledToolIds).not.toContain(id);
       expect(run.toolsEngine).toBeDefined();
       const activated = run.toolsEngine!.generateToolsDetailed({

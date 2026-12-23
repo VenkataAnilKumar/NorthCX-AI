@@ -25,7 +25,7 @@ vi.mock('@/features/Work/ShareVisitorDocumentModal', () => ({
 const serverConfig = vi.hoisted(() => ({ fileLinkOrigin: undefined as string | undefined }));
 vi.mock('@/store/serverConfig', () => ({ getServerConfigStoreState: () => ({ serverConfig }) }));
 
-vi.mock('@/hooks/useAppOrigin', () => ({ useAppOrigin: () => 'https://app.lobehub.com' }));
+vi.mock('@/hooks/useAppOrigin', () => ({ useAppOrigin: () => 'https://app.example.com' }));
 
 const fileWork = (fileUrl?: string) =>
   ({
@@ -55,7 +55,7 @@ describe('useVisitorWorkOpen', () => {
   });
 
   it('opens a collection with the images its card carries, and never asks for the versions', () => {
-    const items = [{ fileId: 'file_1', url: 'https://app.lobehub.com/f/file_1' }];
+    const items = [{ fileId: 'file_1', url: 'https://app.example.com/f/file_1' }];
     const { result } = renderHook(() => useVisitorWorkOpen());
 
     result.current({
@@ -78,11 +78,11 @@ describe('useVisitorWorkOpen', () => {
     const windowOpen = vi.spyOn(window, 'open').mockReturnValue(null);
     const { result } = renderHook(() => useVisitorWorkOpen());
 
-    result.current(fileWork('https://app.lobehub.com/f/file_1'));
+    result.current(fileWork('https://app.example.com/f/file_1'));
 
     expect(openFilePreview).toHaveBeenCalledWith({
       fileId: 'file_1',
-      source: { name: 'hello_world.pptx', url: 'https://app.lobehub.com/f/file_1' },
+      source: { name: 'hello_world.pptx', url: 'https://app.example.com/f/file_1' },
     });
     expect(windowOpen).not.toHaveBeenCalled();
     windowOpen.mockRestore();
@@ -95,7 +95,7 @@ describe('useVisitorWorkOpen', () => {
 
     expect(openFilePreview).toHaveBeenCalledWith({
       fileId: 'file_1',
-      source: { name: 'hello_world.pptx', url: 'https://app.lobehub.com/f/file_1' },
+      source: { name: 'hello_world.pptx', url: 'https://app.example.com/f/file_1' },
     });
   });
 
@@ -108,7 +108,7 @@ describe('useVisitorWorkOpen', () => {
 
     expect(openFilePreview).toHaveBeenCalledWith({
       fileId: 'file_1',
-      source: { name: 'hello_world.pptx', url: 'https://app.lobehub.com/f/file_1' },
+      source: { name: 'hello_world.pptx', url: 'https://app.example.com/f/file_1' },
     });
   });
 });

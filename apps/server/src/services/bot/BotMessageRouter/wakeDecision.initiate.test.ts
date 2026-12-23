@@ -307,7 +307,7 @@ describe('bot-wake recorder: initiating a wake nobody addressed', () => {
       const { conversation } = (classify as any).mock.calls[0][0];
       expect(conversation.agent).toEqual({ name: 'Arvin Agent', title: 'Release helper' });
       expect(conversation.ownerId).toBe(OWNER);
-      // The LobeHub name, the name on the log's lines, and the name on the message being judged.
+      // The NorthCX name, the name on the log's lines, and the name on the message being judged.
       expect(conversation.ownerNames).toEqual(['Arvin Zhang', 'arvin_x', 'arvin']);
     });
 

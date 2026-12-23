@@ -66,7 +66,7 @@ describe('HeteroTraceRecorder error logging', () => {
     const lines: string[] = [];
     const previous = debug.log;
     debug.log = (...args: unknown[]) => lines.push(args.map(String).join(' '));
-    debug.enable('lobe-server:hetero-trace-recorder');
+    debug.enable('northcx-server:hetero-trace-recorder');
     const store = {
       loadPartial: vi.fn(async () => null),
       removePartial: vi.fn(async () => undefined),

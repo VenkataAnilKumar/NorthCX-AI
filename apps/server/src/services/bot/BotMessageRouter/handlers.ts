@@ -2,7 +2,7 @@ import type { Chat, Message, MessageContext } from 'chat';
 import debug from 'debug';
 
 import { getBotFeatureAccessState } from '@/business/server/bot/featureAccess';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { emitAgentSignalSourceEvent } from '@/server/services/agentSignal';
 import { resolveChannelKeys } from '@/server/services/bot/wake/platformFacts';
 import { createWakeClassify } from '@/server/services/conversationWake/classify';
@@ -67,7 +67,7 @@ import {
   createBotWakeRecorder,
 } from './wakeDecision';
 
-const log = debug('lobe-server:bot:message-router');
+const log = debug('northcx-server:bot:message-router');
 
 /**
  * Wire the Chat SDK handlers for one registered bot: @-mentions, subscribed
@@ -79,7 +79,7 @@ const log = debug('lobe-server:bot:message-router');
  */
 export function registerHandlers(
   bot: Chat<any>,
-  serverDB: LobeChatDatabase,
+  serverDB: NorthCXDatabase,
   client: PlatformClient,
   commands: BotCommand[],
   info: ResolvedAgentInfo & {

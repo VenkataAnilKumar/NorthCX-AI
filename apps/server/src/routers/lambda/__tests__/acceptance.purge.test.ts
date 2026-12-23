@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { randomUUID } from 'node:crypto';
 
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { acceptances, verifyRuns, workspaceMembers, workspaces } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { eq, inArray } from 'drizzle-orm';
@@ -10,7 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { acceptanceRouter } from '../acceptance';
 import { cleanupTestUser, createTestUser } from './integration/setup';
 
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(() => testDB),
 }));
@@ -29,7 +29,7 @@ vi.mock('@/server/services/file', () => ({
 }));
 
 describe('acceptanceRouter purge', () => {
-  let serverDB: LobeChatDatabase;
+  let serverDB: NorthCXDatabase;
   let ownerId: string;
   let strangerId: string;
   let workspaceOwnerId: string;

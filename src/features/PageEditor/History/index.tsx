@@ -43,9 +43,9 @@ const styles = stylex.create({
     display: 'flex',
     gap: '8px',
     alignItems: 'baseline',
-    paddingBlockStart: densityTokens['--lobe-density-space-lg'],
+    paddingBlockStart: densityTokens['--northcx-density-space-lg'],
     paddingBlockEnd: '6px',
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
     borderBlockEndWidth: '1px',
     borderBlockEndStyle: 'solid',
     borderBlockEndColor: cssVar.colorSplit,
@@ -60,7 +60,7 @@ const styles = stylex.create({
     flex: '1',
     minHeight: '0',
     paddingBlockStart: '0',
-    paddingBlockEnd: densityTokens['--lobe-density-space2xl'],
+    paddingBlockEnd: densityTokens['--northcx-density-space2xl'],
   },
 });
 

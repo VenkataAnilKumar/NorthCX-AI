@@ -1,5 +1,5 @@
 import { confirmModal, toast } from '@lobehub/ui';
-import { getOptedInPluginIds, type LobeAgentConfig } from '@northcx/types';
+import { getOptedInPluginIds, type NorthCXAgentConfig } from '@northcx/types';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -13,7 +13,7 @@ import { useDiscoverStore } from '@/store/discover';
 interface Options {
   agentId?: string | null;
   canSubmit: boolean;
-  getPrompt: () => Pick<LobeAgentConfig, 'editorData' | 'systemRole'>;
+  getPrompt: () => Pick<NorthCXAgentConfig, 'editorData' | 'systemRole'>;
 }
 
 /** Submit a snapshot for Market review; never call the manual publish endpoint. */

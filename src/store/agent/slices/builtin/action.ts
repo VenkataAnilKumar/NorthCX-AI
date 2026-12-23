@@ -1,4 +1,4 @@
-import { type AgentItem, type LobeAgentConfig } from '@northcx/types';
+import { type AgentItem, type NorthCXAgentConfig } from '@northcx/types';
 import { useLayoutEffect } from 'react';
 import { type PartialDeep } from 'type-fest';
 
@@ -62,7 +62,7 @@ const builtinAgentLens: ReplicaLens<AgentStore, AgentItem> = {
       if (data.id) {
         idMap[key] = data.id;
         const current = state.agentMap[data.id];
-        const next = mergeAgentConfig(current, data as PartialDeep<LobeAgentConfig>);
+        const next = mergeAgentConfig(current, data as PartialDeep<NorthCXAgentConfig>);
         if (next !== current) {
           return {
             agentMap: { ...state.agentMap, [data.id]: next },
@@ -120,7 +120,7 @@ export class BuiltinAgentSliceActionImpl {
    */
   #seedAgentMap = (item: AgentItem | null | undefined): void => {
     if (!item?.id) return;
-    this.#get().internal_dispatchAgentMap(item.id, item as PartialDeep<LobeAgentConfig>);
+    this.#get().internal_dispatchAgentMap(item.id, item as PartialDeep<NorthCXAgentConfig>);
   };
 
   /**

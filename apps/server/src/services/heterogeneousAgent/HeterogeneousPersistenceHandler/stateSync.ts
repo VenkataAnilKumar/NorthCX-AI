@@ -30,7 +30,7 @@ import {
 import { operationStates, StaleHeteroOperationError } from './operationState';
 import type { HeterogeneousPersistenceHandlerDeps, OperationState } from './types';
 
-const log = debug('lobe-server:hetero-agent:persistence');
+const log = debug('northcx-server:hetero-agent:persistence');
 
 interface AssistantDbSnapshot {
   content: string;
@@ -176,7 +176,7 @@ export async function loadOrCreateState(
     // A direct @Agent run keeps the topic under the conversation owner while
     // the seeded assistant belongs to the executing target Agent. Every
     // follow-up step and tool row must inherit the assistant author, not the
-    // topic owner, or the post-tool answer appears to switch back to Lobe AI.
+    // topic owner, or the post-tool answer appears to switch back to NorthCX AI.
     // Legacy/finish-only callers may not have a readable assistant row; keep
     // the historical topic-owner fallback for those paths.
     agentId: baseAssistantMessage?.agentId ?? topic?.agentId ?? null,

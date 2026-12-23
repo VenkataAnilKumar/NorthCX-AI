@@ -2,7 +2,7 @@ import type { GoalStatus } from '@northcx/const/goal';
 import { and, asc, desc, inArray, lte, or, sql } from 'drizzle-orm';
 
 import { goals } from '../../schemas/goal';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { escapeLike, ilikeContains } from '../../utils/like';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import type { FtsSearchGoalResult } from '../ftsSearch/types';
@@ -40,7 +40,7 @@ const activeSince = (startDate: Date) =>
  */
 export class GoalSearchRepo {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}

@@ -3,7 +3,7 @@ import type { AcceptanceConfig, TaskVerifyConfig } from '@northcx/types';
 import { AcceptanceModel } from '@/database/models/acceptance';
 import { TaskModel } from '@/database/models/task';
 import type { AcceptanceItem } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 // Leaf module: it must not import AcceptanceService (or anything that reaches
 // TaskService), because TaskService resolves task acceptances through here and
@@ -31,7 +31,7 @@ const toAcceptanceConfig = (verify: TaskVerifyConfig): AcceptanceConfig => ({
  * Acceptance directly.
  */
 export const resolveTaskAcceptance = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   taskId: string,
   workspaceId?: string,

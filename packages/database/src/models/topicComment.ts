@@ -28,7 +28,7 @@ import { messagePlugins, messages } from '../schemas/message';
 import { topics } from '../schemas/topic';
 import type { TopicCommentAnchorPreview, TopicCommentItem } from '../schemas/topicComment';
 import { topicCommentMentions, topicComments } from '../schemas/topicComment';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { NorthCXDatabase, Transaction } from '../type';
 import { notTrashed } from '../utils/softDelete';
 import { countOf, nonNull } from './utils/rows';
 
@@ -235,11 +235,11 @@ export interface TopicCommentThreadPage {
  * edited.
  */
 export class TopicCommentModel {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
   private readonly workspaceId?: string | null;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string | null) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string | null) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;
@@ -251,7 +251,7 @@ export class TopicCommentModel {
   };
 
   private resolveAnchorPreviewExcerpt = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     anchor: {
       content: string | null;
       groupId: string | null;
@@ -427,7 +427,7 @@ export class TopicCommentModel {
 
         anchorPreview = {
           excerpt: await this.resolveAnchorPreviewExcerpt(
-            tx as LobeChatDatabase,
+            tx as NorthCXDatabase,
             message,
             params.topicId,
             workspaceId,
@@ -993,7 +993,7 @@ export class TopicCommentModel {
  * race the destructive transition.
  */
 export const purgeExpiredTopicCommentModeration = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   options: { limit?: number; now?: Date } = {},
 ): Promise<PurgeExpiredTopicCommentModerationResult> => {
   const { limit = 500, now = new Date() } = options;
@@ -1177,7 +1177,7 @@ export const syncTopicCommentsOnTopicTransfer = async (
  * silently skip it.
  */
 export const hasForeignTopicComments = async (
-  db: Pick<LobeChatDatabase, 'select'>,
+  db: Pick<NorthCXDatabase, 'select'>,
   userId: string,
   topicWhere: SQL,
 ): Promise<boolean> => {

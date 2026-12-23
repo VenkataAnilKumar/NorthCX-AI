@@ -21,7 +21,7 @@ export const styles = stylex.create({
     // bottom row sits flush against the popup edge instead of leaving a gap.
     marginBlockEnd: { 'default': null, ':last-child': '-8px' },
     marginInline: '-12px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderStyle: 'none',
     borderRadius: sidebarRow.radius,
     fontSize: sidebarRow.textFontSize,
@@ -171,7 +171,7 @@ export const styles = stylex.create({
   // Hover / focus-within on the row (the default marker) reveals the trailing controls.
   toolRow: {
     display: 'flex',
-    gap: densityTokens['--lobe-density-section-gap'],
+    gap: densityTokens['--northcx-density-section-gap'],
     alignItems: 'center',
     justifyContent: 'space-between',
     width: '100%',

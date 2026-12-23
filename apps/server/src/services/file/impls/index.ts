@@ -1,4 +1,4 @@
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 
 import { S3StaticFileImpl } from './s3';
 import { type FileServiceImpl } from './type';
@@ -7,6 +7,6 @@ import { type FileServiceImpl } from './type';
  * Create file service module
  * Returns S3 file implementation for cloud storage
  */
-export const createFileServiceModule = (db: LobeChatDatabase): FileServiceImpl => {
+export const createFileServiceModule = (db: NorthCXDatabase): FileServiceImpl => {
   return new S3StaticFileImpl(db);
 };

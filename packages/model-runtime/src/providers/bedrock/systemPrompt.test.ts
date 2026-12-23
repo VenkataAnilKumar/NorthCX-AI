@@ -4,7 +4,7 @@ import type { Mock } from 'vitest';
 import { describe, expect, it, vi } from 'vitest';
 
 import { createReadableStream } from '../../core/streams/utils';
-import { LobeBedrockAI } from './index';
+import { NorthCXBedrockAI } from './index';
 
 vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: vi.fn().mockResolvedValue([]),
@@ -15,9 +15,9 @@ vi.mock('@aws-sdk/client-bedrock-runtime', async (importOriginal) => ({
   InvokeModelWithResponseStreamCommand: vi.fn(),
 }));
 
-describe('LobeBedrockAI system prompt', () => {
+describe('NorthCXBedrockAI system prompt', () => {
   it('keeps every system message, in order', async () => {
-    const instance = new LobeBedrockAI({
+    const instance = new NorthCXBedrockAI({
       accessKeyId: 'test-access-key-id',
       accessKeySecret: 'test-access-key-secret',
       region: 'us-west-2',

@@ -8,7 +8,7 @@ import { and, desc, eq, isNull, ne } from 'drizzle-orm';
 
 import type { ScmInstallationItem } from '../../schemas';
 import { scmInstallations } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 /**
  * CRUD for `scm_installations`. Callers are server-side (webhook ingest, the
@@ -18,7 +18,7 @@ import type { LobeChatDatabase } from '../../type';
  */
 export class ScmInstallationModel {
   static findByProviderInstallationId = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     provider: ScmProvider,
     installationId: string,
   ): Promise<ScmInstallationItem | null> => {
@@ -37,7 +37,7 @@ export class ScmInstallationModel {
   };
 
   static findById = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
   ): Promise<ScmInstallationItem | null> => {
     const [row] = await db.select().from(scmInstallations).where(eq(scmInstallations.id, id));
@@ -46,7 +46,7 @@ export class ScmInstallationModel {
 
   /** Active installations visible to a scope: the workspace's, or the user's personal ones. */
   static listByScope = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     scope: { userId: string; workspaceId?: string | null },
   ): Promise<ScmInstallationItem[]> => {
     const scopeCondition = scope.workspaceId
@@ -67,7 +67,7 @@ export class ScmInstallationModel {
    * who uninstalls and reinstalls gets the same GitHub installation id back.
    */
   static bind = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     params: ScmBindInstallationParams,
   ): Promise<ScmInstallationItem> => {
     const values = {
@@ -117,7 +117,7 @@ export class ScmInstallationModel {
 
   /** Refresh provider facts on an existing row without touching its scope binding. */
   static refreshSnapshot = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
     snapshot: Partial<Omit<ScmInstallationSnapshot, 'installationId' | 'provider'>>,
   ): Promise<void> => {
@@ -128,7 +128,7 @@ export class ScmInstallationModel {
   };
 
   static setRepositories = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
     repositories: ScmInstallationRepository[],
   ): Promise<void> => {
@@ -145,7 +145,7 @@ export class ScmInstallationModel {
    * from the same snapshot and the last write drops the other's change.
    */
   static applyRepositoryChange = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
     change: { added: ScmInstallationRepository[]; removed: ScmInstallationRepository[] },
   ): Promise<ScmInstallationRepository[]> =>
@@ -170,7 +170,7 @@ export class ScmInstallationModel {
     });
 
   static setSuspended = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
     suspended: boolean,
   ): Promise<void> => {
@@ -180,7 +180,7 @@ export class ScmInstallationModel {
       .where(eq(scmInstallations.id, id));
   };
 
-  static markRevoked = async (db: LobeChatDatabase, id: string): Promise<void> => {
+  static markRevoked = async (db: NorthCXDatabase, id: string): Promise<void> => {
     await db
       .update(scmInstallations)
       .set({ revokedAt: new Date(), updatedAt: new Date() })

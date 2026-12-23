@@ -7,7 +7,7 @@ import { environmentConnectionId, parseEnvironmentConnectionId } from '@northcx/
 import { and, eq, inArray, isNull, ne, or } from 'drizzle-orm';
 
 import { agentEvalEnvironments, agentEvalTestCases } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { buildWorkspaceWhere, normalizeWorkspaceId } from '../../utils/workspace';
 
 export class AgentEvalEnvironmentConnectionError extends Error {}
@@ -22,7 +22,7 @@ export interface StoredEnvironmentConnection {
   service: string;
   /** The frozen contract the Environment offers for this service. */
   toolManifest?: EvalToolManifest;
-  transport?: 'mcp' | 'lobe-bench';
+  transport?: 'mcp' | 'northcx-bench';
 }
 
 /**
@@ -35,7 +35,7 @@ export class AgentEvalEnvironmentConnectionRepo {
   private readonly scope: { userId: string; workspaceId?: string };
 
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
   ) {
@@ -52,7 +52,7 @@ export class AgentEvalEnvironmentConnectionRepo {
   private environmentsOfDataset = async (
     datasetId: string,
     environmentId?: string,
-    db: LobeChatDatabase = this.db,
+    db: NorthCXDatabase = this.db,
   ) => {
     const used = db
       .selectDistinct({ id: agentEvalTestCases.environmentId })
@@ -101,7 +101,7 @@ export class AgentEvalEnvironmentConnectionRepo {
   find = async (
     datasetId: string,
     connectorId: string,
-    db: LobeChatDatabase = this.db,
+    db: NorthCXDatabase = this.db,
   ): Promise<StoredEnvironmentConnection | undefined> => {
     const parsed = parseEnvironmentConnectionId(connectorId);
     if (!parsed) return;
@@ -126,7 +126,7 @@ export class AgentEvalEnvironmentConnectionRepo {
     patch: { credentials?: string | null; name?: string; url: string },
   ) =>
     this.db.transaction(async (tx) => {
-      const current = await this.find(datasetId, connectorId, tx as unknown as LobeChatDatabase);
+      const current = await this.find(datasetId, connectorId, tx as unknown as NorthCXDatabase);
       if (!current) throw new AgentEvalEnvironmentConnectionError('Dataset connection not found');
       if (!current.mutable)
         throw new AgentEvalEnvironmentConnectionError('A built-in connection cannot be changed');

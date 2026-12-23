@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useGoalShareUrl } from './useGoalActions';
 
 const mocks = vi.hoisted(() => ({
-  origin: 'https://app.lobehub.com' as string | undefined,
+  origin: 'https://app.example.com' as string | undefined,
   slug: null as string | null,
 }));
 
@@ -19,16 +19,16 @@ vi.mock('@/store/goal', () => ({ useGoalStore: vi.fn() }));
 
 describe('useGoalShareUrl', () => {
   beforeEach(() => {
-    mocks.origin = 'https://app.lobehub.com';
+    mocks.origin = 'https://app.example.com';
     mocks.slug = null;
   });
 
   it('links an agent goal under its agent and a project goal at the top level', () => {
     expect(
       renderHook(() => useGoalShareUrl({ agentId: 'agt_1', goalId: 'goal_1' })).result.current,
-    ).toBe('https://app.lobehub.com/agent/agt_1/goal/goal_1');
+    ).toBe('https://app.example.com/agent/agt_1/goal/goal_1');
     expect(renderHook(() => useGoalShareUrl({ goalId: 'goal_1' })).result.current).toBe(
-      'https://app.lobehub.com/goal/goal_1',
+      'https://app.example.com/goal/goal_1',
     );
   });
 
@@ -39,9 +39,9 @@ describe('useGoalShareUrl', () => {
 
     expect(
       renderHook(() => useGoalShareUrl({ agentId: 'agt_1', goalId: 'goal_1' })).result.current,
-    ).toBe('https://app.lobehub.com/acme/agent/agt_1/goal/goal_1');
+    ).toBe('https://app.example.com/acme/agent/agt_1/goal/goal_1');
     expect(renderHook(() => useGoalShareUrl({ goalId: 'goal_1' })).result.current).toBe(
-      'https://app.lobehub.com/acme/goal/goal_1',
+      'https://app.example.com/acme/goal/goal_1',
     );
   });
 

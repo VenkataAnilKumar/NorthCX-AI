@@ -4,14 +4,14 @@ import { ToolNameResolver } from '../ToolNameResolver';
 import { ToolResolver } from '../ToolResolver';
 import type {
   ActivatedStepTool,
-  LobeToolManifest,
+  NorthCXToolManifest,
   OperationToolSet,
   StepToolDelta,
 } from '../types';
 
 // --- Mock manifests ---
 
-const mockSearchManifest: LobeToolManifest = {
+const mockSearchManifest: NorthCXToolManifest = {
   api: [
     {
       description: 'Search the web',
@@ -24,7 +24,7 @@ const mockSearchManifest: LobeToolManifest = {
   type: 'builtin',
 };
 
-const mockCalcManifest: LobeToolManifest = {
+const mockCalcManifest: NorthCXToolManifest = {
   api: [
     {
       description: 'Calculate expression',
@@ -37,7 +37,7 @@ const mockCalcManifest: LobeToolManifest = {
   type: 'default',
 };
 
-const mockLocalSystemManifest: LobeToolManifest = {
+const mockLocalSystemManifest: NorthCXToolManifest = {
   api: [
     {
       description: 'Run local command',
@@ -57,8 +57,8 @@ const mockLocalSystemManifest: LobeToolManifest = {
 
 // --- Helpers ---
 
-function makeOperationToolSet(manifests: LobeToolManifest[]): OperationToolSet {
-  const manifestMap: Record<string, LobeToolManifest> = {};
+function makeOperationToolSet(manifests: NorthCXToolManifest[]): OperationToolSet {
+  const manifestMap: Record<string, NorthCXToolManifest> = {};
   const sourceMap: Record<string, any> = {};
   const enabledToolIds: string[] = [];
   const tools: any[] = [];
@@ -194,12 +194,12 @@ describe('ToolResolver', () => {
   });
 
   describe('deferred manifests', () => {
-    const shellOnlyManifest: LobeToolManifest = {
+    const shellOnlyManifest: NorthCXToolManifest = {
       ...mockLocalSystemManifest,
       api: [mockLocalSystemManifest.api[0]],
       systemRole: 'shell only',
     };
-    const fullManifest: LobeToolManifest = { ...mockLocalSystemManifest, systemRole: 'full' };
+    const fullManifest: NorthCXToolManifest = { ...mockLocalSystemManifest, systemRole: 'full' };
     const activation: ActivatedStepTool = {
       activatedAtStep: 1,
       id: 'local-system',
@@ -307,7 +307,7 @@ describe('ToolResolver', () => {
       const opSet = makeOperationToolSet([mockSearchManifest]);
 
       // Manually add a manifest that is NOT in enabledToolIds (simulating the bug)
-      const webBrowsingManifest: LobeToolManifest = {
+      const webBrowsingManifest: NorthCXToolManifest = {
         api: [
           {
             description: 'Search the web',
@@ -315,19 +315,19 @@ describe('ToolResolver', () => {
             parameters: { properties: {}, type: 'object' },
           },
         ],
-        identifier: 'lobe-web-browsing',
+        identifier: 'northcx-web-browsing',
         meta: { title: 'Web Browsing' },
         systemRole: 'You have a Web Browsing tool...',
         type: 'builtin',
       };
-      opSet.manifestMap['lobe-web-browsing'] = webBrowsingManifest;
+      opSet.manifestMap['northcx-web-browsing'] = webBrowsingManifest;
       // Note: NOT added to enabledToolIds or tools
 
       const result = resolver.resolve(opSet, emptyDelta);
 
-      // The resolved manifestMap should NOT contain lobe-web-browsing
+      // The resolved manifestMap should NOT contain northcx-web-browsing
       // because it's not in enabledToolIds
-      expect(result.manifestMap['lobe-web-browsing']).toBeUndefined();
+      expect(result.manifestMap['northcx-web-browsing']).toBeUndefined();
       expect(result.manifestMap['web-search']).toBeDefined();
       expect(result.enabledToolIds).toEqual(['web-search']);
     });
@@ -373,7 +373,7 @@ describe('ToolResolver', () => {
     });
 
     it('should keep the systemRole and name the removed APIs when only part of the manifest is offered', () => {
-      const manifestWithSystemRole: LobeToolManifest = {
+      const manifestWithSystemRole: NorthCXToolManifest = {
         ...mockLocalSystemManifest,
         systemRole: 'Use all local-system tools.',
       };
@@ -399,7 +399,7 @@ describe('ToolResolver', () => {
     });
 
     it('should keep a manifest untouched when every API is offered', () => {
-      const manifestWithSystemRole: LobeToolManifest = {
+      const manifestWithSystemRole: NorthCXToolManifest = {
         ...mockLocalSystemManifest,
         systemRole: 'Use all local-system tools.',
       };

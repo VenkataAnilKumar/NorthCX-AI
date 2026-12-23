@@ -33,7 +33,7 @@ describe('createEvalToolGateHook', () => {
   });
 
   it('lets a declared tool through untouched', async () => {
-    const mock = await run(['notion', 'lobe-activator'], 'notion');
+    const mock = await run(['notion', 'northcx-activator'], 'notion');
     expect(mock).not.toHaveBeenCalled();
   });
 
@@ -50,7 +50,7 @@ describe('createEvalToolGateHook', () => {
   });
 
   it('refuses everything when the case declares no tools', async () => {
-    const mock = await run([], 'lobe-local-system', 'runCommand');
+    const mock = await run([], 'northcx-local-system', 'runCommand');
     expect(mock).toHaveBeenCalledTimes(1);
   });
 });

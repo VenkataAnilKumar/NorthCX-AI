@@ -1,7 +1,7 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
 
 import type { Generation } from './index';
-import { createLobeHub, GenerationWaitTimeoutError, LobeHubAPIError } from './index';
+import { createNorthCX, GenerationWaitTimeoutError, NorthCXAPIError } from './index';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -52,10 +52,10 @@ describe('generations.wait', () => {
       },
     });
     const { fetch, urls } = statusFetch([generation('pending'), generation('processing'), done]);
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
     const seen: string[] = [];
 
-    const result = await lobehub.generations.wait('gen_1', {
+    const result = await northcx.generations.wait('gen_1', {
       onPoll: (state) => seen.push(state.status),
       pollInterval: 1,
     });
@@ -71,16 +71,16 @@ describe('generations.wait', () => {
       error: { message: 'Content policy', name: 'ServerError' },
     });
     const { fetch } = statusFetch([generation('processing'), failed]);
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
-    await expect(lobehub.generations.wait('gen_1', { pollInterval: 1 })).resolves.toEqual(failed);
+    await expect(northcx.generations.wait('gen_1', { pollInterval: 1 })).resolves.toEqual(failed);
   });
 
   it('gives up after the timeout with the last state it read', async () => {
     const { fetch } = statusFetch([generation('processing')]);
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
-    const error = await lobehub.generations
+    const error = await northcx.generations
       .wait('gen_1', { pollInterval: 5, timeout: 20 })
       .catch((error_: unknown) => error_);
 
@@ -99,10 +99,10 @@ describe('generations.wait', () => {
       });
       return json({ data: generation('success'), success: true, timestamp: 't' });
     }) as typeof globalThis.fetch;
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
     const started = Date.now();
-    const error = await lobehub.generations
+    const error = await northcx.generations
       .wait('gen_1', { timeout: 50 })
       .catch((error_: unknown) => error_);
 
@@ -123,21 +123,21 @@ describe('generations.wait', () => {
         404,
       ),
     ]);
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch, maxRetries: 0 });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch, maxRetries: 0 });
 
-    const error = await lobehub.generations.wait('gen_x').catch((error_: unknown) => error_);
+    const error = await northcx.generations.wait('gen_x').catch((error_: unknown) => error_);
 
-    expect(error).toBeInstanceOf(LobeHubAPIError);
+    expect(error).toBeInstanceOf(NorthCXAPIError);
     expect(error).toMatchObject({ code: 'not_found', status: 404 });
     expect(urls).toHaveLength(1);
   });
 
   it('stops when the signal aborts', async () => {
     const { fetch } = statusFetch([generation('pending')]);
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
     const controller = new AbortController();
 
-    const waiting = lobehub.generations.wait('gen_1', {
+    const waiting = northcx.generations.wait('gen_1', {
       pollInterval: 10_000,
       signal: controller.signal,
     });
@@ -148,10 +148,10 @@ describe('generations.wait', () => {
 
   it('is available on a throwOnError client too', async () => {
     const { fetch } = statusFetch([generation('success')]);
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch, throwOnError: true });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch, throwOnError: true });
 
-    await expect(lobehub.generations.wait('gen_1')).resolves.toMatchObject({ status: 'success' });
-    const { data } = await lobehub.generations.get({ path: { id: 'gen_1' } });
+    await expect(northcx.generations.wait('gen_1')).resolves.toMatchObject({ status: 'success' });
+    const { data } = await northcx.generations.get({ path: { id: 'gen_1' } });
     expectTypeOf(data.data).toEqualTypeOf<Generation>();
   });
 });

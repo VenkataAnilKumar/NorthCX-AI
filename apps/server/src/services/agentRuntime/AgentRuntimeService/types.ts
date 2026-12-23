@@ -10,7 +10,7 @@ import {
 
 import type { AgentOperationModel } from '@/database/models/agentOperation';
 import type { MessageModel } from '@/database/models/message';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type {
   AgentRuntimeCoordinator,
   AgentRuntimeCoordinatorOptions,
@@ -123,7 +123,7 @@ export interface InterventionLifecycleCheckpoint {
  * The dependency arrow is one-way: AiAgentService → AgentRuntimeService. The
  * runtime is the low-level step executor — it cannot resolve agent configs,
  * build tool engines, manage threads, or run the full `execAgent` pipeline;
- * those live in the layer above it. Yet some tools (e.g. `lobe-agent.callSubAgent`)
+ * those live in the layer above it. Yet some tools (e.g. `northcx-agent.callSubAgent`)
  * need exactly such a high-level action *mid-step*. Rather than import
  * AiAgentService (which would be a circular dependency), the runtime delegates
  * these operations back to its owner through callbacks injected here.
@@ -134,8 +134,8 @@ export interface InterventionLifecycleCheckpoint {
  */
 export interface AgentRuntimeDelegate {
   /**
-   * Stop a running `lobe-agent.callSubAgent` child on behalf of the agent that
-   * dispatched it (`lobe-agent.cancelSubAgent`). The thread and its history are
+   * Stop a running `northcx-agent.callSubAgent` child on behalf of the agent that
+   * dispatched it (`northcx-agent.cancelSubAgent`). The thread and its history are
    * kept, so the same sub-agent can be continued afterwards.
    */
   cancelVirtualSubAgent?: (
@@ -153,7 +153,7 @@ export interface AgentRuntimeDelegate {
     topicId: string;
   }) => Promise<void>;
   /**
-   * Fork a group member ("call agent member") under a `lobe-group-management`
+   * Fork a group member ("call agent member") under a `northcx-group-management`
    * tool call. Handles both in-group (non-isolated, shared group session) and
    * isolated members, installing the group-action member completion bridge that
    * enforces the K=N member barrier before resuming/finishing the supervisor.
@@ -166,7 +166,7 @@ export interface AgentRuntimeDelegate {
    */
   execSubAgent?: (params: ExecSubAgentParams) => Promise<ExecSubAgentResult>;
   /**
-   * Fork a `lobe-agent.callSubAgent` virtual child run. The child is marked as a
+   * Fork a `northcx-agent.callSubAgent` virtual child run. The child is marked as a
    * sub-agent and owns the completion bridge that backfills the parent tool
    * placeholder before resuming the parked parent operation.
    */
@@ -367,7 +367,7 @@ export interface AgentRuntimeServiceContext {
   scheduleContinuation: Bound<typeof scheduleContinuation>;
   scheduleGroupMemberTimeout: Bound<typeof scheduleGroupMemberTimeout>;
   scheduleSubAgentTimeout: Bound<typeof scheduleSubAgentTimeout>;
-  readonly serverDB: LobeChatDatabase;
+  readonly serverDB: NorthCXDatabase;
   setQueuedMessages: Bound<typeof setQueuedMessages>;
   setupLocalExecutionCallback: Bound<typeof setupLocalExecutionCallback>;
   shouldContinueExecution: typeof shouldContinueExecution;

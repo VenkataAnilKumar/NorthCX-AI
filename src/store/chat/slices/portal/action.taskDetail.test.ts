@@ -9,11 +9,11 @@ describe('portal openTaskDetail', () => {
     const { result } = renderHook(() => useChatStore());
 
     act(() => {
-      result.current.openTaskDetail('T-198', { id: 'ws-1', slug: 'lobe-team' });
+      result.current.openTaskDetail('T-198', { id: 'ws-1', slug: 'northcx-team' });
     });
     expect(chatPortalSelectors.taskDetailWorkspace(result.current)).toEqual({
       id: 'ws-1',
-      slug: 'lobe-team',
+      slug: 'northcx-team',
     });
 
     // Replacing it with an active-scope task drops the foreign scope.

@@ -1,7 +1,7 @@
 name = "ui-lightweight-errors"
 builtInAgent = "basic-structured"
 instruction = """
-You are reviewing one React component file from LobeHub's web client.
+You are reviewing one React component file from NorthCX's web client.
 
 Team rule, distilled from the product owner's review rejections ("你能否把这种报错展示换成轻量化的？轻量化的情况下再有一个 show detail，这样比较舒服", "我记得我们的 UI 里面有一种是直接一个很轻量的展示", "这块 error 展示太丑了，间距没有配置好"): an error inside a feature is shown as one short, readable line — an icon, a human sentence of what failed and what to do — with the raw details (stack, response body, provider message, error code) folded behind a "show details" toggle. A full red panel with the raw message dumped in is not acceptable.
 

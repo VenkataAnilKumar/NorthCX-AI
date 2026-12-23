@@ -3,7 +3,7 @@ import {
   DashboardIdentifier,
   LegacyDashboardIdentifier,
 } from '@northcx/builtin-tool-dashboard';
-import { LobeAgentApiName, LobeAgentIdentifier } from '@northcx/builtin-tool-lobe-agent';
+import { NorthCXAgentApiName, NorthCXAgentIdentifier } from '@northcx/builtin-tool-northcx-agent';
 import {
   LegacySkillsIdentifier,
   SkillsApiName,
@@ -73,9 +73,9 @@ describe('builtin executor registry', () => {
   it('registers multimodal understanding executor APIs', async () => {
     await registerBuiltinToolExecutors();
 
-    await expect(hasExecutor(LobeAgentIdentifier, LobeAgentApiName.analyzeMedia)).resolves.toBe(
-      true,
-    );
+    await expect(
+      hasExecutor(NorthCXAgentIdentifier, NorthCXAgentApiName.analyzeMedia),
+    ).resolves.toBe(true);
   }, 30_000);
 
   it.each([
@@ -103,8 +103,8 @@ describe('builtin executor registry', () => {
 
     await expect(
       invokeExecutor(
-        LobeAgentIdentifier,
-        LobeAgentApiName.callSubAgent,
+        NorthCXAgentIdentifier,
+        NorthCXAgentApiName.callSubAgent,
         { description: 'Nested work', instruction: 'Do nested work' },
         baseContext,
       ),

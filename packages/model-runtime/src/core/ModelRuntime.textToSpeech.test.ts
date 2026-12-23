@@ -4,8 +4,8 @@ import { describe, expect, it, vi } from 'vitest';
 import type { TextToSpeechResponse } from '../types';
 import { ModelRuntime, type ModelRuntimeHooks } from './ModelRuntime';
 
-vi.mock('../providers/lobehub', () => ({
-  LobeHubAI: class LobeHubAI {},
+vi.mock('../providers/northcx', () => ({
+  NorthCXAI: class NorthCXAI {},
 }));
 
 const createMockRuntime = (hooks?: ModelRuntimeHooks) => {

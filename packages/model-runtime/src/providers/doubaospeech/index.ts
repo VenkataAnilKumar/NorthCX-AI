@@ -1,7 +1,7 @@
 import { AgentRuntimeErrorType } from '@northcx/types';
 import { ModelProvider } from 'model-bank';
 
-import type { LobeRuntimeAI } from '../../core/BaseAI';
+import type { NorthCXRuntimeAI } from '../../core/BaseAI';
 import type { TextToSpeechOptions, TextToSpeechPayload } from '../../types/tts';
 import { AgentRuntimeError } from '../../utils/createError';
 import type { ModelIdMappingOptions } from '../../utils/modelIdMapping';
@@ -13,7 +13,8 @@ import {
   normalizeDoubaoSpeechBaseURL,
 } from './createSpeech';
 
-export interface LobeDoubaoSpeechAIParams extends DoubaoSpeechCredentials, ModelIdMappingOptions {
+export interface NorthCXDoubaoSpeechAIParams
+  extends DoubaoSpeechCredentials, ModelIdMappingOptions {
   baseURL?: string | null;
   /** Provider id for pricing and error payloads; custom providers pass their own id. */
   id?: string;
@@ -23,7 +24,7 @@ export interface LobeDoubaoSpeechAIParams extends DoubaoSpeechCredentials, Model
  * Doubao Speech is text-to-speech only, so the runtime implements `textToSpeech` alone;
  * chat, image and other calls resolve to `undefined` through `ModelRuntime`.
  */
-export class LobeDoubaoSpeechAI implements LobeRuntimeAI {
+export class NorthCXDoubaoSpeechAI implements NorthCXRuntimeAI {
   baseURL: string;
   private credentials: DoubaoSpeechCredentials;
   private id: string;
@@ -36,7 +37,7 @@ export class LobeDoubaoSpeechAI implements LobeRuntimeAI {
     baseURL,
     id,
     modelIdMapping,
-  }: LobeDoubaoSpeechAIParams = {}) {
+  }: NorthCXDoubaoSpeechAIParams = {}) {
     const credentials = { accessToken, apiKey, appId };
     // Says which credentials are missing, e.g. an App ID saved without its Access Token.
     if (!buildDoubaoSpeechAuthHeaders(credentials))
@@ -61,4 +62,4 @@ export class LobeDoubaoSpeechAI implements LobeRuntimeAI {
   }
 }
 
-export default LobeDoubaoSpeechAI;
+export default NorthCXDoubaoSpeechAI;

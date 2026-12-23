@@ -163,7 +163,7 @@ export const connectorAccountProcedures = {
         authorizationServerUrl,
         codeVerifier,
         connectorId: input.id,
-        lobeUserId: ctx.userId,
+        northcxUserId: ctx.userId,
         linkTarget,
         // Only an in-app path may ever be followed after the callback.
         returnTo: sanitizeReturnTo(input.returnTo),
@@ -179,7 +179,7 @@ export const connectorAccountProcedures = {
       const result = await readConnectorOAuthCompletion(input.flowId);
       if (
         !result ||
-        result.lobeUserId !== ctx.userId ||
+        result.northcxUserId !== ctx.userId ||
         (result.workspaceId ?? null) !== (ctx.workspaceId ?? null)
       )
         throw new TRPCError({ code: 'NOT_FOUND', message: 'Authorization result not found' });

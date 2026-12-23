@@ -68,7 +68,7 @@ describe('describeError', () => {
     // action failed.
     const drizzle = new Error(
       'Failed query: insert into "environment_instances" ("id", "name") values ' +
-        '(default, $1) returning "id", "name" params: 7e3e4ab0,Lobehub Dev',
+        '(default, $1) returning "id", "name" params: 7e3e4ab0,NorthCX Dev',
     );
     expect(describeError(drizzle, t, 'fallback')).toBe('fallback');
   });

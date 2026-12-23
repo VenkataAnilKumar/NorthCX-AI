@@ -24,10 +24,10 @@ vi.mock('@/store/device/gitReview/store', () => ({
 const topic = (id: string) => ({ createdAt: 0, id, title: id, updatedAt: 0 }) as ChatTopic;
 
 const mergedPr = (number: number): TopicPullRequestItem => ({
-  identifier: `lobehub/lobehub#${number}`,
+  identifier: `northcx/northcx#${number}`,
   linkedAt: new Date('2026-11-20T00:00:00Z'),
   number,
-  repoFullName: 'lobehub/lobehub',
+  repoFullName: 'northcx/northcx',
   scm: null,
   source: 'created' as const,
   status: 'merged',
@@ -73,10 +73,10 @@ describe('findMergedPullRequestTopics', () => {
         value: {
           detail: {
             number: 9,
-            repo: { name: 'lobehub', owner: 'lobehub' },
+            repo: { name: 'northcx', owner: 'northcx' },
             state: 'merged',
             title: 'Merged on GitHub',
-            url: 'https://github.com/lobehub/lobehub/pull/9',
+            url: 'https://github.com/northcx/northcx/pull/9',
           } as any,
           status: 'ok',
         } as any,
@@ -93,10 +93,10 @@ describe('findMergedPullRequestTopics', () => {
         value: {
           detail: {
             number: 10,
-            repo: { name: 'lobehub', owner: 'lobehub' },
+            repo: { name: 'northcx', owner: 'northcx' },
             state: 'open',
             title: 'Read before the merge',
-            url: 'https://github.com/lobehub/lobehub/pull/10',
+            url: 'https://github.com/northcx/northcx/pull/10',
           } as any,
           status: 'ok',
         } as any,

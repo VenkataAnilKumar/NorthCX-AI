@@ -117,7 +117,7 @@ describe('ControlsForm', () => {
   it('should show model adaptive thinking default without persisting it', () => {
     testState.aiState.extendParams = ['enableAdaptiveThinking'];
 
-    render(<ControlsForm model="claude-sonnet-5" provider="lobehub" />);
+    render(<ControlsForm model="claude-sonnet-5" provider="northcx" />);
 
     expect(testState.setValues).toHaveBeenLastCalledWith(
       expect.objectContaining({
@@ -133,7 +133,7 @@ describe('ControlsForm', () => {
     };
     testState.aiState.extendParams = ['enableAdaptiveThinking'];
 
-    render(<ControlsForm model="claude-sonnet-5" provider="lobehub" />);
+    render(<ControlsForm model="claude-sonnet-5" provider="northcx" />);
 
     expect(testState.setValues).toHaveBeenLastCalledWith(
       expect.objectContaining({

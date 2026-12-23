@@ -5,7 +5,7 @@ import { isAgentSkillPageRoute } from './isAgentSkillPageRoute';
 describe('isAgentSkillPageRoute', () => {
   it('matches a skill page with or without a workspace slug', () => {
     expect(isAgentSkillPageRoute('/agent/agt_1/skills/skl_1')).toBe(true);
-    expect(isAgentSkillPageRoute('/lobehub/agent/agt_1/skills/skl_1')).toBe(true);
+    expect(isAgentSkillPageRoute('/northcx/agent/agt_1/skills/skl_1')).toBe(true);
     expect(isAgentSkillPageRoute('/_dangerous_local_dev_proxy/agent/agt_1/skills/skl_1')).toBe(
       true,
     );

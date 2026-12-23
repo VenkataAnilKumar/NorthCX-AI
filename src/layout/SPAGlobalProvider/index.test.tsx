@@ -35,11 +35,11 @@ vi.mock('@lobehub/ui', async (importOriginal) => {
   };
 });
 
-vi.mock('@/components/Analytics/LobeAnalyticsProviderWrapper', async () => {
+vi.mock('@/components/Analytics/NorthCXAnalyticsProviderWrapper', async () => {
   const React = await import('react');
 
   return {
-    LobeAnalyticsProviderWrapper: ({ children }: { children?: ReactNode }) =>
+    NorthCXAnalyticsProviderWrapper: ({ children }: { children?: ReactNode }) =>
       React.createElement(React.Fragment, null, children),
   };
 });

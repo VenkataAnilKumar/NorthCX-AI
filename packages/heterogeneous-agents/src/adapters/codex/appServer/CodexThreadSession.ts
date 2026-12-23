@@ -490,7 +490,7 @@ export class CodexThreadSession {
     this.canFallback = false;
     if (model) this.updateModel(model);
     // The effort the thread resolved from this run's config (a pick made in
-    // LobeHub reaches it here), which a collaboration mode must carry along.
+    // NorthCX reaches it here), which a collaboration mode must carry along.
     if (effort !== undefined) this.effort = effort;
     if (this.threadUnsubscribers.length > 0) return;
 
@@ -763,7 +763,7 @@ export class CodexThreadSession {
     notification: TurnCompletedNotification,
   ): Promise<string | undefined> {
     const { adapter, asyncQuestions, operationId } = activeTurn;
-    // Codex completes its native turn while the LobeHub operation is still collecting answers.
+    // Codex completes its native turn while the NorthCX operation is still collecting answers.
     // Continue the same thread only after that native turn has settled.
     const answers = await Promise.all(
       [...asyncQuestions.values()].map(async ({ answer, request }) => ({

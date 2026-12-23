@@ -90,7 +90,7 @@ describe('validateOIDCJWT token purposes', () => {
 
   it('still accepts an OIDC access token', async () => {
     const { validateOIDCJWT } = await import('./jwt');
-    const token = await sign({ client_id: 'lobehub-desktop', scope: 'openid' }, 'user-1');
+    const token = await sign({ client_id: 'northcx-desktop', scope: 'openid' }, 'user-1');
 
     await expect(validateOIDCJWT(token)).resolves.toMatchObject({ userId: 'user-1' });
   });

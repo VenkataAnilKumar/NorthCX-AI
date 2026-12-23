@@ -16,10 +16,10 @@ import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 import { z } from 'zod';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 
-const log = debug('lobe-server:bot:reply-opener');
+const log = debug('northcx-server:bot:reply-opener');
 
 /** Same reuse window as the wake classifier: preparing a runtime reads provider keys from the DB. */
 const RUNTIME_TTL_MS = 5 * 60 * 1000;
@@ -47,7 +47,7 @@ export type ReplyOpener = (
 
 export interface CreateReplyOpenerOptions {
   agentId?: string;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /** Model override; defaults to the deployment's mini model. */
   model?: string;
   provider?: string;

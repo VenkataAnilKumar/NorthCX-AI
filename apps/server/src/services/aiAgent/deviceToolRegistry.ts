@@ -15,7 +15,7 @@
  *      `ToolsEngine.manifestSchemas` or the activator-discovery
  *      `toolManifestMap`. Routing every builtin discovery through this
  *      helper closes the activator bypass documented in (an
- *      external sender could otherwise `activateTools(["lobe-remote-device"])`
+ *      external sender could otherwise `activateTools(["northcx-remote-device"])`
  *      because the manifest was still resolvable in the engine even when
  *      the rule-layer gate denied it).
  */

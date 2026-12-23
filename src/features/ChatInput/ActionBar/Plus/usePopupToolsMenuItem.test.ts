@@ -24,7 +24,7 @@ describe('usePopupToolsMenuItem', () => {
       marketHeader: 'header',
       marketItems: [
         {
-          key: 'lobe-web-browsing',
+          key: 'northcx-web-browsing',
           label: 'Web Browsing',
           popoverContent: 'detail',
         },
@@ -43,7 +43,7 @@ describe('usePopupToolsMenuItem', () => {
     expect((result.current as { footer?: unknown }).footer).toBe('footer');
     const children = (result.current as { children?: Array<Record<string, unknown>> }).children;
     expect(children).toHaveLength(1);
-    expect(children?.[0]?.key).toBe('lobe-web-browsing');
+    expect(children?.[0]?.key).toBe('northcx-web-browsing');
     expect(children?.[0]).not.toHaveProperty('popoverContent');
   });
 });

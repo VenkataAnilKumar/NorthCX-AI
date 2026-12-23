@@ -132,7 +132,7 @@ beforeEach(() => {
     authorizationServerUrl: 'https://as',
     codeVerifier: 'v',
     connectorId: 'c1',
-    lobeUserId: 'u1',
+    northcxUserId: 'u1',
   });
   mockFindById.mockResolvedValue({
     id: 'c1',
@@ -256,7 +256,7 @@ describe('connector OAuth callback account check', () => {
         authorizationServerUrl: 'https://as',
         codeVerifier: 'v',
         connectorId: 'c1',
-        lobeUserId: 'u1',
+        northcxUserId: 'u1',
         workspaceId: 'ws1',
       });
     });
@@ -316,7 +316,7 @@ describe('connector OAuth callback', () => {
         outcome: 'created',
         success: true,
         synced: true,
-        type: 'lobe-connector-oauth',
+        type: 'northcx-connector-oauth',
       };
       expect(postMessage.mock.calls).toEqual([[expected, 'https://app.example.com']]);
       expect(openerPostMessage.mock.calls).toEqual(
@@ -347,7 +347,7 @@ describe('connector OAuth callback', () => {
       authorizationServerUrl: 'https://as',
       codeVerifier: 'v',
       connectorId: 'c1',
-      lobeUserId: 'u1',
+      northcxUserId: 'u1',
       linkTarget: { kind: 'new' },
     });
     mockListLinks.mockResolvedValue([{ id: 'lnk_early' }]);
@@ -423,7 +423,7 @@ describe('connector OAuth callback', () => {
       authorizationServerUrl: 'https://as',
       codeVerifier: 'v',
       connectorId: 'c1',
-      lobeUserId: 'u1',
+      northcxUserId: 'u1',
       workspaceId: 'ws1',
     });
 

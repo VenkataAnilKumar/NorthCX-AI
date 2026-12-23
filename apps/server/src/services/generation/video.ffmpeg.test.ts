@@ -23,7 +23,7 @@ describe('VideoGenerationService without ffmpeg', () => {
   });
 
   it('fails the generation with a request to install ffmpeg or deploy with Docker', async () => {
-    vi.stubEnv('FFMPEG_PATH', '/nonexistent/lobehub-test/ffmpeg');
+    vi.stubEnv('FFMPEG_PATH', '/nonexistent/northcx-test/ffmpeg');
     const service = new VideoGenerationService({} as any, 'user-1');
 
     await expect(service.processVideoForGeneration(VIDEO_DATA_URI)).rejects.toThrow(

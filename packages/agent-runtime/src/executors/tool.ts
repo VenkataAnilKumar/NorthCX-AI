@@ -827,7 +827,7 @@ export const callToolsBatch =
     // `updateTodos(index: 0)` edited a stale item. Todo calls share the ordered
     // lane, so each reads the list (and streak) the previous one left behind —
     // through both `currentTodos` (server) and `stepContext.todos`, which the
-    // client transport hands to the lobe-agent client executor.
+    // client transport hands to the northcx-agent client executor.
     let batchTodos: ReturnType<typeof normalizeTodosState>;
     // Streak per todo call in emission order: todo siblings before it extend
     // the history streak, any other call before it resets it.

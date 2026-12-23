@@ -1,7 +1,7 @@
 import debug from 'debug';
 import * as Y from 'yjs';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { DocumentService } from '@/server/services/document';
 import type { DocumentHistorySaveSource } from '@/server/services/document/types';
 import {
@@ -27,7 +27,7 @@ import {
   type PageWriter,
 } from './session';
 
-const log = debug('lobe-server:page-collab:room');
+const log = debug('northcx-server:page-collab:room');
 
 /**
  * The largest room a body write still loads. The agent gateway refuses an update
@@ -74,7 +74,7 @@ export class RoomPageSessions implements PageSessions {
   private readonly documentService: DocumentService;
 
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly writer: PageWriter,
   ) {
     this.documentService = new DocumentService(db, writer.userId, writer.workspaceId);

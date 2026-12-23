@@ -19,7 +19,7 @@ import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 import { z } from 'zod';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 import { describeLine } from '@/server/services/conversationWake/conversation';
 import type {
@@ -28,7 +28,7 @@ import type {
   WakeClassify,
 } from '@/server/services/conversationWake/policies/classifier';
 
-const log = debug('lobe-server:bot:wake-classifier');
+const log = debug('northcx-server:bot:wake-classifier');
 
 const ClassificationSchema = z.object({
   addressedToBot: z.number().min(0).max(1),
@@ -48,7 +48,7 @@ const RUNTIME_TTL_MS = 5 * 60 * 1000;
 
 export interface CreateWakeClassifyOptions {
   agentId?: string;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /**
    * `decision` asks a decision model typed questions (fast, a probability per answer); `chat`
    * asks a chat model for JSON through `generateObject`. Defaults to the deployment's choice.

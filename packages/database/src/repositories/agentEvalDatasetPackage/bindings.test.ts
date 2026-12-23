@@ -17,7 +17,7 @@ const pack = (): AgentEvalDatasetPackage => ({
   environments: [
     { config: { mock: { services: ['notion', 'calendar'] } }, key: 'shared', name: 'Shared mock' },
   ],
-  format: 'lobehub-eval-dataset',
+  format: 'northcx-eval-dataset',
   version: 1,
 });
 
@@ -53,7 +53,7 @@ describe('dataset connection bindings', () => {
     const input = pack();
     input.connections = { mock: { name: 'Mock', url: 'https://mock.test/mcp/a/notion' } };
     input.environments[0].connectionBindings = {
-      notion: { connectionKey: 'mock', transport: 'lobe-bench' },
+      notion: { connectionKey: 'mock', transport: 'northcx-bench' },
     };
     const stored = { credentials: 'sealed', name: 'Mock', url: 'https://mock.test/mcp/a/notion' };
     const bound = bindDatasetPackage(input, undefined, {
@@ -62,7 +62,7 @@ describe('dataset connection bindings', () => {
     });
     expect(bound.environments[0].config.connections).toEqual({ notion: stored });
     expect(bound.environments[0].config.connectorBindings).toEqual({
-      notion: { connectorId: 'env:envShared:notion', transport: 'lobe-bench' },
+      notion: { connectorId: 'env:envShared:notion', transport: 'northcx-bench' },
     });
   });
 

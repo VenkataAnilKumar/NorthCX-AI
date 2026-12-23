@@ -1,5 +1,5 @@
 import type { AgentRunLlmExecutor } from '@northcx/agent-runtime';
-import { isCallSubAgentCall } from '@northcx/builtin-tool-lobe-agent';
+import { isCallSubAgentCall } from '@northcx/builtin-tool-northcx-agent';
 import type {
   CancelVirtualSubAgentParams,
   CancelVirtualSubAgentResult,
@@ -7,7 +7,7 @@ import type {
   ExecSubAgentParams,
   ExecSubAgentResult,
   ExecVirtualSubAgentParams,
-  LobeAgentChatConfig,
+  NorthCXAgentChatConfig,
   ThreadMetadata,
   UserInterventionConfig,
 } from '@northcx/types';
@@ -38,7 +38,7 @@ import type { InternalExecAgentParams } from './types';
 
 const HEADLESS_INTERVENTION: UserInterventionConfig = { approvalMode: 'headless' };
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 export interface SubAgentRunDeps {
   agentOperationModel: AgentOperationModel;
@@ -79,7 +79,7 @@ export interface ExecAgentThreadRunOptions {
    * the spawned run, merged over the executing agent's own chatConfig.
    * Only set by the callSubAgent path.
    */
-  chatConfig?: Partial<LobeAgentChatConfig> | null;
+  chatConfig?: Partial<NorthCXAgentChatConfig> | null;
   /**
    * Device the spawned run inherits from its parent, forwarded to execAgent as
    * `deviceId` / `localDeviceId`. Only set by the callSubAgent path; see
@@ -348,7 +348,7 @@ const waitForRunToStop = async (
 
 /**
  * Stop a running `callSubAgent` child on behalf of the agent that dispatched it
- * (`lobe-agent.cancelSubAgent`). Only the dispatcher's own sub-agents in the
+ * (`northcx-agent.cancelSubAgent`). Only the dispatcher's own sub-agents in the
  * same topic can be cancelled.
  *
  * The run is interrupted like a user Stop: it ends at its next step boundary

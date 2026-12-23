@@ -74,18 +74,18 @@ describe.runIf(hostSupportsJobs)('contained managed command', () => {
     const env = {
       CLOUD_DATABASE_URL: 'fixture-cloud',
       DATABASE_URL: 'fixture-db',
-      LOBEHUB_DATABASE_URL: 'fixture-platform-db',
+      NORTHCX_DATABASE_URL: 'fixture-platform-db',
       MARKET_DATABASE_URL: 'fixture-market',
     };
     await writeFile(
       path.join(dir, 'fixture-tool'),
-      `#!/bin/sh\nset -eu\n: "\${DATABASE_URL:?}" "\${CLOUD_DATABASE_URL:?}" "\${MARKET_DATABASE_URL:?}" "\${LOBEHUB_DATABASE_URL:?}"\n[ "$SSL_CERT_FILE" = /fixture/ca ] && [ -z "\${LOBEHUB_MANAGED_DEVICE_SECRET+x}" ] && [ -z "\${LOBEHUB_JWT+x}" ] && printf 'ready'\n`,
+      `#!/bin/sh\nset -eu\n: "\${DATABASE_URL:?}" "\${CLOUD_DATABASE_URL:?}" "\${MARKET_DATABASE_URL:?}" "\${NORTHCX_DATABASE_URL:?}"\n[ "$SSL_CERT_FILE" = /fixture/ca ] && [ -z "\${NORTHCX_MANAGED_DEVICE_SECRET+x}" ] && [ -z "\${NORTHCX_JWT+x}" ] && printf 'ready'\n`,
       { mode: 0o755 },
     );
     vi.stubEnv('PATH', `${dir}:${process.env.PATH}`);
     vi.stubEnv('SSL_CERT_FILE', '/fixture/ca');
-    vi.stubEnv('LOBEHUB_MANAGED_DEVICE_SECRET', 'fixture-never-forward');
-    vi.stubEnv('LOBEHUB_JWT', 'other-never-forward');
+    vi.stubEnv('NORTHCX_MANAGED_DEVICE_SECRET', 'fixture-never-forward');
+    vi.stubEnv('NORTHCX_JWT', 'other-never-forward');
     const result = await runCredentialCommand({
       ...job,
       cwd: dir,
@@ -99,7 +99,7 @@ describe.runIf(hostSupportsJobs)('contained managed command', () => {
 
   it.each([
     'PATH',
-    'LOBEHUB_CLI_API_KEY',
+    'NORTHCX_CLI_API_KEY',
     'LD_PRELOAD',
     'NODE_OPTIONS',
     'BASH_ENV',

@@ -37,7 +37,7 @@ import {
 import type { RelayDeadline, StoredRelayBatch } from './RelayBatchReader';
 import { RelayBatchReader } from './RelayBatchReader';
 
-const log = debug('lobe-server:agent-runtime:llm-relay');
+const log = debug('northcx-server:agent-runtime:llm-relay');
 
 export interface RelayModelRuntimeParams {
   /** Assistant message the attempt streams into, for the client's local rendering. */

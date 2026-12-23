@@ -9,7 +9,7 @@
  *
  * Names are deliberately plain and common: they should read as a person, not as
  * a product. Nothing here may collide with an assistant brand (Siri, Alexa,
- * Claude, Gemini, ...) or with LobeHub's own naming.
+ * Claude, Gemini, ...) or with NorthCX's own naming.
  *
  * Chinese names are a fixed two characters shaped like an assistant ("小满",
  * "朵朵"); every other language draws from a flat pool of common given names. Languages

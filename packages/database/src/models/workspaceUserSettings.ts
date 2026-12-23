@@ -13,7 +13,7 @@ import { and, eq, isNull } from 'drizzle-orm';
 
 import { MAX_PINNED_ORDER_ITEMS } from '../repositories/home/pinnedOrder';
 import { workspaceMembers, workspaceUserSettings } from '../schemas/workspace';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 
 /**
  * `patch` merged on top of `current`. Top-level keys replace; per-agent and
@@ -106,11 +106,11 @@ const mergePreferencePatch = (
  * and callers fall through to defaults on read.
  */
 export class WorkspaceUserSettingsModel {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
   private readonly workspaceId: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

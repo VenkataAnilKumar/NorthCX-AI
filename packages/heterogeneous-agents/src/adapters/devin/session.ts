@@ -21,7 +21,7 @@ import { parseTraeAcpModelCatalog } from '../trae/session';
 
 const TRANSPORT = 'devin-acp' as const;
 
-// LobeHub 内的 Devin 会话模式不对外暴露：恒为 bypass。
+// NorthCX 内的 Devin 会话模式不对外暴露：恒为 bypass。
 const DEVIN_FORCED_SESSION_MODE = 'bypass';
 
 // Devin's CLI exposes thinking variants, while ACP exposes one representative
@@ -225,8 +225,8 @@ export class DevinAcpSession extends AcpAgentSession<
     return {
       clientCapabilities: { fs: { readTextFile: false, writeTextFile: false }, terminal: false },
       clientInfo: {
-        name: 'lobehub',
-        title: 'LobeHub',
+        name: 'northcx',
+        title: 'NorthCX',
         version: this.options.clientVersion,
       },
       protocolVersion: ACP_PROTOCOL_VERSION,

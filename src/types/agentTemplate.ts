@@ -24,7 +24,7 @@ export const MARKETPLACE_CATEGORY_VALUES = Object.values(MarketplaceCategory);
  * A curated agent template offered by the marketplace.
  */
 export interface AgentTemplate {
-  /** Who published it in the marketplace (LobeHub for the curated set). */
+  /** Who published it in the marketplace (NorthCX for the curated set). */
   author?: string;
   /** Optional emoji or image URL — falls back to a category default in the UI. */
   avatar?: string;

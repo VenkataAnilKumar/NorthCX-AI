@@ -2,7 +2,7 @@
 
 import {
   createModal,
-  // oxlint-disable-next-line stylex-migration/no-emotion-styles -- needs lobe-ui slot: createModal panel
+  // oxlint-disable-next-line stylex-migration/no-emotion-styles -- needs @lobehub/ui slot: createModal panel
   createStaticStyles,
   cx,
   Flexbox,

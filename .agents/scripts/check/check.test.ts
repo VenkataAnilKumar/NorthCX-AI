@@ -9,7 +9,7 @@ import { alintScopeArgs, keepSelectedFiles, parseAlintJson } from './alint';
 import { diffStat, renderDiffsForStdout } from './autofix';
 import { parseRenames } from './base';
 import { checkFileSizes, countLines } from './fileSize';
-import { lobehubPipelines } from './pipelines';
+import { northcxPipelines } from './pipelines';
 import {
   findVitestConfigDir,
   isTestFile,
@@ -26,7 +26,7 @@ import { compactVitestOutput } from './vitest';
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 
 describe('resolveMount', () => {
-  const root: RepoMount = { dir: '', pipelines: lobehubPipelines };
+  const root: RepoMount = { dir: '', pipelines: northcxPipelines };
   const sub: RepoMount = { dir: 'vendor/sub', pipelines: [] };
   const repos = [root, sub];
 
@@ -51,20 +51,20 @@ describe('resolveMount', () => {
 
 describe('pipelineFor', () => {
   it('maps ts/tsx to the oxlint+prettier pipeline and css to stylelint+prettier', () => {
-    const pipeline = pipelineFor(lobehubPipelines, 'src/auth.ts');
+    const pipeline = pipelineFor(northcxPipelines, 'src/auth.ts');
     expect(pipeline?.tools.map(([tool]) => tool)).toEqual(['oxlint', 'prettier']);
-    expect(pipelineFor(lobehubPipelines, 'src/a.module.css')?.tools.map(([tool]) => tool)).toEqual([
+    expect(pipelineFor(northcxPipelines, 'src/a.module.css')?.tools.map(([tool]) => tool)).toEqual([
       'stylelint',
       'prettier',
     ]);
   });
 
   it('maps md to remark+prettier and json to prettier only', () => {
-    expect(pipelineFor(lobehubPipelines, 'AGENTS.md')?.tools.map(([tool]) => tool)).toEqual([
+    expect(pipelineFor(northcxPipelines, 'AGENTS.md')?.tools.map(([tool]) => tool)).toEqual([
       'remark',
       'prettier',
     ]);
-    expect(pipelineFor(lobehubPipelines, 'package.json')?.tools.map(([tool]) => tool)).toEqual([
+    expect(pipelineFor(northcxPipelines, 'package.json')?.tools.map(([tool]) => tool)).toEqual([
       'prettier',
     ]);
   });
@@ -73,19 +73,19 @@ describe('pipelineFor', () => {
     // Vendored skills such as `.agents/skills/example/scripts/*.mjs` are
     // ignored by oxlint; without this flag it exits 1 with "No files found".
     for (const file of ['a.mjs', 'a.js', 'a.ts']) {
-      const oxlint = pipelineFor(lobehubPipelines, file)?.tools.find(([tool]) => tool === 'oxlint');
+      const oxlint = pipelineFor(northcxPipelines, file)?.tools.find(([tool]) => tool === 'oxlint');
       expect(oxlint).toContain('--no-error-on-unmatched-pattern');
     }
   });
 
   it('returns null for extensions with no pipeline', () => {
-    expect(pipelineFor(lobehubPipelines, '.github/workflows/ci.yml')).toBeNull();
-    expect(pipelineFor(lobehubPipelines, 'image.png')).toBeNull();
+    expect(pipelineFor(northcxPipelines, '.github/workflows/ci.yml')).toBeNull();
+    expect(pipelineFor(northcxPipelines, 'image.png')).toBeNull();
     expect(pipelineFor([], 'a.ts')).toBeNull();
   });
 });
 
-describe('lobehubPipelines drift', () => {
+describe('northcxPipelines drift', () => {
   /**
    * Guards the handwritten mirror in pipelines.ts against drifting from the
    * real lint-staged config in package.json. Compares tool-name sequences
@@ -109,7 +109,7 @@ describe('lobehubPipelines drift', () => {
       const expected = commands.map((command) => command.split(' ')[0]);
       for (const ext of globExts(glob)) {
         expect(
-          pipelineFor(lobehubPipelines, `sample${ext}`)?.tools.map(([tool]) => tool),
+          pipelineFor(northcxPipelines, `sample${ext}`)?.tools.map(([tool]) => tool),
           `lint-staged "${glob}" (${ext})`,
         ).toEqual(expected);
       }
@@ -375,7 +375,7 @@ describe('parseAlintJson', () => {
           filePath: '/repo/apps/server/src/services/x.ts',
           loc: { start: { column: 0, line: 12 } },
           message: 'Promise.all fans out over rows\nSuggestion: use pMap',
-          ruleId: 'lobehub/pmap-over-promise-all',
+          ruleId: 'northcx/pmap-over-promise-all',
           severity: 'warn',
         },
       ],
@@ -387,7 +387,7 @@ describe('parseAlintJson', () => {
         file: 'apps/server/src/services/x.ts',
         line: 12,
         message: 'Promise.all fans out over rows',
-        rule: 'lobehub/pmap-over-promise-all',
+        rule: 'northcx/pmap-over-promise-all',
         severity: 'warning',
       },
     ]);
@@ -404,7 +404,7 @@ describe('alint scope', () => {
     file,
     line: 383,
     message: 'transaction writes two tables',
-    rule: 'lobehub/no-transactions-in-models',
+    rule: 'northcx/no-transactions-in-models',
     severity: 'error' as const,
   });
 

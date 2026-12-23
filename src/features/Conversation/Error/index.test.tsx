@@ -1,6 +1,6 @@
-import type * as lobechatConstModule from '@northcx/const';
+import type * as northcxConstModule from '@northcx/const';
 import { HeterogeneousAgentSessionErrorCode } from '@northcx/electron-client-ipc';
-import type * as lobechatTypesModule from '@northcx/types';
+import type * as northcxTypesModule from '@northcx/types';
 import { AgentRuntimeErrorType, ChatErrorType } from '@northcx/types';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
@@ -47,13 +47,13 @@ const businessErrorContentMock = vi.hoisted(() =>
 );
 
 vi.mock('@northcx/const', async (importOriginal) => {
-  const actual = (await importOriginal()) as typeof lobechatConstModule;
+  const actual = (await importOriginal()) as typeof northcxConstModule;
 
   return { ...actual, isDesktop: true };
 });
 
 vi.mock('@northcx/types', async (importOriginal) => {
-  const actual = (await importOriginal()) as typeof lobechatTypesModule;
+  const actual = (await importOriginal()) as typeof northcxTypesModule;
 
   return {
     ...actual,
@@ -1106,7 +1106,7 @@ describe('ErrorMessageExtra', () => {
       <ErrorMessageWithContent
         data={{
           error: {
-            body: { diagnostics: { cost: 5.980_015, provider: 'lobehub' } },
+            body: { diagnostics: { cost: 5.980_015, provider: 'northcx' } },
             message: 'The model provider returned an empty completion.',
             type: AgentRuntimeErrorType.ModelEmptyCompletion,
           } as any,

@@ -1,7 +1,7 @@
 import type { UserPreference } from '@northcx/types';
 
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 /**
  * Reads the Labs → Self-evolving switch out of a loaded user preference.
@@ -47,7 +47,7 @@ export const primeAgentSignalUserGateCache = (
   });
 };
 
-const readSelfLearningSwitch = async (db: LobeChatDatabase, userId: string) => {
+const readSelfLearningSwitch = async (db: NorthCXDatabase, userId: string) => {
   try {
     const preference = await new UserModel(db, userId).getUserPreference();
 
@@ -76,7 +76,7 @@ const readSelfLearningSwitch = async (db: LobeChatDatabase, userId: string) => {
  * - `true` only when the user turned the Labs switch on; read failures resolve to `false`
  */
 export const isAgentSignalEnabledForUser = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   options: { preference?: Pick<UserPreference, 'lab'> | null } = {},
 ): Promise<boolean> => {
@@ -119,7 +119,7 @@ export const isNightlyReviewEnabledInPreference = (
  * - `true` unless the user switched nightly review off; read failures resolve to `false`
  */
 export const isNightlyReviewEnabledForUser = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
 ): Promise<boolean> => {
   try {

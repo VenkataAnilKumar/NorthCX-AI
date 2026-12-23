@@ -98,7 +98,7 @@ describe('AcceptanceService decision gating', () => {
     mocks.listByAcceptance.mockResolvedValue([{ id: 'run-1', roundIndex: 1 }]);
   });
 
-  it('creates a standalone acceptance without resolving a LobeHub task, topic, or document', async () => {
+  it('creates a standalone acceptance without resolving a NorthCX task, topic, or document', async () => {
     mocks.ensureForSubject.mockResolvedValue({ id: 'acc-standalone' });
 
     await service().ensureForSubject('standalone', 'external-delivery-1', {

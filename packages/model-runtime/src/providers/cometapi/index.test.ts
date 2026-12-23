@@ -2,7 +2,7 @@
 import { ModelProvider } from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { LobeCometAPIAI, params } from './index';
+import { NorthCXCometAPIAI, params } from './index';
 
 const loadModelsMock = vi.hoisted(() => vi.fn().mockResolvedValue([]));
 
@@ -11,11 +11,11 @@ vi.mock('@northcx/business-model-bank/model-config', () => ({
 }));
 
 // Custom feature tests
-describe('LobeCometAPIAI - custom features', () => {
-  let instance: InstanceType<typeof LobeCometAPIAI>;
+describe('NorthCXCometAPIAI - custom features', () => {
+  let instance: InstanceType<typeof NorthCXCometAPIAI>;
 
   beforeEach(() => {
-    instance = new LobeCometAPIAI({ apiKey: 'test_api_key' });
+    instance = new NorthCXCometAPIAI({ apiKey: 'test_api_key' });
     vi.spyOn(instance['client'].chat.completions, 'create').mockResolvedValue(
       new ReadableStream() as any,
     );

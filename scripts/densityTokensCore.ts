@@ -20,7 +20,7 @@ const THEME_RELATIVE_PATH = 'src/styles/densityTheme.ts';
 const VARS_RELATIVE_PATH = 'src/styles/densityVars.ts';
 
 export const toVarName = (key: string): string =>
-  `--lobe-density-${key.replaceAll(/[A-Z]/g, (char) => `-${char.toLowerCase()}`)}`;
+  `--northcx-density-${key.replaceAll(/[A-Z]/g, (char) => `-${char.toLowerCase()}`)}`;
 
 const scaleEntryKeys = (): DensityTokenKey[] =>
   (Object.keys(DENSITY_SCALE.loose) as DensityTokenKey[]).sort((a, b) =>
@@ -31,7 +31,7 @@ const scaleEntryKeys = (): DensityTokenKey[] =>
 export const DENSITY_VARS: string[] = scaleEntryKeys().map(toVarName);
 
 /**
- * `defineVars` keys are the literal `--lobe-density-*` names (global.css overrides them by
+ * `defineVars` keys are the literal `--northcx-density-*` names (global.css overrides them by
  * name), so the VarGroup exposes those strings as properties. densityVars.ts carries the
  * camelCase handles over the same variables; `stylex-enforce` forbids exporting anything but
  * variables from the defineVars module, hence the separate file.

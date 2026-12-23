@@ -12,7 +12,7 @@ const key = z.string().trim().min(1).max(200);
 const portableEnvironmentSchema = evalCaseEnvironmentSchema.omit({ connectorBindings: true });
 const connectionReferenceSchema = z.record(
   key,
-  z.object({ connectionKey: key, transport: z.enum(['mcp', 'lobe-bench']).optional() }).strict(),
+  z.object({ connectionKey: key, transport: z.enum(['mcp', 'northcx-bench']).optional() }).strict(),
 );
 const credentialValue = z
   .string()
@@ -132,7 +132,7 @@ export const datasetPackageSchema = z
       )
       .max(500)
       .default([]),
-    format: z.literal('lobehub-eval-dataset'),
+    format: z.literal('northcx-eval-dataset'),
     version: z.literal(1),
   })
   .strict()

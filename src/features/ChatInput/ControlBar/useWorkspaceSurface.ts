@@ -1,5 +1,5 @@
 import { isDesktop } from '@northcx/const';
-import type { LobeAgentAgencyConfig } from '@northcx/types';
+import type { NorthCXAgentAgencyConfig } from '@northcx/types';
 
 import { resolveExecutionTarget } from '@/helpers/executionTarget';
 import { useIsGatewayModeEnabled } from '@/helpers/gatewayMode';
@@ -30,7 +30,7 @@ export type WorkspaceSurface = 'cloudRepo' | 'sandbox' | 'workingDirectory';
 
 export interface ResolveWorkspaceSurfaceParams {
   /** The EFFECTIVE config — shared row merged with this member's device override. */
-  agencyConfig: LobeAgentAgencyConfig | undefined;
+  agencyConfig: NorthCXAgentAgencyConfig | undefined;
   /** Heterogeneous agents always run inside a working directory. */
   alwaysShowWorkspace: boolean;
   /** See `ResolveExecutionTargetOptions.clientExecutionAvailable` (`isDesktop` in the UI). */

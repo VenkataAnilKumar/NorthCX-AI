@@ -3,7 +3,7 @@ import type { DocumentItem } from '@northcx/database/schemas';
 import { renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { DocumentSourceType, type LobeDocument } from '@/types/document';
+import { DocumentSourceType, type NorthCXDocument } from '@/types/document';
 
 import { pageActions } from './action';
 import { PAGE_LIST_KEY } from './projection';
@@ -53,7 +53,7 @@ const row = (id: string, overrides: Partial<DocumentItem> = {}): DocumentItem =>
     ...overrides,
   }) as unknown as DocumentItem;
 
-const lobeDoc = (id: string, overrides: Partial<LobeDocument> = {}): LobeDocument => ({
+const northcxDoc = (id: string, overrides: Partial<NorthCXDocument> = {}): NorthCXDocument => ({
   content: null,
   createdAt: new Date('2026-01-01T00:00:00.000Z'),
   editorData: null,
@@ -115,7 +115,7 @@ describe('pageActions — useFetchDocuments', () => {
       total: 2,
     });
 
-    const page = (await call.fetcher()) as { items: LobeDocument[]; total: number };
+    const page = (await call.fetcher()) as { items: NorthCXDocument[]; total: number };
 
     expect(documentService.queryDocuments).toHaveBeenCalledWith({
       current: 0,
@@ -125,7 +125,7 @@ describe('pageActions — useFetchDocuments', () => {
     });
     expect(page.total).toBe(2);
     expect(page.items.map((item) => item.id)).toEqual(['docs_a', 'docs_b']);
-    // Rows are converted at the boundary, so the whole store speaks LobeDocument.
+    // Rows are converted at the boundary, so the whole store speaks NorthCXDocument.
     expect(page.items[0].createdAt).toBeInstanceOf(Date);
     // `filename` follows the display title, mirroring the old row converter.
     expect(page.items[0].filename).toBe('docs_a');
@@ -144,7 +144,7 @@ describe('pageActions — useFetchDocuments', () => {
       total: 3,
     });
 
-    const page = (await call.fetcher()) as { items: LobeDocument[] };
+    const page = (await call.fetcher()) as { items: NorthCXDocument[] };
 
     // An HTML page is a page too; an arbitrary upload is not.
     expect(page.items.map((item) => item.id)).toEqual(['docs_page', 'docs_html']);
@@ -179,7 +179,7 @@ describe('pageActions — useFetchPageSection', () => {
       total: 3,
     });
 
-    const docs = (await call.fetcher()) as LobeDocument[];
+    const docs = (await call.fetcher()) as NorthCXDocument[];
 
     expect(documentService.queryDocuments).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -222,7 +222,7 @@ describe('pageActions — section view options', () => {
       total: 1,
     });
 
-    const page = (await call.fetcher()) as { items: LobeDocument[] };
+    const page = (await call.fetcher()) as { items: NorthCXDocument[] };
 
     expect(documentService.queryDocuments).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -244,7 +244,7 @@ describe('pageActions — preHydrate', () => {
       data: {
         currentPage: 0,
         hasMore: true,
-        items: [lobeDoc('docs_a'), lobeDoc('docs_b')],
+        items: [northcxDoc('docs_a'), northcxDoc('docs_b')],
         pageSize: 20,
         total: 51,
       },
@@ -295,7 +295,7 @@ describe('pageActions — loadMoreDocuments', () => {
         [PAGE_LIST_KEY]: {
           currentPage: 0,
           hasMore: true,
-          items: [lobeDoc('docs_a')],
+          items: [northcxDoc('docs_a')],
           pageSize: 20,
           total: 2,
         },
@@ -322,7 +322,7 @@ describe('pageActions — loadMoreDocuments', () => {
         [PAGE_LIST_KEY]: {
           currentPage: 0,
           hasMore: true,
-          items: [lobeDoc('docs_a')],
+          items: [northcxDoc('docs_a')],
           pageSize: 20,
           total: 3,
         },
@@ -344,7 +344,7 @@ describe('pageActions — loadMoreDocuments', () => {
         [PAGE_LIST_KEY]: {
           currentPage: 0,
           hasMore: false,
-          items: [lobeDoc('docs_a')],
+          items: [northcxDoc('docs_a')],
           pageSize: 20,
           total: 1,
         },
@@ -364,7 +364,7 @@ describe('pageActions — upsertDocument', () => {
         [PAGE_LIST_KEY]: {
           currentPage: 0,
           hasMore: false,
-          items: [lobeDoc('docs_a', { title: 'Old title' })],
+          items: [northcxDoc('docs_a', { title: 'Old title' })],
           pageSize: 20,
           total: 1,
         },

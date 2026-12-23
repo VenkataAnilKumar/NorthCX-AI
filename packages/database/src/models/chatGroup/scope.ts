@@ -1,11 +1,11 @@
 import { chatGroups, chatGroupsAgents } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import type { ChatGroupModel } from './index';
 
 /** The caller identity every `ChatGroupModel` query is scoped by. */
 export interface ChatGroupContext {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /**
    * The model instance itself. A module function that builds on a public read calls it through
    * here, so the call still dispatches through the instance as `this.<method>` did.

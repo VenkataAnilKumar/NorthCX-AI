@@ -5,7 +5,7 @@ import { and, eq, inArray, isNotNull, isNull, notInArray, type SQL, sql } from '
 import type { AgentOperationError } from '../../schemas/agentOperations';
 import { agentOperations } from '../../schemas/agentOperations';
 import { tasks, taskTopics } from '../../schemas/task';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { notTrashed } from '../../utils/softDelete';
 
 /**
@@ -40,7 +40,7 @@ export interface OrphanedRunningTopic {
 // Tasks eligible for cron-based dispatch.
 // Excludes terminal/paused/running — `paused` requires user attention,
 // `running` is already in flight (and `runTask` would CONFLICT anyway).
-export const getScheduledTasks = async (db: LobeChatDatabase): Promise<TaskItem[]> => {
+export const getScheduledTasks = async (db: NorthCXDatabase): Promise<TaskItem[]> => {
   return db
     .select()
     .from(tasks)
@@ -65,7 +65,7 @@ export const getScheduledTasks = async (db: LobeChatDatabase): Promise<TaskItem[
  * the first delivery is still queued.
  */
 export const swapDispatchedScheduleOccurrence = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   taskId: string,
   expected: string | null,
   next: string | null,
@@ -90,7 +90,7 @@ export const swapDispatchedScheduleOccurrence = async (
 // Only checks tasks that have both lastHeartbeatAt and heartbeatTimeout set.
 // `scope` narrows the scan to one caller's tasks; omit it only for the global
 // cron sweep.
-export const findStuckTasks = async (db: LobeChatDatabase, scope?: SQL): Promise<TaskItem[]> => {
+export const findStuckTasks = async (db: NorthCXDatabase, scope?: SQL): Promise<TaskItem[]> => {
   return db
     .select()
     .from(tasks)
@@ -122,7 +122,7 @@ export const findStuckTasks = async (db: LobeChatDatabase, scope?: SQL): Promise
  * been over for longer than any delivery lag is treated as orphaned.
  */
 export const findOrphanedRunningTopics = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   options: { limit?: number; staleBefore: Date },
 ): Promise<OrphanedRunningTopic[]> => {
   const { limit = 200, staleBefore } = options;
@@ -197,7 +197,7 @@ export interface InterruptedRunningTopic {
  * when the row has not been handed to the run that is doing the work.
  */
 export const findInterruptedRunningTopics = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   options: { limit?: number; staleBefore: Date },
 ): Promise<InterruptedRunningTopic[]> => {
   const { limit = 200, staleBefore } = options;

@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
-const FORWARD_TOKEN_CONTEXT = 'lobehub:wechat-webhook';
+const FORWARD_TOKEN_CONTEXT = 'northcx:wechat-webhook';
 
 /**
  * Bearer token a polling relay sends when it forwards iLink messages to the
@@ -9,7 +9,7 @@ const FORWARD_TOKEN_CONTEXT = 'lobehub:wechat-webhook';
  * webhook token from it means only such a relay can produce it.
  *
  * Message relays outside this repository compute the same value:
- * hex(HMAC-SHA256(key = botToken, data = "lobehub:wechat-webhook")).
+ * hex(HMAC-SHA256(key = botToken, data = "northcx:wechat-webhook")).
  */
 export function deriveWechatWebhookToken(botToken: string): string {
   return createHmac('sha256', botToken).update(FORWARD_TOKEN_CONTEXT).digest('hex');

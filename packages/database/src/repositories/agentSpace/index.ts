@@ -9,7 +9,7 @@ import {
   documents,
   knowledgeBases,
 } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { NorthCXDatabase, Transaction } from '../../type';
 import { isDedicatedToAgentWhere } from '../../utils/agentDocumentsOwnership';
 import { AGENT_SPACE_TYPE } from '../../utils/agentSpaceOwnership';
 import { notTrashed } from '../../utils/softDelete';
@@ -17,7 +17,7 @@ import { buildWorkspaceWhere } from '../../utils/workspace';
 
 const DEFAULT_MIGRATION_BATCH_SIZE = 200;
 
-type Db = LobeChatDatabase | Transaction;
+type Db = NorthCXDatabase | Transaction;
 
 /**
  * Documents the agent wrote for itself through the ordinary create path: the
@@ -60,7 +60,7 @@ export interface AgentSpaceMigrationResult {
  */
 export class AgentSpaceRepository {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}

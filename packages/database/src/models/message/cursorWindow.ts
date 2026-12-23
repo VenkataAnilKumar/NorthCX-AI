@@ -2,7 +2,7 @@ import type { SQL } from 'drizzle-orm';
 import { and, asc, desc, gt, gte, isNull, lt, or, sql } from 'drizzle-orm';
 
 import { messages } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import type { MessageGroupNodeWindow, MessageRoundCursor } from './types';
 
 export interface RowBound {
@@ -64,7 +64,7 @@ export const messageAtOrAfter = (bound: RowBound) =>
  * folded into a message group never count toward the window.
  */
 const resolveBackwardRoundWindow = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   {
     countBudget,
     cursor,
@@ -153,7 +153,7 @@ const resolveBackwardRoundWindow = async (
  * row in it (the next cursor).
  */
 const resolveForwardRoundWindow = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   {
     countBudget,
     cursor,
@@ -220,7 +220,7 @@ export interface CursorPageWindow {
  * window walk.
  */
 export const resolveCursorPageWindow = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   {
     countBudget,
     cursor,

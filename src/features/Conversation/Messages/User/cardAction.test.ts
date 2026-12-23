@@ -157,7 +157,7 @@ describe('inline cards', () => {
     const id = 'inline_msg_titled_0';
     const drawn = validateSurface(
       (
-        await import('@/features/Conversation/Markdown/plugins/LobeA2ui/inlineSurface')
+        await import('@/features/Conversation/Markdown/plugins/NorthCXA2ui/inlineSurface')
       ).parseInlineSurface(titled, {
         lenient: true,
         surfaceId: id,

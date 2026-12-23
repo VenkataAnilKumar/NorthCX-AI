@@ -1,13 +1,13 @@
 import { z } from 'zod';
 
-import { LobeChatPluginApiSchema, MetaSchema } from '../tool/builtin';
+import { MetaSchema, NorthCXPluginApiSchema } from '../tool/builtin';
 
 /** Model-facing contract only. Addresses, credentials and execution routing live in bindings. */
 export const evalToolManifestSchema = z
   .object({
     api: z
       .array(
-        LobeChatPluginApiSchema.pick({ name: true, description: true, parameters: true })
+        NorthCXPluginApiSchema.pick({ name: true, description: true, parameters: true })
           .strict()
           .refine(
             (api) => !api.name.includes('____'),

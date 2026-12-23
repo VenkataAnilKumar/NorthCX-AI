@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import type { ILobeAgentRuntimeErrorType } from '../../agentRuntime';
+import type { INorthCXAgentRuntimeErrorType } from '../../agentRuntime';
 import type { ErrorType } from '../../fetch';
 import type { IToolErrorType } from '../../tool/error';
 
@@ -93,7 +93,7 @@ export interface ChatMessageError {
   /** Transport-level retryability hint. */
   retryable?: boolean;
   severity?: ChatMessageErrorSeverity;
-  type: ErrorType | IToolErrorType | ILobeAgentRuntimeErrorType;
+  type: ErrorType | IToolErrorType | INorthCXAgentRuntimeErrorType;
 }
 
 export const ChatMessageErrorSchema = z.object({

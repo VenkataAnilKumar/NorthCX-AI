@@ -384,7 +384,7 @@ class SlackSocketModeClient implements PlatformClient {
 
       const chatConfig: any = {
         adapters: { slack: adapter },
-        userName: `lobehub-gateway-${this.applicationId}`,
+        userName: `northcx-gateway-${this.applicationId}`,
       };
 
       if (this.context.redisClient) {

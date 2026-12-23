@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import {
   AGGREGATE_THRESHOLD,
-  REVIEW_MARKER,
   findingMarker,
+  REVIEW_MARKER,
   toAnnotations,
   toConclusion,
   toFindingComments,
@@ -17,7 +17,7 @@ const diagnostic = (overrides: Record<string, unknown> = {}) => ({
   filePath: '/repo/apps/server/src/services/x.ts',
   loc: { start: { column: 0, line: 12 } },
   message: 'Promise.all fans out over rows | unbounded\nSuggestion: use pMap with a cap',
-  ruleId: 'lobehub/pmap-over-promise-all',
+  ruleId: 'northcx/pmap-over-promise-all',
   severity: 'error' as const,
   ...overrides,
 });
@@ -29,7 +29,7 @@ describe('toFindings', () => {
         diagnostics: [
           diagnostic({
             filePath: '/repo/src/a.tsx',
-            ruleId: 'lobehub/no-mode-flags',
+            ruleId: 'northcx/no-mode-flags',
             severity: 'warn',
           }),
           diagnostic(),
@@ -159,7 +159,7 @@ describe('toFindingComments', () => {
         {
           diagnostics: [
             diagnostic({ message: 'first rule' }),
-            diagnostic({ message: 'second rule', ruleId: 'lobehub/no-mode-flags' }),
+            diagnostic({ message: 'second rule', ruleId: 'northcx/no-mode-flags' }),
             diagnostic({ message: 'first rule, again' }),
           ],
         },
@@ -214,14 +214,14 @@ describe('toFindingComments', () => {
 describe('toMarkdown', () => {
   it('renders a marked comment with a linked row per finding and escaped cells', () => {
     const markdown = toMarkdown(toFindings({ diagnostics: [diagnostic()] }, '/repo'), {
-      repo: 'lobehub/lobehub',
+      repo: 'northcx/northcx',
       runUrl: 'https://example.com/run',
       sha: 'abcdef1234567',
     });
     expect(markdown.startsWith(REVIEW_MARKER)).toBe(true);
     expect(markdown).toContain('### ❌ ALint · 1 error');
     expect(markdown).toContain(
-      '[`apps/server/src/services/x.ts:12`](https://github.com/lobehub/lobehub/blob/abcdef1234567/apps/server/src/services/x.ts#L12)',
+      '[`apps/server/src/services/x.ts:12`](https://github.com/northcx/northcx/blob/abcdef1234567/apps/server/src/services/x.ts#L12)',
     );
     expect(markdown).toContain('Promise.all fans out over rows \\| unbounded');
     expect(markdown).toContain('💡 use pMap with a cap');
@@ -229,7 +229,7 @@ describe('toMarkdown', () => {
   });
 
   it('renders a clean verdict when nothing was found', () => {
-    expect(toMarkdown([], { repo: 'lobehub/lobehub', sha: 'abcdef1234567' })).toContain(
+    expect(toMarkdown([], { repo: 'northcx/northcx', sha: 'abcdef1234567' })).toContain(
       '### ✅ ALint · No findings on the changed lines',
     );
   });
@@ -243,7 +243,7 @@ describe('toUsageLine', () => {
       usage: { inputTokens: 23_456, outputTokens: 789 },
     });
     expect(usage).toBe('12 model calls, 3 cached · 23,456 input / 789 output tokens');
-    expect(toMarkdown([], { repo: 'lobehub/lobehub', sha: 'abcdef1234567', usage })).toContain(
+    expect(toMarkdown([], { repo: 'northcx/northcx', sha: 'abcdef1234567', usage })).toContain(
       `· ${usage}</sub>`,
     );
   });

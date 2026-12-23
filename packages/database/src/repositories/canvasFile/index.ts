@@ -3,15 +3,15 @@ import { and, eq, inArray } from 'drizzle-orm';
 
 import { type CanvasBlobRecord, CanvasFileModel } from '../../models/canvasFile';
 import { globalFiles, works } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 
 export class CanvasFileRepository {
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private userId: string;
   private workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

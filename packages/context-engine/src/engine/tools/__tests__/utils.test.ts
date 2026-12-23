@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import type { LobeToolManifest } from '../types';
+import type { NorthCXToolManifest } from '../types';
 import { filterValidManifests, normalizeToolParameters, validateManifest } from '../utils';
 
 // Mock manifest schemas
-const mockBuiltinManifest: LobeToolManifest = {
+const mockBuiltinManifest: NorthCXToolManifest = {
   api: [
     {
       description: 'Built-in tool',

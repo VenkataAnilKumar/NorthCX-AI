@@ -4,13 +4,13 @@ import { mainAreaMetaRoutes } from '@/spa/router/desktopRouter.config.desktop';
 
 import { resolveNotificationAction } from './resolveNotificationAction';
 
-const env = { appOrigin: 'https://lobehub.com', desktopTabRoutes: mainAreaMetaRoutes };
+const env = { appOrigin: 'https://example.com', desktopTabRoutes: mainAreaMetaRoutes };
 
 describe('notification actions against the desktop tab route table', () => {
   it.each(['/invite/tok_123', '/onboarding'])('opens %s in the system browser', (actionUrl) => {
     expect(resolveNotificationAction(actionUrl, env)).toEqual({
       type: 'external',
-      url: `https://lobehub.com${actionUrl}`,
+      url: `https://example.com${actionUrl}`,
     });
   });
 

@@ -10,7 +10,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 import { canvasRuntimeEntries } from './plugins/vite/canvasRuntime';
 import { customBrandingLoadingScreen } from './plugins/vite/customBrandingLoadingScreen';
 import { viteEnvRestartKeys } from './plugins/vite/envRestartKeys';
-import { lobeUiImportSources } from './plugins/vite/lobeUiImports';
+import { northcxUiImportSources } from './plugins/vite/northcxUiImports';
 import {
   createSharedRolldownOutput,
   sharedModulePreload,
@@ -32,7 +32,7 @@ Object.assign(process.env, loadEnv(mode, process.cwd(), ''));
 
 const isDev = process.env.NODE_ENV !== 'production';
 const platform = isAuth ? 'auth' : isMobile ? 'mobile' : 'web';
-const enableViteDevTools = process.env.LOBE_VITE_DEVTOOLS === 'true';
+const enableViteDevTools = process.env.NORTHCX_VITE_DEVTOOLS === 'true';
 
 const resolveCommandExecutable = (cmd: string) => {
   const pathValue = process.env.PATH;
@@ -172,7 +172,7 @@ export default defineConfig({
       '@lobehub/ui > dayjs/plugin/weekOfYear.js',
       '@lobehub/ui > dayjs/plugin/weekYear.js',
     ],
-    exclude: [...sharedOptimizeDeps.exclude, ...lobeUiImportSources, '@lobehub/icons'],
+    exclude: [...sharedOptimizeDeps.exclude, ...northcxUiImportSources, '@lobehub/icons'],
   },
   plugins: [
     isMobile &&
@@ -204,7 +204,7 @@ export default defineConfig({
     ...sharedRendererPlugins({ platform }),
 
     isDev && {
-      name: 'lobe-dev-proxy-print',
+      name: 'northcx-dev-proxy-print',
       configureServer(server: ViteDevServer) {
         const ONLINE_HOST = process.env.APP_URL || 'http://localhost:3010';
         const c = {

@@ -1,4 +1,4 @@
-export const READING_ANCHOR_KEY_PREFIX = 'LOBEHUB_READING_ANCHOR';
+export const READING_ANCHOR_KEY_PREFIX = 'NORTHCX_READING_ANCHOR';
 export const READING_ANCHOR_MAX_ENTRIES = 200;
 /**
  * A reading anchor lets a reader come back to a long transcript (a shared

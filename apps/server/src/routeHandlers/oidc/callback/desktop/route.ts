@@ -6,7 +6,7 @@ import { withNoStore } from '@/server/routeHandlers/middleware/cacheControl';
 import type { RouteRequest } from '@/server/utils/routeRequest';
 import { after } from '@/server/utils/scheduleAfterResponse';
 
-const log = debug('lobe-oidc:callback:desktop');
+const log = debug('northcx-oidc:callback:desktop');
 
 const errorPathname = '/oauth/callback/error';
 

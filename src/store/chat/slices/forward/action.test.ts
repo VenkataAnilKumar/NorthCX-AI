@@ -180,7 +180,7 @@ describe('ChatForwardAction', () => {
     expect(result.failed[0].agentId).toBe('missing-agent');
   });
 
-  it('includes transcript fallback for a heterogeneous target without LobeHub CLI access', async () => {
+  it('includes transcript fallback for a heterogeneous target without NorthCX CLI access', async () => {
     vi.mocked(messageService.getMessages).mockResolvedValueOnce([
       message('user', 'question'),
       message('tool', 'private tool output'),
@@ -253,7 +253,7 @@ describe('ChatForwardAction', () => {
     ]);
   });
 
-  it('keeps transcript context when the target agent cannot use the LobeHub CLI', async () => {
+  it('keeps transcript context when the target agent cannot use the NorthCX CLI', async () => {
     vi.mocked(messageService.getMessages).mockResolvedValueOnce([
       message('user', 'question'),
       message('assistant', 'answer'),

@@ -1,4 +1,4 @@
-export const LOBE_FILE_LINK_TAG = 'lobeFileLink';
+export const NORTHCX_FILE_LINK_TAG = 'northcxFileLink';
 
 // Matches this app's own file proxy path, e.g. `${APP_URL}/f/:fileId`
 // (see server/routers/lambda/file.ts -> getFileProxyUrl). This is deliberately

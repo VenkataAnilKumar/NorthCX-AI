@@ -14,7 +14,7 @@ const {
   mockGetAgentConfig,
   mockGetAgentSkills,
   mockGetComposioManifests,
-  mockGetLobehubSkillManifests,
+  mockGetNorthCXSkillManifests,
   mockHasDocuments,
   mockListUserSkillCatalog,
   mockLoadUserSkills,
@@ -34,7 +34,7 @@ const {
   mockGetAgentConfig: vi.fn(),
   mockGetAgentSkills: vi.fn().mockResolvedValue([]),
   mockGetComposioManifests: vi.fn().mockResolvedValue([]),
-  mockGetLobehubSkillManifests: vi.fn().mockResolvedValue([]),
+  mockGetNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
   mockHasDocuments: vi.fn().mockResolvedValue(false),
   mockListUserSkillCatalog: vi.fn().mockResolvedValue([]),
   mockLoadUserSkills: vi.fn().mockResolvedValue([]),
@@ -166,7 +166,7 @@ vi.mock('@/server/services/agentRuntime', () => ({
 vi.mock('@/server/services/market', () => ({
   MarketService: vi.fn().mockImplementation(function () {
     return {
-      getLobehubSkillManifests: mockGetLobehubSkillManifests,
+      getNorthCXSkillManifests: mockGetNorthCXSkillManifests,
     };
   }),
 }));
@@ -200,7 +200,7 @@ vi.mock('model-bank', async (importOriginal) => {
   const actual = await importOriginal<typeof ModelBankModule>();
   return {
     ...actual,
-    LOBE_DEFAULT_MODEL_LIST: [
+    NORTHCX_DEFAULT_MODEL_LIST: [
       { abilities: { functionCall: true }, id: 'gpt-4', providerId: 'openai' },
     ],
   };
@@ -366,36 +366,38 @@ describe('AiAgentService.execAgent - pinned skill content injection', () => {
 
   it.each([
     { plugins: [], offered: false },
-    { plugins: [{ identifier: 'lobe-artifacts', mode: 'auto' as const }], offered: true },
-    { plugins: ['lobe-artifacts'], offered: true },
+    { plugins: [{ identifier: 'northcx-artifacts', mode: 'auto' as const }], offered: true },
+    { plugins: ['northcx-artifacts'], offered: true },
   ])(
     'advertises only opted-in builtin metadata for a greeting: $plugins',
     async ({ plugins, offered }) => {
       mockGetAgentConfig.mockResolvedValue(createAgentConfig(plugins));
       await service.execAgent({ agentId: 'agent-1', prompt: '你好' } as any);
-      expect(!!skillById('lobe-artifacts')).toBe(offered);
-      expect(skillById('lobe-artifacts')?.content).toBeUndefined();
-      expect(skillById('lobehub')).toBeUndefined();
+      expect(!!skillById('northcx-artifacts')).toBe(offered);
+      expect(skillById('northcx-artifacts')?.content).toBeUndefined();
+      expect(skillById('northcx')).toBeUndefined();
     },
   );
 
   it('keeps legacy opt-ins off when the account settings read fails', async () => {
     findUserSettings.mockRejectedValueOnce(new Error('Settings unavailable'));
-    mockGetAgentConfig.mockResolvedValue(createAgentConfig(['lobe-artifacts']));
+    mockGetAgentConfig.mockResolvedValue(createAgentConfig(['northcx-artifacts']));
     await service.execAgent({ agentId: 'agent-1', prompt: 'Hello' });
-    expect(skillById('lobe-artifacts')).toBeUndefined();
+    expect(skillById('northcx-artifacts')).toBeUndefined();
   });
 
   it.each([false, true])(
     'honors a per-agent override (%s) after an account uninstall',
     async (override) => {
-      findUserSettings.mockResolvedValue({ tool: { uninstalledBuiltinTools: ['lobe-artifacts'] } });
+      findUserSettings.mockResolvedValue({
+        tool: { uninstalledBuiltinTools: ['northcx-artifacts'] },
+      });
       const plugin: AgentPluginEntry = override
-        ? { builtinOverride: true, identifier: 'lobe-artifacts', mode: 'auto' }
-        : { identifier: 'lobe-artifacts', mode: 'auto' };
+        ? { builtinOverride: true, identifier: 'northcx-artifacts', mode: 'auto' }
+        : { identifier: 'northcx-artifacts', mode: 'auto' };
       mockGetAgentConfig.mockResolvedValue(createAgentConfig([plugin]));
       await service.execAgent({ agentId: 'agent-1', prompt: 'Hello' });
-      expect(!!skillById('lobe-artifacts')).toBe(override);
+      expect(!!skillById('northcx-artifacts')).toBe(override);
     },
   );
 
@@ -408,12 +410,12 @@ describe('AiAgentService.execAgent - pinned skill content injection', () => {
     { createdAt: '2026-11-17T08:00:00Z', uninstalled: true, offered: false },
   ])('resolves implicit builtin skills for the original profile: %o', async (scenario) => {
     const settings = {
-      tool: { uninstalledBuiltinTools: scenario.uninstalled ? ['lobe-artifacts'] : [] },
+      tool: { uninstalledBuiltinTools: scenario.uninstalled ? ['northcx-artifacts'] : [] },
     };
     findUserSettings.mockResolvedValue(settings);
     mockGetAgentConfig.mockResolvedValue({
       ...createAgentConfig(
-        scenario.disabled ? [{ identifier: 'lobe-artifacts', mode: 'disabled' }] : ['docs-mcp'],
+        scenario.disabled ? [{ identifier: 'northcx-artifacts', mode: 'disabled' }] : ['docs-mcp'],
       ),
       chatConfig: { skillActivateMode: scenario.manual ? 'manual' : 'auto' },
       createdAt: new Date(scenario.createdAt),
@@ -423,8 +425,8 @@ describe('AiAgentService.execAgent - pinned skill content injection', () => {
       exclusivePluginIds: scenario.exclusive ? [] : undefined,
       prompt: 'Make a game',
     });
-    expect(!!skillById('lobe-artifacts')).toBe(scenario.offered);
-    expect(skillById('lobe-artifacts')?.content).toBeUndefined();
+    expect(!!skillById('northcx-artifacts')).toBe(scenario.offered);
+    expect(skillById('northcx-artifacts')?.content).toBeUndefined();
     expect(skillById('db-skill-auto')).toBeUndefined();
   });
 
@@ -444,7 +446,7 @@ describe('AiAgentService.execAgent - pinned skill content injection', () => {
     await service.execAgent({ agentId: 'agent-1', prompt: '/goal ship it' } as any);
 
     expect(operationSkillSetArg()?.enabledPluginIds).toContain('builtin-goal');
-    expect(operationSkillSetArg()?.enabledPluginIds).not.toContain('lobe-task');
+    expect(operationSkillSetArg()?.enabledPluginIds).not.toContain('northcx-task');
     expect(toolsEngineConfigArg()?.agentConfig).toEqual({
       chatConfig: { toolMode: 'custom' },
       plugins: ['builtin-goal'],
@@ -456,7 +458,7 @@ describe('AiAgentService.execAgent - pinned skill content injection', () => {
       chatConfig: { toolMode: 'agent' },
       id: 'agent-1',
       model: 'gpt-4',
-      plugins: ['lobe-agent', 'pinned-tool'],
+      plugins: ['northcx-agent', 'pinned-tool'],
       provider: 'openai',
       systemRole: 'You are a helper',
     });
@@ -515,7 +517,7 @@ describe('AiAgentService.execAgent - pinned skill content injection', () => {
     mockGetAgentConfig.mockResolvedValue(createAgentConfig([]));
 
     await service.execAgent({
-      additionalPluginIds: ['lobe-task', 'user-skills:goal-plan-x'],
+      additionalPluginIds: ['northcx-task', 'user-skills:goal-plan-x'],
       agentId: 'agent-1',
       prompt: 'Hello',
     } as any);

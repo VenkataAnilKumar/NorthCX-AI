@@ -96,12 +96,12 @@ const rewriteHeaderSpreads = (dir: string) => {
 const CONFIG_ANCHOR = "  extends Omit<RequestInit, 'body' | 'headers' | 'method'>, CoreConfig {\n";
 const CONFIG_FIELDS = `  /**
    * Retries on 408/429/5xx and network errors, for idempotent methods or a
-   * POST with an \`idempotencyKey\` only. Applied by \`createLobeHub\`; default 2.
+   * POST with an \`idempotencyKey\` only. Applied by \`createNorthCX\`; default 2.
    */
   maxRetries?: number;
   /**
    * Milliseconds to wait for the response headers, per attempt; \`0\` disables.
-   * Applied by \`createLobeHub\`; default 600000 (10 minutes).
+   * Applied by \`createNorthCX\`; default 600000 (10 minutes).
    */
   timeout?: number;
 `;
@@ -121,7 +121,7 @@ const REQUEST_OPTIONS_FIELDS = `  /**
 `;
 
 /**
- * Declare the hand-written runtime options of \`createLobeHub\` (see
+ * Declare the hand-written runtime options of \`createNorthCX\` (see
  * \`src/client.ts\`) on the generated client types, so every method accepts
  * them. Done here rather than by module augmentation because the published
  * d.ts is bundled, and a relative \`declare module\` does not survive that.
@@ -151,7 +151,7 @@ const listFiles = (dir: string, base = dir): string[] =>
 process.chdir(PKG_ROOT);
 
 if (process.argv.includes('--check')) {
-  const tempDir = mkdtempSync(path.join(tmpdir(), 'lobehub-sdk-check-'));
+  const tempDir = mkdtempSync(path.join(tmpdir(), 'northcx-sdk-check-'));
   try {
     await createClient({ ...config, logs: { level: 'silent' }, output: tempDir });
     rewriteHeaderSpreads(tempDir);

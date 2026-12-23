@@ -148,8 +148,8 @@ vi.mock('../resolveWorkspaceScope', () => ({
   resolveRunWorkspaceId: mocks.resolveRunWorkspaceId,
 }));
 
-const EXTRACTED_DIR = '/home/user/.lobehub/skills/extracted/zip-hash-1';
-const WORKING_DIR = '/home/user/LobeHub/sandbox/agent-1';
+const EXTRACTED_DIR = '/home/user/.northcx/skills/extracted/zip-hash-1';
+const WORKING_DIR = '/home/user/NorthCX/sandbox/agent-1';
 
 const runOnDevice = async (context: {
   agentId?: string;
@@ -280,9 +280,9 @@ describe('skillsRuntime execScript Local Sandbox fence (device path)', () => {
   });
 
   // Like a local-system runCommand, a skill script learns which conversation,
-  // agent, device and model started it (LOBEHUB_TOPIC_ID and friends).
+  // agent, device and model started it (NORTHCX_TOPIC_ID and friends).
   it('hands the run identity to the device command env', async () => {
-    mocks.buildDeviceLhEnv.mockReturnValue({ LOBEHUB_TOPIC_ID: 'topic-1' });
+    mocks.buildDeviceLhEnv.mockReturnValue({ NORTHCX_TOPIC_ID: 'topic-1' });
 
     await runOnDevice({
       agentId: 'agent-1',
@@ -300,7 +300,7 @@ describe('skillsRuntime execScript Local Sandbox fence (device path)', () => {
       topicId: 'topic-1',
       workspaceId: undefined,
     });
-    expect(dispatchedArgs().env).toEqual({ LOBEHUB_TOPIC_ID: 'topic-1' });
+    expect(dispatchedArgs().env).toEqual({ NORTHCX_TOPIC_ID: 'topic-1' });
   });
 });
 
@@ -367,7 +367,7 @@ describe('skillsRuntime cloud sandbox commands', () => {
     const result = await runtime.getCommandOutput({ shell_id: 'cmd-1' });
 
     expect(result.success).toBe(false);
-    expect(result.content).toContain('lobe-local-system getCommandOutput');
+    expect(result.content).toContain('northcx-local-system getCommandOutput');
     expect(mocks.createSandboxService).not.toHaveBeenCalled();
   });
 

@@ -1,5 +1,5 @@
 import { getBuiltinRenderDisplayControl } from '@northcx/builtin-tools/displayControls';
-import { getComposioAppByIdentifier, getLobehubSkillProviderById, isDesktop } from '@northcx/const';
+import { getComposioAppByIdentifier, getNorthCXSkillProviderById, isDesktop } from '@northcx/const';
 import {
   manifestBaseIdentifier,
   type RenderDisplayControl,
@@ -19,22 +19,22 @@ import {
   type RunConnectorsTarget,
 } from '@/services/runConnectors';
 import { type MetaData } from '@/types/meta';
-import { type LobeToolMeta } from '@/types/tool/tool';
+import { type NorthCXToolMeta } from '@/types/tool/tool';
 
 import { type ToolStoreState } from '../initialState';
 import { agentSkillsSelectors } from '../slices/agentSkills/selectors';
 import { builtinToolSelectors } from '../slices/builtin/selectors';
 import { ComposioServerStatus } from '../slices/composioStore';
 import { composioIdsOutsideRun, connectorSelectors } from '../slices/connector/selectors';
-import { lobehubSkillStoreSelectors } from '../slices/lobehubSkillStore';
-import { LobehubSkillStatus } from '../slices/lobehubSkillStore/types';
+import { northcxSkillStoreSelectors } from '../slices/northcxSkillStore';
+import { NorthCXSkillStatus } from '../slices/northcxSkillStore/types';
 import { pluginSelectors } from '../slices/plugin/selectors';
 
-const metaList = (s: ToolStoreState): LobeToolMeta[] => {
-  const pluginList = pluginSelectors.installedPluginMetaList(s) as LobeToolMeta[];
-  const lobehubSkillList = lobehubSkillStoreSelectors.metaList(s) as LobeToolMeta[];
+const metaList = (s: ToolStoreState): NorthCXToolMeta[] => {
+  const pluginList = pluginSelectors.installedPluginMetaList(s) as NorthCXToolMeta[];
+  const northcxSkillList = northcxSkillStoreSelectors.metaList(s) as NorthCXToolMeta[];
 
-  return builtinToolSelectors.metaList(s).concat(pluginList).concat(lobehubSkillList);
+  return builtinToolSelectors.metaList(s).concat(pluginList).concat(northcxSkillList);
 };
 
 /**
@@ -43,11 +43,11 @@ const metaList = (s: ToolStoreState): LobeToolMeta[] => {
  * Includes hidden and runtime-managed builtins (web-browsing, memory, cloud-sandbox, etc.)
  * that `metaList` hides from the chat toolbar.
  */
-const discoverableMetaList = (s: ToolStoreState): LobeToolMeta[] => {
-  const pluginList = pluginSelectors.installedPluginMetaList(s) as LobeToolMeta[];
-  const lobehubSkillList = lobehubSkillStoreSelectors.metaList(s) as LobeToolMeta[];
+const discoverableMetaList = (s: ToolStoreState): NorthCXToolMeta[] => {
+  const pluginList = pluginSelectors.installedPluginMetaList(s) as NorthCXToolMeta[];
+  const northcxSkillList = northcxSkillStoreSelectors.metaList(s) as NorthCXToolMeta[];
 
-  return builtinToolSelectors.discoverableMetaList(s).concat(pluginList).concat(lobehubSkillList);
+  return builtinToolSelectors.discoverableMetaList(s).concat(pluginList).concat(northcxSkillList);
 };
 
 const getMetaById =
@@ -145,7 +145,7 @@ const getRenderDisplayControl =
     )?.renderDisplayControl;
     if (manifestControl) return manifestControl;
 
-    // Fallback for packages that don't ship a LobeChat manifest (e.g. Claude Code —
+    // Fallback for packages that don't ship a NorthCX manifest (e.g. Claude Code —
     // its tools come from Anthropic tool_use blocks at runtime).
     const fallbackControl = getBuiltinRenderDisplayControl(identifier, apiName, pluginState, args);
     if (fallbackControl) return fallbackControl;
@@ -174,9 +174,9 @@ export interface AvailableToolForDiscovery {
  *
  * Sources:
  * 1. Builtin tools (from s.builtinTools) — exclude non-discoverable, skills, platform-unavailable
- * 2. User-installed plugins (from s.installedPlugins) — exclude Composio/LobeHub Skill/agent skill overlap
+ * 2. User-installed plugins (from s.installedPlugins) — exclude Composio/NorthCX Skill/agent skill overlap
  * 3. Composio MCP servers (connected) — description from COMPOSIO_APP_TYPES
- * 4. LobeHub Skill servers (connected) — description from LOBEHUB_SKILL_PROVIDERS
+ * 4. NorthCX Skill servers (connected) — description from NORTHCX_SKILL_PROVIDERS
  * 5. MCP connectors chat can run (custom, finished marketplace installs) that no
  *    entry above already lists — stdio ones only on desktop
  */
@@ -197,7 +197,7 @@ const availableToolsForDiscovery = (
     agentSkillsSelectors.getAgentSkills(s).map((skill) => skill.identifier),
   );
   const composioIds = new Set((s.composioServers || []).map((server) => server.identifier));
-  const lobehubSkillIds = new Set((s.lobehubSkillServers || []).map((server) => server.identifier));
+  const northcxSkillIds = new Set((s.northcxSkillServers || []).map((server) => server.identifier));
 
   // 1. Builtin tools — directly from s.builtinTools
   const builtinItems = s.builtinTools
@@ -212,11 +212,11 @@ const availableToolsForDiscovery = (
 
   // 2. User-installed plugins — only full records: a plugin painted from the
   //    cached display projection has no connection yet, so it cannot be activated.
-  //    Exclude Composio, LobeHub Skill, and agent skill entries (they are handled in dedicated sources)
+  //    Exclude Composio, NorthCX Skill, and agent skill entries (they are handled in dedicated sources)
   const pluginItems = pluginSelectors
     .confirmedInstalledPlugins(s)
     .filter((p) => !composioIds.has(p.identifier))
-    .filter((p) => !lobehubSkillIds.has(p.identifier))
+    .filter((p) => !northcxSkillIds.has(p.identifier))
     .filter((p) => !agentSkillIds.has(p.identifier))
     .filter((p) => !p.customParams?.composio) // extra safety for Composio plugins
     .filter((plugin) => isInstalledPluginAvailableInCurrentEnv(plugin))
@@ -239,14 +239,14 @@ const availableToolsForDiscovery = (
   const composioItems = (s.composioServers || [])
     .filter((server) => server.status === ComposioServerStatus.ACTIVE && server.tools?.length)
     .filter((server) => !composioOutsideRun.has(server.identifier))
-    // A connector identifier can have legacy Composio and current LobeHub
+    // A connector identifier can have legacy Composio and current NorthCX
     // connections at the same time. Tool discovery is identifier-based, so the
-    // canonical LobeHub connection must own the single visible entry.
+    // canonical NorthCX connection must own the single visible entry.
     .filter(
       (server) =>
-        !s.lobehubSkillServers?.some(
+        !s.northcxSkillServers?.some(
           (item) =>
-            item.identifier === server.identifier && item.status === LobehubSkillStatus.CONNECTED,
+            item.identifier === server.identifier && item.status === NorthCXSkillStatus.CONNECTED,
         ),
     )
     .map((server) => {
@@ -258,11 +258,11 @@ const availableToolsForDiscovery = (
       };
     });
 
-  // 4. LobeHub Skill servers (connected only)
-  const lobehubSkillItems = (s.lobehubSkillServers || [])
-    .filter((server) => server.status === LobehubSkillStatus.CONNECTED)
+  // 4. NorthCX Skill servers (connected only)
+  const northcxSkillItems = (s.northcxSkillServers || [])
+    .filter((server) => server.status === NorthCXSkillStatus.CONNECTED)
     .map((server) => {
-      const config = getLobehubSkillProviderById(server.identifier);
+      const config = getNorthCXSkillProviderById(server.identifier);
       return {
         description: config?.description || '',
         identifier: server.identifier,
@@ -297,7 +297,7 @@ const availableToolsForDiscovery = (
   const connectorBaseIds = new Set(connectorManifests.map(manifestBaseIdentifier));
   const connectorItems = connectorManifests
     .filter((manifest) => !composioIds.has(manifestBaseIdentifier(manifest)))
-    .filter((manifest) => !lobehubSkillIds.has(manifestBaseIdentifier(manifest)))
+    .filter((manifest) => !northcxSkillIds.has(manifestBaseIdentifier(manifest)))
     .map((manifest) => ({
       ...(manifestBaseIdentifier(manifest) !== manifest.identifier && {
         connectorIdentifier: manifestBaseIdentifier(manifest),
@@ -311,7 +311,7 @@ const availableToolsForDiscovery = (
     ...builtinItems,
     ...pluginItems.filter((item) => !connectorBaseIds.has(item.identifier)),
     ...composioItems,
-    ...lobehubSkillItems,
+    ...northcxSkillItems,
     ...connectorItems,
   ];
 };

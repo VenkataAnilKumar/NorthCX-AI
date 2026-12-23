@@ -11,7 +11,7 @@ import { densityTokens } from '@/styles/density.stylex';
 import { formatElapsedTime } from './utils';
 
 const styles = stylex.create({
-  container: { paddingBlock: densityTokens['--lobe-density-content-gap'] },
+  container: { paddingBlock: densityTokens['--northcx-density-content-gap'] },
 });
 
 const InitializingState = memo(() => {

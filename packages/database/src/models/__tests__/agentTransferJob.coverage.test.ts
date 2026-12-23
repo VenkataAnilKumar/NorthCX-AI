@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { agentHistoryJobs, agents, messages, sessions, topics, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import {
   AgentTransferJobModel,
   remapMessageAgentIdsForTopics,
@@ -12,7 +12,7 @@ import {
   rewriteResidualMessageScope,
 } from '../agentTransferJob';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'atjcov-user';
 const topicIds = ['atjcov-t1', 'atjcov-t2'];
@@ -46,7 +46,7 @@ describe('AgentTransferJobModel coverage edges', () => {
       const executor = { execute: vi.fn() };
 
       await rewriteResidualMessageScope(
-        executor as unknown as LobeChatDatabase,
+        executor as unknown as NorthCXDatabase,
         { agentIds: [], groupIds: [], sessionIds: [] },
         target,
       );
@@ -154,7 +154,7 @@ describe('AgentTransferJobModel coverage edges', () => {
       const executor = { execute: vi.fn() };
 
       await remapMessageAgentIdsForTopics(
-        executor as unknown as LobeChatDatabase,
+        executor as unknown as NorthCXDatabase,
         ['atjcov-t1'],
         [],
       );
@@ -166,7 +166,7 @@ describe('AgentTransferJobModel coverage edges', () => {
       const executor = { execute: vi.fn() };
 
       await remapResidualMessageAgentIds(
-        executor as unknown as LobeChatDatabase,
+        executor as unknown as NorthCXDatabase,
         [],
         [{ newAgentId: 'new', sourceAgentId: 'source' }],
       );

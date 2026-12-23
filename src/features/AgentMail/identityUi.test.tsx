@@ -62,7 +62,7 @@ describe('InboxMessageDetail attachments', () => {
       receivedAt: new Date('2026-10-02T00:00:00Z'),
       subject: null,
       text: '',
-      to: 'toby@lobe.id',
+      to: 'toby@mail.example.com',
     });
 
     fresh(<InboxMessageDetail id={'msg_photo'} />);

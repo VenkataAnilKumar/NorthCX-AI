@@ -13,7 +13,7 @@ import {
   topics,
   users,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import * as topicModule from '../../topic';
 import { TopicModel } from '../../topic';
 
@@ -23,7 +23,7 @@ const agentId = 'topic-char-agent';
 const groupId = 'topic-char-group';
 const sessionId = 'topic-char-session';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const topicModel = new TopicModel(serverDB, userId);
 
 /** Former private helpers; excluded so the pin only covers the public surface. */
@@ -116,7 +116,7 @@ const PUBLIC_METHODS = [
 
 describe('TopicModel - public surface', () => {
   it('exposes the same instance methods', () => {
-    const model = new TopicModel({} as LobeChatDatabase, userId);
+    const model = new TopicModel({} as NorthCXDatabase, userId);
     const methods = Object.keys(model)
       .filter((key) => typeof (model as any)[key] === 'function' && !PRIVATE_MEMBERS.has(key))
       .sort();

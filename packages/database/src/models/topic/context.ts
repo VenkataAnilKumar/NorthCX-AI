@@ -3,7 +3,7 @@ import { and, eq, isNull, or } from 'drizzle-orm';
 
 import type { FtsSearchCandidateSource } from '../../repositories/ftsSearch';
 import { messages, topics } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { idGenerator } from '../../utils/idGenerator';
 import { notShareVisitorTopic } from '../../utils/shareVisitor';
 import { buildWorkspaceWhere } from '../../utils/workspace';
@@ -14,7 +14,7 @@ import type { TopicKeywordScope } from './types';
  * per model instance; the operation modules receive it as their first argument.
  */
 export interface TopicModelContext {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   ftsSearchCandidateSource?: FtsSearchCandidateSource;
   genId: () => string;
   /**

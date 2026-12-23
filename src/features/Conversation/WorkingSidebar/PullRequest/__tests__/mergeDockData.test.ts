@@ -29,12 +29,12 @@ const makeDetail = (
   mergeable: 'MERGEABLE',
   mergeStateStatus: 'CLEAN',
   number: 1,
-  repo: { name: 'lobe-chat', owner: 'lobehub' },
+  repo: { name: 'northcx', owner: 'northcx' },
   reviewDecision: 'APPROVED',
   reviews: [{ author: 'foo', state: 'APPROVED', submittedAt: '2026-09-13T00:00:00Z' }],
   state: 'open',
   title: 'PR',
-  url: 'https://github.com/lobehub/lobe-chat/pull/1',
+  url: 'https://github.com/northcx/workspace/pull/1',
   viewerCanBypass: false,
   viewerCanWrite: true,
   ...overrides,
@@ -336,7 +336,7 @@ describe('resolveMergeDock', () => {
     expect(result.bypassAvailable).toBe(false);
     expect(reasonKeys(result)).toEqual([PR_KEYS.reason.reviewRequired]);
     expect(result.hintKey).toBe(PR_KEYS.hint.readOnly);
-    expect(result.hintParams).toEqual({ repo: 'lobehub/lobe-chat' });
+    expect(result.hintParams).toEqual({ repo: 'northcx/northcx' });
   });
 
   it('unknown: UNKNOWN mergeability shows a spinner status and disables the action', () => {

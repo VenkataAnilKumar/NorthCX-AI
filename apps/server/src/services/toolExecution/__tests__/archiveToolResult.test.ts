@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { createHash } from 'node:crypto';
 
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TopicDocumentModel } from '@/database/models/topicDocument';
@@ -25,7 +25,7 @@ describe('archiveToolResultIfNeeded', () => {
   const tx = { execute: vi.fn() };
   const db = {
     transaction: vi.fn(async (callback: (trx: unknown) => Promise<unknown>) => callback(tx)),
-  } as unknown as LobeChatDatabase;
+  } as unknown as NorthCXDatabase;
   const mockVfsService = {
     mkdir: vi.fn(),
     read: vi.fn(),
@@ -107,7 +107,7 @@ describe('archiveToolResultIfNeeded', () => {
     expect(result.archivePath).toBe(ARCHIVE_PATH);
     expect(result.content).toContain('01234');
     expect(result.content).toContain(ARCHIVE_PATH);
-    expect(result.content).toContain('lobe-agent-documents');
+    expect(result.content).toContain('northcx-agent-documents');
     expect(result.content).toContain('readDocument');
     expect(result.content).toContain('agent-doc-1');
   });
@@ -201,7 +201,7 @@ describe('archiveToolResultIfNeeded', () => {
     const result = await archive({ content, limit: 14 });
 
     expect(result.content).toContain(
-      'line 1\nline 2\n[Showing lines 1-2 of 3 lines, 20 characters. To continue, call lobe-agent-documents readDocument with id="agent-doc-1", format="markdown" and offset=3.]',
+      'line 1\nline 2\n[Showing lines 1-2 of 3 lines, 20 characters. To continue, call northcx-agent-documents readDocument with id="agent-doc-1", format="markdown" and offset=3.]',
     );
   });
 
@@ -209,7 +209,7 @@ describe('archiveToolResultIfNeeded', () => {
     const result = await archive();
 
     expect(result.content).toContain(
-      'Line 1 is 10 characters long and was cut at 5. To read it in full and continue, call lobe-agent-documents readDocument with id="agent-doc-1", format="markdown" and offset=1.',
+      'Line 1 is 10 characters long and was cut at 5. To read it in full and continue, call northcx-agent-documents readDocument with id="agent-doc-1", format="markdown" and offset=1.',
     );
   });
 
@@ -219,7 +219,7 @@ describe('archiveToolResultIfNeeded', () => {
     expect(result.archived).toBe(false);
     expect(result.content).toContain('01234');
     expect(result.content).not.toContain('readDocument');
-    expect(result.content).not.toContain('lobe-agent-documents');
+    expect(result.content).not.toContain('northcx-agent-documents');
     expect(db.transaction).not.toHaveBeenCalled();
     expect(AgentDocumentVfsService).not.toHaveBeenCalled();
   });
@@ -235,8 +235,11 @@ describe('archiveToolResultIfNeeded', () => {
     expect(AgentDocumentVfsService).not.toHaveBeenCalled();
   });
 
-  it('bypasses archive entirely for lobe-agent-documents tool results', async () => {
-    const result = await archive({ content: 'x'.repeat(1000), identifier: 'lobe-agent-documents' });
+  it('bypasses archive entirely for northcx-agent-documents tool results', async () => {
+    const result = await archive({
+      content: 'x'.repeat(1000),
+      identifier: 'northcx-agent-documents',
+    });
 
     expect(result.archived).toBe(false);
     expect(result.content).toBe('x'.repeat(1000));
@@ -244,7 +247,7 @@ describe('archiveToolResultIfNeeded', () => {
   });
 
   it('archives oversized search results even though web crawls handle their own paging', async () => {
-    const result = await archive({ apiName: 'search', identifier: 'lobe-web-browsing' });
+    const result = await archive({ apiName: 'search', identifier: 'northcx-web-browsing' });
 
     expect(result.archived).toBe(true);
     expect(result.content).toContain('01234\n[Showing lines');

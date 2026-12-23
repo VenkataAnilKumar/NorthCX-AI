@@ -6,7 +6,7 @@ describe('stateHasEntityFileEdits', () => {
   const sandboxCall = (id: string, apiName: string, args: unknown) => ({
     function: {
       arguments: JSON.stringify(args),
-      name: `lobe-cloud-sandbox____${apiName}____builtin`,
+      name: `northcx-cloud-sandbox____${apiName}____builtin`,
     },
     id,
     type: 'function',
@@ -63,7 +63,7 @@ describe('stateHasEntityFileEdits', () => {
     expect(
       stateHasEntityFileEdits(
         stateWith([
-          { function: { arguments: '{not json', name: 'lobe-cloud-sandbox____writeFile' } },
+          { function: { arguments: '{not json', name: 'northcx-cloud-sandbox____writeFile' } },
         ]),
       ),
     ).toBe(false);
@@ -94,7 +94,7 @@ describe('stateHasEntityFileEdits', () => {
           {
             function: {
               arguments: '{not json',
-              name: 'lobe-cloud-sandbox____moveFiles____builtin',
+              name: 'northcx-cloud-sandbox____moveFiles____builtin',
             },
             id: 't2',
             type: 'function',
@@ -116,7 +116,7 @@ describe('stateHasEntityFileEdits', () => {
               apiName: 'writeFile',
               arguments: JSON.stringify({ path: '/w/deck.pptx' }),
               id: 't1',
-              identifier: 'lobe-cloud-sandbox',
+              identifier: 'northcx-cloud-sandbox',
               result: { state: { path: '/w/deck.pptx', success: true } },
             },
           ],
@@ -140,7 +140,7 @@ describe('stateHasEntityFileEdits', () => {
                 operations: [{ destination: '/w/deck.pptx', source: '/w/draft.tmp' }],
               }),
               id: 't1',
-              identifier: 'lobe-cloud-sandbox',
+              identifier: 'northcx-cloud-sandbox',
               result: {
                 state: {
                   results: [{ destination: '/w/deck.pptx', source: '/w/draft.tmp', success: true }],
@@ -168,7 +168,7 @@ describe('stateHasEntityFileEdits', () => {
               apiName: 'writeFile',
               arguments: JSON.stringify({ path: '/w/old-deck.pptx' }),
               id: 't1',
-              identifier: 'lobe-cloud-sandbox',
+              identifier: 'northcx-cloud-sandbox',
               result: { state: { path: '/w/old-deck.pptx', success: true } },
             },
           ],
@@ -204,7 +204,7 @@ describe('stateHasEntityFileEdits', () => {
               apiName: 'exportFile',
               arguments: JSON.stringify({ path: '/workspace/report.pdf' }),
               id: 't1',
-              identifier: 'lobe-cloud-sandbox',
+              identifier: 'northcx-cloud-sandbox',
             },
           ],
         },

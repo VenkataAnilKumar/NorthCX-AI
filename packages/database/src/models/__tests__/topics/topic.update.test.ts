@@ -3,12 +3,12 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { agentOperations, messages, sessions, topics, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { TopicModel } from '../../topic';
 
 const userId = 'topic-update-user';
 const sessionId = 'topic-update-session';
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const topicModel = new TopicModel(serverDB, userId);
 
 /**
@@ -84,7 +84,7 @@ describe('TopicModel - Update', () => {
       await serverDB.insert(topics).values({ id: topicId, userId, status: 'active' });
       await expect(
         serverDB.transaction(async (tx) => {
-          const transactionalModel = new TopicModel(tx as unknown as LobeChatDatabase, userId);
+          const transactionalModel = new TopicModel(tx as unknown as NorthCXDatabase, userId);
           await transactionalModel.updateMetadata(
             topicId,
             {

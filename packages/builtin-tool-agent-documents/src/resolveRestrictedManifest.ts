@@ -1,4 +1,4 @@
-import type { BuiltinRestrictedManifestResolver, LobeChatPluginApi } from '@northcx/types';
+import type { BuiltinRestrictedManifestResolver, NorthCXPluginApi } from '@northcx/types';
 
 import { agentShareSystemPrompt } from './agentShareSystemRole';
 import { AgentDocumentsManifest } from './manifest';
@@ -13,7 +13,7 @@ const matchesExactApiSet = (apiNames: readonly string[], expected: ReadonlySet<s
 const isSupportedAgentShareApiSet = (apiNames: readonly string[]) =>
   apiNames.length > 0 && apiNames.every((apiName) => AGENT_SHARE_DOCUMENT_API_NAMES.has(apiName));
 
-const getApi = (name: string): LobeChatPluginApi => {
+const getApi = (name: string): NorthCXPluginApi => {
   const api = AgentDocumentsManifest.api.find((item) => item.name === name);
 
   if (!api) throw new Error(`Agent Documents manifest is missing ${name}`);
@@ -21,7 +21,7 @@ const getApi = (name: string): LobeChatPluginApi => {
   return api;
 };
 
-const createDocumentApi: LobeChatPluginApi = {
+const createDocumentApi: NorthCXPluginApi = {
   ...getApi(AgentDocumentsApiName.createDocument),
   description: 'Create a document in the current shared-agent topic.',
   parameters: {
@@ -34,7 +34,7 @@ const createDocumentApi: LobeChatPluginApi = {
   },
 };
 
-const listDocumentsApi: LobeChatPluginApi = {
+const listDocumentsApi: NorthCXPluginApi = {
   ...getApi(AgentDocumentsApiName.listDocuments),
   description: 'List documents created during the current shared-agent topic.',
   parameters: {
@@ -44,7 +44,7 @@ const listDocumentsApi: LobeChatPluginApi = {
   },
 };
 
-const agentShareApiOverrides = new Map<string, LobeChatPluginApi>([
+const agentShareApiOverrides = new Map<string, NorthCXPluginApi>([
   [AgentDocumentsApiName.createDocument, createDocumentApi],
   [AgentDocumentsApiName.listDocuments, listDocumentsApi],
 ]);

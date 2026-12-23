@@ -1,6 +1,6 @@
 import type { AgentOperationModel } from '@/database/models/agentOperation';
 import type { MessageModel } from '@/database/models/message';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import type { SerializedHook } from '../hooks';
 
@@ -112,7 +112,7 @@ export interface CompletionLifecycleDeps {
   agentOperationModel: AgentOperationModel;
   includeShareVisitor: boolean;
   messageModel: MessageModel;
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: string;
 }

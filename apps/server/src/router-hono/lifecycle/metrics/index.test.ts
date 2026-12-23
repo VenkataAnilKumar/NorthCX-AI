@@ -25,7 +25,7 @@ function start() {
   return { metrics, warnings };
 }
 
-/** Reads one sample, e.g. `value(body, 'lobehub_http_requests_in_flight')`. */
+/** Reads one sample, e.g. `value(body, 'northcx_http_requests_in_flight')`. */
 const value = (body: string, sample: string) => {
   const line = body.split('\n').find((candidate) => candidate.startsWith(`${sample} `));
   return line === undefined ? undefined : Number(line.slice(sample.length + 1));
@@ -115,18 +115,18 @@ describe('createServerMetrics', () => {
       'nodejs_gc_duration_seconds',
       'nodejs_eventloop_lag_p99_seconds',
       'nodejs_eventloop_lag_max_seconds',
-      'lobehub_eventloop_lag_recent_max_seconds',
-      'lobehub_eventloop_stalls_total',
-      'lobehub_eventloop_stall_seconds_total',
-      'lobehub_eventloop_stall_threshold_seconds',
-      'lobehub_http_requests_in_flight',
-      'lobehub_http_streams_in_flight',
-      'lobehub_http_request_duration_seconds',
+      'northcx_eventloop_lag_recent_max_seconds',
+      'northcx_eventloop_stalls_total',
+      'northcx_eventloop_stall_seconds_total',
+      'northcx_eventloop_stall_threshold_seconds',
+      'northcx_http_requests_in_flight',
+      'northcx_http_streams_in_flight',
+      'northcx_http_request_duration_seconds',
     ]) {
       expect(body).toContain(`# TYPE ${name} `);
     }
-    expect(value(body, 'lobehub_http_requests_in_flight')).toBe(0);
-    expect(value(body, 'lobehub_eventloop_stall_threshold_seconds')).toBe(0.5);
+    expect(value(body, 'northcx_http_requests_in_flight')).toBe(0);
+    expect(value(body, 'northcx_eventloop_stall_threshold_seconds')).toBe(0.5);
     expect(metrics.contentType).toMatch(/^text\/plain/);
   });
 
@@ -143,14 +143,14 @@ describe('createServerMetrics', () => {
     await new Promise((resolve) => setImmediate(resolve));
     const body = await metrics.render();
 
-    expect(body).toContain('# TYPE lobehub_after_tasks_failed_total counter');
-    expect(value(body, 'lobehub_after_tasks_in_flight')).toBe(1);
-    expect(value(body, 'lobehub_after_tasks_queued')).toBe(0);
-    expect(value(body, 'lobehub_after_tasks_failed_total')).toBe(1);
+    expect(body).toContain('# TYPE northcx_after_tasks_failed_total counter');
+    expect(value(body, 'northcx_after_tasks_in_flight')).toBe(1);
+    expect(value(body, 'northcx_after_tasks_queued')).toBe(0);
+    expect(value(body, 'northcx_after_tasks_failed_total')).toBe(1);
 
     work.resolve();
     await new Promise((resolve) => setImmediate(resolve));
-    expect(value(await metrics.render(), 'lobehub_after_tasks_in_flight')).toBe(0);
+    expect(value(await metrics.render(), 'northcx_after_tasks_in_flight')).toBe(0);
   });
 
   it('records each request once, by method, route template and status class', async () => {
@@ -166,12 +166,12 @@ describe('createServerMetrics', () => {
 
     const body = await metrics.render();
     const trpc = 'method="POST",route="/trpc/lambda/message.*",status_class="2xx"';
-    expect(value(body, `lobehub_http_request_duration_seconds_count{${trpc}}`)).toBe(1);
-    expect(value(body, `lobehub_http_request_duration_seconds_bucket{le="1800",${trpc}}`)).toBe(1);
+    expect(value(body, `northcx_http_request_duration_seconds_count{${trpc}}`)).toBe(1);
+    expect(value(body, `northcx_http_request_duration_seconds_bucket{le="1800",${trpc}}`)).toBe(1);
     expect(
       value(
         body,
-        'lobehub_http_request_duration_seconds_count{method="GET",route="page",status_class="5xx"}',
+        'northcx_http_request_duration_seconds_count{method="GET",route="page",status_class="5xx"}',
       ),
     ).toBe(1);
     const buckets = [...body.matchAll(/duration_seconds_bucket\{le="([^"]+)",method="GET"/g)].map(
@@ -182,7 +182,7 @@ describe('createServerMetrics', () => {
     expect(
       value(
         body,
-        'lobehub_http_request_duration_seconds_count{method="other",route="/api/agent/[[...route]]",status_class="2xx"}',
+        'northcx_http_request_duration_seconds_count{method="other",route="/api/agent/[[...route]]",status_class="2xx"}',
       ),
     ).toBe(1);
   });
@@ -201,7 +201,7 @@ describe('createServerMetrics', () => {
     expect(
       value(
         await metrics.render(),
-        'lobehub_http_request_duration_seconds_count{method="POST",route="other",status_class="4xx"}',
+        'northcx_http_request_duration_seconds_count{method="POST",route="other",status_class="4xx"}',
       ),
     ).toBe(1);
   });
@@ -214,13 +214,13 @@ describe('createServerMetrics', () => {
     await app.send('GET', '/fail');
 
     await vi.waitFor(async () =>
-      expect(value(await metrics.render(), 'lobehub_http_requests_in_flight')).toBe(0),
+      expect(value(await metrics.render(), 'northcx_http_requests_in_flight')).toBe(0),
     );
     const body = await metrics.render();
     expect(
       value(
         body,
-        'lobehub_http_request_duration_seconds_count{method="GET",route="page",status_class="5xx"}',
+        'northcx_http_request_duration_seconds_count{method="GET",route="page",status_class="5xx"}',
       ),
     ).toBe(1);
   });
@@ -231,8 +231,8 @@ describe('createServerMetrics', () => {
     const gauges = async () => {
       const body = await metrics.render();
       return [
-        value(body, 'lobehub_http_requests_in_flight'),
-        value(body, 'lobehub_http_streams_in_flight'),
+        value(body, 'northcx_http_requests_in_flight'),
+        value(body, 'northcx_http_streams_in_flight'),
       ];
     };
 
@@ -249,8 +249,8 @@ describe('createServerMetrics', () => {
 
     const body = await metrics.render();
     const labels = 'method="POST",route="/webapi/chat/[provider]",status_class="2xx"';
-    expect(value(body, `lobehub_http_request_duration_seconds_count{${labels}}`)).toBe(1);
-    expect(value(body, `lobehub_http_request_duration_seconds_sum{${labels}}`)).toBeGreaterThan(
+    expect(value(body, `northcx_http_request_duration_seconds_count{${labels}}`)).toBe(1);
+    expect(value(body, `northcx_http_request_duration_seconds_sum{${labels}}`)).toBeGreaterThan(
       0.05,
     );
   });
@@ -265,8 +265,8 @@ describe('createServerMetrics', () => {
 
     await vi.waitFor(async () => {
       const body = await metrics.render();
-      expect(value(body, 'lobehub_http_streams_in_flight')).toBe(0);
-      expect(value(body, 'lobehub_http_requests_in_flight')).toBe(0);
+      expect(value(body, 'northcx_http_streams_in_flight')).toBe(0);
+      expect(value(body, 'northcx_http_requests_in_flight')).toBe(0);
     });
   });
 
@@ -278,7 +278,7 @@ describe('createServerMetrics', () => {
             this.set(3);
           },
           help: 'test',
-          name: 'lobehub_test_extension',
+          name: 'northcx_test_extension',
           registers: [registry],
         });
       },
@@ -287,7 +287,7 @@ describe('createServerMetrics', () => {
     });
     cleanups.push(() => metrics.stop());
 
-    expect(value(await metrics.render(), 'lobehub_test_extension')).toBe(3);
+    expect(value(await metrics.render(), 'northcx_test_extension')).toBe(3);
   });
 
   it('counts and logs an event loop stall with the requests in flight', async () => {
@@ -307,8 +307,8 @@ describe('createServerMetrics', () => {
       /^\[metrics\] event loop blocked for \d+ ms \(threshold 500 ms\); in flight: POST \/webapi\/chat\/\[provider\] \d+ms$/,
     );
     const body = await metrics.render();
-    expect(value(body, 'lobehub_eventloop_stalls_total')).toBe(1);
-    expect(value(body, 'lobehub_eventloop_lag_recent_max_seconds')).toBeGreaterThanOrEqual(0.5);
+    expect(value(body, 'northcx_eventloop_stalls_total')).toBe(1);
+    expect(value(body, 'northcx_eventloop_lag_recent_max_seconds')).toBeGreaterThanOrEqual(0.5);
     app.finish();
   });
 });

@@ -1,4 +1,4 @@
-import type { ILobeAgentRuntimeErrorType } from '@northcx/types';
+import type { INorthCXAgentRuntimeErrorType } from '@northcx/types';
 import { AgentRuntimeErrorType } from '@northcx/types';
 
 export const AGENT_RUNTIME_ERROR_SET = new Set<string>(Object.values(AgentRuntimeErrorType));
@@ -27,8 +27,8 @@ export type ErrorType = (typeof StandardErrorType)[keyof typeof StandardErrorTyp
 export interface ChatMessageError {
   body?: any;
   message: string;
-  type: ErrorType | ILobeAgentRuntimeErrorType;
+  type: ErrorType | INorthCXAgentRuntimeErrorType;
 }
 
-export type { ILobeAgentRuntimeErrorType } from '@northcx/types';
+export type { INorthCXAgentRuntimeErrorType } from '@northcx/types';
 export { AgentRuntimeErrorType } from '@northcx/types';

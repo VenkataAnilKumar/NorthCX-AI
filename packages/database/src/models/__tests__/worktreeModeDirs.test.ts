@@ -5,11 +5,11 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { users, workspaces, workspaceUserSettings } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { UserModel } from '../user';
 import { WorkspaceUserSettingsModel } from '../workspaceUserSettings';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const workspaceId = 'ws-worktree-mode-test';
 const userId = 'user-worktree-mode-test';

@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { MergeStrategyEnum } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -82,7 +82,7 @@ const createContext = (): ToolExecutionContext => ({
         findFirst: vi.fn(async () => undefined),
       },
     },
-  } as unknown as LobeChatDatabase,
+  } as unknown as NorthCXDatabase,
   toolManifestMap: {},
   userId: 'synthetic-user',
 });

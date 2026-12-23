@@ -51,7 +51,7 @@ describe('redirectHostOf', () => {
   it('shows web hosts and hides custom schemes', () => {
     expect(redirectHostOf('https://sheafing.com/api/auth/callback')).toBe('sheafing.com');
     expect(redirectHostOf('http://localhost:9876/callback')).toBe('localhost:9876');
-    expect(redirectHostOf('lobehub://oauth/callback')).toBeUndefined();
+    expect(redirectHostOf('northcx://oauth/callback')).toBeUndefined();
     expect(redirectHostOf(undefined)).toBeUndefined();
   });
 });

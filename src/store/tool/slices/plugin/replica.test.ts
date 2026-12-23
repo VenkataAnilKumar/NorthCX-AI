@@ -8,7 +8,7 @@
  */
 import { randomUUID } from 'node:crypto';
 
-import { type LobeTool } from '@northcx/types';
+import { type NorthCXTool } from '@northcx/types';
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import type { PropsWithChildren } from 'react';
 import { createElement, useEffect } from 'react';
@@ -54,17 +54,17 @@ const plugin = (
   identifier: string,
   settings: Record<string, unknown> = {},
   customParams?: unknown,
-): LobeTool =>
+): NorthCXTool =>
   ({
     customParams,
     identifier,
     manifest: { api: [], identifier, meta: { title: identifier } },
     settings,
     type: 'plugin',
-  }) as unknown as LobeTool;
+  }) as unknown as NorthCXTool;
 
 /** An MCP plugin whose record carries every kind of credential. */
-const mcpPlugin = (identifier: string, type: 'http' | 'stdio' = 'http'): LobeTool =>
+const mcpPlugin = (identifier: string, type: 'http' | 'stdio' = 'http'): NorthCXTool =>
   plugin(
     identifier,
     { apiKey: SECRET },
@@ -110,7 +110,7 @@ describe('installed plugins replica', () => {
   };
   const readPersisted = async (at = scope) =>
     (await installedPluginsResource.storage!.get({ queryKey: STORAGE_KEY, scope: at }))?.data;
-  const seedPersisted = (data: LobeTool[]) =>
+  const seedPersisted = (data: NorthCXTool[]) =>
     installedPluginsResource.storage!.set({ queryKey: STORAGE_KEY, scope }, { data, updatedAt: 1 });
   const mountSync = (enabled = true) =>
     renderHook(() => useToolStore((s) => s.useFetchInstalledPlugins)(enabled), { wrapper });
@@ -119,7 +119,7 @@ describe('installed plugins replica', () => {
    * Mount the sync over a persisted copy while the network never answers. The
    * copy is what an earlier session persisted: the display projection.
    */
-  const paintFromCache = async (data: LobeTool[]) => {
+  const paintFromCache = async (data: NorthCXTool[]) => {
     await seedPersisted(toInstalledPluginsProjection(data));
     vi.mocked(pluginService.getInstalledPlugins).mockImplementation(pending);
     const sync = mountSync();
@@ -128,7 +128,7 @@ describe('installed plugins replica', () => {
   };
 
   /** Mount the sync and wait for the server's records. */
-  const loadFromServer = async (data: LobeTool[]) => {
+  const loadFromServer = async (data: NorthCXTool[]) => {
     vi.mocked(pluginService.getInstalledPlugins).mockResolvedValue(data);
     const sync = mountSync();
     await waitFor(() =>
@@ -321,7 +321,7 @@ describe('installed plugins replica', () => {
     });
 
     it('drops a refresh that lands after the scope moved on', async () => {
-      const response = deferred<LobeTool[]>();
+      const response = deferred<NorthCXTool[]>();
       vi.mocked(pluginService.getInstalledPlugins).mockReturnValue(response.promise);
       const refresh = useToolStore.getState().refreshPlugins();
 
@@ -360,8 +360,8 @@ describe('installed plugins replica', () => {
     });
 
     it('never lets an older response overwrite a newer one', async () => {
-      const older = deferred<LobeTool[]>();
-      const newer = deferred<LobeTool[]>();
+      const older = deferred<NorthCXTool[]>();
+      const newer = deferred<NorthCXTool[]>();
       vi.mocked(pluginService.getInstalledPlugins)
         .mockReturnValueOnce(older.promise)
         .mockReturnValueOnce(newer.promise);
@@ -433,7 +433,7 @@ describe('installed plugins replica', () => {
       await waitFor(async () => expect(await readPersisted()).toHaveLength(2));
 
       // A focus / interval revalidation starts before the uninstall…
-      const stale = deferred<LobeTool[]>();
+      const stale = deferred<NorthCXTool[]>();
       vi.mocked(pluginService.getInstalledPlugins).mockReturnValue(stale.promise);
       void sync.result.current.revalidate();
       await waitFor(() => expect(pluginService.getInstalledPlugins).toHaveBeenCalledTimes(2));
@@ -463,7 +463,7 @@ describe('installed plugins replica', () => {
     it('never lets a sync response overwrite a newer refresh', async () => {
       const sync = await loadFromServer([plugin('p1')]);
 
-      const stale = deferred<LobeTool[]>();
+      const stale = deferred<NorthCXTool[]>();
       vi.mocked(pluginService.getInstalledPlugins).mockReturnValueOnce(stale.promise);
       void sync.result.current.revalidate();
       await waitFor(() => expect(pluginService.getInstalledPlugins).toHaveBeenCalledTimes(2));

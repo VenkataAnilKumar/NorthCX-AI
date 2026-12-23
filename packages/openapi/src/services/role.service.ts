@@ -2,7 +2,7 @@ import type { SQL } from 'drizzle-orm';
 import { and, count, eq, ilike, inArray, isNull, or } from 'drizzle-orm';
 
 import { permissions, rolePermissions, roles, userRoles } from '@/database/schemas/rbac';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { BaseService } from '../common/base.service';
 import { processPaginationConditions } from '../helpers/pagination';
@@ -20,7 +20,7 @@ import type {
 } from '../types/role.type';
 
 export class RoleService extends BaseService {
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
   }
 

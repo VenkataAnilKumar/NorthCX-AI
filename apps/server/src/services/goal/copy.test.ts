@@ -7,13 +7,13 @@ import { DocumentModel } from '@/database/models/document';
 import { GoalModel } from '@/database/models/goal';
 import { VerifyCriterionModel } from '@/database/models/verifyCriterion';
 import { files, globalFiles, goalNodes, goals, workspaces } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { GoalCopyService } from './copy';
 import { GoalService } from './GoalService';
 import { registerGoalServiceTestCleanup } from './testUtils';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'goal-copy-test-user';
 const workspaceId = 'goal-copy-test-ws';
 

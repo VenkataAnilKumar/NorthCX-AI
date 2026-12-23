@@ -2,7 +2,7 @@ import debug from 'debug';
 
 import type { ProjectContextDeps } from './projectContext';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 export const buildArtboardCommentsPrompt = async (
   deps: ProjectContextDeps,

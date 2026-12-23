@@ -28,14 +28,14 @@ import {
   works,
   workVersions,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { TaskService } from '../task';
 import { TaskRunnerService } from '../taskRunner';
 import { GoalService } from './index';
 import { GoalReportStore } from './reportStore';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'goal-report-test-user';
 
 let runTask: ReturnType<typeof vi.spyOn>;
@@ -96,7 +96,7 @@ const runToAcceptance = async (service: GoalService, config?: object) => {
 
 const reportTaskRuns = () =>
   runTask.mock.calls.filter(([params]: any) =>
-    params.additionalPluginIds?.includes('lobe-goal-report'),
+    params.additionalPluginIds?.includes('northcx-goal-report'),
   );
 
 describe('GoalService wrap-up branch', () => {

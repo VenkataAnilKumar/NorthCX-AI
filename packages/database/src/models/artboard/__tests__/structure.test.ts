@@ -16,11 +16,11 @@ import {
   workspaceMembers,
   workspaces,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { ArtboardModel } from '../index';
 import { ArtboardStructureError, ArtboardStructureModel } from '../structure';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'artboard-structure-user';
 const otherUserId = 'artboard-structure-other';
@@ -562,7 +562,10 @@ describe('ArtboardStructureModel', () => {
   it('refuses to submit a set of open rounds that changed since it was read', async () => {
     const { artboard, round } = await seedOptions();
 
-    await expectCode(structure.submitOpenRounds(artboard.id, ['00000000-0000-4000-8000-000000000000']), 'rounds_changed');
+    await expectCode(
+      structure.submitOpenRounds(artboard.id, ['00000000-0000-4000-8000-000000000000']),
+      'rounds_changed',
+    );
     expect((await readRound(round.id)).status).toBe('open');
   });
 });

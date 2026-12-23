@@ -18,7 +18,7 @@ import {
   resolveAvailableComposioServices,
 } from '@northcx/builtin-tool-creds';
 import { GroupAgentBuilderIdentifier } from '@northcx/builtin-tool-group-agent-builder';
-import { LobeAgentIdentifier } from '@northcx/builtin-tool-lobe-agent';
+import { NorthCXAgentIdentifier } from '@northcx/builtin-tool-northcx-agent';
 import { SkillsIdentifier } from '@northcx/builtin-tool-skills';
 import { BRANDING_PROVIDER, DEFAULT_MODEL } from '@northcx/business-const';
 import { COMPOSIO_APP_TYPES } from '@northcx/const';
@@ -59,7 +59,7 @@ const AVAILABLE_PROVIDERS_LIMIT = 5;
 export const FACT_CONCURRENCY = 8;
 
 /**
- * LobeHub's own provider leads the list, with the default model first inside it,
+ * NorthCX's own provider leads the list, with the default model first inside it,
  * so the provider cap can never cut it and the model reads it as the default pick.
  * Other providers keep the order they were listed in.
  */
@@ -281,12 +281,12 @@ const gatherPlanTodo = async (
   providers: ContextFactProviders,
 ): Promise<PlanTodoConfig | undefined> => {
   // Message history is the source of truth for the TODO state; the plan
-  // document is a best-effort mirror the run keeps with `lobe-agent`.
+  // document is a best-effort mirror the run keeps with `northcx-agent`.
   const messageTodos = extractTodosFromMessages(request.messages);
   const canReadPlan =
-    (request.enabledToolIds.includes(LobeAgentIdentifier) ||
+    (request.enabledToolIds.includes(NorthCXAgentIdentifier) ||
       request.toolDiscoveryConfig?.availableTools?.some(
-        (tool) => tool.identifier === LobeAgentIdentifier,
+        (tool) => tool.identifier === NorthCXAgentIdentifier,
       )) &&
     !!request.topicId &&
     !!providers.getPlanDocument;

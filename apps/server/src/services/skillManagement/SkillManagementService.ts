@@ -2,7 +2,7 @@ import {
   hasSelfUpdateSection,
   withLearningLog,
 } from '@northcx/builtin-tool-skills/executionRuntime';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { sha256 } from 'js-sha256';
 
 import { AgentDocumentModel } from '@/database/models/agentDocuments';
@@ -148,7 +148,7 @@ export class SkillManagementService {
   private registry: RegistrySkillService;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     deps: SkillManagementServiceDeps = {},

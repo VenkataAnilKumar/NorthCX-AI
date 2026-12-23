@@ -12,12 +12,12 @@ import {
   projects,
   users,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AgentModel } from '../agent';
 import { KnowledgeBaseModel } from '../knowledgeBase';
 import { ProjectModel } from '../project';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'kb-type-test-user';
 const otherUserId = 'kb-type-test-other-user';

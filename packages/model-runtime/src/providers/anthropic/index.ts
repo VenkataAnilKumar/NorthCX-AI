@@ -28,6 +28,6 @@ export const params = createAnthropicCompatibleParams({
   provider: ModelProvider.Anthropic,
 });
 
-export const LobeAnthropicAI = createAnthropicCompatibleRuntime(params);
+export const NorthCXAnthropicAI = createAnthropicCompatibleRuntime(params);
 
-export default LobeAnthropicAI;
+export default NorthCXAnthropicAI;

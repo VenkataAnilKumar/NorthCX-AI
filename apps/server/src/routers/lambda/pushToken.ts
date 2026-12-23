@@ -30,7 +30,7 @@ export const pushTokenRouter = router({
       z
         .object({
           apnsEnvironment: z.enum(['sandbox', 'production']).optional(),
-          /** Omitted by the LobeHub app. */
+          /** Omitted by the NorthCX app. */
           app: z.enum(PUSH_APPS).optional(),
           appVersion: z.string().optional(),
           deviceId: z.string().min(1),
@@ -50,7 +50,7 @@ export const pushTokenRouter = router({
     .mutation(async ({ ctx, input }) => {
       const { apnsEnvironment, liveActivityPushToStartToken, ...pushToken } = input;
       const row = await ctx.pushTokenModel.upsert(
-        // The LobeHub app's environment is stored with its Live Activity token below.
+        // The NorthCX app's environment is stored with its Live Activity token below.
         input.app === 'lobot' ? { ...pushToken, apnsEnvironment } : pushToken,
       );
 

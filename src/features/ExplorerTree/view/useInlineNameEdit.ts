@@ -14,7 +14,7 @@ import type {
 } from '../types';
 import { getItemPathFromEventPath } from './eventPath';
 
-const log = debug('lobe-explorer-tree:inline-edit');
+const log = debug('northcx-explorer-tree:inline-edit');
 
 type FileTreeModel = ReturnType<typeof useFileTree>['model'];
 

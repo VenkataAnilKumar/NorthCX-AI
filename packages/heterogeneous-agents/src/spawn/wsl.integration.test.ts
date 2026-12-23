@@ -35,7 +35,7 @@ const writeExecutable = async (file: string, source: string) => {
 
 beforeAll(async () => {
   if (!isPosix) return;
-  root = await mkdtemp(path.join(os.tmpdir(), 'lobehub-wsl-'));
+  root = await mkdtemp(path.join(os.tmpdir(), 'northcx-wsl-'));
 
   // `wsl.exe --list --quiet` and `wsl.exe --distribution <d> --exec <cmd> …`, at
   // `${SystemRoot}\\System32\\wsl.exe` — on this POSIX host, one file next to `root`.
@@ -158,7 +158,7 @@ describe.runIf(isPosix)('agents inside WSL, end to end', () => {
     const prompt = String.raw`C:\work\notes.txt has context`;
     const runtime = await resolveRemotePlatformRuntime('hermes', {
       ...process.env,
-      LOBEHUB_TOPIC_ID: 'wsl-topic',
+      NORTHCX_TOPIC_ID: 'wsl-topic',
       WSLENV: 'EXISTING/p',
     });
 
@@ -171,7 +171,7 @@ describe.runIf(isPosix)('agents inside WSL, end to end', () => {
     expect(plan.args[4]).toContain(path.join(root, 'FakeLinux'));
     expect(plan.args.slice(6)).toEqual(args);
     expect(plan.env.WSLENV?.split(':')).toEqual(
-      expect.arrayContaining(['EXISTING/p', 'LOBEHUB_TOPIC_ID/u']),
+      expect.arrayContaining(['EXISTING/p', 'NORTHCX_TOPIC_ID/u']),
     );
     expect(plan.args.join(' ')).not.toContain('wsl-topic');
     await expect(runtime.execute(args)).resolves.toMatchObject({ stdout: `${prompt}\n` });

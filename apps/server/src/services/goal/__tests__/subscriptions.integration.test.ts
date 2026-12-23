@@ -18,7 +18,7 @@ import {
   workspaceMembers,
   workspaces,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { executeWidgetRun } from '../../widget/executeRun';
 import { widgetRunLeaseMs } from '../../widget/lease';
@@ -28,7 +28,7 @@ import { GoalSubscriptionService } from '../subscriptions';
 
 vi.mock('../scheduler', () => ({ scheduleGoalAdvance: vi.fn() }));
 
-let db: LobeChatDatabase;
+let db: NorthCXDatabase;
 let owner: string;
 let other: string;
 let service: GoalSubscriptionService;
@@ -122,7 +122,7 @@ const finish = async (
       output: { type: 'stat', value, ...(status === 'partial' && { meta: { complete: false } }) },
     },
     async (tx, completed) => {
-      await recordWidgetMetrics(tx as unknown as LobeChatDatabase, f.widget, {
+      await recordWidgetMetrics(tx as unknown as NorthCXDatabase, f.widget, {
         runId: run.id,
         manifest: f.version.manifest,
         observedAt: completed.finishedAt!,
@@ -302,7 +302,7 @@ describe('durable Widget to Goal subscriptions', () => {
         run.id,
         { status: 'succeeded', output: { type: 'stat', value: 999 } },
         async (tx, completed) => {
-          await recordWidgetMetrics(tx as unknown as LobeChatDatabase, f.widget, {
+          await recordWidgetMetrics(tx as unknown as NorthCXDatabase, f.widget, {
             runId: run.id,
             observedAt: completed.finishedAt!,
             output: { type: 'stat', value: 999 },

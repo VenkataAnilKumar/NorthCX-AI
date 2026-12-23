@@ -7,9 +7,9 @@ import { generateTrustedClientToken, getTrustedClientTokenForSession } from '@/l
 
 import {
   extractAccessToken,
-  LOBEHUB_SKILL_DISCOVERY_CONCURRENCY,
-  LOBEHUB_SKILL_DISCOVERY_TIMEOUT_MS,
   MarketService,
+  NORTHCX_SKILL_DISCOVERY_CONCURRENCY,
+  NORTHCX_SKILL_DISCOVERY_TIMEOUT_MS,
 } from './index';
 
 // Mock dependencies before importing the module under test
@@ -264,13 +264,13 @@ describe('MarketService', () => {
     });
   });
 
-  describe('executeLobehubSkill', () => {
+  describe('executeNorthCXSkill', () => {
     it('should return success result with string content', async () => {
       const service = new MarketService();
       const mockCallTool = vi.fn().mockResolvedValue({ data: 'tool result', success: true });
       (service as any).market.skills.callTool = mockCallTool;
 
-      const result = await service.executeLobehubSkill({
+      const result = await service.executeNorthCXSkill({
         args: { query: 'test' },
         provider: 'my-provider',
         toolName: 'search',
@@ -293,7 +293,7 @@ describe('MarketService', () => {
       const mockCallTool = vi.fn().mockResolvedValue({ data: responseData, success: true });
       (service as any).market.skills.callTool = mockCallTool;
 
-      const result = await service.executeLobehubSkill({
+      const result = await service.executeNorthCXSkill({
         args: {},
         provider: 'provider',
         toolName: 'listItems',
@@ -308,7 +308,7 @@ describe('MarketService', () => {
       const mockCallTool = vi.fn().mockRejectedValue(new Error('Network error'));
       (service as any).market.skills.callTool = mockCallTool;
 
-      const result = await service.executeLobehubSkill({
+      const result = await service.executeNorthCXSkill({
         args: {},
         provider: 'provider',
         toolName: 'failTool',
@@ -316,7 +316,7 @@ describe('MarketService', () => {
 
       expect(result).toEqual({
         content: 'Network error',
-        error: { code: 'LOBEHUB_SKILL_ERROR', message: 'Network error' },
+        error: { code: 'NORTHCX_SKILL_ERROR', message: 'Network error' },
         success: false,
       });
     });
@@ -334,7 +334,7 @@ describe('MarketService', () => {
       (service as any).market.skills.callTool = mockCallTool;
 
       try {
-        const resultPromise = service.executeLobehubSkill({
+        const resultPromise = service.executeNorthCXSkill({
           args: {},
           provider: 'github',
           timeoutMs: 1000,
@@ -346,7 +346,7 @@ describe('MarketService', () => {
         await expect(resultPromise).resolves.toEqual({
           content: 'NorthCX Skill execution timed out after 1000ms',
           error: {
-            code: 'LOBEHUB_SKILL_TIMEOUT',
+            code: 'NORTHCX_SKILL_TIMEOUT',
             message: 'NorthCX Skill execution timed out after 1000ms',
           },
           success: false,
@@ -366,7 +366,7 @@ describe('MarketService', () => {
       });
       (service as any).market.skills.callTool = mockCallTool;
 
-      const result = await service.executeLobehubSkill({
+      const result = await service.executeNorthCXSkill({
         args: { query: 'select * from events' },
         provider: 'posthog',
         toolName: 'query',
@@ -387,7 +387,7 @@ describe('MarketService', () => {
       });
       (service as any).market.skills.callTool = mockCallTool;
 
-      const result = await service.executeLobehubSkill({
+      const result = await service.executeNorthCXSkill({
         args: { query: 'select * from events' },
         provider: 'posthog',
         toolName: 'query',
@@ -395,7 +395,7 @@ describe('MarketService', () => {
 
       expect(result).toEqual({
         content: 'PostHog query timed out',
-        error: { code: 'LOBEHUB_SKILL_ERROR', message: 'PostHog query timed out' },
+        error: { code: 'NORTHCX_SKILL_ERROR', message: 'PostHog query timed out' },
         success: false,
       });
     });
@@ -408,7 +408,7 @@ describe('MarketService', () => {
       });
       (service as any).market.skills.callTool = mockCallTool;
 
-      const result = await service.executeLobehubSkill({
+      const result = await service.executeNorthCXSkill({
         args: { query: 'select * from events' },
         provider: 'posthog',
         toolName: 'query',
@@ -417,7 +417,7 @@ describe('MarketService', () => {
       const message = JSON.stringify({ detail: 'PostHog query timed out', status: 504 });
       expect(result).toEqual({
         content: message,
-        error: { code: 'LOBEHUB_SKILL_ERROR', message },
+        error: { code: 'NORTHCX_SKILL_ERROR', message },
         success: false,
       });
     });
@@ -430,7 +430,7 @@ describe('MarketService', () => {
       });
       (service as any).market.skills.callTool = vi.fn().mockRejectedValue(authError);
 
-      const result = await service.executeLobehubSkill({
+      const result = await service.executeNorthCXSkill({
         args: {},
         provider: 'notion',
         toolName: 'notion-fetch',
@@ -454,7 +454,7 @@ describe('MarketService', () => {
       });
       (service as any).market.skills.callTool = mockCallTool;
 
-      const result = await service.executeLobehubSkill({
+      const result = await service.executeNorthCXSkill({
         args: {},
         provider: 'posthog',
         toolName: 'query',
@@ -462,7 +462,7 @@ describe('MarketService', () => {
 
       expect(result).toEqual({
         content: 'NorthCX Skill call failed',
-        error: { code: 'LOBEHUB_SKILL_ERROR', message: 'NorthCX Skill call failed' },
+        error: { code: 'NORTHCX_SKILL_ERROR', message: 'NorthCX Skill call failed' },
         success: false,
       });
     });
@@ -537,14 +537,14 @@ describe('MarketService', () => {
     });
   });
 
-  describe('getLobehubSkillManifests', () => {
+  describe('getNorthCXSkillManifests', () => {
     it('should return empty array when no connections', async () => {
       const service = new MarketService();
       (service as any).market.connect.listConnections = vi
         .fn()
         .mockResolvedValue({ connections: [] });
 
-      const result = await service.getLobehubSkillManifests();
+      const result = await service.getNorthCXSkillManifests();
       expect(result).toEqual([]);
     });
 
@@ -554,7 +554,7 @@ describe('MarketService', () => {
         .fn()
         .mockResolvedValue({ connections: null });
 
-      const result = await service.getLobehubSkillManifests();
+      const result = await service.getNorthCXSkillManifests();
       expect(result).toEqual([]);
     });
 
@@ -591,7 +591,7 @@ describe('MarketService', () => {
           });
         });
 
-      const manifests = await service.getLobehubSkillManifests();
+      const manifests = await service.getNorthCXSkillManifests();
 
       expect(manifests).toHaveLength(2);
       expect(manifests[0]).toEqual({
@@ -606,7 +606,7 @@ describe('MarketService', () => {
         meta: {
           avatar: '🐦',
           description: 'NorthCX Skill: X',
-          tags: ['lobehub-skill', 'twitter'],
+          tags: ['northcx-skill', 'twitter'],
           title: 'X',
         },
         type: 'builtin',
@@ -625,7 +625,7 @@ describe('MarketService', () => {
         tools: [{ description: 'Create', inputSchema: {}, name: 'create' }],
       });
 
-      const manifests = await service.getLobehubSkillManifests();
+      const manifests = await service.getNorthCXSkillManifests();
       expect(manifests).toHaveLength(1);
       expect(manifests[0].identifier).toBe('linear');
     });
@@ -643,7 +643,7 @@ describe('MarketService', () => {
       });
       (service as any).market.skills.listTools = listTools;
 
-      const manifests = await service.getLobehubSkillManifests({ providerIds: ['linear'] });
+      const manifests = await service.getNorthCXSkillManifests({ providerIds: ['linear'] });
 
       expect(manifests.map((m) => m.identifier)).toEqual(['linear']);
       expect(listTools).toHaveBeenCalledTimes(1);
@@ -661,7 +661,7 @@ describe('MarketService', () => {
         tools: [{ description: 'Search workspace', inputSchema: {}, name: 'notion-search' }],
       });
 
-      const manifests = await service.getLobehubSkillManifests();
+      const manifests = await service.getNorthCXSkillManifests();
       expect(manifests).toHaveLength(1);
       expect(manifests[0].meta).toMatchObject({
         description: 'NorthCX Skill: Notion',
@@ -686,7 +686,7 @@ describe('MarketService', () => {
       });
       (service as any).market.skills.listTools = vi.fn().mockResolvedValue({ tools: [] });
 
-      const manifests = await service.getLobehubSkillManifests();
+      const manifests = await service.getNorthCXSkillManifests();
 
       expect((service as any).market.skills.listLiveTools).toHaveBeenCalledWith('posthog', {
         signal: expect.any(AbortSignal),
@@ -698,7 +698,7 @@ describe('MarketService', () => {
         meta: {
           avatar: 'posthog-icon',
           description: 'NorthCX Skill: PostHog',
-          tags: ['lobehub-skill', 'posthog'],
+          tags: ['northcx-skill', 'posthog'],
           title: 'PostHog',
         },
         systemRole: 'Use PostHog analytics tools with the connected workspace.',
@@ -717,7 +717,7 @@ describe('MarketService', () => {
       });
       (service as any).market.skills.listTools = vi.fn().mockResolvedValue({ tools: [] });
 
-      const manifests = await service.getLobehubSkillManifests();
+      const manifests = await service.getNorthCXSkillManifests();
       expect(manifests).toEqual([]);
     });
 
@@ -730,7 +730,7 @@ describe('MarketService', () => {
         tools: [{ description: 'Do', inputSchema: {}, name: 'doThing' }],
       });
 
-      const manifests = await service.getLobehubSkillManifests();
+      const manifests = await service.getNorthCXSkillManifests();
       expect(manifests[0].meta.avatar).toBe('🔗');
     });
 
@@ -740,7 +740,7 @@ describe('MarketService', () => {
         .fn()
         .mockRejectedValue(new Error('Network error'));
 
-      const manifests = await service.getLobehubSkillManifests();
+      const manifests = await service.getNorthCXSkillManifests();
       expect(manifests).toEqual([]);
     });
 
@@ -753,10 +753,10 @@ describe('MarketService', () => {
       (service as any).market.connect.listConnections = vi.fn().mockRejectedValue(timeoutError);
 
       try {
-        const manifests = await service.getLobehubSkillManifests();
+        const manifests = await service.getNorthCXSkillManifests();
 
         expect(manifests).toEqual([]);
-        expect(timeoutSpy).toHaveBeenCalledWith(LOBEHUB_SKILL_DISCOVERY_TIMEOUT_MS);
+        expect(timeoutSpy).toHaveBeenCalledWith(NORTHCX_SKILL_DISCOVERY_TIMEOUT_MS);
         expect((service as any).market.connect.listConnections).toHaveBeenCalledWith({ signal });
       } finally {
         timeoutSpy.mockRestore();
@@ -778,7 +778,7 @@ describe('MarketService', () => {
         });
       });
 
-      const manifests = await service.getLobehubSkillManifests();
+      const manifests = await service.getNorthCXSkillManifests();
       expect(manifests).toHaveLength(1);
       expect(manifests[0].identifier).toBe('working');
     });
@@ -799,7 +799,7 @@ describe('MarketService', () => {
           }),
       );
 
-      const result = service.getLobehubSkillManifests();
+      const result = service.getNorthCXSkillManifests();
 
       // A serial loop would only have issued the first request here.
       await vi.waitFor(() =>
@@ -815,7 +815,7 @@ describe('MarketService', () => {
 
     it('should cap how many provider tool lists are fetched at once', async () => {
       const service = new MarketService();
-      const connectionCount = LOBEHUB_SKILL_DISCOVERY_CONCURRENCY + 3;
+      const connectionCount = NORTHCX_SKILL_DISCOVERY_CONCURRENCY + 3;
       (service as any).market.connect.listConnections = vi.fn().mockResolvedValue({
         connections: Array.from({ length: connectionCount }, (_, index) => ({
           providerId: `provider-${index}`,
@@ -831,10 +831,10 @@ describe('MarketService', () => {
         return { tools: [{ description: 'Do', inputSchema: {}, name: 'do' }] };
       });
 
-      const manifests = await service.getLobehubSkillManifests();
+      const manifests = await service.getNorthCXSkillManifests();
 
       expect(manifests).toHaveLength(connectionCount);
-      expect(maxInFlight).toBe(LOBEHUB_SKILL_DISCOVERY_CONCURRENCY);
+      expect(maxInFlight).toBe(NORTHCX_SKILL_DISCOVERY_CONCURRENCY);
     });
 
     it('should bound each provider request and fall back to static tools on live timeout', async () => {
@@ -851,7 +851,7 @@ describe('MarketService', () => {
       });
 
       try {
-        const manifests = await service.getLobehubSkillManifests();
+        const manifests = await service.getNorthCXSkillManifests();
 
         expect(manifests.map((manifest) => manifest.identifier)).toEqual(['posthog']);
         const signalArg = { signal: expect.any(AbortSignal) };
@@ -862,7 +862,7 @@ describe('MarketService', () => {
         expect((service as any).market.skills.listTools).toHaveBeenCalledWith('posthog', signalArg);
         // listConnections + live probe + static fallback each get their own budget.
         expect(timeoutSpy).toHaveBeenCalledTimes(3);
-        expect(timeoutSpy).toHaveBeenCalledWith(LOBEHUB_SKILL_DISCOVERY_TIMEOUT_MS);
+        expect(timeoutSpy).toHaveBeenCalledWith(NORTHCX_SKILL_DISCOVERY_TIMEOUT_MS);
       } finally {
         timeoutSpy.mockRestore();
       }
@@ -883,7 +883,7 @@ describe('MarketService', () => {
             : Promise.resolve({ tools: [{ description: 'Work', inputSchema: {}, name: 'work' }] }),
         );
 
-      const manifests = await service.getLobehubSkillManifests({ onError });
+      const manifests = await service.getNorthCXSkillManifests({ onError });
 
       expect(manifests.map((manifest) => manifest.identifier)).toEqual(['working']);
       expect(onError).toHaveBeenCalledTimes(1);
@@ -896,7 +896,7 @@ describe('MarketService', () => {
       const lookupError = new Error('The operation was aborted due to timeout');
       (service as any).market.connect.listConnections = vi.fn().mockRejectedValue(lookupError);
 
-      const manifests = await service.getLobehubSkillManifests({ onError });
+      const manifests = await service.getNorthCXSkillManifests({ onError });
 
       expect(manifests).toEqual([]);
       expect(onError).toHaveBeenCalledTimes(1);

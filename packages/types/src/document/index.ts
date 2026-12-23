@@ -3,9 +3,9 @@ export * from './share';
 export * from './writeLimit';
 
 /**
- * Document object in LobeChat
+ * Document object in NorthCX
  */
-export interface LobeDocument {
+export interface NorthCXDocument {
   /**
    * File content
    */
@@ -52,7 +52,7 @@ export interface LobeDocument {
    * Array containing all logical pages/blocks in the document
    * Order typically corresponds to the natural order in the file
    */
-  pages?: LobeDocumentPage[];
+  pages?: NorthCXDocumentPage[];
 
   /**
    * Parent Folder ID
@@ -111,7 +111,7 @@ export interface LobeDocument {
 /**
  * Represents a logical unit/page/block in a file
  */
-export interface LobeDocumentPage {
+export interface NorthCXDocumentPage {
   /**
    * Character count of this page/block content
    */

@@ -36,7 +36,7 @@ describe('useSandboxFolder', () => {
   // environment directory is the folder it is on the drive, named by its
   // folder and picked like any other row of the list.
   it('names a legacy environment directory by its folder, not by the environment', async () => {
-    getInstance.mockResolvedValue({ name: 'Lobe Chat env', workingDirectory: 'envs/chat-dir' });
+    getInstance.mockResolvedValue({ name: 'NorthCX env', workingDirectory: 'envs/chat-dir' });
 
     const { result } = renderHook(() => useSandboxFolder({ instanceId: 'inst-1' }, true));
 

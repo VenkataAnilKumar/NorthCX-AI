@@ -8,7 +8,7 @@ import { and, eq } from 'drizzle-orm';
 
 import type { ScmIdentityItem } from '../../schemas';
 import { scmIdentities } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 interface GateKeeper {
   decrypt: (ciphertext: string) => Promise<{ plaintext: string }>;
@@ -16,13 +16,13 @@ interface GateKeeper {
 }
 
 /**
- * CRUD for `scm_identities`: which provider account a LobeHub user is. The
+ * CRUD for `scm_identities`: which provider account a NorthCX user is. The
  * identity is written by the install callback and read when a provider actor
- * (merger, reviewer) needs to resolve to a LobeHub user.
+ * (merger, reviewer) needs to resolve to a NorthCX user.
  */
 export class ScmIdentityModel {
   static findByExternalUser = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     provider: ScmProvider,
     externalUserId: string,
   ): Promise<ScmIdentityItem | null> => {
@@ -38,7 +38,7 @@ export class ScmIdentityModel {
   };
 
   static findByUser = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     provider: ScmProvider,
     userId: string,
     gateKeeper?: GateKeeper,
@@ -54,14 +54,14 @@ export class ScmIdentityModel {
   };
 
   /**
-   * Bind a provider account to a LobeHub user. The provider account is the
+   * Bind a provider account to a NorthCX user. The provider account is the
    * identity: re-authorizing from the same account updates the row in place
    * (fresh token, possibly a new login after a rename). A provider account
-   * already bound to a *different* LobeHub user is a conflict the caller
+   * already bound to a *different* NorthCX user is a conflict the caller
    * must surface, so the unique index is left to throw.
    */
   static upsert = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     params: ScmUpsertIdentityParams,
     gateKeeper?: GateKeeper,
   ): Promise<ScmIdentityItem> => {
@@ -83,7 +83,7 @@ export class ScmIdentityModel {
     };
 
     // The conflict target is the provider account, which is global: without
-    // the `where` an authorization from a second LobeHub account would
+    // the `where` an authorization from a second NorthCX account would
     // rewrite `userId` and hand over the stored token. Restricting the
     // update to the current owner turns that case into zero rows, which the
     // callback reports as `identity_taken`.

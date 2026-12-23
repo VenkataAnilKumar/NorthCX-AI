@@ -1,4 +1,4 @@
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { TRPCError } from '@trpc/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -37,7 +37,7 @@ describe('DocumentService per-document character limit', () => {
   };
   const db = {
     transaction: async (fn: (tx: unknown) => unknown) => fn({}),
-  } as unknown as LobeChatDatabase;
+  } as unknown as NorthCXDatabase;
   const service = () => new DocumentService(db, 'user-1', 'ws-1');
 
   beforeEach(() => {

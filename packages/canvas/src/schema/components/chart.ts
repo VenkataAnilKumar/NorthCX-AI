@@ -9,17 +9,17 @@ export const CANVAS_CHART_COMPONENTS: readonly CanvasComponentSpec[] = [
     description:
       'Diagram drawn from Mermaid text: flowchart, sequenceDiagram, classDiagram, stateDiagram-v2, erDiagram, gantt, timeline, mindmap and the other Mermaid types. Use it for every flowchart, sequence or architecture diagram instead of drawing SVG by hand. The diagram is the text content: write < as &lt; and & as &amp;. Invalid Mermaid is rejected with the parser error.',
     example:
-      '<lobe-mermaid>\nflowchart TD\n  A[Request] --&gt; B{Token valid?}\n  B -- yes --&gt; C[Response]\n  B -- no --&gt; D[Refresh]\n</lobe-mermaid>',
-    tag: 'lobe-mermaid',
+      '<northcx-mermaid>\nflowchart TD\n  A[Request] --&gt; B{Token valid?}\n  B -- yes --&gt; C[Response]\n  B -- no --&gt; D[Refresh]\n</northcx-mermaid>',
+    tag: 'northcx-mermaid',
   },
-  chart('lobe-area-chart', 'Area chart for trends over time.', {
+  chart('northcx-area-chart', 'Area chart for trends over time.', {
     stack: { description: 'Stack series.', type: 'boolean' },
   }),
-  chart('lobe-bar-chart', 'Bar chart for comparing categories.', {
+  chart('northcx-bar-chart', 'Bar chart for comparing categories.', {
     layout: { description: 'Bar direction.', type: 'enum', values: ['horizontal', 'vertical'] },
     stack: { description: 'Stack series.', type: 'boolean' },
   }),
-  chart('lobe-line-chart', 'Line chart for trends.'),
+  chart('northcx-line-chart', 'Line chart for trends.'),
   {
     attributes: {
       ...chartHeading,
@@ -40,10 +40,10 @@ export const CANVAS_CHART_COMPONENTS: readonly CanvasComponentSpec[] = [
     children: 'none',
     description: 'Scatter chart for correlation between two measures.',
     example:
-      '<lobe-scatter-chart x="latency" y="cost" category="model" data=\'[{"model":"Opus","latency":2.1,"cost":11}]\'></lobe-scatter-chart>',
-    tag: 'lobe-scatter-chart',
+      '<northcx-scatter-chart x="latency" y="cost" category="model" data=\'[{"model":"Opus","latency":2.1,"cost":11}]\'></northcx-scatter-chart>',
+    tag: 'northcx-scatter-chart',
   },
-  chart('lobe-radar-chart', 'Radar chart for comparing a few items across several dimensions.'),
+  chart('northcx-radar-chart', 'Radar chart for comparing a few items across several dimensions.'),
   {
     attributes: {
       ...chartHeading,
@@ -59,8 +59,8 @@ export const CANVAS_CHART_COMPONENTS: readonly CanvasComponentSpec[] = [
     children: 'none',
     description: 'Donut or pie chart for shares of a whole.',
     example:
-      '<lobe-donut-chart index="model" category="cost" data=\'[{"model":"Opus","cost":61},{"model":"GPT","cost":22}]\'></lobe-donut-chart>',
-    tag: 'lobe-donut-chart',
+      '<northcx-donut-chart index="model" category="cost" data=\'[{"model":"Opus","cost":61},{"model":"GPT","cost":22}]\'></northcx-donut-chart>',
+    tag: 'northcx-donut-chart',
   },
   {
     attributes: {
@@ -76,8 +76,8 @@ export const CANVAS_CHART_COMPONENTS: readonly CanvasComponentSpec[] = [
     category: 'chart',
     children: 'none',
     description: 'Ranked horizontal bars, best for top-N lists.',
-    example: '<lobe-bar-list data=\'[{"name":"Code review","value":9870}]\'></lobe-bar-list>',
-    tag: 'lobe-bar-list',
+    example: '<northcx-bar-list data=\'[{"name":"Code review","value":9870}]\'></northcx-bar-list>',
+    tag: 'northcx-bar-list',
   },
   {
     attributes: {
@@ -91,8 +91,8 @@ export const CANVAS_CHART_COMPONENTS: readonly CanvasComponentSpec[] = [
     children: 'none',
     description: 'Tiny inline trend chart without axes.',
     example:
-      '<lobe-spark-chart kind="area" index="d" categories=\'["v"]\' data=\'[{"d":1,"v":3},{"d":2,"v":5}]\'></lobe-spark-chart>',
-    tag: 'lobe-spark-chart',
+      '<northcx-spark-chart kind="area" index="d" categories=\'["v"]\' data=\'[{"d":1,"v":3},{"d":2,"v":5}]\'></northcx-spark-chart>',
+    tag: 'northcx-spark-chart',
   },
   {
     attributes: {
@@ -106,8 +106,8 @@ export const CANVAS_CHART_COMPONENTS: readonly CanvasComponentSpec[] = [
     category: 'chart',
     children: 'none',
     description: 'Row of status blocks, e.g. daily uptime.',
-    example: '<lobe-tracker data=\'[{"color":"green","tooltip":"Oct 1"}]\'></lobe-tracker>',
-    tag: 'lobe-tracker',
+    example: '<northcx-tracker data=\'[{"color":"green","tooltip":"Oct 1"}]\'></northcx-tracker>',
+    tag: 'northcx-tracker',
   },
   {
     attributes: {
@@ -121,8 +121,8 @@ export const CANVAS_CHART_COMPONENTS: readonly CanvasComponentSpec[] = [
     category: 'chart',
     children: 'none',
     description: 'Calendar heatmap of daily activity.',
-    example: '<lobe-heatmap data=\'[{"date":"2026-10-01","count":4}]\'></lobe-heatmap>',
-    tag: 'lobe-heatmap',
+    example: '<northcx-heatmap data=\'[{"date":"2026-10-01","count":4}]\'></northcx-heatmap>',
+    tag: 'northcx-heatmap',
   },
   {
     attributes: {
@@ -137,8 +137,8 @@ export const CANVAS_CHART_COMPONENTS: readonly CanvasComponentSpec[] = [
     children: 'none',
     description: 'Funnel chart for conversion between stages.',
     example:
-      '<lobe-funnel-chart data=\'[{"name":"Visit","value":1000},{"name":"Sign up","value":120}]\'></lobe-funnel-chart>',
-    tag: 'lobe-funnel-chart',
+      '<northcx-funnel-chart data=\'[{"name":"Visit","value":1000},{"name":"Sign up","value":120}]\'></northcx-funnel-chart>',
+    tag: 'northcx-funnel-chart',
   },
   {
     attributes: {
@@ -153,8 +153,8 @@ export const CANVAS_CHART_COMPONENTS: readonly CanvasComponentSpec[] = [
     category: 'chart',
     children: 'none',
     description: 'Half-ring gauge for one value within min..max, e.g. a score or utilization.',
-    example: '<lobe-gauge value="72" label="Health score"></lobe-gauge>',
-    tag: 'lobe-gauge',
+    example: '<northcx-gauge value="72" label="Health score"></northcx-gauge>',
+    tag: 'northcx-gauge',
   },
   {
     attributes: {
@@ -172,8 +172,8 @@ export const CANVAS_CHART_COMPONENTS: readonly CanvasComponentSpec[] = [
     children: 'none',
     description: 'Treemap: parts of a whole as nested rectangles.',
     example:
-      '<lobe-treemap value-format="currency" data=\'[{"name":"Opus","value":11236,"group":"Anthropic"},{"name":"GPT","value":3200,"group":"OpenAI"}]\'></lobe-treemap>',
-    tag: 'lobe-treemap',
+      '<northcx-treemap value-format="currency" data=\'[{"name":"Opus","value":11236,"group":"Anthropic"},{"name":"GPT","value":3200,"group":"OpenAI"}]\'></northcx-treemap>',
+    tag: 'northcx-treemap',
   },
   {
     attributes: {
@@ -191,8 +191,8 @@ export const CANVAS_CHART_COMPONENTS: readonly CanvasComponentSpec[] = [
     children: 'none',
     description: 'Sankey diagram of flows between stages, e.g. budget or traffic paths.',
     example:
-      '<lobe-sankey-chart links=\'[{"source":"Budget","target":"Opus","value":11},{"source":"Budget","target":"Sonnet","value":4}]\'></lobe-sankey-chart>',
-    tag: 'lobe-sankey-chart',
+      '<northcx-sankey-chart links=\'[{"source":"Budget","target":"Opus","value":11},{"source":"Budget","target":"Sonnet","value":4}]\'></northcx-sankey-chart>',
+    tag: 'northcx-sankey-chart',
   },
   {
     attributes: {
@@ -209,8 +209,8 @@ export const CANVAS_CHART_COMPONENTS: readonly CanvasComponentSpec[] = [
     children: 'none',
     description: 'Candlestick chart of open/high/low/close prices.',
     example:
-      '<lobe-candlestick-chart data=\'[{"date":"2026-10-01","open":10,"high":12,"low":9,"close":11}]\'></lobe-candlestick-chart>',
-    tag: 'lobe-candlestick-chart',
+      '<northcx-candlestick-chart data=\'[{"date":"2026-10-01","open":10,"high":12,"low":9,"close":11}]\'></northcx-candlestick-chart>',
+    tag: 'northcx-candlestick-chart',
   },
   {
     attributes: {
@@ -225,7 +225,7 @@ export const CANVAS_CHART_COMPONENTS: readonly CanvasComponentSpec[] = [
     children: 'none',
     description: 'One bar split into parts with a legend, e.g. used vs free quota.',
     example:
-      '<lobe-category-bar data=\'[{"name":"Used","value":61},{"name":"Free","value":39}]\'></lobe-category-bar>',
-    tag: 'lobe-category-bar',
+      '<northcx-category-bar data=\'[{"name":"Used","value":61},{"name":"Free","value":39}]\'></northcx-category-bar>',
+    tag: 'northcx-category-bar',
   },
 ];

@@ -9,7 +9,7 @@ import { and, desc, eq, inArray } from 'drizzle-orm';
 
 import type { DocumentItem, NewTopicDocument } from '../schemas';
 import { documents, topicDocuments } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { documentMatchesAccessScope } from '../utils/documentVisibility';
 import { buildWorkspaceWhere } from '../utils/workspace';
 
@@ -52,12 +52,12 @@ export const documentFileTypesOfKind = (fileType: string): string[] =>
 
 export class TopicDocumentModel {
   private userId: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private workspaceId?: string;
   private documentAccessScope: DocumentAccessScope;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     documentAccessScope: DocumentAccessScope = ordinaryDocumentAccessScope,

@@ -4,7 +4,7 @@ import { ModelProvider } from 'model-bank';
 import OpenAI from 'openai';
 
 import { buildDefaultAnthropicPayload } from '../../core/anthropicCompatible';
-import { type LobeRuntimeAI } from '../../core/BaseAI';
+import { type NorthCXRuntimeAI } from '../../core/BaseAI';
 import { pruneReasoningPayload } from '../../core/contextBuilders/openai';
 import { transformResponseAPIToStream } from '../../core/openaiCompatible';
 import { AnthropicStream } from '../../core/protocols/anthropicMessages/stream';
@@ -86,7 +86,7 @@ class CopilotTokenManager {
       headers: {
         'Accept': 'application/json',
         'Authorization': `Token ${githubToken}`,
-        'User-Agent': 'LobeChat/1.0',
+        'User-Agent': 'NorthCX/1.0',
       },
       method: 'GET',
     });
@@ -126,7 +126,7 @@ class CopilotTokenManager {
 // Singleton token manager
 const tokenManager = new CopilotTokenManager();
 
-export interface LobeGithubCopilotAIParams {
+export interface NorthCXGithubCopilotAIParams {
   apiKey?: string;
   /**
    * Cached bearer token from previous OAuth exchange
@@ -142,7 +142,7 @@ export interface LobeGithubCopilotAIParams {
   oauthAccessToken?: string;
 }
 
-export class LobeGithubCopilotAI implements LobeRuntimeAI {
+export class NorthCXGithubCopilotAI implements NorthCXRuntimeAI {
   baseURL = COPILOT_BASE_URL;
   private accountChannelId?: Promise<string>;
   private cachedBearerToken?: string;
@@ -153,7 +153,7 @@ export class LobeGithubCopilotAI implements LobeRuntimeAI {
     oauthAccessToken,
     bearerToken,
     bearerTokenExpiresAt,
-  }: LobeGithubCopilotAIParams = {}) {
+  }: NorthCXGithubCopilotAIParams = {}) {
     // Priority 1: Use cached bearer token if still valid (refresh 5 minutes early)
     if (bearerToken && bearerTokenExpiresAt && Date.now() < bearerTokenExpiresAt - 300_000) {
       this.cachedBearerToken = bearerToken;
@@ -221,8 +221,8 @@ export class LobeGithubCopilotAI implements LobeRuntimeAI {
           defaultHeaders: {
             'Authorization': `Bearer ${bearerToken}`,
             'Copilot-Integration-Id': 'vscode-chat',
-            'Editor-Plugin-Version': 'LobeChat/1.0',
-            'Editor-Version': 'LobeChat/1.0',
+            'Editor-Plugin-Version': 'NorthCX/1.0',
+            'Editor-Version': 'NorthCX/1.0',
             'anthropic-version': '2023-06-01',
           },
         });
@@ -286,8 +286,8 @@ export class LobeGithubCopilotAI implements LobeRuntimeAI {
         baseURL: COPILOT_BASE_URL,
         defaultHeaders: {
           'Copilot-Integration-Id': 'vscode-chat',
-          'Editor-Plugin-Version': 'LobeChat/1.0',
-          'Editor-Version': 'LobeChat/1.0',
+          'Editor-Plugin-Version': 'NorthCX/1.0',
+          'Editor-Version': 'NorthCX/1.0',
         },
       });
 
@@ -455,8 +455,8 @@ export class LobeGithubCopilotAI implements LobeRuntimeAI {
             'Accept': 'application/json',
             'Authorization': `Bearer ${bearerToken}`,
             'Copilot-Integration-Id': 'vscode-chat',
-            'Editor-Plugin-Version': 'LobeChat/1.0',
-            'Editor-Version': 'LobeChat/1.0',
+            'Editor-Plugin-Version': 'NorthCX/1.0',
+            'Editor-Version': 'NorthCX/1.0',
           },
           method: 'GET',
         });
@@ -611,4 +611,4 @@ export class LobeGithubCopilotAI implements LobeRuntimeAI {
   }
 }
 
-export default LobeGithubCopilotAI;
+export default NorthCXGithubCopilotAI;

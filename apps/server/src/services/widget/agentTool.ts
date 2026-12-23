@@ -4,7 +4,7 @@ import type {
   WidgetVersionRecord,
 } from '@northcx/builtin-tool-dashboard';
 import type { DashboardToolService } from '@northcx/builtin-tool-dashboard/executionRuntime';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { eq } from 'drizzle-orm';
 import { z } from 'zod';
 
@@ -83,7 +83,7 @@ const parseMetadata = <S extends z.ZodType>(metadata: unknown, schema: S): z.inf
  * project topic, else to the home level (personal / workspace).
  */
 export const createDashboardToolService = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: DashboardToolScope,
 ): DashboardToolService => {
   const { agentId, projectId, userId, workspaceId } = scope;
@@ -182,7 +182,7 @@ export const createDashboardToolService = (
       // One transaction: a widget that cannot be placed (stale, deleted,
       // unreadable, another workspace) rolls the new board back with it.
       return db.transaction(async (tx) => {
-        const scoped = new DashboardModel(tx as unknown as LobeChatDatabase, userId, workspaceId);
+        const scoped = new DashboardModel(tx as unknown as NorthCXDatabase, userId, workspaceId);
         const board = await scoped.create({
           description: description ?? null,
           projectId: projectId ?? null,
@@ -350,7 +350,7 @@ export const createDashboardToolService = (
 };
 
 /** The project of a topic the run already authorized, when it lives in one. */
-export const resolveTopicProjectId = async (db: LobeChatDatabase, topicId?: string) => {
+export const resolveTopicProjectId = async (db: NorthCXDatabase, topicId?: string) => {
   if (!topicId) return undefined;
   const [row] = await db
     .select({ projectId: topics.projectId })
@@ -367,7 +367,7 @@ export const resolveTopicProjectId = async (db: LobeChatDatabase, topicId?: stri
  * project topic); in personal mode only the caller's own.
  */
 export const resolveClientTopic = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   topicId: string | null | undefined,
   userId: string,
   workspaceId?: string,

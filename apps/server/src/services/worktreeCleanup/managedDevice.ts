@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 
 import { DeviceModel } from '@/database/models/device';
 import type { ManagedDevicePrincipal } from '@/libs/trpc/utils/internalJwt';
@@ -18,7 +18,7 @@ import { WorktreeCleanupService } from './index';
  * (the device was removed while its token was still valid).
  */
 export const drainManagedDeviceWorktreeCleanups = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   principal: ManagedDevicePrincipal,
   deps?: WorktreeCleanupDeps,
 ): Promise<WorktreeCleanupSummary | undefined> => {

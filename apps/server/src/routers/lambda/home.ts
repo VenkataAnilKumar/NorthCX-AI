@@ -51,7 +51,7 @@ const homeSearchProcedure = homeProcedure.use(async (opts) => {
 });
 
 /**
- * Lobe AI (the inbox) is listed only for callers that ask for it. Released
+ * NorthCX AI (the inbox) is listed only for callers that ask for it. Released
  * clients still draw it as their own fixed row and would show it twice — with
  * the ordinary agent menu — if the list started returning it unasked.
  */

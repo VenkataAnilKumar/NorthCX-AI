@@ -1,9 +1,9 @@
 import { usesHeterogeneousAgentSystemRole } from '@northcx/heterogeneous-agents';
-import type { LobeAgentConfig } from '@northcx/types';
+import type { NorthCXAgentConfig } from '@northcx/types';
 import type { PartialDeep } from 'type-fest';
 
 /**
- * What an agent runs on: LobeHub's own harness (the model and tools are chosen here), a
+ * What an agent runs on: NorthCX's own harness (the model and tools are chosen here), a
  * heterogeneous agent CLI that brings its own runtime (Claude Code, Codex, …), or an external
  * agent — one with its own runtime, identity and memory, run on the device it lives on.
  */
@@ -23,8 +23,8 @@ export type DriverTarget =
  * What a driver switch does to the core instruction, as the line the confirmation shows:
  * - `adds`: the target appends it to its own system prompt (Claude Code).
  * - `loses`: it applies now and stops applying on the target.
- * - `backHarness`: back on LobeHub from a driver it never reached; it and the tools return.
- * - `backHarnessTools`: back on LobeHub from one it did reach; only the tools return.
+ * - `backHarness`: back on NorthCX from a driver it never reached; it and the tools return.
+ * - `backHarnessTools`: back on NorthCX from one it did reach; only the tools return.
  */
 export type DriverSwitchPromptNote = 'adds' | 'backHarness' | 'backHarnessTools' | 'loses';
 
@@ -32,7 +32,7 @@ export const planDriverSwitchPromptNote = ({
   currentType,
   target,
 }: {
-  /** The current heterogeneous driver; undefined on LobeHub. */
+  /** The current heterogeneous driver; undefined on NorthCX. */
   currentType?: string;
   target: DriverTarget;
 }): DriverSwitchPromptNote | undefined => {
@@ -49,7 +49,7 @@ interface DefaultChatModel {
 }
 
 /**
- * The chat model a shared agent lands on when it moves back to the LobeHub harness.
+ * The chat model a shared agent lands on when it moves back to the NorthCX harness.
  *
  * Moving back writes the account's default model, but a shared agent may only use models from
  * the providers sharing allows: the server rejects anything else, and the person would be told
@@ -112,7 +112,7 @@ export const planDriverSwitch = ({
   currentlyHeterogeneous: boolean;
   defaults: DefaultChatModel;
   target: DriverTarget;
-}): PartialDeep<LobeAgentConfig>[] => {
+}): PartialDeep<NorthCXAgentConfig>[] => {
   const clear = { agencyConfig: { heterogeneousProvider: null } };
 
   if (target.kind === 'harness') {
@@ -121,7 +121,7 @@ export const planDriverSwitch = ({
         ...clear,
         model: defaults.model,
         provider: defaults.provider,
-      } as unknown as PartialDeep<LobeAgentConfig>,
+      } as unknown as PartialDeep<NorthCXAgentConfig>,
     ];
   }
 
@@ -141,10 +141,10 @@ export const planDriverSwitch = ({
     : {
         agencyConfig: { heterogeneousProvider: { command: target.command, type: target.type } },
         provider: target.type,
-      }) as unknown as PartialDeep<LobeAgentConfig>;
+      }) as unknown as PartialDeep<NorthCXAgentConfig>;
 
   return currentlyHeterogeneous
-    ? [clear as unknown as PartialDeep<LobeAgentConfig>, apply]
+    ? [clear as unknown as PartialDeep<NorthCXAgentConfig>, apply]
     : [apply];
 };
 
@@ -161,11 +161,11 @@ export const planDriverRollback = ({
 }: {
   heterogeneousProvider: unknown;
   provider?: string;
-}): PartialDeep<LobeAgentConfig> =>
+}): PartialDeep<NorthCXAgentConfig> =>
   ({
     agencyConfig: { heterogeneousProvider },
     provider,
-  }) as unknown as PartialDeep<LobeAgentConfig>;
+  }) as unknown as PartialDeep<NorthCXAgentConfig>;
 
 interface DriverWriteOptions {
   rethrow: true;
@@ -179,7 +179,7 @@ interface DriverWriteOptions {
  */
 type DriverConfigWriter = (
   agentId: string,
-  patch: PartialDeep<LobeAgentConfig>,
+  patch: PartialDeep<NorthCXAgentConfig>,
   options: DriverWriteOptions,
 ) => Promise<void>;
 
@@ -202,7 +202,7 @@ export const runDriverSwitch = async ({
   write,
 }: {
   agentId: string;
-  plan: PartialDeep<LobeAgentConfig>[];
+  plan: PartialDeep<NorthCXAgentConfig>[];
   previous: { heterogeneousProvider: unknown; provider?: string };
   write: DriverConfigWriter;
 }): Promise<'failed' | 'superseded' | 'switched'> => {
@@ -214,7 +214,7 @@ export const runDriverSwitch = async ({
     if (isAbortError(error)) return 'superseded';
 
     // Switching between two external drivers is clear-then-write. If the write fails after the
-    // clear, put the previous driver back rather than leave the agent on LobeHub with a stale
+    // clear, put the previous driver back rather than leave the agent on NorthCX with a stale
     // provider stamp.
     if (plan.length > 1 && previous.heterogeneousProvider) {
       try {

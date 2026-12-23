@@ -16,32 +16,32 @@ describe('GitHub', () => {
     const gh = new GitHub();
 
     it('should parse standard GitHub URL', () => {
-      const result = gh.parseRepoUrl('https://github.com/lobehub/lobe-chat');
+      const result = gh.parseRepoUrl('https://github.com/northcx/workspace');
       expect(result).toEqual({
         branch: 'main',
-        owner: 'lobehub',
-        repo: 'lobe-chat',
+        owner: 'northcx',
+        repo: 'northcx',
       });
     });
 
     it('should parse GitHub URL with tree/branch', () => {
-      const result = gh.parseRepoUrl('https://github.com/lobehub/lobe-chat/tree/develop');
+      const result = gh.parseRepoUrl('https://github.com/northcx/workspace/tree/develop');
       expect(result).toEqual({
         branch: 'develop',
-        owner: 'lobehub',
-        repo: 'lobe-chat',
+        owner: 'northcx',
+        repo: 'northcx',
       });
     });
 
     it('should parse GitHub URL with tree/branch and path', () => {
       const result = gh.parseRepoUrl(
-        'https://github.com/lobehub/lobe-chat/tree/feature/new-ui/src/components',
+        'https://github.com/northcx/workspace/tree/feature/new-ui/src/components',
       );
       expect(result).toEqual({
         branch: 'feature',
-        owner: 'lobehub',
+        owner: 'northcx',
         path: 'new-ui/src/components',
-        repo: 'lobe-chat',
+        repo: 'northcx',
       });
     });
 
@@ -61,22 +61,22 @@ describe('GitHub', () => {
 
     it('should capture nested subdirectory path from GitHub URL', () => {
       const result = gh.parseRepoUrl(
-        'https://github.com/lobehub/skills/tree/develop/agents/coding/python-expert',
+        'https://github.com/northcx/skills/tree/develop/agents/coding/python-expert',
       );
       expect(result).toEqual({
         branch: 'develop',
-        owner: 'lobehub',
+        owner: 'northcx',
         path: 'agents/coding/python-expert',
         repo: 'skills',
       });
     });
 
     it('should not have path when URL has no subdirectory', () => {
-      const result = gh.parseRepoUrl('https://github.com/lobehub/lobe-chat/tree/main');
+      const result = gh.parseRepoUrl('https://github.com/northcx/workspace/tree/main');
       expect(result).toEqual({
         branch: 'main',
-        owner: 'lobehub',
-        repo: 'lobe-chat',
+        owner: 'northcx',
+        repo: 'northcx',
       });
       expect(result.path).toBeUndefined();
     });
@@ -116,38 +116,38 @@ describe('GitHub', () => {
     });
 
     it('should parse GitHub URL without protocol', () => {
-      const result = gh.parseRepoUrl('github.com/lobehub/lobe-chat');
+      const result = gh.parseRepoUrl('github.com/northcx/workspace');
       expect(result).toEqual({
         branch: 'main',
-        owner: 'lobehub',
-        repo: 'lobe-chat',
+        owner: 'northcx',
+        repo: 'northcx',
       });
     });
 
     it('should parse GitHub URL with .git suffix', () => {
-      const result = gh.parseRepoUrl('https://github.com/lobehub/lobe-chat.git');
+      const result = gh.parseRepoUrl('https://github.com/northcx/workspace.git');
       expect(result).toEqual({
         branch: 'main',
-        owner: 'lobehub',
-        repo: 'lobe-chat',
+        owner: 'northcx',
+        repo: 'northcx',
       });
     });
 
     it('should parse shorthand format (owner/repo)', () => {
-      const result = gh.parseRepoUrl('lobehub/lobe-chat');
+      const result = gh.parseRepoUrl('northcx/workspace');
       expect(result).toEqual({
         branch: 'main',
-        owner: 'lobehub',
-        repo: 'lobe-chat',
+        owner: 'northcx',
+        repo: 'northcx',
       });
     });
 
     it('should use custom default branch', () => {
-      const result = gh.parseRepoUrl('https://github.com/lobehub/lobe-chat', 'dev');
+      const result = gh.parseRepoUrl('https://github.com/northcx/workspace', 'dev');
       expect(result).toEqual({
         branch: 'dev',
-        owner: 'lobehub',
-        repo: 'lobe-chat',
+        owner: 'northcx',
+        repo: 'northcx',
       });
     });
 
@@ -173,20 +173,20 @@ describe('GitHub', () => {
     it('should build correct ZIP URL', () => {
       const url = gh.buildRepoZipUrl({
         branch: 'main',
-        owner: 'lobehub',
-        repo: 'lobe-chat',
+        owner: 'northcx',
+        repo: 'northcx',
       });
-      expect(url).toBe('https://github.com/lobehub/lobe-chat/archive/refs/heads/main.zip');
+      expect(url).toBe('https://github.com/northcx/workspace/archive/refs/heads/main.zip');
     });
 
     it('should handle different branches', () => {
       const url = gh.buildRepoZipUrl({
         branch: 'feature/new-ui',
-        owner: 'lobehub',
-        repo: 'lobe-chat',
+        owner: 'northcx',
+        repo: 'northcx',
       });
       expect(url).toBe(
-        'https://github.com/lobehub/lobe-chat/archive/refs/heads/feature/new-ui.zip',
+        'https://github.com/northcx/workspace/archive/refs/heads/feature/new-ui.zip',
       );
     });
   });
@@ -198,21 +198,21 @@ describe('GitHub', () => {
       const url = gh.buildRawFileUrl({
         branch: 'main',
         filePath: 'README.md',
-        owner: 'lobehub',
-        repo: 'lobe-chat',
+        owner: 'northcx',
+        repo: 'northcx',
       });
-      expect(url).toBe('https://raw.githubusercontent.com/lobehub/lobe-chat/main/README.md');
+      expect(url).toBe('https://raw.githubusercontent.com/northcx/workspace/main/README.md');
     });
 
     it('should handle nested file paths', () => {
       const url = gh.buildRawFileUrl({
         branch: 'develop',
         filePath: 'src/components/Button/index.tsx',
-        owner: 'lobehub',
-        repo: 'lobe-chat',
+        owner: 'northcx',
+        repo: 'northcx',
       });
       expect(url).toBe(
-        'https://raw.githubusercontent.com/lobehub/lobe-chat/develop/src/components/Button/index.tsx',
+        'https://raw.githubusercontent.com/northcx/workspace/develop/src/components/Button/index.tsx',
       );
     });
   });
@@ -238,16 +238,16 @@ describe('GitHub', () => {
 
       const result = await gh.downloadRepoZip({
         branch: 'main',
-        owner: 'lobehub',
-        repo: 'lobe-chat',
+        owner: 'northcx',
+        repo: 'northcx',
       });
 
       expect(result).toBeInstanceOf(Buffer);
       expect(mockFetch).toHaveBeenCalledWith(
-        'https://github.com/lobehub/lobe-chat/archive/refs/heads/main.zip',
+        'https://github.com/northcx/workspace/archive/refs/heads/main.zip',
         {
           headers: {
-            'User-Agent': 'LobeHub',
+            'User-Agent': 'NorthCX',
           },
         },
       );
@@ -263,7 +263,7 @@ describe('GitHub', () => {
       await expect(
         gh.downloadRepoZip({
           branch: 'main',
-          owner: 'lobehub',
+          owner: 'northcx',
           repo: 'non-existent',
         }),
       ).rejects.toThrow(GitHubNotFoundError);
@@ -279,8 +279,8 @@ describe('GitHub', () => {
       await expect(
         gh.downloadRepoZip({
           branch: 'main',
-          owner: 'lobehub',
-          repo: 'lobe-chat',
+          owner: 'northcx',
+          repo: 'northcx',
         }),
       ).rejects.toThrow(GitHubDownloadError);
     });
@@ -295,8 +295,8 @@ describe('GitHub', () => {
 
       await customGh.downloadRepoZip({
         branch: 'main',
-        owner: 'lobehub',
-        repo: 'lobe-chat',
+        owner: 'northcx',
+        repo: 'northcx',
       });
 
       expect(mockFetch).toHaveBeenCalledWith(expect.any(String), {
@@ -329,16 +329,16 @@ describe('GitHub', () => {
       const result = await gh.downloadRawFile({
         branch: 'main',
         filePath: 'README.md',
-        owner: 'lobehub',
-        repo: 'lobe-chat',
+        owner: 'northcx',
+        repo: 'northcx',
       });
 
       expect(result).toBe(mockContent);
       expect(mockFetch).toHaveBeenCalledWith(
-        'https://raw.githubusercontent.com/lobehub/lobe-chat/main/README.md',
+        'https://raw.githubusercontent.com/northcx/workspace/main/README.md',
         {
           headers: {
-            'User-Agent': 'LobeHub',
+            'User-Agent': 'NorthCX',
           },
         },
       );
@@ -355,8 +355,8 @@ describe('GitHub', () => {
         gh.downloadRawFile({
           branch: 'main',
           filePath: 'non-existent.md',
-          owner: 'lobehub',
-          repo: 'lobe-chat',
+          owner: 'northcx',
+          repo: 'northcx',
         }),
       ).rejects.toThrow(GitHubNotFoundError);
     });
@@ -384,8 +384,8 @@ describe('GitHub', () => {
       const result = await gh.downloadRawFileBuffer({
         branch: 'main',
         filePath: 'image.png',
-        owner: 'lobehub',
-        repo: 'lobe-chat',
+        owner: 'northcx',
+        repo: 'northcx',
       });
 
       expect(result).toBeInstanceOf(Buffer);
@@ -394,7 +394,7 @@ describe('GitHub', () => {
 
   describe('resolveCommit', () => {
     const gh = new GitHub();
-    const info = { branch: 'main', owner: 'lobehub', repo: 'lobe-chat' };
+    const info = { branch: 'main', owner: 'northcx', repo: 'northcx' };
 
     afterEach(() => {
       vi.unstubAllGlobals();
@@ -425,9 +425,9 @@ describe('GitHub', () => {
 
   describe('downloadRefZip', () => {
     const gh = new GitHub();
-    const info = { branch: 'main', owner: 'lobehub', repo: 'lobe-chat' };
+    const info = { branch: 'main', owner: 'northcx', repo: 'northcx' };
     const commit = 'a'.repeat(40);
-    const files = { 'lobe-chat-main/SKILL.md': strToU8('# Skill') };
+    const files = { 'northcx-main/SKILL.md': strToU8('# Skill') };
     // GitHub writes the commit into the archive comment, which closes the file.
     const withComment = (zip: Uint8Array, comment: string) => {
       const archive = Buffer.concat([zip, Buffer.from(comment, 'latin1')]);
@@ -450,7 +450,7 @@ describe('GitHub', () => {
       expect(result.buffer.equals(zip)).toBe(true);
       expect(mockFetch).toHaveBeenCalledTimes(1);
       expect(mockFetch.mock.calls[0][0]).toBe(
-        'https://github.com/lobehub/lobe-chat/archive/refs/heads/main.zip',
+        'https://github.com/northcx/workspace/archive/refs/heads/main.zip',
       );
     });
 

@@ -2,15 +2,15 @@ import type { TaskTemplateConnectorReference } from '@northcx/const';
 import { COMPOSIO_APP_TYPES } from '@northcx/const';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { LOBEHUB_SKILL_AUTH_SUCCESS_MESSAGE } from '@/const/skillConnection';
+import { NORTHCX_SKILL_AUTH_SUCCESS_MESSAGE } from '@/const/skillConnection';
 import { isDesktop } from '@/const/version';
 import { useMarketAuth } from '@/layout/AuthProvider/MarketAuth';
 import { electronSystemService } from '@/services/electron/system';
 import { useToolStore } from '@/store/tool';
 import { composioStoreSelectors } from '@/store/tool/slices/composioStore/selectors';
 import { ComposioServerStatus } from '@/store/tool/slices/composioStore/types';
-import { lobehubSkillStoreSelectors } from '@/store/tool/slices/lobehubSkillStore/selectors';
-import { LobehubSkillStatus } from '@/store/tool/slices/lobehubSkillStore/types';
+import { northcxSkillStoreSelectors } from '@/store/tool/slices/northcxSkillStore/selectors';
+import { NorthCXSkillStatus } from '@/store/tool/slices/northcxSkillStore/types';
 import { useUserStore } from '@/store/user';
 
 import type { ConnectorProviderMeta } from './providerMeta';
@@ -36,7 +36,7 @@ export class ConnectorConnectionPopupBlockedError extends Error {
   }
 }
 
-/** Thrown when connecting a LobeHub connector first needs Market auth. */
+/** Thrown when connecting a NorthCX connector first needs Market auth. */
 export class ConnectorConnectionMarketAuthRequiredError extends Error {
   constructor() {
     super('Market auth required before connecting NorthCX connector');
@@ -71,29 +71,29 @@ export interface UseConnectorConnectionResult {
  * (e.g. hiding already-connected providers from the inline auth list).
  */
 export const useIsConnectorConnected = () => {
-  const lobehubServers = useToolStore(lobehubSkillStoreSelectors.getServers);
+  const northcxServers = useToolStore(northcxSkillStoreSelectors.getServers);
   const composioServers = useToolStore(composioStoreSelectors.getServers);
 
   return useCallback(
     (spec: TaskTemplateConnectorReference): boolean => {
-      if (spec.source === 'lobehub') {
-        return lobehubServers.some(
-          (s) => s.identifier === spec.identifier && s.status === LobehubSkillStatus.CONNECTED,
+      if (spec.source === 'northcx') {
+        return northcxServers.some(
+          (s) => s.identifier === spec.identifier && s.status === NorthCXSkillStatus.CONNECTED,
         );
       }
       return composioServers.some(
         (s) => s.identifier === spec.identifier && s.status === ComposioServerStatus.ACTIVE,
       );
     },
-    [lobehubServers, composioServers],
+    [northcxServers, composioServers],
   );
 };
 
 export const useConnectorConnection = (
   specs: TaskTemplateConnectorReference[] | undefined,
 ): UseConnectorConnectionResult => {
-  const getLobehubAuth = useToolStore((s) => s.getLobehubSkillAuthorizeUrl);
-  const checkLobehubStatus = useToolStore((s) => s.checkLobehubSkillStatus);
+  const getNorthCXAuth = useToolStore((s) => s.getNorthCXSkillAuthorizeUrl);
+  const checkNorthCXStatus = useToolStore((s) => s.checkNorthCXSkillStatus);
   const createComposioConnection = useToolStore((s) => s.createComposioConnection);
   const refreshComposioConnectionStatus = useToolStore((s) => s.refreshComposioConnectionStatus);
   const { isAuthenticated: isMarketAuthenticated, signIn: signInMarket } = useMarketAuth();
@@ -151,13 +151,13 @@ export const useConnectorConnection = (
 
   const refreshStatus = useCallback(
     async (target: ConnectTarget) => {
-      if (target.source === 'lobehub') {
-        await checkLobehubStatus(target.identifier);
+      if (target.source === 'northcx') {
+        await checkNorthCXStatus(target.identifier);
       } else {
         await refreshComposioConnectionStatus(target.identifier);
       }
     },
-    [checkLobehubStatus, refreshComposioConnectionStatus],
+    [checkNorthCXStatus, refreshComposioConnectionStatus],
   );
 
   // The system browser has no opener. Reconcile with the provider on return,
@@ -292,21 +292,21 @@ export const useConnectorConnection = (
     [cleanup, startWindowMonitor],
   );
 
-  // Only LobeHub connector OAuth signals completion via postMessage; Composio relies on polling.
+  // Only NorthCX connector OAuth signals completion via postMessage; Composio relies on polling.
   useEffect(() => {
     const handler = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
       // Reject same-origin iframes / other tabs forging the success event.
       if (!oauthWindowRef.current || event.source !== oauthWindowRef.current) return;
-      if (event.data?.type !== LOBEHUB_SKILL_AUTH_SUCCESS_MESSAGE) return;
+      if (event.data?.type !== NORTHCX_SKILL_AUTH_SUCCESS_MESSAGE) return;
       const provider = event.data?.provider;
       if (!provider) return;
       cleanup();
-      void checkLobehubStatus(provider);
+      void checkNorthCXStatus(provider);
     };
     window.addEventListener('message', handler);
     return () => window.removeEventListener('message', handler);
-  }, [checkLobehubStatus, cleanup]);
+  }, [checkNorthCXStatus, cleanup]);
 
   const connect = useCallback(async () => {
     if (isConnectingRef.current || isWaitingAuth || externalTarget) return;
@@ -316,7 +316,7 @@ export const useConnectorConnection = (
     isConnectingRef.current = true;
     setIsConnecting(true);
     try {
-      if (next.source === 'lobehub') {
+      if (next.source === 'northcx') {
         if (!isMarketAuthenticated) {
           try {
             await signInMarket('connector');
@@ -330,7 +330,7 @@ export const useConnectorConnection = (
           !isDesktop && window.location.protocol.startsWith('http')
             ? `${window.location.origin}/oauth/callback/success?provider=${encodeURIComponent(next.identifier)}`
             : undefined;
-        const { authorizeUrl } = await getLobehubAuth(next.identifier, { redirectUri });
+        const { authorizeUrl } = await getNorthCXAuth(next.identifier, { redirectUri });
         await openOAuthWindow(authorizeUrl, next);
         return;
       }
@@ -354,7 +354,7 @@ export const useConnectorConnection = (
       }
     } catch (error) {
       if (error instanceof ConnectorConnectionMarketAuthRequiredError) throw error;
-      if (next.source === 'lobehub' && isMarketUnauthorizedError(error)) {
+      if (next.source === 'northcx' && isMarketUnauthorizedError(error)) {
         throw new ConnectorConnectionMarketAuthRequiredError();
       }
       console.error('[useConnectorConnection] Failed to connect:', error);
@@ -369,7 +369,7 @@ export const useConnectorConnection = (
     externalTarget,
     isMarketAuthenticated,
     signInMarket,
-    getLobehubAuth,
+    getNorthCXAuth,
     createComposioConnection,
     refreshComposioConnectionStatus,
     openOAuthWindow,

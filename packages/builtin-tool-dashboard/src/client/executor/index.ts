@@ -18,7 +18,7 @@ import type {
 } from '../../types';
 import { DashboardApiName, DashboardIdentifier } from '../../types';
 
-const log = debug('lobe-dashboard:executor');
+const log = debug('northcx-dashboard:executor');
 
 /** Calls that change a widget the Portal or a board may already show. */
 const WIDGET_MUTATING_APIS = new Set<string>([

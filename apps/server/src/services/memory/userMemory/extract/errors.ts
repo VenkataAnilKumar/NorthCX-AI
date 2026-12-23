@@ -89,13 +89,13 @@ export const classifyExtractionError = (message: string): AsyncTaskErrorType | u
 };
 
 /**
- * LobeHub's own refusals of a model call for the user's account: an exhausted budget or a
+ * NorthCX's own refusals of a model call for the user's account: an exhausted budget or a
  * retired model. Retrying the same call minutes later hits the same refusal.
  */
 const MODEL_ACCESS_REFUSAL_TYPES = new Set<unknown>([
   ChatErrorType.FreePlanLimit,
   ChatErrorType.InsufficientBudgetForModel,
-  ChatErrorType.LobeHubModelDeprecated,
+  ChatErrorType.NorthCXModelDeprecated,
   ChatErrorType.SubscriptionPlanLimit,
   ChatErrorType.WorkspaceModelRestricted,
 ]);
@@ -121,7 +121,7 @@ const isExplainedForbidden = (error: Record<string, unknown>) => {
 };
 
 /**
- * Whether a model runtime error is LobeHub refusing the call for the user's plan, budget or
+ * Whether a model runtime error is NorthCX refusing the call for the user's plan, budget or
  * model choice (deterministic), as opposed to a transient failure worth retrying.
  *
  * Use when:

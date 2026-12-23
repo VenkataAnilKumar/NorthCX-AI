@@ -1,7 +1,7 @@
 name = "ui-view-switch-tabs"
 builtInAgent = "basic-structured"
 instruction = """
-You are reviewing one React component file from LobeHub's web client.
+You are reviewing one React component file from NorthCX's web client.
 
 Team rule, distilled from the product owner's review rejections ("这个用 tab 而不是 Segmented，URL 也要对应变的", "你怎么给我改成 segmented 了？？我要的是 tab 啊？？", "验收流程应该是第二个 tab，默认应该进到验收清单里"): switching between the main views of a page or panel is navigation. It uses tabs (`Tabs` from @lobehub/ui or antd), and the active tab lives in the URL (a route segment or a search param through the router), so a view can be linked, reloaded and navigated back to.
 

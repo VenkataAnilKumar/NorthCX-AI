@@ -2,9 +2,9 @@ import debug from 'debug';
 import { eq } from 'drizzle-orm';
 
 import { users } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
-const log = debug('lobe-server:agent-runtime-service');
+const log = debug('northcx-server:agent-runtime-service');
 
 /**
  * Whether the account that owns this run has been banned since the run was
@@ -20,7 +20,7 @@ const log = debug('lobe-server:agent-runtime-service');
  * and the next step reads again.
  */
 export async function isRunOwnerBanned(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   operationId: string,
   stepIndex: number,

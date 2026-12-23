@@ -2,7 +2,7 @@ import { LUCIDE_NAMES } from '@lobehub/a2ui/icons/names';
 
 import type { CanvasAttributeSpec, CanvasComponentSpec } from '../types';
 
-export const CANVAS_TAG_PREFIX = 'lobe-';
+export const CANVAS_TAG_PREFIX = 'northcx-';
 
 export const CANVAS_PALETTE = [
   'red',
@@ -60,7 +60,7 @@ export const gap: CanvasAttributeSpec = {
 };
 
 export const optionValue: CanvasAttributeSpec = {
-  description: 'Value of the selected option; matches a child <lobe-option value>.',
+  description: 'Value of the selected option; matches a child <northcx-option value>.',
   type: 'string',
 };
 

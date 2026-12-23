@@ -433,7 +433,7 @@ describe('resolveServerCallLlmContextHints - model-instance reasoning config', (
         responseItems: [
           {
             encrypted_content:
-              'lobe-scoped-state-v1:reasoning:0123456789abcdef0123456789abcdef:opaque',
+              'northcx-scoped-state-v1:reasoning:0123456789abcdef0123456789abcdef:opaque',
             id: 'rs_meta',
             summary: [],
             type: 'reasoning',
@@ -839,13 +839,13 @@ describe('resolveServerCallLlmContextHints - remapped execution model', () => {
         abilities: { functionCall: true, vision: true },
         displayName: 'Virtual Router',
         id: 'virtual-model',
-        providerId: 'lobehub',
+        providerId: 'northcx',
       },
       {
         abilities: { functionCall: true, reasoning: true, vision: true },
         displayName: 'DeepSeek V4 Flash',
         id: 'deepseek-v4-flash',
-        providerId: 'lobehub',
+        providerId: 'northcx',
         settings: {
           reasoningEffort: {
             controlsThinking: true,
@@ -882,18 +882,18 @@ describe('resolveServerCallLlmContextHints - remapped execution model', () => {
               {
                 displayName: 'Virtual Router',
                 id: 'virtual-model',
-                providerId: 'lobehub',
+                providerId: 'northcx',
               },
             ],
             model: 'virtual-model',
-            provider: 'lobehub',
+            provider: 'northcx',
           },
-          provider: 'lobehub',
+          provider: 'northcx',
         },
       },
       llmPayload: { messages } as unknown as CallLLMPayload,
       model: 'virtual-model',
-      provider: 'lobehub',
+      provider: 'northcx',
       topicId: 'topic-1',
       trigger: 'chat',
       world: { agent: { chatConfig: {} } },
@@ -912,8 +912,8 @@ describe('resolveServerCallLlmContextHints - remapped execution model', () => {
     // Keep requested model metadata so system prompt identity does not expose the concrete target.
     expect(hints.modelDisplayName).toBe('Virtual Router');
     expect(hints.modelKnowledgeCutoff).toBeUndefined();
-    expect(hints.capabilities.isCanUseVision('virtual-model', 'lobehub')).toBe(true);
-    expect(hints.capabilities.isCanUseFC('virtual-model', 'lobehub')).toBe(true);
+    expect(hints.capabilities.isCanUseVision('virtual-model', 'northcx')).toBe(true);
+    expect(hints.capabilities.isCanUseFC('virtual-model', 'northcx')).toBe(true);
     // Unrelated per-model user overrides for the hidden target must not be queried or applied.
     expect(getModelReasoningConfigMock).not.toHaveBeenCalled();
   });
@@ -961,7 +961,7 @@ describe('resolveServerCallLlmContextHints - remapped execution model', () => {
         abilities: { functionCall: true, reasoning: true },
         displayName: 'DeepSeek V4 Flash',
         id: 'deepseek-v4-flash',
-        providerId: 'lobehub',
+        providerId: 'northcx',
         settings: {
           reasoningEffort: {
             controlsThinking: true,
@@ -978,7 +978,7 @@ describe('resolveServerCallLlmContextHints - remapped execution model', () => {
       ctx: createCtx(),
       llmPayload,
       model: 'alias-model',
-      provider: 'lobehub',
+      provider: 'northcx',
       world: { agent: { chatConfig: {} } },
     });
 
@@ -992,7 +992,7 @@ describe('resolveServerCallLlmContextHints - remapped execution model', () => {
         abilities: { functionCall: true },
         displayName: 'Alias Card',
         id: 'alias-model',
-        providerId: 'lobehub',
+        providerId: 'northcx',
       },
     ]);
     resolveExecutionModelIdMock.mockResolvedValue('deepseek-v4-flash');
@@ -1007,7 +1007,7 @@ describe('resolveServerCallLlmContextHints - remapped execution model', () => {
               {
                 displayName: 'DeepSeek V4 Flash',
                 id: 'deepseek-v4-flash',
-                providerId: 'lobehub',
+                providerId: 'northcx',
                 reasoningEffort: {
                   controlsThinking: true,
                   default: 'high',
@@ -1016,14 +1016,14 @@ describe('resolveServerCallLlmContextHints - remapped execution model', () => {
               },
             ],
             model: 'deepseek-v4-flash',
-            provider: 'lobehub',
+            provider: 'northcx',
           },
-          provider: 'lobehub',
+          provider: 'northcx',
         },
       },
       llmPayload,
       model: 'alias-model',
-      provider: 'lobehub',
+      provider: 'northcx',
       world: { agent: { chatConfig: {} } },
     });
 

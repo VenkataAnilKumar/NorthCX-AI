@@ -9,18 +9,18 @@ import {
 
 const judge = { model: 'gemini-3.8-flash', provider: 'google' };
 const protocol = { k: 3, maxSteps: 30, timeoutMinutes: 20 };
-const lobeBench = { judge, kind: 'lobe-bench', protocol };
+const northcxBench = { judge, kind: 'northcx-bench', protocol };
 
-describe('Lobe Bench benchmark standard', () => {
-  it('requires a judge and run rules when a Lobe Bench benchmark is made, not an Evaluation Lab one', () => {
-    expect(() => assertNewBenchmarkStandard({ kind: 'lobe-bench', protocol })).toThrow(
+describe('NorthCX Bench benchmark standard', () => {
+  it('requires a judge and run rules when a NorthCX Bench benchmark is made, not an Evaluation Lab one', () => {
+    expect(() => assertNewBenchmarkStandard({ kind: 'northcx-bench', protocol })).toThrow(
       'judge model',
     );
-    expect(() => assertNewBenchmarkStandard({ judge, kind: 'lobe-bench' })).toThrow('run rules');
+    expect(() => assertNewBenchmarkStandard({ judge, kind: 'northcx-bench' })).toThrow('run rules');
     expect(() =>
-      assertNewBenchmarkStandard({ ...lobeBench, protocol: { ...protocol, k: 9 } }),
+      assertNewBenchmarkStandard({ ...northcxBench, protocol: { ...protocol, k: 9 } }),
     ).toThrow();
-    expect(() => assertNewBenchmarkStandard(lobeBench)).not.toThrow();
+    expect(() => assertNewBenchmarkStandard(northcxBench)).not.toThrow();
     expect(() => assertNewBenchmarkStandard({})).not.toThrow();
     expect(() => assertNewBenchmarkStandard(undefined)).not.toThrow();
   });
@@ -30,29 +30,32 @@ describe('Lobe Bench benchmark standard', () => {
       keepBenchmarkStandard(
         {
           judge: { model: 'other', provider: 'openrouter' },
-          kind: 'lobe-bench',
+          kind: 'northcx-bench',
           protocol: { k: 1, maxSteps: 80, timeoutMinutes: 60 },
         },
-        lobeBench,
+        northcxBench,
       ),
-    ).toEqual(lobeBench);
-    expect(keepBenchmarkStandard({ kind: 'lobe-bench', name: 'x' }, lobeBench)).toEqual({
-      ...lobeBench,
+    ).toEqual(northcxBench);
+    expect(keepBenchmarkStandard({ kind: 'northcx-bench', name: 'x' }, northcxBench)).toEqual({
+      ...northcxBench,
       name: 'x',
     });
   });
 
   it('lets a benchmark made before the rules were fixed set them once', () => {
-    expect(keepBenchmarkStandard(lobeBench, { kind: 'lobe-bench' })).toEqual(lobeBench);
+    expect(keepBenchmarkStandard(northcxBench, { kind: 'northcx-bench' })).toEqual(northcxBench);
     expect(() =>
-      keepBenchmarkStandard({ kind: 'lobe-bench', protocol: { k: 0 } }, { kind: 'lobe-bench' }),
+      keepBenchmarkStandard(
+        { kind: 'northcx-bench', protocol: { k: 0 } },
+        { kind: 'northcx-bench' },
+      ),
     ).toThrow('run rules');
     expect(keepBenchmarkStandard({ name: 'x' }, { name: 'lab' })).toEqual({ name: 'x' });
   });
 
   it('reads older benchmarks’ complete defaults as their rules', () => {
-    expect(benchmarkProtocolOf({ defaults: protocol, kind: 'lobe-bench' })).toEqual(protocol);
-    expect(benchmarkProtocolOf({ defaults: { k: 3 }, kind: 'lobe-bench' })).toBeUndefined();
+    expect(benchmarkProtocolOf({ defaults: protocol, kind: 'northcx-bench' })).toEqual(protocol);
+    expect(benchmarkProtocolOf({ defaults: { k: 3 }, kind: 'northcx-bench' })).toBeUndefined();
   });
 
   it('refuses a run that does not follow the benchmark’s judge and rules', () => {
@@ -63,7 +66,7 @@ describe('Lobe Bench benchmark standard', () => {
       maxSteps: 30,
       timeout: 20 * 60_000,
     };
-    expect(() => assertRunFollowsBenchmark(follows, lobeBench)).not.toThrow();
+    expect(() => assertRunFollowsBenchmark(follows, northcxBench)).not.toThrow();
     for (const change of [
       { k: 1 },
       { maxSteps: 80 },
@@ -71,7 +74,7 @@ describe('Lobe Bench benchmark standard', () => {
       { judgeModel: 'other' },
       { judgeModel: undefined, judgeProvider: undefined },
     ])
-      expect(() => assertRunFollowsBenchmark({ ...follows, ...change }, lobeBench)).toThrow(
+      expect(() => assertRunFollowsBenchmark({ ...follows, ...change }, northcxBench)).toThrow(
         "benchmark's judge",
       );
     expect(() => assertRunFollowsBenchmark({ k: 1 }, { name: 'lab' })).not.toThrow();

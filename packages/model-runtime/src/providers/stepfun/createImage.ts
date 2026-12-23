@@ -4,7 +4,7 @@ import type { CreateImageOptions } from '../../core/openaiCompatible';
 import type { CreateImagePayload, CreateImageResponse } from '../../types/image';
 import { AgentRuntimeError } from '../../utils/createError';
 
-const log = createDebug('lobe-image:stepfun');
+const log = createDebug('northcx-image:stepfun');
 
 interface StepfunImageDataItem {
   b64_json?: string;

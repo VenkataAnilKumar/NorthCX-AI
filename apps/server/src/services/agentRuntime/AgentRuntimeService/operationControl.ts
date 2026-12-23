@@ -33,7 +33,7 @@ import {
 import { publishDeferredMessagePatch } from './executeStep/messagePatch';
 import type { AgentRuntimeServiceContext } from './types';
 
-const log = debug('lobe-server:agent-runtime-service');
+const log = debug('northcx-server:agent-runtime-service');
 
 /** What this module reads off the service. */
 export type OperationControlDeps = Pick<
@@ -515,7 +515,7 @@ export async function releaseOperationLock(
  * unanswered for up to a day (`PARKED_INTERVENTION_TTL_MS`) while the durable
  * row stays `waiting_for_human`. Answering `null` then made a client that
  * missed the park's terminal frame keep waiting for a stream that never comes
- * (lobehub#23933). Any other durable status keeps the `null` answer.
+ * (northcx#23933). Any other durable status keeps the `null` answer.
  */
 async function parkedStatusFromDurableRow(
   deps: OperationControlDeps,

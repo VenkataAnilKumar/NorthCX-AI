@@ -12,7 +12,7 @@ import {
   type SourceRuntimeBeforeStep,
 } from '@northcx/agent-signal/source';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { BotWakeConfig } from '@/server/services/conversationWake/types';
 
 import { isNightlyReviewEnabledForUser } from './featureGate';
@@ -28,7 +28,7 @@ import type { AgentSignalScenarioId } from './scenarios/types';
 
 export interface AgentSignalExecutionContext {
   agentId?: string;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   userId: string;
   /**
    * Workspace id when the originating producer ran inside a team workspace.

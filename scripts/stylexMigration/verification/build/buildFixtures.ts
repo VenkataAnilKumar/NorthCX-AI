@@ -41,7 +41,7 @@ export const buildComponentFixture = async (
     root,
     [
       { source: 'plugins/vite/stylex.ts', output: 'stylex.mjs' },
-      { source: 'plugins/vite/lobeUiImports.ts', output: 'lobeUiImports.mjs' },
+      { source: 'plugins/vite/northcxUiImports.ts', output: 'northcxUiImports.mjs' },
       { source: `${relativeTools}/fixtureBuildWorker.ts`, output: 'fixtureBuildWorker.mjs' },
     ],
     `${relativeTools}/compiler`,

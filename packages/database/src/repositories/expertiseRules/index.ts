@@ -6,7 +6,7 @@ import type {
 } from '@northcx/types';
 
 import { ExpertiseModel } from '../../models/expertise';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 export type RuleSectionPatch = Partial<Record<'rule' | 'why' | 'how' | 'limits', string | null>>;
 
@@ -53,14 +53,14 @@ export interface UpdateRulePatch {
  */
 export class ExpertiseRuleRepository {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}
 
   private inTransaction = <T>(run: (model: ExpertiseModel) => Promise<T>) =>
     this.db.transaction((tx) =>
-      run(new ExpertiseModel(tx as LobeChatDatabase, this.userId, this.workspaceId)),
+      run(new ExpertiseModel(tx as NorthCXDatabase, this.userId, this.workspaceId)),
     );
 
   /**

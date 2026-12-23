@@ -1,6 +1,6 @@
 import { UAParser } from 'ua-parser-js';
 
-import { LOBE_LOCALE_COOKIE } from '@/const/locale';
+import { NORTHCX_LOCALE_COOKIE } from '@/const/locale';
 import { authSpaRoutes } from '@/libs/next/nextjsOnlyRoutes';
 import { isShareSpaRoute } from '@/libs/next/shareRoutes';
 import { isAlwaysWorkbenchSpaRoute, isWorkbenchSpaRoute } from '@/libs/next/workbenchRoutes';
@@ -71,7 +71,7 @@ export const resolvePageRoute = (url: URL, headers: Headers): PageRoute => {
   }
 
   const explicit = url.searchParams.get('hl') || undefined;
-  const cookieLocale = readCookie(headers.get('cookie'), LOBE_LOCALE_COOKIE);
+  const cookieLocale = readCookie(headers.get('cookie'), NORTHCX_LOCALE_COOKIE);
   const locale = toSafeLocale(explicit || cookieLocale || parseBrowserLanguage(headers));
   const isMobile =
     !DESKTOP_ONLY_ROUTES.some((route) => isUnder(url.pathname, route)) &&

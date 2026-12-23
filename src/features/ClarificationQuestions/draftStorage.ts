@@ -1,6 +1,6 @@
 import type { AskUserDraft } from '@northcx/shared-tool-ui/ask-user';
 
-const KEY_PREFIX = 'lobechat:clarification:draft:v1:';
+const KEY_PREFIX = 'northcx:clarification:draft:v1:';
 
 /**
  * A draft holds the signed-in user's own words, so its key carries the account:

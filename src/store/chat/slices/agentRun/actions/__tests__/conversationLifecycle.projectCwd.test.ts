@@ -1,4 +1,4 @@
-import type * as LobechatConstModule from '@northcx/const';
+import type * as NorthCXConstModule from '@northcx/const';
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -20,7 +20,7 @@ import { resetTestEnvironment, setupMockSelectors, spyOnMessageService } from '.
 const mockConstEnv = vi.hoisted(() => ({ isDesktop: false }));
 
 vi.mock('@northcx/const', async (importOriginal) => {
-  const actual = await importOriginal<typeof LobechatConstModule>();
+  const actual = await importOriginal<typeof NorthCXConstModule>();
   return {
     ...actual,
     get isDesktop() {
@@ -185,7 +185,7 @@ describe('sendMessage in a project directory', () => {
       agentConfig: { agencyConfig: { boundDeviceId: DEVICE_ID, executionTarget: 'device' } },
     });
     const agentId = TEST_IDS.SESSION_ID;
-    setPendingTopicRepos(agentId, ['lobehub/cloud-repo']);
+    setPendingTopicRepos(agentId, ['northcx/cloud-repo']);
     let pendingAtDispatch: string[] | undefined;
     const executeGatewayAgentSpy = vi.fn().mockImplementation(async () => {
       pendingAtDispatch = getPendingTopicRepos(agentId);

@@ -1,6 +1,6 @@
 import type { AgentEvalRunListItem } from '@northcx/types';
 
-import { contenderKeyOf, contenderName } from '@/features/LobeBench/benchmarkRanking';
+import { contenderKeyOf, contenderName } from '@/features/NorthCXBench/benchmarkRanking';
 
 export interface TopPerformer {
   avgPassRate: number;
@@ -9,7 +9,7 @@ export interface TopPerformer {
 
 /**
  * The best performers of completed runs, by average pass rate. A run of an
- * Agent stands for that Agent; a run of a bare model (Lobe Bench) stands for
+ * Agent stands for that Agent; a run of a bare model (NorthCX Bench) stands for
  * its contender, the model with its settings, under the run's name.
  */
 export const topPerformersOf = (runs: AgentEvalRunListItem[], limit = 3): TopPerformer[] => {

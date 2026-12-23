@@ -19,7 +19,7 @@ const alert = {
   environment: 'sandbox',
   payload: { aps: {} },
   token: 'abcd',
-  topic: 'com.lobehub.lobot',
+  topic: 'com.northcx.lobot',
 } as const;
 
 /** Answer the next request with `status` and `body`. */
@@ -54,7 +54,7 @@ describe('sendApnsAlert', () => {
     expect(headers).toMatchObject({
       ':path': '/3/device/abcd',
       'apns-push-type': 'alert',
-      'apns-topic': 'com.lobehub.lobot',
+      'apns-topic': 'com.northcx.lobot',
     });
     const [header, claims, signature] = headers.authorization.replace('bearer ', '').split('.');
     expect(

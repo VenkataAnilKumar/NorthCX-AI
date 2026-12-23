@@ -32,7 +32,7 @@ const styles = stylex.create({
     cursor: 'pointer',
     userSelect: 'none',
     paddingBlock: '8px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: cssVar.colorBorderSecondary,
@@ -92,8 +92,8 @@ const styles = stylex.create({
   },
   root: {
     flexShrink: 0,
-    paddingBlockEnd: densityTokens['--lobe-density-content-gap'],
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingBlockEnd: densityTokens['--northcx-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
   },
   textChecked: { color: cssVar.colorTextQuaternary, textDecoration: 'line-through' },
 });

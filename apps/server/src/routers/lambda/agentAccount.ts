@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { withScopedPermission } from '@/business/server/trpc-middlewares/rbacPermission';
 import { wsCompatProcedure } from '@/business/server/trpc-middlewares/workspaceAuth';
 import { AgentInboxModel } from '@/database/models/agentInbox';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { assertAgentUsableBy } from '@/database/utils/agent-access';
 import { router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
@@ -119,7 +119,7 @@ const mapAccountError = (error: unknown, operation: string): never => {
 
 type AgentAccountWriteScope = {
   agentAccountService: AgentAccountService;
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: null | string;
 };
@@ -170,7 +170,7 @@ const assertAccountEditable = async (
 /**
  * The mail plane: what the agent's mailboxes received, and sending from them.
  *
- * Server runtime for the `lobe-agent-email` tool, plus the CLI. Reads return
+ * Server runtime for the `northcx-agent-email` tool, plus the CLI. Reads return
  * the caller's own rows only — the model scopes by ownership, so an id from
  * someone else's inbox resolves to nothing. Ingest lives on the webhook path,
  * not here: nothing in this router can fabricate a delivery.
@@ -472,7 +472,7 @@ export const agentAccountRouter = router({
     }),
 
   /**
-   * Ask a provider to issue a brand-new account (a lobe.id inbox) and persist
+   * Ask a provider to issue a brand-new account (a mail.example.com inbox) and persist
    * it. A provider-issued secret — an inbox signing key — is stored encrypted
    * and never returned, exactly like a caller-supplied one.
    *

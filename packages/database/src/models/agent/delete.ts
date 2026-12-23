@@ -1,7 +1,7 @@
 import { and, eq, exists, inArray, isNull, notInArray, or } from 'drizzle-orm';
 
 import { agents, agentsToSessions, messages, threads, topics } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { NorthCXDatabase, Transaction } from '../../type';
 import { AGENT_COPY_IN_PROGRESS, AgentCopyJobModel } from '../agentCopyJob';
 import { AGENT_TRANSFER_IN_PROGRESS, AgentTransferJobModel } from '../agentTransferJob';
 import { type AgentModelContext } from './context';
@@ -20,7 +20,7 @@ export const assertDeletable = async (
   trx?: Transaction,
 ) => {
   if (agentIds.length === 0) return;
-  const run = async (tx: Transaction | LobeChatDatabase) => {
+  const run = async (tx: Transaction | NorthCXDatabase) => {
     await tx
       .select({ id: agents.id })
       .from(agents)

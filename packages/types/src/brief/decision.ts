@@ -33,7 +33,7 @@ export interface BriefDecisionRef {
   type?: BriefDecisionRefType;
   /**
    * Opened on click: an http(s) link, or a path inside the app (`/task/T-12`)
-   * for a document, task or conversation in LobeHub.
+   * for a document, task or conversation in NorthCX.
    */
   url?: string;
 }

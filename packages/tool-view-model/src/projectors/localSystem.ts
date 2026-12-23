@@ -8,7 +8,7 @@ const OUTPUT_KEYS = new Set(['output', 'stdout']);
 
 /**
  * The command-output family: every tool whose result renders through the shared
- * `RunCommand` card — `lobe-local-system/runCommand`,
+ * `RunCommand` card — `northcx-local-system/runCommand`,
  * `codex/command_execution`, `claude-code/Bash`, `opencode/bash`, `pi/bash`.
  *
  * The command's output lives in the tool message body and `state.stdout`;

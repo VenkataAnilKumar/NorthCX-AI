@@ -314,7 +314,7 @@ describe('OpenAPI auth middleware', () => {
   });
 
   it('should not log API Key fragments', async () => {
-    const rawApiKey = 'sk-lh-logregression1';
+    const rawApiKey = 'sk-ncx-logregression1';
     mockExtractBearerToken.mockReturnValue(rawApiKey);
     mockValidateApiKeyFormat.mockReturnValue(true);
     mockApiKeyFindByKey.mockResolvedValueOnce({

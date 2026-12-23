@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { agentOperations, topics } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -9,7 +9,7 @@ import { resolveHeteroRunShareVisitor } from '@/server/services/heterogeneousAge
 import { aiAgentRouter } from '../aiAgent';
 import { cleanupTestUser, createTestUser } from './integration/setup';
 
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
@@ -35,7 +35,7 @@ vi.mock('@/server/services/aiChat', () => ({
 }));
 
 describe('hetero run share visitor', () => {
-  let db: LobeChatDatabase;
+  let db: NorthCXDatabase;
   let userId: string;
 
   // Ids are suffixed per test: operation rows outlive `cleanupTestUser`.

@@ -9,12 +9,12 @@ import { issueScmInstallState } from '@/server/services/scm/oauth/stateStore';
 import { canWriteScmScope, sanitizeReturnTo } from '@/server/services/scm/scope';
 import { redirectToPath } from '@/server/utils/redirectToPath';
 
-const log = debug('lobe-server:scm:github-install');
+const log = debug('northcx-server:scm:github-install');
 
 export const GITHUB_INSTALL_PATH = '/api/webhooks/github/install';
 
 /**
- * Entry point for "Connect GitHub". Always reached from a signed-in LobeHub
+ * Entry point for "Connect GitHub". Always reached from a signed-in NorthCX
  * page, so the session tells us which user (and optionally which workspace)
  * the installation should bind to; that binding is carried through GitHub in
  * the single-use `state` and consumed by the callback.
@@ -53,7 +53,7 @@ export const githubInstall = async (c: Context): Promise<Response> => {
   // that configured the App but no Redis would otherwise 500 here.
   let state: string;
   try {
-    state = await issueScmInstallState({ lobeUserId: userId, returnTo, workspaceId });
+    state = await issueScmInstallState({ northcxUserId: userId, returnTo, workspaceId });
   } catch (error) {
     log('cannot issue install state: %O', error);
     return new Response('Connecting GitHub needs Redis (REDIS_URL) on this NorthCX deployment.', {

@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getAgentStoreState } from '@/store/agent';
-import { composioStoreSelectors, lobehubSkillStoreSelectors } from '@/store/tool/selectors';
+import { composioStoreSelectors, northcxSkillStoreSelectors } from '@/store/tool/selectors';
 import { ComposioServerStatus } from '@/store/tool/slices/composioStore/types';
-import { LobehubSkillStatus } from '@/store/tool/slices/lobehubSkillStore/types';
+import { NorthCXSkillStatus } from '@/store/tool/slices/northcxSkillStore/types';
 
 import type { IAgentService, IDiscoverService } from '../types';
 import { AgentManagerRuntime } from './index';
@@ -117,13 +117,15 @@ vi.mock('@/store/tool', () => ({
 
 vi.mock('@/store/tool/selectors', () => ({
   builtinToolSelectors: {
-    metaList: vi.fn(() => [{ identifier: 'lobe-web-browsing', meta: { title: 'Web Browsing' } }]),
-    needsBuiltinOverride: vi.fn((identifier: string) => identifier === 'lobe-artifacts'),
+    metaList: vi.fn(() => [
+      { identifier: 'northcx-web-browsing', meta: { title: 'Web Browsing' } },
+    ]),
+    needsBuiltinOverride: vi.fn((identifier: string) => identifier === 'northcx-artifacts'),
   },
   composioStoreSelectors: {
     getServers: vi.fn(() => []),
   },
-  lobehubSkillStoreSelectors: {
+  northcxSkillStoreSelectors: {
     getServers: vi.fn(() => []),
   },
   pluginSelectors: {
@@ -148,7 +150,7 @@ describe('AgentManagerRuntime', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(composioStoreSelectors.getServers).mockReturnValue([]);
-    vi.mocked(lobehubSkillStoreSelectors.getServers).mockReturnValue([]);
+    vi.mocked(northcxSkillStoreSelectors.getServers).mockReturnValue([]);
     Reflect.deleteProperty(window, 'global_serverConfigStore');
     runtime = new AgentManagerRuntime({
       agentService: mockAgentService,
@@ -277,14 +279,14 @@ describe('AgentManagerRuntime', () => {
       try {
         const result = await runtime.updateAgentConfig('agent-id', {
           config: { model: 'gpt-4o' },
-          togglePlugin: { pluginId: 'lobe-artifacts', enabled: true },
+          togglePlugin: { pluginId: 'northcx-artifacts', enabled: true },
         });
 
         expect(result.success).toBe(true);
         expect(result.state).toMatchObject({
           config: {
             newValues: {
-              plugins: [{ builtinOverride: true, identifier: 'lobe-artifacts', mode: 'auto' }],
+              plugins: [{ builtinOverride: true, identifier: 'northcx-artifacts', mode: 'auto' }],
             },
           },
         });
@@ -945,19 +947,19 @@ describe('AgentManagerRuntime', () => {
   });
 
   describe('installPlugin', () => {
-    /** @example An unqualified GitHub install selects the canonical LobeHub owner. */
-    it('routes colliding official connector identifiers to LobeHub', async () => {
+    /** @example An unqualified GitHub install selects the canonical NorthCX owner. */
+    it('routes colliding official connector identifiers to NorthCX', async () => {
       // ROOT CAUSE:
       //
       // Official connector installation used to check the Composio catalog first.
       // Because GitHub existed in both catalogs, the agent builder opened Composio
-      // even though the generic connector catalog assigns GitHub to LobeHub.
+      // even though the generic connector catalog assigns GitHub to NorthCX.
       //
       // We fixed this by resolving the shared catalog owner before dispatching
       // to either authorization runtime.
       window.global_serverConfigStore = {
         getState: () => ({
-          serverConfig: { enableComposio: true, enableLobehubSkill: true },
+          serverConfig: { enableComposio: true, enableNorthCXSkill: true },
         }),
       } as unknown as NonNullable<typeof window.global_serverConfigStore>;
       vi.mocked(composioStoreSelectors.getServers).mockReturnValue([
@@ -971,12 +973,12 @@ describe('AgentManagerRuntime', () => {
           status: ComposioServerStatus.ACTIVE,
         },
       ]);
-      vi.mocked(lobehubSkillStoreSelectors.getServers).mockReturnValue([
+      vi.mocked(northcxSkillStoreSelectors.getServers).mockReturnValue([
         {
           identifier: 'github',
           isConnected: true,
           name: 'GitHub',
-          status: LobehubSkillStatus.CONNECTED,
+          status: NorthCXSkillStatus.CONNECTED,
         },
       ]);
 
@@ -986,13 +988,13 @@ describe('AgentManagerRuntime', () => {
       });
 
       expect(result.success).toBe(true);
-      expect(result.content).toContain('Successfully enabled LobehubSkill provider');
-      expect(result.state).toMatchObject({ isLobehubSkill: true, pluginId: 'github' });
+      expect(result.content).toContain('Successfully enabled NorthCXSkill provider');
+      expect(result.state).toMatchObject({ isNorthCXSkill: true, pluginId: 'github' });
     });
 
     it('should install builtin tool', async () => {
       const result = await runtime.installPlugin('agent-id', {
-        identifier: 'lobe-web-browsing',
+        identifier: 'northcx-web-browsing',
         source: 'official',
       });
 
@@ -1000,7 +1002,7 @@ describe('AgentManagerRuntime', () => {
       expect(result.content).toContain('Successfully enabled builtin tool');
       expect(result.state).toMatchObject({
         installed: true,
-        pluginId: 'lobe-web-browsing',
+        pluginId: 'northcx-web-browsing',
         success: true,
       });
     });
@@ -1018,12 +1020,12 @@ describe('AgentManagerRuntime', () => {
     it('flips an existing disabled object entry back to auto with builtinOverride, without duplicating it', async () => {
       const originalPlugins = mockAgentConfig.plugins;
       mockAgentConfig.plugins = [
-        { identifier: 'lobe-web-browsing', mode: 'disabled' } as any,
+        { identifier: 'northcx-web-browsing', mode: 'disabled' } as any,
       ] as any;
 
       try {
         const result = await runtime.installPlugin('agent-id', {
-          identifier: 'lobe-web-browsing',
+          identifier: 'northcx-web-browsing',
           source: 'official',
         });
 
@@ -1031,7 +1033,7 @@ describe('AgentManagerRuntime', () => {
         expect(getLastOptimisticConfigUpdateCall()).toEqual([
           'agent-id',
           {
-            plugins: [{ builtinOverride: true, identifier: 'lobe-web-browsing', mode: 'auto' }],
+            plugins: [{ builtinOverride: true, identifier: 'northcx-web-browsing', mode: 'auto' }],
           },
         ]);
       } finally {

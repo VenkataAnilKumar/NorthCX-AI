@@ -66,8 +66,8 @@ Code specific to one harness lives in its folder `packages/heterogeneous-agents/
 
 A connector or desktop process can itself run inside another Agent's conversation. Its inherited environment identifies the launcher, not the dispatched Agent.
 
-- Build child identity from the current dispatch. Clear inherited `LOBEHUB_AGENT_ID`, `LOBEHUB_ASSISTANT_MESSAGE_ID`, `LOBEHUB_TASK_ID`, and `LOBEHUB_WORKSPACE_ID`; replace `LOBEHUB_TOPIC_ID` and `LOBEHUB_OPERATION_ID` with the dispatched values. Inject optional context only when supplied by the current dispatch; absent values must not retain ancestor identity.
-- Keep authorship independent of authentication. Clearing `LOBEHUB_JWT` or falling back to user credentials must not change the executing Agent. Never infer the author from the topic owner or task assignee.
+- Build child identity from the current dispatch. Clear inherited `NORTHCX_AGENT_ID`, `NORTHCX_ASSISTANT_MESSAGE_ID`, `NORTHCX_TASK_ID`, and `NORTHCX_WORKSPACE_ID`; replace `NORTHCX_TOPIC_ID` and `NORTHCX_OPERATION_ID` with the dispatched values. Inject optional context only when supplied by the current dispatch; absent values must not retain ancestor identity.
+- Keep authorship independent of authentication. Clearing `NORTHCX_JWT` or falling back to user credentials must not change the executing Agent. Never infer the author from the topic owner or task assignee.
 - In `apps/cli/src/commands/task/lifecycle.ts`, `lh task comment` must refuse to post when topic or operation context exists but the Agent ID is missing or blank. Ordinary terminal comments without execution identity remain user-authored. Misattributed Agent progress can otherwise become human `<user_feedback>` in later task runs.
 
 Check all four launch surfaces when changing this contract or adding a launcher:
@@ -87,7 +87,7 @@ Regression coverage must include a clean environment, conflicting ancestor ident
 
 The agent's core instruction (`systemRole`) reaches Claude Code as part of its own system prompt, never as words in the user's turn (`systemContext` opens the turn instead). A harness gets it only when its `definition.ts` sets `appendsSystemPrompt` (read through `usesHeterogeneousAgentSystemRole`); only Claude Code does.
 
-- `buildHeterogeneousSystemPrompt` (`packages/heterogeneous-agents/src/lobeHubSystemPrompt.ts`) composes the text for both paths: a one-line LobeHub identity, the file-upload rule, then the core instruction. Add a rule there only when every run needs it.
+- `buildHeterogeneousSystemPrompt` (`packages/heterogeneous-agents/src/northcxHubSystemPrompt.ts`) composes the text for both paths: a one-line NorthCX identity, the file-upload rule, then the core instruction. Add a rule there only when every run needs it.
 - A rule for one kind of run goes into that run's `systemContext` instead, which opens every user turn and reaches every agent type through every `lh` version: a share visitor's run (`shareGate` in `prepareHeteroRun`) opens with `shareVisitorContextPrompt` (visitor, not owner; deliver with `lh work create`). The same run sets `denyToolPermissions`, so `lh hetero exec` answers each Claude Code tool permission request with a deny and a reason (`denyToolPermissions` in `adapters/claudeCode/permission/responder.ts`) instead of a card nobody may approve. An older `lh` ignores the flag, so `dispatchToCliDevice` sends such a Claude Code run only to a connection advertising `deny-tool-permissions-v1` (`checkDenyToolPermissionsSupport`) and refuses it otherwise.
 - Dispatched runs (`prepareHeteroRun`) send the system prompt as `systemPrompt` through the device gateway, the desktop gateway (`spawnLhHeteroExec`) and the sandbox payload into the `lh hetero exec` stdin envelope. An older `lh` ignores the field.
 - Desktop-local runs build it in the renderer and send it over IPC (`localSystemPrompt`); a share run is always server-dispatched.

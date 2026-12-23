@@ -1,9 +1,9 @@
 name = "prefer-stdlib-and-vetted-libs"
 builtInAgent = "basic-structured"
 instruction = """
-You are reviewing one TypeScript file from LobeHub's CLI or shared packages (`apps/cli/**` or `packages/**`).
+You are reviewing one TypeScript file from NorthCX's CLI or shared packages (`apps/cli/**` or `packages/**`).
 
-Team rule, distilled from PR review feedback in lobehub#24730 and ecosystem-scouting reviews: do not hand-roll solved infrastructure — spec-defined formats, protocols, binary/text parsers, OS/filesystem/terminal quirks, networking/proxy plumbing, crypto/encoding primitives, resilience/concurrency machinery, or generic collection/string algorithms — when the platform stdlib, an existing workspace dependency, or a mature, widely adopted community library already solves it cleanly and handles the edge cases.
+Team rule, distilled from PR review feedback in northcx#24730 and ecosystem-scouting reviews: do not hand-roll solved infrastructure — spec-defined formats, protocols, binary/text parsers, OS/filesystem/terminal quirks, networking/proxy plumbing, crypto/encoding primitives, resilience/concurrency machinery, or generic collection/string algorithms — when the platform stdlib, an existing workspace dependency, or a mature, widely adopted community library already solves it cleanly and handles the edge cases.
 
 Evaluate replacements in this priority order:
 1. Existing shared internal helper or dependency already in the workspace (do not duplicate a solved utility across files or packages).

@@ -239,7 +239,7 @@ describe('GatewayActionImpl · local device activation (本机)', () => {
 
   // When the desktop runs against 本机 (effective runtime mode 'local'), the
   // client must forward this machine's own gateway deviceId so the server can
-  // preset activeDeviceId and inject lobe-local-system into the first LLM
+  // preset activeDeviceId and inject northcx-local-system into the first LLM
   // payload — skipping the activateDevice round-trip. It must NOT do so for a
   // cloud/none run, otherwise that run would be wrongly routed to the device.
   describe('local device activation (本机)', () => {
@@ -313,7 +313,7 @@ describe('GatewayActionImpl · local device activation (本机)', () => {
 
     // Regression guard (chat mode → no execution environment): chat mode must
     // not resolve this machine's deviceId even on a local target, otherwise
-    // the server presets activeDeviceId and re-injects lobe-local-system.
+    // the server presets activeDeviceId and re-injects northcx-local-system.
     it('does not resolve a deviceId in chat mode, even when local mode is set', async () => {
       mockEnv.isDesktop = true;
       mockRuntime.isLocal = true;

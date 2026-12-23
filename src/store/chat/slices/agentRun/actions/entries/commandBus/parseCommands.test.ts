@@ -55,7 +55,7 @@ describe('parseCommandsFromEditorData', () => {
       {
         actionCategory: 'tool',
         actionLabel: 'Notebook',
-        actionType: 'lobe-notebook',
+        actionType: 'northcx-notebook',
         type: 'action-tag',
       },
     ]);
@@ -64,7 +64,7 @@ describe('parseCommandsFromEditorData', () => {
     expect(result).toHaveLength(3);
     expect(result[0].type).toBe('newTopic');
     expect(result[1].type).toBe('translate');
-    expect(result[2].type).toBe('lobe-notebook');
+    expect(result[2].type).toBe('northcx-notebook');
   });
 });
 
@@ -123,7 +123,7 @@ describe('parseSelectedSkillsFromEditorData', () => {
       {
         actionCategory: 'tool',
         actionLabel: 'Notebook',
-        actionType: 'lobe-notebook',
+        actionType: 'northcx-notebook',
         type: 'action-tag',
       },
       {
@@ -152,20 +152,20 @@ describe('parseSelectedToolsFromEditorData', () => {
       {
         actionCategory: 'tool',
         actionLabel: 'Notebook',
-        actionType: 'lobe-notebook',
+        actionType: 'northcx-notebook',
         type: 'action-tag',
       },
       {
         actionCategory: 'tool',
         actionLabel: 'Artifacts',
-        actionType: 'lobe-artifacts',
+        actionType: 'northcx-artifacts',
         type: 'action-tag',
       },
     ]);
 
     expect(parseSelectedToolsFromEditorData(editorData)).toEqual([
-      { identifier: 'lobe-notebook', name: 'Notebook' },
-      { identifier: 'lobe-artifacts', name: 'Artifacts' },
+      { identifier: 'northcx-notebook', name: 'Notebook' },
+      { identifier: 'northcx-artifacts', name: 'Artifacts' },
     ]);
   });
 
@@ -174,19 +174,19 @@ describe('parseSelectedToolsFromEditorData', () => {
       {
         actionCategory: 'tool',
         actionLabel: 'Notebook',
-        actionType: 'lobe-notebook',
+        actionType: 'northcx-notebook',
         type: 'action-tag',
       },
       {
         actionCategory: 'tool',
         actionLabel: 'Notebook Duplicate',
-        actionType: 'lobe-notebook',
+        actionType: 'northcx-notebook',
         type: 'action-tag',
       },
     ]);
 
     expect(parseSelectedToolsFromEditorData(editorData)).toEqual([
-      { identifier: 'lobe-notebook', name: 'Notebook' },
+      { identifier: 'northcx-notebook', name: 'Notebook' },
     ]);
   });
 });
@@ -216,7 +216,7 @@ describe('attached credentials', () => {
 
   it('selects the credentials tool once when any credential is attached', () => {
     expect(parseSelectedToolsFromEditorData(editorData)).toEqual([
-      { identifier: 'lobe-creds', name: 'Credentials' },
+      { identifier: 'northcx-creds', name: 'Credentials' },
     ]);
   });
 
@@ -225,7 +225,7 @@ describe('attached credentials', () => {
       {
         actionCategory: 'tool',
         actionLabel: 'Credentials',
-        actionType: 'lobe-creds',
+        actionType: 'northcx-creds',
         type: 'action-tag',
       },
       {
@@ -236,7 +236,7 @@ describe('attached credentials', () => {
       },
     ]);
     expect(parseSelectedToolsFromEditorData(withTool)).toEqual([
-      { identifier: 'lobe-creds', name: 'Credentials' },
+      { identifier: 'northcx-creds', name: 'Credentials' },
     ]);
   });
 

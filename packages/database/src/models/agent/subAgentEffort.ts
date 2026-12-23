@@ -1,4 +1,4 @@
-import type { LobeAgentAgencyConfig } from '@northcx/types';
+import type { NorthCXAgentAgencyConfig } from '@northcx/types';
 import { toRecord } from '@northcx/utils/object';
 import { translateLegacyReasoningConfig } from 'model-bank/aiModel';
 
@@ -8,7 +8,9 @@ import { translateLegacyReasoningConfig } from 'model-bank/aiModel';
  * reading the key the sub-agent's model used, so the new runtime honors the
  * pick instead of ignoring it.
  */
-export const translateSubAgentLegacyEffort = <T extends LobeAgentAgencyConfig | null | undefined>(
+export const translateSubAgentLegacyEffort = <
+  T extends NorthCXAgentAgencyConfig | null | undefined,
+>(
   agencyConfig: T,
 ): T => {
   const subagent = agencyConfig?.subagent;

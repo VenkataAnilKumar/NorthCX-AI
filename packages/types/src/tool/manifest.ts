@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { type LobeChatPluginApi, LobeChatPluginApiSchema, type Meta, MetaSchema } from './builtin';
+import { type Meta, MetaSchema, type NorthCXPluginApi, NorthCXPluginApiSchema } from './builtin';
 
 export type ToolManifestType = 'builtin' | 'default' | 'markdown' | 'mcp' | 'standalone';
 
@@ -18,7 +18,7 @@ export const ToolManifestSettingsSchema = z.object({
 
 export interface ToolManifest {
   $schema?: string;
-  api: LobeChatPluginApi[];
+  api: NorthCXPluginApi[];
   author?: string;
   /**
    * A connector row's tool set: the row it executes on and the connector
@@ -37,7 +37,7 @@ export interface ToolManifest {
    * without "model"). Only its views may call them; never part of `api`.
    */
   mcpAppEntrypoints?: { toolName: string; title: string; icon?: string }[];
-  mcpAppOnlyApi?: LobeChatPluginApi[];
+  mcpAppOnlyApi?: NorthCXPluginApi[];
   /** MCP Apps: tools in `api` the server's views may not call (no "app"). */
   mcpModelOnlyTools?: string[];
   meta: Meta;
@@ -51,7 +51,7 @@ export interface ToolManifest {
 
 export const ToolManifestSchema = z.object({
   $schema: z.string().optional(),
-  api: z.array(LobeChatPluginApiSchema),
+  api: z.array(NorthCXPluginApiSchema),
   connector: z.object({ id: z.string(), identifier: z.string() }).optional(),
   connectorLinks: z.object({ connectorId: z.string(), param: z.string() }).optional(),
   author: z.string().optional(),
@@ -68,7 +68,7 @@ export const ToolManifestSchema = z.object({
       }),
     )
     .optional(),
-  mcpAppOnlyApi: z.array(LobeChatPluginApiSchema).optional(),
+  mcpAppOnlyApi: z.array(NorthCXPluginApiSchema).optional(),
   mcpModelOnlyTools: z.array(z.string()).optional(),
   meta: MetaSchema,
   openapi: z.string().optional(),

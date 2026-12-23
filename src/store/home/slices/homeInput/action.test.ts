@@ -20,18 +20,18 @@ const createDocumentMock = vi.hoisted(() => vi.fn());
 
 const enabledModels = vi.hoisted(() => ({
   isInit: true,
-  list: [{ id: 'deepseek-v4-pro', provider: 'lobehub' }],
+  list: [{ id: 'deepseek-v4-pro', provider: 'northcx' }],
 }));
 
 const agentState = vi.hoisted(() => ({
   agentConfigMap: {
-    agentBuilder: { model: 'deepseek-v4-pro', provider: 'lobehub' },
-    groupAgentBuilder: { model: 'deepseek-v4-pro', provider: 'lobehub' },
+    agentBuilder: { model: 'deepseek-v4-pro', provider: 'northcx' },
+    groupAgentBuilder: { model: 'deepseek-v4-pro', provider: 'northcx' },
     inbox: {
       model: 'gpt-4o-mini',
       provider: 'openai',
     },
-    pageAgent: { model: 'deepseek-v4-pro', provider: 'lobehub' },
+    pageAgent: { model: 'deepseek-v4-pro', provider: 'northcx' },
   },
   agentMap: {
     // Personal-mode rows by default; a test flips `workspaceId` on to assert the
@@ -171,9 +171,9 @@ describe('HomeInputActionImpl', () => {
     createDocumentMock.mockResolvedValue({ id: 'doc-new' });
     for (const key of ['agentBuilder', 'groupAgentBuilder', 'pageAgent'] as const) {
       delete agentState.agentMap[key].workspaceId;
-      agentState.agentConfigMap[key] = { model: 'deepseek-v4-pro', provider: 'lobehub' };
+      agentState.agentConfigMap[key] = { model: 'deepseek-v4-pro', provider: 'northcx' };
     }
-    enabledModels.list = [{ id: 'deepseek-v4-pro', provider: 'lobehub' }];
+    enabledModels.list = [{ id: 'deepseek-v4-pro', provider: 'northcx' }];
     enabledModels.isInit = true;
   });
 

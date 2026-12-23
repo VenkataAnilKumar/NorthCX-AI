@@ -3,10 +3,10 @@ import { ModelProvider } from 'model-bank';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { testProvider } from '../../providerTestUtils';
-import { LobeLongCatAI } from './index';
+import { NorthCXLongCatAI } from './index';
 
 testProvider({
-  Runtime: LobeLongCatAI,
+  Runtime: NorthCXLongCatAI,
   provider: ModelProvider.LongCat,
   defaultBaseURL: 'https://api.longcat.chat/openai/v1',
   chatDebugEnv: 'DEBUG_LONGCAT_CHAT_COMPLETION',
@@ -16,10 +16,10 @@ testProvider({
   },
 });
 
-let instance: InstanceType<typeof LobeLongCatAI>;
+let instance: InstanceType<typeof NorthCXLongCatAI>;
 
 beforeEach(() => {
-  instance = new LobeLongCatAI({ apiKey: 'test' });
+  instance = new NorthCXLongCatAI({ apiKey: 'test' });
 
   vi.spyOn(instance['client'].chat.completions, 'create').mockResolvedValue(
     new ReadableStream() as any,
@@ -30,7 +30,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-describe('LobeLongCatAI - custom features', () => {
+describe('NorthCXLongCatAI - custom features', () => {
   describe('handlePayload', () => {
     it('should call API with corresponding options', async () => {
       // Arrange

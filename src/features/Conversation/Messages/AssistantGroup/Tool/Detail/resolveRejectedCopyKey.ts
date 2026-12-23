@@ -1,5 +1,5 @@
 /**
- * All ask surfaces (user-interaction, lobe-agent, claude-code) share this
+ * All ask surfaces (user-interaction, northcx-agent, claude-code) share this
  * apiName; other skippable interactions get the generic skipped copy instead
  * of the question-specific one.
  */

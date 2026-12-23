@@ -6,7 +6,7 @@ import { filterHiddenModels } from './filterHiddenModels';
 
 describe('filterHiddenModels', () => {
   const list = [
-    { children: [{ id: 'mini' }, { id: 'opus' }], id: 'lobehub' },
+    { children: [{ id: 'mini' }, { id: 'opus' }], id: 'northcx' },
     { children: [{ id: 'opus' }], id: 'openai' },
     { children: [{ id: 'solo' }], id: 'other' },
   ] as unknown as EnabledProviderWithModels[];
@@ -19,16 +19,16 @@ describe('filterHiddenModels', () => {
   it('hides models per provider and drops providers left empty', () => {
     const result = filterHiddenModels(
       list,
-      (modelId, providerId) => providerId === 'lobehub' && modelId === 'opus',
+      (modelId, providerId) => providerId === 'northcx' && modelId === 'opus',
     );
     expect(result.map((p) => [p.id, p.children.map((m) => m.id)])).toEqual([
-      ['lobehub', ['mini']],
+      ['northcx', ['mini']],
       ['openai', ['opus']],
       ['other', ['solo']],
     ]);
 
     expect(filterHiddenModels(list, (modelId) => modelId === 'solo').map((p) => p.id)).toEqual([
-      'lobehub',
+      'northcx',
       'openai',
     ]);
   });

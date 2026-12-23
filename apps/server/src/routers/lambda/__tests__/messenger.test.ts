@@ -242,16 +242,16 @@ const createCaller = createCallerFactory(messengerRouter);
 
 const buildSlackInstall = () => ({
   accountId: null,
-  applicationId: 'A_LOBE',
+  applicationId: 'A_NORTHCX',
   createdAt: new Date('2026-05-06T00:00:00.000Z'),
   credentials: { botToken: 'xoxb-valid' },
   id: 'install-1',
   installedByPlatformUserId: 'U_INSTALLER',
   installedByUserId: 'user-1',
-  metadata: { scope: 'chat:write', tenantName: 'LobeHub' },
+  metadata: { scope: 'chat:write', tenantName: 'NorthCX' },
   platform: 'slack',
   revokedAt: null,
-  tenantId: 'T_LOBE',
+  tenantId: 'T_NORTHCX',
   tokenExpiresAt: null,
   updatedAt: new Date('2026-05-06T00:00:00.000Z'),
 });
@@ -320,12 +320,12 @@ describe('messengerRouter.listMyInstallations', () => {
 
     expect(result).toEqual([
       expect.objectContaining({
-        applicationId: 'A_LOBE',
+        applicationId: 'A_NORTHCX',
         id: 'install-1',
         platform: 'slack',
         scope: 'chat:write',
-        tenantId: 'T_LOBE',
-        tenantName: 'LobeHub',
+        tenantId: 'T_NORTHCX',
+        tenantName: 'NorthCX',
       }),
     ]);
     expect(mockMarkRevoked).not.toHaveBeenCalled();
@@ -438,9 +438,9 @@ describe('messengerRouter.pollWechatQrSession', () => {
     mockConsumeWechatQrSession.mockResolvedValue(undefined);
   });
 
-  it('routes a first WeChat connection to the personal LobeAI agent', async () => {
+  it('routes a first WeChat connection to the personal NorthCXAI agent', async () => {
     const selectBuilder = createSelectBuilder([
-      { id: 'agent-inbox', title: 'LobeAI', userId: 'user-1', workspaceId: null },
+      { id: 'agent-inbox', title: 'NorthCXAI', userId: 'user-1', workspaceId: null },
     ]);
     const serverDB = {
       select: vi.fn(function () {
@@ -475,7 +475,7 @@ describe('messengerRouter.pollWechatQrSession', () => {
     );
   });
 
-  it('falls back to the personal LobeAI agent when a rescan preserves a stale agent', async () => {
+  it('falls back to the personal NorthCXAI agent when a rescan preserves a stale agent', async () => {
     mockFindByPlatform.mockResolvedValueOnce({
       activeAgentId: 'agent-deleted',
       applicationId: 'wechat-bot-old',
@@ -495,7 +495,7 @@ describe('messengerRouter.pollWechatQrSession', () => {
     });
     const staleAgentBuilder = createSelectBuilder([]);
     const inboxAgentBuilder = createSelectBuilder([
-      { id: 'agent-inbox', title: 'LobeAI', userId: 'user-1', workspaceId: null },
+      { id: 'agent-inbox', title: 'NorthCXAI', userId: 'user-1', workspaceId: null },
     ]);
     const serverDB = {
       select: vi.fn().mockReturnValueOnce(staleAgentBuilder).mockReturnValueOnce(inboxAgentBuilder),
@@ -522,7 +522,7 @@ describe('messengerRouter.pollWechatQrSession', () => {
 
   it('rolls back the persisted connection when the Message Gateway poller cannot start', async () => {
     const selectBuilder = createSelectBuilder([
-      { id: 'agent-inbox', title: 'LobeAI', userId: 'user-1', workspaceId: null },
+      { id: 'agent-inbox', title: 'NorthCXAI', userId: 'user-1', workspaceId: null },
     ]);
     const serverDB = {
       select: vi.fn(function () {
@@ -570,7 +570,7 @@ describe('messengerRouter.pollWechatQrSession', () => {
       .mockResolvedValueOnce('restored-connection');
 
     const selectBuilder = createSelectBuilder([
-      { id: 'agent-inbox', title: 'LobeAI', userId: 'user-1', workspaceId: null },
+      { id: 'agent-inbox', title: 'NorthCXAI', userId: 'user-1', workspaceId: null },
     ]);
     const serverDB = {
       select: vi.fn(function () {
@@ -653,8 +653,8 @@ describe('messengerRouter.peekLinkToken', () => {
       platform: 'slack',
       platformUserId: 'U_ALICE',
       platformUsername: 'alice',
-      tenantId: 'T_LOBE',
-      tenantName: 'LobeHub',
+      tenantId: 'T_NORTHCX',
+      tenantName: 'NorthCX',
     });
     mockFindByPlatformUser.mockResolvedValue(undefined);
 
@@ -666,8 +666,8 @@ describe('messengerRouter.peekLinkToken', () => {
       platform: 'slack',
       platformUserId: 'U_ALICE',
       status: 'active',
-      tenantId: 'T_LOBE',
-      tenantName: 'LobeHub',
+      tenantId: 'T_NORTHCX',
+      tenantName: 'NorthCX',
     });
     expect(mockPeekConsumedLinkToken).not.toHaveBeenCalled();
   });
@@ -678,7 +678,7 @@ describe('messengerRouter.peekLinkToken', () => {
     mockPeekConsumedLinkToken.mockResolvedValue({
       consumedAt: 1_700_000_000_000,
       platform: 'slack',
-      tenantId: 'T_LOBE',
+      tenantId: 'T_NORTHCX',
     });
 
     const caller = createCaller(await createContextInner({}));
@@ -687,7 +687,7 @@ describe('messengerRouter.peekLinkToken', () => {
     expect(result).toEqual({
       platform: 'slack',
       status: 'consumed',
-      tenantId: 'T_LOBE',
+      tenantId: 'T_NORTHCX',
     });
   });
 
@@ -790,13 +790,13 @@ describe('messengerRouter.confirmLink', () => {
     mockPeekLinkToken.mockResolvedValue({
       platform: 'slack',
       platformUserId: 'U_NEW',
-      tenantId: 'T_LOBE',
+      tenantId: 'T_NORTHCX',
     });
     mockFindByPlatformUser.mockResolvedValue(undefined);
     mockFindByPlatform.mockResolvedValue({
       platform: 'slack',
       platformUserId: 'U_OLD',
-      tenantId: 'T_LOBE',
+      tenantId: 'T_NORTHCX',
     });
 
     const caller = createCaller(await createContextInner({ userId: 'user-1' }));
@@ -950,7 +950,7 @@ describe('messengerRouter.sendMessengerPush', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockSendMessengerPush.mockResolvedValue({ status: 'sent' });
-    mockGetFileAccessUrl.mockResolvedValue('https://app.lobehub.com/f/file-1');
+    mockGetFileAccessUrl.mockResolvedValue('https://app.example.com/f/file-1');
     mockFindFileById.mockResolvedValue({
       fileType: 'application/pdf',
       id: 'file-1',
@@ -976,7 +976,7 @@ describe('messengerRouter.sendMessengerPush', () => {
       expect.objectContaining({
         attachments: [
           {
-            fetchUrl: 'https://app.lobehub.com/f/file-1',
+            fetchUrl: 'https://app.example.com/f/file-1',
             mimeType: 'application/pdf',
             name: 'report.pdf',
             size: 123_456,

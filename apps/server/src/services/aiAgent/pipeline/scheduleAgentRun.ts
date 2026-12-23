@@ -10,7 +10,7 @@ import { toTitleText } from '@/utils/markdownToTxt';
 import { type PrecreatedTopicDeps, resolvePrecreatedTopicConfig } from './precreatedTopic';
 import { resolveNewTopicSnapshot } from './turnSetup';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 export interface ScheduleAgentRunDeps extends PrecreatedTopicDeps {
   messageModel: MessageModel;

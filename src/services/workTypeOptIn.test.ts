@@ -16,10 +16,10 @@ describe('workTypeOptIn', () => {
 
   it('declares the same opt-in as a request header', () => {
     state.current = { featureFlags: { enableArtboard: true } };
-    expect(workTypeOptInHeaders()).toEqual({ 'x-lobe-work-types': 'artboard,file' });
+    expect(workTypeOptInHeaders()).toEqual({ 'x-northcx-work-types': 'artboard,file' });
 
     state.current = { featureFlags: {} };
-    expect(workTypeOptInHeaders()).toEqual({ 'x-lobe-work-types': 'file' });
+    expect(workTypeOptInHeaders()).toEqual({ 'x-northcx-work-types': 'file' });
   });
 
   it('keeps the file opt-in before the server config has loaded', () => {

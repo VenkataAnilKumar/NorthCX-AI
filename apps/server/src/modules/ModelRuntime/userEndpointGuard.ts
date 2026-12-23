@@ -39,7 +39,7 @@ const log = debug('model-runtime:user-endpoint-guard');
 /**
  * Cloud is multi-tenant, so user endpoints may never reach private networks.
  * Self-hosted deployments keep reaching private endpoints by default — a
- * LobeHub container talking to `http://ollama:11434` on the same docker
+ * NorthCX container talking to `http://ollama:11434` on the same docker
  * network is a common, legitimate setup — and opt in to blocking with
  * `SSRF_ALLOW_PRIVATE_IP_ADDRESS=0`. `SSRF_ALLOW_IP_ADDRESS_LIST` allow-lists
  * specific addresses / CIDRs in both cases.

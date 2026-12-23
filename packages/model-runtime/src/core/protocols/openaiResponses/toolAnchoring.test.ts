@@ -17,9 +17,9 @@ const fn = (name: string): ChatCompletionTool => ({
   type: 'function',
 });
 
-const activator = fn('lobe-activator____activateTools');
-const search = fn('lobe-web-browsing____search');
-const crawl = fn('lobe-web-browsing____crawlSinglePage');
+const activator = fn('northcx-activator____activateTools');
+const search = fn('northcx-web-browsing____search');
+const crawl = fn('northcx-web-browsing____crawlSinglePage');
 const notion = fn('notion____createPage____mcp');
 
 const activation = (
@@ -138,8 +138,8 @@ describe('buildAnchoredToolItems', () => {
         role: 'developer',
         tools: [
           {
-            description: 'lobe-web-browsing____search tool',
-            name: 'lobe-web-browsing____search',
+            description: 'northcx-web-browsing____search tool',
+            name: 'northcx-web-browsing____search',
             parameters: { properties: {}, type: 'object' },
             type: 'function',
           },
@@ -154,7 +154,7 @@ describe('buildAnchoredToolItems', () => {
     (mode) => {
       const modifyNodes: ChatCompletionTool = {
         function: {
-          name: 'lobe-agent-documents____modifyNodes',
+          name: 'northcx-agent-documents____modifyNodes',
           parameters: {
             properties: {
               operations: {
@@ -196,20 +196,20 @@ describe('buildAnchoredToolItems', () => {
     expect(call).toEqual({
       arguments: {
         limit: 2,
-        query: 'lobe-web-browsing____search lobe-web-browsing____crawlSinglePage',
+        query: 'northcx-web-browsing____search northcx-web-browsing____crawlSinglePage',
       },
-      call_id: 'lobe_tool_load_toolu_01_a_b',
+      call_id: 'northcx_tool_load_toolu_01_a_b',
       execution: 'client',
       status: 'completed',
       type: 'tool_search_call',
     });
     expect(output).toMatchObject({
-      call_id: 'lobe_tool_load_toolu_01_a_b',
+      call_id: 'northcx_tool_load_toolu_01_a_b',
       execution: 'client',
       status: 'completed',
       tools: [
-        { defer_loading: true, name: 'lobe-web-browsing____search', type: 'function' },
-        { defer_loading: true, name: 'lobe-web-browsing____crawlSinglePage', type: 'function' },
+        { defer_loading: true, name: 'northcx-web-browsing____search', type: 'function' },
+        { defer_loading: true, name: 'northcx-web-browsing____crawlSinglePage', type: 'function' },
       ],
       type: 'tool_search_output',
     });

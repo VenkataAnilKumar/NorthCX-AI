@@ -38,7 +38,7 @@ const styles = stylex.create({
    */
   charts: {
     display: 'grid',
-    gap: densityTokens['--lobe-density-section-gap'],
+    gap: densityTokens['--northcx-density-section-gap'],
     gridTemplateColumns:
       'repeat(auto-fill, minmax(max(min(100%, 320px), calc((100% - 16px) / 2)), 1fr))',
   },

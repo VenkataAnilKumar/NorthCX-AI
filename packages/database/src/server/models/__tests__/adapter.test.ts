@@ -37,7 +37,7 @@ const registrationPayload = {
   client_secret: 'secret',
   client_uri: 'https://example.com',
   grant_types: ['authorization_code', 'refresh_token'],
-  lobehub_owner_user_id: testUserId,
+  northcx_owner_user_id: testUserId,
   redirect_uris: ['https://example.com/callback'],
   response_types: ['code'],
   scope: 'openid profile email',
@@ -173,7 +173,7 @@ describe('DrizzleAdapter', () => {
 
     it('should refuse a Client without an owner', async () => {
       const adapter = new DrizzleAdapter('Client', serverDB);
-      const { lobehub_owner_user_id: _owner, ...ownerless } = registrationPayload;
+      const { northcx_owner_user_id: _owner, ...ownerless } = registrationPayload;
 
       await expect(adapter.upsert(testClientId, ownerless, 0)).rejects.toThrow(/no owner/);
       expect(

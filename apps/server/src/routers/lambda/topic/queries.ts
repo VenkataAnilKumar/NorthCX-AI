@@ -67,7 +67,7 @@ export const queryRouter = router({
       ),
     ),
   /**
-   * @deprecated The `lobe-topic-reference` tool was removed; agents read topics with
+   * @deprecated The `northcx-topic-reference` tool was removed; agents read topics with
    * `lh topic view`. Kept for released Desktop builds and cached web bundles whose
    * client executor still calls this. Remove once those clients have aged out.
    */

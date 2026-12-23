@@ -1,5 +1,5 @@
 import { BRANDING_PROVIDER } from '@northcx/business-const';
-import { isLobeHubModelAvailable } from '@northcx/business-model-bank/model-config';
+import { isNorthCXModelAvailable } from '@northcx/business-model-bank/model-config';
 import { resolveBusinessModelMapping } from '@northcx/business-model-runtime';
 import type { MemoryExtractionLayer } from '@northcx/memory-user-memory';
 import type { ModelRuntimeHooks } from '@northcx/model-runtime';
@@ -82,7 +82,7 @@ export const resolveRuntimeAgentConfig = (
   );
 
   for (const provider of providerOrder) {
-    if (provider === 'lobehub') {
+    if (provider === 'northcx') {
       debugRuntimeInit(agent, {
         provider,
         source: 'user-vault' as const,
@@ -138,7 +138,7 @@ export const resolveRuntimeAgentConfig = (
   });
 };
 
-const logRuntime = debug('lobe-server:memory:user-memory:runtime');
+const logRuntime = debug('northcx-server:memory:user-memory:runtime');
 
 const debugRuntimeInit = (
   agent: MemoryAgentConfig,
@@ -167,11 +167,11 @@ const MEMORY_MODEL_SETTINGS = [
 ] as const;
 
 /**
- * Drops a user's memory model choice when it names a LobeHub model that is no longer served, so
+ * Drops a user's memory model choice when it names a NorthCX model that is no longer served, so
  * extraction falls back to the platform default instead of failing every run with
- * `LobeHubModelDeprecated`. Choices on other providers are the user's to fix and stay as set.
+ * `NorthCXModelDeprecated`. Choices on other providers are the user's to fix and stay as set.
  */
-export async function withoutRetiredLobeHubMemoryModels(
+export async function withoutRetiredNorthCXMemoryModels(
   systemAgent: Partial<UserServiceModelConfig> | undefined,
   userEmail?: string | null,
 ): Promise<Partial<UserServiceModelConfig> | undefined> {
@@ -181,7 +181,7 @@ export async function withoutRetiredLobeHubMemoryModels(
     const item = systemAgent[key];
     if (item?.provider !== BRANDING_PROVIDER || !item.model) continue;
     const { resolvedModelId } = await resolveBusinessModelMapping(item.provider, item.model);
-    if (await isLobeHubModelAvailable(resolvedModelId, type, { userEmail })) continue;
+    if (await isNorthCXModelAvailable(resolvedModelId, type, { userEmail })) continue;
     const { [key]: _retired, ...rest } = result;
     result = rest;
   }
@@ -422,7 +422,7 @@ export async function getRuntime(
     userId,
   };
 
-  const hooks = getBusinessModelRuntimeHooks(userId, 'lobehub');
+  const hooks = getBusinessModelRuntimeHooks(userId, 'northcx');
 
   const runtimes: RuntimeBundle = {
     embeddings: await resolveRuntimeAgentConfig(

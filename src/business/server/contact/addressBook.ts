@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { ContactCard, ContactCardInput, ContactUserProfile } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import type { SQL } from 'drizzle-orm';
@@ -40,14 +40,14 @@ const emptyAddressBook: AddressBook = {
 };
 
 export const getAddressBook = (
-  _db: LobeChatDatabase,
+  _db: NorthCXDatabase,
   _userId: string,
   _workspaceId?: string | null,
 ): AddressBook => emptyAddressBook;
 
 /** Whether two people are contacts in a scope (`null` is the personal space), both ways. */
 export const areMutualContacts = async (
-  _db: LobeChatDatabase | Transaction,
+  _db: NorthCXDatabase | Transaction,
   _workspaceId: string | null,
   _userId: string,
   _peerUserId: string,

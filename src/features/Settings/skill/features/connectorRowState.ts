@@ -2,9 +2,9 @@ import { useConnectorManageable } from '@/hooks/useConnectorManagePolicy';
 import { useToolStore } from '@/store/tool';
 import { connectorSelectors } from '@/store/tool/slices/connector';
 import {
-  type LobehubSkillServer,
-  LobehubSkillStatus,
-} from '@/store/tool/slices/lobehubSkillStore/types';
+  type NorthCXSkillServer,
+  NorthCXSkillStatus,
+} from '@/store/tool/slices/northcxSkillStore/types';
 import { type ConnectorActionError } from '@/utils/connectorActionError';
 
 /**
@@ -18,13 +18,13 @@ export const isSettledByConnection = (
 ): boolean => isConnected && error?.action === 'connect';
 
 /**
- * Whether a LobeHub Skill row is connected by an authorization of its own
+ * Whether a NorthCX Skill row is connected by an authorization of its own
  * space. A workspace row that borrows a member's personal authorization is
  * connected too, but an OAuth flow replacing it finishes only once that
  * reference is gone — waiting on "connected" would stop at once.
  */
-export const isAuthorizedForScope = (server: LobehubSkillServer | undefined): boolean =>
-  server?.status === LobehubSkillStatus.CONNECTED && !server.reference;
+export const isAuthorizedForScope = (server: NorthCXSkillServer | undefined): boolean =>
+  server?.status === NorthCXSkillStatus.CONNECTED && !server.reference;
 
 /**
  * Whether a viewer may replace a workspace row's borrowed personal
@@ -33,9 +33,9 @@ export const isAuthorizedForScope = (server: LobehubSkillServer | undefined): bo
  * replace.
  */
 export const canReplaceBorrowedAuthorization = (
-  server: LobehubSkillServer | undefined,
+  server: NorthCXSkillServer | undefined,
   canManage: boolean,
-): boolean => canManage && server?.status === LobehubSkillStatus.CONNECTED && !!server.reference;
+): boolean => canManage && server?.status === NorthCXSkillStatus.CONNECTED && !!server.reference;
 
 /**
  * Row-level manage gate of a workspace-shared connection, mirroring the server's

@@ -54,7 +54,7 @@ const workModelWith = (byTopic: Record<string, unknown[]>) =>
     ),
   }) as any;
 
-const workItem = (number: number, repoFullName = 'lobehub/lobehub') => ({
+const workItem = (number: number, repoFullName = 'northcx/northcx') => ({
   identifier: `${repoFullName}#${number}`,
   linkedAt: new Date('2026-11-17T00:00:00Z'),
   number,
@@ -98,7 +98,7 @@ describe('listTopicPullRequestsWithStatus', () => {
         isDraft: false,
         metadata: {},
         number: 1,
-        repoFullName: 'lobehub/lobehub',
+        repoFullName: 'northcx/northcx',
         state: 'open',
         topicId: 'other',
         updatedAt: new Date(),
@@ -133,7 +133,7 @@ describe('listTopicPullRequestsWithStatus', () => {
         mergedAt: null,
         metadata: {},
         number: 1,
-        repoFullName: 'LobeHub/LobeHub',
+        repoFullName: 'NorthCX/NorthCX',
         reviewDecision: 'approved',
         state: 'open',
         title: 'From the App',
@@ -153,8 +153,8 @@ describe('listTopicPullRequestsWithStatus', () => {
     });
 
     expect(listByIdentities).toHaveBeenCalledWith(db, { userId: 'u1', workspaceId: 'ws1' }, [
-      { number: 1, repoFullName: 'lobehub/lobehub' },
-      { number: 2, repoFullName: 'lobehub/lobehub' },
+      { number: 1, repoFullName: 'northcx/northcx' },
+      { number: 2, repoFullName: 'northcx/northcx' },
     ]);
     expect(items[0].scm).toEqual({
       autoFix: {
@@ -184,7 +184,7 @@ describe('listTopicPullRequestsWithStatus', () => {
       isDraft: false,
       metadata: {},
       number,
-      repoFullName: 'lobehub/lobehub',
+      repoFullName: 'northcx/northcx',
       state: 'open',
       topicId: null,
       updatedAt: new Date(),
@@ -229,22 +229,22 @@ describe('listTopicPullRequestsWithStatus', () => {
     listByIdentities.mockResolvedValue([]);
     const workModel = workModelWith({ t1: [workItem(1), workItem(2)] });
     const topicModel = topicModelWith({
-      dismissed: ['LobeHub/lobehub#2'],
+      dismissed: ['NorthCX/northcx#2'],
       links: [
         {
           headRefName: 'feat/own',
-          identifier: 'lobehub/lobehub#7',
+          identifier: 'northcx/northcx#7',
           linkedAt: '2026-11-18T00:00:00Z',
           source: 'branch',
-          url: 'https://github.com/lobehub/lobehub/pull/7',
+          url: 'https://github.com/northcx/northcx/pull/7',
           vouched: false,
         },
         // Already a Work row: the Work wins.
         {
-          identifier: 'lobehub/lobehub#1',
+          identifier: 'northcx/northcx#1',
           linkedAt: '2026-11-19T00:00:00Z',
           source: 'manual',
-          url: 'https://github.com/lobehub/lobehub/pull/1',
+          url: 'https://github.com/northcx/northcx/pull/1',
           vouched: true,
         },
       ],
@@ -259,8 +259,8 @@ describe('listTopicPullRequestsWithStatus', () => {
     });
 
     expect(items.map((item) => [item.identifier, item.source, item.vouched])).toEqual([
-      ['lobehub/lobehub#7', 'branch', false],
-      ['lobehub/lobehub#1', 'created', true],
+      ['northcx/northcx#7', 'branch', false],
+      ['northcx/northcx#1', 'created', true],
     ]);
     expect(items[0]).toMatchObject({ headBranch: 'feat/own', workId: null });
   });
@@ -292,7 +292,7 @@ describe('listTopicsPullRequestsWithStatus', () => {
         mergedAt: new Date('2026-11-18T00:00:00Z'),
         metadata: {},
         number: 1,
-        repoFullName: 'lobehub/lobehub',
+        repoFullName: 'northcx/northcx',
         state: 'merged',
         topicId: 't2',
         updatedAt: new Date(),
@@ -320,8 +320,8 @@ describe('listTopicsPullRequestsWithStatus', () => {
     expect([...byTopic.keys()]).toEqual(['t1', 't2']);
     expect(listByIdentities).toHaveBeenCalledTimes(1);
     expect(listByIdentities.mock.calls[0][2]).toEqual([
-      { number: 1, repoFullName: 'lobehub/lobehub' },
-      { number: 2, repoFullName: 'lobehub/lobehub' },
+      { number: 1, repoFullName: 'northcx/northcx' },
+      { number: 2, repoFullName: 'northcx/northcx' },
     ]);
     // The owner conversation is in the batch already: named without another read.
     expect(topicModel.findByIds).toHaveBeenCalledTimes(1);
@@ -357,7 +357,7 @@ describe('linkPushedPullRequests', () => {
   const pushRow = {
     apiName: 'Bash',
     arguments: JSON.stringify({ command: 'git push origin HEAD' }),
-    content: 'To github.com:lobehub/lobehub.git\n   031bf96..f6b1c2a  local -> feat/x',
+    content: 'To github.com:northcx/northcx.git\n   031bf96..f6b1c2a  local -> feat/x',
     id: 'msg-push',
     identifier: 'claude-code',
     toolCallId: 'toolu_1',
@@ -377,7 +377,7 @@ describe('linkPushedPullRequests', () => {
     number: 12,
     state: 'OPEN',
     title: 'Feat X',
-    url: 'https://github.com/lobehub/lobehub/pull/12',
+    url: 'https://github.com/northcx/northcx/pull/12',
   };
 
   const link = (
@@ -403,18 +403,18 @@ describe('linkPushedPullRequests', () => {
       {
         headRef: 'feat/x',
         number: 30,
-        repoFullName: 'lobehub/lobehub',
+        repoFullName: 'northcx/northcx',
         title: 'Tracked',
-        url: 'https://github.com/lobehub/lobehub/pull/30',
+        url: 'https://github.com/northcx/northcx/pull/30',
       },
     ]);
     const models = createModels();
 
-    expect(await link(models)).toEqual({ linked: ['lobehub/lobehub#30'], status: 'linked' });
+    expect(await link(models)).toEqual({ linked: ['northcx/northcx#30'], status: 'linked' });
     expect(listOpenByHeadRefs).toHaveBeenCalledWith(
       db,
       { userId: 'u1', workspaceId: null },
-      'lobehub/lobehub',
+      'northcx/northcx',
       ['feat/x'],
     );
   });
@@ -429,12 +429,12 @@ describe('linkPushedPullRequests', () => {
         ...devicePR,
         headRefName: 'main',
         number: 14,
-        url: 'https://github.com/lobehub/lobehub/pull/14',
+        url: 'https://github.com/northcx/northcx/pull/14',
       },
-      { ...devicePR, number: 15, url: 'https://github.com/lobehub/lobehub/pull/99' },
+      { ...devicePR, number: 15, url: 'https://github.com/northcx/northcx/pull/99' },
     ]);
 
-    expect(result).toEqual({ linked: ['lobehub/lobehub#12'], status: 'linked' });
+    expect(result).toEqual({ linked: ['northcx/northcx#12'], status: 'linked' });
     expect(models.workModel.registerExternal).toHaveBeenCalledTimes(1);
     expect(models.workModel.registerExternal).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -442,7 +442,7 @@ describe('linkPushedPullRequests', () => {
         messageId: 'msg-push',
         metadata: { headBranch: 'feat/x', pullRequestLink: 'push' },
         patchFields: ['identifier', 'url', 'title', 'status'],
-        resourceId: 'lobehub/lobehub#12',
+        resourceId: 'northcx/northcx#12',
         status: 'open',
         toolCallId: 'toolu_1#push-link',
         toolIdentifier: 'claude-code',
@@ -455,21 +455,21 @@ describe('linkPushedPullRequests', () => {
   it('accepts a fork PR whose head repository is the push destination', async () => {
     const models = createModels({
       ...pushRow,
-      content: 'To github.com:contributor/lobehub.git\n   031bf96..f6b1c2a  local -> feat/x',
+      content: 'To github.com:contributor/northcx.git\n   031bf96..f6b1c2a  local -> feat/x',
     });
 
     const result = await link(models, [
-      { ...devicePR, headRepoFullName: 'contributor/lobehub' },
+      { ...devicePR, headRepoFullName: 'contributor/northcx' },
       // A same-named branch in a stranger's fork was not this push.
       {
         ...devicePR,
-        headRepoFullName: 'stranger/lobehub',
+        headRepoFullName: 'stranger/northcx',
         number: 13,
-        url: 'https://github.com/lobehub/lobehub/pull/13',
+        url: 'https://github.com/northcx/northcx/pull/13',
       },
     ]);
 
-    expect(result).toEqual({ linked: ['lobehub/lobehub#12'], status: 'linked' });
+    expect(result).toEqual({ linked: ['northcx/northcx#12'], status: 'linked' });
   });
 
   it('asks the client to retry while the push is not persisted yet', async () => {

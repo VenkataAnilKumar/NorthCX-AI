@@ -1,5 +1,5 @@
 /**
- * Linq transport — LobeHub's shared iMessage / SMS number pool.
+ * Linq transport — NorthCX's shared iMessage / SMS number pool.
  *
  * Linq is a carrier (iMessage / SMS), not a social platform: this package owns
  * the REST client, Standard Webhooks verification + replay dedupe, the

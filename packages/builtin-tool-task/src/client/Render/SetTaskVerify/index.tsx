@@ -57,7 +57,7 @@ export const SetTaskVerifyRender = memo<
   const statusBadge = showStatus ? (
     <span {...stylex.props(enabled ? styles.onBadge : styles.offBadge)}>
       <Icon icon={enabled ? Check : X} />
-      {t(enabled ? 'builtins.lobe-task.verify.on' : 'builtins.lobe-task.verify.off')}
+      {t(enabled ? 'builtins.northcx-task.verify.on' : 'builtins.northcx-task.verify.off')}
     </span>
   ) : undefined;
 
@@ -68,7 +68,7 @@ export const SetTaskVerifyRender = memo<
       iconColor={enabled === false ? cssVar.colorTextTertiary : cssVar.colorSuccess}
       identifier={identifier}
       taskId={resolveTaskOpenTarget(pluginState, params)}
-      title={t('builtins.lobe-task.apiName.setTaskVerify')}
+      title={t('builtins.northcx-task.apiName.setTaskVerify')}
     >
       {requirement ? (
         <Markdown fontSize={12} variant={'chat'}>

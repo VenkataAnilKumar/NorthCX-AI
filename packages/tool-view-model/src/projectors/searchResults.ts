@@ -7,8 +7,8 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
  * Build a projector for a search whose card lists its hits and whose chip
  * counts them.
  *
- * Two tools share this shape exactly — `lobe-web-browsing/search` with
- * `results`, `lobe-knowledge-base/searchKnowledgeBase` with `fileResults` — and
+ * Two tools share this shape exactly — `northcx-web-browsing/search` with
+ * `results`, `northcx-knowledge-base/searchKnowledgeBase` with `fileResults` — and
  * in both the hit list IS the state. Nothing smaller can be kept for the card,
  * because the card renders all of it; what makes them projectable is WHEN. The
  * card mounts with the row's expansion, while the collapsed chip needs one
@@ -39,11 +39,11 @@ const createSearchResultProjector = (...listKeys: string[]): ToolProjector => {
   };
 };
 
-/** `lobe-web-browsing/search` — `{ costTime, query, resultNumbers, results }`. */
+/** `northcx-web-browsing/search` — `{ costTime, query, resultNumbers, results }`. */
 export const webSearchProjector = createSearchResultProjector('results');
 
 /**
- * `lobe-knowledge-base/searchKnowledgeBase`. Three parallel hit lists, one of
+ * `northcx-knowledge-base/searchKnowledgeBase`. Three parallel hit lists, one of
  * which (`fileResults`) is what the chip counts; `chunks` and `documents` are
  * the same matches in other shapes and are equally card-only.
  */

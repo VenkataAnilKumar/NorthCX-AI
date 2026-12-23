@@ -3,7 +3,7 @@ import { RequestTrigger } from '@northcx/types';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { TextToSpeechOptions, TextToSpeechPayload, TextToSpeechResponse } from '../../types';
-import type { LobeRuntimeAI } from '../BaseAI';
+import type { NorthCXRuntimeAI } from '../BaseAI';
 import { createRouterRuntime } from './createRuntime';
 
 const payload: TextToSpeechPayload = {
@@ -28,7 +28,7 @@ describe('createRouterRuntime textToSpeech', () => {
       },
     );
 
-    class MockRuntime implements LobeRuntimeAI {
+    class MockRuntime implements NorthCXRuntimeAI {
       textToSpeech = textToSpeech;
     }
 
@@ -58,7 +58,7 @@ describe('createRouterRuntime textToSpeech', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     const Runtime = createRouterRuntime({
-      id: 'lobehub',
+      id: 'northcx',
       routers: [
         {
           apiType: 'elevenlabs',
@@ -89,7 +89,7 @@ describe('createRouterRuntime textToSpeech', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     const Runtime = createRouterRuntime({
-      id: 'lobehub',
+      id: 'northcx',
       routers: [
         {
           apiType: 'fishaudio',
@@ -124,7 +124,7 @@ describe('createRouterRuntime textToSpeech', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     const Runtime = createRouterRuntime({
-      id: 'lobehub',
+      id: 'northcx',
       routers: [
         {
           apiType: 'openai',
@@ -180,7 +180,7 @@ describe('createRouterRuntime textToSpeech', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     const Runtime = createRouterRuntime({
-      id: 'lobehub',
+      id: 'northcx',
       routers: [
         {
           apiType: 'doubaospeech',

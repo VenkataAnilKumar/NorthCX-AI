@@ -1,11 +1,11 @@
-import type { LobeAgentAgencyConfig } from '@northcx/types';
+import type { NorthCXAgentAgencyConfig } from '@northcx/types';
 import { renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useProfileExecutionTarget } from './useProfileExecutionTarget';
 
 const testState = vi.hoisted(() => ({
-  agencyConfig: undefined as LobeAgentAgencyConfig | undefined,
+  agencyConfig: undefined as NorthCXAgentAgencyConfig | undefined,
   gateway: true,
   isDesktop: true,
   isPreferenceLoading: false,
@@ -172,7 +172,7 @@ describe('useProfileExecutionTarget', () => {
     expect(result.current.isSelectable).toBe(false);
   });
 
-  it('resolves a LobeHub agent with no target to Auto on the web, even with a gateway', () => {
+  it('resolves a NorthCX agent with no target to Auto on the web, even with a gateway', () => {
     testState.isDesktop = false;
     testState.agencyConfig = {};
 
@@ -181,7 +181,7 @@ describe('useProfileExecutionTarget', () => {
     expect(result.current.target).toBe('auto');
   });
 
-  it('resolves a LobeHub agent with no target to this computer on desktop', () => {
+  it('resolves a NorthCX agent with no target to this computer on desktop', () => {
     testState.isDesktop = true;
     testState.agencyConfig = {};
 
@@ -190,7 +190,7 @@ describe('useProfileExecutionTarget', () => {
     expect(result.current.target).toBe('local');
   });
 
-  it('keeps a LobeHub agent on Auto without a gateway on the web', () => {
+  it('keeps a NorthCX agent on Auto without a gateway on the web', () => {
     testState.gateway = false;
     testState.isDesktop = false;
     testState.agencyConfig = {};
@@ -200,7 +200,7 @@ describe('useProfileExecutionTarget', () => {
     expect(result.current.target).toBe('auto');
   });
 
-  it('names the device a LobeHub agent is bound to', () => {
+  it('names the device a NorthCX agent is bound to', () => {
     testState.isDesktop = false;
     testState.agencyConfig = { boundDeviceId: 'device-us-1', executionTarget: 'device' };
 

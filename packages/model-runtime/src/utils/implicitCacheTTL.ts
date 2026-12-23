@@ -7,7 +7,7 @@
  * Each value is the point where a follow-up request mostly misses the cache, not where it may
  * start to: an early value would flag a conversation that is still warm.
  *
- * Observed hit rates come from LobeHub Cloud chats (2026-11): the share of follow-up replies with
+ * Observed hit rates come from NorthCX Cloud chats (2026-11): the share of follow-up replies with
  * over half their input served from cache, grouped by the idle gap since the previous reply.
  *
  * Not listed:

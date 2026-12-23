@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { StructuredOutputError } from '../../core/openaiCompatible/structuredOutput';
 import { AgentRuntimeErrorType } from '../../types/error';
-import { LobeOllamaAI } from './index';
+import { NorthCXOllamaAI } from './index';
 
 vi.mock('ollama/browser');
 
@@ -17,11 +17,11 @@ const schema = {
   },
 };
 
-describe('LobeOllamaAI.generateObject', () => {
-  let ollamaAI: LobeOllamaAI;
+describe('NorthCXOllamaAI.generateObject', () => {
+  let ollamaAI: NorthCXOllamaAI;
 
   beforeEach(() => {
-    ollamaAI = new LobeOllamaAI({ baseURL: 'http://localhost:11434' });
+    ollamaAI = new NorthCXOllamaAI({ baseURL: 'http://localhost:11434' });
   });
 
   afterEach(() => {

@@ -10,7 +10,7 @@ import {
 } from '@northcx/utils/goalGraph';
 
 import { GoalExplorationModel, goalExplorationSnapshot } from '@/database/models/goalExploration';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { GoalExplorationPlanner } from './explorationPlanner';
 
@@ -27,7 +27,7 @@ export const experimentResults = (graph: GoalGraphSnapshot, nodeId: string): str
 };
 
 export async function exploreGraph(params: {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   userId: string;
   workspaceId?: string;
   graph: GoalGraphSnapshot;

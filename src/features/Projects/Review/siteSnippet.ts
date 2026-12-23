@@ -1,7 +1,7 @@
 import { BRANDING_REVIEW_SCRIPT_URL } from '@northcx/business-const';
 import { normalizeSiteOrigin, type SiteOriginError } from '@northcx/utils/siteOrigin';
 
-const SITE_WAKE_PARAM = 'lh-site';
+const SITE_WAKE_PARAM = 'ncx-site';
 
 const HTML_ATTRIBUTE_ESCAPES: Record<string, string> = {
   '"': '&quot;',

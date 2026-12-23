@@ -15,7 +15,7 @@ import debug from 'debug';
 
 import type { DeviceClientGetter } from './types';
 
-const log = debug('lobe-server:device-gateway');
+const log = debug('northcx-server:device-gateway');
 
 /** Scope every remote update RPC carries. */
 export interface AppUpdateRpcParams {

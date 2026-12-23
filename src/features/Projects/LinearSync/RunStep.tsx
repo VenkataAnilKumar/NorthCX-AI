@@ -36,7 +36,7 @@ const styles = stylex.create({
   skippedRow: {
     minHeight: 36,
     paddingBlock: 8,
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
   },
   skippedRowDivider: {
     borderBlockStartColor: cssVar.colorBorderSecondary,

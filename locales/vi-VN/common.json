@@ -79,7 +79,7 @@
   "cmdk.askAIHeadingEmpty": "Chọn một tính năng AI",
   "cmdk.askAgentHeading": "Hỏi Đại Diện",
   "cmdk.askAgentPlaceholder": "Hỏi {{agent}} điều gì đó...",
-  "cmdk.askLobeAI": "Hỏi NorthCX AI",
+  "cmdk.askNorthCXAI": "Hỏi NorthCX AI",
   "cmdk.communitySupport": "Hỗ trợ cộng đồng",
   "cmdk.contactUs": "Liên hệ với chúng tôi",
   "cmdk.context.agent": "Tác nhân",

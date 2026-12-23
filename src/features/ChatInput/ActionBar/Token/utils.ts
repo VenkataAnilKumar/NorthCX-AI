@@ -1,4 +1,4 @@
-import type { LobeAgentChatConfig, RuntimeEnvMode } from '@northcx/types';
+import type { NorthCXAgentChatConfig, RuntimeEnvMode } from '@northcx/types';
 
 interface ToolContextRefreshKeyOptions {
   agentId?: string;
@@ -9,7 +9,7 @@ interface ToolContextRefreshKeyOptions {
   isProviderHasBuiltinSearch?: boolean;
   memoryEnabled?: boolean;
   runtimeMode?: RuntimeEnvMode;
-  searchMode?: LobeAgentChatConfig['searchMode'];
+  searchMode?: NorthCXAgentChatConfig['searchMode'];
   useModelBuiltinSearch?: boolean;
 }
 

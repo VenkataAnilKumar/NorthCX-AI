@@ -117,10 +117,10 @@ describe('marketRouter detail procedures reject identifiers that would re-route 
   });
 
   it('still accepts a slash-separated plugin identifier', async () => {
-    mockDiscover.getMcpManifest.mockResolvedValue({ identifier: 'lobehub/web-search' });
+    mockDiscover.getMcpManifest.mockResolvedValue({ identifier: 'northcx/web-search' });
 
     await expect(
-      (await createCaller()).getMcpManifest({ identifier: 'lobehub/web-search' }),
-    ).resolves.toEqual({ identifier: 'lobehub/web-search' });
+      (await createCaller()).getMcpManifest({ identifier: 'northcx/web-search' }),
+    ).resolves.toEqual({ identifier: 'northcx/web-search' });
   });
 });

@@ -1,9 +1,9 @@
 import type { AgentState } from '@northcx/agent-runtime';
 import * as agentRuntime from '@northcx/agent-runtime';
 import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
-import type * as LobeChatConst from '@northcx/const';
+import type * as NorthCXConst from '@northcx/const';
 import { FILE_PREVIEW_CHARS } from '@northcx/prompts';
-import { type LobeChatPluginApi, type UIChatMessage } from '@northcx/types';
+import { type NorthCXPluginApi, type UIChatMessage } from '@northcx/types';
 import { act, renderHook } from '@testing-library/react';
 import { type EnabledAiModel, ModelProvider } from 'model-bank';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -109,7 +109,7 @@ const completionSoundMock = vi.hoisted(() => ({
   play: vi.fn(),
 }));
 vi.mock('@northcx/const', async (importOriginal) => {
-  const actual = await importOriginal<typeof LobeChatConst>();
+  const actual = await importOriginal<typeof NorthCXConst>();
   return {
     ...actual,
     get isDesktop() {
@@ -669,7 +669,7 @@ describe('StreamingExecutor actions', () => {
       streamSpy.mockRestore();
     });
 
-    // https://github.com/lobehub/lobehub/issues/17723 — Stop during a retry
+    // https://github.com/northcx/northcx/issues/17723 — Stop during a retry
     // backoff kept the spinner until the delay elapsed, then saved the last
     // provider error on the reply as if the run had failed.
     it('ends at once without a provider error when stopped during a retry backoff', async () => {
@@ -1185,7 +1185,7 @@ describe('StreamingExecutor actions', () => {
       });
 
       const mockInitialContext = {
-        selectedTools: [{ identifier: 'lobe-notebook', name: 'Notebook' }],
+        selectedTools: [{ identifier: 'northcx-notebook', name: 'Notebook' }],
       };
 
       const originalCreateAgentState = result.current.internal_createAgentState;
@@ -1231,12 +1231,12 @@ describe('StreamingExecutor actions', () => {
         agentConfig: createMockAgentConfig(),
         chatConfig: createMockChatConfig(),
         isBuiltinAgent: false,
-        plugins: ['lobe-page-agent'],
+        plugins: ['northcx-page-agent'],
       });
       vi.spyOn(toolEngineering, 'createAgentToolsEngine').mockReturnValue({
         generateToolsDetailed: vi.fn().mockReturnValue({
           enabledManifests: [],
-          enabledToolIds: ['lobe-page-agent'],
+          enabledToolIds: ['northcx-page-agent'],
           tools: [],
         }),
       } as any);
@@ -1259,14 +1259,14 @@ describe('StreamingExecutor actions', () => {
           phase: 'init',
           initialContext: {
             selectedSkills: [{ identifier: 'user_memory', name: 'User Memory' }],
-            selectedTools: [{ identifier: 'lobe-notebook', name: 'Notebook' }],
+            selectedTools: [{ identifier: 'northcx-notebook', name: 'Notebook' }],
           },
         },
       });
 
       expect(context.initialContext).toEqual({
         selectedSkills: [{ identifier: 'user_memory', name: 'User Memory' }],
-        selectedTools: [{ identifier: 'lobe-notebook', name: 'Notebook' }],
+        selectedTools: [{ identifier: 'northcx-notebook', name: 'Notebook' }],
       });
     });
 
@@ -1300,8 +1300,8 @@ describe('StreamingExecutor actions', () => {
         expect.objectContaining({ executionEnv: 'local' }),
         expect.objectContaining({ hasOversizedFiles: false }),
       );
-      const localSystem = state.operationToolSet?.manifestMap['lobe-local-system'];
-      const readFile = localSystem?.api.find((api: LobeChatPluginApi) => api.name === 'readFile');
+      const localSystem = state.operationToolSet?.manifestMap['northcx-local-system'];
+      const readFile = localSystem?.api.find((api: NorthCXPluginApi) => api.name === 'readFile');
 
       expect(readFile?.description).toContain('base64');
       expect(localSystem?.systemRole).toContain('Image files are uploaded as visual tool results');
@@ -1317,7 +1317,7 @@ describe('StreamingExecutor actions', () => {
 
       const generateToolsDetailed = vi.fn().mockReturnValue({
         enabledManifests: [],
-        enabledToolIds: ['lobe-notebook'],
+        enabledToolIds: ['northcx-notebook'],
         tools: [],
       });
 
@@ -1325,7 +1325,7 @@ describe('StreamingExecutor actions', () => {
         agentConfig: createMockAgentConfig(),
         chatConfig: createMockChatConfig(),
         isBuiltinAgent: false,
-        plugins: ['lobe-artifacts'],
+        plugins: ['northcx-artifacts'],
       });
       vi.spyOn(toolEngineering, 'createAgentToolsEngine').mockReturnValue({
         generateToolsDetailed,
@@ -1339,7 +1339,7 @@ describe('StreamingExecutor actions', () => {
         initialContext: {
           phase: 'init',
           initialContext: {
-            selectedTools: [{ identifier: 'lobe-notebook', name: 'Notebook' }],
+            selectedTools: [{ identifier: 'northcx-notebook', name: 'Notebook' }],
           },
         },
       });
@@ -1347,7 +1347,7 @@ describe('StreamingExecutor actions', () => {
       expect(generateToolsDetailed).toHaveBeenCalledWith(
         expect.objectContaining({
           skipDefaultTools: undefined,
-          toolIds: ['lobe-artifacts', 'lobe-notebook'],
+          toolIds: ['northcx-artifacts', 'northcx-notebook'],
         }),
       );
     });
@@ -1378,7 +1378,7 @@ describe('StreamingExecutor actions', () => {
 
       const generateToolsDetailed = vi.fn().mockReturnValue({
         enabledManifests: [],
-        enabledToolIds: ['lobe-agent'],
+        enabledToolIds: ['northcx-agent'],
         tools: [],
       });
 
@@ -1401,12 +1401,12 @@ describe('StreamingExecutor actions', () => {
 
       expect(generateToolsDetailed).toHaveBeenCalledWith(
         expect.objectContaining({
-          toolIds: ['lobe-agent'],
+          toolIds: ['northcx-agent'],
         }),
       );
     });
 
-    it('should not enable multimodal understanding when the active LobeHub model supports audio natively', () => {
+    it('should not enable multimodal understanding when the active NorthCX model supports audio natively', () => {
       act(() => {
         useChatStore.setState({ executeClientAgent: realExecAgentRuntime });
       });
@@ -1449,7 +1449,7 @@ describe('StreamingExecutor actions', () => {
       vi.spyOn(agentConfigResolver, 'resolveAgentConfig').mockReturnValue({
         agentConfig: createMockAgentConfig({
           model: 'gemini-3.1-flash-lite-preview',
-          provider: ModelProvider.LobeHub,
+          provider: ModelProvider.NorthCX,
         }),
         chatConfig: createMockChatConfig(),
         isBuiltinAgent: false,
@@ -1481,7 +1481,7 @@ describe('StreamingExecutor actions', () => {
       'keeps the activator and skill loader callable with $skillActivateMode preferences (builtin: $isBuiltinAgent)',
       ({ isBuiltinAgent, skillActivateMode }) => {
         const chatConfig = createMockChatConfig({ skillActivateMode });
-        const plugins = ['lobe-skill-store'];
+        const plugins = ['northcx-skill-store'];
         vi.spyOn(agentConfigResolver, 'resolveAgentConfig').mockReturnValue({
           agentConfig: createMockAgentConfig({ plugins }),
           chatConfig,
@@ -1496,9 +1496,9 @@ describe('StreamingExecutor actions', () => {
           parentMessageId: userMessage.id,
           uninstalledBuiltinTools: [],
         });
-        expect(agentConfig.enabledToolIds).toContain('lobe-skill-store');
+        expect(agentConfig.enabledToolIds).toContain('northcx-skill-store');
         expect(agentConfig.enabledToolIds).toContain('builtin-skills');
-        expect(agentConfig.enabledToolIds).toContain('lobe-activator');
+        expect(agentConfig.enabledToolIds).toContain('northcx-activator');
       },
     );
 
@@ -1513,7 +1513,7 @@ describe('StreamingExecutor actions', () => {
       vi.spyOn(agentConfigResolver, 'resolveAgentConfig').mockReturnValue({
         agentConfig: createMockAgentConfig({
           model: 'claude-sonnet-4-6',
-          provider: 'lobehub',
+          provider: 'northcx',
         }),
         chatConfig: createMockChatConfig(),
         isBuiltinAgent: false,
@@ -1535,7 +1535,7 @@ describe('StreamingExecutor actions', () => {
         initialContext: {
           phase: 'init',
           initialContext: {
-            selectedTools: [{ identifier: 'lobe-notebook', name: 'Notebook' }],
+            selectedTools: [{ identifier: 'northcx-notebook', name: 'Notebook' }],
           },
         },
       });
@@ -1544,7 +1544,7 @@ describe('StreamingExecutor actions', () => {
         expect.objectContaining({
           model: 'claude-sonnet-4-6',
           parentMessageId: TEST_IDS.USER_MESSAGE_ID,
-          provider: 'lobehub',
+          provider: 'northcx',
         }),
       );
     });
@@ -1561,19 +1561,22 @@ describe('StreamingExecutor actions', () => {
         agentConfig: createMockAgentConfig(),
         chatConfig: createMockChatConfig(),
         isBuiltinAgent: false,
-        plugins: ['lobe-artifacts'],
+        plugins: ['northcx-artifacts'],
       });
       vi.spyOn(toolEngineering, 'createAgentToolsEngine').mockReturnValue({
         generateToolsDetailed: vi.fn().mockReturnValue({
-          enabledManifests: [{ identifier: 'lobe-artifacts' }, { identifier: 'lobe-notebook' }],
-          enabledToolIds: ['lobe-artifacts', 'lobe-notebook'],
+          enabledManifests: [
+            { identifier: 'northcx-artifacts' },
+            { identifier: 'northcx-notebook' },
+          ],
+          enabledToolIds: ['northcx-artifacts', 'northcx-notebook'],
           tools: [
             {
-              function: { name: 'lobe-artifacts____create' },
+              function: { name: 'northcx-artifacts____create' },
               type: 'function',
             },
             {
-              function: { name: 'lobe-notebook____createDocument' },
+              function: { name: 'northcx-notebook____createDocument' },
               type: 'function',
             },
           ],
@@ -1584,16 +1587,16 @@ describe('StreamingExecutor actions', () => {
 
       const streamSpy = spyOnClientLLMStream(async ({ onFinish, params }) => {
         expect(params.resolvedAgentConfig.enabledToolIds).toEqual([
-          'lobe-artifacts',
-          'lobe-notebook',
+          'northcx-artifacts',
+          'northcx-notebook',
         ]);
         expect(params.resolvedAgentConfig.tools).toEqual([
           {
-            function: { name: 'lobe-artifacts____create' },
+            function: { name: 'northcx-artifacts____create' },
             type: 'function',
           },
           {
-            function: { name: 'lobe-notebook____createDocument' },
+            function: { name: 'northcx-notebook____createDocument' },
             type: 'function',
           },
         ]);
@@ -1606,7 +1609,7 @@ describe('StreamingExecutor actions', () => {
           initialContext: {
             phase: 'init',
             initialContext: {
-              selectedTools: [{ identifier: 'lobe-notebook', name: 'Notebook' }],
+              selectedTools: [{ identifier: 'northcx-notebook', name: 'Notebook' }],
             },
           },
           messages: [userMessage],
@@ -2350,18 +2353,18 @@ describe('StreamingExecutor actions', () => {
   });
 
   describe('isSubAgent filtering', () => {
-    it('should filter out lobe-agent tool when isSubAgent is true', async () => {
+    it('should filter out northcx-agent tool when isSubAgent is true', async () => {
       const { result } = renderHook(() => useChatStore());
       const messages = [createMockMessage({ role: 'user' })];
 
-      // Mock resolveAgentConfig to return plugins including lobe-agent
+      // Mock resolveAgentConfig to return plugins including northcx-agent
       const resolveAgentConfigSpy = vi
         .spyOn(agentConfigResolver, 'resolveAgentConfig')
         .mockReturnValue({
           agentConfig: createMockAgentConfig(),
           chatConfig: createMockChatConfig(),
           isBuiltinAgent: false,
-          plugins: ['lobe-agent', 'lobe-local-system', 'other-plugin'],
+          plugins: ['northcx-agent', 'northcx-local-system', 'other-plugin'],
         });
 
       // Create operation
@@ -2393,18 +2396,18 @@ describe('StreamingExecutor actions', () => {
       resolveAgentConfigSpy.mockRestore();
     });
 
-    it('should NOT filter out lobe-agent tool when isSubAgent is false or undefined', async () => {
+    it('should NOT filter out northcx-agent tool when isSubAgent is false or undefined', async () => {
       const { result } = renderHook(() => useChatStore());
       const messages = [createMockMessage({ role: 'user' })];
 
-      // Mock resolveAgentConfig to return plugins including lobe-agent
+      // Mock resolveAgentConfig to return plugins including northcx-agent
       const resolveAgentConfigSpy = vi
         .spyOn(agentConfigResolver, 'resolveAgentConfig')
         .mockReturnValue({
           agentConfig: createMockAgentConfig(),
           chatConfig: createMockChatConfig(),
           isBuiltinAgent: false,
-          plugins: ['lobe-agent', 'lobe-local-system', 'other-plugin'],
+          plugins: ['northcx-agent', 'northcx-local-system', 'other-plugin'],
         });
 
       // Create operation without isSubAgent (normal conversation)

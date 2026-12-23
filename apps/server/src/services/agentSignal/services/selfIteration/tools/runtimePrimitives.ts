@@ -1,6 +1,6 @@
 import type { AgentSignalRuntimeService } from '@northcx/builtin-tool-agent-signal';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { runMemoryActionAgent } from '@/server/services/agentSignal/policies/analyzeIntent/actions/userMemory';
 import type { SkillManagementService } from '@/server/services/skillManagement';
 import { getSkillWriteForbiddenReason } from '@/server/services/skillManagement/SkillManagementService';
@@ -17,7 +17,7 @@ import { createMemoryService, createSkillManagementService } from './shared';
 
 export interface ResourceRuntimePrimitiveDeps {
   agentId: string;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /** Builds the memory-candidate reason; lets each mode tag its origin. */
   memoryReason: (evidenceCount: number) => string;
   /** Agent runtime operation id, when the tool context exposes it. */

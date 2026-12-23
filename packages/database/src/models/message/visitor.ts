@@ -129,7 +129,7 @@ const sanitizeVisitorTaskDetail = (taskDetail: TaskDetail | undefined): TaskDeta
  * data wherever they occur inside an unbounded per-tool blob
  * (`pluginState`/`pluginError`, live Gateway event payloads). A builtin tool's
  * server runtime writes whatever shape it wants into `state`/error payloads —
- * e.g. `lobe-agent`'s `analyzeMedia` writes `{ model, provider, usage }`
+ * e.g. `northcx-agent`'s `analyzeMedia` writes `{ model, provider, usage }`
  * straight into it — so unlike a short, fully enumerable list of top-level
  * `UIChatMessage` fields there is no finite set of "every tool's state shape"
  * to allowlist by hand: a new tool, or a new field on an existing tool's

@@ -9,7 +9,7 @@ import {
   userMemoriesPreferences,
   users,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { UserMemoryModel } from '../model';
 
 const userId = 'memory-captured-at-test-user';
@@ -19,7 +19,7 @@ const userId = 'memory-captured-at-test-user';
 const capturedAt = new Date('2024-03-05T08:00:00.000Z');
 
 let memoryModel: UserMemoryModel;
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 beforeEach(async () => {
   await serverDB.delete(userMemoriesContexts);

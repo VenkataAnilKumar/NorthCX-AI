@@ -43,7 +43,7 @@ export const stylexTokenModules = [
   '@lobehub/ui/stylex/media.stylex',
 ] as const;
 
-const classNamePrefix = 'lh';
+const classNamePrefix = 'ncx';
 
 /** Private hooks @stylexjs/unplugin 0.19.1 attaches to its plugin object (lib/core.js). */
 type StylexUnplugin = Plugin & {
@@ -155,7 +155,7 @@ export function stylexPluginForVitest(): PluginOption {
         ({
           test: { server: { deps: { inline: [/@lobehub[/\\]ui[/\\]es[/\\]stylex[/\\]/] } } },
         }) as UserConfig,
-      name: 'lobe-stylex-vitest-deps',
+      name: 'northcx-stylex-vitest-deps',
     },
   ];
 }

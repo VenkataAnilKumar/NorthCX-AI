@@ -20,8 +20,8 @@ const styles = stylex.create({
   },
   // Same padding and gap as `AppItem`'s row.
   row: {
-    paddingBlock: densityTokens['--lobe-density-content-gap'],
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingBlock: densityTokens['--northcx-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
   },
 });
 

@@ -7,7 +7,7 @@ import type { ResumeThreadTrajectoryPayload } from '@/server/workflows/agentEval
 import { resolveAgentEvalRunWorkspace } from '@/server/workflows/agentEvalRun/utils';
 import { runStep } from '@/server/workflows/step';
 
-const log = debug('lobe-server:workflows:resume-thread-trajectory');
+const log = debug('northcx-server:workflows:resume-thread-trajectory');
 
 export const resumeThreadTrajectoryHandler = async (
   context: WorkflowContext<ResumeThreadTrajectoryPayload>,

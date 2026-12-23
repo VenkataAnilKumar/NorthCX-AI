@@ -95,8 +95,8 @@ describe('single tool executors', () => {
         executionTime: 100,
         state: {
           activatedTools: [
-            { identifier: 'lobe-web-browsing' },
-            { identifier: 'lobe-web-browsing' },
+            { identifier: 'northcx-web-browsing' },
+            { identifier: 'northcx-web-browsing' },
           ],
         },
         success: true,
@@ -118,7 +118,7 @@ describe('single tool executors', () => {
     expect(stepTools).toHaveLength(1);
     expect(stepTools[0]).toMatchObject({
       afterToolCallId: 'tool-call-1',
-      id: 'lobe-web-browsing',
+      id: 'northcx-web-browsing',
       source: 'discovery',
     });
   });
@@ -584,7 +584,7 @@ describe('single tool executors', () => {
     const instruction: Extract<AgentInstruction, { type: 'call_tool' }> = {
       payload: {
         parentMessageId: 'assistant-msg-1',
-        toolCalling: createToolCall('sub-agent-call', 'lobe-agent'),
+        toolCalling: createToolCall('sub-agent-call', 'northcx-agent'),
       },
       type: 'call_tool',
     };
@@ -626,7 +626,7 @@ describe('single tool executors', () => {
         payload: {
           parentMessageId: 'approved-tool',
           skipCreateToolMessage: true,
-          toolCalling: createToolCall('task-call', 'lobe-group-management'),
+          toolCalling: createToolCall('task-call', 'northcx-group-management'),
         },
         type: 'call_tool',
       },
@@ -648,7 +648,7 @@ describe('single tool executors', () => {
       {
         payload: {
           parentMessageId: 'assistant-msg-1',
-          toolCalling: createToolCall('sub-agent-call', 'lobe-agent'),
+          toolCalling: createToolCall('sub-agent-call', 'northcx-agent'),
         },
         type: 'call_tool',
       },
@@ -660,7 +660,7 @@ describe('single tool executors', () => {
     );
   });
 
-  it('auto-activates deferred builtin-skills after lobe-skill-store imports a skill in the same operation', async () => {
+  it('auto-activates deferred builtin-skills after northcx-skill-store imports a skill in the same operation', async () => {
     const skillsManifest = {
       api: [{ description: 'Activate skill', name: 'activateSkill', parameters: {} }],
       identifier: 'builtin-skills',
@@ -685,7 +685,7 @@ describe('single tool executors', () => {
     const state = createState({
       operationToolSet: {
         deferredManifestMap: { 'builtin-skills': skillsManifest },
-        enabledToolIds: ['lobe-activator', 'lobe-skill-store', 'builtin-skills'],
+        enabledToolIds: ['northcx-activator', 'northcx-skill-store', 'builtin-skills'],
         manifestMap: { 'builtin-skills': shellManifest },
         sourceMap: { 'builtin-skills': 'builtin' },
         tools: [],
@@ -697,7 +697,7 @@ describe('single tool executors', () => {
         payload: {
           parentMessageId: 'assistant-msg-1',
           toolCalling: {
-            ...createToolCall('import-call-1', 'lobe-skill-store'),
+            ...createToolCall('import-call-1', 'northcx-skill-store'),
             apiName: 'importFromMarket',
           },
         },
@@ -730,7 +730,7 @@ describe('single tool executors', () => {
         payload: {
           parentMessageId: 'assistant-msg-1',
           toolCalling: {
-            ...createToolCall('import-fail', 'lobe-skill-store'),
+            ...createToolCall('import-fail', 'northcx-skill-store'),
             apiName: 'importSkill',
           },
         },
@@ -739,7 +739,7 @@ describe('single tool executors', () => {
       createState({
         operationToolSet: {
           deferredManifestMap: { 'builtin-skills': { api: [], identifier: 'builtin-skills' } },
-          enabledToolIds: ['lobe-activator', 'lobe-skill-store'],
+          enabledToolIds: ['northcx-activator', 'northcx-skill-store'],
           manifestMap: {},
           sourceMap: {},
           tools: [],
@@ -761,7 +761,7 @@ describe('single tool executors', () => {
         payload: {
           parentMessageId: 'assistant-msg-1',
           toolCalling: {
-            ...createToolCall('import-no-manifest', 'lobe-skill-store'),
+            ...createToolCall('import-no-manifest', 'northcx-skill-store'),
             apiName: 'importSkill',
           },
         },
@@ -770,7 +770,7 @@ describe('single tool executors', () => {
       // `builtin-skills` is enabled in full here, so there is nothing to promote.
       createState({
         operationToolSet: {
-          enabledToolIds: ['lobe-activator', 'builtin-skills'],
+          enabledToolIds: ['northcx-activator', 'builtin-skills'],
           manifestMap: { 'builtin-skills': { api: [], identifier: 'builtin-skills' } },
           sourceMap: {},
           tools: [],
@@ -780,7 +780,7 @@ describe('single tool executors', () => {
     expect(notDeferred.newState.activatedStepTools).toBeUndefined();
   });
 
-  it('auto-activates deferred builtin-skills when lobe-activator activates a skill via fallback', async () => {
+  it('auto-activates deferred builtin-skills when northcx-activator activates a skill via fallback', async () => {
     const skillsManifest = {
       api: [{ description: 'Activate skill', name: 'activateSkill', parameters: {} }],
       identifier: 'builtin-skills',
@@ -804,7 +804,7 @@ describe('single tool executors', () => {
         payload: {
           parentMessageId: 'assistant-msg-1',
           toolCalling: {
-            ...createToolCall('activate-skill-fallback', 'lobe-activator'),
+            ...createToolCall('activate-skill-fallback', 'northcx-activator'),
             apiName: 'activateTools',
           },
         },
@@ -814,7 +814,7 @@ describe('single tool executors', () => {
         // A device run: nothing of `builtin-skills` is enabled at start.
         operationToolSet: {
           deferredManifestMap: { 'builtin-skills': skillsManifest },
-          enabledToolIds: ['lobe-activator'],
+          enabledToolIds: ['northcx-activator'],
           manifestMap: {},
           sourceMap: {},
           tools: [],
@@ -848,7 +848,7 @@ describe('single tool executors', () => {
       {
         payload: {
           parentMessageId: 'assistant-msg-1',
-          toolCalling: { ...createToolCall('read-1', 'lobe-local-system'), apiName: 'readFile' },
+          toolCalling: { ...createToolCall('read-1', 'northcx-local-system'), apiName: 'readFile' },
         },
         type: 'call_tool',
       },

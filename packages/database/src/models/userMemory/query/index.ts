@@ -19,7 +19,7 @@ import type {
   userMemoriesIdentities,
   userMemoriesPreferences,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { buildUserMemoryWhere } from '../where';
 import type { UserMemoryQueryContext } from './context';
 import { buildCandidateFilters, fetchFtsSearchCandidates } from './ftsCandidates';
@@ -100,7 +100,7 @@ export class UserMemoryQueryModel {
   private readonly context: UserMemoryQueryContext;
 
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly ftsSearchCandidateSource?: FtsSearchCandidateSource,
   ) {

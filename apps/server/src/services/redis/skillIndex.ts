@@ -2,7 +2,7 @@ import { getJSONFromRedis, RedisKeys } from '@/server/modules/Redis';
 
 import { getRedisServiceClient } from './client';
 
-const getClient = () => getRedisServiceClient('lobechat');
+const getClient = () => getRedisServiceClient('northcx');
 
 /**
  * The snapshot only saves cache while the provider cache is warm (minutes).
@@ -18,7 +18,7 @@ export interface SkillIndexScope {
 }
 
 const keyOf = ({ agentId, threadId, topicId }: SkillIndexScope) =>
-  RedisKeys.lobechat.skillIndex(topicId, threadId, agentId);
+  RedisKeys.northcx.skillIndex(topicId, threadId, agentId);
 
 export const skillIndex = {
   /**

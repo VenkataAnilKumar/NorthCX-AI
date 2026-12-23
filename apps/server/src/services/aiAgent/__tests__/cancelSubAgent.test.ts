@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { CancelSubAgentRunDeps, SubAgentRunDeps } from '../subAgentRuns';
 import { cancelSubAgentThreadRun, execAgentThreadRun } from '../subAgentRuns';
 
-const callSubAgentPlugin = { apiName: 'callSubAgent', identifier: 'lobe-agent' };
+const callSubAgentPlugin = { apiName: 'callSubAgent', identifier: 'northcx-agent' };
 
 const subAgentThread = (overrides: Record<string, unknown> = {}) => ({
   agentId: 'agent-1',
@@ -204,7 +204,7 @@ describe('cancelSubAgentThreadRun', () => {
   it('refuses a thread that callSubAgent did not start', async () => {
     messageModel.findMessagePlugin.mockResolvedValue({
       apiName: 'callAgent',
-      identifier: 'lobe-agent-management',
+      identifier: 'northcx-agent-management',
     });
 
     const result = await cancelSubAgentThreadRun(deps, params);

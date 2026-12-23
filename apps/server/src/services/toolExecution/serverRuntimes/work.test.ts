@@ -73,7 +73,7 @@ const run = {
   operationId: 'op-root',
   threadId: null,
   toolCallId: 'call-1',
-  toolIdentifier: 'lobe-work',
+  toolIdentifier: 'northcx-work',
   topicId: 'topic',
   userId: 'user',
 };
@@ -89,9 +89,9 @@ beforeEach(() => {
 });
 
 describe('workRuntime', () => {
-  it('is registered under lobe-work', () => {
+  it('is registered under northcx-work', () => {
     expect(hasServerRuntime(WorkIdentifier)).toBe(true);
-    expect(workRuntime.identifier).toBe('lobe-work');
+    expect(workRuntime.identifier).toBe('northcx-work');
     expect(getServerRuntime(WorkIdentifier, context)).toBeDefined();
   });
 
@@ -104,7 +104,7 @@ describe('workRuntime', () => {
     });
 
     const result = await workRuntime.factory(context).createWork({
-      coverImage: 'https://app.lobehub.com/f/file_b',
+      coverImage: 'https://app.example.com/f/file_b',
       items: [{ image: 'file_a' }, { caption: 'Night', image: '/f/file_b' }],
       title: 'Covers',
       type: 'collection',
@@ -227,7 +227,7 @@ describe('workRuntime', () => {
         .error?.type,
     ).toBe('not_found');
 
-    // A cover that is not a LobeHub file link is refused by the ref parser.
+    // A cover that is not a NorthCX file link is refused by the ref parser.
     expect(
       (
         await runtime.createWork({

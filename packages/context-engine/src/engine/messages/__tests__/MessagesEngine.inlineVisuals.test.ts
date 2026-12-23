@@ -18,7 +18,7 @@ const createParams = (overrides?: Partial<MessagesEngineParams>): MessagesEngine
     } as UIChatMessage,
   ],
   model: 'claude-sonnet-5-5',
-  provider: 'lobehub',
+  provider: 'northcx',
   systemRole: 'You are a helpful assistant.',
   ...overrides,
 });

@@ -5,13 +5,13 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { getTestDB } from '../../core/getTestDB';
 import type { ResourceTransferRequestItem } from '../../schemas';
 import { resourceTransferRequests, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import {
   ResourceTransferRequestModel,
   TRANSFER_REQUEST_ALREADY_PENDING,
 } from '../resourceTransferRequest';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const initiatorId = 't863-rtr-cov-initiator';
 const recipientId = 't863-rtr-cov-recipient';

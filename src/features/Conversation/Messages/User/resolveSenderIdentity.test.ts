@@ -170,10 +170,10 @@ describe('resolveSenderIdentity', () => {
   it('falls back to the sending agent role when it has no personal name', () => {
     const result = resolveSenderIdentity({
       ...viewer,
-      message: { metadata: { agentSender: { agentId: 'agt_three', title: 'LobeHub 架构工程师' } } },
+      message: { metadata: { agentSender: { agentId: 'agt_three', title: 'NorthCX 架构工程师' } } },
     });
 
-    expect(result).toEqual({ avatar: undefined, isOwn: false, title: 'LobeHub 架构工程师' });
+    expect(result).toEqual({ avatar: undefined, isOwn: false, title: 'NorthCX 架构工程师' });
   });
 
   it('still labels a sending agent that was deleted after the turn, leaving only its id', () => {

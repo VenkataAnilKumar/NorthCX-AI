@@ -9,7 +9,7 @@ import {
   userMemoriesOperations,
   users,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { notTrashed } from '../../utils/softDelete';
 
 /**
@@ -109,7 +109,7 @@ const runTag = (runId: string) => ({ consolidationRunId: runId });
  * Users that have been consolidated at least once, so the nightly run can keep them current.
  * Reads the dossiers table (new and small), not the large contexts table.
  */
-export const listConsolidatedUserIds = async (db: LobeChatDatabase): Promise<string[]> => {
+export const listConsolidatedUserIds = async (db: NorthCXDatabase): Promise<string[]> => {
   const rows = await db
     .selectDistinct({ userId: userMemoriesDossiers.userId })
     .from(userMemoriesDossiers)
@@ -119,10 +119,10 @@ export const listConsolidatedUserIds = async (db: LobeChatDatabase): Promise<str
 };
 
 export class UserMemoryConsolidationModel {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
 
-  constructor(db: LobeChatDatabase, userId: string) {
+  constructor(db: NorthCXDatabase, userId: string) {
     this.db = db;
     this.userId = userId;
   }

@@ -26,7 +26,7 @@ vi.mock('node:child_process', () => {
 });
 
 describe('normalizePullRequestDetail', () => {
-  const repo = { name: 'lobe-chat', owner: 'lobehub' };
+  const repo = { name: 'northcx', owner: 'northcx' };
 
   const basePayload = {
     additions: 12,
@@ -72,7 +72,7 @@ describe('normalizePullRequestDetail', () => {
       { context: 'legacy-status', state: 'pending', targetUrl: 'https://ci/run/2' },
     ],
     title: 'Fix a bug',
-    url: 'https://github.com/lobehub/lobe-chat/pull/42',
+    url: 'https://github.com/northcx/workspace/pull/42',
   };
 
   it('normalizes a mixed CheckRun/StatusContext payload; required is resolved by merge context', () => {
@@ -135,9 +135,9 @@ describe('normalizePullRequestDetail', () => {
 
 describe('repoFromPullRequestUrl', () => {
   it('parses owner and repo from the PR url', () => {
-    expect(repoFromPullRequestUrl('https://github.com/lobehub/lobe-chat/pull/42')).toEqual({
-      name: 'lobe-chat',
-      owner: 'lobehub',
+    expect(repoFromPullRequestUrl('https://github.com/northcx/workspace/pull/42')).toEqual({
+      name: 'workspace',
+      owner: 'northcx',
     });
     expect(repoFromPullRequestUrl('')).toEqual({ name: '', owner: '' });
   });

@@ -13,7 +13,7 @@ vi.mock('@/store/chat/store', () => ({
 }));
 vi.mock('@/store/chat/slices/operation', () => ({ operationSelectors: {} }));
 vi.mock('@/store/tool', () => ({ useToolStore: { getState: () => ({}) } }));
-vi.mock('./exector', () => ({ composioExecutor: {}, lobehubSkillExecutor: {} }));
+vi.mock('./exector', () => ({ composioExecutor: {}, northcxSkillExecutor: {} }));
 vi.mock('@/services/mcp', () => ({ mcpService: { invokeMcpToolCall: mocks.invoke } }));
 vi.mock('@/services/toolResultArchive', () => ({
   archiveToolResultViaServer: mocks.archive,

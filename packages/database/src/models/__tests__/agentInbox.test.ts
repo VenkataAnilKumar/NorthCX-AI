@@ -4,12 +4,12 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { agentAccounts, agentInboxMessages, agents, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AgentAccountModel } from '../agentAccount';
 import { AgentInboxModel, WAKE_CLAIM_LEASE_SECONDS } from '../agentInbox';
 import { AgentMailModel } from '../agentMail';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 /** user1 owns both agents; user2 is a fellow member of the same workspace. */
 const ownerId = 'agent-inbox-owner';
@@ -87,7 +87,7 @@ afterEach(async () => {
 
 describe('AgentInboxModel workspace isolation by agent visibility', () => {
   it('keeps a private agent inbox (codes included) away from another member', async () => {
-    const privateMessage = await deliver(privateAgentId, 'private@lobe.id', 'msg_private');
+    const privateMessage = await deliver(privateAgentId, 'private@mail.example.com', 'msg_private');
     const member = new AgentInboxModel(serverDB, memberId, workspaceId);
 
     expect(await member.list({ agentId: privateAgentId })).toEqual([]);
@@ -105,7 +105,7 @@ describe('AgentInboxModel workspace isolation by agent visibility', () => {
   });
 
   it('still shares the inbox of a public workspace agent', async () => {
-    const publicMessage = await deliver(publicAgentId, 'public@lobe.id', 'msg_public');
+    const publicMessage = await deliver(publicAgentId, 'public@mail.example.com', 'msg_public');
     const member = new AgentInboxModel(serverDB, memberId, workspaceId);
 
     expect(await member.list({ agentId: publicAgentId })).toEqual([
@@ -117,8 +117,8 @@ describe('AgentInboxModel workspace isolation by agent visibility', () => {
 
 describe('AgentInboxModel read state per mailbox', () => {
   it("counts and clears one mailbox without touching the agent's other mailbox", async () => {
-    const first = await deliver(publicAgentId, 'first@lobe.id', 'msg_first');
-    const second = await deliver(publicAgentId, 'second@lobe.id', 'msg_second');
+    const first = await deliver(publicAgentId, 'first@mail.example.com', 'msg_first');
+    const second = await deliver(publicAgentId, 'second@mail.example.com', 'msg_second');
     const owner = new AgentInboxModel(serverDB, ownerId, workspaceId);
 
     expect(await owner.unreadCount(publicAgentId)).toBe(2);
@@ -133,7 +133,7 @@ describe('AgentInboxModel read state per mailbox', () => {
 
 describe('AgentInboxModel.listSummaries', () => {
   it('pages like list but leaves out what the sender wrote', async () => {
-    const message = await deliver(publicAgentId, 'summary@lobe.id', 'msg_summary');
+    const message = await deliver(publicAgentId, 'summary@mail.example.com', 'msg_summary');
     const model = new AgentInboxModel(serverDB, ownerId, workspaceId);
 
     const [summary] = await model.listSummaries({ agentId: publicAgentId });
@@ -148,7 +148,7 @@ describe('AgentInboxModel.listSummaries', () => {
 
 describe('AgentInboxModel.claimWake', () => {
   it('lets exactly one of several concurrent workers wake a delivery, and can be given back', async () => {
-    const message = await deliver(publicAgentId, 'claim@lobe.id', 'msg_claim');
+    const message = await deliver(publicAgentId, 'claim@mail.example.com', 'msg_claim');
 
     const results = await Promise.all([
       AgentInboxModel.claimWake(serverDB, message.id),
@@ -168,7 +168,7 @@ describe('AgentInboxModel.claimWake', () => {
   });
 
   it('lets a retry take over a claim whose worker died before waking or releasing it', async () => {
-    const message = await deliver(publicAgentId, 'lease@lobe.id', 'msg_lease');
+    const message = await deliver(publicAgentId, 'lease@mail.example.com', 'msg_lease');
     expect(await AgentInboxModel.claimWake(serverDB, message.id)).toBe(true);
 
     // A live claim still refuses the retry.

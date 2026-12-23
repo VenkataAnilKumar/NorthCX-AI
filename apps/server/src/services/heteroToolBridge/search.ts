@@ -1,5 +1,5 @@
 /**
- * Keyword ranking for `lobehub_search`. The catalog is a few hundred entries, so a plain
+ * Keyword ranking for `northcx_search`. The catalog is a few hundred entries, so a plain
  * weighted match over names and descriptions is enough and keeps results explainable.
  */
 

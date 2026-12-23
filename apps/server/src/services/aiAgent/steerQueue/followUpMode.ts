@@ -3,9 +3,9 @@ import { DEFAULT_FOLLOW_UP_BEHAVIOR } from '@northcx/types';
 import debug from 'debug';
 
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
-const log = debug('lobe-server:steer-queue:mode');
+const log = debug('northcx-server:steer-queue:mode');
 
 /**
  * The run owner's Follow-up behavior (Settings → Chat): what the follow-ups
@@ -18,7 +18,7 @@ const log = debug('lobe-server:steer-queue:mode');
  * point. A read that fails falls back to the default, `steer`.
  */
 export const readFollowUpMode = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
 ): Promise<FollowUpBehavior> => {
   try {

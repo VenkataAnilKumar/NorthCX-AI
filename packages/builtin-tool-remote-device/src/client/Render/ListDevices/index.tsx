@@ -43,7 +43,7 @@ const ListDevices = memo<BuiltinRenderProps<undefined, ListOnlineDevicesState>>(
     if (devices.length === 0) {
       return (
         <div {...stylex.props(styles.empty)}>
-          {t('builtins.lobe-remote-device.render.noOnlineDevices')}
+          {t('builtins.northcx-remote-device.render.noOnlineDevices')}
         </div>
       );
     }

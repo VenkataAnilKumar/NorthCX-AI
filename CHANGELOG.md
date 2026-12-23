@@ -22,8 +22,17 @@ What changed in NorthCX Workspace, newest first. For what came before, see "Base
 - The team's helpers are called assistants. "Agent" means the one that talks to customers.
 - Websites are marked with a globe. Before, an outside service was asked for each site's icon.
 - Device settings show only when a device gateway is set up.
+- Every package, setting, file and saved name now says NorthCX. Settings that began with an older name must be renamed in `.env`: see "Move an earlier copy to this version" in [the setup guide](./docs/setup.md).
+- The marketplace, the agent list and the plugin list have no default address. They stay empty until you set one.
+- Signing in to ChatGPT or Copilot now identifies the app as NorthCX. This has not been tested, and those services may refuse it.
+- The Docker files build this app. They have not been tested.
+
+### Migration
+
+- `0256_northcx_names.sql` gives saved tools, tags, skills and pictures their new names. Text that people wrote is not changed.
 
 ### Removed
 
 - The desktop app and the command-line tool.
-- Links, sign-ups and usage reports to outside services that NorthCX does not run.
+- Links, sign-ups and usage reports to outside services that NorthCX does not run, and the check for updates.
+- Sign-in from the original project's phone app and browser extension.

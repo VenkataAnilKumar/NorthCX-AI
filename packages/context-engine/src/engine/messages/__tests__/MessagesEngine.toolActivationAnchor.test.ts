@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { UIChatMessage } from '@/types/index';
 
-import type { LobeToolManifest } from '../../tools/types';
+import type { NorthCXToolManifest } from '../../tools/types';
 import { MessagesEngine } from '../MessagesEngine';
 import type { MessagesEngineParams } from '../types';
 
@@ -12,23 +12,23 @@ import type { MessagesEngineParams } from '../types';
  * transport side) costs the prompt cache for every token after it.
  */
 
-const CREDS_SYSTEM_ROLE = 'lobe-creds usage: always list before creating.';
+const CREDS_SYSTEM_ROLE = 'northcx-creds usage: always list before creating.';
 
 const activatorManifest = {
   api: [{ description: 'Activate tools', name: 'activateTools', parameters: {} }],
-  identifier: 'lobe-activator',
+  identifier: 'northcx-activator',
   meta: { title: 'Activator' },
   systemRole: 'Activate a tool before calling it.',
   type: 'builtin',
-} as unknown as LobeToolManifest;
+} as unknown as NorthCXToolManifest;
 
 const credsManifest = {
   api: [{ description: 'List credentials', name: 'listCreds', parameters: {} }],
-  identifier: 'lobe-creds',
+  identifier: 'northcx-creds',
   meta: { title: 'Creds' },
   systemRole: CREDS_SYSTEM_ROLE,
   type: 'builtin',
-} as unknown as LobeToolManifest;
+} as unknown as NorthCXToolManifest;
 
 const now = 1_700_000_000_000;
 
@@ -48,9 +48,9 @@ const afterActivation = (): UIChatMessage[] =>
       tools: [
         {
           apiName: 'activateTools',
-          arguments: '{"identifiers":["lobe-creds"]}',
+          arguments: '{"identifiers":["northcx-creds"]}',
           id: 'call_activate_1',
-          identifier: 'lobe-activator',
+          identifier: 'northcx-activator',
           type: 'builtin',
         },
       ],
@@ -58,18 +58,18 @@ const afterActivation = (): UIChatMessage[] =>
     },
     {
       content:
-        'Successfully activated tools: lobe-creds.listCreds.\nUsage instructions for the activated items are in the system prompt.',
+        'Successfully activated tools: northcx-creds.listCreds.\nUsage instructions for the activated items are in the system prompt.',
       createdAt: now,
       id: 't1',
       plugin: {
         apiName: 'activateTools',
-        arguments: '{"identifiers":["lobe-creds"]}',
-        identifier: 'lobe-activator',
+        arguments: '{"identifiers":["northcx-creds"]}',
+        identifier: 'northcx-activator',
         type: 'builtin',
       },
       pluginState: {
         activatedSkills: [],
-        activatedTools: [{ apiCount: 1, identifier: 'lobe-creds', name: 'Creds' }],
+        activatedTools: [{ apiCount: 1, identifier: 'northcx-creds', name: 'Creds' }],
       },
       role: 'tool',
       tool_call_id: 'call_activate_1',
@@ -93,7 +93,7 @@ const run = async (anchorActivatedTools: boolean) => {
       toolsConfig: {
         anchorActivatedTools,
         manifests: [activatorManifest],
-        tools: ['lobe-activator'],
+        tools: ['northcx-activator'],
       },
     }),
   ).process();
@@ -103,7 +103,7 @@ const run = async (anchorActivatedTools: boolean) => {
       toolsConfig: {
         anchorActivatedTools,
         manifests: [activatorManifest, credsManifest],
-        tools: ['lobe-activator', 'lobe-creds'],
+        tools: ['northcx-activator', 'northcx-creds'],
       },
     }),
   ).process();
@@ -122,7 +122,7 @@ describe('MessagesEngine tool activation anchoring', () => {
       {
         callId: 'call_activate_1',
         content: expect.stringContaining(CREDS_SYSTEM_ROLE),
-        toolNames: ['lobe-creds____listCreds'],
+        toolNames: ['northcx-creds____listCreds'],
       },
     ]);
     expect(after[0].content.replace(plan.system.original, plan.system.replacement)).toEqual(
@@ -151,9 +151,9 @@ describe('MessagesEngine tool activation anchoring', () => {
           historyCount: 1,
           toolsConfig: {
             anchorActivatedTools: true,
-            disabledToolIdentifiers: scenario === 'disabled activator' ? ['lobe-activator'] : [],
+            disabledToolIdentifiers: scenario === 'disabled activator' ? ['northcx-activator'] : [],
             manifests: [activatorManifest, credsManifest],
-            tools: ['lobe-activator', 'lobe-creds'],
+            tools: ['northcx-activator', 'northcx-creds'],
           },
         }),
       ).process();
@@ -177,7 +177,7 @@ describe('MessagesEngine tool activation anchoring', () => {
         toolsConfig: {
           anchorActivatedTools: true,
           manifests: [activatorManifest, credsManifest],
-          tools: ['lobe-activator', 'lobe-creds'],
+          tools: ['northcx-activator', 'northcx-creds'],
         },
       }),
     ).process();

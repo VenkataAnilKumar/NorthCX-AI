@@ -6,7 +6,7 @@ import type { OIDCSessionCookieContext } from '@/libs/oidc-provider/session-clea
 import { clearCurrentOIDCSession } from '@/libs/oidc-provider/session-cleanup';
 import { appendSetCookie, type RouteRequest } from '@/server/utils/routeRequest';
 
-const log = debug('lobe-oidc:clear-session');
+const log = debug('northcx-oidc:clear-session');
 
 /**
  * POST /oidc/clear-session

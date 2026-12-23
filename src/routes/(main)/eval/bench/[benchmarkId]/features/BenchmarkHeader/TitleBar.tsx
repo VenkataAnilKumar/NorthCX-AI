@@ -59,7 +59,7 @@ export interface BenchmarkTitleBarProps {
 
 /**
  * A benchmark's name and description with its Edit and more menu: the same
- * row on the Evaluation Lab's page and on Lobe Bench's.
+ * row on the Evaluation Lab's page and on NorthCX Bench's.
  */
 const BenchmarkTitleBar = memo<BenchmarkTitleBarProps>(
   ({ benchmark, deleteConfirm, onBenchmarkUpdate, onDelete, systemIcon = Server }) => {

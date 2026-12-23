@@ -57,7 +57,7 @@ export const buildUserTurnMetadata = ({
   };
   const effectiveSelectedToolIds = [
     ...(selectedToolIds ?? []),
-    ...(hasMentionedAgents ? ['lobe-agent-management'] : []),
+    ...(hasMentionedAgents ? ['northcx-agent-management'] : []),
   ];
 
   return {

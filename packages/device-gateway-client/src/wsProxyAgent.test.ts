@@ -11,18 +11,18 @@ import { createWebSocketProxyAgent, resolveWebSocketProxyUrl } from './wsProxyAg
 
 describe('resolveWebSocketProxyUrl / createWebSocketProxyAgent', () => {
   it('returns undefined when no proxy env vars are set', () => {
-    expect(resolveWebSocketProxyUrl('wss://device-gateway.lobehub.com/ws', {})).toBeUndefined();
-    expect(createWebSocketProxyAgent('wss://device-gateway.lobehub.com/ws', {})).toBeUndefined();
+    expect(resolveWebSocketProxyUrl('wss://device-gateway.example.com/ws', {})).toBeUndefined();
+    expect(createWebSocketProxyAgent('wss://device-gateway.example.com/ws', {})).toBeUndefined();
   });
 
   it('uses HTTPS_PROXY / https_proxy for wss:// URLs', () => {
-    const upper = createWebSocketProxyAgent('wss://device-gateway.lobehub.com/ws', {
+    const upper = createWebSocketProxyAgent('wss://device-gateway.example.com/ws', {
       HTTPS_PROXY: 'http://proxy.internal:3128',
     });
     expect(upper).toBeInstanceOf(HttpsProxyAgent);
     expect((upper as HttpsProxyAgent<string>).proxy.toString()).toBe('http://proxy.internal:3128/');
 
-    const lower = createWebSocketProxyAgent('wss://device-gateway.lobehub.com/ws', {
+    const lower = createWebSocketProxyAgent('wss://device-gateway.example.com/ws', {
       https_proxy: 'http://lower.internal:8080',
     });
     expect(lower).toBeInstanceOf(HttpsProxyAgent);
@@ -48,37 +48,37 @@ describe('resolveWebSocketProxyUrl / createWebSocketProxyAgent', () => {
     const envBase = { HTTPS_PROXY: 'http://proxy.internal:3128' };
 
     expect(
-      createWebSocketProxyAgent('wss://device-gateway.lobehub.com/ws', {
+      createWebSocketProxyAgent('wss://device-gateway.example.com/ws', {
         ...envBase,
         NO_PROXY: '*',
       }),
     ).toBeUndefined();
 
     expect(
-      createWebSocketProxyAgent('wss://device-gateway.lobehub.com/ws', {
+      createWebSocketProxyAgent('wss://device-gateway.example.com/ws', {
         ...envBase,
-        NO_PROXY: 'device-gateway.lobehub.com',
+        NO_PROXY: 'device-gateway.example.com',
       }),
     ).toBeUndefined();
 
     expect(
-      createWebSocketProxyAgent('wss://device-gateway.lobehub.com/ws', {
+      createWebSocketProxyAgent('wss://device-gateway.example.com/ws', {
         ...envBase,
-        no_proxy: '.lobehub.com',
+        no_proxy: '.example.com',
       }),
     ).toBeUndefined();
 
     expect(
-      createWebSocketProxyAgent('wss://device-gateway.lobehub.com:8443/ws', {
+      createWebSocketProxyAgent('wss://device-gateway.example.com:8443/ws', {
         ...envBase,
-        NO_PROXY: 'device-gateway.lobehub.com:8443',
+        NO_PROXY: 'device-gateway.example.com:8443',
       }),
     ).toBeUndefined();
 
     expect(
-      createWebSocketProxyAgent('wss://device-gateway.lobehub.com:9443/ws', {
+      createWebSocketProxyAgent('wss://device-gateway.example.com:9443/ws', {
         ...envBase,
-        NO_PROXY: 'device-gateway.lobehub.com:8443',
+        NO_PROXY: 'device-gateway.example.com:8443',
       }),
     ).toBeInstanceOf(HttpsProxyAgent);
 
@@ -92,17 +92,17 @@ describe('resolveWebSocketProxyUrl / createWebSocketProxyAgent', () => {
 
   it('ignores malformed or non-HTTP proxy URLs safely', () => {
     expect(
-      createWebSocketProxyAgent('wss://device-gateway.lobehub.com/ws', {
+      createWebSocketProxyAgent('wss://device-gateway.example.com/ws', {
         HTTPS_PROXY: 'http://[::1',
       }),
     ).toBeUndefined();
     expect(
-      createWebSocketProxyAgent('wss://device-gateway.lobehub.com/ws', {
+      createWebSocketProxyAgent('wss://device-gateway.example.com/ws', {
         HTTPS_PROXY: 'socks5://127.0.0.1:1080',
       }),
     ).toBeUndefined();
     expect(
-      createWebSocketProxyAgent('wss://device-gateway.lobehub.com/ws', {
+      createWebSocketProxyAgent('wss://device-gateway.example.com/ws', {
         HTTPS_PROXY: 'http://user%ZZ:pass@127.0.0.1:8080',
       }),
     ).toBeUndefined();
@@ -238,7 +238,7 @@ describe('resolveWebSocketProxyUrl / createWebSocketProxyAgent', () => {
   });
 
   it('falls back to ALL_PROXY when protocol-specific proxy is unset', () => {
-    const agent = createWebSocketProxyAgent('wss://device-gateway.lobehub.com/ws', {
+    const agent = createWebSocketProxyAgent('wss://device-gateway.example.com/ws', {
       ALL_PROXY: 'http://all-proxy.internal:3128',
     });
     expect(agent).toBeInstanceOf(HttpsProxyAgent);

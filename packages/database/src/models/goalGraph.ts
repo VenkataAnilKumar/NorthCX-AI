@@ -42,7 +42,7 @@ import {
 import { briefs, tasks } from '../schemas/task';
 import { acceptances } from '../schemas/verify';
 import { works, workVersions } from '../schemas/work';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { NorthCXDatabase, Transaction } from '../type';
 import { notTrashed } from '../utils/softDelete';
 import { buildWorkspaceWhere } from '../utils/workspace';
 import { assertContainerEdge } from './goalEdgeRules';
@@ -112,7 +112,7 @@ export class GoalGraphModel {
    * human do this, or did the system decide it".
    */
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
     private readonly actor?: GoalEventActor,
@@ -121,7 +121,7 @@ export class GoalGraphModel {
   private ownership = () =>
     buildWorkspaceWhere({ userId: this.userId, workspaceId: this.workspaceId }, goals);
 
-  private ownedGoal = async (goalId: string, tx: LobeChatDatabase | Transaction = this.db) => {
+  private ownedGoal = async (goalId: string, tx: NorthCXDatabase | Transaction = this.db) => {
     const [goal] = await tx
       .select()
       .from(goals)
@@ -683,7 +683,7 @@ export class GoalGraphModel {
         reason,
       });
       const model = new GoalGraphModel(
-        tx as unknown as LobeChatDatabase,
+        tx as unknown as NorthCXDatabase,
         this.userId,
         this.workspaceId,
         this.actor,

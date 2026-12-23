@@ -8,7 +8,7 @@ import type {
   ClaimAgentInterventionBatchParams,
   CreateAgentInterventionBatchWithSupersessionParams,
 } from '../../models/agentIntervention/types';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import * as claim from './claim';
 import * as resolution from './resolution';
 import * as supersession from './supersession';
@@ -30,7 +30,7 @@ export class AgentInterventionRepository {
   private readonly ctx: AgentInterventionContext;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     family?: AgentInterventionFamily,

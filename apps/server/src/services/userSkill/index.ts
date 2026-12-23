@@ -1,5 +1,5 @@
 import { buildUserSkillIdentifier, USER_SKILLS_IDENTIFIER_PREFIX } from '@northcx/const';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { resourcesTreePrompt } from '@northcx/prompts';
 import type { SkillResourceMeta, UserSkillVersionDetail } from '@northcx/types';
 import { sha256 } from 'js-sha256';
@@ -130,7 +130,7 @@ export const toRuntimeSkill = (skill: UserSkillItem): UserRuntimeSkill => {
 
 export class UserSkillService {
   private model: UserSkillModel;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private userId: string;
   private workspaceId?: string;
 
@@ -139,7 +139,7 @@ export class UserSkillService {
    * none of its caller's (private) skills.
    */
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     callerAgentVisibility?: 'private' | 'public' | null,

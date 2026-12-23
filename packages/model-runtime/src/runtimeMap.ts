@@ -1,184 +1,184 @@
-import { LobeAi21AI } from './providers/ai21';
-import { Lobe302AI } from './providers/ai302';
-import { LobeAi360AI } from './providers/ai360';
-import { LobeAiHubMixAI } from './providers/aihubmix';
-import { LobeAkashChatAI } from './providers/akashchat';
-import { LobeAntGroupAI } from './providers/antgroup';
-import { LobeAnthropicAI } from './providers/anthropic';
-import { LobeAzureAI } from './providers/azureai';
-import { LobeAzureOpenAI } from './providers/azureOpenai';
-import { LobeBaichuanAI } from './providers/baichuan';
-import { LobeBailianCodingPlanAI } from './providers/bailianCodingPlan';
-import { LobeBedrockAI } from './providers/bedrock';
-import { LobeBflAI } from './providers/bfl';
-import { LobeCerebrasAI } from './providers/cerebras';
-import { LobeChatGPTAI } from './providers/chatGPT';
-import { LobeCloudflareAI } from './providers/cloudflare';
-import { LobeCohereAI } from './providers/cohere';
-import { LobeCometAPIAI } from './providers/cometapi';
-import { LobeComfyUI } from './providers/comfyui';
-import { LobeDeepSeekAI } from './providers/deepseek';
-import { LobeDoubaoSpeechAI } from './providers/doubaospeech';
-import { LobeElevenLabsAI } from './providers/elevenlabs';
-import { LobeFalAI } from './providers/fal';
-import { LobeFireworksAI } from './providers/fireworksai';
-import { LobeFishAudioAI } from './providers/fishaudio';
-import { LobeGiteeAI } from './providers/giteeai';
-import { LobeGithubAI } from './providers/github';
-import { LobeGithubCopilotAI } from './providers/githubCopilot';
-import { LobeGLMCodingPlanAI } from './providers/glmCodingPlan';
-import { LobeGoogleAI } from './providers/google';
-import { LobeGroq } from './providers/groq';
-import { LobeHigressAI } from './providers/higress';
-import { LobeHuggingFaceAI } from './providers/huggingface';
-import { LobeHunyuanAI } from './providers/hunyuan';
-import { LobeInfiniAI } from './providers/infiniai';
-import { LobeInternLMAI } from './providers/internlm';
-import { LobeJinaAI } from './providers/jina';
-import { LobeKimiCodingPlanAI } from './providers/kimiCodingPlan';
-import { LobeLMStudioAI } from './providers/lmstudio';
-import { LobeHubAI } from './providers/lobehub';
-import { LobeLongCatAI } from './providers/longcat';
-import { LobeMagpieAI } from './providers/magpie';
-import { LobeMetaAI } from './providers/meta';
-import { LobeMinimaxAI } from './providers/minimax';
-import { LobeMinimaxCodingPlanAI } from './providers/minimaxCodingPlan';
-import { LobeMistralAI } from './providers/mistral';
-import { LobeModelScopeAI } from './providers/modelscope';
-import { LobeMoonshotAI } from './providers/moonshot';
-import { LobeNebiusAI } from './providers/nebius';
-import { LobeNewAPIAI } from './providers/newapi';
-import { LobeNovitaAI } from './providers/novita';
-import { LobeNvidiaAI } from './providers/nvidia';
-import { LobeOllamaAI } from './providers/ollama';
-import { LobeOllamaCloudAI } from './providers/ollamacloud';
-import { LobeOpenAI } from './providers/openai';
-import { LobeOpenCodeCodingPlanAI } from './providers/opencodeCodingPlan';
-import { LobeOpenCodeZenAI } from './providers/opencodeZen';
-import { LobeOpenRouterAI } from './providers/openrouter';
-import { LobePerplexityAI } from './providers/perplexity';
-import { LobePPIOAI } from './providers/ppio';
-import { LobeQiniuAI } from './providers/qiniu';
-import { LobeQwenAI } from './providers/qwen';
-import { LobeReplicateAI } from './providers/replicate';
-import { LobeSambaNovaAI } from './providers/sambanova';
-import { LobeSearch1API } from './providers/search1api';
-import { LobeSenseNovaAI } from './providers/sensenova';
-import { LobeSiliconCloudAI } from './providers/siliconcloud';
-import { LobeSparkAI } from './providers/spark';
-import { LobeStepfunAI } from './providers/stepfun';
-import { LobeStraicoAI } from './providers/straico';
-import { LobeStreamLakeAI } from './providers/streamlake';
-import { LobeSuperGrokAI } from './providers/superGrok';
-import { LobeTaichuAI } from './providers/taichu';
-import { LobeTencentCloudAI } from './providers/tencentcloud';
-import { LobeTogetherAI } from './providers/togetherai';
-import { LobeTypeSafeAI } from './providers/typesafe';
-import { LobeUnslothAI } from './providers/unsloth';
-import { LobeUpstageAI } from './providers/upstage';
-import { LobeV0AI } from './providers/v0';
-import { LobeVercelAIGatewayAI } from './providers/vercelaigateway';
-import { LobeVLLMAI } from './providers/vllm';
-import { LobeVolcengineAI } from './providers/volcengine';
-import { LobeVolcengineCodingPlanAI } from './providers/volcengineCodingPlan';
-import { LobeWenxinAI } from './providers/wenxin';
-import { LobeXAI } from './providers/xai';
-import { LobeXiaomiMiMoAI } from './providers/xiaomimimo';
-import { LobeXinferenceAI } from './providers/xinference';
-import { LobeZenMuxAI } from './providers/zenmux';
-import { LobeZeroOneAI } from './providers/zeroone';
-import { LobeZhipuAI } from './providers/zhipu';
+import { NorthCXAi21AI } from './providers/ai21';
+import { NorthCX302AI } from './providers/ai302';
+import { NorthCXAi360AI } from './providers/ai360';
+import { NorthCXAiHubMixAI } from './providers/aihubmix';
+import { NorthCXAkashChatAI } from './providers/akashchat';
+import { NorthCXAntGroupAI } from './providers/antgroup';
+import { NorthCXAnthropicAI } from './providers/anthropic';
+import { NorthCXAzureAI } from './providers/azureai';
+import { NorthCXAzureOpenAI } from './providers/azureOpenai';
+import { NorthCXBaichuanAI } from './providers/baichuan';
+import { NorthCXBailianCodingPlanAI } from './providers/bailianCodingPlan';
+import { NorthCXBedrockAI } from './providers/bedrock';
+import { NorthCXBflAI } from './providers/bfl';
+import { NorthCXCerebrasAI } from './providers/cerebras';
+import { NorthCXGPTAI } from './providers/chatGPT';
+import { NorthCXCloudflareAI } from './providers/cloudflare';
+import { NorthCXCohereAI } from './providers/cohere';
+import { NorthCXCometAPIAI } from './providers/cometapi';
+import { NorthCXComfyUI } from './providers/comfyui';
+import { NorthCXDeepSeekAI } from './providers/deepseek';
+import { NorthCXDoubaoSpeechAI } from './providers/doubaospeech';
+import { NorthCXElevenLabsAI } from './providers/elevenlabs';
+import { NorthCXFalAI } from './providers/fal';
+import { NorthCXFireworksAI } from './providers/fireworksai';
+import { NorthCXFishAudioAI } from './providers/fishaudio';
+import { NorthCXGiteeAI } from './providers/giteeai';
+import { NorthCXGithubAI } from './providers/github';
+import { NorthCXGithubCopilotAI } from './providers/githubCopilot';
+import { NorthCXGLMCodingPlanAI } from './providers/glmCodingPlan';
+import { NorthCXGoogleAI } from './providers/google';
+import { NorthCXGroq } from './providers/groq';
+import { NorthCXHigressAI } from './providers/higress';
+import { NorthCXHuggingFaceAI } from './providers/huggingface';
+import { NorthCXHunyuanAI } from './providers/hunyuan';
+import { NorthCXInfiniAI } from './providers/infiniai';
+import { NorthCXInternLMAI } from './providers/internlm';
+import { NorthCXJinaAI } from './providers/jina';
+import { NorthCXKimiCodingPlanAI } from './providers/kimiCodingPlan';
+import { NorthCXLMStudioAI } from './providers/lmstudio';
+import { NorthCXLongCatAI } from './providers/longcat';
+import { NorthCXMagpieAI } from './providers/magpie';
+import { NorthCXMetaAI } from './providers/meta';
+import { NorthCXMinimaxAI } from './providers/minimax';
+import { NorthCXMinimaxCodingPlanAI } from './providers/minimaxCodingPlan';
+import { NorthCXMistralAI } from './providers/mistral';
+import { NorthCXModelScopeAI } from './providers/modelscope';
+import { NorthCXMoonshotAI } from './providers/moonshot';
+import { NorthCXNebiusAI } from './providers/nebius';
+import { NorthCXNewAPIAI } from './providers/newapi';
+import { NorthCXAI } from './providers/northcx';
+import { NorthCXNovitaAI } from './providers/novita';
+import { NorthCXNvidiaAI } from './providers/nvidia';
+import { NorthCXOllamaAI } from './providers/ollama';
+import { NorthCXOllamaCloudAI } from './providers/ollamacloud';
+import { NorthCXOpenAI } from './providers/openai';
+import { NorthCXOpenCodeCodingPlanAI } from './providers/opencodeCodingPlan';
+import { NorthCXOpenCodeZenAI } from './providers/opencodeZen';
+import { NorthCXOpenRouterAI } from './providers/openrouter';
+import { NorthCXPerplexityAI } from './providers/perplexity';
+import { NorthCXPPIOAI } from './providers/ppio';
+import { NorthCXQiniuAI } from './providers/qiniu';
+import { NorthCXQwenAI } from './providers/qwen';
+import { NorthCXReplicateAI } from './providers/replicate';
+import { NorthCXSambaNovaAI } from './providers/sambanova';
+import { NorthCXSearch1API } from './providers/search1api';
+import { NorthCXSenseNovaAI } from './providers/sensenova';
+import { NorthCXSiliconCloudAI } from './providers/siliconcloud';
+import { NorthCXSparkAI } from './providers/spark';
+import { NorthCXStepfunAI } from './providers/stepfun';
+import { NorthCXStraicoAI } from './providers/straico';
+import { NorthCXStreamLakeAI } from './providers/streamlake';
+import { NorthCXSuperGrokAI } from './providers/superGrok';
+import { NorthCXTaichuAI } from './providers/taichu';
+import { NorthCXTencentCloudAI } from './providers/tencentcloud';
+import { NorthCXTogetherAI } from './providers/togetherai';
+import { NorthCXTypeSafeAI } from './providers/typesafe';
+import { NorthCXUnslothAI } from './providers/unsloth';
+import { NorthCXUpstageAI } from './providers/upstage';
+import { NorthCXV0AI } from './providers/v0';
+import { NorthCXVercelAIGatewayAI } from './providers/vercelaigateway';
+import { NorthCXVLLMAI } from './providers/vllm';
+import { NorthCXVolcengineAI } from './providers/volcengine';
+import { NorthCXVolcengineCodingPlanAI } from './providers/volcengineCodingPlan';
+import { NorthCXWenxinAI } from './providers/wenxin';
+import { NorthCXXAI } from './providers/xai';
+import { NorthCXXiaomiMiMoAI } from './providers/xiaomimimo';
+import { NorthCXXinferenceAI } from './providers/xinference';
+import { NorthCXZenMuxAI } from './providers/zenmux';
+import { NorthCXZeroOneAI } from './providers/zeroone';
+import { NorthCXZhipuAI } from './providers/zhipu';
 
 export const providerRuntimeMap = {
-  ai21: LobeAi21AI,
-  ai302: Lobe302AI,
-  ai360: LobeAi360AI,
-  aihubmix: LobeAiHubMixAI,
-  akashchat: LobeAkashChatAI,
-  antgroup: LobeAntGroupAI,
-  anthropic: LobeAnthropicAI,
-  bailiancodingplan: LobeBailianCodingPlanAI,
-  azure: LobeAzureOpenAI,
-  azureai: LobeAzureAI,
-  baichuan: LobeBaichuanAI,
-  bedrock: LobeBedrockAI,
-  bfl: LobeBflAI,
-  cerebras: LobeCerebrasAI,
-  chatgpt: LobeChatGPTAI,
-  cloudflare: LobeCloudflareAI,
-  cohere: LobeCohereAI,
-  cometapi: LobeCometAPIAI,
-  comfyui: LobeComfyUI,
-  deepseek: LobeDeepSeekAI,
-  doubaospeech: LobeDoubaoSpeechAI,
-  elevenlabs: LobeElevenLabsAI,
-  fal: LobeFalAI,
-  fireworksai: LobeFireworksAI,
-  fishaudio: LobeFishAudioAI,
-  giteeai: LobeGiteeAI,
-  github: LobeGithubAI,
-  githubcopilot: LobeGithubCopilotAI,
-  google: LobeGoogleAI,
-  glmcodingplan: LobeGLMCodingPlanAI,
-  groq: LobeGroq,
-  higress: LobeHigressAI,
-  huggingface: LobeHuggingFaceAI,
-  hunyuan: LobeHunyuanAI,
-  infiniai: LobeInfiniAI,
-  internlm: LobeInternLMAI,
-  jina: LobeJinaAI,
-  kimicodingplan: LobeKimiCodingPlanAI,
-  lmstudio: LobeLMStudioAI,
-  lobehub: LobeHubAI,
-  longcat: LobeLongCatAI,
-  magpie: LobeMagpieAI,
-  meta: LobeMetaAI,
-  minimax: LobeMinimaxAI,
-  minimaxcodingplan: LobeMinimaxCodingPlanAI,
-  mistral: LobeMistralAI,
-  modelscope: LobeModelScopeAI,
-  moonshot: LobeMoonshotAI,
-  nebius: LobeNebiusAI,
-  newapi: LobeNewAPIAI,
-  novita: LobeNovitaAI,
-  nvidia: LobeNvidiaAI,
-  ollama: LobeOllamaAI,
-  ollamacloud: LobeOllamaCloudAI,
-  opencodecodingplan: LobeOpenCodeCodingPlanAI,
-  opencodezen: LobeOpenCodeZenAI,
-  openai: LobeOpenAI,
-  openrouter: LobeOpenRouterAI,
-  perplexity: LobePerplexityAI,
-  ppio: LobePPIOAI,
-  qiniu: LobeQiniuAI,
-  qwen: LobeQwenAI,
-  replicate: LobeReplicateAI,
-  router: LobeNewAPIAI,
-  sambanova: LobeSambaNovaAI,
-  search1api: LobeSearch1API,
-  sensenova: LobeSenseNovaAI,
-  siliconcloud: LobeSiliconCloudAI,
-  spark: LobeSparkAI,
-  stepfun: LobeStepfunAI,
-  straico: LobeStraicoAI,
-  streamlake: LobeStreamLakeAI,
-  supergrok: LobeSuperGrokAI,
-  taichu: LobeTaichuAI,
-  tencentcloud: LobeTencentCloudAI,
-  togetherai: LobeTogetherAI,
-  typesafe: LobeTypeSafeAI,
-  unsloth: LobeUnslothAI,
-  upstage: LobeUpstageAI,
-  v0: LobeV0AI,
-  vercelaigateway: LobeVercelAIGatewayAI,
-  vllm: LobeVLLMAI,
-  volcengine: LobeVolcengineAI,
-  volcenginecodingplan: LobeVolcengineCodingPlanAI,
-  wenxin: LobeWenxinAI,
-  xai: LobeXAI,
-  xiaomimimo: LobeXiaomiMiMoAI,
-  xinference: LobeXinferenceAI,
-  zenmux: LobeZenMuxAI,
-  zeroone: LobeZeroOneAI,
-  zhipu: LobeZhipuAI,
+  ai21: NorthCXAi21AI,
+  ai302: NorthCX302AI,
+  ai360: NorthCXAi360AI,
+  aihubmix: NorthCXAiHubMixAI,
+  akashchat: NorthCXAkashChatAI,
+  antgroup: NorthCXAntGroupAI,
+  anthropic: NorthCXAnthropicAI,
+  bailiancodingplan: NorthCXBailianCodingPlanAI,
+  azure: NorthCXAzureOpenAI,
+  azureai: NorthCXAzureAI,
+  baichuan: NorthCXBaichuanAI,
+  bedrock: NorthCXBedrockAI,
+  bfl: NorthCXBflAI,
+  cerebras: NorthCXCerebrasAI,
+  chatgpt: NorthCXGPTAI,
+  cloudflare: NorthCXCloudflareAI,
+  cohere: NorthCXCohereAI,
+  cometapi: NorthCXCometAPIAI,
+  comfyui: NorthCXComfyUI,
+  deepseek: NorthCXDeepSeekAI,
+  doubaospeech: NorthCXDoubaoSpeechAI,
+  elevenlabs: NorthCXElevenLabsAI,
+  fal: NorthCXFalAI,
+  fireworksai: NorthCXFireworksAI,
+  fishaudio: NorthCXFishAudioAI,
+  giteeai: NorthCXGiteeAI,
+  github: NorthCXGithubAI,
+  githubcopilot: NorthCXGithubCopilotAI,
+  google: NorthCXGoogleAI,
+  glmcodingplan: NorthCXGLMCodingPlanAI,
+  groq: NorthCXGroq,
+  higress: NorthCXHigressAI,
+  huggingface: NorthCXHuggingFaceAI,
+  hunyuan: NorthCXHunyuanAI,
+  infiniai: NorthCXInfiniAI,
+  internlm: NorthCXInternLMAI,
+  jina: NorthCXJinaAI,
+  kimicodingplan: NorthCXKimiCodingPlanAI,
+  lmstudio: NorthCXLMStudioAI,
+  northcx: NorthCXAI,
+  longcat: NorthCXLongCatAI,
+  magpie: NorthCXMagpieAI,
+  meta: NorthCXMetaAI,
+  minimax: NorthCXMinimaxAI,
+  minimaxcodingplan: NorthCXMinimaxCodingPlanAI,
+  mistral: NorthCXMistralAI,
+  modelscope: NorthCXModelScopeAI,
+  moonshot: NorthCXMoonshotAI,
+  nebius: NorthCXNebiusAI,
+  newapi: NorthCXNewAPIAI,
+  novita: NorthCXNovitaAI,
+  nvidia: NorthCXNvidiaAI,
+  ollama: NorthCXOllamaAI,
+  ollamacloud: NorthCXOllamaCloudAI,
+  opencodecodingplan: NorthCXOpenCodeCodingPlanAI,
+  opencodezen: NorthCXOpenCodeZenAI,
+  openai: NorthCXOpenAI,
+  openrouter: NorthCXOpenRouterAI,
+  perplexity: NorthCXPerplexityAI,
+  ppio: NorthCXPPIOAI,
+  qiniu: NorthCXQiniuAI,
+  qwen: NorthCXQwenAI,
+  replicate: NorthCXReplicateAI,
+  router: NorthCXNewAPIAI,
+  sambanova: NorthCXSambaNovaAI,
+  search1api: NorthCXSearch1API,
+  sensenova: NorthCXSenseNovaAI,
+  siliconcloud: NorthCXSiliconCloudAI,
+  spark: NorthCXSparkAI,
+  stepfun: NorthCXStepfunAI,
+  straico: NorthCXStraicoAI,
+  streamlake: NorthCXStreamLakeAI,
+  supergrok: NorthCXSuperGrokAI,
+  taichu: NorthCXTaichuAI,
+  tencentcloud: NorthCXTencentCloudAI,
+  togetherai: NorthCXTogetherAI,
+  typesafe: NorthCXTypeSafeAI,
+  unsloth: NorthCXUnslothAI,
+  upstage: NorthCXUpstageAI,
+  v0: NorthCXV0AI,
+  vercelaigateway: NorthCXVercelAIGatewayAI,
+  vllm: NorthCXVLLMAI,
+  volcengine: NorthCXVolcengineAI,
+  volcenginecodingplan: NorthCXVolcengineCodingPlanAI,
+  wenxin: NorthCXWenxinAI,
+  xai: NorthCXXAI,
+  xiaomimimo: NorthCXXiaomiMiMoAI,
+  xinference: NorthCXXinferenceAI,
+  zenmux: NorthCXZenMuxAI,
+  zeroone: NorthCXZeroOneAI,
+  zhipu: NorthCXZhipuAI,
 };

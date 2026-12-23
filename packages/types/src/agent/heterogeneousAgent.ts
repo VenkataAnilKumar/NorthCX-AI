@@ -473,7 +473,7 @@ export interface ExternalAgentCliDescriptor {
  *
  * Placeholders in `args` / `resumeArgs`:
  * - `{prompt}`: the turn's prompt (with the notify protocol appended when `reply` is `notify`);
- * - `{sessionId}`: LobeHub's stable key for the conversation (the topic, or the operation for a
+ * - `{sessionId}`: NorthCX's stable key for the conversation (the topic, or the operation for a
  *   group member), for agents that take a caller-chosen session id;
  * - `{agentId}`: the agent selected inside the external runtime (e.g. an OpenClaw agent name);
  * - `{resumeId}`: the session id the agent itself printed last turn (`session.capture`).
@@ -499,7 +499,7 @@ export interface ExternalAgentInvocation {
   session?: { capture: string; from: 'stderr' | 'stdout' };
 }
 
-/** A built-in external agent: a known runtime LobeHub can find, validate and run. */
+/** A built-in external agent: a known runtime NorthCX can find, validate and run. */
 export interface ExternalAgentDescriptor {
   cli: ExternalAgentCliDescriptor;
   invocation: ExternalAgentInvocation;
@@ -550,10 +550,10 @@ export type RemoteHeterogeneousAgentCliDescriptor = ExternalAgentCliDescriptor;
 export type RemoteHeterogeneousAgentDescriptor = ExternalAgentDescriptor;
 
 /**
- * A runtime LobeHub drives over a protocol instead of parsing a CLI's JSONL
+ * A runtime NorthCX drives over a protocol instead of parsing a CLI's JSONL
  * dialect — the DeepSeek Harness CLI (`dsh`) serving its `acp` profile over
  * stdio. The `dsh` executable is user-installed; nothing ships with
- * LobeHub.
+ * NorthCX.
  */
 export interface LocalRuntimeHeterogeneousAgentDescriptor {
   /** Executable the user installs; probed before the runtime is offered. */

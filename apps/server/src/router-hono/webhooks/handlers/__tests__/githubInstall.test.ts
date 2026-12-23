@@ -51,7 +51,7 @@ describe('githubInstall', () => {
       'https://github.com/apps/dev/installations/new?state=state-1',
     );
     expect(mocks.issueState).toHaveBeenCalledWith({
-      lobeUserId: userId,
+      northcxUserId: userId,
       returnTo: '/settings/integrations/github',
       workspaceId: null,
     });

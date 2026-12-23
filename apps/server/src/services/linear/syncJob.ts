@@ -10,14 +10,14 @@ import debug from 'debug';
 import type { LinearSyncJobRow } from '@/database/models/linear';
 import { LinearSyncJobModel, LinearSyncRuleModel } from '@/database/models/linear';
 import { ProjectModel } from '@/database/models/project';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { LinearApiError } from './client';
 import type { LinearFilterSyncResult } from './issueSync';
 import { LinearIssueSyncService, MAX_SKIPPED_ENTRIES } from './issueSync';
 import { getLinearAccessToken, LinearReconnectRequiredError } from './token';
 
-const log = debug('lobe-server:linear:sync-job');
+const log = debug('northcx-server:linear:sync-job');
 
 /**
  * A run that has not moved for this long was cut off (a deploy, a crashed
@@ -164,7 +164,7 @@ class LinearSyncJobError extends Error {
  */
 export class LinearSyncJobService {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
     private readonly continueJob?: ContinueLinearSyncJob,

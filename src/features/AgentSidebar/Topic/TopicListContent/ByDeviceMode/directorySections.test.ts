@@ -64,7 +64,7 @@ describe('groupTopicsByDirectory without directories', () => {
 
 describe('directorySectionTitle', () => {
   const directories = [
-    { id: 'dir-a', name: 'lobehub', path: '/Users/me/lobehub', projectName: 'LobeHub' },
+    { id: 'dir-a', name: 'northcx', path: '/Users/me/northcx', projectName: 'NorthCX' },
   ];
 
   it('names a project directory by its project and a bare folder by its last segment', () => {
@@ -73,7 +73,7 @@ describe('directorySectionTitle', () => {
       topic('p', { metadata: { workingDirectory: '/tmp/scratch/' } } as Partial<ChatTopic>),
     ])!;
 
-    expect(directorySectionTitle(project, directories, labels)).toBe('LobeHub');
+    expect(directorySectionTitle(project, directories, labels)).toBe('NorthCX');
     expect(directorySectionTitle(folder, directories, labels)).toBe('scratch');
   });
 

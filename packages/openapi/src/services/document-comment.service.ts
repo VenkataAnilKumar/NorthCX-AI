@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 
 import type { DocumentCommentItem } from '@northcx/types';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { documentCommentRouter } from '@/server/routers/lambda/documentComment';
 
 import { BaseService } from '../common/base.service';
@@ -47,7 +47,7 @@ const toComment = (item: DocumentCommentItem) => ({
 export class DocumentCommentRestService extends BaseService {
   private readonly ctx: { userId: string; workspaceId?: string };
 
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
     this.ctx = { userId: this.userId, workspaceId };
   }

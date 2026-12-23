@@ -1,5 +1,5 @@
 import { estimateChatCostFromTokens } from '@northcx/model-runtime/estimateChatCost';
-import type { LobeAgentChatConfig, MessagePromptCache, UIChatMessage } from '@northcx/types';
+import type { MessagePromptCache, NorthCXAgentChatConfig, UIChatMessage } from '@northcx/types';
 import { resolveToolMode } from '@northcx/types';
 import type { Pricing } from 'model-bank';
 
@@ -177,7 +177,7 @@ export const toChatConfigToolsEntries = (
     memory?: { enabled?: boolean };
     searchMode?: string;
     skillActivateMode?: string;
-    toolMode?: LobeAgentChatConfig['toolMode'];
+    toolMode?: NorthCXAgentChatConfig['toolMode'];
     useModelBuiltinSearch?: boolean;
   } | null,
 ): string[] => [

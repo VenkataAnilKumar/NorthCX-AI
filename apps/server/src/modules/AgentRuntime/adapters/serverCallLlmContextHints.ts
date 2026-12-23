@@ -13,7 +13,7 @@ import {
   resolveModelParams,
 } from '@northcx/mecha';
 import type { UIChatMessage } from '@northcx/types';
-import { type LobeDefaultAiModelListItem, ModelProvider } from 'model-bank';
+import { ModelProvider, type NorthCXDefaultAiModelListItem } from 'model-bank';
 
 import { loadModels } from '@/business/client/model-bank/loadModels';
 import { resolveExecutionModelId } from '@/business/server/resolveExecutionModel';
@@ -69,7 +69,7 @@ export const resolveModelExtendParamsForUser = async ({
 }: {
   aiModelModel: AiModelModel | undefined;
   /** Already-loaded model bank; callers on a hot path pass it to avoid a second load. */
-  builtinModels?: LobeDefaultAiModelListItem[];
+  builtinModels?: NorthCXDefaultAiModelListItem[];
   model: string;
   provider: string;
 }): Promise<ResolvedModelExtendParams> => {
@@ -201,13 +201,13 @@ export const resolveServerCallLlmContextHints = async ({
   const requestedDisplayName =
     requestedIdentity?.userModelRow?.displayName ??
     requestedIdentity?.modelCard?.displayName ??
-    (provider === ModelProvider.LobeHub
+    (provider === ModelProvider.NorthCX
       ? requestedIdentity?.canonicalModelCard?.displayName
       : undefined) ??
     undefined;
   const requestedKnowledgeCutoff =
     requestedIdentity?.modelCard?.knowledgeCutoff ??
-    (provider === ModelProvider.LobeHub
+    (provider === ModelProvider.NorthCX
       ? requestedIdentity?.canonicalModelCard?.knowledgeCutoff
       : undefined) ??
     undefined;

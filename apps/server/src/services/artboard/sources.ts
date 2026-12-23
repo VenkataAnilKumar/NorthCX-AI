@@ -1,10 +1,10 @@
-import { createMediaFileItemsFromMessage } from '@northcx/builtin-tool-lobe-agent';
+import { createMediaFileItemsFromMessage } from '@northcx/builtin-tool-northcx-agent';
 
 import { getCanvasPublishRuntimeUrl } from '@/business/server/canvasPublish';
 import { FileModel } from '@/database/models/file';
 import { MessageModel } from '@/database/models/message';
 import { WorkModel } from '@/database/models/work';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { createCanvasStorageService } from '@/server/services/canvas';
 import { buildCanvasPublishBundle } from '@/server/services/canvas/publish';
 import { FileService } from '@/server/services/file';
@@ -29,7 +29,7 @@ export interface ArtboardSourceScope {
 const MEDIA_REF_PATTERN = /^msg_[\da-z]+\.(?:audio|image|video)_\d+$/;
 
 export const createArtboardSourceResolver = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: ArtboardSourceScope,
 ): ArtboardSourceResolver => {
   const { userId, workspaceId } = scope;

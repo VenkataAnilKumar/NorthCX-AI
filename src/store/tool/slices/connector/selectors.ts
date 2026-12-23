@@ -52,7 +52,7 @@ const composioAccountId = (
 };
 
 /**
- * Whether an OAuth integration (a Composio or LobeHub catalog entry) lists under
+ * Whether an OAuth integration (a Composio or NorthCX catalog entry) lists under
  * a workspace connector page's tab. The entry carries no visibility; its
  * connector rows do.
  *

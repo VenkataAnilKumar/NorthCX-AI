@@ -33,7 +33,7 @@ export const RenameLocalFileInspector = memo<
     >
       {oldName && newName ? (
         <>
-          {t('builtins.lobe-local-system.apiName.renameLocalFile')} {oldName} →{' '}
+          {t('builtins.northcx-local-system.apiName.renameLocalFile')} {oldName} →{' '}
           <FileKindIcon
             className={stylex.props(styles.icon).className}
             filename={newName}
@@ -42,7 +42,7 @@ export const RenameLocalFileInspector = memo<
           <span className={highlightTextStyles.primary}>{newName}</span>
         </>
       ) : (
-        <span>{t('builtins.lobe-local-system.apiName.renameLocalFile')}</span>
+        <span>{t('builtins.northcx-local-system.apiName.renameLocalFile')}</span>
       )}
     </div>
   );

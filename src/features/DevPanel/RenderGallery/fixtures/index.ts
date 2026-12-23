@@ -2,7 +2,7 @@
 
 import { builtinTools } from '@northcx/builtin-tools';
 import { DEFAULT_INBOX_AVATAR, DEFAULT_INBOX_TITLE } from '@northcx/const';
-import type { BuiltinToolManifest, LobeChatPluginApi } from '@northcx/types';
+import type { BuiltinToolManifest, NorthCXPluginApi } from '@northcx/types';
 
 import type { ToolRenderFixture } from '../lifecycleMode';
 import { buildSchemaSample, humanize, single, type ToolsetFixtureModule } from './_helpers';
@@ -12,32 +12,32 @@ import devin from './devin';
 import github from './github';
 import kimiCode from './kimi-code';
 import linear from './linear';
-import lobeActivator from './lobe-activator';
-import lobeAgent from './lobe-agent';
-import lobeAgentBuilder from './lobe-agent-builder';
-import lobeAgentDocuments from './lobe-agent-documents';
-import lobeAgentManagement from './lobe-agent-management';
-import lobeBrowser from './lobe-browser';
-import lobeCloudSandbox from './lobe-cloud-sandbox';
-import lobeGroupAgentBuilder from './lobe-group-agent-builder';
-import lobeGroupManagement from './lobe-group-management';
-import lobeImageGeneration from './lobe-image-generation';
-import lobeKnowledgeBase from './lobe-knowledge-base';
-import lobeLocalSystem from './lobe-local-system';
-import lobeNotebook from './lobe-notebook';
-import lobePageAgent from './lobe-page-agent';
-import lobeSkillStore from './lobe-skill-store';
-import lobeSkills from './lobe-skills';
-import lobeTask from './lobe-task';
-import lobeUserInteraction from './lobe-user-interaction';
-import lobeUserMemory from './lobe-user-memory';
-import lobeWebBrowsing from './lobe-web-browsing';
-import { lobeAuv } from './lobeAuv';
+import northcxActivator from './northcx-activator';
+import northcxAgent from './northcx-agent';
+import northcxAgentBuilder from './northcx-agent-builder';
+import northcxAgentDocuments from './northcx-agent-documents';
+import northcxAgentManagement from './northcx-agent-management';
+import northcxBrowser from './northcx-browser';
+import northcxCloudSandbox from './northcx-cloud-sandbox';
+import northcxGroupAgentBuilder from './northcx-group-agent-builder';
+import northcxGroupManagement from './northcx-group-management';
+import northcxImageGeneration from './northcx-image-generation';
+import northcxKnowledgeBase from './northcx-knowledge-base';
+import northcxLocalSystem from './northcx-local-system';
+import northcxNotebook from './northcx-notebook';
+import northcxPageAgent from './northcx-page-agent';
+import northcxSkillStore from './northcx-skill-store';
+import northcxSkills from './northcx-skills';
+import northcxTask from './northcx-task';
+import northcxUserInteraction from './northcx-user-interaction';
+import northcxUserMemory from './northcx-user-memory';
+import northcxWebBrowsing from './northcx-web-browsing';
+import { northcxAuv } from './northcxAuv';
 
 export type { ToolRenderFixture, ToolRenderFixtureVariant } from '../lifecycleMode';
 
 export interface ToolRenderMeta {
-  api?: LobeChatPluginApi;
+  api?: NorthCXPluginApi;
   apiName: string;
   description?: string;
   identifier: string;
@@ -50,7 +50,7 @@ export const DEVTOOLS_GROUP_ID = 'devtools-preview-group';
 /**
  * Identity for the seeded Aggregate-preview conversation. The fixture messages
  * resolve their avatar/name through this agentId, so seeding `agentMap` with
- * this meta makes the preview turn read as "Lobe AI" instead of the
+ * this meta makes the preview turn read as "NorthCX AI" instead of the
  * unresolved-agent fallback ("Unnamed Assistant").
  */
 export const DEVTOOLS_AGENT_ID = 'devtools-render-gallery';
@@ -89,27 +89,27 @@ const toolsetModules: ToolsetFixtureModule[] = [
   github,
   kimiCode,
   linear,
-  lobeActivator,
-  lobeAgent,
-  lobeAgentBuilder,
-  lobeAgentDocuments,
-  lobeAgentManagement,
-  lobeAuv,
-  lobeBrowser,
-  lobeCloudSandbox,
-  lobeGroupAgentBuilder,
-  lobeGroupManagement,
-  lobeImageGeneration,
-  lobeKnowledgeBase,
-  lobeLocalSystem,
-  lobeNotebook,
-  lobePageAgent,
-  lobeSkillStore,
-  lobeSkills,
-  lobeTask,
-  lobeUserInteraction,
-  lobeUserMemory,
-  lobeWebBrowsing,
+  northcxActivator,
+  northcxAgent,
+  northcxAgentBuilder,
+  northcxAgentDocuments,
+  northcxAgentManagement,
+  northcxAuv,
+  northcxBrowser,
+  northcxCloudSandbox,
+  northcxGroupAgentBuilder,
+  northcxGroupManagement,
+  northcxImageGeneration,
+  northcxKnowledgeBase,
+  northcxLocalSystem,
+  northcxNotebook,
+  northcxPageAgent,
+  northcxSkillStore,
+  northcxSkills,
+  northcxTask,
+  northcxUserInteraction,
+  northcxUserMemory,
+  northcxWebBrowsing,
 ];
 
 const fixtureRegistry = new Map<string, ToolRenderFixture>();
@@ -129,7 +129,7 @@ const manifestByIdentifier = new Map<string, BuiltinToolManifest>(
 export const getToolRenderFixture = (
   identifier: string,
   apiName: string,
-  api?: LobeChatPluginApi,
+  api?: NorthCXPluginApi,
 ): ToolRenderFixture => {
   const fixture = fixtureRegistry.get(`${identifier}:${apiName}`);
   if (fixture) return fixture;

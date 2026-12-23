@@ -4,7 +4,7 @@ import { AcceptanceReviewModel } from '@/database/models/acceptanceReview';
 import { GoalModel } from '@/database/models/goal';
 import { TaskModel } from '@/database/models/task';
 import { VerifyRunModel } from '@/database/models/verifyRun';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { buildReviewPlanItems } from '@/server/services/acceptanceReview/reviewPlan';
 import { reviewIdOfTask } from '@/server/services/acceptanceReview/roundContext';
 
@@ -13,7 +13,7 @@ import { VerifyPlanGeneratorService } from './planGenerator';
 import { attachTaskRunToAcceptance, resolveTaskAcceptance } from './taskAcceptance';
 import { releaseUndeliveredRound } from './undeliveredRound';
 
-const log = debug('lobe-server:verify-plan-instantiation');
+const log = debug('northcx-server:verify-plan-instantiation');
 
 export interface InstantiateVerifyPlanParams {
   operationId: string;
@@ -37,7 +37,7 @@ export interface InstantiateVerifyPlanParams {
  * and skips when a plan already exists (recordStart can re-fire).
  */
 export const instantiateVerifyPlanOnStart = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   params: InstantiateVerifyPlanParams,
   workspaceId?: string,
@@ -56,7 +56,7 @@ export const instantiateVerifyPlanOnStart = async (
 };
 
 const instantiatePlan = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   params: InstantiateVerifyPlanParams,
   workspaceId?: string,

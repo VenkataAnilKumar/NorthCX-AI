@@ -65,7 +65,7 @@ BotRoutes.post(
       agentId: 'agt_xxxxxxxx',
       applicationId: 'my-support-bot',
       credentials: {
-        callbackUrl: 'https://example.com/lobehub/callback',
+        callbackUrl: 'https://example.com/northcx/callback',
         signingSecret: 'whsec_replace_with_at_least_32_random_chars',
       },
       platform: 'webhook',

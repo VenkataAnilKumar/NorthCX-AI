@@ -3,5 +3,5 @@
 import { createWriteLocalFileInspector } from '@northcx/shared-tool-ui/inspectors';
 
 export const WriteLocalFileInspector = createWriteLocalFileInspector(
-  'builtins.lobe-local-system.apiName.writeLocalFile',
+  'builtins.northcx-local-system.apiName.writeLocalFile',
 );

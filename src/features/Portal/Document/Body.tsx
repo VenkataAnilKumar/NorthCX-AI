@@ -35,7 +35,7 @@ const styles = stylex.create({
   content: {
     overflow: 'auto',
     flex: '1',
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
   // Width is handled by WideScreenContainer; keep only the scroll host.
   contentFull: { overflow: 'auto', flex: '1' },

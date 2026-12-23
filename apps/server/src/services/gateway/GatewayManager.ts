@@ -21,7 +21,7 @@ import {
 import { isBotAsleep } from './botSleep';
 import { BOT_RUNTIME_STATUSES, updateBotRuntimeStatus } from './runtimeStatus';
 
-const log = debug('lobe-server:bot-gateway');
+const log = debug('northcx-server:bot-gateway');
 
 export interface GatewayManagerConfig {
   definitions: PlatformDefinition[];

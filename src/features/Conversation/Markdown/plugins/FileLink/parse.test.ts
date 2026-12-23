@@ -9,7 +9,7 @@ import {
   resolveAppOrigin,
 } from './parse';
 
-const ORIGIN = 'https://app.lobehub.com';
+const ORIGIN = 'https://app.example.com';
 
 describe('parseFileLinkHref', () => {
   it('matches a same-origin absolute file proxy link', () => {
@@ -37,32 +37,21 @@ describe('parseFileLinkHref', () => {
     expect(parseFileLinkHref('https://example.com/f/not-ours', ORIGIN)).toBeNull();
   });
 
-  it('treats the official cloud hosts as one app', () => {
-    // Desktop cloud mode classifies against the gateway apex, while links
-    // written earlier still point at app.lobehub.com.
+  it('does not treat another subdomain as the app', () => {
     expect(
-      parseFileLinkHref('https://app.lobehub.com/f/file_abc123', 'https://lobehub.com')?.fileId,
-    ).toBe('file_abc123');
-    expect(
-      parseFileLinkHref('https://lobehub.com/f/file_abc123', 'https://app.lobehub.com')?.fileId,
-    ).toBe('file_abc123');
-  });
-
-  it('does not treat other official subdomains as the app', () => {
-    expect(
-      parseFileLinkHref('https://staging.app.lobehub.com/f/file_abc123', 'https://lobehub.com'),
+      parseFileLinkHref('https://staging.app.example.com/f/file_abc123', 'https://example.com'),
     ).toBeNull();
     expect(
       parseFileLinkHref(
-        'https://device-gateway.lobehub.com/f/file_abc123',
-        'https://app.lobehub.com',
+        'https://device-gateway.example.com/f/file_abc123',
+        'https://app.example.com',
       ),
     ).toBeNull();
   });
 
   it('does not treat a look-alike host as the official cloud', () => {
     expect(
-      parseFileLinkHref('https://lobehub.com.evil.example/f/file_abc123', 'https://lobehub.com'),
+      parseFileLinkHref('https://example.com.evil.example/f/file_abc123', 'https://example.com'),
     ).toBeNull();
   });
 
@@ -89,27 +78,23 @@ describe('parseFileLinkHref Docs file links', () => {
   // Regression: `lh file upload` prints `/resource/file/<id>` (and printed
   // `/resource?file=<id>` before), which left the chat for the Docs page
   // instead of previewing beside the conversation.
-  it('matches the Docs file path the CLI prints', () => {
-    expect(parseFileLinkHref('https://lobehub.com/resource/file/file_ynz', ORIGIN)).toEqual({
+  it('matches the Docs file path', () => {
+    expect(parseFileLinkHref(`${ORIGIN}/resource/file/file_ynz`, ORIGIN)).toEqual({
       fileId: 'file_ynz',
       proxyHref: '/f/file_ynz',
       scope: 'active',
     });
   });
 
-  // Regression: an absolute `https://app.lobehub.com/f/x` previewed from a page
+  // Regression: an absolute `https://app.example.com/f/x` previewed from a page
   // on another origin redirects cross-origin with a tainted Origin, so the
   // bucket refuses the preview's `fetch` of a text file.
   it('keeps the proxy root-relative so it resolves on the reading page', () => {
-    expect(
-      parseFileLinkHref('https://app.lobehub.com/f/file_ynz', 'https://lobehub.com')?.proxyHref,
-    ).toBe('/f/file_ynz');
+    expect(parseFileLinkHref(`${ORIGIN}/f/file_ynz`, ORIGIN)?.proxyHref).toBe('/f/file_ynz');
   });
 
   it('matches the legacy ?file= Docs link and a library item', () => {
-    expect(parseFileLinkHref('https://lobehub.com/resource?file=file_ynz', ORIGIN)?.fileId).toBe(
-      'file_ynz',
-    );
+    expect(parseFileLinkHref(`${ORIGIN}/resource?file=file_ynz`, ORIGIN)?.fileId).toBe('file_ynz');
     expect(parseFileLinkHref('/resource/library/kb_1?file=file_ynz', ORIGIN)).toEqual({
       fileId: 'file_ynz',
       proxyHref: '/f/file_ynz',
@@ -174,7 +159,9 @@ describe('parseFileLinkHref Docs file links', () => {
   });
 
   it('does not match a Docs path on a foreign host', () => {
-    expect(parseFileLinkHref('https://example.com/resource/file/file_ynz', ORIGIN)).toBeNull();
+    expect(
+      parseFileLinkHref('https://elsewhere.example/resource/file/file_ynz', ORIGIN),
+    ).toBeNull();
   });
 });
 

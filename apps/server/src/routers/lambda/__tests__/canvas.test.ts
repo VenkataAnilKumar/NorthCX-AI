@@ -24,7 +24,7 @@ const publishing = vi.hoisted(() => ({
   ),
   publish: vi.fn(async (_params: any) => ({
     deploymentId: 'dep_1',
-    url: 'https://cost.lobehub.sites',
+    url: 'https://cost.sites.example.com',
   })),
 }));
 
@@ -128,7 +128,7 @@ beforeEach(async () => {
       metadata: metadata(key),
       title: 'Cost report',
       toolCallId: `call-${index}`,
-      toolIdentifier: 'lobe-canvas',
+      toolIdentifier: 'northcx-canvas',
       toolName: 'createCanvas',
     });
   }
@@ -176,7 +176,7 @@ describe('canvasRouter.getVersion', () => {
       metadata: metadata('ws'),
       title: 'Shared',
       toolCallId: 'call-ws',
-      toolIdentifier: 'lobe-canvas',
+      toolIdentifier: 'northcx-canvas',
       toolName: 'createCanvas',
     });
 
@@ -225,7 +225,7 @@ describe('canvasRouter.publish', () => {
     const first = await caller().publish({ canvasId: 'cvs_1' });
     await caller().publish({ canvasId: 'cvs_1' });
 
-    expect(first).toMatchObject({ publishedVersion: 2, url: 'https://cost.lobehub.sites' });
+    expect(first).toMatchObject({ publishedVersion: 2, url: 'https://cost.sites.example.com' });
     expect(publishing.publish.mock.calls[0][0]).toMatchObject({
       canvasId: 'cvs_1',
       deploymentId: undefined,
@@ -238,7 +238,7 @@ describe('canvasRouter.publish', () => {
     expect(publishing.publish.mock.calls[1][0].deploymentId).toBe('dep_1');
     expect(await caller().getVersion({ canvasId: 'cvs_1' })).toMatchObject({
       canPublish: true,
-      publishedUrl: 'https://cost.lobehub.sites',
+      publishedUrl: 'https://cost.sites.example.com',
       publishedVersion: 2,
     });
   });
@@ -282,7 +282,7 @@ describe('canvasRouter.publish', () => {
     await caller().publish({ canvasId: 'cvs_1', deploymentId: 'dep_once', version: 1 });
     expect(publishing.publish.mock.calls.at(-1)?.[0].deploymentId).toBe('dep_once');
     expect(await caller().getVersion({ canvasId: 'cvs_1' })).toMatchObject({
-      publishedUrl: 'https://cost.lobehub.sites',
+      publishedUrl: 'https://cost.sites.example.com',
       publishedVersion: 2,
     });
   });
@@ -357,7 +357,7 @@ describe('canvasRouter.runAgentTool', () => {
     const result = await caller().runAgentTool({ apiName: 'readCanvasGuide', args: {} });
 
     expect(result.output).toMatchObject({ state: { guideRead: true }, success: true });
-    expect(result.output.content).toContain('lobe-');
+    expect(result.output.content).toContain('northcx-');
     expect(result.intent).toBeUndefined();
   });
 

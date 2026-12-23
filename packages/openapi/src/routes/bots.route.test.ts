@@ -71,15 +71,15 @@ const AGENT = 'bot-route-agent';
 const STRANGER_AGENT = 'bot-route-stranger-agent';
 const WORKSPACE_AGENT = 'bot-route-ws-agent';
 
-/** `sk-lh-` + 16 lowercase alphanumerics — the format the auth middleware checks. */
-const WRITE_KEY = 'sk-lh-botwriteowner001';
-const READ_KEY = 'sk-lh-botreadowner0001';
-const OTHER_SCOPE_KEY = 'sk-lh-botchatowner0001';
-const STRANGER_KEY = 'sk-lh-botstranger00001';
-const WORKSPACE_KEY = 'sk-lh-botworkspace0001';
+/** `sk-ncx-` + 16 lowercase alphanumerics — the format the auth middleware checks. */
+const WRITE_KEY = 'sk-ncx-botwriteowner001';
+const READ_KEY = 'sk-ncx-botreadowner0001';
+const OTHER_SCOPE_KEY = 'sk-ncx-botchatowner0001';
+const STRANGER_KEY = 'sk-ncx-botstranger00001';
+const WORKSPACE_KEY = 'sk-ncx-botworkspace0001';
 
 const SECRET = 'whsec_route_test_secret_0123456789abcdef';
-const CALLBACK = 'https://example.com/lobehub/callback';
+const CALLBACK = 'https://example.com/northcx/callback';
 
 const call = (
   path: string,
@@ -405,8 +405,8 @@ describe('bot routes: happy paths', () => {
       verifyInboundSignature({
         body,
         secret: SECRET,
-        signature: init.headers['X-LobeHub-Signature'],
-        timestamp: init.headers['X-LobeHub-Timestamp'],
+        signature: init.headers['X-NorthCX-Signature'],
+        timestamp: init.headers['X-NorthCX-Timestamp'],
       }),
     ).toEqual({ ok: true });
 
@@ -446,6 +446,6 @@ describe('bot routes: happy paths', () => {
       },
       type: 'bot.message.created',
     });
-    expect(init.headers['X-LobeHub-Event-Type']).toBe('bot.message.created');
+    expect(init.headers['X-NorthCX-Event-Type']).toBe('bot.message.created');
   });
 });

@@ -21,7 +21,7 @@ const makeContext = (overrides: Partial<ToolExecutionContext> = {}): ToolExecuti
     deviceId: 'device-a',
     instructionPaths: ['/repo/AGENTS.md'],
     knownDirs: ['/repo', '/'],
-    skillNames: ['lobehub'],
+    skillNames: ['northcx'],
   },
   operationId: 'op-1',
   serverDB: {} as any,
@@ -53,7 +53,7 @@ const webScan = {
       scope: 'project',
     },
     // Already in the run's pool under the same name: never shadows it.
-    { description: 'Other', name: 'LobeHub', path: '/x/SKILL.md', scope: 'project' },
+    { description: 'Other', name: 'NorthCX', path: '/x/SKILL.md', scope: 'project' },
     { description: '', name: 'no-description', path: '/y/SKILL.md', scope: 'project' },
   ],
 };

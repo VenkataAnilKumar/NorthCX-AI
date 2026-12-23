@@ -4,7 +4,7 @@ import { redisService } from '@/server/services/redis';
 
 import { AGENT_SIGNAL_DEFAULTS } from './constants';
 
-const log = debug('lobe-server:agent-signal:budget');
+const log = debug('northcx-server:agent-signal:budget');
 
 /**
  * Per-user daily budgets Agent Signal enforces.

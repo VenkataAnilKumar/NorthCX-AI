@@ -10,7 +10,7 @@ import { ICON_SIZE } from '@/const/iconSize';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 
-import LobeMessage from '../components/LobeMessage';
+import NorthCXMessage from '../components/NorthCXMessage';
 import type { InterestAreaKey } from '../config';
 import { INTEREST_AREAS } from '../config';
 
@@ -82,7 +82,7 @@ const InterestsStep = memo<InterestsStepProps>(({ onBack, onNext }) => {
 
   return (
     <Flexbox gap={16}>
-      <LobeMessage
+      <NorthCXMessage
         sentences={[t('interests.title'), t('interests.title2'), t('interests.title3')]}
       />
       <Flexbox horizontal align={'center'} gap={12} wrap={'wrap'}>

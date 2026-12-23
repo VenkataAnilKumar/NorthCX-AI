@@ -11,7 +11,7 @@ import type { ModelUsage, OpenAIChatMessage } from '@northcx/types';
 import { RequestTrigger } from '@northcx/types';
 import type { ReasoningEffortLevel } from 'model-bank/aiModel';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AiGenerationService } from '@/server/services/aiGeneration';
 import { getLLMGenerationTracingService } from '@/server/services/llmGenerationTracing';
 import { after } from '@/server/utils/scheduleAfterResponse';
@@ -108,7 +108,7 @@ export class TextGenerationRestService extends BaseService {
   private readonly provenance: GenerationProvenance;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string | null,
     workspaceId?: string,
     provenance: GenerationProvenance = {},

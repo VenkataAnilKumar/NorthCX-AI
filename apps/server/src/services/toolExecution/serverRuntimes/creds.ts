@@ -27,7 +27,7 @@ import { resolveContentWorkspaceId } from './resolveWorkspaceScope';
 import { createSandboxMarketService } from './sandboxMarket';
 import { type ServerRuntimeRegistration } from './types';
 
-const log = debug('lobe-server:creds-runtime');
+const log = debug('northcx-server:creds-runtime');
 
 /**
  * The sandbox the topic's tool calls run in, resolved the same way the
@@ -57,7 +57,7 @@ export class ServerCredsService implements ICredsService {
     options: {
       /**
        * Belt-and-braces guard: true for an Agent Share visitor's run
-       * (`context.agentShareVisitor` set). `lobe-creds` is already absent from
+       * (`context.agentShareVisitor` set). `northcx-creds` is already absent from
        * `AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS`, so this runtime should never
        * be constructed for a visitor in the first place — but `injectCreds`
        * refuses again here too, so the guarantee that the creator's decrypted

@@ -15,7 +15,7 @@ const styles = stylex.create({
   container: {
     cursor: 'pointer',
     paddingBlock: '8px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderRadius: '8px',
     color: cssVar.colorText,
   },

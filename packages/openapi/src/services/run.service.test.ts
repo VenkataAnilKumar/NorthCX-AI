@@ -154,7 +154,7 @@ const approvalState = {
       apiName: 'runCommand',
       arguments: '{"cmd":"ls"}',
       id: 'call-1',
-      identifier: 'lobe-local-system',
+      identifier: 'northcx-local-system',
     },
   ],
   status: 'waiting_for_human',
@@ -223,12 +223,18 @@ describe('toRunStatus', () => {
     ['running', { status: 'waiting_for_human' }, 'waiting_for_human'],
     [
       'running',
-      { pendingToolsCalling: [{ identifier: 'lobe-client-fn' }], status: 'waiting_for_async_tool' },
+      {
+        pendingToolsCalling: [{ identifier: 'northcx-client-fn' }],
+        status: 'waiting_for_async_tool',
+      },
       'waiting_for_tool_results',
     ],
     [
       'running',
-      { pendingToolsCalling: [{ identifier: 'lobe-sub-agent' }], status: 'waiting_for_async_tool' },
+      {
+        pendingToolsCalling: [{ identifier: 'northcx-sub-agent' }],
+        status: 'waiting_for_async_tool',
+      },
       'waiting_for_async_tool',
     ],
     ['waiting_for_client', null, 'running'],
@@ -384,7 +390,7 @@ describe('RunRestService.resolveIntervention', () => {
           apiName: 'askUserQuestion',
           arguments: '{}',
           id: 'call-1',
-          identifier: 'lobe-user-interaction',
+          identifier: 'northcx-user-interaction',
         },
       ],
     });

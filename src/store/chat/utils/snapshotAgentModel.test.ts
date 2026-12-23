@@ -38,7 +38,7 @@ const seedAgent = (id: string, config: Record<string, any>) => {
 };
 
 describe('takeNewTopicModel', () => {
-  const carried = { model: 'gemini-4-argon', provider: 'lobehub' };
+  const carried = { model: 'gemini-4-argon', provider: 'northcx' };
   const storeWith = (agentId: string) => {
     const store = {
       pendingNewTopicModel: { agentId, ...carried } as { agentId: string } & typeof carried,

@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { Ai360ModelCard } from './index';
-import { LobeAi360AI, params } from './index';
+import { NorthCXAi360AI, params } from './index';
 
 const createModel = (id: string, maxTokens: number, totalTokens: number): Ai360ModelCard => ({
   id,
@@ -14,11 +14,11 @@ const createModelsClient = (data: Ai360ModelCard[]) => ({
   models: { list: vi.fn().mockResolvedValue({ data }) },
 });
 
-describe('LobeAi360AI - custom features', () => {
-  let instance: InstanceType<typeof LobeAi360AI>;
+describe('NorthCXAi360AI - custom features', () => {
+  let instance: InstanceType<typeof NorthCXAi360AI>;
 
   beforeEach(() => {
-    instance = new LobeAi360AI({ apiKey: 'test_api_key' });
+    instance = new NorthCXAi360AI({ apiKey: 'test_api_key' });
     vi.spyOn(instance['client'].chat.completions, 'create').mockResolvedValue(
       new ReadableStream() as any,
     );
@@ -245,18 +245,18 @@ describe('LobeAi360AI - custom features', () => {
       expect(model.reasoning).toBe(true);
     });
 
-    it('should merge with LOBE_DEFAULT_MODEL_LIST for known models', async () => {
+    it('should merge with NORTHCX_DEFAULT_MODEL_LIST for known models', async () => {
       const mockClient = createModelsClient([createModel('360gpt-pro', 4096, 8192)]);
 
       const models = await params.models!({ client: mockClient as any });
       const model = models[0];
 
-      // Known models from LOBE_DEFAULT_MODEL_LIST should have displayName and enabled flag
+      // Known models from NORTHCX_DEFAULT_MODEL_LIST should have displayName and enabled flag
       expect(model.displayName).toBeDefined();
       expect(model.enabled).toBeDefined();
     });
 
-    it('should handle models not in LOBE_DEFAULT_MODEL_LIST', async () => {
+    it('should handle models not in NORTHCX_DEFAULT_MODEL_LIST', async () => {
       const mockClient = createModelsClient([createModel('unknown-model', 2048, 4096)]);
 
       const models = await params.models!({ client: mockClient as any });
@@ -267,7 +267,7 @@ describe('LobeAi360AI - custom features', () => {
       expect(model.enabled).toBe(false);
     });
 
-    it('should inherit abilities from LOBE_DEFAULT_MODEL_LIST', async () => {
+    it('should inherit abilities from NORTHCX_DEFAULT_MODEL_LIST', async () => {
       const mockClient = createModelsClient([createModel('360gpt-pro', 4096, 8192)]);
 
       const models = await params.models!({ client: mockClient as any });
@@ -344,13 +344,13 @@ describe('LobeAi360AI - custom features', () => {
       expect(model.vision).toBe(false);
     });
 
-    it('should handle case-insensitive model ID matching with LOBE_DEFAULT_MODEL_LIST', async () => {
+    it('should handle case-insensitive model ID matching with NORTHCX_DEFAULT_MODEL_LIST', async () => {
       const mockClient = createModelsClient([createModel('360GPT-PRO', 4096, 8192)]);
 
       const models = await params.models!({ client: mockClient as any });
       const model = models[0];
 
-      // Should match case-insensitively with LOBE_DEFAULT_MODEL_LIST
+      // Should match case-insensitively with NORTHCX_DEFAULT_MODEL_LIST
       expect(model.id).toBe('360GPT-PRO');
       expect(model.displayName).toBeDefined();
     });
@@ -407,7 +407,7 @@ describe('LobeAi360AI - custom features', () => {
       const models = await params.models!({ client: mockClient as any });
       const model = models[0];
 
-      // Should detect reasoning from keyword even if not in LOBE_DEFAULT_MODEL_LIST
+      // Should detect reasoning from keyword even if not in NORTHCX_DEFAULT_MODEL_LIST
       expect(model.reasoning).toBe(true);
     });
 
@@ -423,7 +423,7 @@ describe('LobeAi360AI - custom features', () => {
     });
   });
 
-  describe('LobeAi360AI instance - integration tests', () => {
+  describe('NorthCXAi360AI instance - integration tests', () => {
     it('should add web_search tool when enabledSearch is true', async () => {
       await instance.chat({
         messages: [{ content: 'Hello', role: 'user' }],
@@ -521,9 +521,9 @@ describe('LobeAi360AI - custom features', () => {
   });
 
   describe('exports', () => {
-    it('should export LobeAi360AI class', () => {
-      expect(LobeAi360AI).toBeDefined();
-      expect(typeof LobeAi360AI).toBe('function');
+    it('should export NorthCXAi360AI class', () => {
+      expect(NorthCXAi360AI).toBeDefined();
+      expect(typeof NorthCXAi360AI).toBe('function');
     });
 
     it('should export params with all required properties', () => {

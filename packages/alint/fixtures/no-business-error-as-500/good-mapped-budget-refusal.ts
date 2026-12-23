@@ -1,6 +1,6 @@
 // Fixture: a user-triggered model call whose runtime refusal is mapped to its
 // spec status (402/429/403), so an out-of-credits reader gets a 4xx, not a 500.
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { getErrorCodeSpec } from '@northcx/model-runtime';
 import { TRPCError } from '@trpc/server';
 
@@ -12,7 +12,7 @@ import { getTRPCErrorCodeFromStatus } from './status';
 
 /** Summarizes a document for the reader who asked (`document.summarize`), on their quota. */
 export const summarizeDocument = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   { content, userId, workspaceId }: { content: string; userId: string; workspaceId?: string },
 ) => {
   const runtime = await initModelRuntimeFromDB(db, userId, DEFAULT_MINI_PROVIDER, workspaceId);

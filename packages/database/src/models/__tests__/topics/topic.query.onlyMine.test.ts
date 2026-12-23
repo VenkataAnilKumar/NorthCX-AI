@@ -2,13 +2,13 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { agents, chatGroups, messages, topics, users, workspaces } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { TopicModel } from '../../topic';
 
 const userId = 'topic-only-mine-user';
 const userId2 = 'topic-only-mine-user-2';
 const workspaceId = 'topic-only-mine-workspace';
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const topicModel = new TopicModel(serverDB, userId, workspaceId);
 const isServerDB = process.env.TEST_SERVER_DB === '1';
 

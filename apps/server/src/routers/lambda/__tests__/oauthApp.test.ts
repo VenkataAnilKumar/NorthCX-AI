@@ -61,7 +61,7 @@ const webApp = {
   clientSecret: 'iv:tag:cipher',
   id: 'lca_app',
   name: 'Develop Center',
-  redirectUris: ['https://dc.lobehub.com/callback'],
+  redirectUris: ['https://dc.example.com/callback'],
 };
 
 describe('oauthAppRouter', () => {
@@ -87,7 +87,7 @@ describe('oauthAppRouter', () => {
 
       const created = await caller().create({
         name: 'Develop Center',
-        redirectUris: ['https://dc.lobehub.com/callback'],
+        redirectUris: ['https://dc.example.com/callback'],
         type: 'web',
       });
 
@@ -101,7 +101,7 @@ describe('oauthAppRouter', () => {
       const created = await caller().create({
         issueSecret: false,
         name: 'Develop Center',
-        redirectUris: ['https://dc.lobehub.com/callback'],
+        redirectUris: ['https://dc.example.com/callback'],
         type: 'web',
       });
 
@@ -119,9 +119,9 @@ describe('oauthAppRouter', () => {
     });
 
     it.each([
-      ['plain http on a public host', 'http://dc.lobehub.com/callback'],
-      ['a wildcard host', 'https://*.lobehub.com/callback'],
-      ['a fragment', 'https://dc.lobehub.com/callback#token'],
+      ['plain http on a public host', 'http://dc.example.com/callback'],
+      ['a wildcard host', 'https://*.example.com/callback'],
+      ['a fragment', 'https://dc.example.com/callback#token'],
       ['a relative path', '/callback'],
     ])('rejects %s', async (_label, redirectUri) => {
       await expect(
@@ -134,8 +134,8 @@ describe('oauthAppRouter', () => {
       await caller().create({
         name: 'Develop Center',
         redirectUris: [
-          ' https://dc.lobehub.com/callback ',
-          'https://dc.lobehub.com/callback',
+          ' https://dc.example.com/callback ',
+          'https://dc.example.com/callback',
           'http://localhost:3022/callback',
         ],
         type: 'web',
@@ -143,7 +143,7 @@ describe('oauthAppRouter', () => {
 
       expect(mockCreate).toHaveBeenCalledWith(
         expect.objectContaining({
-          redirectUris: ['https://dc.lobehub.com/callback', 'http://localhost:3022/callback'],
+          redirectUris: ['https://dc.example.com/callback', 'http://localhost:3022/callback'],
         }),
       );
     });
@@ -165,10 +165,10 @@ describe('oauthAppRouter', () => {
     });
 
     it('accepts an uploaded https logo', async () => {
-      await caller().create({ logoUri: 'https://files.lobehub.com/logo.png', name: 'Logo App' });
+      await caller().create({ logoUri: 'https://files.example.com/logo.png', name: 'Logo App' });
 
       expect(mockCreate).toHaveBeenCalledWith(
-        expect.objectContaining({ logoUri: 'https://files.lobehub.com/logo.png' }),
+        expect.objectContaining({ logoUri: 'https://files.example.com/logo.png' }),
       );
     });
 

@@ -1,6 +1,6 @@
 import type { Chat, Message, MessageContext } from 'chat';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { WakeInitiation } from '@/server/services/conversationWake/initiation';
 
 import type { AgentBridgeService } from '../AgentBridgeService';
@@ -201,7 +201,7 @@ export interface BotHandlerContext {
   ) => void;
   /** How the bot talks in a conversation: the owner's reply style for it and the emoji it may use. */
   replyVoiceFor: (platformThreadId: string) => BotReplyVoice;
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   /**
    * Opens the reply to a message that woke the bot (an acknowledgement, and the channel or a new
    * thread), records the wake, and returns the acknowledgement it posted. Swaps `thread.id` when a

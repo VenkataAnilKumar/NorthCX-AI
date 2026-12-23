@@ -50,10 +50,10 @@ describe('MemoryManifest', () => {
     expect(boundaries).toContain('configure the current agent itself');
     expect(boundaries).toContain('你是我的文案助理');
     expect(boundaries).toContain('你的工作空间/工作目录');
-    expect(boundaries).toContain('lobe-agent-management');
+    expect(boundaries).toContain('northcx-agent-management');
     expect(boundaries).toContain('**updatePrompt**');
     expect(boundaries).toContain('**updateAgent**');
-    expect(boundaries).toContain('activateTools (lobe-activator)');
+    expect(boundaries).toContain('activateTools (northcx-activator)');
     // genuine user facts inside an assignment can still become memory
     expect(boundaries).toContain('genuine facts about the user');
   });

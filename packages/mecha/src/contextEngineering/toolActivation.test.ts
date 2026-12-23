@@ -1,13 +1,13 @@
 // @vitest-environment node
 import { MessagesEngine } from '@northcx/context-engine';
-import { LobeOpenAI, ModelRuntime } from '@northcx/model-runtime';
+import { ModelRuntime, NorthCXOpenAI } from '@northcx/model-runtime';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const fn = (name: string) => ({
   function: { description: name, name, parameters: { properties: {}, type: 'object' } },
   type: 'function' as const,
 });
-const activator = fn('lobe-activator____activateTools');
+const activator = fn('northcx-activator____activateTools');
 afterEach(() => {
   vi.unstubAllEnvs();
 });
@@ -27,7 +27,7 @@ describe('activation instructions in the outgoing Responses request', () => {
       }
       const requests: RequestBody[] = [];
       const runtime = new ModelRuntime(
-        new LobeOpenAI({
+        new NorthCXOpenAI({
           apiKey: 'test',
           baseURL,
           fetch: async (_url: RequestInfo | URL, init?: RequestInit) => {
@@ -58,7 +58,7 @@ describe('activation instructions in the outgoing Responses request', () => {
             tools: [
               {
                 id: 'call',
-                identifier: 'lobe-activator',
+                identifier: 'northcx-activator',
                 apiName: 'activateTools',
                 type: 'builtin',
                 arguments: '{}',
@@ -74,7 +74,7 @@ describe('activation instructions in the outgoing Responses request', () => {
             tool_call_id: 'call',
             plugin: {
               arguments: '{}',
-              identifier: 'lobe-activator',
+              identifier: 'northcx-activator',
               apiName: 'activateTools',
               type: 'builtin',
             },
@@ -83,10 +83,10 @@ describe('activation instructions in the outgoing Responses request', () => {
         ],
         toolsConfig: {
           anchorActivatedTools: true,
-          tools: ['lobe-activator', id],
+          tools: ['northcx-activator', id],
           manifests: [
             {
-              identifier: 'lobe-activator',
+              identifier: 'northcx-activator',
               meta: {},
               type: 'builtin',
               api: [{ name: 'activateTools', description: 'Activate', parameters: {} }],

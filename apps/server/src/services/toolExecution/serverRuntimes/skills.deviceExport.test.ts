@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 import { resolveSkillsManifest, SkillsIdentifier } from '@northcx/builtin-tool-skills';
-import type { LobeToolManifest } from '@northcx/context-engine';
+import type { NorthCXToolManifest } from '@northcx/context-engine';
 import { type DeviceControlDeps, executeDeviceRpc } from '@northcx/device-control';
 import type { GatewayHttpClient } from '@northcx/device-gateway-client';
 import { filesPrompts } from '@northcx/prompts';
@@ -76,7 +76,7 @@ const runtime = (overrides: Partial<ToolExecutionContext> = {}) =>
     topicId: 'topic',
     userId: 'user',
     toolManifestMap: {
-      [SkillsIdentifier]: resolveSkillsManifest({ executionEnv: 'device' }) as LobeToolManifest,
+      [SkillsIdentifier]: resolveSkillsManifest({ executionEnv: 'device' }) as NorthCXToolManifest,
     },
     workingDirectory: root,
     workspaceId: 'ws',
@@ -96,7 +96,7 @@ describe('file delivery from the selected device', () => {
         try {
           // Only file RPCs run here; they need no host handlers.
           const deps = {
-            agentCredentialRootDir: path.join(home, '.lobehub', 'agent-credentials'),
+            agentCredentialRootDir: path.join(home, '.northcx', 'agent-credentials'),
           } as DeviceControlDeps;
           const data = await executeDeviceRpc(rpc.method, rpc.params, deps);
           return { data, success: true };
@@ -250,7 +250,7 @@ describe('file delivery from the selected device', () => {
     });
 
     it('still refuses the agent credential store', async () => {
-      const store = path.join(home, '.lobehub', 'agent-credentials', 'claude');
+      const store = path.join(home, '.northcx', 'agent-credentials', 'claude');
       await mkdir(store, { recursive: true });
       await writeFile(path.join(store, 'credentials.json'), '{"token":"secret"}');
       const result = await (
@@ -291,7 +291,7 @@ describe('file delivery from the selected device', () => {
   it('names the working directory a file outside it must be copied into', async () => {
     const result = await (
       await runtime()
-    ).exportFile({ filename: 'out.jpg', path: '/home/agent/.lobehub/skills/extracted/x/out.jpg' });
+    ).exportFile({ filename: 'out.jpg', path: '/home/agent/.northcx/skills/extracted/x/out.jpg' });
     expect(result.success).toBe(false);
     expect(result.content).toContain(`outside the working directory (${root})`);
     expect(mocks.invokeRpc).not.toHaveBeenCalled();

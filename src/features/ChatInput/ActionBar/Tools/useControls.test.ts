@@ -7,9 +7,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { type ComposioServer, ComposioServerStatus } from '@/store/tool/slices/composioStore/types';
 import {
-  type LobehubSkillServer,
-  LobehubSkillStatus,
-} from '@/store/tool/slices/lobehubSkillStore/types';
+  type NorthCXSkillServer,
+  NorthCXSkillStatus,
+} from '@/store/tool/slices/northcxSkillStore/types';
 
 import { useControls } from './useControls';
 
@@ -18,9 +18,9 @@ const mocks = vi.hoisted(() => ({
   agentId: 'agent-1',
   navigate: vi.fn(),
   builtinSkills: [
-    { identifier: 'lobe-agent-browser', name: 'Agent Browser' },
-    { identifier: 'lobe-artifacts', name: 'Artifacts' },
-    { identifier: 'lobehub', name: 'LobeHub' },
+    { identifier: 'northcx-agent-browser', name: 'Agent Browser' },
+    { identifier: 'northcx-artifacts', name: 'Artifacts' },
+    { identifier: 'northcx', name: 'NorthCX' },
   ],
   checked: [] as string[],
   connectors: [] as Array<{
@@ -33,8 +33,8 @@ const mocks = vi.hoisted(() => ({
   }>,
   composioEnabled: false,
   composioServers: [] as Pick<ComposioServer, 'identifier' | 'status'>[],
-  lobehubEnabled: false,
-  lobehubSkillServers: [] as LobehubSkillServer[],
+  northcxEnabled: false,
+  northcxSkillServers: [] as NorthCXSkillServer[],
   chatMode: false,
   uninstalled: [] as string[],
   plugins: [] as { builtinOverride?: true; identifier: string; mode: string }[],
@@ -94,7 +94,7 @@ vi.mock('@/store/aiInfra', () => ({
 vi.mock('@/store/serverConfig', () => ({
   serverConfigSelectors: {
     enableComposio: () => mocks.composioEnabled,
-    enableLobehubSkill: () => mocks.lobehubEnabled,
+    enableNorthCXSkill: () => mocks.northcxEnabled,
   },
   useServerConfigStore: (selector: (state: unknown) => unknown) => selector({}),
 }));
@@ -105,9 +105,9 @@ vi.mock('@/store/tool', () => ({
       connectors: mocks.connectors,
       isConnectorsInit: true,
       uninstalledBuiltinTools: mocks.uninstalled,
-      lobehubSkillServers: mocks.lobehubSkillServers,
+      northcxSkillServers: mocks.northcxSkillServers,
       useFetchAgentSkills: vi.fn(),
-      useFetchLobehubSkillConnections: vi.fn(),
+      useFetchNorthCXSkillConnections: vi.fn(),
       useFetchUninstalledBuiltinTools: vi.fn(),
       useFetchUserComposioConnections: vi.fn(),
     }),
@@ -122,18 +122,18 @@ vi.mock('@/store/tool/selectors', () => ({
     installedBuiltinSkills: () => mocks.builtinSkills,
     // The real metadata inventory mixes tools and skill manifests.
     metaList: () => [
-      { identifier: 'lobe-calculator', meta: { title: 'Builtin Tool' } },
+      { identifier: 'northcx-calculator', meta: { title: 'Builtin Tool' } },
       ...mocks.builtinSkills,
       ...mocks.skills,
     ],
     metaListIncludingHidden: () => [
-      { identifier: 'lobe-calculator', meta: { title: 'Builtin Tool' } },
+      { identifier: 'northcx-calculator', meta: { title: 'Builtin Tool' } },
       ...mocks.builtinSkills,
       ...mocks.skills,
     ],
   },
   composioStoreSelectors: { getServers: () => mocks.composioServers },
-  lobehubSkillStoreSelectors: { getServers: () => mocks.lobehubSkillServers },
+  northcxSkillStoreSelectors: { getServers: () => mocks.northcxSkillServers },
   pluginSelectors: {
     installedPluginMetaList: () => [
       { identifier: 'community-mcp', title: 'Community MCP', type: 'plugin' },
@@ -153,13 +153,13 @@ const leafKeys = (items: ItemType[]): string[] =>
     return [String(item.key)];
   });
 
-const toolIds = ['lobe-calculator', 'community-mcp', 'custom-mcp'];
+const toolIds = ['northcx-calculator', 'community-mcp', 'custom-mcp'];
 const libraryIds = [
   'excel-analysis',
   'custom-writing',
-  'lobe-agent-browser',
-  'lobe-artifacts',
-  'lobehub',
+  'northcx-agent-browser',
+  'northcx-artifacts',
+  'northcx',
 ];
 
 describe('chat input tool picker', () => {
@@ -171,8 +171,8 @@ describe('chat input tool picker', () => {
     mocks.connectors = [];
     mocks.composioEnabled = false;
     mocks.composioServers = [];
-    mocks.lobehubEnabled = false;
-    mocks.lobehubSkillServers = [];
+    mocks.northcxEnabled = false;
+    mocks.northcxSkillServers = [];
     mocks.plugins = [];
     mocks.uninstalled = [];
     mocks.chatMode = false;
@@ -182,7 +182,7 @@ describe('chat input tool picker', () => {
 
   it.each([
     { id: 'gmail', pin: false },
-    { id: 'lobe-calculator', pin: false },
+    { id: 'northcx-calculator', pin: false },
   ])('offers the applicable activation actions on the $id row', async ({ id, pin }) => {
     mocks.composioEnabled = true;
     mocks.composioServers = [{ identifier: 'gmail', status: ComposioServerStatus.ACTIVE }];
@@ -210,7 +210,7 @@ describe('chat input tool picker', () => {
   });
 
   it('keeps an uninstalled calculator selectable and re-enables it for just the edited agent', async () => {
-    const id = 'lobe-calculator';
+    const id = 'northcx-calculator';
     const previous = [{ identifier: id, mode: 'auto' as const }];
     mocks.plugins = previous;
     mocks.uninstalled = [id];
@@ -237,7 +237,7 @@ describe('chat input tool picker', () => {
     expect(option()?.enabled).toBe(false);
   });
 
-  it.each(['lobe-image-generation', 'lobe-video-generation'])(
+  it.each(['northcx-image-generation', 'northcx-video-generation'])(
     're-enables %s as mode auto with builtinOverride in either mode',
     async (id) => {
       mocks.plugins = [{ identifier: id, mode: 'disabled' }];
@@ -305,19 +305,19 @@ describe('chat input tool picker', () => {
       { identifier: 'slack', status: ComposioServerStatus.ERROR },
       { identifier: 'airtable', status: ComposioServerStatus.PENDING_AUTH },
     ];
-    mocks.lobehubEnabled = true;
-    mocks.lobehubSkillServers = [
+    mocks.northcxEnabled = true;
+    mocks.northcxSkillServers = [
       {
         identifier: 'notion',
         isConnected: false,
         name: 'Notion',
-        status: LobehubSkillStatus.NOT_CONNECTED,
+        status: NorthCXSkillStatus.NOT_CONNECTED,
       },
       {
         identifier: 'vercel',
         isConnected: true,
         name: 'Vercel',
-        status: LobehubSkillStatus.CONNECTED,
+        status: NorthCXSkillStatus.CONNECTED,
       },
     ];
     mocks.plugins = [
@@ -337,8 +337,8 @@ describe('chat input tool picker', () => {
     for (const identifier of ['google-drive', 'notion', 'twitter'])
       expect(keys).not.toContain(identifier);
 
-    act(() => result.current.marketHeader.props.onSearchChange('lobe-calculator'));
-    expect(leafKeys(result.current.marketItems)).toEqual(['lobe-calculator']);
+    act(() => result.current.marketHeader.props.onSearchChange('northcx-calculator'));
+    expect(leafKeys(result.current.marketItems)).toEqual(['northcx-calculator']);
     act(() => result.current.marketHeader.props.onSearchChange(''));
     expect(leafKeys(result.current.marketItems)).toContain('slack');
     act(() => result.current.marketHeader.props.onSearchChange('Google Drive'));
@@ -349,9 +349,9 @@ describe('chat input tool picker', () => {
 
   it('writes web browsing to the search setting, clearing only its stale plugin override', async () => {
     const other = { identifier: 'my-skill', mode: 'pinned' };
-    mocks.plugins = [other, { identifier: 'lobe-web-browsing', mode: 'disabled' }];
+    mocks.plugins = [other, { identifier: 'northcx-web-browsing', mode: 'disabled' }];
     const { result } = renderHook(() => useControls());
-    await act(() => result.current.setPolicy('lobe-web-browsing', 'auto'));
+    await act(() => result.current.setPolicy('northcx-web-browsing', 'auto'));
     expect(mocks.updateConfig).toHaveBeenCalledExactlyOnceWith({
       chatConfig: { searchMode: 'auto' },
       plugins: [other],
@@ -441,12 +441,12 @@ describe('chat input tool picker', () => {
     const active = leafKeys(result.current.marketItems);
     act(() => result.current.marketHeader.props.onFilterChange('disabled'));
     const disabled = leafKeys(result.current.marketItems);
-    expect(disabled).toContain('lobe-web-browsing');
+    expect(disabled).toContain('northcx-web-browsing');
     const options = result.current.toolOptions;
     expect(options.filter((tool) => tool.enabled).map((tool) => tool.id)).toEqual(active);
     expect(options.filter((tool) => !tool.enabled).map((tool) => tool.id)).toEqual(disabled);
-    expect(options.find((tool) => tool.id === 'lobe-web-browsing')?.title).toBe(
-      'tools.builtins.lobe-web-browsing.title',
+    expect(options.find((tool) => tool.id === 'northcx-web-browsing')?.title).toBe(
+      'tools.builtins.northcx-web-browsing.title',
     );
     expect(result.current.totalCount).toBe(active.length + disabled.length);
     act(() => result.current.marketHeader.props.onSearchChange('no such tool'));
@@ -504,7 +504,7 @@ describe('chat input tool picker', () => {
     },
   );
 
-  it.each(['Excel Analysis', 'lobe-agent-browser', 'lobe-artifacts', 'lobehub'])(
+  it.each(['Excel Analysis', 'northcx-agent-browser', 'northcx-artifacts'])(
     'does not reveal skills through search for %s',
     (value) => {
       const { result } = renderHook(() => useControls());
@@ -519,7 +519,7 @@ describe('chat input tool picker', () => {
 
     expect(result.current.marketHeader.props.showFilter).toBe(false);
     expect(leafKeys(result.current.marketItems)).not.toContain('alpha');
-    expect(leafKeys(result.current.marketItems)).not.toContain('lobe-web-browsing');
+    expect(leafKeys(result.current.marketItems)).not.toContain('northcx-web-browsing');
     expect(result.current.enabledSections.map((section) => section.key)).toEqual([
       'builtin',
       'community',

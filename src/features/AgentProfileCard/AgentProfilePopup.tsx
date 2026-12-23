@@ -16,7 +16,7 @@ import { memo, type PropsWithChildren, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useFetchWorkspaceMembers } from '@/business/client/hooks/useFetchWorkspaceMembers';
-import { ModelIcon } from '@/components/LobeIcons';
+import { ModelIcon } from '@/components/NorthCXIcons';
 import { ArticleSkeleton } from '@/components/Skeleton';
 import UserAvatar from '@/components/UserAvatar';
 import { ICON_SIZE } from '@/const/iconSize';
@@ -194,7 +194,7 @@ const AgentProfilePopup = memo<AgentProfilePopupProps>(
 
     const footerLoading = canConfigure && !groupId && isLoading && !fetched;
 
-    // An external agent picks its own model inside its CLI, so the LobeHub model
+    // An external agent picks its own model inside its CLI, so the NorthCX model
     // on its config is not what runs it: name the runtime instead, and never
     // offer a model switch that would not take effect.
     const modelSection =

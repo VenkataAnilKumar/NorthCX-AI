@@ -10,12 +10,12 @@ const styles = stylex.create({
   desc: {
     flex: '1',
     margin: '0',
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     color: cssVar.colorTextSecondary,
   },
   title: {
     margin: '0',
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     fontWeight: 500,
     color: { 'default': null, ':hover': cssVar.colorLink },
   },

@@ -2,7 +2,7 @@ import type { TrashItem, TrashProjectFilter } from '@northcx/types';
 import { TRASH_RESOURCE_TYPES } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { trashRouter } from '@/server/routers/lambda/trash';
 
 import { BaseService } from '../common/base.service';
@@ -66,7 +66,7 @@ export class TrashRestService extends BaseService {
   private readonly ctx: { userId: string; workspaceId?: string; workspaceRole?: string };
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string | null,
     workspaceId?: string,
     workspaceRole?: string,

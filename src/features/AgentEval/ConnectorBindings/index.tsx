@@ -128,13 +128,13 @@ export const ConnectorBindings = ({
                           value={binding.transport ?? 'mcp'}
                           options={[
                             { label: t('connections.standard'), value: 'mcp' },
-                            { label: t('connections.adapter'), value: 'lobe-bench' },
+                            { label: t('connections.adapter'), value: 'northcx-bench' },
                           ]}
                           onChange={(transport) =>
                             onChange(
                               setConnectorBinding(value, requirement, service, {
                                 ...binding,
-                                transport: transport as 'mcp' | 'lobe-bench',
+                                transport: transport as 'mcp' | 'northcx-bench',
                               }),
                             )
                           }

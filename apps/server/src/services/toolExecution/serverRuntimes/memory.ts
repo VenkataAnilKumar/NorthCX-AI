@@ -5,7 +5,7 @@ import {
 } from '@northcx/builtin-tool-memory/executionRuntime';
 import { BRANDING_PROVIDER, ENABLE_BUSINESS_FEATURES } from '@northcx/business-const';
 import { DEFAULT_USER_MEMORY_EMBEDDING_MODEL_ITEM } from '@northcx/const';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type {
   ActivityMemoryItemSchema,
   AddIdentityActionSchema,
@@ -100,7 +100,7 @@ const normalizeMemoryEffort = (value: unknown): MemoryEffort => {
 };
 
 const getEmbeddingRuntime = async (
-  serverDB: LobeChatDatabase,
+  serverDB: NorthCXDatabase,
   userId: string,
   workspaceId?: string,
 ) => {
@@ -145,7 +145,7 @@ export class MemoryServerRuntimeService implements MemoryRuntimeService {
   private messageId?: string;
   private memoryModel: UserMemoryModel;
   private operationId?: string;
-  private serverDB: LobeChatDatabase;
+  private serverDB: NorthCXDatabase;
   private taskId?: string;
   private toolCallId?: string;
   private topicId?: string;
@@ -168,7 +168,7 @@ export class MemoryServerRuntimeService implements MemoryRuntimeService {
     memoryEmbeddingRuntime?: ToolExecutionMemoryEmbeddingRuntime;
     memoryModel: UserMemoryModel;
     operationId?: string;
-    serverDB: LobeChatDatabase;
+    serverDB: NorthCXDatabase;
     spendOrigin?: SpendOrigin;
     taskId?: string;
     toolCallId?: string;

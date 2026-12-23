@@ -4,11 +4,11 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { agentHistoryJobs, agentHistoryJobTopics, topics, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { drainAgentHistoryJob, processNextAgentHistoryJobTopic } from '../agentHistoryJob';
 import { AgentTransferJobModel } from '../agentTransferJob';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'ahj-dispatch-user';
 const topicId = 'ahj-dispatch-topic';

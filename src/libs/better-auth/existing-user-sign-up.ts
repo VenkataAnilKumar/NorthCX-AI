@@ -21,11 +21,11 @@ export const EXISTING_USER_SIGN_UP_NOTICE_WINDOW_SECONDS = 15 * 60;
 const getNoticeKey = (userId: string) => `existing-user-sign-up-notice:${userId}`;
 
 /**
- * The UI language cookie, `LOBE_LOCALE_COOKIE` in `src/const/locale.ts`. It is not imported:
+ * The UI language cookie, `NORTHCX_LOCALE_COOKIE` in `src/const/locale.ts`. It is not imported:
  * Better Auth config is also loaded by package test suites whose `@/const` and `@/utils`
  * aliases point at package sources, where the app-level locale modules do not exist.
  */
-const LOCALE_COOKIE = 'LOBE_LOCALE';
+const LOCALE_COOKIE = 'NORTHCX_LOCALE';
 
 /** The highest-priority language tag of an `Accept-Language` header. */
 const getPreferredLanguage = (acceptLanguage: string) =>

@@ -5,7 +5,7 @@ import {
 } from '@northcx/builtin-tools';
 import { BRANDING_NAME } from '@northcx/business-const';
 import { legacyBuiltinSkillIds } from '@northcx/mecha/builtinSkillGate';
-import type { BuiltinSkillManifest, LobeToolMeta } from '@northcx/types';
+import type { BuiltinSkillManifest, NorthCXToolMeta } from '@northcx/types';
 
 import {
   isBuiltinSkillAvailableInCurrentEnv,
@@ -16,7 +16,7 @@ import type { ToolStoreState } from '../../initialState';
 import { agentSkillsSelectors } from '../agentSkills/selectors';
 import { ComposioServerStatus } from '../composioStore';
 
-export interface LobeToolMetaWithAvailability extends LobeToolMeta {
+export interface NorthCXToolMetaWithAvailability extends NorthCXToolMeta {
   /**
    * Whether the tool is available in web environment
    * e.g., LocalSystem is desktop-only, so availableInWeb is false
@@ -24,7 +24,7 @@ export interface LobeToolMetaWithAvailability extends LobeToolMeta {
   availableInWeb: boolean;
 }
 
-const toBuiltinMeta = (t: ToolStoreState['builtinTools'][number]): LobeToolMeta => ({
+const toBuiltinMeta = (t: ToolStoreState['builtinTools'][number]): NorthCXToolMeta => ({
   author: BRANDING_NAME,
   identifier: t.identifier,
   meta: t.manifest.meta,
@@ -33,12 +33,12 @@ const toBuiltinMeta = (t: ToolStoreState['builtinTools'][number]): LobeToolMeta 
 
 const toBuiltinMetaWithAvailability = (
   t: ToolStoreState['builtinTools'][number],
-): LobeToolMetaWithAvailability => ({
+): NorthCXToolMetaWithAvailability => ({
   ...toBuiltinMeta(t),
   availableInWeb: isBuiltinToolAvailableInCurrentEnv(t.identifier),
 });
 
-const toSkillMeta = (s: BuiltinSkillManifest): LobeToolMeta => ({
+const toSkillMeta = (s: BuiltinSkillManifest): NorthCXToolMeta => ({
   author: BRANDING_NAME,
   identifier: s.identifier,
   meta: {
@@ -49,12 +49,12 @@ const toSkillMeta = (s: BuiltinSkillManifest): LobeToolMeta => ({
   type: 'builtin' as const,
 });
 
-const toSkillMetaWithAvailability = (s: BuiltinSkillManifest): LobeToolMetaWithAvailability => ({
+const toSkillMetaWithAvailability = (s: BuiltinSkillManifest): NorthCXToolMetaWithAvailability => ({
   ...toSkillMeta(s),
   availableInWeb: isBuiltinSkillAvailableInCurrentEnv(s.identifier),
 });
 
-const getComposioMetas = (s: ToolStoreState): LobeToolMeta[] =>
+const getComposioMetas = (s: ToolStoreState): NorthCXToolMeta[] =>
   (s.composioServers || [])
     .filter((server) => server.status === ComposioServerStatus.ACTIVE && server.tools?.length)
     .map((server) => ({
@@ -70,7 +70,7 @@ const getComposioMetas = (s: ToolStoreState): LobeToolMeta[] =>
       type: 'builtin' as const,
     }));
 
-const getComposioMetasWithAvailability = (s: ToolStoreState): LobeToolMetaWithAvailability[] =>
+const getComposioMetasWithAvailability = (s: ToolStoreState): NorthCXToolMetaWithAvailability[] =>
   getComposioMetas(s).map((meta) => ({ ...meta, availableInWeb: true }));
 
 // Set form for O(1) lookup inside the filter loop.
@@ -110,7 +110,7 @@ const isProfileConfigurableBuiltinTool = (
 const buildVisibleMetaList = (
   s: ToolStoreState,
   { includeHidden }: { includeHidden: boolean },
-): LobeToolMeta[] => {
+): NorthCXToolMeta[] => {
   const { uninstalledBuiltinTools } = s;
 
   const builtinMetas = s.builtinTools
@@ -153,7 +153,7 @@ const buildVisibleMetaList = (
  * Used for general tool display in chat input bar
  * Only returns tools that are not in the uninstalledBuiltinTools list
  */
-const metaList = (s: ToolStoreState): LobeToolMeta[] =>
+const metaList = (s: ToolStoreState): NorthCXToolMeta[] =>
   buildVisibleMetaList(s, { includeHidden: false });
 
 /**
@@ -164,15 +164,15 @@ const metaList = (s: ToolStoreState): LobeToolMeta[] =>
  * Pure infrastructure and runtime-managed tools are still excluded because the
  * user's toggle cannot truthfully control them.
  */
-const metaListIncludingHidden = (s: ToolStoreState): LobeToolMeta[] =>
+const metaListIncludingHidden = (s: ToolStoreState): NorthCXToolMeta[] =>
   buildVisibleMetaList(s, { includeHidden: true });
 
 // Legacy exclusions for broad metadata inventories. Agent Profile visibility
 // is governed by `isProfileConfigurableBuiltinTool` instead.
 const EXCLUDED_TOOLS = new Set([
-  'lobe-agent-builder',
-  'lobe-group-agent-builder',
-  'lobe-group-management',
+  'northcx-agent-builder',
+  'northcx-group-agent-builder',
+  'northcx-group-management',
   'builtin-skills',
 ]);
 
@@ -181,7 +181,7 @@ const EXCLUDED_TOOLS = new Set([
  * Used by detail, lookup, and context-building surfaces rather than as a
  * user-configurable Agent Profile list.
  */
-const allMetaList = (s: ToolStoreState): LobeToolMetaWithAvailability[] => {
+const allMetaList = (s: ToolStoreState): NorthCXToolMetaWithAvailability[] => {
   const builtinMetas = s.builtinTools
     .filter((item) => {
       // Exclude internal tools that should not be user-configurable
@@ -209,7 +209,7 @@ const allMetaList = (s: ToolStoreState): LobeToolMetaWithAvailability[] => {
  * Excludes only tools with `discoverable: false` (pure infrastructure / internal).
  * Includes hidden and runtime-managed tools (web-browsing, memory, cloud-sandbox, etc.).
  */
-const discoverableMetaList = (s: ToolStoreState): LobeToolMeta[] => {
+const discoverableMetaList = (s: ToolStoreState): NorthCXToolMeta[] => {
   const { uninstalledBuiltinTools } = s;
 
   const skillMetas = (s.builtinSkills || [])
@@ -239,7 +239,7 @@ const discoverableMetaList = (s: ToolStoreState): LobeToolMeta[] => {
  * platform-specific tools). This is an inventory/lookup selector; Agent
  * Profile uses `installedProfileConfigurableMetaList` for its picker.
  */
-const installedAllMetaList = (s: ToolStoreState): LobeToolMetaWithAvailability[] => {
+const installedAllMetaList = (s: ToolStoreState): NorthCXToolMetaWithAvailability[] => {
   const { uninstalledBuiltinTools } = s;
 
   const builtinMetas = s.builtinTools
@@ -267,7 +267,7 @@ const installedAllMetaList = (s: ToolStoreState): LobeToolMetaWithAvailability[]
  */
 const installedProfileConfigurableMetaList = (
   s: ToolStoreState,
-): LobeToolMetaWithAvailability[] => {
+): NorthCXToolMetaWithAvailability[] => {
   const { uninstalledBuiltinTools } = s;
 
   const builtinMetas = s.builtinTools

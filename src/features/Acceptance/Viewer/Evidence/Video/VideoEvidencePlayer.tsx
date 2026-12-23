@@ -1,7 +1,7 @@
 'use client';
 
 import {
-  // oxlint-disable-next-line stylex-migration/no-emotion-styles -- needs lobe-ui slot: Video.Controls frame number
+  // oxlint-disable-next-line stylex-migration/no-emotion-styles -- needs @lobehub/ui slot: Video.Controls frame number
   createStaticStyles,
   cx,
   Flexbox,

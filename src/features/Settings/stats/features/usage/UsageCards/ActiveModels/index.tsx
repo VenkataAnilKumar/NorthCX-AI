@@ -4,7 +4,7 @@ import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import ImperativeModal from '@/components/ImperativeModal';
-import { ModelIcon, ProviderIcon } from '@/components/LobeIcons';
+import { ModelIcon, ProviderIcon } from '@/components/NorthCXIcons';
 import StatisticCard from '@/components/StatisticCard';
 import TitleWithPercentage from '@/components/StatisticCard/TitleWithPercentage';
 import { ICON_SIZE } from '@/const/iconSize';

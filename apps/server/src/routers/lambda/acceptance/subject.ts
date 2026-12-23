@@ -18,7 +18,7 @@ export const subjectRouter = router({
       z.object({
         /**
          * Set by report ingest when the topic came from the ambient
-         * `LOBEHUB_TOPIC_ID`: a Task's run topic then lands on the Task. An
+         * `NORTHCX_TOPIC_ID`: a Task's run topic then lands on the Task. An
          * explicitly requested subject is always kept exact.
          */
         foldTaskRunTopic: z.boolean().optional(),

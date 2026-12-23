@@ -14,7 +14,7 @@ import { scheduleRunWatchdog } from './runWatchdog';
 import type { AgentRuntimeServiceContext } from './types';
 import { formatErrorForMetadata, formatSubAgentErrorReason } from './utils';
 
-const log = debug('lobe-server:agent-runtime-service');
+const log = debug('northcx-server:agent-runtime-service');
 
 /**
  * The supervisor's anchor (or group tool) message is not visible in the
@@ -133,7 +133,7 @@ export async function countFulfilledMemberAnchors(
 
 /**
  * Completion bridge for the group orchestration "call agent member" path
- * (`lobe-group-management`: speak / broadcast / delegate / executeAgentTask(s)).
+ * (`northcx-group-management`: speak / broadcast / delegate / executeAgentTask(s)).
  * Mirrors {@link completeSubAgentBridge} but enforces a K=N member barrier:
  *
  *   1. Backfill this member's anchor tool message (in_group → a short receipt,

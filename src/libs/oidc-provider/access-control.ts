@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import {
   oidcAccessTokens,
   oidcAuthorizationCodes,
@@ -52,7 +52,7 @@ type OIDCUserArtifactTable = (typeof OIDC_USER_ARTIFACT_TABLES)[number];
  * checks reject them, but deleting these rows prevents refresh/session flows
  * from minting replacement tokens after the account is disabled.
  */
-export const revokeOIDCArtifactsByUserId = async (db: LobeChatDatabase, userId: string) => {
+export const revokeOIDCArtifactsByUserId = async (db: NorthCXDatabase, userId: string) => {
   await db.transaction(async (tx) => {
     const deleteByUserId = async (table: OIDCUserArtifactTable) =>
       tx.delete(table).where(eq(table.userId, userId));
@@ -85,7 +85,7 @@ export const isIssuedBeforeSessionsRevoked = (
 /**
  * The `iat` that "sign out of all devices" applies to.
  *
- * Only tokens a client obtained through the OIDC flows are cut off. Tokens LobeHub mints for
+ * Only tokens a client obtained through the OIDC flows are cut off. Tokens NorthCX mints for
  * itself carry a `purpose` (sandbox runs, operation callbacks, device gateway) and stay valid,
  * so signing out does not break agent runs already in flight.
  */
@@ -100,7 +100,7 @@ export const revocableIssuedAt = (tokenData: { iat?: unknown; purpose?: unknown 
  * user signed out of all devices after the token was issued.
  */
 export const assertOIDCUserActive = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   options: AssertOIDCUserActiveOptions = {},
 ) => {

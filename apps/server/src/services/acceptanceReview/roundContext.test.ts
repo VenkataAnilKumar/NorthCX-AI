@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { acceptanceReviews, projects } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { eq, sql } from 'drizzle-orm';
@@ -14,7 +14,7 @@ import {
 import { countRound } from './roundContext';
 
 describe('countRound', () => {
-  let serverDB: LobeChatDatabase;
+  let serverDB: NorthCXDatabase;
   let userId: string;
   let siteId: string;
 

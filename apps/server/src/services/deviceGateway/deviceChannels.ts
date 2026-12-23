@@ -5,14 +5,14 @@ import { redisService } from '@/server/services/redis';
 
 import { deviceGateway } from './index';
 
-const log = debug('lobe-server:device-channels');
+const log = debug('northcx-server:device-channels');
 
 export const isDesktopChannel = (channel?: string | null) =>
   channel === 'desktop' || channel === 'desktop-dev';
 
 /**
  * What kind of client is live on a device:
- * - `desktop` — only the LobeHub desktop app is connected (browser panel, MCP tunnel, …)
+ * - `desktop` — only the NorthCX desktop app is connected (browser panel, MCP tunnel, …)
  * - `mixed` — the desktop app and `lh connect` are both connected. The gateway
  *   prefers the CLI channel and tool calls carry no channel hint, so a
  *   desktop-only call may still land on the CLI

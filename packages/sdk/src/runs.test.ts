@@ -1,7 +1,7 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
 
 import type { Run, RunEvent } from './index';
-import { createLobeHub } from './index';
+import { createNorthCX } from './index';
 
 const json = (body: unknown, init: ResponseInit = {}) =>
   new Response(JSON.stringify(body), {
@@ -83,9 +83,9 @@ describe('runs.stream', () => {
         event('run.completed', null, { result: { content: 'Hi', messageId: 'm' } }),
       ]),
     );
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
-    const stream = lobehub.runs.stream('op-1');
+    const stream = northcx.runs.stream('op-1');
     let text = '';
     for await (const item of stream) {
       expectTypeOf(item).toEqualTypeOf<RunEvent>();
@@ -105,10 +105,10 @@ describe('runs.stream', () => {
         ? sse([event('run.started', '1-0'), event('step.started', '2-0', { llmCalls: 0 })])
         : sse([event('run.waiting', '3-0', { status: 'waiting_for_human' })]),
     );
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
     const types: string[] = [];
-    for await (const item of lobehub.runs.stream('op-1')) types.push(item.type);
+    for await (const item of northcx.runs.stream('op-1')) types.push(item.type);
 
     expect(types).toEqual(['run.started', 'step.started', 'run.waiting']);
     expect(requests).toHaveLength(2);
@@ -119,10 +119,10 @@ describe('runs.stream', () => {
     const { fetch, requests } = mockFetch(() =>
       sse([event('step.started', '5-0', { llmCalls: 1 })]),
     );
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
     const types: string[] = [];
-    for await (const item of lobehub.runs.stream('op-1', { after: '4-0', reconnect: false }))
+    for await (const item of northcx.runs.stream('op-1', { after: '4-0', reconnect: false }))
       types.push(item.type);
 
     expect(types).toEqual(['step.started']);
@@ -132,9 +132,9 @@ describe('runs.stream', () => {
 
   it('gives up when reconnects keep bringing nothing', async () => {
     const { fetch } = mockFetch(() => sse([]));
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
-    await expect(lobehub.runs.stream('op-1').finalEvent()).rejects.toThrow(/without new events/);
+    await expect(northcx.runs.stream('op-1').finalEvent()).rejects.toThrow(/without new events/);
   });
 });
 
@@ -154,9 +154,9 @@ describe('runs.createAndStream', () => {
           )
         : sse([event('run.completed', null, { result: null })]),
     );
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
-    const stream = await lobehub.runs.createAndStream({ agentId: 'agt-1', input: 'hi' });
+    const stream = await northcx.runs.createAndStream({ agentId: 'agt-1', input: 'hi' });
 
     expect(stream.run.id).toBe('op-1');
     expect(stream.runId).toBe('op-1');
@@ -175,9 +175,9 @@ describe('runs.wait', () => {
       { ...RUN, id: 'op-2', result: { content: 'Done', messageId: 'm' }, status: 'completed' },
     ];
     const { fetch, requests } = mockFetch((_request, index) => json(envelope(states[index])));
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
-    const run = await lobehub.runs.wait('op-1', { pollInterval: 1 });
+    const run = await northcx.runs.wait('op-1', { pollInterval: 1 });
 
     expect(run).toMatchObject({ id: 'op-2', status: 'completed' });
     expect(requests.map((request) => new URL(request.url).pathname)).toEqual([
@@ -192,16 +192,16 @@ describe('runs.wait', () => {
     const { fetch } = mockFetch(() =>
       json(envelope({ ...RUN, pendingInterventionCount: 1, status: 'waiting_for_human' })),
     );
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
-    expect((await lobehub.runs.wait('op-1', { pollInterval: 1 })).status).toBe('waiting_for_human');
+    expect((await northcx.runs.wait('op-1', { pollInterval: 1 })).status).toBe('waiting_for_human');
   });
 
   it('rejects after the timeout', async () => {
     const { fetch } = mockFetch(() => json(envelope(RUN)));
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-test', fetch });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-test', fetch });
 
-    await expect(lobehub.runs.wait('op-1', { pollInterval: 5, timeout: 20 })).rejects.toThrow(
+    await expect(northcx.runs.wait('op-1', { pollInterval: 5, timeout: 20 })).rejects.toThrow(
       /still running/,
     );
   });

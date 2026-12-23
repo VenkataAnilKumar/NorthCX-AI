@@ -12,7 +12,7 @@ import {
 import { connectorSelectors } from '@/store/tool/slices/connector/selectors';
 import type { ToolStore } from '@/store/tool/store';
 
-const log = debug('lobe-mcp:store:installMarketplaceConnector');
+const log = debug('northcx-mcp:store:installMarketplaceConnector');
 
 type CreateConnectorPayload = Parameters<ToolStore['createConnector']>[0];
 

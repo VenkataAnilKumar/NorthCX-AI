@@ -1,4 +1,4 @@
-import type * as LobeUI from '@lobehub/ui';
+import type * as NorthCXUI from '@lobehub/ui';
 import { ModalFooter } from '@lobehub/ui';
 import { isValidElement } from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 const createModal = vi.hoisted(() => vi.fn(() => ({ close: vi.fn() })));
 
 vi.mock('@lobehub/ui', async (importOriginal) => ({
-  ...(await importOriginal<typeof LobeUI>()),
+  ...(await importOriginal<typeof NorthCXUI>()),
   createModal,
 }));
 

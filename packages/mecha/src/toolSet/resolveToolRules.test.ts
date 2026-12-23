@@ -31,16 +31,16 @@ describe('resolveToolRules', () => {
   });
 
   it('enables only the attachments tool when an oversized file is previewed', () => {
-    expect(resolveToolRules(request()).rules['lobe-attachments']).toBe(false);
+    expect(resolveToolRules(request()).rules['northcx-attachments']).toBe(false);
 
     const { rules } = resolveToolRules(request({ hasOversizedFiles: true }));
-    expect(rules['lobe-attachments']).toBe(true);
-    expect(rules['lobe-knowledge-base']).toBe(false);
+    expect(rules['northcx-attachments']).toBe(true);
+    expect(rules['northcx-knowledge-base']).toBe(false);
 
     const chatMode = resolveToolRules(
       request({ agent: { chatConfig: { enableAgentMode: false } }, hasOversizedFiles: true }),
     );
-    expect(chatMode.rules['lobe-attachments']).toBe(true);
+    expect(chatMode.rules['northcx-attachments']).toBe(true);
   });
 
   it('normalizes legacy enableAgentMode=false to agent mode with activator and pinned tools', () => {
@@ -52,9 +52,9 @@ describe('resolveToolRules', () => {
     );
     expect(resolved.allowExplicitActivation).toBe(true);
     expect(resolved.rules['my-plugin']).toBe(true);
-    expect(resolved.rules['lobe-activator']).toBe(true);
-    expect(resolved.rules['lobe-knowledge-base']).toBe(true);
-    expect(resolved.rules['lobe-web-browsing']).toBe(true);
+    expect(resolved.rules['northcx-activator']).toBe(true);
+    expect(resolved.rules['northcx-knowledge-base']).toBe(true);
+    expect(resolved.rules['northcx-web-browsing']).toBe(true);
   });
 
   it('custom mode is exactly the pinned plugins', () => {
@@ -73,9 +73,9 @@ describe('resolveToolRules', () => {
     expect(resolved.allowExplicitActivation).toBe(true);
     expect(resolved.rules['my-plugin']).toBe(true);
     expect(resolved.rules['scope-plugin']).toBe(true);
-    expect(resolved.rules['lobe-activator']).toBe(true);
-    expect(resolved.rules['lobe-agent']).toBeUndefined();
-    expect(resolved.rules['lobe-skill-store']).toBeUndefined();
+    expect(resolved.rules['northcx-activator']).toBe(true);
+    expect(resolved.rules['northcx-agent']).toBeUndefined();
+    expect(resolved.rules['northcx-skill-store']).toBeUndefined();
     for (const id of groupSupervisorToolIds) {
       expect(resolved.rules[id]).toBe(true);
       expect(resolved.defaultToolIds).toContain(id);
@@ -101,15 +101,20 @@ describe('resolveToolRules', () => {
   });
 
   it('offers image generation only when pinned on a tool-calling model without native output', () => {
-    const pinned = { chatConfig: { enableAgentMode: false }, plugins: ['lobe-image-generation'] };
-    expect(resolveToolRules(request({ agent: pinned })).rules['lobe-image-generation']).toBe(true);
+    const pinned = {
+      chatConfig: { enableAgentMode: false },
+      plugins: ['northcx-image-generation'],
+    };
+    expect(resolveToolRules(request({ agent: pinned })).rules['northcx-image-generation']).toBe(
+      true,
+    );
     expect(
       resolveToolRules(request({ agent: pinned, model: { canUseFC: true, hasImageOutput: true } }))
-        .rules['lobe-image-generation'],
+        .rules['northcx-image-generation'],
     ).toBe(false);
     expect(
       resolveToolRules(request({ agent: pinned, model: { canUseFC: false } })).rules[
-        'lobe-image-generation'
+        'northcx-image-generation'
       ],
     ).toBe(false);
   });
@@ -117,44 +122,44 @@ describe('resolveToolRules', () => {
   it('lets an agent with no bound knowledge base activate the tool to create one', () => {
     const unbound = resolveToolRules(request());
     // Not injected by default, but left in the discovery pool for the activator.
-    expect(unbound.rules['lobe-knowledge-base']).toBe(false);
-    expect(unbound.defaultToolIds).toContain('lobe-knowledge-base');
-    expect(unbound.excludedIdentifiers.has('lobe-knowledge-base')).toBe(false);
+    expect(unbound.rules['northcx-knowledge-base']).toBe(false);
+    expect(unbound.defaultToolIds).toContain('northcx-knowledge-base');
+    expect(unbound.excludedIdentifiers.has('northcx-knowledge-base')).toBe(false);
     expect(unbound.allowExplicitActivation).toBe(true);
     // Other runtime-managed tools keep their walls.
-    expect(unbound.excludedIdentifiers.has('lobe-user-memory')).toBe(true);
+    expect(unbound.excludedIdentifiers.has('northcx-user-memory')).toBe(true);
 
     expect(
-      resolveToolRules(request({ hasEnabledKnowledgeBases: true })).rules['lobe-knowledge-base'],
+      resolveToolRules(request({ hasEnabledKnowledgeBases: true })).rules['northcx-knowledge-base'],
     ).toBe(true);
     // A user's explicit disable still wins.
-    const disabled = resolveToolRules(request({ disabledPluginIds: ['lobe-knowledge-base'] }));
-    expect(disabled.excludedIdentifiers.has('lobe-knowledge-base')).toBe(true);
+    const disabled = resolveToolRules(request({ disabledPluginIds: ['northcx-knowledge-base'] }));
+    expect(disabled.excludedIdentifiers.has('northcx-knowledge-base')).toBe(true);
   });
 
   it('gates the sandbox, local and device tools on the execution target', () => {
     const sandbox = resolveToolRules(request({ executionTarget: 'sandbox' }));
-    expect(sandbox.rules['lobe-cloud-sandbox']).toBe(true);
-    expect(sandbox.rules['lobe-local-system']).toBe(false);
+    expect(sandbox.rules['northcx-cloud-sandbox']).toBe(true);
+    expect(sandbox.rules['northcx-local-system']).toBe(false);
 
     const auto = resolveToolRules(request({ executionTarget: 'auto' }));
-    expect(auto.rules['lobe-cloud-sandbox']).toBe(true);
+    expect(auto.rules['northcx-cloud-sandbox']).toBe(true);
 
     const localNotReady = resolveToolRules(request({ executionTarget: 'local' }));
-    expect(localNotReady.rules['lobe-local-system']).toBe(false);
-    expect(localNotReady.rules['lobe-browser']).toBe(false);
+    expect(localNotReady.rules['northcx-local-system']).toBe(false);
+    expect(localNotReady.rules['northcx-browser']).toBe(false);
 
     const localReady = resolveToolRules(
       request({ executionTarget: 'local', localExecutionReady: true }),
     );
-    expect(localReady.rules['lobe-local-system']).toBe(true);
-    expect(localReady.rules['lobe-browser']).toBe(true);
-    expect(localReady.rules['lobe-cloud-sandbox']).toBe(false);
+    expect(localReady.rules['northcx-local-system']).toBe(true);
+    expect(localReady.rules['northcx-browser']).toBe(true);
+    expect(localReady.rules['northcx-cloud-sandbox']).toBe(false);
 
     const disabledLocal = resolveToolRules(
       request({ disableLocalSystem: true, executionTarget: 'local', localExecutionReady: true }),
     );
-    expect(disabledLocal.rules['lobe-local-system']).toBe(false);
+    expect(disabledLocal.rules['northcx-local-system']).toBe(false);
   });
 
   it('offers the device picker only behind a gateway while a device decision remains', () => {
@@ -166,8 +171,8 @@ describe('resolveToolRules', () => {
         executionTarget: 'device',
       }),
     );
-    expect(noGateway.rules['lobe-remote-device']).toBe(false);
-    expect(noGateway.excludedIdentifiers.has('lobe-remote-device')).toBe(true);
+    expect(noGateway.rules['northcx-remote-device']).toBe(false);
+    expect(noGateway.excludedIdentifiers.has('northcx-remote-device')).toBe(true);
 
     const open = resolveToolRules(
       request({
@@ -176,7 +181,7 @@ describe('resolveToolRules', () => {
         executionTarget: 'device',
       }),
     );
-    expect(open.rules['lobe-remote-device']).toBe(true);
+    expect(open.rules['northcx-remote-device']).toBe(true);
 
     const locked = resolveToolRules(
       request({
@@ -185,9 +190,9 @@ describe('resolveToolRules', () => {
         executionTarget: 'device',
       }),
     );
-    expect(locked.rules['lobe-remote-device']).toBe(false);
-    expect(locked.excludedIdentifiers.has('lobe-remote-device')).toBe(true);
-    expect(locked.excludedIdentifiers.has('lobe-local-system')).toBe(false);
+    expect(locked.rules['northcx-remote-device']).toBe(false);
+    expect(locked.excludedIdentifiers.has('northcx-remote-device')).toBe(true);
+    expect(locked.excludedIdentifiers.has('northcx-local-system')).toBe(false);
   });
 
   it('walls every device tool off for a run whose policy denies devices, gateway or not', () => {
@@ -201,10 +206,10 @@ describe('resolveToolRules', () => {
     expect([...denied.excludedIdentifiers]).toEqual(
       expect.arrayContaining([
         'my-plugin',
-        'lobe-mcp-events',
-        'lobe-local-system',
-        'lobe-remote-device',
-        'lobe-browser',
+        'northcx-mcp-events',
+        'northcx-local-system',
+        'northcx-remote-device',
+        'northcx-browser',
         AuvManifest.identifier,
       ]),
     );
@@ -223,37 +228,37 @@ describe('resolveToolRules', () => {
     const bot = resolveToolRules(
       request({ isBotConversation: true, useApplicationBuiltinSearchTool: false }),
     );
-    expect(bot.rules['lobe-message']).toBe(true);
-    expect(bot.rules['lobe-web-browsing']).toBe(false);
+    expect(bot.rules['northcx-message']).toBe(true);
+    expect(bot.rules['northcx-web-browsing']).toBe(false);
     const off = resolveToolRules(request({ agent: { chatConfig: { searchMode: 'off' } } }));
-    expect(off.rules['lobe-web-browsing']).toBe(false);
+    expect(off.rules['northcx-web-browsing']).toBe(false);
   });
 });
 
 describe('filterAllowedBuiltinTools', () => {
   const tools = [
-    { identifier: 'lobe-local-system' },
-    { identifier: 'lobe-remote-device' },
+    { identifier: 'northcx-local-system' },
+    { identifier: 'northcx-remote-device' },
     { identifier: AuvManifest.identifier },
-    { identifier: 'lobe-web-browsing' },
+    { identifier: 'northcx-web-browsing' },
   ];
   it('keeps non-device tools and drops device tools per the walls', () => {
     const ids = (params: Parameters<typeof filterAllowedBuiltinTools>[1]) =>
       filterAllowedBuiltinTools(tools, params).map((t) => t.identifier);
-    expect(ids({ canUseDevice: false, deviceLocked: false })).toEqual(['lobe-web-browsing']);
+    expect(ids({ canUseDevice: false, deviceLocked: false })).toEqual(['northcx-web-browsing']);
     expect(ids({ canUseDevice: true, deviceLocked: true })).toEqual([
-      'lobe-local-system',
+      'northcx-local-system',
       AuvManifest.identifier,
-      'lobe-web-browsing',
+      'northcx-web-browsing',
     ]);
     expect(ids({ canUseDevice: true, deviceLocked: false, supportedDeviceTools: [] })).toEqual([
-      'lobe-local-system',
-      'lobe-remote-device',
-      'lobe-web-browsing',
+      'northcx-local-system',
+      'northcx-remote-device',
+      'northcx-web-browsing',
     ]);
     expect(ids({ canUseDevice: true, deviceLocked: false, disableLocalSystem: true })).toEqual([
-      'lobe-remote-device',
-      'lobe-web-browsing',
+      'northcx-remote-device',
+      'northcx-web-browsing',
     ]);
   });
 });

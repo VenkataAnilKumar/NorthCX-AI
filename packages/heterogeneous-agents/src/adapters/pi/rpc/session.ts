@@ -59,7 +59,7 @@ export interface PiRpcSessionOptions {
   operationId: string;
   /** Native pi session id to resume (`--session-id <id>` at spawn). */
   resumeSessionId?: string;
-  /** LobeHub session id — used for runtime status and diagnostics only. */
+  /** NorthCX session id — used for runtime status and diagnostics only. */
   sessionId: string;
   /** Effective child-visible identity, including user env overrides. null deletes it. */
   shellOperationId?: string | null;

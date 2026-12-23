@@ -73,7 +73,7 @@ const CAPABILITY_KEY = heteroServerDefaultCapabilityResource.storageKey({});
 const enabledCapability = {
   agents: ['claude-code'],
   enabled: true,
-  model: 'lobehub-default',
+  model: 'northcx-default',
   models: { 'claude-code': ['claude-sonnet'] },
 } as any;
 

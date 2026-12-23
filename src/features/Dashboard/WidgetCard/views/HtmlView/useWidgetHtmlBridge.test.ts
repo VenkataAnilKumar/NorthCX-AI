@@ -24,10 +24,13 @@ const setup = () => {
 };
 
 const update = (appearance: 'dark' | 'light') => [
-  { output, source: 'lobe-widget-host', theme: { appearance }, type: 'update' },
+  { output, source: 'northcx-widget-host', theme: { appearance }, type: 'update' },
   '*',
 ];
-const document_ = (html: string) => [{ html, source: 'lobe-widget-host', type: 'document' }, '*'];
+const document_ = (html: string) => [
+  { html, source: 'northcx-widget-host', type: 'document' },
+  '*',
+];
 
 describe('useWidgetHtmlBridge', () => {
   afterEach(() => {
@@ -39,7 +42,7 @@ describe('useWidgetHtmlBridge', () => {
     const { fromFrame, hook, post } = setup();
     expect(post).not.toHaveBeenCalledWith(...document_('<p>v1</p>'));
 
-    fromFrame({ source: 'lobe-widget-frame', type: 'wrapper-ready' });
+    fromFrame({ source: 'northcx-widget-frame', type: 'wrapper-ready' });
     expect(post).toHaveBeenCalledWith(...document_('<p>v1</p>'));
 
     hook.rerender({ appearance: 'dark', doc: '<p>v2</p>' });
@@ -49,7 +52,7 @@ describe('useWidgetHtmlBridge', () => {
   it('sends the output and theme when the content reports ready', () => {
     const { fromFrame, post } = setup();
     post.mockClear();
-    fromFrame({ source: 'lobe-widget-frame', type: 'ready' });
+    fromFrame({ source: 'northcx-widget-frame', type: 'ready' });
     expect(post).toHaveBeenCalledWith(...update('dark'));
   });
 
@@ -63,12 +66,12 @@ describe('useWidgetHtmlBridge', () => {
     const { fromFrame, hook, post } = setup();
     expect(hook.result.current.blocked).toBe(false);
 
-    fromFrame({ source: 'lobe-widget-frame', type: 'navigated' });
+    fromFrame({ source: 'northcx-widget-frame', type: 'navigated' });
     expect(hook.result.current.blocked).toBe(true);
 
     post.mockClear();
-    fromFrame({ source: 'lobe-widget-frame', type: 'ready' });
-    fromFrame({ source: 'lobe-widget-frame', type: 'wrapper-ready' });
+    fromFrame({ source: 'northcx-widget-frame', type: 'ready' });
+    fromFrame({ source: 'northcx-widget-frame', type: 'wrapper-ready' });
     hook.rerender({ appearance: 'light', doc: '<p>v2</p>' });
     expect(post).not.toHaveBeenCalled();
   });
@@ -77,11 +80,11 @@ describe('useWidgetHtmlBridge', () => {
     const open = vi.spyOn(window, 'open').mockReturnValue(null);
     const { fromFrame } = setup();
 
-    fromFrame({ source: 'lobe-widget-frame', type: 'open', url: 'javascript:alert(1)' });
-    fromFrame({ source: 'lobe-widget-frame', type: 'open', url: 'https://a.com' }, window);
+    fromFrame({ source: 'northcx-widget-frame', type: 'open', url: 'javascript:alert(1)' });
+    fromFrame({ source: 'northcx-widget-frame', type: 'open', url: 'https://a.com' }, window);
     expect(open).not.toHaveBeenCalled();
 
-    fromFrame({ source: 'lobe-widget-frame', type: 'open', url: 'https://github.com' });
+    fromFrame({ source: 'northcx-widget-frame', type: 'open', url: 'https://github.com' });
     expect(open).toHaveBeenCalledWith('https://github.com', '_blank', 'noopener,noreferrer');
   });
 });

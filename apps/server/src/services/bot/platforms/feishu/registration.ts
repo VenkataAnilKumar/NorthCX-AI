@@ -126,7 +126,7 @@ export const beginFeishuAppRegistration = async (
   const url = new URL(res.verification_uri_complete);
   url.searchParams.set('from', 'sdk');
   url.searchParams.set('tp', 'sdk');
-  url.searchParams.set('source', 'node-sdk/lobehub');
+  url.searchParams.set('source', 'node-sdk/northcx');
   // Only offer creating a new app: binding an existing one could overwrite its config.
   url.searchParams.set('createOnly', 'true');
   if (preset.name) url.searchParams.set('name', preset.name);

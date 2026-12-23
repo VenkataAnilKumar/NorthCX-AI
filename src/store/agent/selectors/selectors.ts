@@ -16,9 +16,9 @@ import {
   getWorkingDirEffectivePath,
   type KnowledgeItem,
   KnowledgeType,
-  type LobeAgentConfig,
-  type LobeAgentTTSConfig,
   type MetaData,
+  type NorthCXAgentConfig,
+  type NorthCXAgentTTSConfig,
   type RuntimeEnvConfig,
 } from '@northcx/types';
 
@@ -153,16 +153,16 @@ const inboxAgentConfig = (s: AgentStoreState) => {
   const id = builtinAgentSelectors.inboxAgentId(s);
   // Server returns inbox config already merged with DEFAULT_AGENT_CONFIG and serverDefaultAgentConfig,
   // so we can directly use it. Fallback to DEFAULT_AGENT_CONFIG if not initialized yet.
-  return id ? (s.agentMap[id] as LobeAgentConfig) : DEFAULT_AGENT_CONFIG;
+  return id ? (s.agentMap[id] as NorthCXAgentConfig) : DEFAULT_AGENT_CONFIG;
 };
 const inboxAgentModel = (s: AgentStoreState) => inboxAgentConfig(s).model;
 
 const getAgentConfigById =
   (agentId: string) =>
-  (s: AgentStoreState): LobeAgentConfig =>
-    s.agentMap[agentId] as LobeAgentConfig;
+  (s: AgentStoreState): NorthCXAgentConfig =>
+    s.agentMap[agentId] as NorthCXAgentConfig;
 
-export const currentAgentConfig = (s: AgentStoreState): LobeAgentConfig =>
+export const currentAgentConfig = (s: AgentStoreState): NorthCXAgentConfig =>
   getAgentConfigById(s.activeAgentId || '')(s);
 
 const currentAgentSystemRole = (s: AgentStoreState) => {
@@ -214,7 +214,7 @@ const currentAgentFiles = (s: AgentStoreState) => {
   return config?.files || [];
 };
 
-const currentAgentTTS = (s: AgentStoreState): LobeAgentTTSConfig => {
+const currentAgentTTS = (s: AgentStoreState): NorthCXAgentTTSConfig => {
   const config = currentAgentConfig(s);
 
   return config?.tts || DEFAUTT_AGENT_TTS_CONFIG;
@@ -362,7 +362,7 @@ const isCurrentAgentExternal = (s: AgentStoreState): boolean => !currentAgentDat
 
 /**
  * Whether current agent is driven by an external heterogeneous runtime
- * (e.g. Claude Code). These agents skip LobeHub's message-channel / model
+ * (e.g. Claude Code). These agents skip NorthCX's message-channel / model
  * pickers because their toolchain is owned by the external runtime.
  */
 const isCurrentAgentHeterogeneous = (s: AgentStoreState): boolean =>

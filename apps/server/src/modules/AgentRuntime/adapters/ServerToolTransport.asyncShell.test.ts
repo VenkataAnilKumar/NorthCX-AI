@@ -165,7 +165,7 @@ describe('async shell on the device-gateway path', () => {
   });
 
   // The local-system runtime exports these to the device command as
-  // LOBEHUB_MODEL / LOBEHUB_PROVIDER, so a tool the command starts can name the
+  // NORTHCX_MODEL / NORTHCX_PROVIDER, so a tool the command starts can name the
   // model that drove it.
   it('hands the run model and provider to the tool runtime', async () => {
     const fixture = setup({

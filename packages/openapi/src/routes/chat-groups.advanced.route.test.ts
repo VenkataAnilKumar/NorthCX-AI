@@ -31,10 +31,10 @@ const STRANGER = 'r8-group-stranger';
 const MEMBER = 'agt_r8_group_member';
 
 const KEYS = {
-  chatOnly: 'sk-lh-r8groupchatonly1',
-  ownerRead: 'sk-lh-r8groupownerread',
-  ownerWrite: 'sk-lh-r8groupownerwrit',
-  stranger: 'sk-lh-r8groupstranger1',
+  chatOnly: 'sk-ncx-r8groupchatonly1',
+  ownerRead: 'sk-ncx-r8groupownerread',
+  ownerWrite: 'sk-ncx-r8groupownerwrit',
+  stranger: 'sk-ncx-r8groupstranger1',
 } as const;
 
 const createGroup = async (key: string = KEYS.ownerWrite, members: string[] = []) => {

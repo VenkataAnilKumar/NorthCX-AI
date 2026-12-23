@@ -1,5 +1,5 @@
 import type { WorkingDirConfigValue } from '../device';
-import type { LobeAgentChatConfig } from './chatConfig';
+import type { NorthCXAgentChatConfig } from './chatConfig';
 import type { AgentGraph } from './graph';
 import { hasAnyCliFlag, hasCliConfigKey } from './heteroCliArgs';
 import type { HeterogeneousAgentType, LocalHeterogeneousAgentType } from './heterogeneousAgent';
@@ -158,7 +158,7 @@ export interface HeterogeneousProviderConfig {
   /**
    * Which external agent runs this agent (external agents only).
    * - `external`: the id the agent is registered under on its device
-   *   (`~/.lobehub/external-agents/<id>.json`), which holds its command;
+   *   (`~/.northcx/external-agents/<id>.json`), which holds its command;
    * - `openclaw`: the named OpenClaw agent (defaults to `'main'`);
    * - `hermes`: unused.
    */
@@ -495,8 +495,8 @@ export const normalizeHeterogeneousProviderConfig = (
 };
 
 const normalizeAgencyConfigHeterogeneousProvider = (
-  agencyConfig: LobeAgentAgencyConfig | null | undefined,
-): LobeAgentAgencyConfig | undefined => {
+  agencyConfig: NorthCXAgentAgencyConfig | null | undefined,
+): NorthCXAgentAgencyConfig | undefined => {
   const base = agencyConfig ?? undefined;
   if (!base?.heterogeneousProvider) return base;
 
@@ -607,7 +607,7 @@ export type AgentTopicSharePolicy = 'member' | 'restricted';
  * Agent agency configuration.
  * Contains settings for agent execution modes and device binding.
  */
-export interface LobeAgentAgencyConfig {
+export interface NorthCXAgentAgencyConfig {
   /**
    * Device ID of the machine connected via `lh connect`.
    * Required when `executionTarget === 'device'`.
@@ -684,7 +684,7 @@ export interface LobeAgentAgencyConfig {
   modelSelectionPolicy?: AgentModelSelectionPolicy;
   /**
    * Model override for sub-agents this agent spawns via
-   * `lobe-agent.callSubAgent`. When unset (or nulled to clear a previous
+   * `northcx-agent.callSubAgent`. When unset (or nulled to clear a previous
    * override), sub-agents follow the parent run's effective model — same
    * provider, same model. Configurable in the params panel; `null` rather than
    * `undefined` marks the cleared state because the config deep-merge skips
@@ -698,7 +698,7 @@ export interface LobeAgentAgencyConfig {
      * the parent model they inherit the parent's chatConfig wholesale, so the
      * effort follows automatically.
      */
-    chatConfig?: Partial<LobeAgentChatConfig> | null;
+    chatConfig?: Partial<NorthCXAgentChatConfig> | null;
     model?: string | null;
     provider?: string | null;
   };
@@ -724,16 +724,6 @@ export interface LobeAgentAgencyConfig {
    */
   verifyRubricId?: string;
   /**
-   * Workspace working-directory selection policy. `fixed` makes every member's
-   * run use the agent's own directory on its fixed device
-   * (`workingDirByDevice[boundDeviceId]`), ignoring the directory a member
-   * picked for a topic or a project folder they started in. Only takes effect
-   * together with a `fixed` device target — see
-   * {@link isWorkingDirectorySelectionFixed}. Missing values resolve to
-   * `member`.
-   */
-  workingDirectorySelectionPolicy?: ExecutionTargetSelectionPolicy;
-  /**
    * Per-device working directory source chosen for this agent. Key = `deviceId`
    * (the local machine uses its own gateway deviceId, so local and remote share
    * one model). This is the **agent-level** source in the resolution precedence:
@@ -754,6 +744,16 @@ export interface LobeAgentAgencyConfig {
    * follows the user across sessions / ends.
    */
   workingDirByDevice?: Record<string, WorkingDirConfigValue>;
+  /**
+   * Workspace working-directory selection policy. `fixed` makes every member's
+   * run use the agent's own directory on its fixed device
+   * (`workingDirByDevice[boundDeviceId]`), ignoring the directory a member
+   * picked for a topic or a project folder they started in. Only takes effect
+   * together with a `fixed` device target — see
+   * {@link isWorkingDirectorySelectionFixed}. Missing values resolve to
+   * `member`.
+   */
+  workingDirectorySelectionPolicy?: ExecutionTargetSelectionPolicy;
 }
 
 /**
@@ -771,7 +771,7 @@ export const AGENT_PERMISSION_POLICY_KEYS = [
   'modelSelectionPolicy',
   'topicSharePolicy',
   'workingDirectorySelectionPolicy',
-] as const satisfies readonly (keyof LobeAgentAgencyConfig)[];
+] as const satisfies readonly (keyof NorthCXAgentAgencyConfig)[];
 
 /**
  * Explicit defaults written when a workspace agent is created.
@@ -787,7 +787,7 @@ export const DEFAULT_WORKSPACE_AGENT_SELECTION_POLICIES = {
   modelSelectionPolicy: 'member',
   topicSharePolicy: 'member',
 } as const satisfies Pick<
-  LobeAgentAgencyConfig,
+  NorthCXAgentAgencyConfig,
   'executionTargetSelectionPolicy' | 'modelSelectionPolicy' | 'topicSharePolicy'
 >;
 
@@ -809,7 +809,7 @@ export const DEFAULT_WORKSPACE_AGENT_SELECTION_POLICIES = {
 export const hasFixedWorkingDirectoryPolicy = (
   agencyConfig:
     | Pick<
-        LobeAgentAgencyConfig,
+        NorthCXAgentAgencyConfig,
         'executionTarget' | 'executionTargetSelectionPolicy' | 'workingDirectorySelectionPolicy'
       >
     | null
@@ -822,7 +822,7 @@ export const hasFixedWorkingDirectoryPolicy = (
 export const isWorkingDirectorySelectionFixed = (
   agencyConfig:
     | Pick<
-        LobeAgentAgencyConfig,
+        NorthCXAgentAgencyConfig,
         | 'boundDeviceId'
         | 'executionTarget'
         | 'executionTargetSelectionPolicy'
@@ -841,7 +841,7 @@ export const isWorkingDirectorySelectionFixed = (
 export const getFixedAgentWorkingDirectory = (
   agencyConfig:
     | Pick<
-        LobeAgentAgencyConfig,
+        NorthCXAgentAgencyConfig,
         | 'boundDeviceId'
         | 'executionTarget'
         | 'executionTargetSelectionPolicy'
@@ -891,7 +891,7 @@ export const resolveAgentTopicSharePolicy = (
 
 /** The agent fields a topic-share decision reads. */
 export interface AgentTopicShareSubject {
-  agencyConfig?: Pick<LobeAgentAgencyConfig, 'topicSharePolicy'> | null;
+  agencyConfig?: Pick<NorthCXAgentAgencyConfig, 'topicSharePolicy'> | null;
   /** Creator of the agent — always allowed to publish its topics. */
   userId?: string | null;
   workspaceId?: string | null;
@@ -925,15 +925,15 @@ export const canPublishAgentTopicLink = (
  * applies even while the shared policy is `fixed`.
  */
 const applyAgencyConfigOverride = (
-  base: LobeAgentAgencyConfig | undefined,
+  base: NorthCXAgentAgencyConfig | undefined,
   override:
     | Pick<
-        LobeAgentAgencyConfig,
+        NorthCXAgentAgencyConfig,
         'boundDeviceId' | 'executionTarget' | 'localSandbox' | 'localSandboxNetwork'
       >
     | null
     | undefined,
-): LobeAgentAgencyConfig | undefined => {
+): NorthCXAgentAgencyConfig | undefined => {
   if (!override) return base;
   const hasTarget = override.executionTarget !== undefined;
   const hasDevice = override.boundDeviceId !== undefined;
@@ -976,15 +976,15 @@ const applyAgencyConfigOverride = (
  * user's preference.
  */
 export const resolveAgencyConfig = (
-  agencyConfig: LobeAgentAgencyConfig | null | undefined,
+  agencyConfig: NorthCXAgentAgencyConfig | null | undefined,
   override:
     | Pick<
-        LobeAgentAgencyConfig,
+        NorthCXAgentAgencyConfig,
         'boundDeviceId' | 'executionTarget' | 'localSandbox' | 'localSandboxNetwork'
       >
     | null
     | undefined,
-): LobeAgentAgencyConfig | undefined => {
+): NorthCXAgentAgencyConfig | undefined => {
   const base = normalizeAgencyConfigHeterogeneousProvider(agencyConfig);
   if (base?.executionTargetSelectionPolicy === 'fixed') return base;
   return applyAgencyConfigOverride(base, override);
@@ -1028,12 +1028,12 @@ export const isSharedExecutionTarget = (
   !!target && (SHARED_EXECUTION_TARGETS as readonly string[]).includes(target);
 
 type AgentDeviceOverrideInput = Pick<
-  LobeAgentAgencyConfig,
+  NorthCXAgentAgencyConfig,
   'boundDeviceId' | 'executionTarget' | 'localSandbox' | 'localSandboxNetwork'
 > & { scope?: 'self' };
 
 export interface ApplicableDeviceOverrideContext {
-  selectionPolicy?: LobeAgentAgencyConfig['executionTargetSelectionPolicy'];
+  selectionPolicy?: NorthCXAgentAgencyConfig['executionTargetSelectionPolicy'];
   visibility?: 'private' | 'public' | null;
   workspaceId?: string | null;
 }
@@ -1068,10 +1068,10 @@ export const applicableAgentDeviceOverride = <
  * - Personal agent: the row as-is.
  */
 export const resolveAgentAgencyConfig = (
-  agencyConfig: LobeAgentAgencyConfig | null | undefined,
+  agencyConfig: NorthCXAgentAgencyConfig | null | undefined,
   override: AgentDeviceOverrideInput | null | undefined,
   context: AgentAgencyConfigContext,
-): LobeAgentAgencyConfig | undefined => {
+): NorthCXAgentAgencyConfig | undefined => {
   const base = normalizeAgencyConfigHeterogeneousProvider(agencyConfig);
   const applicable = context.workspaceId
     ? applicableAgentDeviceOverride(override, {

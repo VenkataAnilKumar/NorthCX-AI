@@ -2,7 +2,7 @@ import type { AgentOperationStatus, AgentSenderMetadata } from '@northcx/types';
 import { isAgentOperationInFlight } from '@northcx/types';
 import debug from 'debug';
 
-const log = debug('lobe-server:ai-agent-source-attribution');
+const log = debug('northcx-server:ai-agent-source-attribution');
 
 /**
  * How many agent → agent sends may follow each other before a person has to
@@ -120,7 +120,7 @@ const isSourceShareableWithDestination = async (
  * renders as the message author (`metadata.agentSender`).
  *
  * The caller names only the **operation** its launcher's run belongs to
- * (the ambient `LOBEHUB_OPERATION_ID`), never a topic and never an agent: both
+ * (the ambient `NORTHCX_OPERATION_ID`), never a topic and never an agent: both
  * are read from the operation row **the server wrote itself**, so a caller
  * cannot point the attribution at a conversation it had nothing to do with.
  *
@@ -147,7 +147,7 @@ export const resolveAgentSenderFromOperation = async (
 
   const operation = await deps.findOperation(sourceOperationId);
   if (!operation || operation.userId !== deps.userId || !operation.topicId) return undefined;
-  // The claim has to be CURRENT, not merely owned. `LOBEHUB_OPERATION_ID` is an
+  // The claim has to be CURRENT, not merely owned. `NORTHCX_OPERATION_ID` is an
   // env var: a shell or a long-lived child process keeps it after its run
   // finishes, so without this a later human-issued `lh agent run` — or a replay
   // of any prior operation id through the public API — would still render as

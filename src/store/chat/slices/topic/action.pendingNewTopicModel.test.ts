@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { useChatStore } from '../../store';
 
-const carried = { agentId: 'agent-1', model: 'gemini-4-argon', provider: 'lobehub' };
+const carried = { agentId: 'agent-1', model: 'gemini-4-argon', provider: 'northcx' };
 
 /**
  * "Start a new conversation" from the cache notice carries the switched-to model into the blank

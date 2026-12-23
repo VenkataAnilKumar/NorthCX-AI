@@ -4,7 +4,7 @@ import { and, eq } from 'drizzle-orm';
 
 import { agentLabelAssignments, agentLabels } from '../schemas/agentLabel';
 import { DEFAULT_RESOURCE_ACCESS_LEVELS } from '../schemas/resourcePermission';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 import { AgentModel } from './agent';
 import { ResourcePermissionModel } from './resourcePermission';
@@ -20,7 +20,7 @@ interface Scope {
   workspaceId?: string;
 }
 
-const findOrCreateProjectLabel = async (db: LobeChatDatabase, scope: Scope) => {
+const findOrCreateProjectLabel = async (db: NorthCXDatabase, scope: Scope) => {
   const ownership = buildWorkspaceWhere(scope, {
     userId: agentLabels.userId,
     workspaceId: agentLabels.workspaceId,
@@ -63,7 +63,7 @@ const findOrCreateProjectLabel = async (db: LobeChatDatabase, scope: Scope) => {
  * projects got, it outlives the project.
  */
 export const createProjectMainAgent = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: Scope,
   input: {
     avatar?: string;

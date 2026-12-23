@@ -38,7 +38,7 @@ import { resolveNewThreadIntent } from '../../dispatch/newThreadIntent';
  * When the agent runs against the local machine, resolve this desktop's
  * own gateway deviceId so it can be passed as the run's routing `deviceId` and
  * `localDeviceId` capability hint. The server then presets `activeDeviceId`,
- * injects `lobe-local-system` into the first LLM payload, and advertises direct
+ * injects `northcx-local-system` into the first LLM payload, and advertises direct
  * image reads only when the routed device still matches this desktop. This
  * skips the extra `activateDevice` round-trip the model is otherwise forced to
  * make whenever more than one device is online (with a single device the

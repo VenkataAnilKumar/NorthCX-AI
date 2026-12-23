@@ -9,7 +9,7 @@ import { listDshAcpModels, spawnDshAcpSession } from './session';
 
 /**
  * End-to-end against a REAL DeepSeek Harness runtime — real model calls and
- * real tool execution, across separate runtime processes the way LobeHub runs
+ * real tool execution, across separate runtime processes the way NorthCX runs
  * every turn.
  *
  * Self-skips without `DEEPSEEK_API_KEY`. Requires the official DeepSeek Harness

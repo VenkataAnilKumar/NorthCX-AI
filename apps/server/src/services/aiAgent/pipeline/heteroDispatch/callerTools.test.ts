@@ -56,7 +56,7 @@ describe('planHeteroCallerTools', () => {
     expect(plan.turnContext).toBe('<forge_system>\nA\n</forge_system>\n\n<canvas>\nB\n</canvas>');
   });
 
-  it('reports a caller tool that would shadow a lobe_cc tool while those stay mounted', () => {
+  it('reports a caller tool that would shadow a northcx_cc tool while those stay mounted', () => {
     const shadow = { name: 'ask_user_question' };
     expect(
       planHeteroCallerTools({

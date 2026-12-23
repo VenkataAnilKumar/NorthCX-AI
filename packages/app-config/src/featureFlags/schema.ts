@@ -125,7 +125,7 @@ export const FeatureFlagsSchema = z.object({
 
   /**
    * Multi-agent Channels: the sidebar section, Channel pages and every Channel API, including
-   * Agent history reads (`lobe-channel`, `lh channel`). Off: none of it is reachable. Work that
+   * Agent history reads (`northcx-channel`, `lh channel`). Off: none of it is reachable. Work that
    * was already queued still finishes. Array values are user ids, checked per member.
    */
   channel: FeatureFlagValue.optional(),
@@ -197,7 +197,7 @@ export type IFeatureFlags = z.infer<typeof FeatureFlagsSchema>;
  * @returns boolean indicating if the feature is enabled for the user
  */
 // The percentage lives inside the allowlist array (e.g. `['rollout:10', 'user-a']`) instead of a
-// new value shape: every reader of the shared snapshot (this schema, develop-center, lobe-admin)
+// new value shape: every reader of the shared snapshot (this schema, develop-center, northcx-admin)
 // only accepts `boolean | string[]`, and an unknown shape makes the runtime drop the whole snapshot.
 const ROLLOUT_TOKEN_PATTERN = /^rollout:(\d{1,3})$/;
 
@@ -255,7 +255,7 @@ export const DEFAULT_FEATURE_FLAGS: IFeatureFlags = {
 
   ai_image: true,
 
-  // Asks GitHub for LobeHub's latest release, which is not a release of this app.
+  // Asks GitHub for NorthCX's latest release, which is not a release of this app.
   welcome_suggest: true,
   token_counter: true,
 
@@ -310,7 +310,7 @@ export const DEFAULT_FEATURE_FLAGS: IFeatureFlags = {
   // reaches the client state.
   mobile_purchase_lock_release: false,
 
-  // Lists what LobeHub's marketplace offers, so it is off unless an admin turns it on.
+  // Lists what NorthCX's marketplace offers, so it is off unless an admin turns it on.
   market: false,
   speech_to_text: true,
 
@@ -332,7 +332,7 @@ export const mapFeatureFlagsEnvToState = (
     isAgentEditable: evaluateFeatureFlag(config.edit_agent, userId, 'edit_agent'),
 
     enableAgentShare: evaluateFeatureFlag(config.agent_share, userId, 'agent_share'),
-    // Deprecated compatibility field for released LobeHub Mobile clients; see IFeatureFlagsState.
+    // Deprecated compatibility field for released NorthCX Mobile clients; see IFeatureFlagsState.
     enableGatewayMuxMobile: ENABLE_BUSINESS_FEATURES,
     enableLlmRelay: evaluateFeatureFlag(config.agent_llm_relay, userId, 'agent_llm_relay'),
     enableArtboard: evaluateFeatureFlag(config.artboard, userId, 'artboard'),
@@ -395,12 +395,12 @@ export const mapFeatureFlagsEnvToState = (
       'mobile_new_tier_sales',
     ),
 
-    // Deprecated compatibility field for released LobeHub Mobile clients; see IFeatureFlagsState.
+    // Deprecated compatibility field for released NorthCX Mobile clients; see IFeatureFlagsState.
     enableWorkspace: ENABLE_BUSINESS_FEATURES,
 
     showMarket: evaluateFeatureFlag(config.market, userId, 'market'),
     enableSTT: evaluateFeatureFlag(config.speech_to_text, userId, 'speech_to_text'),
-    // Deprecated compatibility field for released LobeHub Mobile clients; see IFeatureFlagsState.
+    // Deprecated compatibility field for released NorthCX Mobile clients; see IFeatureFlagsState.
     enableVoiceDictation: ENABLE_BUSINESS_FEATURES,
 
     hideGitHub: evaluateFeatureFlag(

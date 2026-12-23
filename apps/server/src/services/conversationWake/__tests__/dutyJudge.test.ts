@@ -145,7 +145,7 @@ describe('createWakeDutyJudge', () => {
 
   describe('a duty longer than 120 characters', () => {
     const long =
-      '当有人在群里描述一个新需求、并且说明了使用场景和期望的结果时，先判断复杂度：简单的需求直接在 LobeHub 里给 dario 建一个任务，写清楚需求原文和验收标准，然后在原消息下回复任务链接；复杂的需求先和提需求的人确认范围，再拆成多个任务分给对应的人，PR 提了之后通知提需求的人';
+      '当有人在群里描述一个新需求、并且说明了使用场景和期望的结果时，先判断复杂度：简单的需求直接在 NorthCX 里给 dario 建一个任务，写清楚需求原文和验收标准，然后在原消息下回复任务链接；复杂的需求先和提需求的人确认范围，再拆成多个任务分给对应的人，PR 提了之后通知提需求的人';
     const duties = `- ${long}\n- 每周五下午汇总本周的线上报错`;
 
     it('keeps the whole duty the decision model chose', async () => {

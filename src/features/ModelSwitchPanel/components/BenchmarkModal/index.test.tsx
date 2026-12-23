@@ -128,8 +128,8 @@ const fullRating = (base: number): ModelRating => ({
   agentic: score(base - 5),
   design: score(base - 10, 'design-arena'),
   intelligence: score(base),
-  price: score(base - 20, 'lobehub'),
-  speed: score(base - 15, 'lobehub'),
+  price: score(base - 20, 'northcx'),
+  speed: score(base - 15, 'northcx'),
   writing: score(base - 2, 'lmarena'),
 });
 
@@ -158,8 +158,8 @@ vi.mock('@/hooks/useEnabledChatModels', () => ({
         id,
         type: 'chat',
       })),
-      id: 'lobehub',
-      name: 'LobeHub',
+      id: 'northcx',
+      name: 'NorthCX',
       source: 'builtin',
     },
   ],
@@ -168,7 +168,7 @@ vi.mock('@/hooks/useEnabledChatModels', () => ({
 describe('BenchmarkModalContent', () => {
   it('renders the current model details with source, raw value and rules by default', () => {
     const { container } = render(
-      <BenchmarkModalContent modelId={'model-a'} provider={'lobehub'} />,
+      <BenchmarkModalContent modelId={'model-a'} provider={'northcx'} />,
     );
 
     expect(container.querySelector('svg')).toBeInTheDocument();
@@ -193,7 +193,7 @@ describe('BenchmarkModalContent', () => {
 
   it('marks missing dimensions with a dash in the detail table', () => {
     const { container } = render(
-      <BenchmarkModalContent modelId={'model-e'} provider={'lobehub'} />,
+      <BenchmarkModalContent modelId={'model-e'} provider={'northcx'} />,
     );
 
     // model-e only has intelligence — the other five dimension rows are dashed
@@ -204,7 +204,7 @@ describe('BenchmarkModalContent', () => {
 
   it('switches to a compare matrix when another model is added', () => {
     const { container } = render(
-      <BenchmarkModalContent modelId={'model-a'} provider={'lobehub'} />,
+      <BenchmarkModalContent modelId={'model-a'} provider={'northcx'} />,
     );
 
     fireEvent.click(screen.getByText('MODEL-B'));
@@ -219,7 +219,7 @@ describe('BenchmarkModalContent', () => {
   });
 
   it('caps the selection at four models', () => {
-    render(<BenchmarkModalContent modelId={'model-a'} provider={'lobehub'} />);
+    render(<BenchmarkModalContent modelId={'model-a'} provider={'northcx'} />);
 
     fireEvent.click(screen.getByText('MODEL-B'));
     fireEvent.click(screen.getByText('MODEL-C'));
@@ -231,7 +231,7 @@ describe('BenchmarkModalContent', () => {
   });
 
   it('removes a compared model via its chip', () => {
-    render(<BenchmarkModalContent modelId={'model-a'} provider={'lobehub'} />);
+    render(<BenchmarkModalContent modelId={'model-a'} provider={'northcx'} />);
 
     fireEvent.click(screen.getByText('MODEL-B'));
     expect(screen.queryByText('Raw value')).not.toBeInTheDocument();

@@ -19,9 +19,9 @@ const snapshot = {
   headSha: sha1,
   number: 7,
   provider: 'github' as const,
-  repoFullName: 'lobehub/lobehub',
+  repoFullName: 'northcx/northcx',
   state: 'open' as const,
-  url: 'https://github.com/lobehub/lobehub/pull/7',
+  url: 'https://github.com/northcx/northcx/pull/7',
   userId,
 };
 
@@ -270,17 +270,17 @@ describe('ScmChangeRequestModel', () => {
       ...snapshot,
       eventKind: 'synchronized',
       externalId: 'PR_node_1',
-      repoFullName: 'lobehub/lobehub-renamed',
-      url: 'https://github.com/lobehub/lobehub-renamed/pull/7',
+      repoFullName: 'northcx/northcx-renamed',
+      url: 'https://github.com/northcx/northcx-renamed/pull/7',
     });
 
     expect(renamed.id).toBe(created.id);
-    expect(renamed.repoFullName).toBe('lobehub/lobehub-renamed');
+    expect(renamed.repoFullName).toBe('northcx/northcx-renamed');
     expect(
       await ScmChangeRequestModel.findByIdentity(
         serverDB,
         'github',
-        'lobehub/lobehub-renamed',
+        'northcx/northcx-renamed',
         snapshot.number,
       ),
     ).toMatchObject({ id: created.id });
@@ -291,7 +291,7 @@ describe('ScmChangeRequestModel', () => {
     const [installation] = [
       await ScmInstallationModel.bind(serverDB, {
         accountExternalId: '1',
-        accountLogin: 'lobehub',
+        accountLogin: 'northcx',
         accountType: 'organization',
         installationId: '90001',
         provider: 'github',
@@ -316,10 +316,10 @@ describe('ScmChangeRequestModel', () => {
     expect(after?.installationId).toBe(installation.id);
 
     expect(
-      await ScmChangeRequestModel.findByHeadSha(serverDB, 'github', 'lobehub/lobehub', sha1),
+      await ScmChangeRequestModel.findByHeadSha(serverDB, 'github', 'northcx/northcx', sha1),
     ).toHaveLength(1);
     expect(
-      await ScmChangeRequestModel.findByHeadSha(serverDB, 'github', 'lobehub/lobehub', sha2),
+      await ScmChangeRequestModel.findByHeadSha(serverDB, 'github', 'northcx/northcx', sha2),
     ).toHaveLength(0);
   });
 
@@ -653,8 +653,8 @@ describe('ScmChangeRequestModel', () => {
                 linkedAt: '2026-09-20T00:00:00.000Z',
                 number: 7,
                 provider: 'github',
-                repoFullName: 'lobehub/lobehub',
-                url: 'https://github.com/lobehub/lobehub/pull/7',
+                repoFullName: 'northcx/northcx',
+                url: 'https://github.com/northcx/northcx/pull/7',
               },
             ],
           },
@@ -680,7 +680,7 @@ describe('ScmChangeRequestModel', () => {
       ...snapshot,
       links: { acceptanceId: unlinked.id, acceptanceSource: 'hand-link' },
       number: 8,
-      url: 'https://github.com/lobehub/lobehub/pull/8',
+      url: 'https://github.com/northcx/northcx/pull/8',
     });
     expect(raced.acceptanceId).toBeNull();
   });
@@ -782,7 +782,7 @@ describe('ScmChangeRequestModel', () => {
   it('changes pendingWake in place, without reading the metadata bag first', async () => {
     const row = await ScmChangeRequestModel.upsert(serverDB, {
       ...snapshot,
-      metadata: { lobehubCommentId: 'c-1' },
+      metadata: { northcxCommentId: 'c-1' },
     });
 
     // Deliveries for one pull request are handled concurrently, so a
@@ -805,7 +805,7 @@ describe('ScmChangeRequestModel', () => {
 
     let after = await ScmChangeRequestModel.findById(serverDB, row.id);
     expect(after?.metadata).toMatchObject({
-      lobehubCommentId: 'c-1',
+      northcxCommentId: 'c-1',
       pendingWake: { reason: 'ci_failed' },
     });
 
@@ -814,7 +814,7 @@ describe('ScmChangeRequestModel', () => {
 
     after = await ScmChangeRequestModel.findById(serverDB, row.id);
     expect(after?.metadata.pendingWake).toBeUndefined();
-    expect(after?.metadata.lobehubCommentId).toBe('c-1');
+    expect(after?.metadata.northcxCommentId).toBe('c-1');
   });
 
   it('counts wakes up to the cap, and keeps the rest of the metadata bag', async () => {
@@ -923,7 +923,7 @@ describe('ScmInstallationModel', () => {
   it('re-binding the same installation keeps its id, moves scope, and clears revocation', async () => {
     const params = {
       accountExternalId: '1',
-      accountLogin: 'lobehub',
+      accountLogin: 'northcx',
       accountType: 'organization' as const,
       installationId: '90001',
       provider: 'github' as const,
@@ -936,7 +936,7 @@ describe('ScmInstallationModel', () => {
     const second = await ScmInstallationModel.bind(serverDB, {
       ...params,
       repositorySelection: 'selected',
-      repositories: [{ externalId: '9', fullName: 'lobehub/x' }],
+      repositories: [{ externalId: '9', fullName: 'northcx/x' }],
     });
     expect(second.id).toBe(first.id);
     expect(second.revokedAt).toBeNull();

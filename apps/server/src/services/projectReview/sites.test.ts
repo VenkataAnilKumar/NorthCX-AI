@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { getTestDB } from '@northcx/database/test-utils';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
@@ -14,7 +14,7 @@ import {
 import { findSiteForOrigin } from './sites';
 
 describe('findSiteForOrigin', () => {
-  let db: LobeChatDatabase;
+  let db: NorthCXDatabase;
   let ownerId: string;
   let siteId: string;
 

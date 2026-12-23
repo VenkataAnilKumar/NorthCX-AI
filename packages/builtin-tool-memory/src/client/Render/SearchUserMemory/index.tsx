@@ -87,7 +87,7 @@ const SearchUserMemoryRender = memo<BuiltinRenderProps<SearchMemoryParams, Searc
       return (
         <div {...stylex.props(styles.container)}>
           <div {...stylex.props(styles.empty)}>
-            {t('builtins.lobe-user-memory.inspector.noResults')}
+            {t('builtins.northcx-user-memory.inspector.noResults')}
           </div>
         </div>
       );
@@ -143,7 +143,7 @@ const SearchUserMemoryRender = memo<BuiltinRenderProps<SearchMemoryParams, Searc
         key: 'contexts',
         title: (
           <Text className={stylex.props(styles.sectionHeader).className}>
-            <span>{t('builtins.lobe-user-memory.render.contexts')}</span>
+            <span>{t('builtins.northcx-user-memory.render.contexts')}</span>
             <Text as={'span'} type={'secondary'}>
               {' '}
               ({contexts.length})
@@ -192,7 +192,7 @@ const SearchUserMemoryRender = memo<BuiltinRenderProps<SearchMemoryParams, Searc
         key: 'preferences',
         title: (
           <Text className={stylex.props(styles.sectionHeader).className}>
-            <span>{t('builtins.lobe-user-memory.render.preferences')}</span>
+            <span>{t('builtins.northcx-user-memory.render.preferences')}</span>
             <Text as={'span'} type={'secondary'}>
               {' '}
               ({preferences.length})

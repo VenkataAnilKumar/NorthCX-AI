@@ -21,7 +21,7 @@ const styles = stylex.create({
     gap: '14px',
     alignItems: 'center',
     paddingBlock: '6px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderBlockStartWidth: '1px',
     borderBlockStartStyle: 'solid',
     borderBlockStartColor: cssVar.colorFill,

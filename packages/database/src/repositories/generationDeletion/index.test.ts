@@ -13,7 +13,7 @@ import {
   globalFiles,
   users,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { GenerationDeletionRepo } from './index';
 
 vi.mock('@/server/services/file', () => ({
@@ -22,7 +22,7 @@ vi.mock('@/server/services/file', () => ({
   }),
 }));
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'generation-delete-storage-user';
 const otherUserId = 'generation-delete-storage-other';

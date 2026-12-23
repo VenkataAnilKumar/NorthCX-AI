@@ -17,7 +17,7 @@ import type { SkillCaptureSuggestionResult } from './useSkillCaptureSuggestion';
 /** Tools named in the offer, so the sentence stays one line on desktop. */
 const OFFER_TOOL_LIMIT = 3;
 
-/** `lobe-web-browsing/search` reads better as `search`; the identifier is noise in the copy. */
+/** `northcx-web-browsing/search` reads better as `search`; the identifier is noise in the copy. */
 const toolLabel = (key: string) => key.split('/').pop() || key;
 
 interface SkillCaptureBarProps {

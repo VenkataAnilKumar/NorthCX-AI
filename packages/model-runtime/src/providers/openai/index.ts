@@ -156,4 +156,4 @@ export const params = {
   },
 } satisfies OpenAICompatibleFactoryOptions;
 
-export const LobeOpenAI = createOpenAICompatibleRuntime(params);
+export const NorthCXOpenAI = createOpenAICompatibleRuntime(params);

@@ -21,7 +21,7 @@ import {
   resolveConversationLogKeys,
 } from './platformFacts';
 
-const log = debug('lobe-server:bot:wake-scheduler');
+const log = debug('northcx-server:bot:wake-scheduler');
 
 export const WAKE_FLUSH_ENDPOINT = '/api/agent/webhooks/bot-wake-flush';
 

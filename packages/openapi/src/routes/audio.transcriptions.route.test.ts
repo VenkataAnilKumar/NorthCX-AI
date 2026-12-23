@@ -62,11 +62,11 @@ const WORKSPACE = 'r6-asr-ws';
 const OTHER_WORKSPACE = 'r6-asr-other-ws';
 
 const KEYS = {
-  fileReader: 'sk-lh-r6asrfilereader1',
-  modelInvoke: 'sk-lh-r6asrmodelinvok1',
-  read: 'sk-lh-r6asrgenread0001',
-  workspace: 'sk-lh-r6asrworkspace01',
-  write: 'sk-lh-r6asrgenwrite001',
+  fileReader: 'sk-ncx-r6asrfilereader1',
+  modelInvoke: 'sk-ncx-r6asrmodelinvok1',
+  read: 'sk-ncx-r6asrgenread0001',
+  workspace: 'sk-ncx-r6asrworkspace01',
+  write: 'sk-ncx-r6asrgenwrite001',
 } as const;
 
 const clip = (bytes = 16, type = 'audio/mpeg') =>

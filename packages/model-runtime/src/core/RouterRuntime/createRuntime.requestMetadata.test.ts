@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import type { LobeRuntimeAI } from '../BaseAI';
+import type { NorthCXRuntimeAI } from '../BaseAI';
 import { createRouterRuntime } from './createRuntime';
 
-class MockRuntime implements LobeRuntimeAI {
+class MockRuntime implements NorthCXRuntimeAI {
   chat = vi.fn().mockResolvedValue(new Response('chat-response'));
   generateObject = vi.fn().mockResolvedValue({});
 }

@@ -412,7 +412,7 @@ const prepareOwnedRetry = async ({
  * new branch forks from `startPoint` when given (echoed back on success, so a
  * caller can tell an older device that ignored it and forked from HEAD), else
  * from the repo's current HEAD; the caller supplies the target
- * directory (`deriveWorktreePath`, under `~/.lobehub/worktrees/`). The missing
+ * directory (`deriveWorktreePath`, under `~/.northcx/worktrees/`). The missing
  * parent folders are created first, and an existing target or an unwritable
  * root is reported as such instead of git's generic failure. Returns the
  * created path on success so the UI can switch into it.

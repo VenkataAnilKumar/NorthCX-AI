@@ -2,7 +2,7 @@ import dayjs from 'dayjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { agentOperations, agents, messages } from '@/database/schemas';
-import { type LobeChatDatabase } from '@/database/type';
+import { type NorthCXDatabase } from '@/database/type';
 import { type MessageMetadata } from '@/types/message';
 
 import { UsageRecordService } from './index';
@@ -21,7 +21,7 @@ const deepIncludes = (value: unknown, target: string, seen = new Set<unknown>())
 
 describe('UsageRecordService', () => {
   let service: UsageRecordService;
-  let mockDb: LobeChatDatabase;
+  let mockDb: NorthCXDatabase;
   const userId = 'test-user-id';
 
   // Helper function to setup query chain mock
@@ -58,7 +58,7 @@ describe('UsageRecordService', () => {
 
     mockDb = {
       select: mockSelect,
-    } as unknown as LobeChatDatabase;
+    } as unknown as NorthCXDatabase;
 
     service = new UsageRecordService(mockDb, userId);
   });
@@ -115,7 +115,7 @@ describe('UsageRecordService', () => {
         serverDefaultHeterogeneous: true,
         serverDefaultRelayUsage: { calls: 1, costUsd: 0.02, totalTokens: 100 },
       },
-      model: 'lobehub/fixture-model',
+      model: 'northcx/fixture-model',
       provider: 'claude-code',
     };
     const setup = (attributedElsewhere: { operationId: string }[]) => {

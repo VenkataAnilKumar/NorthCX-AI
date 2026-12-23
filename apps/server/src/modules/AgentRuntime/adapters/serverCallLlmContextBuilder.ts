@@ -78,7 +78,7 @@ const hasTrailingTodoMutation = (messages: UIChatMessage[]) => {
     if (message.role !== 'tool') return false;
 
     if (
-      message.plugin?.identifier === 'lobe-agent' &&
+      message.plugin?.identifier === 'northcx-agent' &&
       TODO_MUTATION_APIS.has(message.plugin.apiName)
     ) {
       return true;
@@ -503,7 +503,7 @@ export const buildServerCallLlmContext = async ({
           const result = await time('messagesEngine', () =>
             serverMessagesEngine(contextEngineInput),
           );
-          ceSpan.setAttribute('lobehub.context.message_count', result.messages.length);
+          ceSpan.setAttribute('northcx.context.message_count', result.messages.length);
           return result;
         } catch (error) {
           ceSpan.recordException(error as Error);

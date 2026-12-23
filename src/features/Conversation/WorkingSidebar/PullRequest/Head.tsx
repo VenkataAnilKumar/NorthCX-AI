@@ -52,7 +52,7 @@ export const headStyles = stylex.create({
   title: {
     flex: '1',
     minWidth: '0',
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     fontWeight: 600,
     lineHeight: '20px',
     color: cssVar.colorText,

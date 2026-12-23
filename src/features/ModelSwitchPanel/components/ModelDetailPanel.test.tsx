@@ -91,20 +91,20 @@ const translations: Record<string, string> = {
   'ModelSwitchPanel.detail.rating.dimension.price': 'Price',
   'ModelSwitchPanel.detail.rating.dimension.speed': 'Speed',
   'ModelSwitchPanel.detail.rating.dimension.writing': 'Writing',
-  'lobehub.gemini-3-pro-image-preview:image.description':
-    'Localized LobeHub colon-id model description.',
-  'lobehub.test-model.description': 'Localized LobeHub model description.',
+  'northcx.gemini-3-pro-image-preview:image.description':
+    'Localized NorthCX colon-id model description.',
+  'northcx.test-model.description': 'Localized NorthCX model description.',
   'test-model.description': 'Localized model description.',
   // Only in the English fallback language: i18next returns it, but zh-CN has no own key.
-  'lobehub.config-locale-model.description': 'English fallback locale copy.',
+  'northcx.config-locale-model.description': 'English fallback locale copy.',
 };
 
 let mockLanguage = 'zh-CN';
 
 /** Keys the active language (`mockLanguage`) defines itself, not through fallback. */
 const languageKeys = new Set([
-  'lobehub.gemini-3-pro-image-preview:image.description',
-  'lobehub.test-model.description',
+  'northcx.gemini-3-pro-image-preview:image.description',
+  'northcx.test-model.description',
   'test-model.description',
 ]);
 
@@ -197,23 +197,23 @@ const createEnabledList = (
 ];
 
 describe('ModelDetailPanel pricing', () => {
-  it('renders the LobeHub-scoped localized description for the LobeHub provider', () => {
+  it('renders the NorthCX-scoped localized description for the NorthCX provider', () => {
     const { container } = render(
       <ModelDetailPanel
         model="test-model"
-        provider="lobehub"
-        enabledList={createEnabledList('lobehub', textPricing, {
+        provider="northcx"
+        enabledList={createEnabledList('northcx', textPricing, {
           description: 'Fallback model description.',
         })}
       />,
     );
 
     expect(container.querySelector('.description')).toHaveTextContent(
-      'Localized LobeHub model description.',
+      'Localized NorthCX model description.',
     );
   });
 
-  it('renders the bare model-id description key for non-LobeHub providers', () => {
+  it('renders the bare model-id description key for non-NorthCX providers', () => {
     const { container } = render(
       <ModelDetailPanel
         model="test-model"
@@ -233,8 +233,8 @@ describe('ModelDetailPanel pricing', () => {
     const { container } = render(
       <ModelDetailPanel
         model="missing-locale-model"
-        provider="lobehub"
-        enabledList={createEnabledList('lobehub', textPricing, {
+        provider="northcx"
+        enabledList={createEnabledList('northcx', textPricing, {
           description: 'Fallback model description.',
           id: 'missing-locale-model',
         })}
@@ -250,8 +250,8 @@ describe('ModelDetailPanel pricing', () => {
     const { container } = render(
       <ModelDetailPanel
         model="config-locale-model"
-        provider="lobehub"
-        enabledList={createEnabledList('lobehub', textPricing, {
+        provider="northcx"
+        enabledList={createEnabledList('northcx', textPricing, {
           description: 'Fallback model description.',
           descriptionLocales: { 'zh-CN': '配置里的中文描述' },
           id: 'config-locale-model',
@@ -268,8 +268,8 @@ describe('ModelDetailPanel pricing', () => {
       const { container } = render(
         <ModelDetailPanel
           model="config-locale-model"
-          provider="lobehub"
-          enabledList={createEnabledList('lobehub', textPricing, {
+          provider="northcx"
+          enabledList={createEnabledList('northcx', textPricing, {
             description: 'Fallback model description.',
             descriptionLocales: { 'zh-CN': '配置里的中文描述' },
             id: 'config-locale-model',
@@ -287,8 +287,8 @@ describe('ModelDetailPanel pricing', () => {
     const { container } = render(
       <ModelDetailPanel
         model="test-model"
-        provider="lobehub"
-        enabledList={createEnabledList('lobehub', textPricing, {
+        provider="northcx"
+        enabledList={createEnabledList('northcx', textPricing, {
           description: 'Fallback model description.',
           descriptionLocales: { 'zh-CN': '配置里的中文描述' },
         })}
@@ -296,16 +296,16 @@ describe('ModelDetailPanel pricing', () => {
     );
 
     expect(container.querySelector('.description')).toHaveTextContent(
-      'Localized LobeHub model description.',
+      'Localized NorthCX model description.',
     );
   });
 
-  it('resolves LobeHub descriptions when the model id contains a colon', () => {
+  it('resolves NorthCX descriptions when the model id contains a colon', () => {
     const { container } = render(
       <ModelDetailPanel
         model="gemini-3-pro-image-preview:image"
-        provider="lobehub"
-        enabledList={createEnabledList('lobehub', textPricing, {
+        provider="northcx"
+        enabledList={createEnabledList('northcx', textPricing, {
           description: 'Fallback image model description.',
           id: 'gemini-3-pro-image-preview:image',
         })}
@@ -313,16 +313,16 @@ describe('ModelDetailPanel pricing', () => {
     );
 
     expect(container.querySelector('.description')).toHaveTextContent(
-      'Localized LobeHub colon-id model description.',
+      'Localized NorthCX colon-id model description.',
     );
   });
 
   it('renders branding provider token pricing in dollars', () => {
     const { container } = render(
       <ModelDetailPanel
-        enabledList={createEnabledList('lobehub', textPricing)}
+        enabledList={createEnabledList('northcx', textPricing)}
         model="test-model"
-        provider="lobehub"
+        provider="northcx"
       />,
     );
 
@@ -337,9 +337,9 @@ describe('ModelDetailPanel pricing', () => {
     try {
       const { container } = render(
         <ModelDetailPanel
-          enabledList={createEnabledList('lobehub', discountedTextPricing)}
+          enabledList={createEnabledList('northcx', discountedTextPricing)}
           model="test-model"
-          provider="lobehub"
+          provider="northcx"
         />,
       );
 
@@ -354,9 +354,9 @@ describe('ModelDetailPanel pricing', () => {
   it('renders the original branding price without repeating the unit suffix', () => {
     const { container } = render(
       <ModelDetailPanel
-        enabledList={createEnabledList('lobehub', discountedTextPricing)}
+        enabledList={createEnabledList('northcx', discountedTextPricing)}
         model="test-model"
-        provider="lobehub"
+        provider="northcx"
       />,
     );
 
@@ -384,10 +384,10 @@ describe('ModelDetailPanel pricing', () => {
   it('renders branding provider image and video pricing in dollars', () => {
     const imageResult = render(
       <ModelDetailPanel
-        enabledList={createEnabledList('lobehub', imagePricing)}
+        enabledList={createEnabledList('northcx', imagePricing)}
         model="test-model"
         pricingMode="image"
-        provider="lobehub"
+        provider="northcx"
       />,
     );
 
@@ -398,10 +398,10 @@ describe('ModelDetailPanel pricing', () => {
 
     const videoResult = render(
       <ModelDetailPanel
-        enabledList={createEnabledList('lobehub', imagePricing)}
+        enabledList={createEnabledList('northcx', imagePricing)}
         model="test-model"
         pricingMode="video"
-        provider="lobehub"
+        provider="northcx"
       />,
     );
 
@@ -412,9 +412,9 @@ describe('ModelDetailPanel pricing', () => {
   it('renders a placeholder for empty lookup pricing tables', () => {
     const { container } = render(
       <ModelDetailPanel
-        enabledList={createEnabledList('lobehub', emptyLookupPricing)}
+        enabledList={createEnabledList('northcx', emptyLookupPricing)}
         model="test-model"
-        provider="lobehub"
+        provider="northcx"
       />,
     );
 
@@ -439,9 +439,9 @@ describe('ModelDetailPanel rating', () => {
   it('hides the benchmarks section when the model has no rating', () => {
     const { container } = render(
       <ModelDetailPanel
-        enabledList={createEnabledList('lobehub', textPricing)}
+        enabledList={createEnabledList('northcx', textPricing)}
         model="test-model"
-        provider="lobehub"
+        provider="northcx"
       />,
     );
 
@@ -459,9 +459,9 @@ describe('ModelDetailPanel rating', () => {
 
     const { container } = render(
       <ModelDetailPanel
-        enabledList={createEnabledList('lobehub', textPricing)}
+        enabledList={createEnabledList('northcx', textPricing)}
         model="test-model"
-        provider="lobehub"
+        provider="northcx"
       />,
     );
 
@@ -482,9 +482,9 @@ describe('ModelDetailPanel rating', () => {
 
     const { container } = render(
       <ModelDetailPanel
-        enabledList={createEnabledList('lobehub', textPricing)}
+        enabledList={createEnabledList('northcx', textPricing)}
         model="test-model"
-        provider="lobehub"
+        provider="northcx"
       />,
     );
 

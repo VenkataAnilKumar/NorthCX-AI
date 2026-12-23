@@ -5,7 +5,7 @@ import { GoalArchiveModel } from '../../models/goalArchive';
 import { TaskArchiveModel } from '../../models/taskArchive';
 import { goals } from '../../schemas/goal';
 import { goalNodes } from '../../schemas/goalGraph';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 /**
  * A goal and the Tasks its graph dispatched are put away and brought back
@@ -15,13 +15,13 @@ import type { LobeChatDatabase } from '../../type';
  */
 export class GoalArchiveRepository {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}
 
   /** The Tasks the goal's graph dispatched. */
-  private graphTaskIds = async (db: LobeChatDatabase, goalId: string) => {
+  private graphTaskIds = async (db: NorthCXDatabase, goalId: string) => {
     const rows = await db
       .selectDistinct({ taskId: goalNodes.taskId })
       .from(goalNodes)

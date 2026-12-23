@@ -1,6 +1,6 @@
 import { ActionIcon, cssVar, DropdownMenu, Flexbox, Icon, toast } from '@lobehub/ui';
 import { isDesktop } from '@northcx/const';
-import { getOptedInPluginIds, type LobeAgentConfig } from '@northcx/types';
+import { getOptedInPluginIds, type NorthCXAgentConfig } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import type { TFunction } from 'i18next';
 import {
@@ -124,7 +124,7 @@ const Header = memo<HeaderProps>(({ active = 'profile' }) => {
   // dependency array below to read `config.model` off nothing and drop the whole
   // page into the error boundary.
   const config = useAgentStore(agentSelectors.currentAgentConfig, isEqual) as
-    LobeAgentConfig | undefined;
+    NorthCXAgentConfig | undefined;
   const systemRole = useAgentStore(agentSelectors.currentAgentSystemRole);
   const activeAgentId = useAgentStore((s) => s.activeAgentId);
   const isHeterogeneous = useAgentStore(agentSelectors.isCurrentAgentHeterogeneous);
@@ -135,7 +135,7 @@ const Header = memo<HeaderProps>(({ active = 'profile' }) => {
   const authorName = useAuthorInfo(authorId)?.fullName;
   const hasActiveWorkspace = useHasActiveWorkspace();
   // Resource permissions apply to every public workspace agent, including the
-  // workspace-scoped LobeAI row. Builtin restrictions only prevent visibility
+  // workspace-scoped NorthCXAI row. Builtin restrictions only prevent visibility
   // changes; they must not hide the independent General-access control.
   const showPermissionsEntry = hasActiveWorkspace && !!activeAgentId && visibility !== 'private';
   // The Permission page also hosts the model / execution-environment policies,
@@ -159,7 +159,7 @@ const Header = memo<HeaderProps>(({ active = 'profile' }) => {
     showPermissionsEntry ? activeAgentId : undefined,
   );
   // `canManageResource` also unlocks *configuring* the collaborative builtin
-  // rows (Lobe AI, the builders, the page agent) for any workspace member, but
+  // rows (NorthCX AI, the builders, the page agent) for any workspace member, but
   // those rows can never be deleted or rehomed — the server rejects it, so the
   // affordance must not be offered at all.
   const isBuiltinAgent = useAgentStore(builtinAgentSelectors.isBuiltinAgent(activeAgentId));
@@ -266,7 +266,7 @@ const Header = memo<HeaderProps>(({ active = 'profile' }) => {
     canSubmit: canSubmitToMarket,
     getPrompt: () => ({
       editorData: editor
-        ? (editor.getDocument('json') as LobeAgentConfig['editorData'])
+        ? (editor.getDocument('json') as NorthCXAgentConfig['editorData'])
         : config?.editorData,
       systemRole: editor ? (editor.getDocument('markdown') as unknown as string) : systemRole,
     }),

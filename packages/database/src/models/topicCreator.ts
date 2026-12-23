@@ -2,10 +2,10 @@ import type { ChatTopicMetadata } from '@northcx/types';
 import { and, asc, eq, type SQL, sql } from 'drizzle-orm';
 
 import { messages, topics } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 
 /** Resolve the initiator, never the latest participant or the bot owner. */
-export const topicMetadataWithCreator = (db: LobeChatDatabase, ownership?: SQL) => {
+export const topicMetadataWithCreator = (db: NorthCXDatabase, ownership?: SQL) => {
   const firstSender = db
     .select({ value: sql`${messages.metadata}->'botSender'` })
     .from(messages)

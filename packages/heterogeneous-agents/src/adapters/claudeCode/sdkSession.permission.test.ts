@@ -74,10 +74,10 @@ describe('ClaudeAgentSdkSession permission modes', () => {
     // Permits a later switch to bypass (the chip, a plan approval).
     expect(options.allowDangerouslySkipPermissions).toBe(true);
     expect(typeof options.canUseTool).toBe('function');
-    // The question tool asks the user itself, and lobehub_search is read-only catalog discovery.
+    // The question tool asks the user itself, and northcx_search is read-only catalog discovery.
     expect(options.allowedTools).toEqual([
-      'mcp__lobe_cc__ask_user_question',
-      'mcp__lobe_cc__lobehub_search',
+      'mcp__northcx_cc__ask_user_question',
+      'mcp__northcx_cc__northcx_search',
     ]);
   });
 
@@ -111,7 +111,7 @@ describe('ClaudeAgentSdkSession permission modes', () => {
       close: vi.fn(),
     }));
 
-    process.env.LOBE_CLAUDE_CODE_SDK_INACTIVITY_TIMEOUT_MS = '20';
+    process.env.NORTHCX_CLAUDE_CODE_SDK_INACTIVITY_TIMEOUT_MS = '20';
     const events: any[] = [];
     const session = new ClaudeAgentSdkSession(
       baseOptions({
@@ -135,7 +135,7 @@ describe('ClaudeAgentSdkSession permission modes', () => {
     await vi.waitFor(() => expect(decision).toBeDefined());
     release();
     await running;
-    delete process.env.LOBE_CLAUDE_CODE_SDK_INACTIVITY_TIMEOUT_MS;
+    delete process.env.NORTHCX_CLAUDE_CODE_SDK_INACTIVITY_TIMEOUT_MS;
 
     expect(decision).toEqual({
       behavior: 'allow',

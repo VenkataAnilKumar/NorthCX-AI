@@ -7,7 +7,7 @@ import { getTestDB } from '../../core/getTestDB';
 import { deleteTestUsers } from '../../core/testCleanup';
 import { ProjectRepository } from '../../repositories/project';
 import { agents, projects, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AgentModel } from '../agent';
 import { ProjectModel } from '../project';
 import { ProjectIdentifierTakenError } from '../projectIdentifier';
@@ -17,16 +17,16 @@ import { createProxyTestDB } from './_proxyTestDB';
 const userId = 't863-proj-user';
 const otherUserId = 't863-proj-other';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const model = new ProjectModel(serverDB, userId);
 const repo = new ProjectRepository(serverDB, userId);
 
 /** Runs `db.transaction` callbacks on a proxy that forwards to the real test database. */
-const runTransactionsOn = (proxy: LobeChatDatabase) =>
+const runTransactionsOn = (proxy: NorthCXDatabase) =>
   vi
     .spyOn(serverDB, 'transaction')
-    .mockImplementation(((callback: (tx: LobeChatDatabase) => unknown) =>
+    .mockImplementation(((callback: (tx: NorthCXDatabase) => unknown) =>
       callback(proxy)) as unknown as typeof serverDB.transaction);
 
 beforeEach(async () => {
@@ -62,8 +62,8 @@ describe('ProjectModel coverage', () => {
       expect(await model.resolveCoordinatorAgents(items)).toBe(items);
     });
 
-    it('throws when the LobeAI fallback cannot be resolved', async () => {
-      // LobeAI exists, so the idempotent insert is a no-op; both reads then miss (row vanished).
+    it('throws when the NorthCXAI fallback cannot be resolved', async () => {
+      // NorthCXAI exists, so the idempotent insert is a no-op; both reads then miss (row vanished).
       await new AgentModel(serverDB, userId).getBuiltinAgent(INBOX_SESSION_ID);
       vi.spyOn(serverDB.query.agents, 'findFirst').mockResolvedValue(undefined);
 
@@ -243,19 +243,19 @@ describe('ProjectModel coverage', () => {
             },
           }),
         }),
-      }) as unknown as LobeChatDatabase;
+      }) as unknown as NorthCXDatabase;
 
     it('treats a blank identifier as free without querying', async () => {
       await expect(model.isIdentifierTaken('   ')).resolves.toBe(false);
     });
 
     it('rethrows an identifier error raised inside the insert path', async () => {
-      const taken = new ProjectIdentifierTakenError('LOBE');
+      const taken = new ProjectIdentifierTakenError('NORTHCX');
 
       await expect(
         new ProjectModel(failingDB(taken), userId).create({
           coordinatorAgentId: 'agent-1',
-          identifier: 'LOBE',
+          identifier: 'NORTHCX',
           name: 'Taken',
         }),
       ).rejects.toBe(taken);
@@ -273,7 +273,7 @@ describe('ProjectModel coverage', () => {
       await expect(
         new ProjectModel(failingDB(driverError), userId).create({
           coordinatorAgentId: 'agent-1',
-          identifier: ' lobe ',
+          identifier: ' northcx ',
           name: 'Duplicate',
         }),
       ).rejects.toBeInstanceOf(ProjectIdentifierTakenError);

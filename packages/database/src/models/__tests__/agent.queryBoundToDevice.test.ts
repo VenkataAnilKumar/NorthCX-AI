@@ -1,13 +1,13 @@
 // @vitest-environment node
-import type { LobeAgentAgencyConfig } from '@northcx/types';
+import type { NorthCXAgentAgencyConfig } from '@northcx/types';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { agents, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AgentModel } from '../agent';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userA = 'bound-device-user-a';
 const userB = 'bound-device-user-b';
@@ -29,7 +29,7 @@ afterEach(async () => {
 });
 
 const insertAgent = (params: {
-  agencyConfig?: LobeAgentAgencyConfig;
+  agencyConfig?: NorthCXAgentAgencyConfig;
   id: string;
   userId: string;
   visibility?: 'private' | 'public';

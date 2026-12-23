@@ -25,7 +25,7 @@ import {
   widgets,
   workspaces,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { TrashService } from '../index';
 import { withClockPastBudgetAfterFirstRead } from './clock';
@@ -86,7 +86,7 @@ vi.mock('@/server/services/file', () => ({
   FileService: vi.fn().mockImplementation(() => ({ deleteFile: vi.fn(), deleteFiles: vi.fn() })),
 }));
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'trash-service-user';
 const otherUserId = 'trash-service-other';
@@ -125,7 +125,7 @@ const waitingWorktreeCleanup = () => ({
       },
       createdAt: 'y',
       deviceId: 'dev-1',
-      path: '/Users/me/.lobehub/worktrees/repo-1a2b3c4d/quiet-hill',
+      path: '/Users/me/.northcx/worktrees/repo-1a2b3c4d/quiet-hill',
       sourcePath: '/code/repo',
     },
   ],
@@ -182,11 +182,11 @@ describe('TrashService', () => {
     });
 
     it('keeps a topic in the bin while its worktree cleanup waits for an offline device', async () => {
-      const WT = '/Users/me/.lobehub/worktrees/repo-1a2b3c4d/quiet-hill';
+      const WT = '/Users/me/.northcx/worktrees/repo-1a2b3c4d/quiet-hill';
       const pending = (at: string) => ({
         ownedWorktrees: [
           {
-            branch: 'lobehub/quiet-hill',
+            branch: 'northcx/quiet-hill',
             cleanup: { at, state: 'pending' as const, trigger: 'trashed' as const },
             createdAt: 'y',
             deviceId: 'dev-1',
@@ -227,7 +227,7 @@ describe('TrashService', () => {
                 cleanup: { at: new Date().toISOString(), state: 'pending', trigger: 'trashed' },
                 createdAt: 'y',
                 deviceId: 'dev-1',
-                path: '/Users/me/.lobehub/worktrees/repo-1a2b3c4d/quiet-hill',
+                path: '/Users/me/.northcx/worktrees/repo-1a2b3c4d/quiet-hill',
                 sourcePath: '/code/repo',
               },
             ],

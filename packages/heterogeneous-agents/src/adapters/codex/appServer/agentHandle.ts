@@ -9,7 +9,7 @@ import { createEventQueue } from '../../../spawn/agentEventQueue';
 import { buildAgentInput } from '../../../spawn/input';
 import type { SpawnAgentHandle } from '../../../spawn/spawnAgent';
 import type { UploadHeterogeneousImage } from '../../../spawn/toolResultImages';
-import { buildCodexLobeHubContextArgs, createCodexJwtFile } from '../shellEnv';
+import { buildCodexNorthCXContextArgs, createCodexJwtFile } from '../shellEnv';
 import { CodexAppServerClient, type CodexAppServerClientOptions } from './CodexAppServerClient';
 import { CodexThreadSession } from './CodexThreadSession';
 import { pickCodexRunProvenance } from './environment';
@@ -112,16 +112,16 @@ export const createCodexAgentHandle = async (
   let runEnded = false;
   const provenance = pickCodexRunProvenance({
     ...options.env,
-    LOBEHUB_OPERATION_ID: options.operationId,
+    NORTHCX_OPERATION_ID: options.operationId,
   });
   // Codex shells get their env from `[shell_environment_policy]`, so a user's
   // `inherit = "core"` would drop the run context `lh` needs. Forward it as
   // `set` overrides; the JWT travels as a 0600 file path, never in the config.
-  const jwtFile = options.env.LOBEHUB_JWT
-    ? await createCodexJwtFile(options.env.LOBEHUB_JWT)
+  const jwtFile = options.env.NORTHCX_JWT
+    ? await createCodexJwtFile(options.env.NORTHCX_JWT)
     : undefined;
   const threadParams = buildCodexAppServerThreadParams(
-    [...buildCodexLobeHubContextArgs(options.env), ...(jwtFile?.args ?? []), ...options.args],
+    [...buildCodexNorthCXContextArgs(options.env), ...(jwtFile?.args ?? []), ...options.args],
     options.cwd,
   );
   // Pin shell identity on native start/resume as well as the operation-owned process.

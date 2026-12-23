@@ -1,5 +1,5 @@
 import type { AgentAccountPatch, AgentAccountView } from '@/database/models/agentAccount';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { assertAgentUsableBy } from '@/database/utils/agent-access';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { AgentAccountService, isAgentAccountError } from '@/server/services/agentIdentity';
@@ -44,7 +44,7 @@ export class AgentAccountRestService extends BaseService {
   private identityService: AgentAccountService | null = null;
   private readonly registry: AgentAccountProviderRegistry;
 
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
     this.registry = createDefaultAgentAccountRegistry();
   }

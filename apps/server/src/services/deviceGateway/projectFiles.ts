@@ -22,7 +22,7 @@ import { assertPathsWithinWorkspace } from './paths';
 import type { DeviceClientGetter } from './types';
 import { type DeviceWorktree, invokeWorkspaceFileRpc } from './workspaceFileRpc';
 
-const log = debug('lobe-server:device-gateway');
+const log = debug('northcx-server:device-gateway');
 
 /**
  * Project file index (tree) for a directory on a remote device via the

@@ -13,7 +13,7 @@ import type { WakeConversationLine } from '@/server/services/conversationWake/ty
 
 import { getRedisServiceClient } from './client';
 
-const log = debug('lobe-server:redis:bot-wake');
+const log = debug('northcx-server:redis:bot-wake');
 
 const getClient = () => getRedisServiceClient('botWake');
 

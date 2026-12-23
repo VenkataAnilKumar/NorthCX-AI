@@ -1,7 +1,7 @@
 name = "no-mode-flags"
 builtInAgent = "basic-structured"
 instruction = """
-You are reviewing one React component file from the LobeHub web client.
+You are reviewing one React component file from the NorthCX web client.
 
 Team rule (compose-atoms): when one feature must render in several hosts (the full page, a portal or drawer, a public share page, a micro-app), split it on mountable capabilities and let each host assemble only the atoms it needs. Do not hide unused work behind a mode flag. A prop such as `readOnly`, `mode`, `variant`, `isShare`, `isPortal`, `isPreview`, `compact` that disables editing, fetching, toolbars, hotkeys, or stores inside one fat component still imports and mounts all of that work in every host: the share page ships the editor, the portal registers hotkeys it never uses, and each new host adds another branch.
 

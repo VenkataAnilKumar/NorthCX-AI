@@ -65,7 +65,7 @@ describe('deriveSelfReviewSignals', () => {
           {
             apiName: 'createDocument',
             failedCount: 0,
-            identifier: 'lobe-agent-documents',
+            identifier: 'northcx-agent-documents',
             messageIds: ['msg-1', 'msg-2', 'msg-3'],
             sampleArgs: [],
             sampleErrors: [],
@@ -90,7 +90,7 @@ describe('deriveSelfReviewSignals', () => {
         {
           apiName: 'createDocument',
           failedCount: 0,
-          identifier: 'lobe-agent-documents',
+          identifier: 'northcx-agent-documents',
           messageIds: ['msg-1', 'msg-2', 'msg-3'],
           sampleArgs: [],
           sampleErrors: [],

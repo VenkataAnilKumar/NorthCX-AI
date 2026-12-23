@@ -14,12 +14,12 @@ import {
   workspaceAuditLogs,
   workspaces,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { getInboundWebhookKind } from '@/server/services/inboundWebhook/kinds';
 
 interface RouterTestContext {
   clientIp?: string;
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: string;
   workspaceRole?: string;

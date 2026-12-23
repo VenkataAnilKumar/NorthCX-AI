@@ -13,7 +13,7 @@ const GROUP_ID = 'cg_test_group';
 const TOPIC_ID = 'tpc_test_topic';
 const SUPERVISOR_ID = 'agt_test_supervisor';
 
-// A prior group-supervisor turn that activated lobe-agent-management.
+// A prior group-supervisor turn that activated northcx-agent-management.
 const groupTopicMessages = [
   {
     agentId: SUPERVISOR_ID,
@@ -34,10 +34,10 @@ const groupTopicMessages = [
     content: 'Activated',
     groupId: GROUP_ID,
     id: 'msg_prev_tool',
-    plugin: { apiName: 'activateTools', identifier: 'lobe-activator' },
+    plugin: { apiName: 'activateTools', identifier: 'northcx-activator' },
     pluginState: {
       activatedTools: [
-        { apiCount: 9, identifier: 'lobe-agent-management', name: 'Agent Management' },
+        { apiCount: 9, identifier: 'northcx-agent-management', name: 'Agent Management' },
       ],
     },
     role: 'tool',
@@ -99,7 +99,7 @@ describe('createHistoryMessagesLoader', () => {
         'msg_prev_tool',
       ]);
       expect(extractActivatedToolIdsFromMessages(history as any)).toEqual([
-        'lobe-agent-management',
+        'northcx-agent-management',
       ]);
     });
 

@@ -183,7 +183,7 @@ vi.mock('@/server/services/agentRuntime', () => ({
 vi.mock('@/server/services/market', () => ({
   MarketService: vi.fn().mockImplementation(function () {
     return {
-      getLobehubSkillManifests: vi.fn().mockResolvedValue([]),
+      getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
     };
   }),
 }));
@@ -264,7 +264,7 @@ vi.mock('model-bank', async (importOriginal) => {
   const actual = await importOriginal<typeof ModelBankModule>();
   return {
     ...actual,
-    LOBE_DEFAULT_MODEL_LIST: [
+    NORTHCX_DEFAULT_MODEL_LIST: [
       {
         abilities: { functionCall: true, video: false, vision: true },
         id: 'gpt-4',
@@ -275,8 +275,8 @@ vi.mock('model-bank', async (importOriginal) => {
 });
 
 const DEVICE_ID = 'dev-1';
-const SOURCE_PATH = '/repo/lobehub';
-const WORKTREE_PATH = '/repo/lobehub/.worktrees/feat';
+const SOURCE_PATH = '/repo/northcx';
+const WORKTREE_PATH = '/repo/northcx/.worktrees/feat';
 
 const createAgentConfig = (agencyConfig: Record<string, any>) => ({
   agencyConfig,

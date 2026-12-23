@@ -1,5 +1,5 @@
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { isTrustedClientEnabled } from '@/libs/trusted-client';
 
 import { getSandboxDeployment } from './deployment';
@@ -10,7 +10,7 @@ import { getSandboxDeployment } from './deployment';
  * user's own Market authorization.
  */
 export const isSandboxAvailableForUser = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
 ): Promise<boolean> => {
   const deployment = getSandboxDeployment();

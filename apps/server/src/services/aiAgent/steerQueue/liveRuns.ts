@@ -3,7 +3,7 @@ import { and, desc, eq, inArray, isNull } from 'drizzle-orm';
 
 import { TopicModel } from '@/database/models/topic';
 import { agentOperations } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { SteerQueueScope } from '@/server/services/redis/steerQueue';
 
 /** Statuses of a run that still owns its conversation, parked ones included. */
@@ -16,7 +16,7 @@ const LIVE_STATUSES: AgentOperationStatus[] = [
 ];
 
 export interface LiveRunContext {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   workspaceId?: string | null;
 }
 

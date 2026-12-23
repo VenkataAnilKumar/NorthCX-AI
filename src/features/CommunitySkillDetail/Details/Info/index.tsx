@@ -55,7 +55,7 @@ const styles = stylex.create({
   },
   value: {
     minWidth: 0,
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     fontWeight: 600,
     fontVariantNumeric: 'tabular-nums',
     lineHeight: 1.35,

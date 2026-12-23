@@ -42,7 +42,7 @@ const styles = stylex.create({
     backgroundImage: { 'default': null, ':hover': 'none' },
   },
   title: {
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     fontWeight: 500,
     color: cssVar.colorText,
   },

@@ -12,7 +12,7 @@ import type { TTSAudioFormat } from 'model-bank';
 import { DEFAULT_TTS_AUDIO_FORMAT } from 'model-bank';
 
 import { convertTextToSpeechUsage } from '../../core/usageConverters/tts';
-import type { ILobeAgentRuntimeErrorType } from '../../types/error';
+import type { INorthCXAgentRuntimeErrorType } from '../../types/error';
 import type {
   TextToSpeechOptions,
   TextToSpeechPayload,
@@ -34,7 +34,7 @@ import {
   toArrayBuffer,
 } from './speechAudio';
 
-const log = createDebug('lobe-tts:google');
+const log = createDebug('northcx-tts:google');
 
 /** Formats the runtime can produce from Gemini's PCM output. */
 export const GEMINI_TTS_FORMATS = ['mp3', 'wav', 'pcm'] as const satisfies TTSAudioFormat[];
@@ -53,7 +53,7 @@ export const isPromptStyledGeminiTTSModel = (model: string) => {
   return id.includes('tts') && PROMPT_STYLED_TTS_PREFIXES.some((prefix) => id.startsWith(prefix));
 };
 
-const HTTP_ERROR_TYPES: Record<number, ILobeAgentRuntimeErrorType> = {
+const HTTP_ERROR_TYPES: Record<number, INorthCXAgentRuntimeErrorType> = {
   401: AgentRuntimeErrorType.InvalidProviderAPIKey,
   403: AgentRuntimeErrorType.PermissionDenied,
   404: AgentRuntimeErrorType.ModelNotFound,
@@ -67,7 +67,7 @@ const HTTP_ERROR_TYPES: Record<number, ILobeAgentRuntimeErrorType> = {
  * Canonical Google RPC `error.status` values.
  * @see https://ai.google.dev/gemini-api/docs/troubleshooting#error-codes
  */
-const GOOGLE_STATUS_ERROR_TYPES: Record<string, ILobeAgentRuntimeErrorType> = {
+const GOOGLE_STATUS_ERROR_TYPES: Record<string, INorthCXAgentRuntimeErrorType> = {
   DEADLINE_EXCEEDED: AgentRuntimeErrorType.ProviderServiceUnavailable,
   INTERNAL: AgentRuntimeErrorType.ProviderServiceUnavailable,
   INVALID_ARGUMENT: AgentRuntimeErrorType.ProviderBizError,
@@ -92,7 +92,7 @@ interface GoogleErrorBody {
 class GeminiSpeechError extends Error {
   constructor(
     message: string,
-    readonly errorType: ILobeAgentRuntimeErrorType,
+    readonly errorType: INorthCXAgentRuntimeErrorType,
     readonly detail?: Record<string, unknown>,
   ) {
     super(message);
@@ -120,7 +120,7 @@ const parseGoogleErrorBody = (message: string): GoogleErrorBody | undefined => {
 export const getGeminiSpeechErrorType = (
   httpStatus: number | undefined,
   body: GoogleErrorBody | undefined,
-): ILobeAgentRuntimeErrorType => {
+): INorthCXAgentRuntimeErrorType => {
   const message = body?.message ?? '';
 
   if (

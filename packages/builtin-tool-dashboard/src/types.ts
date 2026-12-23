@@ -18,7 +18,7 @@ export const DashboardIdentifier = 'builtin-dashboard';
  * Persisted tool calls, pending approvals and agents that pinned the tool
  * still carry it, so renders, runtimes and plugin resolution accept both.
  */
-export const LegacyDashboardIdentifier = 'lobe-dashboard';
+export const LegacyDashboardIdentifier = 'northcx-dashboard';
 
 /** Whether a tool identifier names the dashboard tool, under its current or legacy id. */
 export const isDashboardIdentifier = (identifier: unknown): boolean =>

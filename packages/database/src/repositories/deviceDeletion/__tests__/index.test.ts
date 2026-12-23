@@ -14,16 +14,16 @@ import {
   users,
   workspaces,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { DeviceDeletionRepository } from '../index';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'device-delete-test-user';
 const wsId = 'device-delete-test-ws';
 
 const configuration: EnvironmentConfiguration = {
-  sources: [{ kind: 'git', url: 'https://github.com/lobehub/lobehub.git' }],
+  sources: [{ kind: 'git', url: 'https://github.com/northcx/northcx.git' }],
 };
 
 beforeEach(async () => {

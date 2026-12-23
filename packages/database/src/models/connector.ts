@@ -6,7 +6,7 @@ import pMap from 'p-map';
 
 import type { ConnectorCredentials, NewUserConnector, UserConnectorItem } from '../schemas';
 import { agentEvalDatasets, ConnectorStatus, userConnectors, userConnectorTools } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { NorthCXDatabase, Transaction } from '../type';
 import {
   buildWorkspacePayload,
   buildWorkspaceWhere,
@@ -120,13 +120,13 @@ type UpdateConnectorParams = Partial<
 
 export class ConnectorModel {
   private userId: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private gateKeeper?: GateKeeper;
   private workspaceId?: string;
   private evaluationDatasetId?: string;
 
   static forEvaluation(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     datasetId: string,
     workspaceId?: string,
@@ -139,7 +139,7 @@ export class ConnectorModel {
     return model;
   }
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string, gateKeeper?: GateKeeper) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string, gateKeeper?: GateKeeper) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

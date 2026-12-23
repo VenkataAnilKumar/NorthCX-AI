@@ -46,7 +46,7 @@ describe('thread app discovery', () => {
             name: 'global',
             _meta: {
               'ui': { resourceUri: 'ui://app' },
-              'lobehub/ui': { entrypoints: [{ type: 'global' }] },
+              'northcx/ui': { entrypoints: [{ type: 'global' }] },
             },
           },
         ],
@@ -60,7 +60,7 @@ describe('thread app discovery', () => {
       _meta: {
         'ui': { resourceUri: 'ui://app' },
         'openai/ui': { entrypoints: [{ type: 'thread' }] },
-        'lobehub/ui': { entrypoints: [{ type: 'thread' }, { type: 'link', prefixes }] },
+        'northcx/ui': { entrypoints: [{ type: 'thread' }, { type: 'link', prefixes }] },
       },
     });
     const prefixesOf = (prefixes: unknown) =>

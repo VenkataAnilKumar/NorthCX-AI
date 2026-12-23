@@ -8,7 +8,7 @@ import type { SQL } from 'drizzle-orm';
 import { and, asc, inArray, notInArray } from 'drizzle-orm';
 
 import { userConnectors } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 
 /** The fields of a connector row a run ranks it by and names its tool set from. */
 interface RankedRow {
@@ -111,7 +111,7 @@ export const pickConnectorToolSets = <T extends RankedRow>(
  * not the rows a caller fetched, so every caller names a row alike.
  */
 export const queryReservedToolIdentifiers = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: SQL | undefined,
   rows: RankedRow[],
   workspaceId?: string | null,
@@ -133,7 +133,7 @@ export const queryReservedToolIdentifiers = async (
  * ({@link pickConnectorToolSets}, {@link queryReservedToolIdentifiers}).
  */
 export const selectConnectorToolSets = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   {
     agentId,
     excludedIdentifiers = [],

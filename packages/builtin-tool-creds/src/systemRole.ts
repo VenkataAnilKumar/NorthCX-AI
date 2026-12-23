@@ -2,8 +2,8 @@
  * How this run can collect a secret the user has not saved yet.
  *
  * - `form`: the secure form (`requestCredsInput`); the run waits while the user fills it in.
- * - `channelCard`: a LobeHub Channel run cannot wait, but can post the Channel's credential card
- *   (`lobe-channel` `requestCredential`); the user answers it there and the Agent continues in a
+ * - `channelCard`: a NorthCX Channel run cannot wait, but can post the Channel's credential card
+ *   (`northcx-channel` `requestCredential`); the user answers it there and the Agent continues in a
  *   later turn.
  * - `none`: nobody can answer this run (a bot, a scheduled task, a sub-agent), so the model can
  *   only say what is missing.

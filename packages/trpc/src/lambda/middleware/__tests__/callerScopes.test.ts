@@ -85,11 +85,11 @@ const testRouter = trpc.router({
 const createCaller = createCallerFactory(testRouter);
 
 const callerToken = {
-  aud: 'urn:lobehub:hetero-operation',
+  aud: 'urn:northcx:hetero-operation',
   capabilities: ['caller:act', 'hetero:ingest', 'hetero:finish'],
   exp: 2,
   iat: 1,
-  iss: 'urn:lobehub:internal',
+  iss: 'urn:northcx:internal',
   jti: 'jti-1',
   operation_id: 'op-1',
   purpose: 'hetero-operation',

@@ -80,7 +80,7 @@ const GROUPS: SwitchGroup[] = [
 ];
 
 /**
- * What LobeHub does on its own when GitHub reports activity, and what it
+ * What NorthCX does on its own when GitHub reports activity, and what it
  * writes back. The server reads the same preference before acting, so a
  * switch here is the whole opt-out (or opt-in, for public-repo comments).
  */

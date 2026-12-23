@@ -78,7 +78,7 @@ try {
   assert.equal(legacy?._meta?.['openai/outputTemplate'], 'ui://mcp-apps/legacy-output-template');
   const conflict = tools.find(({ name }) => name === 'fixture_ui_metadata_conflict');
   assert.deepEqual(resolveMcpUiToolMeta(conflict?._meta), {
-    resourceUri: 'ui://mcp-apps/conflict-lobehub-winner',
+    resourceUri: 'ui://mcp-apps/conflict-northcx-winner',
     preferredModelDisplayMode: 'fullscreen',
     entrypoints: [{ type: 'thread' }],
   });

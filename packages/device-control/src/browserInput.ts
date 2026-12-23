@@ -1,5 +1,5 @@
 /**
- * Input handling shared by both `lobe-browser` devices: the desktop app's panel
+ * Input handling shared by both `northcx-browser` devices: the desktop app's panel
  * (Electron `sendInputEvent`) and the headless `agent-browser` under
  * `lh connect`. Each speaks its own key dialect and silently drops a name it
  * does not know, so the model's key is validated and normalized here once and

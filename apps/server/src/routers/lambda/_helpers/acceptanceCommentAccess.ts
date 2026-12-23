@@ -5,7 +5,7 @@ import { eq } from 'drizzle-orm';
 import { WorkspaceMemberModel } from '@/database/models/workspaceMember';
 import type { AcceptanceItem } from '@/database/schemas/verify';
 import { acceptances } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { isUuid } from '@/database/utils/uuid';
 import {
   findProjectReviewScope,
@@ -52,7 +52,7 @@ export interface AcceptanceCommentAccess {
  * Missing access reads as NOT_FOUND, like the bundle, so existence never leaks.
  */
 export async function resolveAcceptanceCommentAccess(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string | null | undefined,
   acceptanceId: string,
 ): Promise<AcceptanceCommentAccess> {
@@ -105,7 +105,7 @@ export async function resolveAcceptanceCommentAccess(
 // A site review belongs to the project, not to whoever created it or to its visibility flag:
 // only the project's current roles open it, so removing someone takes effect on their next request.
 async function resolveSiteReviewAccess(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string | null | undefined,
   acceptance: AcceptanceItem,
 ): Promise<AcceptanceCommentAccess> {

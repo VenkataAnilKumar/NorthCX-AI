@@ -50,7 +50,7 @@ describe('CompletionLifecycle.dispatchHooks — error persistence', () => {
           budget,
           error: { message: 'Budget exceeded' },
           errorType: ChatErrorType.FreePlanLimit,
-          provider: 'lobehub',
+          provider: 'northcx',
         },
         metadata: { assistantMessageId: 'msg-1' },
         host: { hooks: [] },
@@ -64,7 +64,7 @@ describe('CompletionLifecycle.dispatchHooks — error persistence', () => {
         body: expect.objectContaining({
           budget,
           message: 'Budget exceeded',
-          provider: 'lobehub',
+          provider: 'northcx',
         }),
         message: 'Budget exceeded',
         type: ChatErrorType.FreePlanLimit,

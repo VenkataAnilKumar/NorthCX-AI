@@ -47,7 +47,7 @@ const ICON_MODULES = [
   /^@icons-pack\/react-simple-icons(?:\/|$)/,
 ];
 const isIconModule = (source) => ICON_MODULES.some((pattern) => pattern.test(source));
-const isLobeUiModule = (source) => source === '@lobehub/ui' || source === '@lobehub/ui/base-ui';
+const isNorthCXUiModule = (source) => source === '@lobehub/ui' || source === '@lobehub/ui/base-ui';
 
 const BOX_SIZED = new Set(['ActionIcon']);
 const ICON_COMPONENTS = new Set([
@@ -133,8 +133,8 @@ const noLiteralSize = {
       ImportDeclaration(node) {
         const source = node.source.value;
         const iconModule = isIconModule(source);
-        const lobeUi = isLobeUiModule(source);
-        if (!iconModule && !lobeUi) return;
+        const northcxUi = isNorthCXUiModule(source);
+        if (!iconModule && !northcxUi) return;
 
         for (const specifier of node.specifiers) {
           if (iconModule) {

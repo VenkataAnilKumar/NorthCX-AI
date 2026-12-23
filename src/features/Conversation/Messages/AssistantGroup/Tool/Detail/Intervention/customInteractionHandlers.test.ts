@@ -1,5 +1,5 @@
 import { CredsApiName, CredsIdentifier } from '@northcx/builtin-tool-creds';
-import { LobeAgentApiName, LobeAgentIdentifier } from '@northcx/builtin-tool-lobe-agent';
+import { NorthCXAgentApiName, NorthCXAgentIdentifier } from '@northcx/builtin-tool-northcx-agent';
 import {
   UserInteractionApiName,
   UserInteractionIdentifier,
@@ -15,7 +15,7 @@ import {
 
 describe('customInteractionHandlers', () => {
   it.each([
-    [LobeAgentIdentifier, LobeAgentApiName.askUserQuestion],
+    [NorthCXAgentIdentifier, NorthCXAgentApiName.askUserQuestion],
     [UserInteractionIdentifier, UserInteractionApiName.askUserQuestion],
   ])('persists structured ask-user answers for %s', async (identifier, apiName) => {
     const payload = {
@@ -42,7 +42,7 @@ describe('customInteractionHandlers', () => {
     },
   );
 
-  describe('approval-backed forms (lobe-creds requestCredsInput)', () => {
+  describe('approval-backed forms (northcx-creds requestCredsInput)', () => {
     it('renders as a custom form', () => {
       expect(isApprovalBackedInteraction(CredsIdentifier, CredsApiName.requestCredsInput)).toBe(
         true,

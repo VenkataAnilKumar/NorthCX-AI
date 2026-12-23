@@ -8,7 +8,7 @@ import { VList } from 'virtua';
 import SkeletonList from '@/features/NavPanel/components/SkeletonList';
 import PageEmpty from '@/features/PageEmpty';
 import { pageActions, pageSelectors, usePageStore } from '@/store/page';
-import { type LobeDocument } from '@/types/document';
+import { type NorthCXDocument } from '@/types/document';
 
 import Item from '../List/Item';
 
@@ -32,7 +32,7 @@ const Content = memo<ContentProps>(({ searchKeyword }) => {
     if (!searchKeyword.trim()) return allFilteredDocuments;
 
     const keyword = searchKeyword.toLowerCase();
-    return allFilteredDocuments.filter((doc: LobeDocument) => {
+    return allFilteredDocuments.filter((doc: NorthCXDocument) => {
       const content = doc.content?.toLowerCase() || '';
       const title = doc.title?.toLowerCase() || '';
       return content.includes(keyword) || title.includes(keyword);

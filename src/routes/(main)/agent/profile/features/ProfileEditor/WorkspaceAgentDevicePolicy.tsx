@@ -3,7 +3,7 @@
 import type { SelectOption, SelectOptions } from '@lobehub/ui';
 import { Select } from '@lobehub/ui';
 import { HETEROGENEOUS_TYPE_LABELS } from '@northcx/heterogeneous-agents';
-import type { DeviceListItem, LobeAgentAgencyConfig } from '@northcx/types';
+import type { DeviceListItem, NorthCXAgentAgencyConfig } from '@northcx/types';
 import { MonitorSmartphone } from 'lucide-react';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -111,7 +111,7 @@ const WorkspaceAgentDevicePolicy = memo<WorkspaceAgentDevicePolicyProps>(
       const sharedTargets: SelectOptions<string> = [
         ...(!isHeterogeneous
           ? [
-              // "No device" is never a choice: a LobeHub agent's `none` runs as auto.
+              // "No device" is never a choice: a NorthCX agent's `none` runs as auto.
               {
                 label: renderTargetLabel('auto'),
                 title: targetLabels.auto.label,
@@ -221,7 +221,7 @@ const WorkspaceAgentDevicePolicy = memo<WorkspaceAgentDevicePolicyProps>(
       : undefined;
 
     const saveAgencyConfig = useCallback(
-      (patch: Partial<LobeAgentAgencyConfig>) =>
+      (patch: Partial<NorthCXAgentAgencyConfig>) =>
         updateAgentConfigById(agentId, { agencyConfig: patch }),
       [agentId, updateAgentConfigById],
     );

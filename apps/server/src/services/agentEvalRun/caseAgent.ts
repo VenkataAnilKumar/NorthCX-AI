@@ -1,5 +1,5 @@
 import { DEFAULT_AGENT_CONFIG } from '@northcx/const';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { EvalCaseEnvironment, EvalRunConfig } from '@northcx/types';
 import { and, eq, sql } from 'drizzle-orm';
 
@@ -130,7 +130,7 @@ const buildCaseAgent = (
  * failed topic insert leaves no stray Agents behind.
  */
 export const ensureCaseAgents = async (
-  tx: LobeChatDatabase,
+  tx: NorthCXDatabase,
   deps: EvalRunDeps,
   run: CaseAgentRun,
   testCases: CaseAgentTestCase[],

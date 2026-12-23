@@ -29,7 +29,12 @@ const mcp = {
   arguments: '{}',
   type: 'mcp' as const,
 };
-const builtin = { ...mcp, id: 'call_builtin', identifier: 'lobe-agent', type: 'builtin' as const };
+const builtin = {
+  ...mcp,
+  id: 'call_builtin',
+  identifier: 'northcx-agent',
+  type: 'builtin' as const,
+};
 
 describe('client step ownership and lifecycle', () => {
   it('marks only an owned running client anchor as waiting, and persists explicit stop once for its current owner', async () => {

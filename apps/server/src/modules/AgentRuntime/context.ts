@@ -12,7 +12,7 @@ import {
 } from '@northcx/types';
 
 import { type MessageModel } from '@/database/models/message';
-import { type LobeChatDatabase } from '@/database/type';
+import { type NorthCXDatabase } from '@/database/type';
 import type { HookDispatcher } from '@/server/services/agentRuntime/hooks/HookDispatcher';
 import type {
   ExecGroupMemberParams,
@@ -78,15 +78,15 @@ export interface RuntimeExecutorContext {
   /** The IM sender this run acts for (`principal.actor.bot`); unset for first-party runs. */
   botContext?: ChatTopicBotContext;
   /**
-   * Callback to stop a running `lobe-agent.callSubAgent` child dispatched by
-   * this run's agent (`lobe-agent.cancelSubAgent`).
+   * Callback to stop a running `northcx-agent.callSubAgent` child dispatched by
+   * this run's agent (`northcx-agent.cancelSubAgent`).
    */
   cancelVirtualSubAgent?: (
     params: CancelVirtualSubAgentParams,
   ) => Promise<CancelVirtualSubAgentResult>;
   /**
    * Callback to fork a group member ("call agent member") under a
-   * `lobe-group-management` tool call. Injected by AiAgentService; powers the
+   * `northcx-group-management` tool call. Injected by AiAgentService; powers the
    * per-tool `agentMember` runner (in-group + isolated members, K=N barrier).
    */
   execGroupMember?: (params: ExecGroupMemberParams) => Promise<ExecGroupMemberResult>;
@@ -97,7 +97,7 @@ export interface RuntimeExecutorContext {
    */
   execSubAgent?: (params: ExecSubAgentParams) => Promise<ExecSubAgentResult>;
   /**
-   * Callback to fork a `lobe-agent.callSubAgent` virtual child run. Unlike
+   * Callback to fork a `northcx-agent.callSubAgent` virtual child run. Unlike
    * execSubAgent, this path installs the async completion bridge and marks the
    * child operation as a sub-agent.
    */
@@ -132,7 +132,7 @@ export interface RuntimeExecutorContext {
     toolCallId: string;
     toolMessageId: string;
   }) => Promise<void>;
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   stepIndex: number;
   stream?: boolean;
   streamManager: IStreamEventManager;

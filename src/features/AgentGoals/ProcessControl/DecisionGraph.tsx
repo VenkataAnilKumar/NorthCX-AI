@@ -43,7 +43,7 @@ const styles = stylex.create({
     borderStyle: 'solid',
     borderWidth: 1,
     paddingBlock: 10,
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     position: 'relative',
     zIndex: 1,
   },

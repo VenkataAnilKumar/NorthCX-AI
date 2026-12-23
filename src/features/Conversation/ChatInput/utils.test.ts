@@ -244,9 +244,9 @@ describe('getInputTokenRatioAnchor', () => {
     accounting: { bySource: {}, estimator: 'tokenx', media, system: 0, total: 8000 },
     inputTokens: 12_000,
     model: 'claude-sonnet-4-5',
-    provider: 'lobehub',
+    provider: 'northcx',
   } as NonNullable<ReturnType<typeof getContextWindow>['request']>;
-  const selection = { model: 'claude-sonnet-4-5', provider: 'lobehub' };
+  const selection = { model: 'claude-sonnet-4-5', provider: 'northcx' };
 
   it('anchors on a request to the selected model and provider', () => {
     expect(getInputTokenRatioAnchor(request, selection)).toEqual({
@@ -272,7 +272,7 @@ describe('getInputTokenRatioAnchor', () => {
         id: 'a1',
         metadata: { contextAccounting: request.accounting, usageEstimated: true },
         model: 'claude-sonnet-4-5',
-        provider: 'lobehub',
+        provider: 'northcx',
         role: 'assistant',
         usage: { totalInputTokens: 8100 },
       },

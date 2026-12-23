@@ -10,7 +10,7 @@ Rolls up every SDK change shipped to the `canary` dist-tag since 1.1.0. The REST
 
 ### Added
 
-- `lobehub.runs`: agent runs started in the background — `create`, `get`, `cancel`, queued messages, interventions, `submitToolResults` and `replaceContext` — plus `runs.stream(id)` (typed `RunEvent`s that replay from the first event and reconnect with `Last-Event-ID`), `runs.createAndStream(body)` and `runs.wait(id)`. `RunsResource`, `RunStream` and their option types are exported.
+- `northcx.runs`: agent runs started in the background — `create`, `get`, `cancel`, queued messages, interventions, `submitToolResults` and `replaceContext` — plus `runs.stream(id)` (typed `RunEvent`s that replay from the first event and reconnect with `Last-Event-ID`), `runs.createAndStream(body)` and `runs.wait(id)`. `RunsResource`, `RunStream` and their option types are exported.
 - New resources: `workspaces`, `collaborators`, `transferRequests`, `shareLinks`, `projects`, `widgets`, `dashboards`, `artifacts`, `notebooks`, `devices`, `sandboxes`, `bots`, `connectors`, `skills`, `tools`, `taskTemplates`, `agent`, `agentLabels`, `sessionGroups`, `oauthApps`, `trash`, `exports` and `imports`.
 - Settings and profile: `users.getSettings`, `users.updateSettings`, `users.updateProfile`; model and provider management (`models.batch`, `models.reorder`, `models.getReasoningConfig` / `updateReasoningConfig`, `providers.check`, `providers.listRemoteModels`, `providers.updateConfig`, `providers.reorder`).
 - Documents: versions (`listVersions`, `getVersion`, `saveVersion`, `restoreVersion`, `compareVersions`), comments, sharing, `move`, `getBreadcrumb`, batch create / delete, and Lexical `editorData` on read and write.
@@ -36,19 +36,19 @@ First semver release. Versions before it were published as `1.0.<UTC timestamp>`
 
 ### Added
 
-- `createLobeHub({ workspaceId })` sends `X-Workspace-Id` on every request; a per-call header still overrides it.
+- `createNorthCX({ workspaceId })` sends `X-Workspace-Id` on every request; a per-call header still overrides it.
 - `timeout` (default 10 minutes, until the response headers) and `maxRetries` (default 2) on the client and on every call. Retries back off exponentially on 408, 429, 5xx and network errors, honor `Retry-After`, and only resend idempotent methods (`GET`, `HEAD`, `OPTIONS`, `PUT`, `DELETE`) or a `POST` that carries an `Idempotency-Key` (whose in-flight 409 `idempotency_conflict` is waited out too).
 - `idempotencyKey` call option, sent as the `Idempotency-Key` header.
-- Typed errors: `LobeHubAPIError` (`status`, `code`, `requestId`, `details`, `headers`, `body`), `LobeHubConnectionError` and `LobeHubTimeoutError`.
-- `createLobeHub({ throwOnError: true })` makes every method reject with `LobeHubAPIError` and types `data` as always present.
-- `lobehub.paginate(method, options)`: an async iterator over every item of a cursor-paginated list (`hasMore` / `nextCursor`).
-- `lobehub.responses.stream(body)`: typed OpenResponses server-sent events (`ResponseStreamEvent`) as an `AsyncIterable`, plus `finalResponse()` and `abort()`.
-- `lobehub.files.upload(source, options)` for a `File`, `Blob`, `Buffer` / `Uint8Array` / `ArrayBuffer`, or a local file path.
+- Typed errors: `NorthCXAPIError` (`status`, `code`, `requestId`, `details`, `headers`, `body`), `NorthCXConnectionError` and `NorthCXTimeoutError`.
+- `createNorthCX({ throwOnError: true })` makes every method reject with `NorthCXAPIError` and types `data` as always present.
+- `northcx.paginate(method, options)`: an async iterator over every item of a cursor-paginated list (`hasMore` / `nextCursor`).
+- `northcx.responses.stream(body)`: typed OpenResponses server-sent events (`ResponseStreamEvent`) as an `AsyncIterable`, plus `finalResponse()` and `abort()`.
+- `northcx.files.upload(source, options)` for a `File`, `Blob`, `Buffer` / `Uint8Array` / `ArrayBuffer`, or a local file path.
 - Generated types for every streaming event (`ResponseCreatedEvent`, `ResponseOutputTextDeltaEvent`, …) and the `X-Workspace-Id` / `Idempotency-Key` headers on each operation.
 - Each method's JSDoc lists the API key scopes it needs.
 
 ### Changed
 
-- An error answer now comes back as a `LobeHubAPIError` instance instead of the plain JSON body. It still carries the body's fields (`success`, `code`, `message`, `details`, `requestId`, `timestamp`, `error`), so code reading them is unaffected; code that compared the error with `toEqual` against a plain object, or serialized it, sees an `Error` now.
+- An error answer now comes back as a `NorthCXAPIError` instance instead of the plain JSON body. It still carries the body's fields (`success`, `code`, `message`, `details`, `requestId`, `timestamp`, `error`), so code reading them is unaffected; code that compared the error with `toEqual` against a plain object, or serialized it, sees an `Error` now.
 - Idempotent requests are retried twice by default; pass `maxRetries: 0` for the previous behavior.
 - Method names now come from the spec's `operationId`s (`agents.list`, `files.uploadBatch`, …) instead of a naming table in the generator config. Every method and type name is unchanged.

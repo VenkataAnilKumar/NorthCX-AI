@@ -1,5 +1,5 @@
 import { builtinSkills } from '@northcx/builtin-skills';
-import { LobeHubIdentifier } from '@northcx/builtin-skills/manifests';
+import { NorthCXIdentifier } from '@northcx/builtin-skills/manifests';
 import type { SkillRuntimeService } from '@northcx/builtin-tool-skills/executionRuntime';
 import { mentionsTopic } from '@northcx/context-engine';
 import {
@@ -45,7 +45,7 @@ export const clientSkillCatalog = (ctx: BuiltinToolContext) => {
     : [];
   const userTurns = messages.filter((message) => message.role === 'user');
   const selected = new Set(collectSelectedSkillIds(userTurns));
-  if (mentionsTopic(userTurns)) selected.add(LobeHubIdentifier);
+  if (mentionsTopic(userTurns)) selected.add(NorthCXIdentifier);
   const disabled = new Set([
     ...getDisabledPluginIds(plugins),
     ...legacyDisabledBuiltinSkillsForRun(getToolStoreState(), plugins),

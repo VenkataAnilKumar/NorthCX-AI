@@ -14,12 +14,12 @@ describe('ClaudeCodeRuntime', () => {
       profileDir: '/tmp/profile',
     });
 
-    expect(plan.args).toEqual(expect.arrayContaining(['--model', 'lobehub/claude-sonnet-4-6']));
+    expect(plan.args).toEqual(expect.arrayContaining(['--model', 'northcx/claude-sonnet-4-6']));
     expect(plan.env).toMatchObject({
       ANTHROPIC_BASE_URL: 'https://app.example.com/api/v1/anthropic',
-      ANTHROPIC_MODEL: 'lobehub/claude-sonnet-4-6',
-      ANTHROPIC_SMALL_FAST_MODEL: 'lobehub/claude-sonnet-4-6',
-      CLAUDE_CODE_SUBAGENT_MODEL: 'lobehub/claude-sonnet-4-6',
+      ANTHROPIC_MODEL: 'northcx/claude-sonnet-4-6',
+      ANTHROPIC_SMALL_FAST_MODEL: 'northcx/claude-sonnet-4-6',
+      CLAUDE_CODE_SUBAGENT_MODEL: 'northcx/claude-sonnet-4-6',
     });
     expect(plan.operationTokenEnvKey).toBe('ANTHROPIC_AUTH_TOKEN');
     expect(plan.env.ANTHROPIC_AUTH_TOKEN).toBeUndefined();

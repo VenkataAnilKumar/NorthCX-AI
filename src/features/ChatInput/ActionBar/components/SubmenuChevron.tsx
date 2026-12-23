@@ -11,7 +11,7 @@ const styles = stylex.create({
 
 const SubmenuChevron = memo(() => (
   <Icon
-    className={`lobe-submenu-chevron ${stylex.props(styles.root).className}`}
+    className={`northcx-submenu-chevron ${stylex.props(styles.root).className}`}
     icon={ChevronRight}
     size={ICON_SIZE.sm}
   />

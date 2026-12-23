@@ -33,7 +33,7 @@ export const styles = stylex.create({
   // The card is the marker that reveals `cardActions` on hover.
   card: {
     position: 'relative',
-    paddingBlock: densityTokens['--lobe-density-content-gap'],
+    paddingBlock: densityTokens['--northcx-density-content-gap'],
   },
   cardActions: {
     position: 'absolute',
@@ -71,7 +71,7 @@ export const styles = stylex.create({
     alignItems: 'flex-end',
     minHeight: '44px',
     paddingBlock: '8px',
-    paddingInlineStart: densityTokens['--lobe-density-content-gap'],
+    paddingInlineStart: densityTokens['--northcx-density-content-gap'],
     paddingInlineEnd: '8px',
   },
   content: { minWidth: 0 },
@@ -93,13 +93,13 @@ export const styles = stylex.create({
     overscrollBehavior: 'contain',
     flex: '1',
     minHeight: 0,
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
   moderatedContent: { opacity: 0.62 },
   // "3 replies" followed by a rule: the one line that separates the comment from its replies.
   repliesDivider: {
     'display': 'flex',
-    'gap': densityTokens['--lobe-density-content-gap'],
+    'gap': densityTokens['--northcx-density-content-gap'],
     'alignItems': 'center',
     'marginBlock': '4px',
     'fontSize': '12px',

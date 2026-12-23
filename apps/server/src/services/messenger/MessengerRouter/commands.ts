@@ -2,11 +2,10 @@ import type { Chat, SlashCommandEvent } from 'chat';
 import debug from 'debug';
 
 import { MessengerAccountLinkModel } from '@/database/models/messengerAccountLink';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AiAgentService } from '@/server/services/aiAgent';
 import { AgentBridgeService } from '@/server/services/bot/AgentBridgeService';
 import type { PlatformClient } from '@/server/services/bot/platforms';
-import { getBotReplyLocale } from '@/server/services/bot/platforms/const';
 
 import type { InstallationCredentials } from '../installations/types';
 import { getMessengerSystemStrings } from '../systemReply';
@@ -15,7 +14,7 @@ import { runAgentsCommand, runSwitchCommand } from './agents';
 import type { MessengerCommand, MessengerRouterDeps } from './types';
 import { extractDiscordInteractionContext } from './utils';
 
-const log = debug('lobe-server:messenger:router');
+const log = debug('northcx-server:messenger:router');
 
 /**
  * Build the platform-agnostic command registry. Each entry is a single
@@ -200,7 +199,7 @@ export async function handleSlashCommand(
     client: PlatformClient;
     creds: InstallationCredentials;
     event: SlashCommandEvent;
-    serverDB: LobeChatDatabase;
+    serverDB: NorthCXDatabase;
   },
 ): Promise<void> {
   const { binder, bot, client, creds, event, serverDB } = params;

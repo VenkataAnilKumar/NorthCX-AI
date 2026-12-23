@@ -4,21 +4,21 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { testProvider } from '../../providerTestUtils';
 import type { XinferenceModelCard } from './index';
-import { LobeXinferenceAI } from './index';
+import { NorthCXXinferenceAI } from './index';
 
 testProvider({
-  Runtime: LobeXinferenceAI,
+  Runtime: NorthCXXinferenceAI,
   provider: ModelProvider.Xinference,
   defaultBaseURL: 'http://localhost:9997/v1',
   chatDebugEnv: 'DEBUG_XINFERENCE_CHAT_COMPLETION',
   chatModel: 'llama-2-7b-chat',
 });
 
-describe('LobeXinferenceAI - custom features', () => {
-  let instance: InstanceType<typeof LobeXinferenceAI>;
+describe('NorthCXXinferenceAI - custom features', () => {
+  let instance: InstanceType<typeof NorthCXXinferenceAI>;
 
   beforeEach(() => {
-    instance = new LobeXinferenceAI({ apiKey: 'test_api_key' });
+    instance = new NorthCXXinferenceAI({ apiKey: 'test_api_key' });
   });
 
   describe('models', () => {

@@ -22,7 +22,7 @@ import {
   knowledgeBaseFiles,
   knowledgeBases,
 } from '../../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../../type';
+import type { NorthCXDatabase, Transaction } from '../../../type';
 import { documentMatchesAccessScope } from '../../../utils/documentVisibility';
 import { isUserKnowledgeBase } from '../../../utils/knowledgeBaseType';
 import { isUuid } from '../../../utils/uuid';
@@ -612,7 +612,7 @@ export async function listBindingsByAgents(
  * share documents are excluded: an owner-scoped purge cannot reach them.
  */
 export async function listExpiredTrash(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   options: { deletedBefore: Date; limit: number },
 ): Promise<{ agentId: string; id: string; userId: string; workspaceId: string | null }[]> {
   return db

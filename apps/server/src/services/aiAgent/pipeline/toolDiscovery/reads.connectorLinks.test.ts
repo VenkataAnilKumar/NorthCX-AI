@@ -68,7 +68,7 @@ describe('server discovery account credentials and visitor privacy', () => {
             pluginModel: { query: async () => [] },
             agentDocumentsService: { hasDocuments: async () => false },
             composioService: { getComposioManifests: async () => [] },
-            getMarketService: async () => ({ getLobehubSkillManifests: async () => [] }),
+            getMarketService: async () => ({ getNorthCXSkillManifests: async () => [] }),
           } as any,
           {
             candidateIds: ['multi'],

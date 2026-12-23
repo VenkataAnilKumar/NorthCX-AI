@@ -13,7 +13,7 @@ const MathView = memo<{ block: boolean; tex: string }>(({ block, tex }) => {
       .then((addon) => {
         if (live) setHtml(addon.render(tex, block));
       })
-      .catch((error) => console.error('[lobe-canvas] math rendering failed', error));
+      .catch((error) => console.error('[northcx-canvas] math rendering failed', error));
     return () => {
       live = false;
     };
@@ -23,10 +23,10 @@ const MathView = memo<{ block: boolean; tex: string }>(({ block, tex }) => {
   return html ? (
     <Tag
       dangerouslySetInnerHTML={{ __html: html }}
-      data-lobe-canvas-math={block ? 'block' : 'inline'}
+      data-northcx-canvas-math={block ? 'block' : 'inline'}
     />
   ) : (
-    <Tag data-lobe-canvas-math={block ? 'block' : 'inline'}>
+    <Tag data-northcx-canvas-math={block ? 'block' : 'inline'}>
       <code>{tex}</code>
     </Tag>
   );
@@ -35,5 +35,5 @@ const MathView = memo<{ block: boolean; tex: string }>(({ block, tex }) => {
 MathView.displayName = 'CanvasMath';
 
 export const mathViews: Record<string, CanvasView> = {
-  'lobe-math': ({ props, text }) => <MathView block={Boolean(props.block)} tex={text.trim()} />,
+  'northcx-math': ({ props, text }) => <MathView block={Boolean(props.block)} tex={text.trim()} />,
 };

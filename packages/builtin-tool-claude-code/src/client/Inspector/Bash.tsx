@@ -18,7 +18,7 @@ interface BashArgs {
 }
 
 /**
- * `/goal` reaches LobeHub from a CC run as `lh goal create` / `lh goal plan`
+ * `/goal` reaches NorthCX from a CC run as `lh goal create` / `lh goal plan`
  * shell calls, so those steps read as goal progress instead of raw commands.
  */
 export const BashInspector = memo<BuiltinInspectorProps<BashArgs>>((props) => {

@@ -3,7 +3,7 @@ import { isCentralWorktreePath } from '@northcx/types';
 
 /**
  * The recent directories the picker lists. Worktrees under the central root
- * (`~/.lobehub/worktrees/…`) are left out: runs create them per topic or
+ * (`~/.northcx/worktrees/…`) are left out: runs create them per topic or
  * Channel Thread and record them as recents so the device keeps approving file
  * access there, but they are not places a person picks a new conversation in,
  * and they would crowd out the real repositories. A worktree folder someone

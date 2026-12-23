@@ -1,10 +1,10 @@
 import { useGlobalStore } from '@/store/global';
-import { type LobeDocument } from '@/types/document';
+import { type NorthCXDocument } from '@/types/document';
 
 import type { PageState } from '../../initialState';
 import { PAGE_LIST_KEY } from '../../projection';
 
-const EMPTY_DOCUMENTS: LobeDocument[] = [];
+const EMPTY_DOCUMENTS: NorthCXDocument[] = [];
 
 const pageList = (s: PageState) => s.pageListMap[PAGE_LIST_KEY];
 
@@ -19,7 +19,7 @@ const isPageListInit = (s: PageState): boolean => pageList(s) !== undefined;
 /** Documents are still loading (the list entry has no value yet). */
 const isDocumentsLoading = (s: PageState): boolean => !isPageListInit(s);
 
-const getFilteredDocuments = (s: PageState): LobeDocument[] => {
+const getFilteredDocuments = (s: PageState): NorthCXDocument[] => {
   const docs = pageList(s)?.items ?? EMPTY_DOCUMENTS;
 
   const { searchKeywords, showOnlyPagesNotInLibrary } = s;
@@ -27,11 +27,11 @@ const getFilteredDocuments = (s: PageState): LobeDocument[] => {
   let result = docs;
 
   // Filter out documents with sourceType='file'
-  result = result.filter((doc: LobeDocument) => doc.sourceType !== 'file');
+  result = result.filter((doc: NorthCXDocument) => doc.sourceType !== 'file');
 
   // Filter by library membership
   if (showOnlyPagesNotInLibrary) {
-    result = result.filter((doc: LobeDocument) => {
+    result = result.filter((doc: NorthCXDocument) => {
       // Show only pages that are NOT in any library
       // Pages in a library have metadata.knowledgeBaseId set
       return !doc.metadata?.knowledgeBaseId;
@@ -41,7 +41,7 @@ const getFilteredDocuments = (s: PageState): LobeDocument[] => {
   // Filter by search keywords
   if (searchKeywords.trim()) {
     const lowerKeywords = searchKeywords.toLowerCase();
-    result = result.filter((doc: LobeDocument) => {
+    result = result.filter((doc: NorthCXDocument) => {
       const content = doc.content?.toLowerCase() || '';
       const title = doc.title?.toLowerCase() || '';
       return content.includes(lowerKeywords) || title.includes(lowerKeywords);
@@ -49,7 +49,7 @@ const getFilteredDocuments = (s: PageState): LobeDocument[] => {
   }
 
   // Sort by creation date (newest first)
-  return result.sort((a: LobeDocument, b: LobeDocument) => {
+  return result.sort((a: NorthCXDocument, b: NorthCXDocument) => {
     const dateA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
     const dateB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
     return dateB - dateA;
@@ -57,7 +57,7 @@ const getFilteredDocuments = (s: PageState): LobeDocument[] => {
 };
 
 // Limited filtered documents for sidebar display
-const getFilteredDocumentsLimited = (s: PageState): LobeDocument[] =>
+const getFilteredDocumentsLimited = (s: PageState): NorthCXDocument[] =>
   getFilteredDocuments(s).slice(0, sidebarPageSize());
 
 /**

@@ -39,7 +39,7 @@ export const needsRerun = (topic: RerunCandidate) =>
 
 /**
  * Runs again every case of a finished run that has an attempt without a
- * verdict, with the run's own settings. Lobe Bench's one answer to errors,
+ * verdict, with the run's own settings. NorthCX Bench's one answer to errors,
  * timeouts and judge failures alike: the model answers
  * again and the judge grades as part of the normal execution; nothing is
  * re-graded in place. Old Topics stay for audit, as with `retryErrorCases`;

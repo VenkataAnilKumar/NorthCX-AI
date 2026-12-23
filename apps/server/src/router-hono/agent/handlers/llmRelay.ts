@@ -15,7 +15,7 @@ import {
 } from '@/server/modules/AgentRuntime/llmRelay/protocol';
 import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 
-const log = debug('lobe-server:agent:llm-relay');
+const log = debug('northcx-server:agent:llm-relay');
 
 const BatchSchema = z.object({
   chunks: z.array(z.object({ data: z.unknown(), id: z.string().optional(), type: z.string() })),

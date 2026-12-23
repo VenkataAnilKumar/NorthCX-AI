@@ -16,7 +16,7 @@ import {
 import { aiAgentBaseProcedure, aiAgentProcedure } from './procedures';
 import { createUiMessageFileUrlResolver } from './utils';
 
-const log = debug('lobe-server:ai-agent-router');
+const log = debug('northcx-server:ai-agent-router');
 
 const extractTaskErrorMessage = (error: unknown): string | undefined => {
   if (!error || typeof error !== 'object') return undefined;

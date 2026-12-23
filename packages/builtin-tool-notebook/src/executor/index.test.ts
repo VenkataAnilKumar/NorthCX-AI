@@ -9,7 +9,13 @@ const afterCall = (
   result: ToolAfterCallContext['result'],
   topicId = 'topic-1',
 ): ToolAfterCallContext =>
-  ({ apiName, identifier: 'lobe-notebook', params: {}, result, topicId }) as ToolAfterCallContext;
+  ({
+    apiName,
+    identifier: 'northcx-notebook',
+    params: {},
+    result,
+    topicId,
+  }) as ToolAfterCallContext;
 
 describe('NotebookExecutor.onAfterCall', () => {
   it('passes the updated document id and topic so the host revalidates the open editor', async () => {

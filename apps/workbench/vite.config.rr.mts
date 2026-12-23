@@ -5,9 +5,9 @@ import { cloudflare } from '@cloudflare/vite-plugin';
 import { reactRouter } from '@react-router/dev/vite';
 import { defineConfig, type Plugin } from 'vite';
 
-import { lobeIconImports } from '../../plugins/vite/lobeIconImports';
 import { viteMarkdownImport } from '../../plugins/vite/markdownImport';
 import { viteNodeModuleStub } from '../../plugins/vite/nodeModuleStub';
+import { northcxIconImports } from '../../plugins/vite/northcxIconImports';
 import { vitePlatformResolve } from '../../plugins/vite/platformResolve';
 import {
   sharedRendererClientBuild,
@@ -314,7 +314,7 @@ export default defineConfig({
     // Both environments render StyleX components; the client build emits the CSS.
     stylexPlugin(),
     reactRouter(),
-    ...lobeIconImports(),
+    ...northcxIconImports(),
   ],
   optimizeDeps: {
     exclude: [

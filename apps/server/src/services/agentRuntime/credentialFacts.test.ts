@@ -21,21 +21,21 @@ describe('stepChangedCredentials', () => {
   it.each(['requestCredsInput', 'initiateOAuthConnect', 'connectComposioService'])(
     'is true after %s',
     (apiName) => {
-      expect(stepChangedCredentials(singleCall('lobe-creds', apiName))).toBe(true);
+      expect(stepChangedCredentials(singleCall('northcx-creds', apiName))).toBe(true);
     },
   );
 
   it('is false for a creds call that only reads', () => {
-    expect(stepChangedCredentials(singleCall('lobe-creds', 'injectCredsToSandbox'))).toBe(false);
+    expect(stepChangedCredentials(singleCall('northcx-creds', 'injectCredsToSandbox'))).toBe(false);
   });
 
   it('is false for another tool that happens to share an api name', () => {
-    expect(stepChangedCredentials(singleCall('lobe-web-browsing', 'requestCredsInput'))).toBe(
+    expect(stepChangedCredentials(singleCall('northcx-web-browsing', 'requestCredsInput'))).toBe(
       false,
     );
   });
 
-  it.each(['lobe-agent', 'lobe-group-management'])(
+  it.each(['northcx-agent', 'northcx-group-management'])(
     'is true after %s, because a nested run may have saved one',
     (identifier) => {
       expect(stepChangedCredentials(singleCall(identifier, 'anything'))).toBe(true);
@@ -46,15 +46,15 @@ describe('stepChangedCredentials', () => {
     expect(
       stepChangedCredentials(
         batch([
-          { apiName: 'injectCredsToSandbox', identifier: 'lobe-creds' },
-          { apiName: 'requestCredsInput', identifier: 'lobe-creds' },
+          { apiName: 'injectCredsToSandbox', identifier: 'northcx-creds' },
+          { apiName: 'requestCredsInput', identifier: 'northcx-creds' },
         ]),
       ),
     ).toBe(true);
 
     expect(
       stepChangedCredentials(
-        batch([{ apiName: 'injectCredsToSandbox', identifier: 'lobe-creds' }]),
+        batch([{ apiName: 'injectCredsToSandbox', identifier: 'northcx-creds' }]),
       ),
     ).toBe(false);
   });

@@ -48,7 +48,7 @@ describe('formatErrorForState', () => {
         budget,
         error: { message: 'Budget exceeded' },
         errorType: ChatErrorType.FreePlanLimit,
-        provider: 'lobehub',
+        provider: 'northcx',
       });
 
       expect(result).toMatchObject({
@@ -56,7 +56,7 @@ describe('formatErrorForState', () => {
         body: {
           budget,
           message: 'Budget exceeded',
-          provider: 'lobehub',
+          provider: 'northcx',
         },
         category: 'quota',
         httpStatus: 402,
@@ -176,7 +176,7 @@ describe('formatErrorForState', () => {
           attempt: 1,
           finishReason: 'refusal',
           model: 'fable',
-          provider: 'lobehub',
+          provider: 'northcx',
         }),
       );
 
@@ -187,7 +187,7 @@ describe('formatErrorForState', () => {
             attempt: 1,
             finishReason: 'refusal',
             model: 'fable',
-            provider: 'lobehub',
+            provider: 'northcx',
           },
         },
         category: 'provider',
@@ -341,7 +341,7 @@ describe('formatErrorForState', () => {
 
     it('keeps payload.error available when _responseBody is present', () => {
       const result = formatErrorForState({
-        _responseBody: { provider: 'lobehub' },
+        _responseBody: { provider: 'northcx' },
         error: { status: 402 },
         errorType: AgentRuntimeErrorType.ProviderBizError,
         message: 'opaque upstream message',
@@ -351,7 +351,7 @@ describe('formatErrorForState', () => {
         body: {
           error: { status: 402 },
           message: 'opaque upstream message',
-          provider: 'lobehub',
+          provider: 'northcx',
         },
         category: 'quota',
         type: AgentRuntimeErrorType.InsufficientQuota,
@@ -360,7 +360,7 @@ describe('formatErrorForState', () => {
 
     it('merges payload status into an existing _responseBody error object', () => {
       const result = formatErrorForState({
-        _responseBody: { error: { message: 'Payment required' }, provider: 'lobehub' },
+        _responseBody: { error: { message: 'Payment required' }, provider: 'northcx' },
         error: { status: 402 },
         errorType: AgentRuntimeErrorType.ProviderBizError,
         message: 'opaque upstream message',
@@ -369,7 +369,7 @@ describe('formatErrorForState', () => {
       expect(result).toMatchObject({
         body: {
           error: { message: 'Payment required', status: 402 },
-          provider: 'lobehub',
+          provider: 'northcx',
         },
         category: 'quota',
         type: AgentRuntimeErrorType.InsufficientQuota,
@@ -460,7 +460,7 @@ describe('readErrorBudgetContext', () => {
       },
       error: { message: 'Workspace budget exceeded' },
       errorType: ChatErrorType.InsufficientBudgetForModel,
-      provider: 'lobehub',
+      provider: 'northcx',
     });
 
     expect(readErrorBudgetContext(formatted)).toEqual({

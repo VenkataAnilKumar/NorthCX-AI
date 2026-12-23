@@ -1,4 +1,4 @@
-import { LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
+import { NorthCXActivatorIdentifier } from '@northcx/builtin-tool-activator';
 import { CredsIdentifier } from '@northcx/builtin-tool-creds';
 import { DashboardIdentifier, isDashboardIdentifier } from '@northcx/builtin-tool-dashboard';
 import { GoalIdentifier, isGoalIdentifier, isGoalPrompt } from '@northcx/builtin-tool-goal';
@@ -19,7 +19,7 @@ import { getFeatureDisabledToolIds } from '@northcx/builtin-tools/featureGates';
 import { isOptInCustomPlugin } from '@northcx/const';
 import type {
   AgentGroupConfig,
-  LobeToolManifest,
+  NorthCXToolManifest,
   ToolExecutor,
   ToolsEngine,
   ToolSource,
@@ -86,13 +86,13 @@ import type { ToolDiscoveryDeps, ToolDiscoveryInput, ToolDiscoveryResult } from 
 
 export type { ToolDiscoveryDeps, ToolDiscoveryInput, ToolDiscoveryResult } from './types';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 /**
  * Stage 5 (5a–5f) of {@link AiAgentService.execAgent}: tool discovery.
  *
  * Resolves the full tool surface for the run — installed plugins, connectors
- * (real-MCP replacement + permission patching), LobeHub Skills, Composio
+ * (real-MCP replacement + permission patching), NorthCX Skills, Composio
  * manifests, device pool + execution plan, group-orchestration authorization,
  * the tools-engine invocation pool, and the activator-discoverable manifest
  * map — plus the Response-API client function tools and the RemoteDevice
@@ -197,15 +197,15 @@ export const discoverTools = async (
   // systemRole injection below.
 
   // These are needed outside the tools block (for agent management context, skill engine, etc.)
-  let lobehubSkillManifests: LobeToolManifest[] = [];
-  let composioManifests: LobeToolManifest[] = [];
+  let northcxSkillManifests: NorthCXToolManifest[] = [];
+  let composioManifests: NorthCXToolManifest[] = [];
   let connectorManifests: ReturnType<typeof buildConnectorManifests> = [];
 
   // `selectedToolIds` are the user's @-mention picks for this turn plus any
   // selections persisted on earlier user turns in the topic; merged in
   // (deduped) alongside the agent's configured plugins and any internal
   // `additionalPluginIds` so a mentioned-but-not-enabled tool (e.g. a custom MCP
-  // connector or `lobe-agent-management` from an earlier @agent mention) stays
+  // connector or `northcx-agent-management` from an earlier @agent mention) stays
   // enabled across follow-up turns in the same conversation.
   let historyMessagesCache: any[] | undefined;
   const readHistoryMessages = async () => {
@@ -229,7 +229,7 @@ export const discoverTools = async (
     toolMode === 'agent'
       ? getActivePluginIds(agentConfig?.plugins)
       : getOptedInPluginIds(agentConfig?.plugins);
-  // Skills ids saved before the rename (`lobe-skills`) resolve to the current
+  // Skills ids saved before the rename (`northcx-skills`) resolve to the current
   // one; agent configs already do so through `parsePluginEntry`.
   let agentPlugins: string[] = exclusivePluginIds
     ? [...new Set(exclusivePluginIds.map(normalizeBuiltinToolIdentifier))]
@@ -285,7 +285,7 @@ export const discoverTools = async (
           optedInIds,
           turnIds: [
             ...(additionalPluginIds || []),
-            ...effectiveSelectedToolIds.filter((id) => id !== 'lobe-agent-management'),
+            ...effectiveSelectedToolIds.filter((id) => id !== 'northcx-agent-management'),
             ...(shareGate ? getShareGrantActivatedPluginIds(shareGate) : []),
             // An eval binds its connectors to the run by snapshot.
             ...boundConnectorIds,
@@ -307,7 +307,7 @@ export const discoverTools = async (
       )
     : agentPlugins;
   // The unpinned sources the activator may discover (connectors, Composio,
-  // LobeHub Skills, installed plugins) need the same early cut for a share
+  // NorthCX Skills, installed plugins) need the same early cut for a share
   // run: only granted identifiers are read. A grant the owner later disabled
   // on the Agent is dropped here too, not only after discovery.
   const shareGrantedExtensionIds = shareGate
@@ -481,25 +481,25 @@ export const discoverTools = async (
       return info?.abilities?.functionCall ?? true;
     };
 
-    // 5c / 5d. LobeHub Skills and Composio manifests, read in the wave above.
-    lobehubSkillManifests = (await toolReads.lobehubSkillManifests).filter((m) =>
+    // 5c / 5d. NorthCX Skills and Composio manifests, read in the wave above.
+    northcxSkillManifests = (await toolReads.northcxSkillManifests).filter((m) =>
       isConnectorOn(m.identifier),
     );
-    log('execAgent: got %d lobehub skill manifests', lobehubSkillManifests.length);
+    log('execAgent: got %d northcx skill manifests', northcxSkillManifests.length);
     composioManifests = (await toolReads.composioManifests).filter((m) =>
       isConnectorOn(m.identifier),
     );
     log('execAgent: got %d composio manifests', composioManifests.length);
 
-    // 5d-1. Patch Lobehub/Composio manifests AND community-MCP plugin manifests
+    // 5d-1. Patch NorthCX/Composio manifests AND community-MCP plugin manifests
     // with connector tool permissions (see `patchConnectorPermissions`).
-    ({ composioManifests, lobehubSkillManifests, pluginsWithoutConnectors } =
+    ({ composioManifests, northcxSkillManifests, pluginsWithoutConnectors } =
       await patchConnectorPermissions(
         deps,
         { agentId: resolvedAgentId, topicId: ctx.topicId },
         {
           composioManifests,
-          lobehubSkillManifests,
+          northcxSkillManifests,
           pluginsWithoutConnectors,
         },
       ));
@@ -551,7 +551,7 @@ export const discoverTools = async (
         ...installedPlugins,
         ...connectorManifests,
         ...discoverableConnectorManifests,
-        ...lobehubSkillManifests,
+        ...northcxSkillManifests,
         ...composioManifests,
       ]
         // The agent's switches name the connector, not a row's tool prefix: the
@@ -650,7 +650,7 @@ export const discoverTools = async (
               !disabledPluginIdSet.has(m.identifier) &&
               !disabledPluginIdSet.has(manifestBaseIdentifier(m)),
           );
-    const activeLobehubSkillManifests = dropDisabledManifests(lobehubSkillManifests);
+    const activeNorthCXSkillManifests = dropDisabledManifests(northcxSkillManifests);
     const activeComposioManifests = dropDisabledManifests(composioManifests);
     const activeConnectorManifests = dropDisabledManifests(connectorManifests);
     const activeDiscoverableConnectorManifests = dropDisabledManifests(
@@ -658,7 +658,7 @@ export const discoverTools = async (
     );
 
     // Context-aware builtin manifests: inside a sub-agent (or group) run,
-    // lobe-agent drops `callSubAgent` so the model can't recurse into nested
+    // northcx-agent drops `callSubAgent` so the model can't recurse into nested
     // sub-agents (which the runtime rejects, looping until the inactivity
     // watchdog kills the op). Mirrors the frontend `createAgentToolsEngine`.
     // `executionEnv` mirrors the resolved plan, while preserving the local
@@ -666,7 +666,7 @@ export const discoverTools = async (
     // return images. It also keeps the `device-unrouted` degradation, where
     // the user picked a local device that is offline and exec silently lands
     // in the sandbox.
-    // For bot conversations we also pass the IM platform so `lobe-message`
+    // For bot conversations we also pass the IM platform so `northcx-message`
     // can drop APIs the platform can't fulfil (e.g. WeChat has no
     // `readMessages`). Telegram Guest Mode uses a stricter overlay —
     // the bot is not a chat member and has no regular channel tools.
@@ -691,7 +691,7 @@ export const discoverTools = async (
 
     toolsEngine = createServerAgentToolsEngine(toolsContext, {
       additionalManifests: [
-        ...activeLobehubSkillManifests,
+        ...activeNorthCXSkillManifests,
         ...activeComposioManifests,
         ...activeConnectorManifests,
         // Known to the engine but never invocation candidates (they stay out of
@@ -744,7 +744,7 @@ export const discoverTools = async (
       connectorIds: activeConnectorManifests.map((m) => m.identifier),
       disableLocalSystem,
       exclusivePluginIds,
-      lobehubSkillIds: activeLobehubSkillManifests.map((m) => m.identifier),
+      northcxSkillIds: activeNorthCXSkillManifests.map((m) => m.identifier),
     });
     log('execAgent: agent configured plugins: %O', pluginIds);
 
@@ -789,18 +789,20 @@ export const discoverTools = async (
       // They never join `enabledToolIds` — the engine's rules stay pinned-only
       // — so this widens what the activator can reach, not what the run gets
       // by default. Disabled ids were dropped in 5a and the pool's own ingest
-      // wall re-checks them; a connector / Composio / LobeHub skill manifest
+      // wall re-checks them; a connector / Composio / NorthCX skill manifest
       // of the same identifier still wins, because the pool seeds this source
       // last.
       // Unpinned connectors join them on the same terms.
       installedManifests: [
         ...activeDiscoverableConnectorManifests,
         ...dropInvalidManifests(
-          pluginsWithoutConnectors.map((plugin) => plugin.manifest as LobeToolManifest | undefined),
+          pluginsWithoutConnectors.map(
+            (plugin) => plugin.manifest as NorthCXToolManifest | undefined,
+          ),
           'installedPlugins(auto)',
         ),
       ],
-      lobehubSkills: activeLobehubSkillManifests,
+      northcxSkills: activeNorthCXSkillManifests,
       manifestContext,
       pageScope: manifestContext?.scope === 'page' && pluginIds.includes(PageAgentIdentifier),
     });
@@ -812,7 +814,7 @@ export const discoverTools = async (
       !boundConnectorIds.has(CredsIdentifier) &&
       (enabled.includes(CredsIdentifier) ||
         (!evalConnectorSnapshots &&
-          enabled.includes(LobeActivatorIdentifier) &&
+          enabled.includes(NorthCXActivatorIdentifier) &&
           discovery.manifestMap[CredsIdentifier]?.type === 'builtin'))
     ) {
       credentialFactsPromise = readCredentialFacts(deps);
@@ -838,9 +840,9 @@ export const discoverTools = async (
     );
 
     log(
-      'execAgent: generated %d tools, %d lobehub skills, %d composio tools',
+      'execAgent: generated %d tools, %d northcx skills, %d composio tools',
       tools?.length ?? 0,
-      lobehubSkillManifests.length,
+      northcxSkillManifests.length,
       composioManifests.length,
     );
 
@@ -888,7 +890,7 @@ export const discoverTools = async (
   }
 
   // Inject client function tools from Response API
-  const CLIENT_FN_IDENTIFIER = 'lobe-client-fn';
+  const CLIENT_FN_IDENTIFIER = 'northcx-client-fn';
   if (functionTools?.length) {
     tools ??= [];
     for (const ft of functionTools) {
@@ -970,7 +972,7 @@ export const discoverTools = async (
         ? getImplicitBuiltinSkillIds(agentConfig.createdAt, agentConfig.chatConfig)
         : [],
     hasEnabledKnowledgeBases,
-    lobehubSkillManifests,
+    northcxSkillManifests,
     modelFacts,
     modelMediaCapabilities,
     onlineDevices,

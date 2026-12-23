@@ -1,6 +1,6 @@
 import type { ModelTokensUsage } from '@northcx/types';
 import type { LookupPricingUnit } from 'model-bank';
-import { LOBE_DEFAULT_MODEL_LIST } from 'model-bank';
+import { NORTHCX_DEFAULT_MODEL_LIST } from 'model-bank';
 import qwenChatModels from 'model-bank/qwen';
 import volcengineChatModels from 'model-bank/volcengine';
 import { describe, expect, it } from 'vitest';
@@ -131,7 +131,7 @@ describe('computeChatCost token-range lookups', () => {
       totalOutputTokens: 1000,
     };
 
-    const failures = LOBE_DEFAULT_MODEL_LIST.filter((model) => model.type === 'chat').flatMap(
+    const failures = NORTHCX_DEFAULT_MODEL_LIST.filter((model) => model.type === 'chat').flatMap(
       (model) => {
         const units = (model.pricing?.units ?? []).filter(
           (unit): unit is LookupPricingUnit =>

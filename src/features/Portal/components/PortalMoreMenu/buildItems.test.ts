@@ -20,7 +20,7 @@ describe('buildPortalMoreMenuItems', () => {
   it('orders every capability in the shared fixed order with group dividers', () => {
     const items = build({
       copyId: 'id_1',
-      copyLink: 'https://app.lobehub.com/x',
+      copyLink: 'https://app.example.com/x',
       delete: vi.fn(),
       extraItems: [{ key: 'download', label: 'Download' }],
       openInPage: vi.fn(),
@@ -60,11 +60,11 @@ describe('buildPortalMoreMenuItems', () => {
   it('hands the copy-link follow-up to the copier so it can replace the plain confirmation', () => {
     const copy = vi.fn();
     const onLinkCopied = vi.fn();
-    const [item] = build({ copyLink: 'https://app.lobehub.com/x', onLinkCopied }, copy);
+    const [item] = build({ copyLink: 'https://app.example.com/x', onLinkCopied }, copy);
 
     (item as any).onClick();
     expect(copy).toHaveBeenCalledWith(
-      'https://app.lobehub.com/x',
+      'https://app.example.com/x',
       'moreMenu.copyLinkSuccess',
       onLinkCopied,
     );
@@ -107,14 +107,14 @@ describe('buildPortalMoreMenuItems', () => {
 
   it('copies link and id with their own success messages', () => {
     const copy = vi.fn();
-    const items = build({ copyId: 'id_1', copyLink: 'https://app.lobehub.com/x' }, copy);
+    const items = build({ copyId: 'id_1', copyLink: 'https://app.example.com/x' }, copy);
 
     (items[0] as any).onClick();
     (items[1] as any).onClick();
 
     expect(copy).toHaveBeenNthCalledWith(
       1,
-      'https://app.lobehub.com/x',
+      'https://app.example.com/x',
       'moreMenu.copyLinkSuccess',
       undefined,
     );

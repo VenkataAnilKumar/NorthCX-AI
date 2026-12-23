@@ -3,12 +3,12 @@ import { and, asc, count, desc, eq, inArray, isNotNull, isNull, or } from 'drizz
 import isEqual from 'fast-deep-equal';
 
 import { agentEvalDatasets, agentEvalTestCases, type NewAgentEvalDataset } from '../../schemas';
-import { type LobeChatDatabase } from '../../type';
+import { type NorthCXDatabase } from '../../type';
 import { buildWorkspaceWhere, normalizeWorkspaceId } from '../../utils/workspace';
 import {
   AgentEvalDatasetWriteError,
   assertReadableEvalEnvironments,
-  isFixedLobeBenchDataset,
+  isFixedNorthCXBenchDataset,
 } from './datasetAccess';
 import { activeEvalTestCases } from './testCase';
 
@@ -21,15 +21,15 @@ interface QueryDatasetsFilters {
 const fixedDatasetMetadata = (metadata?: Record<string, unknown> | null) => ({
   ...metadata,
   custom: true,
-  kind: 'lobe-bench',
+  kind: 'northcx-bench',
 });
 
 export class AgentEvalDatasetModel {
   private userId: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = normalizeWorkspaceId(workspaceId) ?? undefined;
@@ -63,7 +63,7 @@ export class AgentEvalDatasetModel {
     cases?: Omit<AgentEvalTestCaseInsert, 'datasetId' | 'userId' | 'workspaceId'>[],
   ) =>
     this.db.transaction(async (tx) => {
-      const fixed = await isFixedLobeBenchDataset(tx, params);
+      const fixed = await isFixedNorthCXBenchDataset(tx, params);
       const [result] = await tx
         .insert(agentEvalDatasets)
         .values({
@@ -218,7 +218,7 @@ export class AgentEvalDatasetModel {
         .where(and(eq(agentEvalDatasets.id, id), this.mutableOwnership()))
         .for('update');
       if (!dataset) return undefined;
-      const fixed = await isFixedLobeBenchDataset(tx, dataset);
+      const fixed = await isFixedNorthCXBenchDataset(tx, dataset);
       if (fixed) {
         for (const [key, next] of Object.entries(value)) {
           if (next === undefined || ['benchmarkId', 'description', 'name'].includes(key)) continue;
@@ -234,7 +234,7 @@ export class AgentEvalDatasetModel {
       }
       // Persist the classification on entry, and retain it when moved out, so
       // changing benchmark or omitting client metadata cannot unfreeze cases.
-      const staysFixed = fixed || (await isFixedLobeBenchDataset(tx, { ...dataset, ...value }));
+      const staysFixed = fixed || (await isFixedNorthCXBenchDataset(tx, { ...dataset, ...value }));
       const [result] = await tx
         .update(agentEvalDatasets)
         .set({

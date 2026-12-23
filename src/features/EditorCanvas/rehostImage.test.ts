@@ -69,12 +69,6 @@ describe('editor image rehosting', () => {
     expect(needsImageRehost('https://external.example/f/image.png')).toBe(true);
   });
 
-  it('does not transfer files between the two hosts of the official app', () => {
-    setWindowUrl('https://app.lobehub.com/');
-
-    expect(needsImageRehost('https://lobehub.com/f/image-id')).toBe(false);
-  });
-
   it('registers the returned file for document persistence and prevents repeat rehosting', async () => {
     vi.mocked(fileService.rehostImage).mockResolvedValue({
       fileId: 'rehosted-file',

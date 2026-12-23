@@ -22,7 +22,7 @@ import {
   takeSameSenderFollowUps,
 } from './index';
 
-const log = debug('lobe-server:steer-queue');
+const log = debug('northcx-server:steer-queue');
 
 /** Key-order-independent form of a settings value, for comparing two of them. */
 const canonical = (value: unknown): string =>

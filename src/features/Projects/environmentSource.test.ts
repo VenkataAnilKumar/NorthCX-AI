@@ -12,9 +12,9 @@ describe('environmentRepositoryUrl', () => {
   it('reads the repository an environment checks out', () => {
     expect(
       environmentRepositoryUrl(
-        environment('env_1', 'private', 'https://github.com/lobehub/lobehub'),
+        environment('env_1', 'private', 'https://github.com/northcx/northcx'),
       ),
-    ).toBe('https://github.com/lobehub/lobehub');
+    ).toBe('https://github.com/northcx/northcx');
   });
 
   it('has nothing for an environment without a repository', () => {

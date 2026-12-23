@@ -77,8 +77,8 @@ describe('nextWorkingDirs', () => {
     expect(result.some((d) => d.path === `/p${WORKING_DIRS_MAX - 1}`)).toBe(false); // oldest dropped
   });
 
-  it('evicts the oldest ~/.lobehub/worktrees entries before repositories', () => {
-    const worktree = (name: string) => entry(`/Users/me/.lobehub/worktrees/app-1a2b3c4d/${name}`);
+  it('evicts the oldest ~/.northcx/worktrees entries before repositories', () => {
+    const worktree = (name: string) => entry(`/Users/me/.northcx/worktrees/app-1a2b3c4d/${name}`);
     // Oldest last: a repo at the tail, worktrees in between.
     const current = [
       ...Array.from({ length: WORKING_DIRS_MAX - 3 }, (_, i) => entry(`/p${i}`)),

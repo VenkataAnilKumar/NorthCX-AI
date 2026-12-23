@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
  * `GET /api/v1/task-templates` over real HTTP: real auth + workspace
  * middlewares, scope gate, controller, REST service, `taskTemplate` procedure
  * and `TaskTemplateService` on PGlite with real `api_keys` rows. Only the
- * market client is stubbed — recommendations come from the LobeHub market over
+ * market client is stubbed — recommendations come from the NorthCX market over
  * the network — and the request it received is asserted.
  */
 Object.assign(process.env, { NODE_ENV: process.env.NODE_ENV ?? 'test' });
@@ -48,11 +48,11 @@ app.use('*', workspaceAuthMiddleware);
 app.route('/task-templates', TaskTemplateRoutes);
 
 const USER = 'r10-template-user';
-const KEYS = { agentRead: 'sk-lh-r10tplagentrd001', chatOnly: 'sk-lh-r10tplchatonly01' } as const;
+const KEYS = { agentRead: 'sk-ncx-r10tplagentrd001', chatOnly: 'sk-ncx-r10tplchatonly01' } as const;
 
 const TEMPLATE = {
   category: 'engineering',
-  connectors: [{ identifier: 'github', required: true, source: 'lobehub' }],
+  connectors: [{ identifier: 'github', required: true, source: 'northcx' }],
   cronPattern: '0 9 * * 1,2,3,4,5',
   description: 'Summarise yesterday’s pull requests.',
   icon: 'github',

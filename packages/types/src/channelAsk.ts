@@ -54,7 +54,7 @@ export interface ChannelAskQuestion {
   question: string;
 }
 
-/** What an Agent asks with `lobe-channel.askUser`, held on its job until the reply publishes. */
+/** What an Agent asks with `northcx-channel.askUser`, held on its job until the reply publishes. */
 export interface ChannelAskInput {
   questions: ChannelAskQuestion[];
 }

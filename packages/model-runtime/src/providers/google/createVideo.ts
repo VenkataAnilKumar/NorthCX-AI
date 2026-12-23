@@ -14,7 +14,7 @@ import { parseGoogleErrorMessage } from '../../utils/googleErrorParser';
 import { referenceImageUrlToBase64 } from '../../utils/referenceImageCache';
 import { parseDataUri } from '../../utils/uriParser';
 
-const log = debug('lobe-video:google');
+const log = debug('northcx-video:google');
 const GOOGLE_FILE_DOWNLOAD_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta';
 
 interface OmniVideoContent {

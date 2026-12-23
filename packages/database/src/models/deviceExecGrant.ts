@@ -7,7 +7,7 @@ import type {
   DeviceExecRequestContext,
 } from '../schemas';
 import { deviceExecGrants, devices, users } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 
 /**
  * An open grant (active, or a request waiting for a decision) with the device
@@ -63,7 +63,7 @@ export interface GrantDeviceExecParams {
 /** Grants to run commands on workspace devices; every query is scoped to one workspace. */
 export class DeviceExecGrantModel {
   constructor(
-    private db: LobeChatDatabase,
+    private db: NorthCXDatabase,
     private workspaceId: string,
   ) {}
 

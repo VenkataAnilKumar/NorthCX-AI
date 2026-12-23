@@ -1,8 +1,8 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 
 export interface OnAgentRenamedParams {
   agentId: string;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /** The Agent's profile fields before the change. */
   previous: {
     avatar?: string | null;

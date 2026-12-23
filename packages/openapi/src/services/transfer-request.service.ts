@@ -1,5 +1,5 @@
 import type { ResourceTransferRequestItem } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { agentRouter } from '@/server/routers/lambda/agent';
 import { agentGroupRouter } from '@/server/routers/lambda/agentGroup';
 import { resourceTransferRequestRouter } from '@/server/routers/lambda/resourceTransferRequest';
@@ -58,7 +58,7 @@ const toTransferRequest = (row: EnrichedRow): TransferRequest => ({
  * request ids unprobeable — a request you are not party to reads as 404.
  */
 export class TransferRequestRestService extends BaseService {
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
   }
 

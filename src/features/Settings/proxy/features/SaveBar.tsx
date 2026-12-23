@@ -30,7 +30,7 @@ const styles = stylex.create({
     gap: '8px',
     alignItems: 'center',
     paddingBlock: '6px',
-    paddingInlineStart: densityTokens['--lobe-density-card-padding'],
+    paddingInlineStart: densityTokens['--northcx-density-card-padding'],
     paddingInlineEnd: '6px',
     borderWidth: '1px',
     borderStyle: 'solid',
@@ -58,7 +58,7 @@ const styles = stylex.create({
   resetButton: {
     height: '28px',
     paddingBlock: 0,
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderRadius: '999px',
     color: {
       'default': `${cssVar.colorTextSecondary} !important`,

@@ -76,7 +76,7 @@ describe('ProjectHeader', () => {
     captured.triggerAvatar = undefined;
     projects.value = [
       { avatar: null, id: 'p1', name: 'Foundry', slug: 'foundry', visibility: 'private' },
-      { avatar: '🤯', id: 'p2', name: 'LobeHub', slug: 'lobehub', visibility: 'private' },
+      { avatar: '🤯', id: 'p2', name: 'NorthCX', slug: 'northcx', visibility: 'private' },
     ];
   });
 
@@ -86,7 +86,7 @@ describe('ProjectHeader', () => {
     render(<ProjectHeader />);
 
     expect(captured.items.map((item) => item.avatar)).toEqual([undefined, '🤯']);
-    expect(captured.items.map((item) => item.title)).toEqual(['Foundry', 'LobeHub']);
+    expect(captured.items.map((item) => item.title)).toEqual(['Foundry', 'NorthCX']);
   });
 
   it('leaves the trigger of an avatar-less project to the generated avatar too', () => {
@@ -96,7 +96,7 @@ describe('ProjectHeader', () => {
   });
 
   it('keeps the project avatar on the trigger when one is set', () => {
-    render(<ProjectHeader project={{ avatar: '🤯', id: 'p2', name: 'LobeHub' } as any} />);
+    render(<ProjectHeader project={{ avatar: '🤯', id: 'p2', name: 'NorthCX' } as any} />);
 
     expect(captured.triggerAvatar).toBe('🤯');
   });

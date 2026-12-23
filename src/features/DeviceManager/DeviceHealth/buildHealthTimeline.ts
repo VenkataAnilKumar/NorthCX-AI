@@ -2,10 +2,10 @@ import type { DeviceMetricPoint, DeviceMetricSeries } from '@northcx/types';
 
 /**
  * What the device was doing during one bucket:
- * - `online` — running and connected to LobeHub.
+ * - `online` — running and connected to NorthCX.
  * - `offline` — running (it took samples) but not connected: a network or
  *   gateway problem rather than a machine problem.
- * - `missing` — no samples: the machine was asleep / off, or LobeHub was not
+ * - `missing` — no samples: the machine was asleep / off, or NorthCX was not
  *   running on it.
  * - `pending` — the most recent buckets, whose samples may simply not have
  *   been uploaded yet.

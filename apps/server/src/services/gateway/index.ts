@@ -29,7 +29,7 @@ import * as desiredForHost from './sync/desiredForHost';
 import type { UserMessengerConnectionParams } from './userMessenger';
 import * as userMessenger from './userMessenger';
 
-const log = debug('lobe-server:service:gateway');
+const log = debug('northcx-server:service:gateway');
 
 export class GatewayService {
   /**

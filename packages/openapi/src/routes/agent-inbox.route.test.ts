@@ -33,7 +33,7 @@ const { call } = buildRouteApp({ 'agent/inbox': AgentInboxRoutes });
 
 const OWNER = 'inbox-route-owner';
 const AGENT = 'agt_inbox_route';
-const KEY = 'sk-lh-inboxrouteagent1';
+const KEY = 'sk-ncx-inboxrouteagent1';
 const RUN = 'op_inbox_route_1';
 
 beforeEach(async () => {

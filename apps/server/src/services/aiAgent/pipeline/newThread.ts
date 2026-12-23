@@ -4,7 +4,7 @@ import type { ThreadModel } from '@/database/models/thread';
 
 import type { InternalExecAgentParams } from '../types';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 export interface NewThreadDeps {
   threadModel: ThreadModel;

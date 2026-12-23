@@ -36,11 +36,11 @@ export const ListOnlineDevicesInspector = memo<
     <div className={cx(stylex.props(styles.root).className, inspectorTextStyles.root)}>
       <Icon className={stylex.props(styles.icon).className} icon={MonitorIcon} />
       <span className={cx(isPending && shinyTextStyles.shinyText)}>
-        {t('builtins.lobe-remote-device.apiName.listOnlineDevices')}
+        {t('builtins.northcx-remote-device.apiName.listOnlineDevices')}
       </span>
       {!isPending && deviceCount !== undefined && (
         <span {...stylex.props(styles.count)}>
-          {t('builtins.lobe-remote-device.inspector.onlineCount', { count: deviceCount })}
+          {t('builtins.northcx-remote-device.inspector.onlineCount', { count: deviceCount })}
         </span>
       )}
     </div>

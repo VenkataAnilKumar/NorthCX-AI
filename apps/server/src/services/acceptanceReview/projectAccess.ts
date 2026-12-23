@@ -4,7 +4,7 @@ import { eq } from 'drizzle-orm';
 import { ProjectMemberModel } from '@/database/models/projectReview';
 import { WorkspaceMemberModel } from '@/database/models/workspaceMember';
 import { projects } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 export type ProjectReviewScope = Pick<
   typeof projects.$inferSelect,
@@ -14,7 +14,7 @@ export type ProjectReviewScope = Pick<
 export type ProjectReviewRole = ProjectMemberRole;
 
 export async function findProjectReviewScope(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   projectId: string,
 ): Promise<ProjectReviewScope | null> {
   const [project] = await db
@@ -32,7 +32,7 @@ export async function findProjectReviewScope(
 }
 
 export async function resolveProjectReviewRole(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string | null | undefined,
   project: ProjectReviewScope,
 ): Promise<ProjectReviewRole | null> {

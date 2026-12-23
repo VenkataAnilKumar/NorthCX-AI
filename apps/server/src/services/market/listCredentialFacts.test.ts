@@ -8,7 +8,7 @@ describe('listCredentialFacts', () => {
     const list = vi.fn(async () => ({
       data: [
         { key: 'github-token-x7k2m9', name: 'GitHub' },
-        { key: 'lobehub-device-unlock-mac-1', name: 'Mac login password · Mac Studio' },
+        { key: 'northcx-device-unlock-mac-1', name: 'Mac login password · Mac Studio' },
       ],
     }));
     const facts = await listCredentialFacts({ creds: { list } } as any);

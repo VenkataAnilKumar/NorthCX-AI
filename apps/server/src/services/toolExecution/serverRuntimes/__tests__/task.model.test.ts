@@ -5,7 +5,7 @@ import { createTaskRuntime } from '../task';
 vi.mock('@/business/server/task/notifyTaskAssigned', () => ({ notifyTaskAssigned: vi.fn() }));
 
 // Server-only env, read for absolute task links.
-vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'https://app.lobehub.com' } }));
+vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'https://app.example.com' } }));
 
 // The real router imports the runtime registry back; the runtime only needs a caller.
 vi.mock('@/server/routers/lambda/task', () => ({ taskRouter: { createCaller: vi.fn() } }));
@@ -51,11 +51,11 @@ describe('task runtime — task model', () => {
       instruction: 'Run',
       model: 'deepseek-chat',
       name: 'Run',
-      provider: 'lobehub',
+      provider: 'northcx',
     });
 
     expect(taskService.createTask).toHaveBeenCalledWith(
-      expect.objectContaining({ config: { model: 'deepseek-chat', provider: 'lobehub' } }),
+      expect.objectContaining({ config: { model: 'deepseek-chat', provider: 'northcx' } }),
     );
   });
 
@@ -101,15 +101,15 @@ describe('task runtime — task model', () => {
     const result = await runtime.editTask({
       identifier: 'T-1',
       model: 'deepseek-chat',
-      provider: 'lobehub',
+      provider: 'northcx',
     });
 
     expect(result.success).toBe(true);
     expect(taskCaller.update).toHaveBeenCalledWith({
-      configPatch: { model: 'deepseek-chat', provider: 'lobehub' },
+      configPatch: { model: 'deepseek-chat', provider: 'northcx' },
       id: 'task-1',
     });
-    expect(result.content).toContain('model → lobehub/deepseek-chat');
+    expect(result.content).toContain('model → northcx/deepseek-chat');
   });
 
   it('clears both keys so the task follows its assignee again', async () => {

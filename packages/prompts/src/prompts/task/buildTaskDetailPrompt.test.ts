@@ -24,7 +24,7 @@ describe('buildTaskDetailPrompt', () => {
     expect(result).not.toContain('<high_priority_instruction>');
   });
 
-  it('includes default Lobe AI assignee hint when provided', () => {
+  it('includes default NorthCX AI assignee hint when provided', () => {
     const result = buildTaskDetailPrompt(
       {
         defaultAssigneeAgentId: 'agt_inbox',

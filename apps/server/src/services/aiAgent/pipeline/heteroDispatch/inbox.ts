@@ -13,7 +13,7 @@ import { afterUnscoped } from '@/server/utils/scheduleAfterResponse';
 import type { HeteroDispatchDeps, HeteroRun } from './types';
 import { failHeteroDispatch } from './utils';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 /**
  * A hosted External Agent (`delivery: 'inbox'`) runs on its own platform: there is no machine of

@@ -6,7 +6,7 @@ import { z } from 'zod';
  * `?` / `#` as the start of the query or fragment, so an unchecked value can retarget the
  * server-side request to any other Market path, e.g. `../user/creds/kv?`.
  *
- * Plugin identifiers may contain `/` (`lobehub/web-search`), so slashes are allowed between
+ * Plugin identifiers may contain `/` (`northcx/web-search`), so slashes are allowed between
  * non-empty segments; everything that can change how the path is resolved is rejected.
  */
 // eslint-disable-next-line no-control-regex

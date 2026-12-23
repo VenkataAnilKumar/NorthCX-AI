@@ -10,7 +10,7 @@ import {
   tasks,
   taskTopics,
 } from '../../schemas/task';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { notTrashed } from '../../utils/softDelete';
 import {
   activitiesOwnership,
@@ -177,7 +177,7 @@ export const getTreeAgentIdsForTaskIds = async (
 export const collectTaskSubtree = async (
   ctx: TaskModelContext,
   rootId: string,
-  runner: LobeChatDatabase,
+  runner: NorthCXDatabase,
 ): Promise<TaskItem[]> => {
   const [root] = await runner
     .select()

@@ -13,10 +13,10 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AgentRunBoardModel } from '../agentRunBoard';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const owner = 'run-board-owner';
 const teammate = 'run-board-teammate';

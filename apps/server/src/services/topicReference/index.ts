@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { and, eq, isNull, sql } from 'drizzle-orm';
 
 import { MessageModel } from '@/database/models/message';
@@ -12,7 +12,7 @@ const TOPIC_ID_PATTERN = /^\w+$/;
 
 export class TopicReferenceService {
   constructor(
-    private db: LobeChatDatabase,
+    private db: NorthCXDatabase,
     private userId: string,
     private workspaceId?: string,
   ) {}

@@ -7,7 +7,7 @@ import { artboards } from '../../schemas/artboard';
 import { documents } from '../../schemas/file';
 import { tasks } from '../../schemas/task';
 import { works } from '../../schemas/work';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import { workMatchesAccessScope } from '../../utils/workVisibility';
 
@@ -23,7 +23,7 @@ export interface WorkContext {
    * which never sees share-stamped rows; see {@link workMatchesAccessScope}.
    */
   accessScope?: WorkAccessScope;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   userId: string;
   workspaceId?: string;
 }

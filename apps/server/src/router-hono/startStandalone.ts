@@ -8,8 +8,8 @@ import { collectGarbage, loadRouteModules, waitForEventLoopIdle } from './lifecy
 import { createStandaloneServer, resolveStandaloneOptions } from './standaloneServer';
 
 type HonoStandaloneGlobal = typeof globalThis & {
-  __lobeHonoStandaloneServer?: Server;
-  __lobeHonoStandaloneSignalHandler?: (signal: NodeJS.Signals) => void;
+  __northcxHonoStandaloneServer?: Server;
+  __northcxHonoStandaloneSignalHandler?: (signal: NodeJS.Signals) => void;
 };
 
 const SHUTDOWN_SIGNALS: NodeJS.Signals[] = ['SIGTERM', 'SIGINT'];
@@ -49,10 +49,10 @@ export const startStandalone = async (
   if (withLifecycle) delete options.shutdownTimeoutMs;
   const { close, listen, server } = createStandaloneServer(app, options);
 
-  await closePreviousServer(standaloneGlobal.__lobeHonoStandaloneServer);
-  standaloneGlobal.__lobeHonoStandaloneServer = server;
+  await closePreviousServer(standaloneGlobal.__northcxHonoStandaloneServer);
+  standaloneGlobal.__northcxHonoStandaloneServer = server;
 
-  const previousHandler = standaloneGlobal.__lobeHonoStandaloneSignalHandler;
+  const previousHandler = standaloneGlobal.__northcxHonoStandaloneSignalHandler;
   let shuttingDown = false;
   const onSignal = (signal: NodeJS.Signals) => {
     if (shuttingDown) process.exit(1);
@@ -71,7 +71,7 @@ export const startStandalone = async (
     if (previousHandler) process.off(signal, previousHandler);
     process.on(signal, onSignal);
   }
-  standaloneGlobal.__lobeHonoStandaloneSignalHandler = onSignal;
+  standaloneGlobal.__northcxHonoStandaloneSignalHandler = onSignal;
 
   let lifecycle: KubernetesLifecycle | undefined;
   if (withLifecycle) lifecycle = await startKubernetesLifecycle({ env, ...lifecycleOptions });

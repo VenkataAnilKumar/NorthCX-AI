@@ -14,11 +14,11 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AcceptanceReviewModel } from '../acceptanceReview';
 import { ProjectSiteModel } from '../projectReview';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const owner = 'acceptance-replies-owner';
 const reviewer = 'acceptance-replies-reviewer';

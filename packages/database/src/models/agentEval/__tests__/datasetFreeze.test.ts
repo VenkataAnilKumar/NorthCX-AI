@@ -16,7 +16,7 @@ const db = await getTestDB();
 const userId = 'dataset-freeze-user';
 const datasets = new AgentEvalDatasetModel(db, userId);
 const cases = new AgentEvalTestCaseModel(db, userId);
-let lobeBenchId: string;
+let northcxBenchId: string;
 let labId: string;
 
 beforeEach(async () => {
@@ -25,17 +25,17 @@ beforeEach(async () => {
     .insert(agentEvalBenchmarks)
     .values([
       {
-        identifier: 'lobe-bench',
+        identifier: 'northcx-bench',
         isSystem: true,
-        metadata: { kind: 'lobe-bench' },
-        name: 'Lobe Bench',
+        metadata: { kind: 'northcx-bench' },
+        name: 'NorthCX Bench',
         rubrics: [],
         userId: null,
       },
       { identifier: 'lab', isSystem: false, name: 'Lab', rubrics: [], userId },
     ])
     .returning();
-  lobeBenchId = bench.id;
+  northcxBenchId = bench.id;
   labId = lab.id;
 });
 
@@ -46,20 +46,20 @@ afterEach(async () => {
   await db.delete(users);
 });
 
-describe('server-derived Lobe Bench dataset freezing', () => {
+describe('server-derived NorthCX Bench dataset freezing', () => {
   it.each([
     undefined,
-    { kind: 'lobe-bench' },
-    { custom: false, kind: 'lobe-bench' },
+    { kind: 'northcx-bench' },
+    { custom: false, kind: 'northcx-bench' },
     { custom: false, kind: 'eval-lab' },
-  ])('freezes an atomic API creation under Lobe Bench with metadata %o', async (metadata) => {
+  ])('freezes an atomic API creation under NorthCX Bench with metadata %o', async (metadata) => {
     // createDataset accepts optional metadata and passes it straight to this model.
     const dataset = await datasets.create(
-      { benchmarkId: lobeBenchId, identifier: 'api-created', metadata, name: 'API created' },
+      { benchmarkId: northcxBenchId, identifier: 'api-created', metadata, name: 'API created' },
       [{ content: { input: 'Original' } }],
     );
-    expect(dataset).toMatchObject({ metadata: { custom: true, kind: 'lobe-bench' }, userId });
-    expect((await datasets.query({ benchmarkId: lobeBenchId })).map((row) => row.id)).toContain(
+    expect(dataset).toMatchObject({ metadata: { custom: true, kind: 'northcx-bench' }, userId });
+    expect((await datasets.query({ benchmarkId: northcxBenchId })).map((row) => row.id)).toContain(
       dataset.id,
     );
     const [testCase] = (await datasets.findById(dataset.id))!.testCases;
@@ -73,7 +73,7 @@ describe('server-derived Lobe Bench dataset freezing', () => {
 
   it('allows the first fill of an unmarked empty dataset, then freezes it', async () => {
     const dataset = await datasets.create({
-      benchmarkId: lobeBenchId,
+      benchmarkId: northcxBenchId,
       identifier: 'empty',
       name: 'Empty',
     });
@@ -91,7 +91,7 @@ describe('server-derived Lobe Bench dataset freezing', () => {
     const [legacy] = await db
       .insert(agentEvalDatasets)
       .values({
-        benchmarkId: lobeBenchId,
+        benchmarkId: northcxBenchId,
         identifier: 'legacy',
         name: 'Legacy',
         userId,
@@ -110,7 +110,7 @@ describe('server-derived Lobe Bench dataset freezing', () => {
       AgentEvalDatasetWriteError,
     );
     const moved = await datasets.update(legacy.id, { benchmarkId: labId, name: 'Moved' });
-    expect(moved?.metadata).toMatchObject({ custom: true, kind: 'lobe-bench' });
+    expect(moved?.metadata).toMatchObject({ custom: true, kind: 'northcx-bench' });
     await expect(
       cases.update(testCase.id, { content: { input: 'Changed' } }),
     ).rejects.toBeInstanceOf(AgentEvalDatasetWriteError);
@@ -119,7 +119,7 @@ describe('server-derived Lobe Bench dataset freezing', () => {
     );
   });
 
-  it('keeps ordinary Lab editable, then freezes a dataset moved into Lobe Bench', async () => {
+  it('keeps ordinary Lab editable, then freezes a dataset moved into NorthCX Bench', async () => {
     const dataset = await datasets.create(
       { benchmarkId: labId, identifier: 'lab-data', name: 'Lab data' },
       [{ content: { input: 'Original' } }],
@@ -128,8 +128,8 @@ describe('server-derived Lobe Bench dataset freezing', () => {
     expect(await cases.update(first.id, { content: { input: 'Editable in Lab' } })).toMatchObject({
       content: { input: 'Editable in Lab' },
     });
-    const moved = await datasets.update(dataset.id, { benchmarkId: lobeBenchId });
-    expect(moved?.metadata).toMatchObject({ custom: true, kind: 'lobe-bench' });
+    const moved = await datasets.update(dataset.id, { benchmarkId: northcxBenchId });
+    expect(moved?.metadata).toMatchObject({ custom: true, kind: 'northcx-bench' });
     await expect(
       cases.create({ content: { input: 'Extra' }, datasetId: dataset.id }),
     ).rejects.toBeInstanceOf(AgentEvalDatasetWriteError);
@@ -144,7 +144,7 @@ describe('server-derived Lobe Bench dataset freezing', () => {
     );
     await db
       .update(agentEvalBenchmarks)
-      .set({ metadata: { kind: 'lobe-bench' } })
+      .set({ metadata: { kind: 'northcx-bench' } })
       .where(eq(agentEvalBenchmarks.id, labId));
     const [first] = (await datasets.findById(dataset.id))!.testCases;
     await expect(cases.update(first.id, { content: { input: 'Changed' } })).rejects.toBeInstanceOf(
@@ -152,16 +152,16 @@ describe('server-derived Lobe Bench dataset freezing', () => {
     );
     expect((await datasets.update(dataset.id, { name: 'Renamed' }))?.metadata).toMatchObject({
       custom: true,
-      kind: 'lobe-bench',
+      kind: 'northcx-bench',
     });
   });
 
-  it('recognizes dataset kind even with a false custom marker and no Lobe Bench parent', async () => {
+  it('recognizes dataset kind even with a false custom marker and no NorthCX Bench parent', async () => {
     const dataset = await datasets.create(
       {
         benchmarkId: labId,
         identifier: 'marked',
-        metadata: { custom: false, kind: 'lobe-bench' },
+        metadata: { custom: false, kind: 'northcx-bench' },
         name: 'Marked',
       },
       [{ content: { input: 'Original' } }],
@@ -169,16 +169,16 @@ describe('server-derived Lobe Bench dataset freezing', () => {
     await expect(
       cases.create({ content: { input: 'Extra' }, datasetId: dataset.id }),
     ).rejects.toBeInstanceOf(AgentEvalDatasetWriteError);
-    expect(dataset.metadata).toMatchObject({ custom: true, kind: 'lobe-bench' });
+    expect(dataset.metadata).toMatchObject({ custom: true, kind: 'northcx-bench' });
   });
 
   it('does not turn system datasets into writable or custom user datasets', async () => {
     const [system] = await db
       .insert(agentEvalDatasets)
       .values({
-        benchmarkId: lobeBenchId,
+        benchmarkId: northcxBenchId,
         identifier: 'system',
-        metadata: { kind: 'lobe-bench' },
+        metadata: { kind: 'northcx-bench' },
         name: 'System',
         userId: null,
       })
@@ -187,12 +187,12 @@ describe('server-derived Lobe Bench dataset freezing', () => {
       cases.create({ content: { input: 'Injected' }, datasetId: system.id }),
     ).rejects.toBeInstanceOf(AgentEvalDatasetWriteError);
     expect(await datasets.update(system.id, { name: 'Changed' })).toBeUndefined();
-    expect((await datasets.findById(system.id))?.metadata).toEqual({ kind: 'lobe-bench' });
+    expect((await datasets.findById(system.id))?.metadata).toEqual({ kind: 'northcx-bench' });
   });
 
   it('compares a cleared metadata object against the stored one before refusing', async () => {
     const dataset = await datasets.create({
-      benchmarkId: lobeBenchId,
+      benchmarkId: northcxBenchId,
       identifier: 'clear-metadata',
       name: 'Clear metadata',
     });
@@ -205,13 +205,18 @@ describe('server-derived Lobe Bench dataset freezing', () => {
   it('accepts a cleared metadata patch when the stored metadata is already empty', async () => {
     const [legacy] = await db
       .insert(agentEvalDatasets)
-      .values({ benchmarkId: lobeBenchId, identifier: 'no-metadata', name: 'No metadata', userId })
+      .values({
+        benchmarkId: northcxBenchId,
+        identifier: 'no-metadata',
+        name: 'No metadata',
+        userId,
+      })
       .returning();
 
     const updated = await datasets.update(legacy.id, {
       metadata: null,
     } as unknown as Record<string, unknown>);
 
-    expect(updated?.metadata).toMatchObject({ custom: true, kind: 'lobe-bench' });
+    expect(updated?.metadata).toMatchObject({ custom: true, kind: 'northcx-bench' });
   });
 });

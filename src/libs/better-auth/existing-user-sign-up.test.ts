@@ -77,7 +77,7 @@ describe('createExistingUserSignUpNotifier', () => {
   });
 
   it.each([
-    ['the locale cookie', { cookie: 'foo=bar; LOBE_LOCALE=zh-CN' }],
+    ['the locale cookie', { cookie: 'foo=bar; NORTHCX_LOCALE=zh-CN' }],
     ['the browser language', { 'accept-language': 'zh-CN,zh;q=0.9,en;q=0.8' }],
     ['the highest-weighted browser language', { 'accept-language': 'en;q=0.5, zh-TW;q=0.9' }],
   ])('writes the email in Chinese from %s', async (_, headers) => {
@@ -92,7 +92,7 @@ describe('createExistingUserSignUpNotifier', () => {
   it.each([
     [
       'an English UI cookie over a Chinese browser',
-      { 'accept-language': 'zh-CN', 'cookie': 'LOBE_LOCALE=en-US' },
+      { 'accept-language': 'zh-CN', 'cookie': 'NORTHCX_LOCALE=en-US' },
     ],
     ['another top browser language', { 'accept-language': 'fr-FR,zh-CN;q=0.8' }],
   ])('writes the email in English for %s', async (_, headers) => {

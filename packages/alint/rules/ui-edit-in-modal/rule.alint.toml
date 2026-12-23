@@ -1,7 +1,7 @@
 name = "ui-edit-in-modal"
 builtInAgent = "basic-structured"
 instruction = """
-You are reviewing one React component file from LobeHub's web client.
+You are reviewing one React component file from NorthCX's web client.
 
 Team rule, distilled from the product owner's review rejections ("重命名不应该是行内编辑，应该是 modal 编辑", "点击编辑应该是打开弹窗而不是就地变成 input", "现在这个添加任务也特别难受，应该是一个 modal 打开做创建逻辑？现在变成了一个 input"): editing or creating an entity from a menu or an "edit" / "add" affordance opens a modal (or a dedicated panel), not an input that replaces the text in place.
 

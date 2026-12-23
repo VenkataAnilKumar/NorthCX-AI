@@ -1,6 +1,6 @@
 import { buildSkillUrl } from '@northcx/builtin-tool-skills';
 import { buildAgentSkillIdentifier } from '@northcx/const';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { agents } from '@northcx/database/schemas';
 import type { SkillResourceMeta, SkillVersionOrigin, SkillVisibility } from '@northcx/types';
 import { and, eq } from 'drizzle-orm';
@@ -92,12 +92,12 @@ const assertFiles = (files: SkillFileInput[]) => {
  * current-content columns are written in one transaction.
  */
 export class SkillRegistryService {
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private userId: string;
   private workspaceId?: string;
   private model: AgentSkillRegistryModel;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

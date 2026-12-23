@@ -4,9 +4,9 @@ import path from 'node:path';
 import { reactRouter } from '@react-router/dev/vite';
 import { defineConfig, type Plugin, type PluginOption } from 'vite';
 
-import { lobeIconImports } from '../../plugins/vite/lobeIconImports';
 import { viteMarkdownImport } from '../../plugins/vite/markdownImport';
 import { viteNodeModuleStub } from '../../plugins/vite/nodeModuleStub';
+import { northcxIconImports } from '../../plugins/vite/northcxIconImports';
 import { vitePlatformResolve } from '../../plugins/vite/platformResolve';
 import {
   sharedRendererClientBuild,
@@ -173,7 +173,7 @@ export const createAuthRrConfig = ({ appRoot, repoRoot, resolvePlugins }: AuthRr
       // Both environments render StyleX components; the client build emits the CSS.
       stylexPlugin(),
       reactRouter(),
-      ...lobeIconImports(),
+      ...northcxIconImports(),
       ...(resolvePlugins ?? []),
     ],
     resolve: {

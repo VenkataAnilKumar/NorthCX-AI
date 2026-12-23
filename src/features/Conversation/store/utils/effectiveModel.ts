@@ -3,7 +3,7 @@ import type {
   AgentItem,
   AgentModelOverride,
   ConversationContext,
-  LobeAgentConfig,
+  NorthCXAgentConfig,
 } from '@northcx/types';
 import { resolveAgentModelConfig } from '@northcx/types';
 
@@ -29,7 +29,7 @@ interface EffectiveConversationModelSources {
   agent?: Pick<Partial<AgentItem>, 'slug' | 'userId' | 'virtual' | 'visibility' | 'workspaceId'>;
   currentUserId?: string;
   memberOverride?: AgentModelOverride;
-  sharedConfig?: LobeAgentConfig;
+  sharedConfig?: NorthCXAgentConfig;
   topic?: Pick<ChatTopic, 'model' | 'provider'>;
 }
 

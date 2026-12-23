@@ -6,7 +6,7 @@ import {
   UNBOUNDED_SEARCH_ERROR_CODE,
 } from '../unboundedSearch';
 
-const REPO = '/Users/me/CodeProjects/lobehub';
+const REPO = '/Users/me/CodeProjects/northcx';
 
 describe('detectUnboundedSearch', () => {
   describe('the commands from the slow run', () => {
@@ -82,7 +82,7 @@ describe('detectUnboundedSearch', () => {
       ["git log --grep='find ~'"],
       ['ls -la ~'],
       ['cat ~/.zshrc | grep -n alias'],
-      ['cd ~/CodeProjects/lobehub && find . -name .vercel -not -path "*/node_modules/*"'],
+      ['cd ~/CodeProjects/northcx && find . -name .vercel -not -path "*/node_modules/*"'],
       ['vercel env pull .env.preview --environment=preview'],
     ])('lets %s run', (command) => {
       expect(detectUnboundedSearch(command, { workingDirectory: REPO })).toBeUndefined();

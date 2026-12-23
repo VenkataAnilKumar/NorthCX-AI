@@ -239,7 +239,7 @@ describe('ClientToolTransport', () => {
         apiName: 'updateTodos',
         arguments: '{"operations":[{"index":0,"type":"complete"}]}',
         id: 'tool-call',
-        identifier: 'lobe-agent',
+        identifier: 'northcx-agent',
         type: 'builtin',
       },
       {
@@ -252,7 +252,7 @@ describe('ClientToolTransport', () => {
         state: {},
         stepContext,
         stepIndex: 0,
-        toolName: 'lobe-agent/updateTodos',
+        toolName: 'northcx-agent/updateTodos',
       } as unknown as ToolRunContext,
     );
 

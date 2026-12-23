@@ -8,7 +8,7 @@ import type { AgentRuntimeCoordinator } from '@/server/modules/AgentRuntime';
 import type { AgentExecutionResult } from '../../types';
 import { isTerminalAgentStatus, loadTerminalDurableStatus } from '../terminalStatus';
 
-const log = debug('lobe-server:agent-runtime-service');
+const log = debug('northcx-server:agent-runtime-service');
 
 /**
  * Run the init an operation was created without: tool discovery and the

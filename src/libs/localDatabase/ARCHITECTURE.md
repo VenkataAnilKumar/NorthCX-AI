@@ -5,7 +5,7 @@ The local database is a runtime-neutral persistence boundary. Its consumer is th
 of server data the UI paints. The database contract and adapters do not depend on any consumer.
 
 SWR does not persist anything: it keeps request state in memory only. The former SWR cache
-collection (`swr-cache`) and its `lobechat-swr-cache:*` localStorage entries are removed once
+collection (`swr-cache`) and its `northcx-swr-cache:*` localStorage entries are removed once
 per install by `src/spa/initialize/purgeLegacySWRCache.ts`.
 
 ```text

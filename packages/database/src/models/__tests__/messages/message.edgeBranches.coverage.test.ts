@@ -7,12 +7,12 @@ import { TOOL_CALL_ID_TOO_LONG_ERROR_NAME } from '@/utils/toolCallIdIssue';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { messageGroups, messagePlugins, messages, topics, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { HumanApprovalTargetNotFoundError, MessageModel } from '../../message';
 import { MAX_COMPRESSED_GROUP_MEMBERS } from '../../message/groupNodes';
 import { seedCursorRounds } from './cursorQueryTestUtils';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'msg-edge-message-user';
 const topicId = 'msg-edge-topic';
@@ -76,7 +76,7 @@ describe('MessageModel.resolveHumanApproval', () => {
     await serverDB.insert(messagePlugins).values({
       apiName: 'editFile',
       id: 'msg-edge-visitor-tool',
-      identifier: 'lobe-local-system',
+      identifier: 'northcx-local-system',
       intervention: pending as any,
       toolCallId: 'call-msg-edge-visitor',
       userId,

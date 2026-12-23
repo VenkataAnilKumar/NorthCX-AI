@@ -6,10 +6,10 @@ import { getTestDB } from '../../../core/getTestDB';
 import { FileModel } from '../../../models/file';
 import { files, users } from '../../../schemas';
 import { workspaces } from '../../../schemas/workspace';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { KnowledgeRepo } from '../index';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const uploaderId = 'chat-attachment-uploader';
 const memberId = 'chat-attachment-member';

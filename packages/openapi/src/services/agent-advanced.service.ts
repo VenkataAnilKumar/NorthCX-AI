@@ -2,7 +2,7 @@ import { AgentModel } from '@/database/models/agent';
 import { AgentLabelModel } from '@/database/models/agentLabel';
 import { FileModel } from '@/database/models/file';
 import { KnowledgeBaseModel } from '@/database/models/knowledgeBase';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { agentRouter } from '@/server/routers/lambda/agent';
 import { agentLabelRouter } from '@/server/routers/lambda/agentLabel';
 
@@ -42,7 +42,7 @@ export class AgentAdvancedService extends BaseService {
   private readonly ctx: { userId: string; workspaceId?: string };
   private readonly agentModel: AgentModel;
 
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
     this.ctx = { userId: this.userId, workspaceId };
     this.agentModel = new AgentModel(db, this.userId, workspaceId);

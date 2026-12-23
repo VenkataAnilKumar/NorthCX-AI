@@ -104,7 +104,7 @@ const styles = stylex.create({
     transition: 'color 0.2s',
   },
   empty: {
-    paddingBlock: densityTokens['--lobe-density-space-sm'],
+    paddingBlock: densityTokens['--northcx-density-space-sm'],
     paddingInline: '8px',
     fontSize: '12px',
     color: cssVar.colorTextQuaternary,
@@ -114,7 +114,7 @@ const styles = stylex.create({
     gap: '6px',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingBlock: densityTokens['--lobe-density-space2xs'],
+    paddingBlock: densityTokens['--northcx-density-space2xs'],
     paddingInline: '8px',
   },
   headerInfo: {

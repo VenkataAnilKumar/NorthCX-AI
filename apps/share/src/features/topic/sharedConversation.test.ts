@@ -59,7 +59,7 @@ describe('sharedTopicMessagesScript', () => {
 
   afterEach(() => {
     vi.unstubAllGlobals();
-    delete window.__LOBE_SHARED_TOPIC_MESSAGES__;
+    delete window.__NORTHCX_SHARED_TOPIC_MESSAGES__;
   });
 
   // The document reads for the list; any other input is a page the list would
@@ -76,7 +76,7 @@ describe('sharedTopicMessagesScript', () => {
       toRoundCursorQueryInput(toSharedConversationContext(shared), null),
     );
     expect(init).toMatchObject({ credentials: 'include' });
-    expect(window.__LOBE_SHARED_TOPIC_MESSAGES__?.shareId).toBe(shared.shareId);
+    expect(window.__NORTHCX_SHARED_TOPIC_MESSAGES__?.shareId).toBe(shared.shareId);
   });
 
   it('cannot be closed by a share id from the URL', () => {
@@ -101,7 +101,7 @@ describe('sharedTopicMessagesScript', () => {
 
     expect(page).toEqual({ messages: [{ id: 'm1' }], olderCursor: null });
     expect(query).not.toHaveBeenCalled();
-    expect(window.__LOBE_SHARED_TOPIC_MESSAGES__).toBeUndefined();
+    expect(window.__NORTHCX_SHARED_TOPIC_MESSAGES__).toBeUndefined();
   });
 
   it('lets the list read for itself when the document read failed', async () => {
@@ -212,7 +212,7 @@ describe('readSharedTopicFirstPage', () => {
 
 describe('primeSharedTopicMessages forward', () => {
   afterEach(() => {
-    delete window.__LOBE_SHARED_TOPIC_MESSAGES__;
+    delete window.__NORTHCX_SHARED_TOPIC_MESSAGES__;
   });
 
   it('hands the embedded first page to the forward list', async () => {

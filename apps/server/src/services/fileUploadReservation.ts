@@ -3,7 +3,7 @@ import { TRPCError } from '@trpc/server';
 
 import { businessFileUploadCheck } from '@/business/server/lambda-routers/file';
 import type { FileUploadModel } from '@/database/models/fileUpload';
-import type { LobeChatDatabase, Transaction } from '@/database/type';
+import type { NorthCXDatabase, Transaction } from '@/database/type';
 import type { FileS3 } from '@/server/modules/S3';
 import { FILE_UPLOAD_SESSION_TTL } from '@/server/services/fileUpload';
 
@@ -40,7 +40,7 @@ export const reserveUpload = async (params: {
    */
   admit?: (transaction: Transaction) => Promise<void>;
   clientIp?: string;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   model: FileUploadModel;
   multipartPartSize?: number;
   pathname: string;

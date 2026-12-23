@@ -102,7 +102,7 @@ describe('heterogeneous agent model discovery', () => {
     async ({ agent, service, stripped }) => {
       const env = {
         DBUS_SESSION_BUS_ADDRESS: 'unix:path=/run/user/1000/bus',
-        ...(service ? { LOBEHUB_CONNECT_SERVICE: service } : {}),
+        ...(service ? { NORTHCX_CONNECT_SERVICE: service } : {}),
         SSH_AUTH_SOCK: '/tmp/ssh-agent.sock',
         SSH_CLIENT: 'test-client',
         SSH_CONNECTION: 'test-connection',
@@ -923,7 +923,7 @@ describe('heterogeneous agent model discovery', () => {
 
     await expect(
       listHeterogeneousAgentModels({
-        args: ['--tag', 'lobe'],
+        args: ['--tag', 'northcx'],
         command: '/custom/droid',
         cwd: '/repo',
         env: { FACTORY_API_KEY: 'test-key' },
@@ -935,7 +935,7 @@ describe('heterogeneous agent model discovery', () => {
     });
     expect(listDroidAcpModelsMock).toHaveBeenCalledWith(
       expect.objectContaining({
-        args: ['--tag', 'lobe'],
+        args: ['--tag', 'northcx'],
         commandPath: '/custom/droid',
         cwd: '/repo',
         env: { FACTORY_API_KEY: 'test-key' },

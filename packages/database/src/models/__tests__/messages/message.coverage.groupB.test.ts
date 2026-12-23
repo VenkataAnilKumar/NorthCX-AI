@@ -4,12 +4,12 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { messages, sessions, topics, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { MessageModel } from '../../message';
 import type { MessageGroupMemberRecord } from '../../message/groupNodes';
 import { buildMessageGroupNode, planMessageGroupHydration } from '../../message/groupNodes';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'msg-cov-groupb-user';
 const orphanUserId = 'msg-cov-groupb-orphan';
@@ -33,7 +33,7 @@ const fakeDb = (result: unknown) => {
       return () => chain;
     },
   });
-  return chain as LobeChatDatabase;
+  return chain as NorthCXDatabase;
 };
 
 const cleanup = async () => {

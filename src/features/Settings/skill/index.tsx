@@ -40,7 +40,7 @@ const styles = stylex.create({
     alignItems: 'flex-start',
     justifyContent: 'center',
     height: '100%',
-    paddingInline: densityTokens['--lobe-density-page-padding-inline'],
+    paddingInline: densityTokens['--northcx-density-page-padding-inline'],
   },
   /**
    * The body grows with its content (the page aligns it to the top instead of

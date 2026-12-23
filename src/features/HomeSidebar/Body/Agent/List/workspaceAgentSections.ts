@@ -53,7 +53,7 @@ const updatedAtMs = (item: SidebarAgentItem) => new Date(item.updatedAt).getTime
 
 const isInbox = (item: Pick<SidebarAgentItem, 'slug'>) => item.slug === INBOX_SESSION_ID;
 
-/** Newest first, with Lobe AI (the inbox), the default Agent, leading. */
+/** Newest first, with NorthCX AI (the inbox), the default Agent, leading. */
 const byInboxThenRecency = (a: SidebarAgentItem, b: SidebarAgentItem) =>
   Number(isInbox(b)) - Number(isInbox(a)) || updatedAtMs(b) - updatedAtMs(a);
 
@@ -68,7 +68,7 @@ const byInboxThenRecency = (a: SidebarAgentItem, b: SidebarAgentItem) =>
  * the release seeded such choices once for the shared rows each member was
  * using. The legacy hidden-id list is applied separately by the caller.
  *
- * Lobe AI (the inbox) is the workspace's one shared default Agent, created by
+ * NorthCX AI (the inbox) is the workspace's one shared default Agent, created by
  * whichever member opened it first, so it is listed for everyone by default.
  */
 export const isListedInWorkspaceSidebar = (
@@ -98,7 +98,7 @@ export const isListedInWorkspaceSidebar = (
  *    catalogue structure browsed on the Agents page.
  * 3. The rest — rows outside the private folders (including rows inside a
  *    public folder or the team-pin bucket) that
- *    {@link isListedInWorkspaceSidebar} keeps, Lobe AI first, then newest
+ *    {@link isListedInWorkspaceSidebar} keeps, NorthCX AI first, then newest
  *    first. A new member's recommended Agents land here (unpinned) once their
  *    sidebar is set up.
  *

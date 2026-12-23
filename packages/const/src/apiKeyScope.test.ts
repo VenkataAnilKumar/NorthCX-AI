@@ -423,7 +423,7 @@ describe('requiredApiKeyScopeForTrpc', () => {
       blocked: true,
     });
     expect(requiredApiKeyScopeForTrpc('market.oidc.getToken', 'query')).toEqual({ blocked: true });
-    // LobeHub Skill connections run tools on, and manage, linked third-party accounts
+    // NorthCX Skill connections run tools on, and manage, linked third-party accounts
     expect(requiredApiKeyScopeForTrpc('market.connectCallTool', 'mutation')).toEqual({
       blocked: true,
     });

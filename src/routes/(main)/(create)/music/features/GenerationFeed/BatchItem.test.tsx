@@ -32,7 +32,7 @@ vi.mock('@/business/client/hooks/useActiveWorkspaceId', () => ({
   useActiveWorkspaceId: () => undefined,
 }));
 
-vi.mock('@/components/LobeIcons', () => ({ ModelIcon: () => null }));
+vi.mock('@/components/NorthCXIcons', () => ({ ModelIcon: () => null }));
 
 vi.mock('@/features/GenerationShareModal', () => ({
   openGenerationShareModal: vi.fn(),

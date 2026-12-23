@@ -1,4 +1,4 @@
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DocumentModel } from '@/database/models/document';
@@ -45,7 +45,7 @@ describe('DocumentService.createDocument — navigation parent', () => {
   });
 
   const createChild = (parentId: string) =>
-    new DocumentService({} as LobeChatDatabase, 'user-1', 'ws-1').createDocument({
+    new DocumentService({} as NorthCXDatabase, 'user-1', 'ws-1').createDocument({
       editorData: {},
       knowledgeBaseId: 'kb-1',
       parentId,

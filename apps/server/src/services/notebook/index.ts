@@ -1,4 +1,4 @@
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 
 import type { AgentDocumentSourceType } from '@/database/models/agentDocuments/types';
 import { DocumentModel } from '@/database/models/document';
@@ -26,7 +26,7 @@ export interface NotebookRuntimeServiceOptions {
    * the caller's private Pages bucket rather than the workspace bucket.
    */
   callerAgentVisibility?: 'private' | 'public' | null;
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: string;
 }

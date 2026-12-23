@@ -2,7 +2,7 @@ import debug from 'debug';
 
 import { appEnv } from '@/envs/app';
 
-const log = debug('lobe-server:user:notify');
+const log = debug('northcx-server:user:notify');
 
 /** The gateway's limit per request; larger lists are sent in batches. */
 const MAX_USERS_PER_REQUEST = 500;

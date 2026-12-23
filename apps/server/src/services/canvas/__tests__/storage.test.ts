@@ -73,7 +73,7 @@ describe('CanvasStorageService', () => {
     const service = new CanvasStorageService({ db: serverDB, store, userId });
 
     const result = await service.commit('cvs_a', [
-      { content: page('<lobe-tag>hi</lobe-tag>'), path: 'index.html' },
+      { content: page('<northcx-tag>hi</northcx-tag>'), path: 'index.html' },
       { content: '[1,2]', path: 'data.json' },
     ]);
 
@@ -133,7 +133,7 @@ describe('CanvasStorageService', () => {
     const service = new CanvasStorageService({ db: serverDB, store, userId });
 
     const result = await service.commit('cvs_a', [
-      { content: page('<lobe-nope></lobe-nope>'), path: 'index.html' },
+      { content: page('<northcx-nope></northcx-nope>'), path: 'index.html' },
     ]);
 
     expect(result).toMatchObject({ issues: [{ rule: 'unknown-component' }], ok: false });

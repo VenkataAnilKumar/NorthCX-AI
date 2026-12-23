@@ -20,11 +20,11 @@ const HETEROGENEOUS_AGENT_PRESET_ENV: Partial<Record<string, Readonly<Record<str
    * capped by `MCP_CONNECT_TIMEOUT_MS` (5s by default) when a server hangs.
    *
    * `CLAUDE_CODE_MCP_STARTUP_WAIT_MS=0` keeps that cap. Once `--mcp-config`
-   * names a server (the `lobe_cc` server LobeHub mounts), Claude Code holds the
+   * names a server (the `northcx_cc` server NorthCX mounts), Claude Code holds the
    * first turn again for every server still connecting, up to `MCP_TIMEOUT`
    * (30s; measured on 2.1.332), so a single server slower than 5s delayed every
    * turn by up to 30s. A server past the cap keeps connecting in the background
-   * and its tools join later calls of the turn. `lobe_cc` is `alwaysLoad`, so
+   * and its tools join later calls of the turn. `northcx_cc` is `alwaysLoad`, so
    * the connect wait above still covers it; that wait exists only because of
    * `MCP_CONNECTION_NONBLOCKING=false`, and without it AskUserQuestion can be
    * missing from the first call. Builds predating the variable (2.1.274) ignore
@@ -39,7 +39,7 @@ const HETEROGENEOUS_AGENT_PRESET_ENV: Partial<Record<string, Readonly<Record<str
  * The environment a host spawns a run with: what it inherited, then the
  * presets, then the agent's own `env` on top. For Claude Code,
  * use the agent's launch source choice, or the one forwarded by a wrapper.
- * Claude Code receives either the fixed LobeHub entrypoint or its own default.
+ * Claude Code receives either the fixed NorthCX entrypoint or its own default.
  */
 export const getHeterogeneousAgentSpawnEnv = <T extends Record<string, string | undefined>>(
   agentType: string,

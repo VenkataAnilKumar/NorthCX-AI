@@ -131,7 +131,7 @@ describe('summarizeListeners', () => {
     { address: '127.0.0.1', command: 'next-server', pid: 3, port: 3000 },
     { address: '[::1]', command: 'next-server', pid: 3, port: 3000 },
     { address: '192.168.1.20', command: 'lan-only', pid: 4, port: 8080 },
-    { address: '127.0.0.1', command: 'lobehub', pid: 99, port: 7777 },
+    { address: '127.0.0.1', command: 'northcx', pid: 99, port: 7777 },
   ];
   const cwds = new Map([
     [1, '/work/app/packages/web'],
@@ -210,10 +210,10 @@ describe('summarizeListeners', () => {
 describe('topic detection', () => {
   it('reads the topic from a /proc environ', () => {
     expect(
-      parseEnvironTopic('PATH=/usr/bin\0LOBEHUB_TOPIC_ID=tpc_zi80MNMeDvAL\0HOME=/home/agent\0'),
+      parseEnvironTopic('PATH=/usr/bin\0NORTHCX_TOPIC_ID=tpc_zi80MNMeDvAL\0HOME=/home/agent\0'),
     ).toBe('tpc_zi80MNMeDvAL');
-    expect(parseEnvironTopic('PATH=/usr/bin\0NOT_LOBEHUB_TOPIC_ID=tpc_x\0')).toBeUndefined();
-    expect(parseEnvironTopic('LOBEHUB_TOPIC_ID=\0')).toBeUndefined();
+    expect(parseEnvironTopic('PATH=/usr/bin\0NOT_NORTHCX_TOPIC_ID=tpc_x\0')).toBeUndefined();
+    expect(parseEnvironTopic('NORTHCX_TOPIC_ID=\0')).toBeUndefined();
     expect(parseEnvironTopic('')).toBeUndefined();
   });
 
@@ -228,11 +228,11 @@ describe('topic detection', () => {
   it('reads topics from macOS `ps -E` rows', () => {
     // Real `ps -E -ww -o pid=,command= -p` shape: arguments, then the environment.
     const output = [
-      '74922 node -e setTimeout(()=>{},20000) LOBEHUB_TOPIC_ID=tpc_aaa SHELL=/bin/zsh XPC_FLAGS=0x0',
+      '74922 node -e setTimeout(()=>{},20000) NORTHCX_TOPIC_ID=tpc_aaa SHELL=/bin/zsh XPC_FLAGS=0x0',
       '74923 node -e setTimeout(()=>{},20000) SHELL=/bin/zsh XPC_FLAGS=0x0',
-      '  501 vite --port 5173 PWD=/work/app LOBEHUB_TOPIC_ID=tpc_bbb',
-      '  777 node X_LOBEHUB_TOPIC_ID=tpc_ccc',
-      '  888 node /usr/local/bin/lh hetero exec --type claude-code LOBEHUB_TOPIC_ID=tpc_aaa',
+      '  501 vite --port 5173 PWD=/work/app NORTHCX_TOPIC_ID=tpc_bbb',
+      '  777 node X_NORTHCX_TOPIC_ID=tpc_ccc',
+      '  888 node /usr/local/bin/lh hetero exec --type claude-code NORTHCX_TOPIC_ID=tpc_aaa',
     ].join('\n');
 
     expect([...parsePsTopics(output)]).toEqual([

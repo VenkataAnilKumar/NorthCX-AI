@@ -21,7 +21,7 @@ vi.mock('@northcx/device-gateway-client', async (importOriginal) => ({
 }));
 
 const base = { deviceId: 'device-1', userId: 'user-1', workspaceId: 'ws-1' };
-const paths = { sourcePath: '/code/repo', worktreePath: '/home/.lobehub/worktrees/r/x' };
+const paths = { sourcePath: '/code/repo', worktreePath: '/home/.northcx/worktrees/r/x' };
 
 describe('DeviceGateway owned-worktree RPCs', () => {
   beforeEach(() => {
@@ -31,7 +31,7 @@ describe('DeviceGateway owned-worktree RPCs', () => {
   it('relays cleanupOwnedWorktree with only the named params', async () => {
     configureGateway();
     mockClient.invokeRpc.mockResolvedValue({
-      data: { branch: 'lobehub/x', outcome: 'removed' },
+      data: { branch: 'northcx/x', outcome: 'removed' },
       success: true,
     });
 
@@ -42,7 +42,7 @@ describe('DeviceGateway owned-worktree RPCs', () => {
         discard: true,
         ownerToken: 'receipt-0123456789abcdef',
       }),
-    ).resolves.toEqual({ branch: 'lobehub/x', outcome: 'removed' });
+    ).resolves.toEqual({ branch: 'northcx/x', outcome: 'removed' });
     expect(mockClient.invokeRpc).toHaveBeenCalledWith(
       { deviceId: 'device-1', timeout: 100_000, userId: 'user-1', workspaceId: 'ws-1' },
       {
@@ -57,11 +57,11 @@ describe('DeviceGateway owned-worktree RPCs', () => {
     mockClient.invokeRpc.mockResolvedValue({ data: { outcome: 'restored' }, success: true });
 
     await expect(
-      new DeviceGateway().restoreOwnedWorktree({ ...base, ...paths, branch: 'lobehub/x' }),
+      new DeviceGateway().restoreOwnedWorktree({ ...base, ...paths, branch: 'northcx/x' }),
     ).resolves.toEqual({ outcome: 'restored' });
     expect(mockClient.invokeRpc).toHaveBeenCalledWith(
       { deviceId: 'device-1', timeout: 45_000, userId: 'user-1', workspaceId: 'ws-1' },
-      { method: 'restoreOwnedWorktree', params: { branch: 'lobehub/x', ...paths } },
+      { method: 'restoreOwnedWorktree', params: { branch: 'northcx/x', ...paths } },
     );
   });
 

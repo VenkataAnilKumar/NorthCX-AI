@@ -8,7 +8,7 @@ import { getLlmRelayClientId } from './clientId';
 import type { RelayProtocolChunk } from './protocolChunks';
 import { readProtocolChunks } from './protocolChunks';
 
-const log = debug('lobe-client:llm-relay');
+const log = debug('northcx-client:llm-relay');
 
 /**
  * A client that did not start the run gives the starter this long to claim the

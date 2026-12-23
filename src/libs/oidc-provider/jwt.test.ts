@@ -74,7 +74,7 @@ describe('validateOIDCJWT', () => {
 });
 
 describe('acceptance review tokens', () => {
-  const REVIEW_AUD = 'urn:lobehub:acceptance:7f0c9a7e-0000-4000-8000-000000000001';
+  const REVIEW_AUD = 'urn:northcx:acceptance:7f0c9a7e-0000-4000-8000-000000000001';
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -85,7 +85,7 @@ describe('acceptance review tokens', () => {
 
   it('are refused as an app session', async () => {
     jwtVerifyMock.mockResolvedValueOnce({
-      payload: { aud: REVIEW_AUD, client_id: 'lobehub-acceptance', sub: 'user-1' },
+      payload: { aud: REVIEW_AUD, client_id: 'northcx-acceptance', sub: 'user-1' },
     });
     const { validateOIDCJWT } = await import('./jwt');
     await expect(validateOIDCJWT('t')).rejects.toMatchObject({ code: 'UNAUTHORIZED' });
@@ -93,17 +93,17 @@ describe('acceptance review tokens', () => {
 
   it('refuse anything else the review client was issued, such as its ID token', async () => {
     const { validateOIDCJWT } = await import('./jwt');
-    jwtVerifyMock.mockResolvedValueOnce({ payload: { aud: 'lobehub-acceptance', sub: 'user-1' } });
+    jwtVerifyMock.mockResolvedValueOnce({ payload: { aud: 'northcx-acceptance', sub: 'user-1' } });
     await expect(validateOIDCJWT('t')).rejects.toMatchObject({ code: 'UNAUTHORIZED' });
     jwtVerifyMock.mockResolvedValueOnce({
-      payload: { aud: ['urn:lobehub:chat'], client_id: 'lobehub-acceptance', sub: 'user-1' },
+      payload: { aud: ['urn:northcx:chat'], client_id: 'northcx-acceptance', sub: 'user-1' },
     });
     await expect(validateOIDCJWT('t')).rejects.toMatchObject({ code: 'UNAUTHORIZED' });
   });
 
   it('do not affect tokens for the app API', async () => {
     jwtVerifyMock.mockResolvedValueOnce({
-      payload: { aud: 'urn:lobehub:chat', client_id: 'lobehub-desktop', sub: 'user-1' },
+      payload: { aud: 'urn:northcx:chat', client_id: 'northcx-desktop', sub: 'user-1' },
     });
     const { validateOIDCJWT } = await import('./jwt');
     await expect(validateOIDCJWT('t')).resolves.toMatchObject({ userId: 'user-1' });
@@ -113,7 +113,7 @@ describe('acceptance review tokens', () => {
     jwtVerifyMock.mockResolvedValueOnce({
       payload: {
         aud: REVIEW_AUD,
-        client_id: 'lobehub-acceptance',
+        client_id: 'northcx-acceptance',
         exp: 1_800_000_000,
         sub: 'user-1',
       },
@@ -121,7 +121,7 @@ describe('acceptance review tokens', () => {
     const { verifyAcceptanceReviewJWT } = await import('./jwt');
     await expect(verifyAcceptanceReviewJWT('t')).resolves.toEqual({
       acceptanceId: '7f0c9a7e-0000-4000-8000-000000000001',
-      clientId: 'lobehub-acceptance',
+      clientId: 'northcx-acceptance',
       expiresAt: 1_800_000_000,
       userId: 'user-1',
     });
@@ -130,11 +130,11 @@ describe('acceptance review tokens', () => {
   it('reject any other token as a review token', async () => {
     const { verifyAcceptanceReviewJWT } = await import('./jwt');
     jwtVerifyMock.mockResolvedValueOnce({
-      payload: { aud: 'urn:lobehub:chat', client_id: 'lobehub-desktop', sub: 'user-1' },
+      payload: { aud: 'urn:northcx:chat', client_id: 'northcx-desktop', sub: 'user-1' },
     });
     await expect(verifyAcceptanceReviewJWT('t')).rejects.toThrow();
     jwtVerifyMock.mockResolvedValueOnce({
-      payload: { aud: REVIEW_AUD, client_id: 'lobehub-cli', sub: 'user-1' },
+      payload: { aud: REVIEW_AUD, client_id: 'northcx-cli', sub: 'user-1' },
     });
     await expect(verifyAcceptanceReviewJWT('t')).rejects.toThrow();
   });
@@ -150,7 +150,7 @@ describe('scoped OAuth tokens', () => {
 
   const verifyAs = (payload: Record<string, unknown>) =>
     jwtVerifyMock.mockResolvedValueOnce({
-      payload: { aud: 'urn:lobehub:chat', sub: 'user-1', ...payload },
+      payload: { aud: 'urn:northcx:chat', sub: 'user-1', ...payload },
     });
 
   // The consent page promised only these scopes; a transport that does not
@@ -174,7 +174,7 @@ describe('scoped OAuth tokens', () => {
 
   it('keeps first-party sign-ins without API scopes working everywhere', async () => {
     const { validateOIDCJWT } = await import('./jwt');
-    verifyAs({ client_id: 'lobehub-desktop', scope: 'openid profile offline_access' });
+    verifyAs({ client_id: 'northcx-desktop', scope: 'openid profile offline_access' });
 
     await expect(validateOIDCJWT('header.payload.signature')).resolves.toMatchObject({
       userId: 'user-1',
@@ -183,7 +183,7 @@ describe('scoped OAuth tokens', () => {
 
   it('acts as the owner of a client_credentials token only where allowed', async () => {
     const { validateOIDCJWT } = await import('./jwt');
-    const machine = { client_id: 'lcd_app', lobehub_owner: 'owner-1', sub: 'lcd_app' };
+    const machine = { client_id: 'lcd_app', northcx_owner: 'owner-1', sub: 'lcd_app' };
 
     verifyAs(machine);
     await expect(validateOIDCJWT('header.payload.signature')).rejects.toThrow(

@@ -1,12 +1,12 @@
 import type {
-  LobehubSkillProviderType,
+  NorthCXSkillProviderType,
   TaskTemplateConnectorReference,
   TaskTemplateConnectorSource,
 } from '@northcx/const';
-import { getComposioAppByIdentifier, getLobehubSkillProviderById } from '@northcx/const';
+import { getComposioAppByIdentifier, getNorthCXSkillProviderById } from '@northcx/const';
 
 export interface ConnectorProviderMeta {
-  icon: LobehubSkillProviderType['icon'];
+  icon: NorthCXSkillProviderType['icon'];
   identifier: string;
   label: string;
   source: TaskTemplateConnectorSource;
@@ -15,10 +15,10 @@ export interface ConnectorProviderMeta {
 export const getProviderMeta = (
   spec: TaskTemplateConnectorReference,
 ): ConnectorProviderMeta | undefined => {
-  if (spec.source === 'lobehub') {
-    const p = getLobehubSkillProviderById(spec.identifier);
+  if (spec.source === 'northcx') {
+    const p = getNorthCXSkillProviderById(spec.identifier);
     if (!p) return undefined;
-    return { icon: p.icon, identifier: spec.identifier, label: p.label, source: 'lobehub' };
+    return { icon: p.icon, identifier: spec.identifier, label: p.label, source: 'northcx' };
   }
   const p = getComposioAppByIdentifier(spec.identifier);
   if (!p) return undefined;

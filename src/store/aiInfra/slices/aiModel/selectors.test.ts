@@ -339,7 +339,7 @@ describe('aiModelSelectors', () => {
     it('shows the same model’s control when the own card has none', () => {
       const state = effortState(
         [
-          { id: 'gpt-x', providerId: 'lobehub', type: 'chat' },
+          { id: 'gpt-x', providerId: 'northcx', type: 'chat' },
         ] as AIProviderStoreState['enabledAiModels'],
         [
           {
@@ -351,11 +351,11 @@ describe('aiModelSelectors', () => {
         ] as AIProviderStoreState['builtinAiModelList'],
       );
 
-      expect(aiModelSelectors.modelReasoningEffortSettings('gpt-x', 'lobehub')(state)).toEqual({
+      expect(aiModelSelectors.modelReasoningEffortSettings('gpt-x', 'northcx')(state)).toEqual({
         default: 'medium',
         levels: ['low', 'medium', 'high'],
       });
-      expect(aiModelSelectors.isModelHasReasoningControls('gpt-x', 'lobehub')(state)).toBe(true);
+      expect(aiModelSelectors.isModelHasReasoningControls('gpt-x', 'northcx')(state)).toBe(true);
     });
   });
 

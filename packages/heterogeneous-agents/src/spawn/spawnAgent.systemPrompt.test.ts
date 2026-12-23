@@ -95,7 +95,7 @@ describe('spawnAgent — appended system prompt for Claude Code', () => {
 
   beforeEach(async () => {
     spawnCalls.length = 0;
-    tempRoot = await mkdtemp(path.join(os.tmpdir(), 'lobehub-system-prompt-spawn-'));
+    tempRoot = await mkdtemp(path.join(os.tmpdir(), 'northcx-system-prompt-spawn-'));
     process.env.TMPDIR = tempRoot;
   });
 

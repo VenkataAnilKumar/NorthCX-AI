@@ -196,7 +196,7 @@ describe('resolveDeviceWorkingDirectoryConfig', () => {
 });
 
 describe('repo identifiers are never a device cwd', () => {
-  const repos = ['lobehub/lobehub'];
+  const repos = ['northcx/northcx'];
 
   it('skips an initial repo-derived directory and falls through to the machine', () => {
     // A Task can carry a repo selection whose assignee agent is later switched
@@ -208,7 +208,7 @@ describe('repo identifiers are never a device cwd', () => {
       resolveDeviceWorkingDirectory({
         deviceDefaultCwd: '/Users/me/app',
         deviceId: 'device-1',
-        initialWorkingDirectory: 'lobehub/lobehub',
+        initialWorkingDirectory: 'northcx/northcx',
         repos,
       }),
     ).toBe('/Users/me/app');
@@ -219,7 +219,7 @@ describe('repo identifiers are never a device cwd', () => {
       resolveDeviceWorkingDirectoryConfig({
         deviceDefaultCwd: '/Users/me/app',
         deviceId: 'device-1',
-        initialWorkingDirectoryConfig: { path: 'lobehub/lobehub', repoType: 'github' },
+        initialWorkingDirectoryConfig: { path: 'northcx/northcx', repoType: 'github' },
         repos,
       }),
     ).toEqual({ path: '/Users/me/app' });
@@ -230,7 +230,7 @@ describe('repo identifiers are never a device cwd', () => {
       resolveDeviceWorkingDirectory({
         deviceDefaultCwd: '/Users/me/app',
         deviceId: 'device-1',
-        initialWorkingDirectory: 'lobehub/lobehub',
+        initialWorkingDirectory: 'northcx/northcx',
         repos,
         workingDirByDevice: { 'device-1': '/Users/me/project' },
       }),
@@ -243,7 +243,7 @@ describe('repo identifiers are never a device cwd', () => {
         deviceDefaultCwd: '/Users/me/app',
         deviceId: 'device-1',
         repos,
-        topicWorkingDirectory: 'lobehub/lobehub',
+        topicWorkingDirectory: 'northcx/northcx',
       }),
     ).toBe('/Users/me/app');
   });
@@ -255,18 +255,18 @@ describe('repo identifiers are never a device cwd', () => {
       resolveDeviceWorkingDirectory({
         deviceDefaultCwd: '/Users/me/app',
         deviceId: 'device-1',
-        initialWorkingDirectory: '/Users/me/lobehub/lobehub',
+        initialWorkingDirectory: '/Users/me/northcx/northcx',
         repos,
       }),
-    ).toBe('/Users/me/lobehub/lobehub');
+    ).toBe('/Users/me/northcx/northcx');
 
     expect(
       resolveDeviceWorkingDirectory({
         deviceDefaultCwd: '/Users/me/app',
         deviceId: 'device-1',
-        initialWorkingDirectory: 'lobehub/lobehub',
+        initialWorkingDirectory: 'northcx/northcx',
       }),
-    ).toBe('lobehub/lobehub');
+    ).toBe('northcx/northcx');
   });
 });
 

@@ -41,12 +41,12 @@ describe('aiChatRouter.decide', () => {
     const result = await caller.decide({
       metadata: { trigger: 'cli' },
       model: 'jev-1.14.0',
-      provider: 'lobehub',
+      provider: 'northcx',
       questions,
       state: 'Newest message: is the queue mode ready?',
     });
 
-    expect(initModelRuntimeFromDB).toHaveBeenCalledWith({}, 'u1', 'lobehub', undefined);
+    expect(initModelRuntimeFromDB).toHaveBeenCalledWith({}, 'u1', 'northcx', undefined);
     expect(mockDecide).toHaveBeenCalledWith(
       { model: 'jev-1.14.0', questions, state: 'Newest message: is the queue mode ready?' },
       {
@@ -66,7 +66,7 @@ describe('aiChatRouter.decide', () => {
     const caller = aiChatRouter.createCaller({ ...mockCtx, serverDB: {} } as any);
 
     await expect(
-      caller.decide({ model: 'jev-1.14.0', provider: 'lobehub', questions: {}, state: 'x' }),
+      caller.decide({ model: 'jev-1.14.0', provider: 'northcx', questions: {}, state: 'x' }),
     ).rejects.toMatchObject({ code: 'BAD_REQUEST' });
     expect(initModelRuntimeFromDB).not.toHaveBeenCalled();
   });

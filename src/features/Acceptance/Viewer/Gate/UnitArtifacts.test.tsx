@@ -57,7 +57,7 @@ describe('UnitArtifacts', () => {
       resourceType: 'github_pull_request',
       title: 'Move inbox reads to replica',
       type: 'external',
-      url: 'https://github.com/lobehub/lobehub/pull/22737',
+      url: 'https://github.com/northcx/northcx/pull/22737',
     };
     render(
       <UnitArtifacts
@@ -72,7 +72,7 @@ describe('UnitArtifacts', () => {
     // The compact flat row of the conversation's working sidebar, not the tall card.
     fireEvent.click(screen.getByText('work-card:inline:Move inbox reads to replica'));
     expect(open).toHaveBeenCalledWith(
-      'https://github.com/lobehub/lobehub/pull/22737',
+      'https://github.com/northcx/northcx/pull/22737',
       '_blank',
       'noopener,noreferrer',
     );
@@ -95,7 +95,7 @@ describe('UnitArtifacts', () => {
               status: 'open',
               title: 'Move inbox reads to replica',
               type: 'external',
-              url: 'https://github.com/lobehub/lobehub/pull/22737',
+              url: 'https://github.com/northcx/northcx/pull/22737',
             },
           ],
         })}
@@ -106,7 +106,7 @@ describe('UnitArtifacts', () => {
     expect(screen.getByText('#22737 · metaCard.pr.open')).toBeInTheDocument();
     fireEvent.click(screen.getByText('Move inbox reads to replica'));
     expect(open).toHaveBeenCalledWith(
-      'https://github.com/lobehub/lobehub/pull/22737',
+      'https://github.com/northcx/northcx/pull/22737',
       '_blank',
       'noopener,noreferrer',
     );

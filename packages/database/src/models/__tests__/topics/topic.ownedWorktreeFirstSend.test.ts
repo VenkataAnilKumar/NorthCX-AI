@@ -5,15 +5,15 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { agents, sessions, topics, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { TopicModel } from '../../topic';
 import { withOwnedWorktreeClaim } from '../../topic/ownedWorktree';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'topic-first-send-user';
 const otherId = 'topic-first-send-other';
-const WT = '/Users/me/.lobehub/worktrees/repo-1a2b3c4d/quiet-hill';
+const WT = '/Users/me/.northcx/worktrees/repo-1a2b3c4d/quiet-hill';
 const SOURCE = '/code/repo';
 
 const worktreeConfig = {
@@ -21,7 +21,7 @@ const worktreeConfig = {
     activeWorktree: WT,
     autoCreated: true,
     autoCreatedAt: '2026-11-16T00:00:00.000Z',
-    branch: 'lobehub/quiet-hill',
+    branch: 'northcx/quiet-hill',
     isWorktree: true,
   },
   path: SOURCE,
@@ -113,7 +113,7 @@ describe('recordFirstSendWorktreeCheckout', () => {
     const topic = await readTopic('t-dispatch');
     expect(topic?.metadata?.ownedWorktrees).toEqual([
       {
-        branch: 'lobehub/quiet-hill',
+        branch: 'northcx/quiet-hill',
         createdAt: '2026-11-16T00:00:00.000Z',
         deviceId: 'dev-9',
         path: WT,

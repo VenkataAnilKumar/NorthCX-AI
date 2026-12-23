@@ -14,7 +14,7 @@ import {
   SECTION_PREVIEW_LIMIT,
 } from './connectorSections';
 
-const noConnectors = { composio: false, lobehub: false };
+const noConnectors = { composio: false, northcx: false };
 
 describe('countConnectorTabItems', () => {
   it('counts an installed custom MCP connector when the other sources are empty', () => {
@@ -32,21 +32,21 @@ describe('buildIntegrationItems', () => {
   const pageOnly = {
     connectorAvailability: noConnectors,
     isComposioActive: () => false,
-    isLobehubConnected: () => false,
+    isNorthCXConnected: () => false,
     pageOnlyProviderIds: ['github', 'linear'],
   };
   const ids = (items: ReturnType<typeof buildIntegrationItems>) =>
-    items.map((item) => (item.type === 'lobehub' ? item.provider.id : item.serverType.identifier));
+    items.map((item) => (item.type === 'northcx' ? item.provider.id : item.serverType.identifier));
 
-  it('keeps pages for integrations on a deployment without LobeHub connectors', () => {
+  it('keeps pages for integrations on a deployment without NorthCX connectors', () => {
     expect(ids(buildIntegrationItems(pageOnly))).toEqual(['github', 'linear']);
   });
 
-  it('does not list a page twice when LobeHub connectors are on', () => {
+  it('does not list a page twice when NorthCX connectors are on', () => {
     const listed = ids(
       buildIntegrationItems({
         ...pageOnly,
-        connectorAvailability: { composio: false, lobehub: true },
+        connectorAvailability: { composio: false, northcx: true },
       }),
     );
 
@@ -58,32 +58,32 @@ describe('buildIntegrationItems', () => {
     const fixtures = {
       connectorAvailability: noConnectors,
       isComposioActive: () => false,
-      isLobehubConnected: () => false,
-      recommendedSkills: [{ id: 'lobe-calculator', type: RecommendedSkillType.Builtin }],
+      isNorthCXConnected: () => false,
+      recommendedSkills: [{ id: 'northcx-calculator', type: RecommendedSkillType.Builtin }],
     };
     expect(buildIntegrationItems(fixtures)).toEqual([]);
   });
 
-  it('adds LobeHub OAuth providers only when that system is enabled', () => {
+  it('adds NorthCX OAuth providers only when that system is enabled', () => {
     const base = {
       isComposioActive: () => false,
-      isLobehubConnected: () => false,
+      isNorthCXConnected: () => false,
       recommendedSkills: [],
     };
     expect(buildIntegrationItems({ ...base, connectorAvailability: noConnectors })).toEqual([]);
-    const withLobehub = buildIntegrationItems({
+    const withNorthCX = buildIntegrationItems({
       ...base,
-      connectorAvailability: { composio: false, lobehub: true },
+      connectorAvailability: { composio: false, northcx: true },
     });
-    expect(withLobehub.length).toBeGreaterThan(0);
-    expect(withLobehub.every((i) => i.type === 'lobehub')).toBe(true);
+    expect(withNorthCX.length).toBeGreaterThan(0);
+    expect(withNorthCX.every((i) => i.type === 'northcx')).toBe(true);
   });
 });
 
 describe('matchesConnectorKeyword', () => {
   it('matches any field case-insensitively and ignores surrounding spaces', () => {
     expect(matchesConnectorKeyword('  GEN ', ['Image Generation', undefined])).toBe(true);
-    expect(matchesConnectorKeyword('notion', ['GitHub', 'lobe-github', null])).toBe(false);
+    expect(matchesConnectorKeyword('notion', ['GitHub', 'northcx-github', null])).toBe(false);
   });
 
   it('matches everything when the keyword is empty', () => {
@@ -93,7 +93,7 @@ describe('matchesConnectorKeyword', () => {
 });
 
 describe('matchesIntegrationKeyword', () => {
-  const catalog = getConnectorCatalog({ composio: true, lobehub: true });
+  const catalog = getConnectorCatalog({ composio: true, northcx: true });
 
   it.each([
     ['电子邮件', ['gmail']],
@@ -115,7 +115,7 @@ describe('matchesIntegrationKeyword', () => {
 
       expect(
         matches.map((item) =>
-          item.type === 'lobehub' ? item.provider.id : item.serverType.identifier,
+          item.type === 'northcx' ? item.provider.id : item.serverType.identifier,
         ),
       ).toEqual(ids);
     },
@@ -128,7 +128,7 @@ describe('matchesIntegrationKeyword', () => {
 
     for (const item of catalog) {
       const description =
-        item.type === 'lobehub' ? item.provider.description : item.serverType.description;
+        item.type === 'northcx' ? item.provider.description : item.serverType.description;
       expect(matchesIntegrationKeyword(item, description, t)).toBe(true);
     }
   });

@@ -7,7 +7,7 @@ import {
   ACCEPTANCE_REVIEW_SCOPE,
   API_KEY_FULL_ACCESS_SCOPE,
   API_KEY_SCOPES,
-  LOBEHUB_DESKTOP_CLIENT_ID,
+  NORTHCX_DESKTOP_CLIENT_ID,
 } from '@northcx/const';
 import { type ClientMetadata } from 'oidc-provider';
 import urlJoin from 'url-join';
@@ -86,14 +86,14 @@ const marketClient = (baseUrl: string): ClientMetadata => ({
 /** Clients the app registers itself. */
 const builtinClients: ClientMetadata[] = [
   desktopClient({
-    client_id: LOBEHUB_DESKTOP_CLIENT_ID,
+    client_id: NORTHCX_DESKTOP_CLIENT_ID,
     client_name: `${BRANDING_NAME} Desktop`,
     logo_uri: appIconUrl,
   }),
 
   {
     application_type: 'native',
-    client_id: 'lobehub-cli',
+    client_id: 'northcx-cli',
     client_name: `${BRANDING_NAME} CLI`,
     grant_types: ['urn:ietf:params:oauth:grant-type:device_code', 'refresh_token'],
     logo_uri: appIconUrl,

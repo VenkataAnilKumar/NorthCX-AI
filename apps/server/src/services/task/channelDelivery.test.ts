@@ -2,7 +2,7 @@
 import { TRPCError } from '@trpc/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { ChannelDeliveryError } from '@/server/services/inboundWebhook/reportRun';
 
 import {
@@ -26,7 +26,7 @@ vi.mock('@/database/models/task', () => ({
   }),
 }));
 
-const db = {} as LobeChatDatabase;
+const db = {} as NorthCXDatabase;
 const scope = { userId: 'user-1' };
 
 beforeEach(() => {

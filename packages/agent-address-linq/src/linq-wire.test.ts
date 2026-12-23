@@ -14,7 +14,7 @@ import {
  * Wire-level end-to-end check against a **real HTTP mock of Linq's v3 API**.
  *
  * Unlike the per-module tests (which stub `fetch`), this exercises the actual
- * request bytes LobeHub sends and the actual signature Linq would send back:
+ * request bytes NorthCX sends and the actual signature Linq would send back:
  * real `http.createServer`, real `fetch`, real HMAC. That is what makes it a
  * substitute for the live Linq account we cannot provision here.
  */
@@ -113,7 +113,7 @@ const buildClient = () =>
  */
 const buildSignedWebhook = (params: { body: string; id: string; signBody?: string }) => {
   const timestamp = Math.floor(Date.now() / 1000);
-  return new Request('https://app.lobehub.com/api/agent/messenger/webhooks/linq', {
+  return new Request('https://app.example.com/api/agent/messenger/webhooks/linq', {
     body: params.body,
     headers: {
       'webhook-id': params.id,

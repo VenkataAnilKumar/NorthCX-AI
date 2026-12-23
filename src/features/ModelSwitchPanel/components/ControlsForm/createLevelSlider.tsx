@@ -1,6 +1,6 @@
 'use client';
 
-import type { LobeAgentChatConfig } from '@northcx/types';
+import type { NorthCXAgentChatConfig } from '@northcx/types';
 import type { CSSProperties } from 'react';
 import { memo } from 'react';
 
@@ -13,9 +13,9 @@ import LevelSlider, { type LevelSliderMark } from './LevelSlider';
 
 export interface LevelSliderConfig<T extends string> {
   /**
-   * The key in LobeAgentChatConfig to read/write
+   * The key in NorthCXAgentChatConfig to read/write
    */
-  configKey: keyof LobeAgentChatConfig;
+  configKey: keyof NorthCXAgentChatConfig;
   /**
    * Default value when no value is provided
    */

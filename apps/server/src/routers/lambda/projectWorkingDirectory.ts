@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { allowsAgentWorkingDirectory, resolveAgentAgencyConfig } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { and, eq } from 'drizzle-orm';
@@ -40,7 +40,7 @@ import { configurationSchema } from './_schema/environment';
  * no extra query.
  */
 const resolveCallerAgencyConfig = async (
-  ctx: { serverDB: LobeChatDatabase; userId: string },
+  ctx: { serverDB: NorthCXDatabase; userId: string },
   agent: typeof agents.$inferSelect,
 ) => {
   const stored = agent.agencyConfig;

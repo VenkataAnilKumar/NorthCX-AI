@@ -82,19 +82,19 @@ describe('genServerAiProvidersConfig', () => {
       abilities: { functionCall: true },
       enabled: true,
       id: 'deployment-model',
-      providerId: ModelProvider.LobeHub,
+      providerId: ModelProvider.NorthCX,
       source: 'builtin' as const,
       type: 'chat' as const,
     };
 
     const result = await genServerAiProvidersConfig(
-      { lobehub: { enabled: true } },
-      [ModelProvider.LobeHub],
+      { northcx: { enabled: true } },
+      [ModelProvider.NorthCX],
       [model],
     );
 
     expect(result).toEqual({
-      lobehub: {
+      northcx: {
         enabled: true,
         enabledModels: undefined,
         serverModelLists: [model],
@@ -225,23 +225,23 @@ describe('genServerAiProvidersConfig', () => {
     });
   });
 
-  it('should allow LobeHub models to come from the async model bank loader', async () => {
+  it('should allow NorthCX models to come from the async model bank loader', async () => {
     const result = await genServerAiProvidersConfig({});
 
-    expect(result).toHaveProperty('lobehub');
-    expect(result.lobehub).toHaveProperty('serverModelLists');
-    expect(Array.isArray(result.lobehub.serverModelLists)).toBe(true);
+    expect(result).toHaveProperty('northcx');
+    expect(result.northcx).toHaveProperty('serverModelLists');
+    expect(Array.isArray(result.northcx.serverModelLists)).toBe(true);
   });
 });
 
 describe('genServerAiProvidersConfig Error Handling', () => {
-  it('should throw error when a non-LobeHub provider is not found in aiModels', async () => {
+  it('should throw error when a non-NorthCX provider is not found in aiModels', async () => {
     vi.resetModules();
 
     vi.doMock('model-bank', () => ({
       ModelProvider: {
         Anthropic: 'anthropic',
-        LobeHub: 'lobehub',
+        NorthCX: 'northcx',
         OpenAI: 'openai',
       },
       anthropic: [

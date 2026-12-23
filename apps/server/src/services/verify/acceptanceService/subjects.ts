@@ -11,7 +11,7 @@ import type { AcceptanceItem } from '@/database/schemas/verify';
 
 import type { AcceptanceServiceDeps } from './deps';
 
-const log = debug('lobe-server:verify-acceptance');
+const log = debug('northcx-server:verify-acceptance');
 
 export interface AcceptanceSubjectSummary {
   id: string;
@@ -35,7 +35,7 @@ export const assertSubjectExists = async (
 ): Promise<string> => {
   // Standalone acceptances are the subject themselves. They deliberately do
   // not require a Task/Topic/Document row, which keeps external repositories
-  // from having to manufacture a LobeHub task before publishing evidence.
+  // from having to manufacture a NorthCX task before publishing evidence.
   if (subjectType === 'standalone') return subjectId;
 
   const found = await findSubject(deps, subjectType, subjectId);

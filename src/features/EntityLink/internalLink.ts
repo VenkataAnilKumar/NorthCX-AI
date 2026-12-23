@@ -109,9 +109,9 @@ export const isEntityIdLabel = (label: string, reference: InternalLinkReference)
   reference.type === 'goal' && label === reference.goalId;
 
 /**
- * Parse a LobeHub route into a semantic entity reference.
+ * Parse a NorthCX route into a semantic entity reference.
  *
- * A link scoped to the active workspace (`/lobehub/page/...` while `lobehub`
+ * A link scoped to the active workspace (`/northcx/page/...` while `northcx`
  * is active) addresses the same scope as an unprefixed one, so its slug is
  * normalized away: it then opens in-context like any same-scope entity instead
  * of escaping to a full-page navigation.

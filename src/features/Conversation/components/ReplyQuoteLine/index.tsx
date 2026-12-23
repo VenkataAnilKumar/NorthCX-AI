@@ -1,4 +1,4 @@
-import { ActionIcon, cssVar as lobeCssVar, Icon } from '@lobehub/ui';
+import { ActionIcon, cssVar as northcxCssVar, Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { Reply, XIcon } from 'lucide-react';
@@ -10,7 +10,7 @@ import { ICON_SIZE } from '@/const/iconSize';
 import { REPLY_SOURCE_HIGHLIGHT } from './highlight';
 
 // `::highlight()` is a document-level pseudo-element, so it cannot be a scoped StyleX rule.
-const HIGHLIGHT_SHEET = `::highlight(${REPLY_SOURCE_HIGHLIGHT}) { background-color: ${lobeCssVar.colorWarningBgHover}; color: ${lobeCssVar.colorText}; }`;
+const HIGHLIGHT_SHEET = `::highlight(${REPLY_SOURCE_HIGHLIGHT}) { background-color: ${northcxCssVar.colorWarningBgHover}; color: ${northcxCssVar.colorText}; }`;
 
 const styles = stylex.create({
   button: {
@@ -77,7 +77,7 @@ const ReplyQuoteLine = memo<ReplyQuoteLineProps>(
 
     return (
       <>
-        <style href={'lobe-reply-source-highlight'} precedence={'default'}>
+        <style href={'northcx-reply-source-highlight'} precedence={'default'}>
           {HIGHLIGHT_SHEET}
         </style>
         <button

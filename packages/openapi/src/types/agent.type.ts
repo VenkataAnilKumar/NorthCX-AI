@@ -1,4 +1,4 @@
-import type { LobeAgentAgencyConfig, LobeAgentChatConfig } from '@northcx/types';
+import type { NorthCXAgentAgencyConfig, NorthCXAgentChatConfig } from '@northcx/types';
 import { AgentPluginModeSchema } from '@northcx/types';
 import { AgentGraphSchema } from '@northcx/types/agent/graph';
 import { z } from 'zod';
@@ -16,9 +16,9 @@ import { dateTimeSchema, jsonObjectSchema, PaginationQuerySchema } from './commo
  * Create Agent request parameters
  */
 export interface CreateAgentRequest {
-  agencyConfig?: Pick<LobeAgentAgencyConfig, 'enableGraphMode' | 'graph'>;
+  agencyConfig?: Pick<NorthCXAgentAgencyConfig, 'enableGraphMode' | 'graph'>;
   avatar?: string;
-  chatConfig?: LobeAgentChatConfig;
+  chatConfig?: NorthCXAgentChatConfig;
   description?: string;
   model?: string;
   params?: Record<string, unknown>;
@@ -231,7 +231,7 @@ const agentShape = {
   /** Stored graph/permission settings; keys are written by several features. */
   agencyConfig: jsonObjectSchema.nullable(),
   avatar: z.string().nullable(),
-  /** Stored `LobeAgentChatConfig`; the product adds keys over time. */
+  /** Stored `NorthCXAgentChatConfig`; the product adds keys over time. */
   chatConfig: jsonObjectSchema.nullable(),
   createdAt: dateTimeSchema,
   description: z.string().nullable(),

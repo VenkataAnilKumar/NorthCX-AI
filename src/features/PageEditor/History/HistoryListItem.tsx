@@ -68,8 +68,8 @@ const styles = stylex.create({
     display: 'flex',
     gap: '8px',
     alignItems: 'center',
-    paddingBlock: densityTokens['--lobe-density-space-sm'],
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingBlock: densityTokens['--northcx-density-space-sm'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
     transition: `background ${cssVar.motionDurationMid} ${cssVar.motionEaseInOut}`,
     backgroundColor: {
       'default': null,
@@ -99,7 +99,7 @@ const styles = stylex.create({
     color: cssVar.colorText,
   },
   rowTimeCurrent: {
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     color: cssVar.colorPrimary,
   },
   // The source tag steps aside for the row's actions on hover / focus.

@@ -2,7 +2,7 @@ import { and, asc, desc, eq, getTableColumns, gt, gte, inArray, lt, sql } from '
 
 import type { AgentBotProviderItem, NewAgentBotProvider } from '../schemas';
 import { agentBotProviders } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 
 interface GateKeeper {
@@ -18,11 +18,11 @@ export interface DecryptedBotProvider extends Omit<AgentBotProviderItem, 'creden
 
 export class AgentBotProviderModel {
   private userId: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private workspaceId?: string;
   private gateKeeper?: GateKeeper;
 
-  constructor(db: LobeChatDatabase, userId: string, gateKeeper?: GateKeeper, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, gateKeeper?: GateKeeper, workspaceId?: string) {
     this.userId = userId;
     this.db = db;
     this.workspaceId = workspaceId;
@@ -158,7 +158,7 @@ export class AgentBotProviderModel {
   // --------------- System-wide static methods ---------------
 
   static findByPlatformAndAppId = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     platform: string,
     applicationId: string,
   ) => {
@@ -209,7 +209,7 @@ export class AgentBotProviderModel {
    * never as an authorization check itself.
    */
   static findEnabledByPlatformAndAppId = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     platform: string,
     applicationId: string,
     gateKeeper?: GateKeeper,
@@ -249,7 +249,7 @@ export class AgentBotProviderModel {
    * {@link findEnabledByPlatformAndAppId}: runtime-layer use only.
    */
   static findByAgentId = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     agentId: string,
     gateKeeper?: GateKeeper,
   ): Promise<DecryptedBotProvider[]> => {
@@ -292,7 +292,7 @@ export class AgentBotProviderModel {
    * whole query with a Postgres cast error.
    */
   static findByIds = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     ids: string[],
   ): Promise<
     Array<Pick<AgentBotProviderItem, 'applicationId' | 'enabled' | 'id' | 'platform' | 'settings'>>
@@ -313,7 +313,7 @@ export class AgentBotProviderModel {
   };
 
   static findEnabledByPlatform = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     platform: string,
     gateKeeper?: GateKeeper,
     options?: {
@@ -400,7 +400,7 @@ export class AgentBotProviderModel {
    * per reply. Idle detection works in days, so an hour of slack is invisible.
    */
   static touchActivity = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     platform: string,
     applicationId: string,
     options: { minIntervalMs?: number; now?: Date } = {},
@@ -429,7 +429,7 @@ export class AgentBotProviderModel {
    * bots in one statement; bots used more recently are left untouched.
    */
   static wakeIdleByUser = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     idleBefore: Date,
     now: Date = new Date(),
@@ -458,7 +458,7 @@ export class AgentBotProviderModel {
    * looked up.
    */
   static listIdleEnabled = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     params: { afterId?: string; idleAfter?: Date; idleBefore: Date; limit: number },
   ): Promise<Array<Omit<AgentBotProviderItem, 'credentials'>>> => {
     const { credentials: _credentials, ...columns } = getTableColumns(agentBotProviders);

@@ -19,12 +19,12 @@ afterEach(async () => {
   await rm(home, { force: true, recursive: true });
 });
 
-// New worktrees land in `~/.lobehub/worktrees/<repoKey>/<branch>` and become the
+// New worktrees land in `~/.northcx/worktrees/<repoKey>/<branch>` and become the
 // conversation's working directory, so the guard must treat them like any root.
 describe('assertEntriesWithinWorkspace under the central worktree root', () => {
-  const relRoot = '.lobehub/worktrees/lobehub-1a2b3c4d/feat-x';
+  const relRoot = '.northcx/worktrees/northcx-1a2b3c4d/feat-x';
 
-  it('allows entries inside a worktree under ~/.lobehub', async () => {
+  it('allows entries inside a worktree under ~/.northcx', async () => {
     await mkdir(path.join(home, relRoot), { recursive: true });
 
     for (const root of [`~/${relRoot}`, path.join(home, relRoot)]) {
@@ -37,16 +37,16 @@ describe('assertEntriesWithinWorkspace under the central worktree root', () => {
     }
   });
 
-  it('still refuses entries in a sibling worktree or elsewhere under ~/.lobehub', async () => {
+  it('still refuses entries in a sibling worktree or elsewhere under ~/.northcx', async () => {
     await mkdir(path.join(home, relRoot), { recursive: true });
 
     await expect(
       assertEntriesWithinWorkspace(`~/${relRoot}`, [
-        path.join(home, '.lobehub/worktrees/lobehub-1a2b3c4d/feat-y/a.ts'),
+        path.join(home, '.northcx/worktrees/northcx-1a2b3c4d/feat-y/a.ts'),
       ]),
     ).rejects.toThrow(WORKSPACE_ESCAPE_MESSAGE);
     await expect(
-      assertEntriesWithinWorkspace(`~/${relRoot}`, [path.join(home, '.lobehub/credentials.json')]),
+      assertEntriesWithinWorkspace(`~/${relRoot}`, [path.join(home, '.northcx/credentials.json')]),
     ).rejects.toThrow(WORKSPACE_ESCAPE_MESSAGE);
   });
 });

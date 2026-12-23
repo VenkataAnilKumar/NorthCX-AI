@@ -1,6 +1,6 @@
 import type { AgentState } from '@northcx/agent-runtime';
-import type { CallSubAgentState } from '@northcx/builtin-tool-lobe-agent';
-import { appendSubAgentReference, isCallSubAgentCall } from '@northcx/builtin-tool-lobe-agent';
+import type { CallSubAgentState } from '@northcx/builtin-tool-northcx-agent';
+import { appendSubAgentReference, isCallSubAgentCall } from '@northcx/builtin-tool-northcx-agent';
 import debug from 'debug';
 
 import {
@@ -18,7 +18,7 @@ import { SubAgentBridgeUndeliverableError } from './subAgentBridgeError';
 import type { AgentRuntimeServiceContext } from './types';
 import { formatErrorForMetadata, formatSubAgentErrorReason } from './utils';
 
-const log = debug('lobe-server:agent-runtime-service');
+const log = debug('northcx-server:agent-runtime-service');
 
 /** What this module reads off the service. */
 export type SubAgentBridgeDeps = Pick<
@@ -190,7 +190,7 @@ export async function completeSubAgentBridge(
     : undefined;
   // A child that hit its step or time limit still ends `done`: the runtime
   // strips its tools and takes the summary it writes then. Without a note the
-  // parent cannot tell that summary from a finished task (lobehub#17284).
+  // parent cannot tell that summary from a finished task (northcx#17284).
   const limitNote = failed ? undefined : formatLimitNote(finalState);
   // Either way the sub-agent ran out of time: the summary at its deadline, or
   // the watchdog's stop when no summary came within the grace period.
@@ -444,7 +444,7 @@ async function recordBackgroundSubAgentResult(
 }
 
 /**
- * Whether the bridged placeholder belongs to `lobe-agent.callSubAgent` (the
+ * Whether the bridged placeholder belongs to `northcx-agent.callSubAgent` (the
  * same bridge also serves `callAgent`, whose children cannot be continued).
  * Best-effort: a failed lookup only drops the id trailer, never the bridge.
  */

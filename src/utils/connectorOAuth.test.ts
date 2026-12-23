@@ -38,7 +38,7 @@ describe('connector OAuth popup', () => {
     expect(openConnectorOAuthPopup()).toBe(popup);
     expect(open).toHaveBeenCalledWith(
       'about:blank',
-      'lobe-connector-oauth',
+      'northcx-connector-oauth',
       'width=600,height=720',
     );
   });
@@ -53,7 +53,7 @@ describe('connector OAuth popup', () => {
     send(popup, 'https://server.example', {
       connectorId: 'connector-1',
       success: true,
-      type: 'lobe-connector-oauth',
+      type: 'northcx-connector-oauth',
     });
     expect(popup.close).toHaveBeenCalledOnce();
   });
@@ -125,7 +125,7 @@ describe('connector OAuth popup', () => {
     send(popup, 'https://server.example', {
       connectorId: 'connector-1',
       success: true,
-      type: 'lobe-connector-oauth',
+      type: 'northcx-connector-oauth',
     });
     await expect(result).resolves.toBeUndefined();
     expect(popup.close).toHaveBeenCalledOnce();
@@ -139,7 +139,7 @@ describe('connector OAuth popup', () => {
       linkId: 'lnk_b',
       outcome: 'matchedExisting',
       success: true,
-      type: 'lobe-connector-oauth',
+      type: 'northcx-connector-oauth',
     });
     await expect(result).resolves.toEqual({ linkId: 'lnk_b', outcome: 'matchedExisting' });
   });
@@ -160,7 +160,7 @@ describe('connector OAuth popup', () => {
     send(popup, 'https://server.example', {
       connectorId: 'connector-1',
       success: true,
-      type: 'lobe-connector-oauth',
+      type: 'northcx-connector-oauth',
     });
     expect(popup.close).toHaveBeenCalledOnce();
   });
@@ -168,7 +168,7 @@ describe('connector OAuth popup', () => {
   it('ignores other origins, windows, connectors and malformed success messages', async () => {
     const settled = vi.fn();
     const result = waitForConnectorOAuth(popup, 'connector-1', authorizationUrl).then(settled);
-    const success = { connectorId: 'connector-1', success: true, type: 'lobe-connector-oauth' };
+    const success = { connectorId: 'connector-1', success: true, type: 'northcx-connector-oauth' };
     send(popup, 'https://provider.example', success);
     send(window, 'https://server.example', success);
     send(popup, 'https://server.example', { ...success, connectorId: 'connector-2' });
@@ -188,7 +188,7 @@ describe('connector OAuth popup', () => {
     send(popup, 'https://server.example', {
       error: 'access_denied',
       success: false,
-      type: 'lobe-connector-oauth',
+      type: 'northcx-connector-oauth',
     });
     await expect(result).rejects.toMatchObject({ reason: 'failed' });
     expect(popup.close).toHaveBeenCalledOnce();
@@ -212,7 +212,7 @@ describe('connector OAuth popup', () => {
     send(popup, 'https://server.example', {
       connectorId: 'connector-1',
       success: true,
-      type: 'lobe-connector-oauth',
+      type: 'northcx-connector-oauth',
     });
     expect(popup.close).toHaveBeenCalledOnce();
     expect(vi.getTimerCount()).toBe(0);

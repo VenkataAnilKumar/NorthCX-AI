@@ -23,7 +23,7 @@ vi.mock('@/store/tool', () => ({
     composioServers: mockComposioServers,
     connectors: mockConnectors,
     installedPlugins: [],
-    lobehubSkillServers: [],
+    northcxSkillServers: [],
   }),
 }));
 vi.mock('@/store/serverConfig', () => ({ getServerConfigStoreState: () => undefined }));

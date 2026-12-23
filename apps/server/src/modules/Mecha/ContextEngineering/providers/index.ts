@@ -71,7 +71,7 @@ export interface ServerContextFactSource {
 /** Which connector families this deployment offers (mirrors the global config). */
 export const resolveServerConnectorFeatures = (): ContextFactRequest['features'] => ({
   composio: !!composioEnv.COMPOSIO_API_KEY,
-  lobehubSkill: !!(appEnv.MARKET_TRUSTED_CLIENT_SECRET && appEnv.MARKET_TRUSTED_CLIENT_ID),
+  northcxSkill: !!(appEnv.MARKET_TRUSTED_CLIENT_SECRET && appEnv.MARKET_TRUSTED_CLIENT_ID),
 });
 
 const toIsoString = (value: Date | string | null | undefined): string =>
@@ -341,7 +341,7 @@ export const createServerContextFactProviders = ({
     },
 
     // Connected = ACTIVE Composio connections across BOTH the legacy plugin
-    // projection AND the connector table, plus the LobeHub skill providers
+    // projection AND the connector table, plus the NorthCX skill providers
     // discovered for this run (their manifests are only fetched for connected
     // providers, so presence in the tool set is the connection).
     listConnectedConnectorIds: async (agentId) => {
@@ -351,7 +351,7 @@ export const createServerContextFactProviders = ({
       });
       const sourceMap = selectToolSourceMap(state);
       for (const [identifier, source] of Object.entries(sourceMap)) {
-        if (source === 'lobehubSkill') connected.add(identifier);
+        if (source === 'northcxSkill') connected.add(identifier);
       }
       return connected;
     },
@@ -421,7 +421,7 @@ export const createServerContextFactProviders = ({
     },
 
     // Same source as the chat model picker: providers the workspace has enabled
-    // (builtin defaults included, so LobeHub's own models are listed even with no
+    // (builtin defaults included, so NorthCX's own models are listed even with no
     // saved row), their enabled chat models, and the user's model access policy.
     // Reading saved `ai_models` rows alone listed models of disabled providers and
     // years-old rows, and left out the default models nobody had toggled.

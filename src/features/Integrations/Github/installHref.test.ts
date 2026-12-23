@@ -3,28 +3,15 @@ import { describe, expect, it } from 'vitest';
 import { buildGithubInstallHref } from './installHref';
 
 const INSTALL_PATH = '/api/webhooks/github/install';
-const ORIGIN = 'https://app.lobehub.com';
+const ORIGIN = 'https://app.example.com';
 
 describe('buildGithubInstallHref', () => {
-  it('keeps the app login origin and workspace scope when starting from the cloud gateway', () => {
-    const href = buildGithubInstallHref(INSTALL_PATH, {
-      appOrigin: 'https://lobehub.com/',
-      workspaceId: 'ws_123',
-      workspaceSlug: 'acme',
-    });
-    const url = new URL(href!);
-    expect(url.origin).toBe('https://app.lobehub.com');
-    expect(url.pathname).toBe(INSTALL_PATH);
-    expect(url.searchParams.get('workspaceId')).toBe('ws_123');
-    expect(url.searchParams.get('returnTo')).toBe('/acme/settings/integrations/github');
-  });
-
   it('preserves a self-hosted install origin and path prefix', () => {
     const href = buildGithubInstallHref(INSTALL_PATH, {
-      appOrigin: 'https://chat.example.com/lobe/',
+      appOrigin: 'https://chat.example.com/northcx/',
     });
     expect(new URL(href!).origin).toBe('https://chat.example.com');
-    expect(new URL(href!).pathname).toBe(`/lobe${INSTALL_PATH}`);
+    expect(new URL(href!).pathname).toBe(`/northcx${INSTALL_PATH}`);
   });
 
   it('returns undefined until the app origin is known', () => {

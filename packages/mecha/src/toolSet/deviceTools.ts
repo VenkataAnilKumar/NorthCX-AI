@@ -2,7 +2,7 @@ import { AuvManifest } from '@northcx/builtin-tool-auv';
 import { BrowserManifest } from '@northcx/builtin-tool-browser';
 import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
 import { RemoteDeviceManifest } from '@northcx/builtin-tool-remote-device';
-import type { DeviceClient, LobeBuiltinTool } from '@northcx/types';
+import type { DeviceClient, NorthCXBuiltinTool } from '@northcx/types';
 
 /** Builtin tools that only exist for a run with a device (local machine or routed device). */
 export const DEVICE_TOOL_MANIFESTS = [
@@ -71,7 +71,7 @@ export const isBuiltinToolAllowed = (identifier: string, params: DeviceToolWallP
   return true;
 };
 
-export const filterAllowedBuiltinTools = <T extends Pick<LobeBuiltinTool, 'identifier'>>(
+export const filterAllowedBuiltinTools = <T extends Pick<NorthCXBuiltinTool, 'identifier'>>(
   tools: readonly T[],
   params: DeviceToolWallParams,
 ): T[] => tools.filter((tool) => isBuiltinToolAllowed(tool.identifier, params));

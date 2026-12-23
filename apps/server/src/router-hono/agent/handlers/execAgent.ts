@@ -4,7 +4,7 @@ import type { Context } from 'hono';
 import { getServerDB } from '@/database/core/db-adaptor';
 import { AiAgentService } from '@/server/services/aiAgent';
 
-const log = debug('lobe-server:agent:exec');
+const log = debug('northcx-server:agent:exec');
 
 /**
  * Start a new agent operation. Body shape:

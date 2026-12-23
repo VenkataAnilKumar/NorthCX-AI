@@ -4517,7 +4517,7 @@ table push_tokens {
   expo_token text [not null]
   device_id text [not null]
   platform text [not null]
-  app text [not null, default: 'lobehub']
+  app text [not null, default: 'northcx']
   apns_environment text
   app_version text
   locale text

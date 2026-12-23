@@ -6,10 +6,10 @@ import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 
 import { getTestDB } from '../../core/getTestDB';
 import { oidcClients, oidcGrants, oidcRefreshTokens, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { OidcClientModel } from '../oidcClient';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'oidc-client-model-test-user';
 const validKeyVaultsSecret = 'ofQiJCXLF8mYemwfMWLOHoHimlPu91YmLfU7YZ4lreQ=';
@@ -373,7 +373,7 @@ describe('OidcClientModel', () => {
     });
   });
   describe('create web app', () => {
-    const redirectUris = ['https://dc.lobehub.com/api/auth/oauth2/callback/lobehub'];
+    const redirectUris = ['https://dc.example.com/api/auth/oauth2/callback/northcx'];
 
     it('should create a confidential client that can run the authorization code flow', async () => {
       const { client } = await oidcClientModel.create({
@@ -436,7 +436,7 @@ describe('OidcClientModel', () => {
     const createWebApp = () =>
       oidcClientModel.create({
         name: 'Develop Center',
-        redirectUris: ['https://dc.lobehub.com/callback'],
+        redirectUris: ['https://dc.example.com/callback'],
         type: 'web',
       });
 
@@ -498,17 +498,17 @@ describe('OidcClientModel', () => {
     it('should update redirect uris of a web app', async () => {
       const { client } = await oidcClientModel.create({
         name: 'Develop Center',
-        redirectUris: ['https://dc.lobehub.com/callback'],
+        redirectUris: ['https://dc.example.com/callback'],
         type: 'web',
       });
 
       await oidcClientModel.update(client.id, {
-        redirectUris: ['https://dc.lobehub.com/callback', 'http://localhost:3022/callback'],
+        redirectUris: ['https://dc.example.com/callback', 'http://localhost:3022/callback'],
       });
 
       const updated = await oidcClientModel.findById(client.id);
       expect(updated.redirectUris).toEqual([
-        'https://dc.lobehub.com/callback',
+        'https://dc.example.com/callback',
         'http://localhost:3022/callback',
       ]);
     });

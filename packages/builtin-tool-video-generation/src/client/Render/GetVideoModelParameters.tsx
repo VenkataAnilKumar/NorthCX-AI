@@ -112,7 +112,7 @@ export const GetVideoModelParametersRender = memo<
       <Alert
         showIcon
         description={pluginError.message}
-        title={t('builtins.lobe-video-generation.render.parameterList.failed')}
+        title={t('builtins.northcx-video-generation.render.parameterList.failed')}
         type={'error'}
       />
     );
@@ -144,13 +144,13 @@ export const GetVideoModelParametersRender = memo<
           <Flexbox horizontal align={'center'} className={styles.headerMeta} gap={8}>
             {typeof pluginState.avgLatencyMs === 'number' && (
               <span className={styles.count}>
-                {t('builtins.lobe-video-generation.render.averageDuration', {
+                {t('builtins.northcx-video-generation.render.averageDuration', {
                   duration: formatDuration(pluginState.avgLatencyMs),
                 })}
               </span>
             )}
             <span className={styles.count}>
-              {t('builtins.lobe-video-generation.render.parameterList.parameters', {
+              {t('builtins.northcx-video-generation.render.parameterList.parameters', {
                 count: parameters.length,
               })}
             </span>
@@ -159,7 +159,7 @@ export const GetVideoModelParametersRender = memo<
 
         {parameters.length === 0 ? (
           <Text as={'div'} className={styles.empty}>
-            {t('builtins.lobe-video-generation.render.parameterList.empty')}
+            {t('builtins.northcx-video-generation.render.parameterList.empty')}
           </Text>
         ) : (
           <div>

@@ -8,16 +8,16 @@ const oidcHandler = vi.hoisted(() => vi.fn());
 vi.mock('@/server/routeHandlers/oidc/[...oidc]/route', () => ({ GET: oidcHandler }));
 const auth = vi.hoisted(() => ({ OIDC_ISSUER_ORIGIN: undefined as string | undefined }));
 
-vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'https://app.lobehub.com' } }));
+vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'https://app.example.com' } }));
 vi.mock('@/envs/auth', () => ({ authEnv: auth }));
 
 const { GET: getAuthorizationServerMetadata } =
   await import('@/server/routeHandlers/well-known/oauth-authorization-server/oidc/route');
 
 const DISCOVERY = {
-  authorization_endpoint: 'https://app.lobehub.com/oidc/auth',
-  issuer: 'https://app.lobehub.com/oidc',
-  token_endpoint: 'https://app.lobehub.com/oidc/token',
+  authorization_endpoint: 'https://app.example.com/oidc/auth',
+  issuer: 'https://app.example.com/oidc',
+  token_endpoint: 'https://app.example.com/oidc/token',
 };
 
 beforeEach(() => oidcHandler.mockReset());
@@ -27,25 +27,25 @@ describe('GET /.well-known/oauth-authorization-server/oidc', () => {
     oidcHandler.mockResolvedValue(Response.json(DISCOVERY));
 
     const res = await getAuthorizationServerMetadata(
-      createRouteRequest('https://app.lobehub.com/.well-known/oauth-authorization-server/oidc'),
+      createRouteRequest('https://app.example.com/.well-known/oauth-authorization-server/oidc'),
     );
 
     expect(await res.json()).toEqual(DISCOVERY);
     expect(res.headers.get('Access-Control-Allow-Origin')).toBe('*');
     const forwarded = oidcHandler.mock.calls[0]![0] as RouteRequest;
-    expect(forwarded.url).toBe('https://app.lobehub.com/oidc/.well-known/openid-configuration');
+    expect(forwarded.url).toBe('https://app.example.com/oidc/.well-known/openid-configuration');
   });
 
   it('asks the provider for the issuer on OIDC_ISSUER_ORIGIN', async () => {
     oidcHandler.mockResolvedValue(Response.json(DISCOVERY));
-    auth.OIDC_ISSUER_ORIGIN = 'https://lobehub.com';
+    auth.OIDC_ISSUER_ORIGIN = 'https://example.com';
     try {
       await getAuthorizationServerMetadata(
-        createRouteRequest('https://lobehub.com/.well-known/oauth-authorization-server/oidc'),
+        createRouteRequest('https://example.com/.well-known/oauth-authorization-server/oidc'),
       );
 
       const forwarded = oidcHandler.mock.calls[0]![0] as RouteRequest;
-      expect(forwarded.url).toBe('https://lobehub.com/oidc/.well-known/openid-configuration');
+      expect(forwarded.url).toBe('https://example.com/oidc/.well-known/openid-configuration');
     } finally {
       auth.OIDC_ISSUER_ORIGIN = undefined;
     }
@@ -55,7 +55,7 @@ describe('GET /.well-known/oauth-authorization-server/oidc', () => {
     oidcHandler.mockResolvedValue(new Response('OIDC is not enabled', { status: 404 }));
 
     const res = await getAuthorizationServerMetadata(
-      createRouteRequest('https://app.lobehub.com/.well-known/oauth-authorization-server/oidc'),
+      createRouteRequest('https://app.example.com/.well-known/oauth-authorization-server/oidc'),
     );
 
     expect(res.status).toBe(404);

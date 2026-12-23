@@ -1,4 +1,4 @@
-import { type LobeSessions } from '@/types/session';
+import { type NorthCXSessions } from '@/types/session';
 
 export interface SessionState {
   activeAgentId?: string;
@@ -11,14 +11,14 @@ export interface SessionState {
    * whether all agents drawer is open
    */
   allAgentsDrawerOpen: boolean;
-  defaultSessions: LobeSessions;
+  defaultSessions: NorthCXSessions;
   /**
    * @title Whether the agent panel is pinned
    * @description Controls the agent panel pinning state in the UI layout
    */
   isAgentPinned: boolean;
   isSearching: boolean;
-  pinnedSessions: LobeSessions;
+  pinnedSessions: NorthCXSessions;
   /**
    * @title Session ID being renamed
    * @description Used to control the display state of the session rename modal
@@ -27,7 +27,7 @@ export interface SessionState {
   /**
    * it means defaultSessions
    */
-  sessions: LobeSessions;
+  sessions: NorthCXSessions;
   sessionSearchKeywords?: string;
   /**
    * @title Session ID being updated

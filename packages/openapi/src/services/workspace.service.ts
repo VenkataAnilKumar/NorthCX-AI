@@ -1,7 +1,7 @@
 import { workspaceRouter } from '@/business/server/lambda-routers/workspace';
 import { workspaceAuditLogRouter } from '@/business/server/lambda-routers/workspaceAuditLog';
 import { workspaceMemberRouter } from '@/business/server/lambda-routers/workspaceMember';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { BaseService } from '../common/base.service';
 import type { PaginationRequest } from '../helpers/pagination';
@@ -149,7 +149,7 @@ const toAuditLog = (row: AuditLogRow): WorkspaceAuditLog => ({
  * route has already narrowed the key.
  */
 export class WorkspaceRestService extends BaseService {
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
   }
 

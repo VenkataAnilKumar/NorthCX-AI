@@ -52,7 +52,7 @@ describe('oauthTokenApiScopes', () => {
     expect(
       oauthTokenApiScopes({
         clientCredentials: false,
-        clientId: 'lobehub-desktop',
+        clientId: 'northcx-desktop',
         scope: 'openid profile offline_access',
       }),
     ).toBeUndefined();
@@ -98,8 +98,8 @@ describe('registration owner policy', () => {
     await policy(ctx, metadata);
 
     expect(metadata).toMatchObject({
-      lobehub_owner_user_id: 'user_policy',
-      lobehub_pending_approval: true,
+      northcx_owner_user_id: 'user_policy',
+      northcx_pending_approval: true,
     });
     // single use
     await expect(policy(ctx, properties())).rejects.toMatchObject({

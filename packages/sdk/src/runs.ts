@@ -162,13 +162,13 @@ const sleep = (ms: number, signal?: AbortSignal) =>
     signal?.addEventListener('abort', onAbort, { once: true });
   });
 
-/** `lobehub.runs`, plus typed event streaming and waiting. */
+/** `northcx.runs`, plus typed event streaming and waiting. */
 export class RunsResource extends Runs {
   /**
    * Iterate a run's typed events, replayed from its start (or `after`):
    *
    * ```ts
-   * for await (const event of lobehub.runs.stream(runId)) {
+   * for await (const event of northcx.runs.stream(runId)) {
    *   if (event.type === 'message.delta') process.stdout.write(event.data.delta);
    * }
    * ```
@@ -199,7 +199,7 @@ export class RunsResource extends Runs {
    * Start a run and stream its events:
    *
    * ```ts
-   * const stream = await lobehub.runs.createAndStream({ agentId, input: 'Hi' });
+   * const stream = await northcx.runs.createAndStream({ agentId, input: 'Hi' });
    * for await (const event of stream) console.log(event.type);
    * ```
    */

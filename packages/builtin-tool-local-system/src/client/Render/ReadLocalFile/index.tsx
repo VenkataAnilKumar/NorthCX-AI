@@ -10,7 +10,7 @@ import ReadFileSkeleton from './ReadFileSkeleton';
 import ReadFileView from './ReadFileView';
 
 // Cloud-sandbox reuses this render; its files live in the sandbox, not on disk.
-const CLOUD_SANDBOX_IDENTIFIER = 'lobe-cloud-sandbox';
+const CLOUD_SANDBOX_IDENTIFIER = 'northcx-cloud-sandbox';
 
 const ReadFileQuery = memo<BuiltinRenderProps<ReadFileArgs, Partial<ReadFileState>, string>>(
   ({ args, content, identifier, messageId, pluginError, pluginState }) => {

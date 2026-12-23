@@ -11,13 +11,13 @@ import { VerifyCheckResultModel } from '@/database/models/verifyCheckResult';
 import { VerifyReportModel } from '@/database/models/verifyReport';
 import { VerifyRunModel } from '@/database/models/verifyRun';
 import { WorkModel } from '@/database/models/work';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { AcceptanceService } from '../verify/acceptanceService';
 import { carriedUnitBrief } from './rolloutBatch';
 import type { RolloutGateResult } from './rolloutGate';
 
-const log = debug('lobe-server:goal-release-gate');
+const log = debug('northcx-server:goal-release-gate');
 
 /** Goal graph as `GoalService.graph()` returns it: the snapshot plus spend and acceptances. */
 type FetchedGraph = GoalGraphSnapshot;
@@ -165,7 +165,7 @@ const gatePlan = (dossier: GoalReleaseGateDossier): VerifyCheckItem[] => {
  * leaves the dossier with its plain artifact list.
  */
 export const withUnitWorks = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: { userId: string; workspaceId?: string },
   dossier: GoalReleaseGateDossier,
 ): Promise<GoalReleaseGateDossier> => {
@@ -202,7 +202,7 @@ export const withUnitWorks = async (
  * review page still holds the goal and stays answerable on the goal page.
  */
 export const openReleaseGateAcceptance = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: { userId: string; workspaceId?: string },
   gateNodeId: string,
   dossier: GoalReleaseGateDossier,

@@ -1,7 +1,7 @@
 'use client';
 
 import type { IEditor } from '@lobehub/editor';
-import type { EditorState as LobehubEditorState } from '@lobehub/editor/react';
+import type { EditorState as NorthCXEditorState } from '@lobehub/editor/react';
 import { toast } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
 import { t } from 'i18next';
@@ -907,7 +907,7 @@ export class EditorActionImpl {
     }
   };
 
-  setEditorState = (editorState: LobehubEditorState | undefined): void => {
+  setEditorState = (editorState: NorthCXEditorState | undefined): void => {
     this.#set({ editorState }, false, n('setEditorState'));
   };
 

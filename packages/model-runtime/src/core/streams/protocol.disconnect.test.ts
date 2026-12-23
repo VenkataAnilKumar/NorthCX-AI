@@ -25,7 +25,7 @@ describe('createFirstErrorHandleTransformer upstream disconnects', () => {
 
     const chunks = await drain(
       convertIterableToStream(erroringStream()).pipeThrough(
-        createFirstErrorHandleTransformer(undefined, 'lobehub'),
+        createFirstErrorHandleTransformer(undefined, 'northcx'),
       ),
     );
 

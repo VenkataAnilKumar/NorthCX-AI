@@ -11,12 +11,13 @@ import { groupAgentBuilderExecutor } from '@northcx/builtin-tool-group-agent-bui
 import { groupManagementExecutor } from '@northcx/builtin-tool-group-management/executor';
 import { imageGenerationExecutor } from '@northcx/builtin-tool-image-generation/executor';
 import { knowledgeBaseExecutor } from '@northcx/builtin-tool-knowledge-base/client/executor';
-import { lobeAgentExecutor } from '@northcx/builtin-tool-lobe-agent/client/executor';
 import { memoryExecutor } from '@northcx/builtin-tool-memory/executor';
+import { northcxAgentExecutor } from '@northcx/builtin-tool-northcx-agent/client/executor';
 import { taskExecutor } from '@northcx/builtin-tool-task/client/executor';
 import { videoGenerationExecutor } from '@northcx/builtin-tool-video-generation/executor';
 
 import type { IBuiltinToolExecutor } from '../types';
+import { a2uiExecutor } from './a2ui';
 import { artboardHookExecutor } from './artboard';
 import {
   ampExecutor,
@@ -35,18 +36,17 @@ import {
   qoderExecutor,
   traeExecutor,
 } from './heteroCli';
-import { a2uiExecutor } from './lobe-a2ui';
-import { activatorExecutor } from './lobe-activator';
-import { agentDocumentsExecutor } from './lobe-agent-documents';
-import { attachmentsExecutor } from './lobe-attachments';
-import { canvasExecutor } from './lobe-canvas';
-import { messageExecutor } from './lobe-message';
-import { notebookExecutor } from './lobe-notebook';
-import { skillStoreExecutor } from './lobe-skill-store';
-import { skillsExecutor } from './lobe-skills';
-import { userInteractionExecutor } from './lobe-user-interaction';
-import { webBrowsing } from './lobe-web-browsing';
 import { localSystemExecutorWithGitEffects } from './localSystem';
+import { activatorExecutor } from './northcx-activator';
+import { agentDocumentsExecutor } from './northcx-agent-documents';
+import { attachmentsExecutor } from './northcx-attachments';
+import { canvasExecutor } from './northcx-canvas';
+import { messageExecutor } from './northcx-message';
+import { notebookExecutor } from './northcx-notebook';
+import { skillStoreExecutor } from './northcx-skill-store';
+import { skillsExecutor } from './northcx-skills';
+import { userInteractionExecutor } from './northcx-user-interaction';
+import { webBrowsing } from './northcx-web-browsing';
 import { pageAgentHookExecutor, withPageEditHooks } from './pageEdits';
 
 export const builtinToolExecutors = [
@@ -96,6 +96,6 @@ export const builtinToolExecutors = [
   videoGenerationExecutor,
   activatorExecutor,
   userInteractionExecutor,
-  lobeAgentExecutor,
+  northcxAgentExecutor,
   webBrowsing,
 ] satisfies IBuiltinToolExecutor[];

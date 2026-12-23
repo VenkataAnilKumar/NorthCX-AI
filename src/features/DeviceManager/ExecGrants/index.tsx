@@ -20,7 +20,7 @@ import { EXEC_GRANT_DURATIONS, type ExecGrantDuration, expiresAtFor } from './gr
 import { DURATION_LABEL_KEY, openGrantExecModal } from './openGrantExecModal';
 import { refreshExecGrants, useExecGrants } from './useExecGrants';
 
-const PADDING = densityTokens['--lobe-density-card-padding'];
+const PADDING = densityTokens['--northcx-density-card-padding'];
 
 const styles = stylex.create({
   desc: { paddingBlockStart: '10px', paddingBlockEnd: '4px', paddingInline: PADDING },

@@ -3,14 +3,14 @@ import FileLink from './FileLink';
 import GoalTurn from './GoalTurn';
 import ImageSearchRef from './ImageSearchRef';
 import Link from './Link';
-import LobeA2ui from './LobeA2ui';
-import LobeAgents from './LobeAgents';
-import LobeArtifact from './LobeArtifact';
-import LobeThinking from './LobeThinking';
 import LocalFile from './LocalFile';
 import LocalFileLink from './LocalFileLink';
 import McpEvent from './McpEvent';
 import Mention from './Mention';
+import NorthCXA2ui from './NorthCXA2ui';
+import NorthCXAgents from './NorthCXAgents';
+import NorthCXArtifact from './NorthCXArtifact';
+import NorthCXThinking from './NorthCXThinking';
 import ReferDocument from './ReferDocument';
 import ReferTopic from './ReferTopic';
 import ScmEvent from './ScmEvent';
@@ -26,9 +26,9 @@ export type { MarkdownElement } from './type';
 
 export const markdownElements: MarkdownElement[] = [
   Thinking,
-  LobeArtifact,
-  LobeA2ui,
-  LobeThinking,
+  NorthCXArtifact,
+  NorthCXA2ui,
+  NorthCXThinking,
   LocalFile,
   Mention,
   ReferTopic,
@@ -43,7 +43,7 @@ export const markdownElements: MarkdownElement[] = [
   GoalTurn,
   UserFeedback,
   ImageSearchRef,
-  LobeAgents,
+  NorthCXAgents,
   LocalFileLink,
   FileLink,
   Link,

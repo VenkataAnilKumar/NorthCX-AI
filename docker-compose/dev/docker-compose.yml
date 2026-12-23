@@ -1,22 +1,22 @@
-name: lobehub
+name: northcx
 services:
   network-service:
     image: alpine
-    container_name: lobe-network
+    container_name: northcx-network
     restart: always
     ports:
       - '${RUSTFS_PORT}:9000' # RustFS API
       - '9001:9001' # RustFS Console
-      - '${LOBE_PORT}:3210' # LobeChat
+      - '${NORTHCX_PORT}:3210' # NorthCX
     command: tail -f /dev/null
     networks:
-      - lobe-network
+      - northcx-network
     env_file:
       - .env
 
   postgresql:
     image: paradedb/paradedb:latest-pg17
-    container_name: lobe-postgres
+    container_name: northcx-postgres
     ports:
       - '5432:5432'
     volumes:
@@ -32,11 +32,11 @@ services:
       - -c
       - jit=off
     environment:
-      - 'POSTGRES_DB=${LOBE_DB_NAME}'
+      - 'POSTGRES_DB=${NORTHCX_DB_NAME}'
       - 'POSTGRES_PASSWORD=${POSTGRES_PASSWORD}'
     healthcheck:
       # Probe over TCP: during first-time initialization the image runs a temporary server that
-      # only listens on the Unix socket, so a socket probe reports ready while LobeHub's TCP
+      # only listens on the Unix socket, so a socket probe reports ready while NorthCX's TCP
       # connections are still refused.
       test: ['CMD-SHELL', 'pg_isready -U postgres -h 127.0.0.1']
       interval: 5s
@@ -46,13 +46,13 @@ services:
       start_period: 60s
     restart: always
     networks:
-      - lobe-network
+      - northcx-network
     env_file:
       - .env
 
   redis:
     image: redis:7-alpine
-    container_name: lobe-redis
+    container_name: northcx-redis
     ports:
       - '6379:6379'
     command: redis-server --save 60 1000 --appendonly yes
@@ -65,11 +65,11 @@ services:
       retries: 5
     restart: always
     networks:
-      - lobe-network
+      - northcx-network
 
   rustfs:
     image: rustfs/rustfs:latest
-    container_name: lobe-rustfs
+    container_name: northcx-rustfs
     network_mode: 'service:network-service'
     environment:
       - RUSTFS_CONSOLE_ENABLE=true
@@ -82,39 +82,30 @@ services:
       interval: 5s
       timeout: 3s
       retries: 30
-    command: ['--access-key','${RUSTFS_ACCESS_KEY}','--secret-key','${RUSTFS_SECRET_KEY}','/data']
+    command:
+      ['--access-key', '${RUSTFS_ACCESS_KEY}', '--secret-key', '${RUSTFS_SECRET_KEY}', '/data']
     env_file:
       - .env
 
   rustfs-init:
     image: rustfs/rc:latest
-    container_name: lobe-rustfs-init
+    container_name: northcx-rustfs-init
     depends_on:
       rustfs:
         condition: service_healthy
     volumes:
       - ./bucket.config.json:/bucket.config.json:ro
     entrypoint: /bin/sh
-    command: -c '
-        set -eux;
-        echo "S3_ACCESS_KEY=${RUSTFS_ACCESS_KEY}, S3_SECRET_KEY=${RUSTFS_SECRET_KEY}";
-        rc --version;
-        rc alias set rustfs "http://network-service:9000" "${RUSTFS_ACCESS_KEY}" "${RUSTFS_SECRET_KEY}";
-        rc ls rustfs || true;
-        rc mb "rustfs/lobe" --ignore-existing;
-        rc admin info cluster rustfs || true;
-        rc anonymous set-json "/bucket.config.json" "rustfs/lobe";
-        printf "%s" "<CORSConfiguration><CORSRule><AllowedOrigin>*</AllowedOrigin><AllowedMethod>GET</AllowedMethod><AllowedMethod>PUT</AllowedMethod><AllowedMethod>HEAD</AllowedMethod><AllowedHeader>*</AllowedHeader><ExposeHeader>ETag</ExposeHeader><MaxAgeSeconds>3600</MaxAgeSeconds></CORSRule></CORSConfiguration>" | rc bucket cors set "rustfs/lobe" -;
-      '
+    command: -c ' set -eux; echo "S3_ACCESS_KEY=${RUSTFS_ACCESS_KEY}, S3_SECRET_KEY=${RUSTFS_SECRET_KEY}"; rc --version; rc alias set rustfs "http://network-service:9000" "${RUSTFS_ACCESS_KEY}" "${RUSTFS_SECRET_KEY}"; rc ls rustfs || true; rc mb "rustfs/northcx" --ignore-existing; rc admin info cluster rustfs || true; rc anonymous set-json "/bucket.config.json" "rustfs/northcx"; printf "%s" "<CORSConfiguration><CORSRule><AllowedOrigin>*</AllowedOrigin><AllowedMethod>GET</AllowedMethod><AllowedMethod>PUT</AllowedMethod><AllowedMethod>HEAD</AllowedMethod><AllowedHeader>*</AllowedHeader><ExposeHeader>ETag</ExposeHeader><MaxAgeSeconds>3600</MaxAgeSeconds></CORSRule></CORSConfiguration>" | rc bucket cors set "rustfs/northcx" -; '
     restart: 'no'
     networks:
-      - lobe-network
+      - northcx-network
     env_file:
       - .env
 
   searxng:
     image: searxng/searxng
-    container_name: lobe-searxng
+    container_name: northcx-searxng
     ports:
       - '8180:8080'
     volumes:
@@ -123,7 +114,7 @@ services:
       - 'SEARXNG_SETTINGS_FILE=/etc/searxng/settings.yml'
     restart: always
     networks:
-      - lobe-network
+      - northcx-network
 
 volumes:
   data:
@@ -134,5 +125,5 @@ volumes:
     driver: local
 
 networks:
-  lobe-network:
+  northcx-network:
     driver: bridge

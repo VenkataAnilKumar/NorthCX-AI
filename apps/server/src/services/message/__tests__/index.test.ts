@@ -1,4 +1,4 @@
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import type * as ToolViewModelModule from '@northcx/tool-view-model';
 import { projectToolViewModels } from '@northcx/tool-view-model';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -29,13 +29,13 @@ vi.mock('@/server/services/trash', () => ({
 
 describe('MessageService', () => {
   let messageService: MessageService;
-  let mockDB: LobeChatDatabase;
+  let mockDB: NorthCXDatabase;
   let mockMessageModel: MessageModel;
   let mockFileService: FileService;
   const userId = 'test-user-id';
 
   beforeEach(() => {
-    mockDB = {} as LobeChatDatabase;
+    mockDB = {} as NorthCXDatabase;
     mockMessageModel = {
       create: vi.fn(),
       deleteMessage: vi.fn(),
@@ -94,7 +94,7 @@ describe('MessageService', () => {
         content: 'FULL TOOL RESULT',
         id: 'tool',
         role: 'tool',
-        plugin: { apiName: 'crawlSinglePage', arguments: '{}', identifier: 'lobe-web-browsing' },
+        plugin: { apiName: 'crawlSinglePage', arguments: '{}', identifier: 'northcx-web-browsing' },
         pluginState: { results: [] },
         imageList: [{ id: 'image', url: 'raw/image', width: 42 }],
         audioList: [{ id: 'audio', url: 'raw/audio', durationMs: 123 }],
@@ -138,7 +138,7 @@ describe('MessageService', () => {
     const toolRow = {
       content: 'RAW BODY',
       id: 'tool-1',
-      plugin: { apiName: 'crawlSinglePage', arguments: '{}', identifier: 'lobe-web-browsing' },
+      plugin: { apiName: 'crawlSinglePage', arguments: '{}', identifier: 'northcx-web-browsing' },
       pluginState: { results: [] },
       role: 'tool',
     } as any;

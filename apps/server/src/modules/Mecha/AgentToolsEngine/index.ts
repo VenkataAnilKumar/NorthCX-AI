@@ -11,7 +11,11 @@
  */
 import { PageAgentIdentifier } from '@northcx/builtin-tool-page-agent';
 import { builtinTools } from '@northcx/builtin-tools';
-import { createEnableChecker, type LobeToolManifest, ToolsEngine } from '@northcx/context-engine';
+import {
+  createEnableChecker,
+  type NorthCXToolManifest,
+  ToolsEngine,
+} from '@northcx/context-engine';
 import { assembleManifestPool, resolveToolRules } from '@northcx/mecha';
 import { type RuntimePlatform } from '@northcx/types';
 import debug from 'debug';
@@ -32,7 +36,7 @@ export type {
   ServerCreateAgentToolsEngineParams,
 } from './types';
 
-const log = debug('lobe-server:agent-tools-engine');
+const log = debug('northcx-server:agent-tools-engine');
 
 /**
  * Initialize ToolsEngine with server-side context
@@ -66,7 +70,7 @@ export const createServerToolsEngine = (
       additional: additionalManifests,
       builtinTools: builtinToolsOverride,
       installedPlugins: context.installedPlugins.map(
-        (plugin) => plugin.manifest as LobeToolManifest | undefined,
+        (plugin) => plugin.manifest as NorthCXToolManifest | undefined,
       ),
     },
     { excludedIdentifiers: excludeIdentifiers, manifestContext },

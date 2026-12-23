@@ -2,7 +2,7 @@ import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { pluginService } from '@/services/plugin';
-import { type LobeToolCustomPlugin } from '@/types/tool/plugin';
+import { type NorthCXToolCustomPlugin } from '@/types/tool/plugin';
 
 import { useToolStore } from '../../store';
 
@@ -28,7 +28,7 @@ describe('useToolStore:customPlugin', () => {
       act(() => {
         useToolStore.setState({
           // ...其他状态
-          installedPlugins: [{ identifier: 'test-plugin' } as LobeToolCustomPlugin],
+          installedPlugins: [{ identifier: 'test-plugin' } as NorthCXToolCustomPlugin],
         });
       });
 

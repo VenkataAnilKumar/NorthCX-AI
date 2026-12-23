@@ -7,7 +7,7 @@ import { MessageModel } from '@/database/models/message';
 import { VerifyCheckResultModel } from '@/database/models/verifyCheckResult';
 import { VerifyRunModel } from '@/database/models/verifyRun';
 import type { VerifyRunItem } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { redriveClaimedVerification } from './lifecycle';
 import { settleFailedRepair } from './repairTerminal';
@@ -17,7 +17,7 @@ import { VERIFY_ABANDONED_MS, VERIFY_ROLLUP_GRACE_MS } from './staleness';
 import { VerifyStatusService } from './statusService';
 import { releaseUndeliveredRound } from './undeliveredRound';
 
-const log = debug('lobe-server:verify-sweep');
+const log = debug('northcx-server:verify-sweep');
 
 const PENDING_RESULT_STATUSES = new Set(['pending', 'running']);
 
@@ -77,7 +77,7 @@ export interface VerifySweepOutcome {
  * of the cron cannot both drive the same run's finalizer.
  */
 export const sweepStuckVerifyRuns = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   options?: { now?: Date; pageSize?: number },
 ): Promise<VerifySweepOutcome> => {
   const now = options?.now ?? new Date();
@@ -130,7 +130,7 @@ export const sweepStuckVerifyRuns = async (
 };
 
 const recoverRun = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   run: VerifyRunItem,
   now: Date,
 ): Promise<'abandoned' | 'redriven' | 'released' | 'settled' | 'skipped'> => {
@@ -250,7 +250,7 @@ const recoverRun = async (
 };
 
 /** Whether no later round of the same acceptance superseded this one. */
-const isLatestRound = async (db: LobeChatDatabase, run: VerifyRunItem): Promise<boolean> => {
+const isLatestRound = async (db: NorthCXDatabase, run: VerifyRunItem): Promise<boolean> => {
   if (!run.acceptanceId) return true;
   const rounds = await new VerifyRunModel(
     db,
@@ -285,7 +285,7 @@ const canRedrive = async (
  * completion carried.
  */
 const resolveFinalDeliverable = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   { operationId, topicId }: { operationId: string; topicId?: string },
   workspaceId?: string,

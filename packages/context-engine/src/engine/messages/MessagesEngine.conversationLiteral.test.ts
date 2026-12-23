@@ -112,7 +112,7 @@ describe('MessagesEngine — `{{...}}` written in the conversation', () => {
   describe('selected skill / tool context persisted into the user message', () => {
     const selectionBlocks = [
       formatSelectedSkillsContext([
-        { content: 'Run `lh agent run -a {{username}}`', identifier: 'lobehub', name: 'LobeHub' },
+        { content: 'Run `lh agent run -a {{username}}`', identifier: 'northcx', name: 'NorthCX' },
       ]),
       formatSelectedToolsContext([{ identifier: 'web-browsing', name: 'Web Browsing' }]),
     ].join('\n');
@@ -124,8 +124,8 @@ describe('MessagesEngine — `{{...}}` written in the conversation', () => {
             children: [
               {
                 actionCategory: 'skill',
-                actionType: 'lobehub',
-                label: 'LobeHub',
+                actionType: 'northcx',
+                label: 'NorthCX',
                 type: 'action-tag',
               },
               { text: ' quote {{email}} verbatim', type: 'text' },

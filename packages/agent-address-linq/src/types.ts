@@ -1,7 +1,7 @@
 /**
  * Linq REST v3 + webhook types.
  *
- * Deliberately hand-written and dependency-light: the LobeHub server's
+ * Deliberately hand-written and dependency-light: the NorthCX server's
  * outbound / proactive-push path must not pull the chat SDK (and therefore the
  * whole agent runtime) into a serverless function just to send one DM, the same
  * reason `chat-adapter-imessage`'s `BlueBubblesApiClient` is standalone.
@@ -23,8 +23,8 @@ export interface LinqApiConfig {
    */
   baseUrl?: string;
   /**
-   * The LobeHub-owned Linq (iMessage) number in E.164 — the `from` for chats
-   * LobeHub opens itself (proactive push). Inbound chats already carry it.
+   * The NorthCX-owned Linq (iMessage) number in E.164 — the `from` for chats
+   * NorthCX opens itself (proactive push). Inbound chats already carry it.
    */
   fromNumber?: string;
   requestTimeoutMs?: number;
@@ -164,7 +164,7 @@ export interface LinqWebhookEvent<TData = LinqInboundMessage> {
 export interface LinqInboundMessage {
   [key: string]: unknown;
   chat: { id: string; is_group?: boolean };
-  /** `inbound` for messages sent TO the LobeHub number. */
+  /** `inbound` for messages sent TO the NorthCX number. */
   direction?: 'inbound' | 'outbound';
   id: string;
   parts?: LinqMessagePart[];

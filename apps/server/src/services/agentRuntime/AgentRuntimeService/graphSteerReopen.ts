@@ -4,7 +4,7 @@ import debug from 'debug';
 
 import { redisService } from '@/server/services/redis';
 
-const log = debug('lobe-server:steer-queue');
+const log = debug('northcx-server:steer-queue');
 
 type RuntimeExecutors = Partial<Record<AgentInstruction['type'], InstructionExecutor>>;
 

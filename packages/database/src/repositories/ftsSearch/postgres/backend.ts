@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import type {
   FtsSearchBackend,
   FtsSearchBackendRequest,
@@ -30,7 +30,7 @@ export abstract class PostgresFtsSearchBackend implements FtsSearchBackend {
   protected readonly context: PostgresFtsSearchContext;
 
   protected constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     scope: FtsSearchBackendScope,
     dialect: PostgresFtsSearchDialect,
   ) {

@@ -17,7 +17,7 @@ vi.mock('@/database/models/project', () => ({
 vi.mock('@/business/server/task/notifyTaskAssigned', () => ({ notifyTaskAssigned: vi.fn() }));
 
 // Server-only env, read for absolute task links.
-vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'https://app.lobehub.com' } }));
+vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'https://app.example.com' } }));
 
 // The real router imports the runtime registry back; the runtime only needs a caller.
 vi.mock('@/server/routers/lambda/task', () => ({ taskRouter: { createCaller: vi.fn() } }));
@@ -74,11 +74,11 @@ describe('task runtime inside a project', () => {
       coordinatorAgentId: null,
       id,
     }));
-    // A cleared main agent reads back as LobeAI.
+    // A cleared main agent reads back as NorthCXAI.
     projectMocks.resolveCoordinatorAgents.mockImplementation(async (items: any[]) =>
       items.map((item) => ({
         ...item,
-        coordinatorAgentId: item.coordinatorAgentId ?? 'agt-lobe-ai',
+        coordinatorAgentId: item.coordinatorAgentId ?? 'agt-northcx-ai',
       })),
     );
     projectMocks.listAgents.mockResolvedValue([
@@ -125,14 +125,14 @@ describe('task runtime inside a project', () => {
     const { runtime, taskService } = setup({});
 
     const result = await runtime.createTask({
-      assigneeAgentId: 'agt-lobe-ai',
+      assigneeAgentId: 'agt-northcx-ai',
       instruction: 'Plan the launch',
       name: 'Launch plan',
     });
 
     expect(result.success).toBe(true);
     expect(taskService.createTask).toHaveBeenCalledWith(
-      expect.objectContaining({ assigneeAgentId: 'agt-lobe-ai', projectId: 'proj-apollo' }),
+      expect.objectContaining({ assigneeAgentId: 'agt-northcx-ai', projectId: 'proj-apollo' }),
     );
   });
 

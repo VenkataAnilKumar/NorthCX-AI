@@ -32,7 +32,7 @@ describe('getScmConfig', () => {
     vi.stubEnv('GITHUB_APP_SLUG', '');
     expect(getScmConfig().ENABLED_GITHUB_APP).toBe(false);
 
-    vi.stubEnv('GITHUB_APP_SLUG', 'lobehub');
+    vi.stubEnv('GITHUB_APP_SLUG', 'northcx');
     const env = getScmConfig();
     expect(env.ENABLED_GITHUB_APP).toBe(true);
     expect(env.GITHUB_APP_PRIVATE_KEY).toBe(PEM);
@@ -42,7 +42,7 @@ describe('getScmConfig', () => {
     vi.stubEnv('GITHUB_APP_ID', '1');
     vi.stubEnv('GITHUB_APP_PRIVATE_KEY', PEM);
     vi.stubEnv('GITHUB_APP_WEBHOOK_SECRET', 's');
-    vi.stubEnv('GITHUB_APP_SLUG', 'lobehub');
+    vi.stubEnv('GITHUB_APP_SLUG', 'northcx');
 
     // Webhooks and installs work without OAuth credentials; only the
     // identity link needs them, so the two flags move independently.

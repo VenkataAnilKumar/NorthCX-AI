@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { DashboardExecutionRuntime } from '@northcx/builtin-tool-dashboard/executionRuntime';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import {
   agents,
   projects,
@@ -55,7 +55,7 @@ const projectId = 'dashboard-tool-project';
 const projectTopicId = 'dashboard-tool-project-topic';
 const plainTopicId = 'dashboard-tool-topic';
 
-let db: LobeChatDatabase;
+let db: NorthCXDatabase;
 
 beforeEach(async () => {
   runSandbox.mockReset();
@@ -522,14 +522,14 @@ describe('dashboard description', () => {
 
     const filled = await runtime.updateDashboard({
       dashboardId: board.id,
-      description: 'Repo health of lobehub/lobehub',
+      description: 'Repo health of northcx/northcx',
     });
     expect(filled).toMatchObject({
-      state: { description: 'Repo health of lobehub/lobehub', title: 'Ops' },
+      state: { description: 'Repo health of northcx/northcx', title: 'Ops' },
       success: true,
     });
     expect(await new DashboardModel(db, userId).findById(board.id)).toMatchObject({
-      description: 'Repo health of lobehub/lobehub',
+      description: 'Repo health of northcx/northcx',
       title: 'Ops',
     });
 

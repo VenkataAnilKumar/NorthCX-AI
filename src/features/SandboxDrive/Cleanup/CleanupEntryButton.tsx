@@ -28,7 +28,7 @@ const cleanupPathFromHere = () => {
  */
 interface CleanupEntryButtonProps extends Pick<ButtonProps, 'size' | 'variant'> {
   /**
-   * @deprecated Use `variant`. Kept for lobehub-cloud's storage cell, which passes
+   * @deprecated Use `variant`. Kept for northcx-cloud's storage cell, which passes
    * `type={'default'}` (= `variant="outline"`).
    */
   type?: 'default' | 'primary';

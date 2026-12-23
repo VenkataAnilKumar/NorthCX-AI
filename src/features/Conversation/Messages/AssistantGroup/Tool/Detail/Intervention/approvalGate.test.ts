@@ -92,7 +92,7 @@ describe('canRememberViaAllowList', () => {
   });
 
   it('never remembers a credential grant: its card approves one credential, and the server has no remember action for it', () => {
-    const grant = { apiName: 'authorizeDeviceCredential', identifier: 'lobe-creds' };
+    const grant = { apiName: 'authorizeDeviceCredential', identifier: 'northcx-creds' };
     expect(canRememberViaAllowList({ ...grant, config: 'required' })).toBe(false);
     // Neither "don't ask again" nor "switch to auto approve" is offered on it.
     const allowListRememberable = canRememberViaAllowList({ ...grant, config: 'required' });
@@ -107,7 +107,7 @@ describe('canRememberViaAllowList', () => {
       canRememberViaAllowList({
         apiName: 'runCommand',
         config: 'required',
-        identifier: 'lobe-local-system',
+        identifier: 'northcx-local-system',
       }),
     ).toBe(true);
   });
@@ -117,7 +117,7 @@ describe('canRememberViaAllowList', () => {
       await isCoveredByRemember({
         apiName: 'authorizeDeviceCredential',
         config: 'required',
-        identifier: 'lobe-creds',
+        identifier: 'northcx-creds',
         rememberAction: 'allow-list',
         toolArgs: { credentialId: 2, deviceId: 'device', key: 'other', workspaceId: null },
       }),

@@ -263,7 +263,7 @@ export interface AgentAccountContextItem {
 /**
  * The agent's identity as first-class runtime state: which addresses it owns
  * and what is waiting in its inbox. This is what replaces a resident
- * `lobe-mailbox` tool slot — the model is *told* who it is instead of having
+ * `northcx-mailbox` tool slot — the model is *told* who it is instead of having
  * to ask through a tool every turn.
  */
 export interface AgentAccountContext {

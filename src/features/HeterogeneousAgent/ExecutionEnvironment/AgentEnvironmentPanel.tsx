@@ -68,8 +68,8 @@ const styles = stylex.create({
     borderRadius: cssVar.borderRadiusLG,
     borderStyle: 'solid',
     borderWidth: 1,
-    paddingBlock: densityTokens['--lobe-density-card-padding'],
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingBlock: densityTokens['--northcx-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
   deviceRow: {
     alignItems: 'center',
@@ -244,7 +244,7 @@ interface AgentEnvironmentPanelProps {
   executionScope?: ExecutionScope;
   isPending: boolean;
   isSelectable: boolean;
-  /** The heterogeneous runtime; absent for a LobeHub agent. */
+  /** The heterogeneous runtime; absent for a NorthCX agent. */
   providerType?: string;
   target?: DeviceExecutionTarget;
 }
@@ -268,7 +268,7 @@ const resolveInitialMode = ({
 
 /**
  * Full-page visual execution-environment selector for an Agent:
- * lays out Auto-select (LobeHub agents only), Cloud Machine, Cloud Sandbox, and My Devices as scannable
+ * lays out Auto-select (NorthCX agents only), Cloud Machine, Cloud Sandbox, and My Devices as scannable
  * decision cards, followed by the contextual configuration / summary panel for
  * the selected mode.
  */

@@ -28,7 +28,7 @@ it('unmounts rendered views and removes its root when the Canvas is destroyed', 
   await act(async () => root.destroy());
   expect(effects).toBe(0);
   expect(host.children).toHaveLength(0);
-  expect(document.querySelector('[data-lobe-canvas-root]')).toBeNull();
+  expect(document.querySelector('[data-northcx-canvas-root]')).toBeNull();
   await act(async () => {
     root.update(host);
     root.register(host, () => createElement(View));

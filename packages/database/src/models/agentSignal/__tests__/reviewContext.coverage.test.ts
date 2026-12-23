@@ -4,11 +4,11 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { agents, messagePlugins, messages, topics, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { createProxyTestDB } from '../../__tests__/_proxyTestDB';
 import { AgentSignalReviewContextModel } from '../reviewContext';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'review-context-coverage-user';
 const agentId = 'review-context-coverage-agent';
@@ -41,7 +41,7 @@ describe('AgentSignalReviewContextModel coverage', () => {
     await serverDB.insert(messagePlugins).values({
       apiName: 'createDocument',
       id: messageId,
-      identifier: 'lobe-agent-documents',
+      identifier: 'northcx-agent-documents',
       toolCallId: 'review-context-coverage-call',
       userId,
     });

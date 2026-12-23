@@ -13,14 +13,14 @@ import { DocumentModel } from '@/database/models/document';
 import { VerifyCheckResultModel } from '@/database/models/verifyCheckResult';
 import { VerifyEvidenceModel } from '@/database/models/verifyEvidence';
 import { VerifyReportModel } from '@/database/models/verifyReport';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AiGenerationService } from '@/server/services/aiGeneration';
 
 import { countStats, meanConfidence, rollupVerdict } from './reportRollup';
 import { resolveVerifyResponseLanguage } from './responseLanguage';
 import { ReportNarrativeSchema } from './schema';
 
-const log = debug('lobe-server:verify-reporter');
+const log = debug('northcx-server:verify-reporter');
 
 export interface GenerateReportParams {
   deliverable: string;
@@ -41,7 +41,7 @@ export interface GenerateReportParams {
  * which lets a standalone harness write a report it computed itself.
  */
 export class VerifyReporterService {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
   private readonly workspaceId?: string;
   private readonly resultModel: VerifyCheckResultModel;
@@ -49,7 +49,7 @@ export class VerifyReporterService {
   private readonly reportModel: VerifyReportModel;
   private readonly documentModel: DocumentModel;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

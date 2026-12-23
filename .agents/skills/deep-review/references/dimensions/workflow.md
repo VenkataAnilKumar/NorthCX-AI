@@ -10,7 +10,7 @@ Is the process around this change healthy? These are objective state checks — 
 
 ## Quick checklist
 
-- Tracked work item exists for non-trivial work (a LobeHub task managed with `lh task` for team members; GitHub issue otherwise) and its status matches reality
+- Tracked work item exists for non-trivial work (a NorthCX task managed with `lh task` for team members; GitHub issue otherwise) and its status matches reality
 - PR description still matches the diff — scope drift after review rounds leaves descriptions describing code that no longer exists
 - Key decisions made during implementation (trade-offs, rejected alternatives, scope cuts) recorded in the issue/PR, not only in a chat transcript
 - Decision records still match the implementation: when the implementation legitimately diverged from a decision written earlier in the issue/PR/conversation, the record is updated in the same PR — a stale decision record misleads every later reader, and reviewers without the session context can only trust what is written

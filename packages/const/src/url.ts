@@ -86,7 +86,7 @@ export const LIBRARY_URL = (id: string) => urlJoin('/resource/library', id);
 // Fixed product imagery is mirrored to the static origin; /app-images belongs to the App.
 export const imageUrl = (filename: string) => `/static/app-images/${filename}`;
 
-export const LOBE_URL_IMPORT_NAME = 'settings';
+export const NORTHCX_URL_IMPORT_NAME = 'settings';
 
 /** A marketplace listing's page in this app. */
 export const discoverUrl = (type: 'agent' | 'group_agent' | 'mcp', identifier: string) =>

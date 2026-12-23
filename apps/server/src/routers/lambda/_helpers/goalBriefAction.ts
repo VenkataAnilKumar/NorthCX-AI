@@ -1,5 +1,5 @@
 import type { BriefItem } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { GoalService } from '@/server/services/goal';
 import { GoalBriefService } from '@/server/services/goal/goalBriefs';
 import { scheduleGoalAdvance } from '@/server/services/goal/scheduler';
@@ -8,7 +8,7 @@ import { resolveAcceptanceForWrite } from '../acceptance';
 import { dispatchAcceptanceRepair } from './acceptanceRepairDispatch';
 
 type GoalBriefContext = Parameters<typeof dispatchAcceptanceRepair>[0] & {
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: string | null;
 };

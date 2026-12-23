@@ -14,7 +14,7 @@ const styles = stylex.create({
   dock: {
     flexShrink: 0,
     paddingBlockStart: '10px',
-    paddingBlockEnd: densityTokens['--lobe-density-content-gap'],
+    paddingBlockEnd: densityTokens['--northcx-density-content-gap'],
     paddingInline: '4px',
     borderBlockStartWidth: '1px',
     borderBlockStartStyle: 'solid',

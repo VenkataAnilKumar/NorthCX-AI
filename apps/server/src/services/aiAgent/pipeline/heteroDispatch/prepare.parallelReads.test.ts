@@ -122,7 +122,7 @@ const createDeps = () => {
   };
   const topicModel = {
     findById: vi.fn<() => Promise<{ metadata?: { repos?: string[] } }>>(
-      mocks.gated('topic', () => ({ metadata: { repos: ['lobehub/lobehub'] } })),
+      mocks.gated('topic', () => ({ metadata: { repos: ['northcx/northcx'] } })),
     ),
   };
   const messageModel = {
@@ -195,7 +195,7 @@ describe('prepareHeteroRun — overlapping reads', () => {
     expect(prepared.heteroParams).toMatchObject({
       githubToken: 'gh-token',
       jwt: 'jwt',
-      repos: ['lobehub/lobehub'],
+      repos: ['northcx/northcx'],
     });
     expect(prepared.conversationHistory).toEqual([
       { content: 'earlier question', role: 'user' },
@@ -331,7 +331,7 @@ describe('prepareHeteroRun — overlapping reads', () => {
 
   it('hands images pasted into the prompt to the CLI after the attached ones', async () => {
     const { deps } = createDeps();
-    const pasted = '![image.png](https://app.lobehub.com/f/file_pasted)\n\nCI 挂了';
+    const pasted = '![image.png](https://app.example.com/f/file_pasted)\n\nCI 挂了';
     mocks.resolveInlineImages.mockResolvedValue([
       { id: 'file_pasted', url: 'https://bucket.example.com/pasted.png?sig=1' },
     ]);
@@ -521,8 +521,8 @@ describe('prepareHeteroRun — overlapping reads', () => {
   });
 
   it.each([
-    { env: undefined, entrypoint: 'lobehub' },
-    { env: { CLAUDE_CODE_ENTRYPOINT: 'custom' }, entrypoint: 'lobehub' },
+    { env: undefined, entrypoint: 'northcx' },
+    { env: { CLAUDE_CODE_ENTRYPOINT: 'custom' }, entrypoint: 'northcx' },
     { env: { CLAUDE_CODE_ENTRYPOINT: '' }, entrypoint: '' },
   ])('forwards the Claude Code launch source for config $env', async ({ env, entrypoint }) => {
     const { deps, messageModel, topicModel } = createDeps();

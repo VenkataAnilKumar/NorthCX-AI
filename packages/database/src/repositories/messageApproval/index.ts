@@ -9,7 +9,7 @@ import {
 import type { MessageScopeArgs } from '../../models/message/scope';
 import type { HumanApprovalResolution, MessageModelOptions } from '../../models/message/types';
 import { MessageWriteMutations } from '../../models/message/write';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 /**
  * Human-approval claim and rollback for a batch of parked tool messages, as one
@@ -24,13 +24,13 @@ import type { LobeChatDatabase } from '../../type';
  */
 export class MessageApprovalRepo {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
     private readonly options: MessageModelOptions = {},
   ) {}
 
-  private stores = (trx: LobeChatDatabase) => {
+  private stores = (trx: NorthCXDatabase) => {
     const args: MessageScopeArgs = [trx, this.userId, this.workspaceId, undefined, this.options];
     return {
       messages: new MessageWriteMutations(...args),
@@ -57,7 +57,7 @@ export class MessageApprovalRepo {
     }
 
     return this.db.transaction(async (trx) => {
-      const stores = this.stores(trx as LobeChatDatabase);
+      const stores = this.stores(trx as NorthCXDatabase);
       // Match deferred completion's lock order (message before plugin).
       const lockedMessages = await stores.messages.lockContentForUpdate(ids);
       const messagesById = new Map(lockedMessages.map((row) => [row.id, row]));
@@ -135,7 +135,7 @@ export class MessageApprovalRepo {
     if (resolutions.length === 0) return;
 
     await this.db.transaction(async (trx) => {
-      const stores = this.stores(trx as LobeChatDatabase);
+      const stores = this.stores(trx as NorthCXDatabase);
       const ids = resolutions.map(({ id }) => id);
       await stores.messages.lockContentForUpdate(ids);
       const lockedRows = await stores.plugins.lockApprovalPluginsForUpdate(ids);

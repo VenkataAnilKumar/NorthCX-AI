@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import debug from 'debug';
 
 import { ConnectorModel, type ConnectorRunTarget } from '@/database/models/connector';
@@ -8,7 +8,7 @@ import {
   VALID_COMPOSIO_IDENTIFIERS,
 } from '@/server/services/composio/legacyMirrors';
 
-const log = debug('lobe-server:composio-connected-ids');
+const log = debug('northcx-server:composio-connected-ids');
 
 /**
  * Composio service identifiers currently connected (ACTIVE) in the caller's
@@ -34,7 +34,7 @@ const log = debug('lobe-server:composio-connected-ids');
  * connect flow) instead of calling the already-authorized tool.
  */
 export async function loadConnectedComposioIds(
-  serverDB: LobeChatDatabase,
+  serverDB: NorthCXDatabase,
   userId: string,
   workspaceId: string | undefined,
   target: ConnectorRunTarget,

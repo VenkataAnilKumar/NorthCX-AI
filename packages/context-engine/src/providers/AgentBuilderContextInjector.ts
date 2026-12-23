@@ -37,8 +37,8 @@ export interface OfficialToolItem {
   installed?: boolean;
   /** Tool display name */
   name: string;
-  /** Tool type: 'builtin' for built-in tools, 'composio' for LobeHub Mcp servers, 'lobehub-skill' for LobeHub Skill providers */
-  type: 'builtin' | 'composio' | 'lobehub-skill';
+  /** Tool type: 'builtin' for built-in tools, 'composio' for NorthCX Mcp servers, 'northcx-skill' for NorthCX Skill providers */
+  type: 'builtin' | 'composio' | 'northcx-skill';
 }
 
 /**
@@ -66,7 +66,7 @@ export interface AgentBuilderContext {
     tags?: string[];
     title?: string;
   };
-  /** Available official tools (builtin tools, Composio integrations, and LobehubSkill providers) */
+  /** Available official tools (builtin tools, Composio integrations, and NorthCXSkill providers) */
   officialTools?: OfficialToolItem[];
 }
 
@@ -163,7 +163,7 @@ const defaultFormatAgentContext = (context: AgentBuilderContext): string => {
   if (context.officialTools && context.officialTools.length > 0) {
     const builtinTools = context.officialTools.filter((t) => t.type === 'builtin');
     const composioTools = context.officialTools.filter((t) => t.type === 'composio');
-    const lobehubSkillTools = context.officialTools.filter((t) => t.type === 'lobehub-skill');
+    const northcxSkillTools = context.officialTools.filter((t) => t.type === 'northcx-skill');
 
     const toolsSections: string[] = [];
 
@@ -195,8 +195,8 @@ const defaultFormatAgentContext = (context: AgentBuilderContext): string => {
       toolsSections.push(`  <composio_tools>\n${composioItems}\n  </composio_tools>`);
     }
 
-    if (lobehubSkillTools.length > 0) {
-      const lobehubSkillItems = lobehubSkillTools
+    if (northcxSkillTools.length > 0) {
+      const northcxSkillItems = northcxSkillTools
         .map((t) => {
           const attrs = [
             `id="${t.identifier}"`,
@@ -207,7 +207,7 @@ const defaultFormatAgentContext = (context: AgentBuilderContext): string => {
           return `    <tool ${attrs}>${escapeXml(t.name)}${desc}</tool>`;
         })
         .join('\n');
-      toolsSections.push(`  <lobehub_skill_tools>\n${lobehubSkillItems}\n  </lobehub_skill_tools>`);
+      toolsSections.push(`  <northcx_skill_tools>\n${northcxSkillItems}\n  </northcx_skill_tools>`);
     }
 
     if (toolsSections.length > 0) {
@@ -222,7 +222,7 @@ const defaultFormatAgentContext = (context: AgentBuilderContext): string => {
   }
 
   return `<current_agent_context>
-<instruction>This is the current agent's configuration context. Use this information when the user asks about or wants to modify agent settings. Use updateConfig with togglePlugin to enable/disable tools, or installPlugin to install new tools (including builtin tools, Composio servers, and LobehubSkill providers).</instruction>
+<instruction>This is the current agent's configuration context. Use this information when the user asks about or wants to modify agent settings. Use updateConfig with togglePlugin to enable/disable tools, or installPlugin to install new tools (including builtin tools, Composio servers, and NorthCXSkill providers).</instruction>
 ${parts.join('\n')}
 </current_agent_context>`;
 };

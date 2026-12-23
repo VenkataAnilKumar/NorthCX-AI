@@ -1,7 +1,7 @@
 import type { Chat, Message } from 'chat';
 import debug from 'debug';
 
-const log = debug('lobe-server:bot:message-router');
+const log = debug('northcx-server:bot:message-router');
 
 // single-user thread relaxation. A subscribed channel thread
 // with only one human follower is effectively a private 1:1 with the

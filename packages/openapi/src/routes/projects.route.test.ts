@@ -66,11 +66,11 @@ const OTHER_WORKSPACE = 'ws_r11_projects_other';
 const WORK = 'work_r11_issue';
 
 const KEYS = {
-  agentOnly: 'sk-lh-r11pagentonly001',
-  ownerRead: 'sk-lh-r11pownerread001',
-  ownerWrite: 'sk-lh-r11pownerwrite01',
-  stranger: 'sk-lh-r11pstranger0001',
-  workspace: 'sk-lh-r11pworkspace001',
+  agentOnly: 'sk-ncx-r11pagentonly001',
+  ownerRead: 'sk-ncx-r11pownerread001',
+  ownerWrite: 'sk-ncx-r11pownerwrite01',
+  stranger: 'sk-ncx-r11pstranger0001',
+  workspace: 'sk-ncx-r11pworkspace001',
 } as const;
 
 const call = (
@@ -148,8 +148,8 @@ beforeEach(async () => {
   ]);
   await serverDB.insert(works).values({
     id: WORK,
-    identifier: 'lobehub/lobehub#1',
-    resourceId: 'lobehub/lobehub#1',
+    identifier: 'northcx/northcx#1',
+    resourceId: 'northcx/northcx#1',
     resourceType: 'github_issue',
     title: 'Ship the launch',
     toolIdentifier: 'github',

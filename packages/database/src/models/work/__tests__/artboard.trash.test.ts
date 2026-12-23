@@ -51,7 +51,7 @@ const publish = {
   publishedRevision: 2,
   publisherUserId: userId,
   snapshotHash: 'hash_trash',
-  url: 'https://board.lobe.page',
+  url: 'https://board.pages.example.com',
 };
 
 describe('WorkModel · artboard recycle bin', () => {
@@ -72,7 +72,7 @@ describe('WorkModel · artboard recycle bin', () => {
     await model.recordArtboardPublish(artboardId, publish);
 
     await model.clearArtboardPublishForTrash([]);
-    expect((await model.findArtboardWork(artboardId))?.url).toBe('https://board.lobe.page');
+    expect((await model.findArtboardWork(artboardId))?.url).toBe('https://board.pages.example.com');
 
     await model.clearArtboardPublishForTrash([artboardId]);
     const [row] = await serverDB.select().from(works).where(eq(works.id, work.id));

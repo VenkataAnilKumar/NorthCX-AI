@@ -841,7 +841,7 @@ export const channelJobs = pgTable(
     isolatedAt: timestamptz('isolated_at'),
     /** Final answer saved by the run; immutable once set. */
     draft: text('draft'),
-    /** Questions the run asked (`lobe-channel.askUser`), posted with its reply as an `ask`. */
+    /** Questions the run asked (`northcx-channel.askUser`), posted with its reply as an `ask`. */
     ask: jsonb('ask').$type<ChannelAskInput>(),
     /** A revoked job never publishes. Set by stops, failures and isolation. */
     publicationRevoked: boolean('publication_revoked').notNull().default(false),

@@ -6,11 +6,11 @@ import * as renameHook from '@/business/server/channel/onAgentRenamed';
 
 import { getTestDB } from '../../core/getTestDB';
 import { agents, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AgentModel } from '../agent';
 import type { AgentModelContext } from '../agent/context';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'agent-update-races-cov-user';
 const workspaceId = 'agent-update-races-cov-ws';

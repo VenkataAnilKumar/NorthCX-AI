@@ -14,7 +14,7 @@ export const trackLoginOrSignupClicked = ({ provider, spm }: TrackLoginOrSignupC
     .track({
       name: 'login_or_signup_clicked',
       properties: {
-        ...(lhCid && { lh_cid: lhCid }),
+        ...(lhCid && { ncx_cid: lhCid }),
         ...(provider && { provider }),
         spm,
       },

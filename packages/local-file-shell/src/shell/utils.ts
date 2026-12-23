@@ -633,8 +633,8 @@ export const getShellConfig = async (command: string): Promise<{ args: string[];
       '\n$OutputEncoding = [System.Text.Encoding]::UTF8' +
       "\n$ProgressPreference = 'SilentlyContinue'\n";
     const exitGuard =
-      '\n$__lobeExecOk = $?' +
-      '\nif (-not $__lobeExecOk) {' +
+      '\n$__northcxExecOk = $?' +
+      '\nif (-not $__northcxExecOk) {' +
       '\n  if ($null -ne $LASTEXITCODE -and $LASTEXITCODE -ne 0) { exit $LASTEXITCODE }' +
       '\n  exit 1' +
       '\n}';

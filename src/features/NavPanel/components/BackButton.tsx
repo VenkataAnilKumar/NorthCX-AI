@@ -7,7 +7,7 @@ import { appNavigate } from '@/features/Electron/navigation/appNavigate';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { useHeaderActionSize } from '@/styles/density';
 
-export const BACK_BUTTON_ID = 'lobe-back-button';
+export const BACK_BUTTON_ID = 'northcx-back-button';
 
 interface BackButtonProps extends ActionIconProps {
   /** Go to the literal `to` without applying the active workspace prefix. */

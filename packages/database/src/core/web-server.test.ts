@@ -6,7 +6,7 @@ import { buildPoolOptions, getDBInstance } from './web-server';
 
 afterEach(() => {
   vi.unstubAllEnvs();
-  delete (globalThis as Record<symbol, unknown>)[Symbol.for('lobehub.dbPoolMetrics')];
+  delete (globalThis as Record<symbol, unknown>)[Symbol.for('northcx.dbPoolMetrics')];
 });
 
 describe('buildPoolOptions', () => {

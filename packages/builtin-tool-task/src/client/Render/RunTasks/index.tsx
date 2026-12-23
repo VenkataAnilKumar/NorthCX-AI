@@ -91,11 +91,11 @@ export const RunTasksRender = memo<BuiltinRenderProps<RunTasksParams, RunTasksSt
       <Block variant={'outlined'} width={'100%'}>
         <div {...stylex.props(styles.header)}>
           <span {...stylex.props(styles.headerCount)}>
-            {t('builtins.lobe-task.runTasks.count', { count: rows.length })}
+            {t('builtins.northcx-task.runTasks.count', { count: rows.length })}
           </span>
           {failedCount > 0 && (
             <span {...stylex.props(styles.failedBadge)}>
-              {t('builtins.lobe-task.runTasks.failedCount', { count: failedCount })}
+              {t('builtins.northcx-task.runTasks.failedCount', { count: failedCount })}
             </span>
           )}
         </div>

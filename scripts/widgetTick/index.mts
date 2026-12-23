@@ -1,6 +1,6 @@
 /**
  * Fire one widget scheduler tick against a local server — the same
- * request the `lobe-widget-tick` QStash schedule sends every minute.
+ * request the `northcx-widget-tick` QStash schedule sends every minute.
  *
  *   bun run widget:tick                 # run every due widget now
  *   bun run widget:tick --dry-run       # only report how many are due

@@ -490,7 +490,7 @@ describe('Post-Context-Engine compression flow', () => {
     const rates: Record<string, number> = { 'claude-sonnet': 3, 'gemini-flash': 0.3 };
     const compression = {
       resolveInputRate: vi.fn(async ({ model }: { model: string }) => rates[model]),
-      resolveModel: vi.fn().mockResolvedValue({ model: 'gemini-flash', provider: 'lobehub' }),
+      resolveModel: vi.fn().mockResolvedValue({ model: 'gemini-flash', provider: 'northcx' }),
     } as unknown as CompressionTransport;
 
     const run = async (lastReplyAgoMs: number, transport = compression) => {
@@ -498,7 +498,7 @@ describe('Post-Context-Engine compression flow', () => {
         agentConfig: { maxSteps: 100 },
         // A 1M window compresses at 500k, far above this 150k conversation.
         compressionConfig: { enabled: true, maxWindowToken: 1_000_000, thresholdRatio: 0.5 },
-        modelRuntimeConfig: { model: 'claude-sonnet', provider: 'lobehub' },
+        modelRuntimeConfig: { model: 'claude-sonnet', provider: 'northcx' },
         operationId: 'op-1',
       });
       const state = createMockState({
@@ -510,14 +510,14 @@ describe('Post-Context-Engine compression flow', () => {
             id: 'a1',
             metadata: { usage: { totalOutputTokens: 140_000 } },
             model: 'claude-sonnet',
-            provider: 'lobehub',
+            provider: 'northcx',
             role: 'assistant',
           },
           { content: 'Continue', id: 'u2', role: 'user' },
         ] as any,
       });
       const callInstruction = (await agent.runner(
-        createMockContext('user_input', { model: 'claude-sonnet', provider: 'lobehub' }),
+        createMockContext('user_input', { model: 'claude-sonnet', provider: 'northcx' }),
         state,
       )) as AgentInstructionCallLlm;
       const { host, runAttempt } = createMockHost(createAccounting(150_000), transport);

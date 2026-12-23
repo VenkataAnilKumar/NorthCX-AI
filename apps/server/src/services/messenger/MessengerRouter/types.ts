@@ -2,7 +2,7 @@ import type { Chat, Message } from 'chat';
 
 import type { MessengerPlatform } from '@/config/messenger';
 import type { SafeMessengerAccountLink } from '@/database/models/messengerAccountLink';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { PlatformClient } from '@/server/services/bot/platforms';
 
 import type { InstallationCredentials } from '../installations/types';
@@ -68,7 +68,7 @@ export interface MessengerCommandContext {
   /** Platform-aware reply: ephemeral on Slack slash, DM on Discord slash,
    *  `binder.sendDmText` on text dispatch. */
   reply: (text: string) => Promise<void>;
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   source: 'text' | 'slash';
   tenantId: string;
   thread?: any;
@@ -100,7 +100,7 @@ export interface MessengerCommand {
  */
 export interface MessengerRouterDeps {
   fetchUserAgents: (
-    serverDB: LobeChatDatabase,
+    serverDB: NorthCXDatabase,
     userId: string,
     workspaceId?: string | null,
   ) => Promise<AgentSummary[]>;

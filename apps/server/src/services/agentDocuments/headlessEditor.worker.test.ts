@@ -67,7 +67,7 @@ beforeAll(async () => {
   workerPath = path.join(path.dirname(fileParseWorkerPath), 'headlessEditorWorker.mjs');
 }, BUILD_TIMEOUT_MS);
 
-const SHARED_POOL_KEY = Symbol.for('lobehub.headlessEditor.sharedPool');
+const SHARED_POOL_KEY = Symbol.for('northcx.headlessEditor.sharedPool');
 
 afterEach(async () => {
   await loaded?.getHeadlessEditorPool()?.close();

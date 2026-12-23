@@ -7,7 +7,7 @@ import { AiAgentService } from '@/server/services/aiAgent';
 
 import { resolveOperationOwner } from './resolveOperationOwner';
 
-const log = debug('lobe-server:agent:device-tool-completion');
+const log = debug('northcx-server:agent:device-tool-completion');
 
 const DeviceToolCompletionBodySchema = z.object({
   deviceId: z.string().min(1),

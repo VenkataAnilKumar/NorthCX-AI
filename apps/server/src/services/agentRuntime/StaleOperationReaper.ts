@@ -10,7 +10,7 @@ import urlJoin from 'url-join';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { agentOperations } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AgentRuntimeCoordinator } from '@/server/modules/AgentRuntime/AgentRuntimeCoordinator';
 import { QueueService } from '@/server/services/queue';
 
@@ -21,7 +21,7 @@ import {
   OPERATION_LEASE_STALE_MS as DEFAULT_STALE_AFTER_MS,
 } from './operationLease';
 
-const log = debug('lobe-server:stale-operation-reaper');
+const log = debug('northcx-server:stale-operation-reaper');
 
 /**
  * Redriving costs a real LLM call, so a step that dies deterministically
@@ -142,7 +142,7 @@ export class StaleOperationReaper {
   private readonly queueService: QueueService | null;
 
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     options?: { coordinator?: AgentRuntimeCoordinator; queueService?: QueueService | null },
   ) {
     this.coordinator = options?.coordinator ?? new AgentRuntimeCoordinator();

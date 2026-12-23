@@ -82,7 +82,7 @@ describe('emulateDecision', () => {
       },
       model: 'gpt-5-mini',
       providerMetadata: {
-        lobehub: {
+        northcx: {
           decisionMode: 'emulated',
           evidence: {
             keep: 'Short errand.',

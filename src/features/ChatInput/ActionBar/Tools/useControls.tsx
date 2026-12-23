@@ -46,12 +46,12 @@ import {
   agentSkillsSelectors,
   builtinToolSelectors,
   composioStoreSelectors,
-  lobehubSkillStoreSelectors,
+  northcxSkillStoreSelectors,
   pluginSelectors,
 } from '@/store/tool/selectors';
 import { ComposioServerStatus } from '@/store/tool/slices/composioStore';
 import type { ConnectorWithTools } from '@/store/tool/slices/connector/types';
-import { LobehubSkillStatus } from '@/store/tool/slices/lobehubSkillStore/types';
+import { NorthCXSkillStatus } from '@/store/tool/slices/northcxSkillStore/types';
 
 import { useAgentId } from '../../hooks/useAgentId';
 import { useEffectiveModel } from '../../hooks/useEffectiveModel';
@@ -66,8 +66,8 @@ import ComposioServerItem from './ComposioServerItem';
 import ComposioSkillIcon from './ComposioSkillIcon';
 import { DETAIL_ICON_SIZE, SKILL_ICON_SIZE } from './constants';
 import { resolveImplicitMode } from './librarySkillPolicy';
-import LobehubSkillIcon from './LobehubSkillIcon';
-import LobehubSkillServerItem from './LobehubSkillServerItem';
+import NorthCXSkillIcon from './NorthCXSkillIcon';
+import NorthCXSkillServerItem from './NorthCXSkillServerItem';
 import PrivateConnectorTag from './PrivateConnectorTag';
 import SkillRow from './SkillRow';
 import ToolItemDetailPopover from './ToolItemDetailPopover';
@@ -535,9 +535,9 @@ export const useControls = ({
   const allComposioServers = useToolStore(composioStoreSelectors.getServers, isEqual);
   const isComposioEnabledInEnv = useServerConfigStore(serverConfigSelectors.enableComposio);
 
-  // LobeHub Skill related state
-  const allLobehubSkillServers = useToolStore(lobehubSkillStoreSelectors.getServers, isEqual);
-  const isLobehubSkillEnabled = useServerConfigStore(serverConfigSelectors.enableLobehubSkill);
+  // NorthCX Skill related state
+  const allNorthCXSkillServers = useToolStore(northcxSkillStoreSelectors.getServers, isEqual);
+  const isNorthCXSkillEnabled = useServerConfigStore(serverConfigSelectors.enableNorthCXSkill);
 
   // Agent Skills related state
   const installedBuiltinSkills = useToolStore(builtinToolSelectors.installedBuiltinSkills, isEqual);
@@ -551,12 +551,12 @@ export const useControls = ({
   const getConfigure = useConnectorConfigure();
   const [
     useFetchUserComposioConnections,
-    useFetchLobehubSkillConnections,
+    useFetchNorthCXSkillConnections,
     useFetchUninstalledBuiltinTools,
     useFetchAgentSkills,
   ] = useToolStore((s) => [
     s.useFetchUserComposioConnections,
-    s.useFetchLobehubSkillConnections,
+    s.useFetchNorthCXSkillConnections,
     s.useFetchUninstalledBuiltinTools,
     s.useFetchAgentSkills,
   ]);
@@ -568,22 +568,22 @@ export const useControls = ({
   // Load user's Composio integrations via SWR (from database)
   useFetchUserComposioConnections(isComposioEnabledInEnv);
 
-  // Load user's LobeHub Skill connections via SWR
-  useFetchLobehubSkillConnections(isLobehubSkillEnabled);
+  // Load user's NorthCX Skill connections via SWR
+  useFetchNorthCXSkillConnections(isNorthCXSkillEnabled);
 
   const connectorCatalog = useMemo(
     () =>
       getConnectorCatalog({
         composio: isComposioEnabledInEnv,
-        lobehub: isLobehubSkillEnabled,
+        northcx: isNorthCXSkillEnabled,
       }),
-    [isComposioEnabledInEnv, isLobehubSkillEnabled],
+    [isComposioEnabledInEnv, isNorthCXSkillEnabled],
   );
   const connectorIdentifiers = useMemo(
     () =>
       new Set(
         connectorCatalog.map((item) =>
-          item.type === 'lobehub' ? item.provider.id : item.serverType.identifier,
+          item.type === 'northcx' ? item.provider.id : item.serverType.identifier,
         ),
       ),
     [connectorCatalog],
@@ -616,18 +616,18 @@ export const useControls = ({
       }),
     [connectorCatalog, allComposioServers],
   );
-  const lobehubConnections = useMemo(
+  const northcxConnections = useMemo(
     () =>
       connectorCatalog.flatMap((item) => {
-        if (item.type !== 'lobehub') return [];
-        const server = allLobehubSkillServers.find(
+        if (item.type !== 'northcx') return [];
+        const server = allNorthCXSkillServers.find(
           (server) => server.identifier === item.provider.id,
         );
         // A status probe can cache a provider even when there is no connection.
-        if (!server || server.status === LobehubSkillStatus.NOT_CONNECTED) return [];
+        if (!server || server.status === NorthCXSkillStatus.NOT_CONNECTED) return [];
         return [{ provider: item.provider, server }];
       }),
-    [connectorCatalog, allLobehubSkillServers],
+    [connectorCatalog, allNorthCXSkillServers],
   );
 
   // Remove a Composio connection AND drop its identifier from the agent's
@@ -732,12 +732,12 @@ export const useControls = ({
     ],
   );
 
-  const lobehubSkillItems = useMemo(
+  const northcxSkillItems = useMemo(
     () =>
-      isLobehubSkillEnabled
-        ? lobehubConnections.map(({ provider, server }) => {
+      isNorthCXSkillEnabled
+        ? northcxConnections.map(({ provider, server }) => {
             const icon = (
-              <LobehubSkillIcon
+              <NorthCXSkillIcon
                 icon={provider.icon}
                 label={provider.label}
                 size={SKILL_ICON_SIZE}
@@ -748,11 +748,11 @@ export const useControls = ({
                 identifier={provider.id}
                 sourceLabel={provider.author}
                 title={provider.label}
-                description={t(`tools.lobehubSkill.providers.${provider.id}.description` as any, {
+                description={t(`tools.northcxSkill.providers.${provider.id}.description` as any, {
                   defaultValue: provider.description,
                 })}
                 icon={
-                  <LobehubSkillIcon
+                  <NorthCXSkillIcon
                     icon={provider.icon}
                     label={provider.label}
                     size={DETAIL_ICON_SIZE}
@@ -761,7 +761,7 @@ export const useControls = ({
               />
             );
 
-            if (server.status === LobehubSkillStatus.CONNECTED || server.isConnected) {
+            if (server.status === NorthCXSkillStatus.CONNECTED || server.isConnected) {
               return createManagedSkillItem({
                 badge: <Icon icon={McpIcon} size={ICON_SIZE.xs} />,
                 extraTag: provider.author === BRANDING_NAME ? officialTag : undefined,
@@ -776,7 +776,7 @@ export const useControls = ({
             return {
               key: provider.id, // Use provider.id as key, consistent with pluginId
               label: (
-                <LobehubSkillServerItem
+                <NorthCXSkillServerItem
                   agentId={agentId}
                   icon={icon}
                   label={provider.label}
@@ -788,12 +788,12 @@ export const useControls = ({
             };
           })
         : [],
-    [isLobehubSkillEnabled, lobehubConnections, agentId, t, createManagedSkillItem],
+    [isNorthCXSkillEnabled, northcxConnections, agentId, t, createManagedSkillItem],
   );
 
   const cliConnectorItems = useCliConnectorItems(createManagedSkillItem);
 
-  // Builtin tool list items (excluding Composio and LobeHub Skill)
+  // Builtin tool list items (excluding Composio and NorthCX Skill)
   const builtinItems = useMemo(
     () =>
       filteredBuiltinList.map((item) => {
@@ -808,7 +808,7 @@ export const useControls = ({
         const popoverContent = (
           <ToolItemDetailPopover
             identifier={item.identifier}
-            sourceLabel={t('skillStore.tabs.lobehub')}
+            sourceLabel={t('skillStore.tabs.northcx')}
             title={title}
             description={t(`tools.builtins.${item.identifier}.description` as any, {
               defaultValue: item.meta?.description || '',
@@ -875,7 +875,7 @@ export const useControls = ({
           popoverContent: (
             <ToolItemDetailPopover
               identifier={identifier}
-              sourceLabel={t('skillStore.tabs.lobehub')}
+              sourceLabel={t('skillStore.tabs.northcx')}
               title={title}
               description={t(`tools.builtins.${identifier}.description` as any, {
                 defaultValue: '',
@@ -955,9 +955,9 @@ export const useControls = ({
 
   // Distinguish community plugins and custom plugins.
   // Whitelist `type === 'plugin'` (matching /marketplace/skill/installed) so connected
-  // integrations (Composio/LobeHub Skill gateway plugins with other sources like
+  // integrations (Composio/NorthCX Skill gateway plugins with other sources like
   // 'self'/'builtin') don't leak in here and duplicate the brand-icon items
-  // already rendered under the LobeHub group.
+  // already rendered under the NorthCX group.
   const communityPlugins = list.filter((item) => item.type === 'plugin');
   const customPlugins = list.filter((item) => item.type === 'customPlugin');
 
@@ -1021,9 +1021,9 @@ export const useControls = ({
   };
 
   // Only builtin tools and service integrations belong in this activation picker.
-  const lobehubGroupChildren: ItemType[] = [
+  const northcxGroupChildren: ItemType[] = [
     ...builtinItems,
-    ...lobehubSkillItems,
+    ...northcxSkillItems,
     ...composioServerItems,
     ...cliConnectorItems,
   ];
@@ -1041,7 +1041,7 @@ export const useControls = ({
   // Keep the richer integration row ahead of any installed plugin with the same identifier.
   const seenSkillKeys = new Set<string>();
   const allSkillItems = [
-    ...lobehubGroupChildren,
+    ...northcxGroupChildren,
     ...communityGroupChildren,
     ...customGroupChildren,
   ].filter((item): item is SkillMenuItem => {
@@ -1140,7 +1140,7 @@ export const useControls = ({
     },
     {
       items: filterBySearch(
-        [...lobehubSkillItems, ...composioServerItems].filter((item): item is SkillMenuItem =>
+        [...northcxSkillItems, ...composioServerItems].filter((item): item is SkillMenuItem =>
           activeSkillSet.has(item as SkillMenuItem),
         ),
       ),
@@ -1178,7 +1178,7 @@ export const useControls = ({
         ? 'community'
         : customGroupChildren.includes(item)
           ? 'custom'
-          : 'lobehub',
+          : 'northcx',
       icon: item.optionIcon,
       id: String(item.key),
       unavailableMcp: item.unavailableMcp,

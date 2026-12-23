@@ -13,7 +13,7 @@ const styles = stylex.create({
   list: { overflow: 'hidden', width: '100%', padding: 0 },
   row: {
     paddingBlock: '10px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderBlockStartWidth: { default: null, [stylex.when.siblingBefore(':is(*)')]: '1px' },
     borderBlockStartStyle: { default: null, [stylex.when.siblingBefore(':is(*)')]: 'solid' },
     borderBlockStartColor: {

@@ -186,7 +186,7 @@ const registerHeadingAttribute = (editor: LexicalEditor) =>
  * headless editor through `registerRichListDocument`.
  */
 export class RichListPlugin {
-  static pluginName = 'LobeRichListPlugin';
+  static pluginName = 'NorthCXRichListPlugin';
 
   private cleanup?: () => void;
   private kernel: IEditorKernel;

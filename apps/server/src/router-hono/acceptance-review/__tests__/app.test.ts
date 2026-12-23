@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { randomUUID } from 'node:crypto';
 
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import {
   acceptanceComments,
   acceptances,
@@ -15,7 +15,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type * as ResourceEvents from '@/server/services/resourceEvents';
 
-let serverDB: LobeChatDatabase;
+let serverDB: NorthCXDatabase;
 
 const mocks = vi.hoisted(() => ({
   dispatch: vi.fn(),

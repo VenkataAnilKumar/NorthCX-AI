@@ -1,11 +1,11 @@
-import { LobeHubIdentifier } from '@northcx/builtin-skills/manifests';
-import { LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
+import { NorthCXIdentifier } from '@northcx/builtin-skills/manifests';
+import { NorthCXActivatorIdentifier } from '@northcx/builtin-tool-activator';
 import { AgentBuilderIdentifier } from '@northcx/builtin-tool-agent-builder';
 import { isDesktop } from '@northcx/const';
 import type {
   AgentGroupConfig,
-  LobeToolManifest,
   MemoryContext,
+  NorthCXToolManifest,
   OperationSkillSet,
   PipelineContextMetadata,
   ToolDiscoveryConfig,
@@ -95,7 +95,7 @@ interface ContextEngineeringContext {
    * prefix message. Defaults to `tools`.
    */
   discoveryExcludedToolIds?: string[];
-  discoveryManifests?: Record<string, LobeToolManifest>;
+  discoveryManifests?: Record<string, NorthCXToolManifest>;
   /**
    * Runtime-resolved agent mode. Callers may force chat mode for models without
    * function calling while keeping the stored chatConfig unchanged.
@@ -114,7 +114,7 @@ interface ContextEngineeringContext {
   initialContext?: RuntimeInitialContext;
   inputTemplate?: string;
   /** Tool manifests with systemRole and API definitions */
-  manifests?: LobeToolManifest[];
+  manifests?: NorthCXToolManifest[];
   /** Memory-related context for prompt/runtime behavior */
   memoryContext?: MemoryContext;
   messages: UIChatMessage[];
@@ -259,12 +259,12 @@ export const contextEngineeringDetailed = async ({
         }
       : undefined;
 
-  // Build tool discovery config if lobe-activator is enabled
+  // Build tool discovery config if northcx-activator is enabled
   const enabledToolSet = new Set(tools || []);
-  const isLobeToolsEnabled = enabledToolSet.has(LobeActivatorIdentifier);
+  const isNorthCXToolsEnabled = enabledToolSet.has(NorthCXActivatorIdentifier);
 
   let toolDiscoveryConfig: ToolDiscoveryConfig | undefined;
-  if (isLobeToolsEnabled) {
+  if (isNorthCXToolsEnabled) {
     // Disabled tools and connectors the agent has off are in neither set: the
     // engine dropped their manifests, so listing them would only invite an
     // activation that cannot succeed.
@@ -352,8 +352,8 @@ export const contextEngineeringDetailed = async ({
             ],
         respondingChatConfig.skillActivateMode,
         // Reading another topic (`<refer_topic>` or a raw `tpc_` id) goes through `lh topic view`,
-        // which the lobehub skill teaches.
-        mentionsTopic(messages) ? [LobeHubIdentifier] : undefined,
+        // which the northcx skill teaches.
+        mentionsTopic(messages) ? [NorthCXIdentifier] : undefined,
         autoSkillIds,
         !shareVisitor && enableAgentMode !== false
           ? installedImplicitBuiltinSkillIds(

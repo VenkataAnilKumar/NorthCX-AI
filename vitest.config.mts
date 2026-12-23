@@ -24,10 +24,7 @@ const alias = {
     __dirname,
     './packages/business/model-bank/src/model-config.ts',
   ),
-  '@northcx/business-model-bank': resolve(
-    __dirname,
-    './packages/business/model-bank/src/index.ts',
-  ),
+  '@northcx/business-model-bank': resolve(__dirname, './packages/business/model-bank/src/index.ts'),
   '@emoji-mart/data': resolve(__dirname, './tests/mocks/emojiMartData.mjs'),
   '@emoji-mart/react': resolve(__dirname, './tests/mocks/emojiMartReact.mjs'),
   '@/utils/client/switchLang': resolve(__dirname, './src/utils/client/switchLang'),
@@ -110,17 +107,17 @@ export default defineConfig({
      */
     {
       enforce: 'pre',
-      name: 'stub-lobehub-ui-motion-provider',
+      name: 'stub-northcx-ui-motion-provider',
       resolveId(id, importer) {
         if (!importer || !importer.includes('/@lobehub/ui/')) return null;
         if (id.endsWith('/MotionProvider/index.mjs') || id.endsWith('/MotionProvider/index.js'))
-          return resolve(__dirname, './tests/mocks/lobehubUiMotionProvider.tsx');
+          return resolve(__dirname, './tests/mocks/northcxUiMotionProvider.tsx');
         return null;
       },
     },
     {
       enforce: 'pre',
-      name: 'fix-lobehub-fluent-emoji-style-import',
+      name: 'fix-northcx-fluent-emoji-style-import',
       resolveId(id, importer) {
         if (!importer) return null;
 
@@ -228,13 +225,13 @@ export default defineConfig({
             // Dep optimization bypasses Vite plugins, so mirror the resolveId hacks here.
             plugins: [
               {
-                name: 'stub-lobehub-ui-motion-provider',
+                name: 'stub-northcx-ui-motion-provider',
                 resolveId(source: string, importer: string | undefined) {
                   if (
                     /MotionProvider\/index\.m?js$/.test(source) &&
                     importer?.includes('/@lobehub/ui/')
                   ) {
-                    return resolve(__dirname, './tests/mocks/lobehubUiMotionProvider.tsx');
+                    return resolve(__dirname, './tests/mocks/northcxUiMotionProvider.tsx');
                   }
                   if (
                     source === './style/index.js' &&

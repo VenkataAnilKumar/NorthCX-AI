@@ -25,7 +25,7 @@ import { FileModel } from '@/database/models/file';
 import { VerifyCheckResultModel } from '@/database/models/verifyCheckResult';
 import { VerifyEvidenceModel } from '@/database/models/verifyEvidence';
 import { VerifyRunModel } from '@/database/models/verifyRun';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AiGenerationService } from '@/server/services/aiGeneration';
 import { FileService } from '@/server/services/file';
 
@@ -39,7 +39,7 @@ import { BatchVerdictSchema, type SingleVerdict, SingleVerdictSchema } from './s
 import { VerifyStatusService } from './statusService';
 import { describeThrownError } from './verifierError';
 
-const log = debug('lobe-server:verify-executor');
+const log = debug('northcx-server:verify-executor');
 
 /**
  * Runs a verifier sub-agent (its own agent operation in an isolated thread) to
@@ -90,7 +90,7 @@ const toToulmin = (v: SingleVerdict): ToulminVerdict => ({
 });
 
 export class VerifyExecutorService {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
   private readonly workspaceId?: string;
   private readonly runModel: VerifyRunModel;
@@ -102,7 +102,7 @@ export class VerifyExecutorService {
   private readonly fileService: FileService;
   private readonly aiModelModel: AiModelModel;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;
@@ -306,11 +306,11 @@ export class VerifyExecutorService {
       // round behind the round its gate checks.
       const suggestions = [
         fileGaps.length > 0 &&
-          `Capture and upload the missing evidence (${fileGaps.join(', ')}) to your current run via \`lh acceptance run result submit --operation "$LOBEHUB_OPERATION_ID" --item ${item.id} --type ${fileGaps.length === 1 ? fileGaps[0] : `<${fileGaps.join('|')}>`} --file <path>${fileGaps.includes('video') ? ' --chapters <file>' : ''}\`.`,
+          `Capture and upload the missing evidence (${fileGaps.join(', ')}) to your current run via \`lh acceptance run result submit --operation "$NORTHCX_OPERATION_ID" --item ${item.id} --type ${fileGaps.length === 1 ? fileGaps[0] : `<${fileGaps.join('|')}>`} --file <path>${fileGaps.includes('video') ? ' --chapters <file>' : ''}\`.`,
         // Format alone never covers an execution requirement: an authored
         // example or a bare log carries no execution provenance.
         executionGaps.length > 0 &&
-          `Run the command for real and publish its terminal evidence: \`lh acceptance run evidence capture --out <dir> -- <command>\` (or \`lh acceptance run evidence import\` for output that already ran), then \`lh acceptance run result submit --operation "$LOBEHUB_OPERATION_ID" --item ${item.id} --terminal <dir>\`.`,
+          `Run the command for real and publish its terminal evidence: \`lh acceptance run evidence capture --out <dir> -- <command>\` (or \`lh acceptance run evidence import\` for output that already ran), then \`lh acceptance run result submit --operation "$NORTHCX_OPERATION_ID" --item ${item.id} --terminal <dir>\`.`,
       ].filter(Boolean);
       await this.resultModel.updateByCheckItem(verifyRunId, item.id, {
         completedAt: new Date(),

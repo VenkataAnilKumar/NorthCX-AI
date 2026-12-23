@@ -34,7 +34,7 @@ import {
   workspaceMembers,
   workVersions,
 } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { CHANNEL_TOPIC_TRIGGER } from '../utils/topicVisibility';
 import { getTotalCostByWorkIds } from './work/cost';
 import { sanitizeExternalUrl } from './work/toolResultParsing';
@@ -99,7 +99,7 @@ const toSharedCollection = (
 /** Owner-scoped source for explicitly curated share profiles, not a general resource grant. */
 export class AgentShareProfileModel {
   constructor(
-    private db: LobeChatDatabase,
+    private db: NorthCXDatabase,
     private userId: string,
   ) {}
 

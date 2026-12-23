@@ -33,7 +33,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => ({
         alt={alt}
         className={classNames?.image}
         data-object-fit={objectFit}
-        data-testid="lobe-image"
+        data-testid="northcx-image"
         data-variant={variant}
         src={src}
         style={styles?.image}
@@ -62,7 +62,7 @@ describe('MarkdownImage', () => {
     });
   });
 
-  it('renders remote markdown images with the LobeHub Image component', () => {
+  it('renders remote markdown images with the NorthCX Image component', () => {
     mockUseClientDataSWR.mockReturnValue({});
 
     render(
@@ -76,7 +76,7 @@ describe('MarkdownImage', () => {
       />,
     );
 
-    const image = screen.getByTestId('lobe-image');
+    const image = screen.getByTestId('northcx-image');
     expect(image).toHaveAttribute('src', 'https://example.com/screenshot.png');
     expect(image).toHaveClass('markdown-img');
     expect(image).toHaveStyle({ maxWidth: '100%', width: '320px' });
@@ -92,7 +92,7 @@ describe('MarkdownImage', () => {
     });
   });
 
-  it('resolves relative markdown images and renders the loaded blob through LobeHub Image', () => {
+  it('resolves relative markdown images and renders the loaded blob through NorthCX Image', () => {
     mockUseClientDataSWR.mockReturnValue({
       data: {
         blob: new Blob(['image']),
@@ -110,7 +110,7 @@ describe('MarkdownImage', () => {
       />,
     );
 
-    expect(screen.getByTestId('lobe-image')).toHaveAttribute('src', 'blob:markdown-image');
+    expect(screen.getByTestId('northcx-image')).toHaveAttribute('src', 'blob:markdown-image');
     expect(mockUseClientDataSWR).toHaveBeenCalledWith(
       localFileKeys.preview({
         accept: 'image',
@@ -135,7 +135,7 @@ describe('MarkdownImage', () => {
       />,
     );
 
-    expect(screen.queryByTestId('lobe-image')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('northcx-image')).not.toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'local' })).toBeInTheDocument();
   });
 });

@@ -1,7 +1,7 @@
 import { type AgentTemplate, MarketplaceCategory } from '@/types/agentTemplate';
 import type { DiscoverAssistantItem } from '@/types/discover';
 
-/** What an assistant row or card shows; LobeHub's picks and community agents both map onto it. */
+/** What an assistant row or card shows; NorthCX's picks and community agents both map onto it. */
 export interface MarketAgentSummary {
   author?: string;
   avatar?: string;
@@ -16,7 +16,7 @@ export interface MarketAgentSummary {
   title: string;
 }
 
-/** Order of LobeHub's categories on the page: work first, life last. */
+/** Order of NorthCX's categories on the page: work first, life last. */
 export const AGENT_CATEGORY_ORDER: MarketplaceCategory[] = [
   MarketplaceCategory.ProductManagement,
   MarketplaceCategory.Operations,
@@ -41,7 +41,7 @@ export const AGENT_PREVIEW_COUNT = 4;
 export const isMarketplaceCategory = (value?: string): value is MarketplaceCategory =>
   !!value && (AGENT_CATEGORY_ORDER as string[]).includes(value);
 
-/** LobeHub's own picks carry no author line: they are all official. */
+/** NorthCX's own picks carry no author line: they are all official. */
 export const fromTemplate = (template: AgentTemplate): MarketAgentSummary => ({
   avatar: template.avatar,
   category: template.category,
@@ -72,7 +72,7 @@ export const matchAgent = (agent: MarketAgentSummary, query: string) => {
   );
 };
 
-/** LobeHub's picks by category, in `AGENT_CATEGORY_ORDER`, skipping empty ones. */
+/** NorthCX's picks by category, in `AGENT_CATEGORY_ORDER`, skipping empty ones. */
 export const groupTemplates = (templates: AgentTemplate[]) =>
   AGENT_CATEGORY_ORDER.map((category) => ({
     category,

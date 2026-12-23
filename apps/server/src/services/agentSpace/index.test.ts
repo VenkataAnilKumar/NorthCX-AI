@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { migrateAgentSpace } from './index';
 
@@ -15,7 +15,7 @@ vi.mock('@/database/repositories/agentSpace', () => ({
   },
 }));
 
-const params = { agentId: 'agt_1', db: {} as LobeChatDatabase, userId: 'user-1' };
+const params = { agentId: 'agt_1', db: {} as NorthCXDatabase, userId: 'user-1' };
 
 const batch = (result: {
   done: boolean;

@@ -1,7 +1,7 @@
 import { hasCallableMcpEndpoint, isMarketplaceInstallRunnable } from '@northcx/const';
 import { isSyncedMcpToolVisibleTo } from '@northcx/const/mcpApp';
 import { hasMandatoryApproval } from '@northcx/const/plugin';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { McpElicitationCall } from '@northcx/mcp-elicitation/types';
 import {
   connectorIdentifierCandidates,
@@ -135,7 +135,7 @@ export interface ConnectorExecContext extends ConnectorToolSyncContext {
    * Finds the device a connector bound to one runs on. `undefined`: such a
    * connector's call fails instead of reaching the device.
    */
-  serverDB?: LobeChatDatabase;
+  serverDB?: NorthCXDatabase;
   /** `userId` decides the caller's `mcp_apps` flag. */
   userId?: string | null;
 }

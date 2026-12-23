@@ -8,13 +8,13 @@ import type {
   PushTokenItem,
 } from '../schemas/pushToken';
 import { pushLiveActivities, pushTokens } from '../schemas/pushToken';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 
 export class PushTokenModel {
   private readonly userId: string;
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
 
-  constructor(db: LobeChatDatabase, userId: string) {
+  constructor(db: NorthCXDatabase, userId: string) {
     this.db = db;
     this.userId = userId;
   }
@@ -89,9 +89,9 @@ export class PushTokenModel {
 /** Owner-scoped ActivityKit update-token registry, correlated by opaque activity key. */
 export class PushLiveActivityModel {
   private readonly userId: string;
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
 
-  constructor(db: LobeChatDatabase, userId: string) {
+  constructor(db: NorthCXDatabase, userId: string) {
     this.db = db;
     this.userId = userId;
   }
@@ -185,7 +185,7 @@ export class PushLiveActivityModel {
  * Not bound to a userId — operates across all users at once.
  */
 export async function deletePushTokensByExpoTokens(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   tokens: string[],
 ): Promise<void> {
   if (tokens.length === 0) return;
@@ -200,7 +200,7 @@ export async function deletePushTokensByExpoTokens(
  * Matching owner/device Live Activity registrations are removed atomically.
  */
 export async function deletePushTokenByExpoTokenAndDevice(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   args: { deviceId: string; expoToken: string },
 ): Promise<void> {
   await db.transaction(async (tx) => {

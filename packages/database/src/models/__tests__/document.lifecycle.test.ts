@@ -4,12 +4,12 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { documents, files, knowledgeBases, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { DocumentModel } from '../document';
 import { FileModel } from '../file';
 import { KnowledgeBaseModel } from '../knowledgeBase';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'document-lifecycle-test-user';
 const otherUserId = 'document-lifecycle-test-user-2';

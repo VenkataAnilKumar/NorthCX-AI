@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { randomUUID } from 'node:crypto';
 
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import {
   acceptanceReviews,
   acceptances,
@@ -26,7 +26,7 @@ import {
 } from '@/server/routers/lambda/__tests__/integration/setup';
 import { ProjectReviewService } from '@/server/services/projectReview';
 
-let serverDB: LobeChatDatabase;
+let serverDB: NorthCXDatabase;
 
 vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: async () => serverDB }));
 vi.mock('@/libs/oidc-provider/jwt', () => ({

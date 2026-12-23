@@ -29,8 +29,8 @@ vi.mock('@/server/services/tts', async () => {
     resolveTTSModelRef: (model: string, provider?: string) =>
       provider
         ? { model, provider }
-        : model.startsWith('lobehub/')
-          ? { model: model.slice('lobehub/'.length), provider: 'lobehub' }
+        : model.startsWith('northcx/')
+          ? { model: model.slice('northcx/'.length), provider: 'northcx' }
           : { model, provider: 'openai' },
     TTSProviderError,
     TTSRequestError,
@@ -76,7 +76,7 @@ describe('AudioController.handleSpeech', () => {
   it('returns the audio bytes with usage headers for an OpenAI SDK request', async () => {
     const res = await speech({
       input: '主人，今天也要元气满满哦！',
-      model: 'lobehub/speech-2.8-hd',
+      model: 'northcx/speech-2.8-hd',
       params: { emotion: 'happy', pitch: 2 },
       response_format: 'mp3',
       speed: 1.1,
@@ -85,16 +85,16 @@ describe('AudioController.handleSpeech', () => {
 
     expect(res.status).toBe(200);
     expect(res.headers.get('Content-Type')).toBe('audio/mpeg');
-    expect(res.headers.get('X-LobeHub-Usage-Characters')).toBe('39');
-    expect(res.headers.get('X-LobeHub-Cost')).toBe('0.004524');
-    expect(res.headers.get('X-LobeHub-Provider')).toBe('lobehub');
-    expect(res.headers.get('Access-Control-Expose-Headers')).toContain('X-LobeHub-Cost');
+    expect(res.headers.get('X-NorthCX-Usage-Characters')).toBe('39');
+    expect(res.headers.get('X-NorthCX-Cost')).toBe('0.004524');
+    expect(res.headers.get('X-NorthCX-Provider')).toBe('northcx');
+    expect(res.headers.get('Access-Control-Expose-Headers')).toContain('X-NorthCX-Cost');
     expect(new Uint8Array(await res.arrayBuffer())).toEqual(new Uint8Array([7, 8, 9]));
     expect(synthesizeMock).toHaveBeenCalledWith({
       input: '主人，今天也要元气满满哦！',
       model: 'speech-2.8-hd',
       params: { emotion: 'happy', format: 'mp3', pitch: 2, speed: 1.1 },
-      provider: 'lobehub',
+      provider: 'northcx',
       voice: 'Chinese (Mandarin)_Warm_Girl',
     });
   });
@@ -151,7 +151,7 @@ describe('AudioController.handleSpeech', () => {
 
     const res = await speech({
       input: 'hi',
-      model: 'lobehub/speech-2.8-hd',
+      model: 'northcx/speech-2.8-hd',
       params: { pitch: 13 },
     });
 
@@ -173,7 +173,7 @@ describe('AudioController.handleSpeech', () => {
     });
 
     expect(res.status).toBe(200);
-    expect(res.headers.get('X-LobeHub-Provider')).toBe('elevenlabs');
+    expect(res.headers.get('X-NorthCX-Provider')).toBe('elevenlabs');
     expect(synthesizeMock).toHaveBeenCalledWith({
       input: 'Hello',
       model: 'eleven_multilingual_v2',
@@ -207,7 +207,7 @@ describe('AudioController.handleSpeech', () => {
     const res = await speech({ ...request, input: 'Hello', response_format: 'mp3', speed: 1.2 });
 
     expect(res.status).toBe(200);
-    expect(res.headers.get('X-LobeHub-Provider')).toBe(request.provider);
+    expect(res.headers.get('X-NorthCX-Provider')).toBe(request.provider);
     expect(synthesizeMock).toHaveBeenCalledWith({
       ...request,
       input: 'Hello',
@@ -220,7 +220,7 @@ describe('AudioController.handleSpeech', () => {
       new TTSProviderError('voice id not exist', 'ProviderBizError'),
     );
 
-    const res = await speech({ input: 'hi', model: 'lobehub/speech-2.8-hd', voice: 'nope' });
+    const res = await speech({ input: 'hi', model: 'northcx/speech-2.8-hd', voice: 'nope' });
 
     expect(res.status).toBe(500);
     expect((await res.json()).error).toMatchObject({

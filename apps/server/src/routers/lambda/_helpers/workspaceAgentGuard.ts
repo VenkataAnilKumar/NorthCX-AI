@@ -1,13 +1,13 @@
 import { and, eq } from 'drizzle-orm';
 
 import { agents, chatGroupsAgents } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { notTrashed } from '@/database/utils/softDelete';
 import { assertCanPerformResourceAction } from '@/server/services/resourcePermission';
 
 interface WorkspaceAgentGuardParams {
   agentId?: string;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   groupId?: string | null;
   slug?: string;
   userId: string;
@@ -20,7 +20,7 @@ export const getWorkspaceAgentParentGroupIds = async ({
   workspaceId,
 }: {
   agentId: string;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   workspaceId: string;
 }): Promise<string[]> => {
   const linkedGroups = await db
@@ -49,7 +49,7 @@ export const getWorkspaceGroupVirtualAgentIds = async ({
   groupId,
   workspaceId,
 }: {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   groupId: string;
   workspaceId: string;
 }): Promise<string[]> => {

@@ -25,7 +25,7 @@ const STARTED_MAX_AGE_SECONDS = 30 * 60;
 
 /**
  * How recent the web session must be. Signing in on the app's page returns to the authorization
- * within seconds; an older session was created somewhere else (say, a normal LobeHub sign-in
+ * within seconds; an older session was created somewhere else (say, a normal NorthCX sign-in
  * after abandoning an app link someone else sent), and a later visit to that same link must
  * still ask for confirmation.
  */

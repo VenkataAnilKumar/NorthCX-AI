@@ -200,7 +200,7 @@ export const TRANSCRIPTION_FORMATS = ['json', 'text', 'srt', 'verbose_json', 'vt
 
 /**
  * Form fields of `POST /audio/transcriptions` other than the file, OpenAI's
- * `audio.transcriptions.create` shape plus LobeHub's `provider` and `fileId`.
+ * `audio.transcriptions.create` shape plus NorthCX's `provider` and `fileId`.
  */
 export const TranscriptionFieldsSchema = z
   .object({

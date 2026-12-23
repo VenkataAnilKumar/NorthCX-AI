@@ -25,8 +25,8 @@ import {
  * The runtime is the user-installed DeepSeek Harness CLI (`@deepseek-ai/dsh`)
  * serving its shipped `acp` profile on stdio. That profile — unlike the `sdk`
  * profile — implements `session/resume`, so a conversation continues the same
- * persisted harness session across processes, which is how LobeHub runs every
- * turn. Nothing from `@deepseek-ai/*` ships with LobeHub.
+ * persisted harness session across processes, which is how NorthCX runs every
+ * turn. Nothing from `@deepseek-ai/*` ships with NorthCX.
  */
 
 /** The official DeepSeek Harness CLI executable (`npm i -g @deepseek-ai/dsh`). */
@@ -53,7 +53,7 @@ const isSupportedDshVersion = (version: string | undefined): boolean => {
 };
 
 /**
- * Find a `dsh` that can run LobeHub turns. An older CLI still answers
+ * Find a `dsh` that can run NorthCX turns. An older CLI still answers
  * `--version` but has no `acp` profile, so it is reported unavailable here
  * rather than failing every turn after the agent was created.
  *
@@ -236,7 +236,7 @@ export class DshAcpSession extends AcpAgentSession<DshInitializeResult, DshAcpSe
   protected buildInitializeParams(): unknown {
     return {
       clientCapabilities: { fs: {}, terminal: false },
-      clientInfo: { name: 'lobehub', version: this.options.clientVersion },
+      clientInfo: { name: 'northcx', version: this.options.clientVersion },
       protocolVersion: ACP_PROTOCOL_VERSION,
     };
   }
@@ -309,7 +309,7 @@ export class DshAcpSession extends AcpAgentSession<DshInitializeResult, DshAcpSe
   }
 
   /**
-   * LobeHub runs agents headless. The harness's default `workspace-write`
+   * NorthCX runs agents headless. The harness's default `workspace-write`
    * preset does not ask for workspace edits; anything it still escalates is
    * allowed once, the same unattended policy the other ACP agents use.
    */

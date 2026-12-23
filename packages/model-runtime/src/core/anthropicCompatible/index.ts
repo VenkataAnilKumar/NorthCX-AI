@@ -14,7 +14,7 @@ import type {
   GenerateObjectOptions,
   GenerateObjectPayload,
 } from '../../types';
-import type { ILobeAgentRuntimeErrorType } from '../../types/error';
+import type { INorthCXAgentRuntimeErrorType } from '../../types/error';
 import { AgentRuntimeErrorType } from '../../types/error';
 import { AgentRuntimeError } from '../../utils/createError';
 import { desensitizeUrl } from '../../utils/desensitizeUrl';
@@ -24,7 +24,7 @@ import { resolveMappedModelId } from '../../utils/modelIdMapping';
 import { MODEL_LIST_CONFIGS, processModelList } from '../../utils/modelParse';
 import { RemoteBinaryTooLargeError } from '../../utils/readBlobWithLimit';
 import { ContextExceededPreFlightError } from '../../utils/resolveSafeMaxTokens';
-import type { LobeRuntimeAI } from '../BaseAI';
+import type { NorthCXRuntimeAI } from '../BaseAI';
 import { chatViaMessages } from '../protocols/anthropicMessages/chat';
 import { handleAnthropicError } from '../protocols/anthropicMessages/errors';
 import {
@@ -119,8 +119,8 @@ export interface AnthropicCompatibleFactoryOptions<T extends Record<string, any>
     chatCompletion?: () => boolean;
   };
   errorType?: {
-    bizError: ILobeAgentRuntimeErrorType;
-    invalidAPIKey: ILobeAgentRuntimeErrorType;
+    bizError: INorthCXAgentRuntimeErrorType;
+    invalidAPIKey: INorthCXAgentRuntimeErrorType;
   };
   generateObject?: (
     client: Anthropic,
@@ -356,7 +356,7 @@ export const createAnthropicCompatibleRuntime = <T extends Record<string, any> =
     invalidAPIKey: errorType?.invalidAPIKey || AgentRuntimeErrorType.InvalidProviderAPIKey,
   };
 
-  return class LobeAnthropicCompatibleAI implements LobeRuntimeAI {
+  return class NorthCXAnthropicCompatibleAI implements NorthCXRuntimeAI {
     client!: Anthropic;
 
     private id: string;
@@ -412,7 +412,7 @@ export const createAnthropicCompatibleRuntime = <T extends Record<string, any> =
 
       this.baseURL = finalBaseURL || this.client.baseURL;
       this.id = options.id || provider;
-      this.logPrefix = `lobe-model-runtime:${this.id}`;
+      this.logPrefix = `northcx-model-runtime:${this.id}`;
     }
 
     private withMappedRequestModel<TPayload extends { model?: string }>(

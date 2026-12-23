@@ -247,7 +247,7 @@ const MemberSelectionModal = memo<MemberSelectionModalProps>(
     const isLogin = useUserStore(authSelectors.isLogin);
     const useFetchAgentList = useHomeStore((s) => s.useFetchAgentList);
     useFetchAgentList(open && isLogin);
-    // Builtins (Lobe AI) are listed in the sidebar but can never join a group.
+    // Builtins (NorthCX AI) are listed in the sidebar but can never join a group.
     const agents = useHomeStore((s) =>
       homeAgentListSelectors
         .allAgents(s)

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import type { MusicTrack } from '@northcx/model-runtime';
 import { ssrfSafeFetch } from '@northcx/ssrf-safe-fetch';
 import debug from 'debug';
@@ -9,7 +9,7 @@ import { nanoid } from 'nanoid';
 import { FileService } from '@/server/services/file';
 import { getYYYYmmddHHMMss } from '@/utils/time';
 
-const log = debug('lobe-music:generation-service');
+const log = debug('northcx-music:generation-service');
 
 export interface MusicProcessResult {
   audioKey: string;
@@ -97,7 +97,7 @@ export class MusicGenerationService {
 
   private fileService: FileService;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.fileService = new FileService(db, userId, workspaceId);
   }
 

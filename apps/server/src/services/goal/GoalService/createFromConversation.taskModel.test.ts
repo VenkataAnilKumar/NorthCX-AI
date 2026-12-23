@@ -11,7 +11,7 @@ vi.mock('../manager', () => ({
   }),
 }));
 
-const modelConfig = { model: 'deepseek-flash', provider: 'lobehub' };
+const modelConfig = { model: 'deepseek-flash', provider: 'northcx' };
 
 const setup = () => ({
   create: vi.fn().mockResolvedValue({ goal: { id: 'goal_1' } }),

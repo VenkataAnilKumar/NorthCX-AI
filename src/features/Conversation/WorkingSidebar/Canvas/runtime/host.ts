@@ -24,11 +24,11 @@ export const attachCanvasRuntime = (
   let instanceId: string | undefined;
   const host = frame.ownerDocument.defaultView!;
   const post = (message: Record<string, unknown>) =>
-    frame.contentWindow?.postMessage({ ...message, source: 'lobe-canvas-host' }, '*');
+    frame.contentWindow?.postMessage({ ...message, source: 'northcx-canvas-host' }, '*');
   const onMessage = (event: MessageEvent) => {
     if (
       event.source !== frame.contentWindow ||
-      event.data?.source !== 'lobe-canvas' ||
+      event.data?.source !== 'northcx-canvas' ||
       typeof event.data.instanceId !== 'string'
     )
       return;

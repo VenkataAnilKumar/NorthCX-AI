@@ -73,7 +73,7 @@ export const linkTokenRouter = router({
    * before the user confirms. Does NOT consume the token.
    *
    * Also surfaces `linkedToEmail` when the IM identity is already bound to
-   * a LobeHub account — the page uses it to warn the user before they create
+   * a NorthCX account — the page uses it to warn the user before they create
    * a duplicate that would either fail the unique index or shadow another
    * account's binding. Email is partially masked for privacy.
    *
@@ -124,7 +124,7 @@ export const linkTokenRouter = router({
       }
 
       return {
-        // Set when the IM identity is already linked to some LobeHub account.
+        // Set when the IM identity is already linked to some NorthCX account.
         // The verify-im page compares against the current session email and
         // shows a warning when they don't match.
         linkedToEmail,
@@ -165,7 +165,7 @@ export const linkTokenRouter = router({
       }
 
       // Cross-user conflict: the (platform, tenant, platformUserId) tuple is
-      // already bound to a different LobeHub account. The DB unique index
+      // already bound to a different NorthCX account. The DB unique index
       // would surface this as an opaque "duplicate key" — replace with a
       // user-facing 409 carrying the masked email of the existing owner.
       const existingLink = await MessengerAccountLinkModel.findByPlatformUser(
@@ -231,7 +231,7 @@ export const linkTokenRouter = router({
           workspaceId: agentScope.workspaceId,
         });
       } catch (error) {
-        // Race backstop: the IM identity got bound to another LobeHub user
+        // Race backstop: the IM identity got bound to another NorthCX user
         // between the pre-check above and the upsert. Re-surface as the same
         // friendly 409 the verify-im UI already knows how to render.
         if (error instanceof MessengerAccountLinkConflictError) {

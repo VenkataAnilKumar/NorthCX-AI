@@ -72,7 +72,7 @@ describe('buildRunProjectContextPrompt', () => {
     expect(prompt).toContain('<coordination_rules>');
   });
 
-  it('treats LobeAI as the coordinator of a project whose main agent was cleared', async () => {
+  it('treats NorthCXAI as the coordinator of a project whose main agent was cleared', async () => {
     mocks.findById.mockResolvedValue({
       coordinatorAgentId: null,
       identifier: 'APO',
@@ -136,7 +136,7 @@ describe('buildRunProjectContextPrompt runners', () => {
 
   it('tells the agent where the work can run and what each runner prepares', async () => {
     runnersContext.read.mockResolvedValue({
-      environment: { repositories: [{ url: 'https://github.com/lobehub/lobe-pet' }] },
+      environment: { repositories: [{ url: 'https://github.com/northcx/northcx-pet' }] },
       runners: [{ kind: 'sandbox' }],
     });
 
@@ -144,7 +144,7 @@ describe('buildRunProjectContextPrompt runners', () => {
 
     expect(prompt).toContain('<runners');
     expect(prompt).toContain('1. Cloud sandbox');
-    expect(prompt).toContain('https://github.com/lobehub/lobe-pet');
+    expect(prompt).toContain('https://github.com/northcx/northcx-pet');
   });
 
   it('keeps the rest of the context when the runners cannot be read', async () => {

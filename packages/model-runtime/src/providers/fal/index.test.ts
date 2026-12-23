@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { CreateImagePayload } from '../../types';
 import { clearFalInputSchemaCache } from './catalog';
-import { LobeFalAI, resolveFalImageSize } from './index';
+import { NorthCXFalAI, resolveFalImageSize } from './index';
 
 // Mock the fal client
 vi.mock('@fal-ai/client', () => ({
@@ -30,7 +30,7 @@ const provider = 'fal';
 const bizErrorType = 'ProviderBizError';
 const invalidErrorType = 'InvalidProviderAPIKey';
 
-let instance: LobeFalAI;
+let instance: NorthCXFalAI;
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -41,7 +41,7 @@ beforeEach(() => {
     'fetch',
     vi.fn(async () => new Response('{}', { status: 500 })),
   );
-  instance = new LobeFalAI({ apiKey: 'test-api-key' });
+  instance = new NorthCXFalAI({ apiKey: 'test-api-key' });
 });
 
 afterEach(() => {
@@ -49,11 +49,11 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('LobeFalAI', () => {
+describe('NorthCXFalAI', () => {
   describe('init', () => {
     it('should correctly initialize with an API key', () => {
-      const instance = new LobeFalAI({ apiKey: 'test_api_key' });
-      expect(instance).toBeInstanceOf(LobeFalAI);
+      const instance = new NorthCXFalAI({ apiKey: 'test_api_key' });
+      expect(instance).toBeInstanceOf(NorthCXFalAI);
       expect(mockFal.config).toHaveBeenCalledWith({
         credentials: 'test_api_key',
       });
@@ -61,13 +61,13 @@ describe('LobeFalAI', () => {
 
     it('should throw InvalidProviderAPIKey if no apiKey is provided', () => {
       expect(() => {
-        new LobeFalAI({});
+        new NorthCXFalAI({});
       }).toThrow();
     });
 
     it('should throw InvalidProviderAPIKey if apiKey is undefined', () => {
       expect(() => {
-        new LobeFalAI({ apiKey: undefined });
+        new NorthCXFalAI({ apiKey: undefined });
       }).toThrow();
     });
   });
@@ -114,7 +114,7 @@ describe('LobeFalAI', () => {
     });
 
     it('should use mapped model id for fal endpoint requests', async () => {
-      const mappedInstance = new LobeFalAI({
+      const mappedInstance = new NorthCXFalAI({
         apiKey: 'test-api-key',
         modelIdMapping: { 'logical-fal-image': 'fal-ai/upstream/image-model' },
       });

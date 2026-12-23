@@ -22,7 +22,7 @@ afterEach(() => {
 describe('OAuth completion receipts', () => {
   it('returns only the exact outcome to the initiating user and scope', async () => {
     result.mockResolvedValue({
-      lobeUserId: 'me',
+      northcxUserId: 'me',
       workspaceId: 'ws',
       connectorId: 'c',
       linkId: 'lnk_b',

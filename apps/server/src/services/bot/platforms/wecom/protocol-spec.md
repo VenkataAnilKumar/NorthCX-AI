@@ -83,8 +83,8 @@
 
 | Header                      | 值                                               |
 | --------------------------- | ------------------------------------------------ |
-| `x-lobehub-wecom-timestamp` | 毫秒时间戳，偏差超过 5 分钟拒绝                  |
-| `x-lobehub-wecom-signature` | `hex(HMAC-SHA256(Secret, "<timestamp>.<body>"))` |
+| `x-northcx-wecom-timestamp` | 毫秒时间戳，偏差超过 5 分钟拒绝                  |
+| `x-northcx-wecom-signature` | `hex(HMAC-SHA256(Secret, "<timestamp>.<body>"))` |
 
 将来由外部 gateway 持有连接时，gateway 也必须按这个格式签名。
 
@@ -100,7 +100,7 @@
 
 ### 4.1 流式回复映射（工程选择）
 
-LobeHub 的回复管线没有 token 级流式；平台定义 `supportsMessageEdit: false`，因此开跑时只调 `startTyping`，结束时发一条最终回复。映射为企微原生 stream：
+NorthCX 的回复管线没有 token 级流式；平台定义 `supportsMessageEdit: false`，因此开跑时只调 `startTyping`，结束时发一条最终回复。映射为企微原生 stream：
 
 1. 收到消息时记录该会话最新一条消息的 `req_id`。
 2. `startTyping` / `triggerTyping` → 用这个 `req_id` 打开一个 stream（`finish: false`、内容为空，显示为「正在回复」气泡）。同一会话已有打开的 stream 时不重复打开。

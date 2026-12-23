@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 
 import { MessageModel } from '@/database/models/message';
 
@@ -20,7 +20,7 @@ interface BackgroundSubAgentCheckParams {
    * adds no run to the count.
    */
   continuesThreadId?: string;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   groupId?: string | null;
   /** How to call the tool in the foreground instead, for the refusal text. */
   retryHint: string;

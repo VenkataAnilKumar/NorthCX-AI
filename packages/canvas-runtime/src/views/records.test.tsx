@@ -11,19 +11,20 @@ import { recordViews } from './records';
 beforeAll(() => {
   const hosts = createHostRoot({ onError: vi.fn(), wrap: (children) => children });
   customElements.define(
-    'lobe-avatar',
+    'northcx-avatar',
     defineCanvasElement(
-      CANVAS_COMPONENT_MAP.get('lobe-avatar')!,
-      recordViews['lobe-avatar'],
+      CANVAS_COMPONENT_MAP.get('northcx-avatar')!,
+      recordViews['northcx-avatar'],
       () => hosts,
     ),
   );
 });
 
-describe('lobe-avatar', () => {
+describe('northcx-avatar', () => {
   it('shows the image of a preview blob URL rather than reading it as a name', async () => {
     const main = document.createElement('main');
-    main.innerHTML = '<lobe-avatar name="Ana Ruiz" src="blob:https://app.test/1"></lobe-avatar>';
+    main.innerHTML =
+      '<northcx-avatar name="Ana Ruiz" src="blob:https://app.test/1"></northcx-avatar>';
     await act(async () => {
       document.body.append(main);
     });

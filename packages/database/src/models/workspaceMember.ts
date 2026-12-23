@@ -28,7 +28,7 @@ import {
   workspaceMembers,
   workspaceTeamMembers,
 } from '../schemas/workspace';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { ilikeContains as containsIgnoreCase } from '../utils/like';
 import { memberNicknameSql } from '../utils/workspaceMemberNickname';
 import { ResourcePermissionModel } from './resourcePermission';
@@ -43,10 +43,10 @@ const ASSIGNABLE_MEMBER_ROLES = (['owner', 'admin', 'member', 'viewer'] as const
 );
 
 export class WorkspaceMemberModel {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
 
-  constructor(db: LobeChatDatabase, userId: string) {
+  constructor(db: NorthCXDatabase, userId: string) {
     this.db = db;
     this.userId = userId;
   }

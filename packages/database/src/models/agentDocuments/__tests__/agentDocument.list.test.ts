@@ -4,14 +4,14 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { agents, documents, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { AgentDocumentModel } from '../agentDocument';
 
 const userId = 'agent-document-list-test-user';
 const agentId = 'agent-document-list-test-agent';
 
 let agentDocumentModel: AgentDocumentModel;
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 beforeEach(async () => {
   await serverDB.delete(users);

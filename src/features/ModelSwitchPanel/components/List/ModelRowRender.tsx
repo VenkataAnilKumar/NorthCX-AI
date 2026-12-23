@@ -4,8 +4,8 @@ import { LockIcon } from 'lucide-react';
 import { type AiModelForSelect } from 'model-bank';
 import { memo } from 'react';
 
-import { ProviderIcon } from '@/components/LobeIcons';
 import { ModelItemRender } from '@/components/ModelSelect';
+import { ProviderIcon } from '@/components/NorthCXIcons';
 
 import { useModelEffortLabel } from '../../hooks/useModelEffortLabel';
 import { type ProviderSummary } from '../../types';
@@ -24,7 +24,7 @@ export interface RowFavorite {
   /**
    * The row's provider, set in a Favorites tab that mixes providers, so the same model starred from
    * two providers does not show as two identical rows. Unset when every star comes from one
-   * provider (a LobeHub-only account), where the icon would repeat on every row.
+   * provider (a NorthCX-only account), where the icon would repeat on every row.
    */
   provider?: ProviderSummary;
 }

@@ -4,14 +4,14 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { agentAccounts, agentInboxMessages, agents, topics, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AgentAccountModel } from '../agentAccount';
 import { AgentInboxModel, WAKE_CLAIM_LEASE_SECONDS } from '../agentInbox';
 import { AgentMailModel } from '../agentMail';
 import { SignalModel } from '../signal';
 import { SignalDecisionModel } from '../signalDecision';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'agent-inbox-digest-user';
 const agentId = 'agent-inbox-digest-agent';
@@ -57,7 +57,7 @@ const deliver = async (providerMessageId: string, minutesAgo: number, deferred =
       signalId: signal.id,
       subject: `Subject ${providerMessageId}`,
       text: `Body ${providerMessageId}`,
-      to: [{ address: 'digest@lobe.id' }],
+      to: [{ address: 'digest@mail.example.com' }],
     },
     { userId },
   );
@@ -85,7 +85,7 @@ beforeEach(async () => {
   const account = await new AgentAccountModel(serverDB, userId).create({
     agentId,
     capabilities: { receive: true, send: false },
-    identifier: 'digest@lobe.id',
+    identifier: 'digest@mail.example.com',
     kind: 'mail',
     provider: 'agent-mail',
   });

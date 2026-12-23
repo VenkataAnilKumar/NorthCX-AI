@@ -122,7 +122,7 @@ describe('generateMarkdown', () => {
           content: 'Found parts 1-3\n\n<sub_agent id="thd_1" />',
           createdAt: Date.now(),
           id: 'sub-agent-tool',
-          plugin: { apiName: 'callSubAgent', arguments: '{}', identifier: 'lobe-agent' },
+          plugin: { apiName: 'callSubAgent', arguments: '{}', identifier: 'northcx-agent' },
           role: 'tool',
         },
       ] as UIChatMessage[],

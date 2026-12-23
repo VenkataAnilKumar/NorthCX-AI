@@ -1,6 +1,6 @@
 import * as builtinAgents from '@northcx/builtin-agents';
 import { GroupManagementIdentifier } from '@northcx/builtin-tool-group-management';
-import { LobeAgentIdentifier } from '@northcx/builtin-tool-lobe-agent';
+import { NorthCXAgentIdentifier } from '@northcx/builtin-tool-northcx-agent';
 import { NotebookIdentifier } from '@northcx/builtin-tool-notebook';
 import { PageAgentIdentifier } from '@northcx/builtin-tool-page-agent';
 import { TaskIdentifier } from '@northcx/builtin-tool-task';
@@ -604,23 +604,23 @@ describe('resolveAgentConfig', () => {
         vi.spyOn(agentSelectors.agentSelectors, 'getAgentSlugById').mockReturnValue(() => 'inbox');
       });
 
-      it('should include lobe-agent and Notebook tools in plugins', () => {
+      it('should include northcx-agent and Notebook tools in plugins', () => {
         vi.spyOn(builtinAgents, 'getAgentRuntimeConfig').mockReturnValue({
-          plugins: [LobeAgentIdentifier, NotebookIdentifier],
+          plugins: [NorthCXAgentIdentifier, NotebookIdentifier],
           systemRole: 'Inbox system role',
         });
 
         const result = resolveAgentConfig({ agentId: 'inbox-agent' });
 
-        expect(result.plugins).toContain(LobeAgentIdentifier);
+        expect(result.plugins).toContain(NorthCXAgentIdentifier);
         expect(result.plugins).toContain(NotebookIdentifier);
         expect(result.isBuiltinAgent).toBe(true);
         expect(result.slug).toBe('inbox');
       });
 
-      it('should preserve user plugins while including lobe-agent and Notebook', () => {
+      it('should preserve user plugins while including northcx-agent and Notebook', () => {
         vi.spyOn(builtinAgents, 'getAgentRuntimeConfig').mockReturnValue({
-          plugins: [LobeAgentIdentifier, NotebookIdentifier, 'user-plugin'],
+          plugins: [NorthCXAgentIdentifier, NotebookIdentifier, 'user-plugin'],
           systemRole: 'Inbox system role',
         });
 
@@ -629,7 +629,7 @@ describe('resolveAgentConfig', () => {
           plugins: ['user-plugin'],
         });
 
-        expect(result.plugins).toContain(LobeAgentIdentifier);
+        expect(result.plugins).toContain(NorthCXAgentIdentifier);
         expect(result.plugins).toContain(NotebookIdentifier);
         expect(result.plugins).toContain('user-plugin');
       });
@@ -652,8 +652,8 @@ describe('resolveAgentConfig', () => {
         const getAgentRuntimeConfigSpy = vi
           .spyOn(builtinAgents, 'getAgentRuntimeConfig')
           .mockImplementation((slug, ctx) => ({
-            // This simulates the actual INBOX runtime: [LobeAgentIdentifier, NotebookIdentifier, ...(ctx.plugins || [])]
-            plugins: [LobeAgentIdentifier, NotebookIdentifier, ...(ctx.plugins || [])],
+            // This simulates the actual INBOX runtime: [NorthCXAgentIdentifier, NotebookIdentifier, ...(ctx.plugins || [])]
+            plugins: [NorthCXAgentIdentifier, NotebookIdentifier, ...(ctx.plugins || [])],
             systemRole: 'Inbox system role',
           }));
 
@@ -669,7 +669,7 @@ describe('resolveAgentConfig', () => {
         );
 
         // Verify final plugins include both builtin tools AND user-configured plugins
-        expect(result.plugins).toContain(LobeAgentIdentifier);
+        expect(result.plugins).toContain(NorthCXAgentIdentifier);
         expect(result.plugins).toContain(NotebookIdentifier);
         expect(result.plugins).toContain('web-search');
         expect(result.plugins).toContain('memory');
@@ -993,7 +993,7 @@ describe('resolveAgentConfig', () => {
 
         vi.spyOn(builtinAgents, 'getAgentRuntimeConfig').mockReturnValue({
           chatConfig: { enableHistoryCount: false },
-          plugins: [GroupManagementIdentifier, LobeAgentIdentifier],
+          plugins: [GroupManagementIdentifier, NorthCXAgentIdentifier],
           systemRole: 'You are a group supervisor...',
         });
 
@@ -1028,7 +1028,7 @@ describe('resolveAgentConfig', () => {
       // Mock: getAgentRuntimeConfig for supervisor agent
       vi.spyOn(builtinAgents, 'getAgentRuntimeConfig').mockReturnValue({
         chatConfig: { enableHistoryCount: false },
-        plugins: [GroupManagementIdentifier, LobeAgentIdentifier],
+        plugins: [GroupManagementIdentifier, NorthCXAgentIdentifier],
         systemRole: 'You are a group supervisor...',
       });
 
@@ -1041,7 +1041,7 @@ describe('resolveAgentConfig', () => {
       expect(result.isBuiltinAgent).toBe(true);
       expect(result.slug).toBe('group-supervisor');
       expect(result.plugins).toContain(GroupManagementIdentifier);
-      expect(result.plugins).toContain(LobeAgentIdentifier);
+      expect(result.plugins).toContain(NorthCXAgentIdentifier);
     });
 
     it('should pass groupSupervisorContext to getAgentRuntimeConfig', () => {
@@ -1162,7 +1162,7 @@ describe('resolveAgentConfig', () => {
 
       vi.spyOn(builtinAgents, 'getAgentRuntimeConfig').mockReturnValue({
         chatConfig: { enableHistoryCount: false },
-        plugins: [GroupManagementIdentifier, LobeAgentIdentifier],
+        plugins: [GroupManagementIdentifier, NorthCXAgentIdentifier],
         systemRole: 'Supervisor system role',
       });
 
@@ -1188,23 +1188,26 @@ describe('resolveAgentConfig', () => {
     });
 
     it.each([true, false, undefined])(
-      'keeps saved lobe-agent pins on demand while loading other pins (isSubAgent: %s)',
+      'keeps saved northcx-agent pins on demand while loading other pins (isSubAgent: %s)',
       (isSubAgent) => {
         vi.spyOn(agentSelectors.agentSelectors, 'getAgentConfigById').mockReturnValue(
           () =>
-            ({ ...mockAgentConfig, plugins: [LobeAgentIdentifier, 'plugin-a', 'plugin-b'] }) as any,
+            ({
+              ...mockAgentConfig,
+              plugins: [NorthCXAgentIdentifier, 'plugin-a', 'plugin-b'],
+            }) as any,
         );
         const result = resolveAgentConfig({ agentId: 'test-agent', isSubAgent });
         expect(result.plugins).toEqual(['plugin-a', 'plugin-b']);
       },
     );
 
-    it('injects page-agent in page scope while leaving the saved lobe-agent pin on demand', () => {
+    it('injects page-agent in page scope while leaving the saved northcx-agent pin on demand', () => {
       vi.spyOn(agentSelectors.agentSelectors, 'getAgentConfigById').mockReturnValue(
         () =>
           ({
             ...mockAgentConfig,
-            plugins: ['lobe-agent', 'plugin-a'],
+            plugins: ['northcx-agent', 'plugin-a'],
           }) as any,
       );
       vi.spyOn(builtinAgents, 'getAgentRuntimeConfig').mockReturnValue({
@@ -1218,15 +1221,15 @@ describe('resolveAgentConfig', () => {
       });
 
       expect(result.plugins).toEqual(expect.arrayContaining([PageAgentIdentifier, 'plugin-a']));
-      expect(result.plugins).not.toContain(LobeAgentIdentifier);
+      expect(result.plugins).not.toContain(NorthCXAgentIdentifier);
     });
 
-    it('keeps lobe-agent for builtin agent when isSubAgent is true', () => {
+    it('keeps northcx-agent for builtin agent when isSubAgent is true', () => {
       vi.spyOn(agentSelectors.agentSelectors, 'getAgentSlugById').mockReturnValue(
         () => 'agent-builder',
       );
       vi.spyOn(builtinAgents, 'getAgentRuntimeConfig').mockReturnValue({
-        plugins: ['lobe-agent', 'runtime-plugin'],
+        plugins: ['northcx-agent', 'runtime-plugin'],
         systemRole: 'Runtime system role',
       });
 
@@ -1235,16 +1238,16 @@ describe('resolveAgentConfig', () => {
         isSubAgent: true,
       });
 
-      expect(result.plugins).toContain('lobe-agent');
+      expect(result.plugins).toContain('northcx-agent');
       expect(result.plugins).toContain('runtime-plugin');
     });
 
-    it('should keep lobe-agent for builtin agent when isSubAgent is false', () => {
+    it('should keep northcx-agent for builtin agent when isSubAgent is false', () => {
       vi.spyOn(agentSelectors.agentSelectors, 'getAgentSlugById').mockReturnValue(
         () => 'agent-builder',
       );
       vi.spyOn(builtinAgents, 'getAgentRuntimeConfig').mockReturnValue({
-        plugins: ['lobe-agent', 'runtime-plugin'],
+        plugins: ['northcx-agent', 'runtime-plugin'],
         systemRole: 'Runtime system role',
       });
 
@@ -1253,7 +1256,7 @@ describe('resolveAgentConfig', () => {
         isSubAgent: false,
       });
 
-      expect(result.plugins).toContain('lobe-agent');
+      expect(result.plugins).toContain('northcx-agent');
     });
   });
 
@@ -1267,7 +1270,7 @@ describe('resolveAgentConfig', () => {
         () =>
           ({
             ...mockAgentConfig,
-            plugins: ['plugin-a', 'plugin-b', 'lobe-agent'],
+            plugins: ['plugin-a', 'plugin-b', 'northcx-agent'],
           }) as any,
       );
 
@@ -1333,7 +1336,7 @@ describe('resolveAgentConfig', () => {
         () =>
           ({
             ...mockAgentConfig,
-            plugins: ['lobe-agent', 'plugin-a'],
+            plugins: ['northcx-agent', 'plugin-a'],
           }) as any,
       );
 

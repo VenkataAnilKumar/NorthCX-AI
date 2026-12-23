@@ -2,8 +2,8 @@ import type { NeonDatabase } from 'drizzle-orm/neon-serverless';
 
 import type * as schema from './schemas';
 
-export type LobeChatDatabaseSchema = typeof schema;
+export type NorthCXDatabaseSchema = typeof schema;
 
-export type LobeChatDatabase = NeonDatabase<LobeChatDatabaseSchema>;
+export type NorthCXDatabase = NeonDatabase<NorthCXDatabaseSchema>;
 
-export type Transaction = Parameters<Parameters<LobeChatDatabase['transaction']>[0]>[0];
+export type Transaction = Parameters<Parameters<NorthCXDatabase['transaction']>[0]>[0];

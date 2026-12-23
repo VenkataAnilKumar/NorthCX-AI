@@ -2,7 +2,7 @@ import { RequestTrigger } from '@northcx/types';
 import { and, eq, exists, isNull, ne, notExists, notInArray, or, sql } from 'drizzle-orm';
 
 import { agentEvalDatasets, agents, topics, topicShares, userConnectors } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { CHANNEL_TOPIC_TRIGGER } from '../utils/topicVisibility';
 import { buildWorkspaceWhere, normalizeWorkspaceId } from '../utils/workspace';
 
@@ -15,7 +15,7 @@ import { buildWorkspaceWhere, normalizeWorkspaceId } from '../utils/workspace';
  * resolution uses {@link connectorRunScope}.
  */
 export const connectorAccessScope = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: { userId: string; workspaceId?: string },
   datasetId?: string,
 ) =>
@@ -79,7 +79,7 @@ const sharedRows = (workspaceId: string) =>
  * the scope by naming an agent it does not own.
  */
 const ownersPrivateRows = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId: string,
   agentId: string,
@@ -129,7 +129,7 @@ const ownersPrivateRows = (
  * a caller cannot widen the scope by passing an agent or topic it does not own.
  */
 export const connectorRunScope = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: { userId: string; workspaceId?: string },
   target: ConnectorRunTarget,
 ) => {
@@ -181,7 +181,7 @@ export const connectorRunScope = (
  * agent's topic the private rows stay out.
  */
 export const connectorAgentConfigScope = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: { userId: string; workspaceId?: string },
   agentId?: string,
 ) => {

@@ -2,7 +2,7 @@ import type { AiProviderModelListItem } from 'model-bank';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { AiInfraRepos } from '../index';
 
 const userId = 'test-user-id';
@@ -12,13 +12,13 @@ const mockProviderConfigs = {
 };
 
 vi.mock('@northcx/business-model-bank/model-config', async () => {
-  const { LOBE_DEFAULT_MODEL_LIST } = await import('model-bank');
+  const { NORTHCX_DEFAULT_MODEL_LIST } = await import('model-bank');
   return {
-    loadModels: vi.fn().mockResolvedValue(LOBE_DEFAULT_MODEL_LIST),
+    loadModels: vi.fn().mockResolvedValue(NORTHCX_DEFAULT_MODEL_LIST),
   };
 });
 
-let serverDB: LobeChatDatabase;
+let serverDB: NorthCXDatabase;
 let repo: AiInfraRepos;
 
 beforeAll(async () => {
@@ -162,7 +162,7 @@ describe('AiInfraRepos', () => {
     });
 
     it('should filter hidden builtin models before applying pagination', async () => {
-      const providerId = 'lobehub';
+      const providerId = 'northcx';
       const builtinModels = [
         { enabled: true, id: 'hidden-chat-model', type: 'chat', visible: false },
         { enabled: true, id: 'deepseek-v4-pro', type: 'chat' },

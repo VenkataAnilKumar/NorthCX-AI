@@ -12,7 +12,7 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import {
   purgeExpiredTopicCommentModeration,
   TOPIC_COMMENT_MESSAGE_NOT_IN_TOPIC,
@@ -40,7 +40,7 @@ const issueMessage = (messageId: string): typeof messages.$inferInsert => ({
   workspaceId: workspaceAId,
 });
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const authorId = 'tc-author';
 const memberId = 'tc-member';

@@ -387,7 +387,7 @@ export interface AgentRunRequestMessage {
   /** Whether the agent keeps its own tools next to `callerTools`; see `POST /runs`. */
   builtinTools?: HeteroBuiltinTools;
   /**
-   * Tools the run's API caller executes itself, mounted on `lobe_cc`. Only sent
+   * Tools the run's API caller executes itself, mounted on `northcx_cc`. Only sent
    * to a client advertising `hetero-caller-tools-v1`.
    */
   callerTools?: HeteroCallerTool[];
@@ -403,7 +403,7 @@ export interface AgentRunRequestMessage {
     mode: 'balanced' | 'pinned';
   };
   /**
-   * Claude Code launch source. The server sends `lobehub` when enabled and an
+   * Claude Code launch source. The server sends `northcx` when enabled and an
    * empty string to use Claude Code's default. Omitted by older servers.
    */
   claudeCodeEntrypoint?: string;
@@ -488,7 +488,7 @@ export interface AgentRunRequestMessage {
   /**
    * Appended to the agent's own system prompt (Claude Code only), unlike
    * `systemContext`, which opens the user's turn: the agent's core
-   * instruction after LobeHub's rules. Optional — an older server sends none
+   * instruction after NorthCX's rules. Optional — an older server sends none
    * and an older `lh` ignores it.
    */
   systemPrompt?: string;
@@ -507,7 +507,7 @@ export interface AgentRunRequestMessage {
 // ─── Tunnel registry ───
 //
 // A registration maps an opaque slug to one device + port, and gives the tunnel
-// its public hostname `<port>--<slug>.lobe.sh`. The registry lives in the
+// its public hostname `<port>--<slug>.tunnel.example.com`. The registry lives in the
 // gateway; the server creates, lists and revokes entries through the admin API.
 
 export interface GatewayTunnelRegistration {
@@ -516,7 +516,7 @@ export interface GatewayTunnelRegistration {
   createdBy: string;
   deviceId: string;
   expiresAt?: number;
-  /** Public hostname, e.g. `3000--x7k2p9q8.lobe.sh`. */
+  /** Public hostname, e.g. `3000--x7k2p9q8.tunnel.example.com`. */
   hostname?: string;
   port: number;
   /** Owning principal — the gateway routing key (`user:<id>` / `workspace:<id>`). */
@@ -611,7 +611,7 @@ export interface TunnelCloseMessage {
  * `token`: apps behind a tunnel use `?token=` themselves (Vite's HMR socket).
  * Mirrors `device-gateway/src/types.ts`.
  */
-export const TUNNEL_TOKEN_PARAM = '__lobe_tunnel_token';
+export const TUNNEL_TOKEN_PARAM = '__northcx_tunnel_token';
 
 /** Largest WebSocket message relayed either way; bigger closes with 1009. */
 export const TUNNEL_WS_MAX_MESSAGE = 1024 * 1024;

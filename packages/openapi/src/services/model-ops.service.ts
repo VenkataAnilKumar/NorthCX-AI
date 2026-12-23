@@ -2,7 +2,7 @@ import { TRPCError } from '@trpc/server';
 import { HTTPException } from 'hono/http-exception';
 
 import { AiModelModel } from '@/database/models/aiModel';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { aiModelRouter } from '@/server/routers/lambda/aiModel';
 
 import { BaseService } from '../common/base.service';
@@ -48,7 +48,7 @@ const foldAbilityFlags = (model: BatchModelItem) => {
 export class ModelOpsService extends BaseService {
   private readonly ctx: { userId: string; workspaceId?: string };
 
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
     this.ctx = { userId: this.userId, workspaceId };
   }

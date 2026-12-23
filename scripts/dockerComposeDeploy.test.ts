@@ -48,7 +48,7 @@ describe.each(['deploy', 'dev'])('%s docker-compose rustfs-init', (directory) =>
     // Without a bucket CORS rule RustFS answers the preflight without Access-Control-Allow-*
     // headers, so the browser blocks the presigned PUT and in-chat uploads silently fail.
     const corsStep = rustfsInit.command.match(
-      /printf "%s" "(<CORSConfiguration>.*?<\/CORSConfiguration>)" \| rc bucket cors set "rustfs\/lobe" -;/,
+      /printf "%s" "(<CORSConfiguration>.*?<\/CORSConfiguration>)" \| rc bucket cors set "rustfs\/northcx" -;/,
     );
 
     expect(corsStep).not.toBeNull();
@@ -61,7 +61,7 @@ describe.each(['deploy', 'dev'])('%s docker-compose rustfs-init', (directory) =>
   });
 
   it('applies the CORS rule after the bucket exists', () => {
-    expect(rustfsInit.command.indexOf('rc mb "rustfs/lobe"')).toBeLessThan(
+    expect(rustfsInit.command.indexOf('rc mb "rustfs/northcx"')).toBeLessThan(
       rustfsInit.command.indexOf('rc bucket cors set'),
     );
   });
@@ -86,7 +86,7 @@ describe('deploy docker-compose optional Elasticsearch', () => {
         true,
       );
     }
-    expect(compose.services.lobe.depends_on).not.toHaveProperty('elasticsearch');
+    expect(compose.services.northcx.depends_on).not.toHaveProperty('elasticsearch');
   });
 
   it('keeps the backfill and sync services usable against an external Elasticsearch', () => {
@@ -110,7 +110,7 @@ describe('deploy docker-compose optional Elasticsearch', () => {
     const version = (elasticsearch.build as { args: Record<string, string> }).args
       .ELASTICSEARCH_VERSION;
     // The local tag carries the same version so bumping it triggers a rebuild on `up`.
-    expect(elasticsearch.image).toBe(`lobehub-elasticsearch-icu:${version}`);
+    expect(elasticsearch.image).toBe(`northcx-elasticsearch-icu:${version}`);
     expect(elasticsearchDockerfile).toContain(
       'FROM docker.elastic.co/elasticsearch/elasticsearch:${ELASTICSEARCH_VERSION}',
     );
@@ -145,13 +145,13 @@ describe('deploy docker-compose optional Elasticsearch', () => {
     expect(reindex.command).toEqual(['--status']);
     expect(reindex.environment).toContain('ES_REINDEX_STATE_DIR=/app/.elasticsearch-reindex');
     expect(reindex.volumes).toContain('fts-search-reindex-state:/app/.elasticsearch-reindex');
-    expect(compose.services.lobe.volumes).toContain(
+    expect(compose.services.northcx.volumes).toContain(
       'fts-search-reindex-state:/app/.elasticsearch-reindex',
     );
     expect(compose.volumes).toHaveProperty('fts-search-reindex-state');
     // The image pre-creates the checkpoint mountpoint so the named volume inherits nextjs ownership.
     expect(dockerfile).toContain('mkdir -p /app/.elasticsearch-reindex');
-    expect(compose.services.lobe.environment).toContain(
+    expect(compose.services.northcx.environment).toContain(
       'ES_REINDEX_STATE_DIR=/app/.elasticsearch-reindex',
     );
 
@@ -175,7 +175,7 @@ describe('deploy docker-compose optional Elasticsearch', () => {
   });
 
   it('never switches the search provider on behalf of the operator', () => {
-    for (const service of [elasticsearch, reindex, sync, compose.services.lobe]) {
+    for (const service of [elasticsearch, reindex, sync, compose.services.northcx]) {
       expect(
         service.environment?.some((entry) => entry.startsWith('FTS_SEARCH_PROVIDER=')),
       ).toBeFalsy();
@@ -188,7 +188,7 @@ describe('deploy docker-compose optional Elasticsearch', () => {
     expect(envExample).toContain('# COMPOSE_PROFILES=elasticsearch,elasticsearch-sync\n');
     expect(envExample).toContain('# ES_URL=http://elasticsearch:9200\n');
     expect(envExample).toContain('# ES_ALLOW_INSECURE_HTTP=true\n');
-    expect(envExample).toContain('# ES_INDEX_NAMESPACE=lobehub\n');
+    expect(envExample).toContain('# ES_INDEX_NAMESPACE=northcx\n');
     expect(envExample).not.toMatch(/^#?\s*ES_API_KEY=/m);
     // Every optional line stays commented so the default deployment ignores the whole block.
     expect(envExample).not.toMatch(/^(COMPOSE_PROFILES|ES_[A-Z_]+)=/m);
@@ -198,7 +198,7 @@ describe('deploy docker-compose optional Elasticsearch', () => {
 describe('deploy docker-compose first start', () => {
   it('reports PostgreSQL healthy only once it accepts TCP connections', () => {
     // First-time initialization runs a temporary server on the Unix socket only. A socket probe
-    // passed there, LobeHub started early, and its migrations failed with ECONNREFUSED until the
+    // passed there, NorthCX started early, and its migrations failed with ECONNREFUSED until the
     // container had restarted several times.
     const { healthcheck } = compose.services.postgresql;
 
@@ -209,7 +209,7 @@ describe('deploy docker-compose first start', () => {
   it('preloads every library the ParadeDB first-start bootstrap needs', () => {
     // The image bootstrap runs CREATE EXTENSION pg_cron under `set -e`. Preloading only pg_search
     // aborted initialization, the container restarted, and the first `docker compose up` failed
-    // with "container lobe-postgres is unhealthy" before LobeHub started.
+    // with "container northcx-postgres is unhealthy" before NorthCX started.
     const preload = compose.services.postgresql
       .command!.find((argument) => argument.startsWith('shared_preload_libraries='))!
       .split('=')[1]
@@ -221,7 +221,7 @@ describe('deploy docker-compose first start', () => {
 
 describe('deploy docker-compose app', () => {
   it('builds the app from this repository instead of downloading a published image', () => {
-    expect(compose.services.lobe).toMatchObject({ build: '../..', image: 'northcx-workspace' });
+    expect(compose.services.northcx).toMatchObject({ build: '../..', image: 'northcx-workspace' });
     expect(compose.services).not.toHaveProperty('gateway');
   });
 });

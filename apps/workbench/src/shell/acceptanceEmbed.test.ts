@@ -48,7 +48,7 @@ describe('acceptance embed URL contract', () => {
 describe('acceptance embed message validation', () => {
   const parentWindow = {} as Window;
   const validMessage = {
-    data: { locale: 'de-DE', theme: 'dark', type: 'lobehub:acceptance:configure' },
+    data: { locale: 'de-DE', theme: 'dark', type: 'northcx:acceptance:configure' },
     origin: 'https://parent.example',
     source: parentWindow,
   } as Pick<MessageEvent, 'data' | 'origin' | 'source'>;
@@ -56,7 +56,7 @@ describe('acceptance embed message validation', () => {
   it('accepts a complete configuration from the exact trusted parent', () => {
     expect(
       parseAcceptanceConfigureMessage(validMessage, parentWindow, 'https://parent.example'),
-    ).toEqual({ locale: 'de-DE', theme: 'dark', type: 'lobehub:acceptance:configure' });
+    ).toEqual({ locale: 'de-DE', theme: 'dark', type: 'northcx:acceptance:configure' });
   });
 
   it('rejects untrusted origins, sources, and invalid values', () => {
@@ -104,7 +104,7 @@ describe('acceptance embed message validation', () => {
     const update = vi.fn();
 
     applyAcceptanceConfiguration(
-      { locale: 'ar', theme: 'dark', type: 'lobehub:acceptance:configure' },
+      { locale: 'ar', theme: 'dark', type: 'northcx:acceptance:configure' },
       document.documentElement,
       update,
     );
@@ -113,7 +113,7 @@ describe('acceptance embed message validation', () => {
     expect(update).toHaveBeenCalledWith({
       locale: 'ar',
       theme: 'dark',
-      type: 'lobehub:acceptance:configure',
+      type: 'northcx:acceptance:configure',
     });
     expect(localStorage.getItem('theme')).toBe('light');
   });

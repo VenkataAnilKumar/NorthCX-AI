@@ -4,7 +4,7 @@ import { ActivatorExecutionRuntime, type ToolManifestInfo } from '../index';
 
 const webBrowsingManifest: ToolManifestInfo = {
   apiDescriptions: [{ description: 'Search the web.', name: 'search' }],
-  identifier: 'lobe-web-browsing',
+  identifier: 'northcx-web-browsing',
   name: 'Web Browsing',
 };
 
@@ -14,7 +14,7 @@ const buildRuntime = () =>
   new ActivatorExecutionRuntime({
     service: {
       explainNotFound: (identifier) =>
-        identifier === 'lobe-remote-device' ? LOCK_REASON : undefined,
+        identifier === 'northcx-remote-device' ? LOCK_REASON : undefined,
       getActivatedToolIds: () => [],
       getToolManifests: vi.fn(async (identifiers: string[]) =>
         [webBrowsingManifest].filter((m) => identifiers.includes(m.identifier)),
@@ -30,23 +30,23 @@ describe('ActivatorExecutionRuntime.activateTools — withheld tools', () => {
     // lives only in the text is lost there, and the model is left with a bare
     // "Not found" for a tool it can see is installed.
     const result = await buildRuntime().activateTools({
-      identifiers: ['lobe-web-browsing', 'lobe-remote-device', 'nonexistent'],
+      identifiers: ['northcx-web-browsing', 'northcx-remote-device', 'nonexistent'],
       reason: 'test',
     });
 
-    expect(result.content).toContain(`Not available: lobe-remote-device. ${LOCK_REASON}`);
+    expect(result.content).toContain(`Not available: northcx-remote-device. ${LOCK_REASON}`);
     expect(result.content).toContain('Not found: nonexistent');
     expect(result.state?.notAvailable).toEqual([
-      { identifier: 'lobe-remote-device', reason: LOCK_REASON },
+      { identifier: 'northcx-remote-device', reason: LOCK_REASON },
     ]);
     // `notFound` stays the full list of what could not be activated: the
     // inspector counts it, and older readers know no other field.
-    expect(result.state?.notFound).toEqual(['lobe-remote-device', 'nonexistent']);
+    expect(result.state?.notFound).toEqual(['northcx-remote-device', 'nonexistent']);
   });
 
   it('leaves `notAvailable` empty when the host explains nothing', async () => {
     const result = await buildRuntime().activateTools({
-      identifiers: ['lobe-web-browsing', 'nonexistent'],
+      identifiers: ['northcx-web-browsing', 'nonexistent'],
       reason: 'test',
     });
 

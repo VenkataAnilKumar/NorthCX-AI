@@ -176,7 +176,7 @@ describe('planMachineRecovery', () => {
 
   it('gates a broken setup at once, naming what to fix', () => {
     const plan = planMachineRecovery({
-      error: 'Working directory does not exist: /Users/user/CodeProjects/LobeHub/lobehub',
+      error: 'Working directory does not exist: /Users/user/CodeProjects/NorthCX/northcx',
       now: FAILED_AT,
       runs: [run('failed', FAILED_AT)],
       taskUpdatedAt: FAILED_AT,
@@ -184,7 +184,7 @@ describe('planMachineRecovery', () => {
     expect(plan).toEqual({
       action: 'gate',
       reason:
-        'Setup problem: Working directory does not exist: /Users/user/CodeProjects/LobeHub/lobehub. Create /Users/user/CodeProjects/LobeHub/lobehub on the device the agent runs on, or point the agent at a working directory that exists there',
+        'Setup problem: Working directory does not exist: /Users/user/CodeProjects/NorthCX/northcx. Create /Users/user/CodeProjects/NorthCX/northcx on the device the agent runs on, or point the agent at a working directory that exists there',
     });
   });
 

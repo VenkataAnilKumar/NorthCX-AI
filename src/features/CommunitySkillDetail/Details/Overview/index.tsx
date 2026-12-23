@@ -35,7 +35,7 @@ const styles = stylex.create({
   relatedGrid: {
     display: 'grid',
     gridTemplateColumns: { default: 'repeat(2, minmax(0, 1fr))', [media.sm]: '1fr' },
-    gap: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
   },
   sectionLabel: {
     margin: '0',

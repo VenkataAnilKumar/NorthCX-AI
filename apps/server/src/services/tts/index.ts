@@ -3,12 +3,12 @@ import { countTextToSpeechCharacters } from '@northcx/model-runtime';
 import type { ModelUsage } from '@northcx/types';
 import { AgentRuntimeErrorType, RequestTrigger } from '@northcx/types';
 import type { AITTSModelCard, TTSAudioFormat } from 'model-bank';
-import { LOBE_DEFAULT_MODEL_LIST, TTS_AUDIO_MIME_TYPES, validateTTSParams } from 'model-bank';
+import { NORTHCX_DEFAULT_MODEL_LIST, TTS_AUDIO_MIME_TYPES, validateTTSParams } from 'model-bank';
 import { ModelProvider } from 'model-bank/modelProvider';
 import { getDefaultModelProviderList } from 'model-bank/modelProviders';
 
 import { AiModelModel } from '@/database/models/aiModel';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 
 /**
@@ -149,11 +149,13 @@ export const findTTSModelCard = (
   provider: string,
   model: string,
 ): (AITTSModelCard & { providerId?: string }) | undefined => {
-  const cards = LOBE_DEFAULT_MODEL_LIST.filter((card) => card.type === 'tts' && card.id === model);
+  const cards = NORTHCX_DEFAULT_MODEL_LIST.filter(
+    (card) => card.type === 'tts' && card.id === model,
+  );
   const own = cards.find((card) => card.providerId === provider);
   if (own) return own as AITTSModelCard & { providerId?: string };
 
-  // A built-in provider (e.g. the LobeHub provider) serves vendor models under their own ids,
+  // A built-in provider (e.g. the NorthCX provider) serves vendor models under their own ids,
   // so it borrows the vendor card. A user-created custom provider's `s1` or `tts-1` is its
   // own model and must not inherit another vendor's limits, params or default voice.
   return (KNOWN_PROVIDERS.has(provider) ? cards[0] : undefined) as
@@ -162,7 +164,7 @@ export const findTTSModelCard = (
 
 /**
  * Splits a public-API model reference into provider and model. An explicit provider wins;
- * otherwise a leading known provider id (`lobehub/speech-2.8-hd`) is taken as the provider,
+ * otherwise a leading known provider id (`northcx/speech-2.8-hd`) is taken as the provider,
  * so model ids that contain a slash themselves (`FunAudioLLM/CosyVoice2-0.5B`) stay whole.
  * A bare id falls back to the provider of its built-in card, then to OpenAI.
  */
@@ -177,7 +179,9 @@ export const resolveTTSModelRef = (
     return { model: modelRef.slice(slash + 1), provider: modelRef.slice(0, slash) };
   }
 
-  const card = LOBE_DEFAULT_MODEL_LIST.find((item) => item.type === 'tts' && item.id === modelRef);
+  const card = NORTHCX_DEFAULT_MODEL_LIST.find(
+    (item) => item.type === 'tts' && item.id === modelRef,
+  );
   return { model: modelRef, provider: card?.providerId ?? ModelProvider.OpenAI };
 };
 
@@ -188,7 +192,7 @@ export const resolveTTSModelRef = (
  */
 export class TTSService {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}
@@ -198,7 +202,7 @@ export class TTSService {
 
     const card = findTTSModelCard(provider, model);
 
-    // Capped by the model's vendor, so the LobeHub provider routing an ElevenLabs model is
+    // Capped by the model's vendor, so the NorthCX provider routing an ElevenLabs model is
     // capped too. Counted in Unicode characters, as billing does: an emoji is one, not two.
     const capped =
       INLINE_INPUT_CAPPED_PROVIDERS.has(provider) ||

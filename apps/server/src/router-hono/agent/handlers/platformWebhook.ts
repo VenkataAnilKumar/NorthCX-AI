@@ -4,7 +4,7 @@ import type { Context } from 'hono';
 import { getBotMessageRouter } from '@/server/services/bot';
 import { after } from '@/server/utils/scheduleAfterResponse';
 
-const log = debug('lobe-server:bot:webhook-route');
+const log = debug('northcx-server:bot:webhook-route');
 
 /**
  * Unified webhook endpoint for Chat SDK bot platforms. Handles both:

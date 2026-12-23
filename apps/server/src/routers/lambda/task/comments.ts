@@ -4,7 +4,7 @@ import { z } from 'zod';
 import type { TaskCommentActivityRecipient } from '@/business/server/task/notifyTaskCommentActivity';
 import { notifyTaskCommentActivity } from '@/business/server/task/notifyTaskCommentActivity';
 import type { TaskModel } from '@/database/models/task';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { router } from '@/libs/trpc/lambda';
 import { assertAssigneeAgentBelongsToUser } from '@/server/services/task/patchValidation';
 import { resolveTaskOrThrow } from '@/server/services/task/utils';
@@ -57,7 +57,7 @@ function isTaskHiddenFrom(
 }
 
 interface TaskNotificationCtx {
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   taskModel: TaskModel;
   workspaceId: string;
 }

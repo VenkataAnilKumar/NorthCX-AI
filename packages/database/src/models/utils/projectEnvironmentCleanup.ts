@@ -1,7 +1,7 @@
 import { count, eq, sql } from 'drizzle-orm';
 
 import { environmentInstances, environments, projectEnvironments } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 /**
  * Clears the way for an account or workspace deletion through the environments
@@ -23,7 +23,7 @@ import type { LobeChatDatabase } from '../../type';
  * `restrict`, which is checked per statement.
  */
 export const releaseProjectEnvironments = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: { userId: string } | { workspaceId: string },
 ) => {
   if ('userId' in scope) {
@@ -60,7 +60,7 @@ export const releaseProjectEnvironments = async (
  * of its own (`<name> (<id prefix>)`), since its project-derived name may
  * already belong to a standalone environment of the same creator.
  */
-export const releaseProjectEnvironment = async (db: LobeChatDatabase, projectId: string) => {
+export const releaseProjectEnvironment = async (db: NorthCXDatabase, projectId: string) => {
   const [own] = await db
     .select()
     .from(environments)

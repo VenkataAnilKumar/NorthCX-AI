@@ -2,14 +2,14 @@ import type { UserMemoryContext, UserMemoryContextInsert } from '@northcx/types'
 import { and, desc, eq } from 'drizzle-orm';
 
 import { userMemories, userMemoriesContexts } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { buildUserMemoryWhere } from './where';
 
 export class UserMemoryContextModel {
   private userId: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
 
-  constructor(db: LobeChatDatabase, userId: string) {
+  constructor(db: NorthCXDatabase, userId: string) {
     this.userId = userId;
     this.db = db;
   }

@@ -11,7 +11,7 @@ import { getServerConfigStoreState, serverConfigSelectors } from '@/store/server
 import { useToolStore } from '@/store/tool';
 import {
   composioStoreSelectors,
-  lobehubSkillStoreSelectors,
+  northcxSkillStoreSelectors,
   pluginSelectors,
   toolSelectors,
 } from '@/store/tool/selectors';
@@ -45,7 +45,7 @@ export class PluginInternalsActionImpl {
     const manifests: Record<string, ToolManifest> = {};
 
     // Track source for each identifier
-    const sourceMap: Record<string, 'builtin' | 'mcp' | 'composio' | 'lobehubSkill'> = {};
+    const sourceMap: Record<string, 'builtin' | 'mcp' | 'composio' | 'northcxSkill'> = {};
 
     // Get all installed plugins (all treated as MCP now)
     const installedPlugins = pluginSelectors.confirmedInstalledPlugins(toolStoreState);
@@ -72,7 +72,7 @@ export class PluginInternalsActionImpl {
     }
 
     // Get all Composio tools
-    const composioTools = composioStoreSelectors.composioAsLobeTools(toolStoreState);
+    const composioTools = composioStoreSelectors.composioAsNorthCXTools(toolStoreState);
     for (const tool of composioTools) {
       if (tool.manifest) {
         manifests[tool.identifier] = tool.manifest as ToolManifest;
@@ -80,12 +80,12 @@ export class PluginInternalsActionImpl {
       }
     }
 
-    // Get all LobeHub Skill tools
-    const lobehubSkillTools = lobehubSkillStoreSelectors.lobehubSkillAsLobeTools(toolStoreState);
-    for (const tool of lobehubSkillTools) {
+    // Get all NorthCX Skill tools
+    const northcxSkillTools = northcxSkillStoreSelectors.northcxSkillAsNorthCXTools(toolStoreState);
+    for (const tool of northcxSkillTools) {
       if (tool.manifest) {
         manifests[tool.identifier] = tool.manifest as ToolManifest;
-        sourceMap[tool.identifier] = 'lobehubSkill';
+        sourceMap[tool.identifier] = 'northcxSkill';
       }
     }
 

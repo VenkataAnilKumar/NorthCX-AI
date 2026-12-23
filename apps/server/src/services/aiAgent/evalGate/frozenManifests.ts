@@ -1,4 +1,4 @@
-import type { LobeToolManifest } from '@northcx/context-engine';
+import type { NorthCXToolManifest } from '@northcx/context-engine';
 import { generateToolsFromManifest } from '@northcx/context-engine';
 
 import { dropToolFromSet } from '../shareGate/toolSetMutation';
@@ -7,7 +7,7 @@ import type { ShareGateToolSet } from '../shareGate/types';
 /** Restore the case contract after ordinary device/builtin discovery. Only execution is mocked. */
 export const applyFrozenEvalManifests = (
   toolSet: ShareGateToolSet,
-  manifests: readonly LobeToolManifest[],
+  manifests: readonly NorthCXToolManifest[],
 ): void => {
   for (const manifest of manifests) {
     const { identifier } = manifest;

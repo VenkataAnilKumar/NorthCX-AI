@@ -35,8 +35,8 @@ const styles = stylex.create({
     borderBlockStartStyle: 'solid',
     borderBlockStartWidth: 1,
     display: 'flex',
-    gap: densityTokens['--lobe-density-content-gap'],
-    paddingBlock: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
+    paddingBlock: densityTokens['--northcx-density-content-gap'],
     paddingInline: 24,
   },
   frame: {
@@ -52,7 +52,7 @@ const styles = stylex.create({
     borderBlockEndWidth: 1,
     display: 'flex',
     gap: 8,
-    paddingBlock: densityTokens['--lobe-density-content-gap'],
+    paddingBlock: densityTokens['--northcx-density-content-gap'],
     paddingInline: 24,
   },
   // Sized by its content and shrunk to the frame's max height: a zero basis

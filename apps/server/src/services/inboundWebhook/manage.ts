@@ -19,7 +19,7 @@ import {
   InboundWebhookModel,
 } from '@/database/models/inboundWebhook';
 import { WorkspaceAuditLogModel } from '@/database/models/workspaceAuditLog';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { assertAgentUsableBy } from '@/database/utils/agent-access';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { redisService } from '@/server/services/redis';
@@ -116,7 +116,7 @@ export class InboundWebhookManager {
   private readonly model: InboundWebhookModel;
 
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly scope: InboundWebhookManageScope,
   ) {
     this.model = new InboundWebhookModel(db, scope.userId, scope.workspaceId ?? undefined);

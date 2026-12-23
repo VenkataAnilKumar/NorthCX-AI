@@ -61,7 +61,7 @@ import {
   acceptsMemberRuntimeEndOf,
 } from './utils';
 
-const log = debug('lobe-server:ai-agent-router');
+const log = debug('northcx-server:ai-agent-router');
 
 const SubmitWorktreeTurnSchema = z.object({
   agentId: z.string().min(1),

@@ -30,10 +30,10 @@ const OWNER = 'r8-label-owner';
 const STRANGER = 'r8-label-stranger';
 
 const KEYS = {
-  chatOnly: 'sk-lh-r8labelchatonly1',
-  ownerRead: 'sk-lh-r8labelownerread',
-  ownerWrite: 'sk-lh-r8labelownerwrit',
-  stranger: 'sk-lh-r8labelstranger1',
+  chatOnly: 'sk-ncx-r8labelchatonly1',
+  ownerRead: 'sk-ncx-r8labelownerread',
+  ownerWrite: 'sk-ncx-r8labelownerwrit',
+  stranger: 'sk-ncx-r8labelstranger1',
 } as const;
 
 const create = (body: Record<string, unknown>, key: string = KEYS.ownerWrite) =>

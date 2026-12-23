@@ -28,7 +28,7 @@ const createRenderProps = (
   node: {
     properties,
   },
-  tagName: 'lobeLocalFileLink',
+  tagName: 'northcxLocalFileLink',
   type: 'element',
 });
 

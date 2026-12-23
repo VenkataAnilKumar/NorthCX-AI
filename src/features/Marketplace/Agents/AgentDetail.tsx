@@ -58,15 +58,15 @@ const styles = stylex.create({
     cursor: 'pointer',
   },
   list: {
-    margin: `calc(${densityTokens['--lobe-density-card-padding']} * -1)`,
+    margin: `calc(${densityTokens['--northcx-density-card-padding']} * -1)`,
   },
   skill: {
     display: 'flex',
     alignItems: 'center',
     gap: 12,
     minWidth: 0,
-    paddingBlock: densityTokens['--lobe-density-space-base'],
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingBlock: densityTokens['--northcx-density-space-base'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
     borderBlockStartWidth: {
       'default': 1,
       ':first-child': 0,
@@ -105,7 +105,7 @@ const styles = stylex.create({
   },
   title: {
     marginBlock: 0,
-    fontSize: densityTokens['--lobe-density-title-font-size'],
+    fontSize: densityTokens['--northcx-density-title-font-size'],
     fontWeight: 600,
     lineHeight: 1.4,
   },
@@ -194,7 +194,7 @@ Instructions.displayName = 'MarketplaceAgentInstructions';
 
 /**
  * A Marketplace Agent's page: whether I have it, who made it and whether
- * LobeHub reviewed it, the skills it ships with, its instructions and facts.
+ * NorthCX reviewed it, the skills it ships with, its instructions and facts.
  * "Add Agent" forks a copy into mine; once added, "Message" opens its chat.
  */
 const AgentDetail = memo<{ detail: Partial<DiscoverAssistantDetail>; mobile?: boolean }>(

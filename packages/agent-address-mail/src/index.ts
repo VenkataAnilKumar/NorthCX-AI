@@ -1,5 +1,5 @@
 /**
- * Agent Mail (lobe.id) transport — the provider behind an agent's own `mail`
+ * Agent Mail (mail.example.com) transport — the provider behind an agent's own `mail`
  * address.
  *
  * This package knows only how to talk to Agent Mail and how to turn an email
@@ -12,8 +12,8 @@
 export {
   computeAgentMailSignature,
   DEFAULT_SIGNATURE_TOLERANCE_SECONDS,
-  LobeMailApiClient,
-  LobeMailApiError,
+  NorthCXMailApiClient,
+  NorthCXMailApiError,
   parseAgentMailSignature,
   verifyAgentMailSignature,
 } from './api';

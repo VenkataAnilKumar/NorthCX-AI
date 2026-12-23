@@ -1,5 +1,5 @@
 import { AttachmentsIdentifier } from '@northcx/builtin-tool-attachments';
-import type { LobeToolManifest } from '@northcx/context-engine';
+import type { NorthCXToolManifest } from '@northcx/context-engine';
 
 import type { RunConnectorsTarget } from '@/services/runConnectors';
 import type { ToolStoreState } from '@/store/tool/initialState';
@@ -9,12 +9,12 @@ import { toolSelectors } from '@/store/tool/selectors/tool';
 // tool activated mid-run is looked up by the approval guard instead of being unknown.
 export const buildRunManifestMap = (
   toolState: ToolStoreState,
-  eligibleManifests: ReadonlyMap<string, LobeToolManifest>,
-  enabledManifests: LobeToolManifest[],
+  eligibleManifests: ReadonlyMap<string, NorthCXToolManifest>,
+  enabledManifests: NorthCXToolManifest[],
   /** The conversation: its connector rows are the ones discoverable. */
   run: RunConnectorsTarget = {},
-): Record<string, LobeToolManifest> => {
-  const map: Record<string, LobeToolManifest> = {};
+): Record<string, NorthCXToolManifest> => {
+  const map: Record<string, NorthCXToolManifest> = {};
 
   const ids = [
     ...toolSelectors.availableToolsForDiscovery(toolState, run).map((t) => t.identifier),

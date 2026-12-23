@@ -50,12 +50,12 @@ describe('TaskExecutor — task model', () => {
   describe('createTask', () => {
     it('writes an explicit model and provider into config', async () => {
       await taskExecutor.createTask(
-        { instruction: 'Run', model: 'deepseek-chat', name: 'Run', provider: 'lobehub' },
+        { instruction: 'Run', model: 'deepseek-chat', name: 'Run', provider: 'northcx' },
         { agentId: 'agt-1' } as any,
       );
 
       expect(mocks.createTask).toHaveBeenCalledWith(
-        expect.objectContaining({ config: { model: 'deepseek-chat', provider: 'lobehub' } }),
+        expect.objectContaining({ config: { model: 'deepseek-chat', provider: 'northcx' } }),
       );
     });
 
@@ -88,17 +88,17 @@ describe('TaskExecutor — task model', () => {
       const result = await taskExecutor.editTask({
         identifier: 'T-1',
         model: 'deepseek-chat',
-        provider: 'lobehub',
+        provider: 'northcx',
       });
 
       expect(result.success).toBe(true);
       expect(mocks.updateTaskModelConfig).toHaveBeenCalledWith(
         'task-1',
-        { model: 'deepseek-chat', provider: 'lobehub' },
+        { model: 'deepseek-chat', provider: 'northcx' },
         { rethrow: true },
       );
       expect(mocks.updateTask).not.toHaveBeenCalled();
-      expect(result.content).toContain('model → lobehub/deepseek-chat');
+      expect(result.content).toContain('model → northcx/deepseek-chat');
     });
 
     it('clears model and provider for model: null', async () => {

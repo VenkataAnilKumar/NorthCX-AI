@@ -4,13 +4,13 @@ import { and, desc, eq, exists, inArray, isNull, or, sql } from 'drizzle-orm';
 import { artboardBoards, artboardComments, artboardPages, artboards } from '../../schemas/artboard';
 import { projects } from '../../schemas/project';
 import { tasks } from '../../schemas/task';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { NorthCXDatabase, Transaction } from '../../type';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import type { ArtboardRow } from './types';
 
 export type * from './types';
 
-export type ArtboardDatabase = LobeChatDatabase | Transaction;
+export type ArtboardDatabase = NorthCXDatabase | Transaction;
 
 export interface ArtboardScope {
   userId: string;

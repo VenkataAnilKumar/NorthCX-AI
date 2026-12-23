@@ -7,11 +7,11 @@ import { TRPCError } from '@trpc/server';
  * `UNAUTHORIZED` is not an inert status code here — it drives re-authentication
  * UI. `createResponseMeta` tags any `UNAUTHORIZED` whose message isn't the
  * `MARKET_AUTH_REQUIRED_MESSAGE` sentinel with `X-Auth-Required`, and the
- * desktop proxy opens the LobeHub re-login prompt on that header. Mapping an
- * upstream 401 through would therefore ask the user to re-sign into LobeHub
+ * desktop proxy opens the NorthCX re-login prompt on that header. Mapping an
+ * upstream 401 through would therefore ask the user to re-sign into NorthCX
  * because *Market* rejected a credential.
  *
- * Signing into LobeHub cannot repair a credential Market rejected (a broken
+ * Signing into NorthCX cannot repair a credential Market rejected (a broken
  * server trusted-client token/config, or an expired Market token). Procedures
  * that need the user to sign into Market must say so explicitly with the
  * `MARKET_AUTH_REQUIRED_MESSAGE` sentinel / `requireMarketAuth`, not through

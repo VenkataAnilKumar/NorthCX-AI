@@ -38,7 +38,11 @@ const ConnectorList = memo<ConnectorListProps>(({ onSelect, selectedId }) => {
       {connected.length > 0 && (
         <div>
           <div
-            style={{ color: 'var(--lobe-colors-neutral-500)', fontSize: 12, padding: '4px 12px' }}
+            style={{
+              color: 'var(--northcx-colors-neutral-500)',
+              fontSize: 12,
+              padding: '4px 12px',
+            }}
           >
             {t('connector.connected', 'Connected')}
           </div>
@@ -56,7 +60,11 @@ const ConnectorList = memo<ConnectorListProps>(({ onSelect, selectedId }) => {
       {notConnected.length > 0 && (
         <div>
           <div
-            style={{ color: 'var(--lobe-colors-neutral-500)', fontSize: 12, padding: '4px 12px' }}
+            style={{
+              color: 'var(--northcx-colors-neutral-500)',
+              fontSize: 12,
+              padding: '4px 12px',
+            }}
           >
             {t('connector.notConnected', 'Not connected')}
           </div>

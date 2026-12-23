@@ -1,4 +1,4 @@
-import { type LobeToolManifest } from '@northcx/context-engine';
+import { type NorthCXToolManifest } from '@northcx/context-engine';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -8,9 +8,9 @@ import {
   resolveToolTimeoutMs,
 } from '../resolveToolTimeout';
 
-const makeManifest = (api: LobeToolManifest['api']): LobeToolManifest => ({
+const makeManifest = (api: NorthCXToolManifest['api']): NorthCXToolManifest => ({
   api,
-  identifier: 'lobe-local-system',
+  identifier: 'northcx-local-system',
   meta: {},
 });
 

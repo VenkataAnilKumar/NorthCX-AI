@@ -253,7 +253,7 @@ export class AntigravityAcpSession extends AcpAgentSession<
         fs: { readTextFile: false, writeTextFile: false },
         terminal: false,
       },
-      clientInfo: { name: 'lobehub', title: 'LobeHub', version: this.options.clientVersion },
+      clientInfo: { name: 'northcx', title: 'NorthCX', version: this.options.clientVersion },
       protocolVersion: ACP_PROTOCOL_VERSION,
     };
   }

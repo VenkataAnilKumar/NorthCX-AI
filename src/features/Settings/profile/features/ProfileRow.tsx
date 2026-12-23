@@ -26,7 +26,7 @@ const styles = stylex.create({
   body: {
     display: 'flex',
     flex: '1',
-    gap: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
     alignItems: 'center',
     justifyContent: 'space-between',
     minWidth: '0',
@@ -37,7 +37,7 @@ const styles = stylex.create({
     gap: { default: '24px', [media.md]: '12px' },
     alignItems: { default: 'center', [media.md]: 'stretch' },
     minHeight: '48px',
-    paddingBlock: densityTokens['--lobe-density-card-padding'],
+    paddingBlock: densityTokens['--northcx-density-card-padding'],
     flexDirection: { default: null, [media.md]: 'column' },
   },
 });

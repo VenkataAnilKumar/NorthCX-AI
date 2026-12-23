@@ -4,13 +4,13 @@ import { consentViewFor } from './consentView';
 
 describe('consentViewFor', () => {
   it('asks the user to confirm a desktop sign-in instead of submitting it', () => {
-    expect(consentViewFor({ clientId: 'lobehub-desktop' })).toBe('desktop');
+    expect(consentViewFor({ clientId: 'northcx-desktop' })).toBe('desktop');
     expect(consentViewFor({ clientId: 'lobot-desktop' })).toBe('desktop');
-    expect(consentViewFor({ clientId: 'lobehub-desktop', signInConfirmed: false })).toBe('desktop');
+    expect(consentViewFor({ clientId: 'northcx-desktop', signInConfirmed: false })).toBe('desktop');
   });
 
   it('submits a desktop sign-in the user already confirmed on the login page', () => {
-    expect(consentViewFor({ clientId: 'lobehub-desktop', signInConfirmed: true })).toBe('auto');
+    expect(consentViewFor({ clientId: 'northcx-desktop', signInConfirmed: true })).toBe('auto');
   });
 
   it('keeps submitting built-in apps that receive the code on a redirect of their own', () => {

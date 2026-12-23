@@ -8,7 +8,7 @@ import debug from 'debug';
 import { resolveSandboxStorageEntitlement } from '@/business/server/sandboxStorage';
 import { getSandboxStorageAccess } from '@/business/server/sandboxStorageAccess';
 
-const log = debug('lobe-server:sandbox:entitlement');
+const log = debug('northcx-server:sandbox:entitlement');
 
 export interface SandboxStorageClaimInput extends SandboxStorageScope {
   /** Internal management operations that only browse or export existing files. */

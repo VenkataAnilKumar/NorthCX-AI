@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { LOBE_DEFAULT_MODEL_LIST } from '../aiModels';
+import { NORTHCX_DEFAULT_MODEL_LIST } from '../aiModels';
 import MinimaxProviderCard from './minimax';
 import MinimaxCodingPlanProviderCard from './minimaxCodingPlan';
 
@@ -22,7 +22,7 @@ describe.each([
   { card: MinimaxProviderCard, providerId: 'minimax' },
   { card: MinimaxCodingPlanProviderCard, providerId: 'minimaxcodingplan' },
 ])('$providerId credential check model', ({ card, providerId }) => {
-  const chatModels = LOBE_DEFAULT_MODEL_LIST.filter(
+  const chatModels = NORTHCX_DEFAULT_MODEL_LIST.filter(
     (model) => model.providerId === providerId && model.type === 'chat',
   );
 

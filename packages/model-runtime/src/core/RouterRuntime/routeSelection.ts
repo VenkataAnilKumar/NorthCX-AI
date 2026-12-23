@@ -8,7 +8,7 @@ import { getDurationMs } from '../../utils/timing';
 import type { ApiType } from './apiTypes';
 import type {
   CreateRouterRuntimeOptions,
-  LobeClientOptions,
+  NorthCXClientOptions,
   RouterInstance,
   RouterOptionItem,
   RouterRuntimeMethod,
@@ -16,12 +16,12 @@ import type {
 } from './routerOptions';
 import type { RouterTracer } from './tracer';
 
-const log = debug('lobe-model-runtime:router-runtime');
+const log = debug('northcx-model-runtime:router-runtime');
 
 /** What the routing helpers read from a router runtime; rebuilt per call from its current state. */
 export interface RouterRuntimeDeps {
   id: string;
-  options: LobeClientOptions & Record<string, any>;
+  options: NorthCXClientOptions & Record<string, any>;
   params: Omit<CreateRouterRuntimeOptions, 'apiKey' | 'id' | 'models' | 'routers'> &
     Record<string, any>;
   routers: Routers;

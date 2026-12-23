@@ -1,12 +1,12 @@
 import type { Agent, GeneralAgentConfig } from '@northcx/agent-runtime';
 import { selectOperationToolSet } from '@northcx/agent-runtime';
 import { AgentDocumentsIdentifier } from '@northcx/builtin-tool-agent-documents';
-import type { LobeAgentConfig } from '@northcx/types';
+import type { NorthCXAgentConfig } from '@northcx/types';
 import urlJoin from 'url-join';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { MessageModel } from '@/database/models/message';
-import { type LobeChatDatabase } from '@/database/type';
+import { type NorthCXDatabase } from '@/database/type';
 import { appEnv } from '@/envs/app';
 import { AgentRuntimeCoordinator, createStreamEventManager } from '@/server/modules/AgentRuntime';
 import { resolveRunActiveDeviceId } from '@/server/modules/AgentRuntime/executors/resolveRunActiveDeviceId';
@@ -148,7 +148,7 @@ export class AgentRuntimeService {
 
     return urlJoin(baseUrl, '/api/agent');
   }
-  private readonly serverDB: LobeChatDatabase;
+  private readonly serverDB: NorthCXDatabase;
   private readonly userId: string;
   private readonly workspaceId?: string;
   private readonly messageModel: MessageModel;
@@ -168,7 +168,7 @@ export class AgentRuntimeService {
     return this.messageServiceInstance;
   }
 
-  constructor(db: LobeChatDatabase, userId: string, options?: AgentRuntimeServiceOptions) {
+  constructor(db: NorthCXDatabase, userId: string, options?: AgentRuntimeServiceOptions) {
     // Use factory function to auto-select Redis or InMemory implementation.
     // Gateway pushes are deferred off the step path: every point where this
     // invocation can stop or hand the run over calls `drainPushes` first.
@@ -247,7 +247,7 @@ export class AgentRuntimeService {
         if (clientStep?.resultPolicy) return clientStep.resultPolicy;
         const state = await this.coordinator.loadAgentState(id);
         return {
-          limit: (state?.world?.agent as LobeAgentConfig | undefined)?.chatConfig
+          limit: (state?.world?.agent as NorthCXAgentConfig | undefined)?.chatConfig
             ?.toolResultMaxLength,
           canReadArchive:
             !!state &&

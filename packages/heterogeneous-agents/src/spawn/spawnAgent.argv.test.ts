@@ -81,7 +81,7 @@ const SCENARIOS: Record<string, Partial<SpawnAgentOptions>> = {
   },
   'permission mode without prompts': { permissionMode: 'default' },
   'run context env': {
-    env: { LOBEHUB_AGENT_ID: 'agent-1', LOBEHUB_OPERATION_ID: 'op-1' },
+    env: { NORTHCX_AGENT_ID: 'agent-1', NORTHCX_OPERATION_ID: 'op-1' },
     extraArgs: ['--model', 'caller-model'],
   },
 };

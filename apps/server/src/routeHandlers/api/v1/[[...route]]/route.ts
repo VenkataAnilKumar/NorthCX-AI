@@ -1,6 +1,6 @@
-import lobeOpenApi from '@northcx/openapi';
+import northcxOpenApi from '@northcx/openapi';
 
-const handler = (request: Request) => lobeOpenApi.fetch(request);
+const handler = (request: Request) => northcxOpenApi.fetch(request);
 
 // Export all required HTTP method handlers
 export const GET = handler;

@@ -153,8 +153,8 @@ describe('ClaudeAgentSdkSession resume cost', () => {
   });
 
   it('emits a resumed run its own cost, using the profile dir the CLI resumes from', async () => {
-    const configDir = await mkdtemp(path.join(os.tmpdir(), 'lobe-sdk-profile-'));
-    const cwd = await mkdtemp(path.join(os.tmpdir(), 'lobe-sdk-cwd-'));
+    const configDir = await mkdtemp(path.join(os.tmpdir(), 'northcx-sdk-profile-'));
+    const cwd = await mkdtemp(path.join(os.tmpdir(), 'northcx-sdk-cwd-'));
     tempDirs.push(configDir, cwd);
     const sessionId = '72f65fa9-0355-45d3-b903-8f41027ed5f2';
     const transcript = (await resolveClaudeCodeTranscriptPath({ configDir, cwd, sessionId }))!;
@@ -244,11 +244,11 @@ describe('ClaudeAgentSdkSession plugins', () => {
   // `extraArgs` holds one value per flag, so a user's own `--plugin-dir` and the
   // one carrying the `lh` guide would overwrite each other there.
   it('loads every `--plugin-dir` as a session plugin', async () => {
-    const options = await optionsFor(['--plugin-dir', '/user/plugin', '--plugin-dir', '/lobehub']);
+    const options = await optionsFor(['--plugin-dir', '/user/plugin', '--plugin-dir', '/northcx']);
 
     expect(options.plugins).toEqual([
       { path: '/user/plugin', type: 'local' },
-      { path: '/lobehub', type: 'local' },
+      { path: '/northcx', type: 'local' },
     ]);
     expect(options.extraArgs?.['plugin-dir']).toBeUndefined();
   });

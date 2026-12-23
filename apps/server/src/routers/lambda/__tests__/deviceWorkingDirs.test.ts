@@ -75,16 +75,16 @@ describe('preserveWorkspaceCache', () => {
 });
 
 describe('upsertWorkingDir', () => {
-  it('evicts a ~/.lobehub/worktrees entry before an older repository when full', () => {
+  it('evicts a ~/.northcx/worktrees entry before an older repository when full', () => {
     const current: WorkingDirEntry[] = [
       ...Array.from({ length: WORKING_DIRS_MAX - 2 }, (_, i) => ({ path: `/repo${i}` })),
-      { path: '/Users/me/.lobehub/worktrees/app-1a2b3c4d/lobe-channel-x' },
+      { path: '/Users/me/.northcx/worktrees/app-1a2b3c4d/northcx-channel-x' },
       { path: `/repo${WORKING_DIRS_MAX - 2}` },
     ];
     const result = upsertWorkingDir({ path: '/new' }, current);
     expect(result).toHaveLength(WORKING_DIRS_MAX);
     expect(result[0]).toEqual({ path: '/new' });
-    expect(result.some(({ path }) => path.includes('.lobehub'))).toBe(false);
+    expect(result.some(({ path }) => path.includes('.northcx'))).toBe(false);
     expect(result.at(-1)).toEqual({ path: `/repo${WORKING_DIRS_MAX - 2}` });
   });
 });

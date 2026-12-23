@@ -56,10 +56,10 @@ const PORTS = { cwd: '/repo', deviceId: DEVICE };
 const link = (slug: string, port = 3000): DeviceTunnelLink => ({
   createdAt: 1,
   deviceId: DEVICE,
-  hostname: `${port}--${slug}.lobe.sh`,
+  hostname: `${port}--${slug}.tunnel.example.com`,
   port,
   slug,
-  url: `https://${port}--${slug}.lobe.sh/`,
+  url: `https://${port}--${slug}.tunnel.example.com/`,
 });
 
 const port = (value: number) => ({
@@ -145,7 +145,7 @@ describe('device tunnel replicas', () => {
     act(() =>
       useDeviceTunnelStore.getState().addTunnelLink({
         ...link('fresh'),
-        openUrl: 'https://3000--fresh.lobe.sh/?token=secret',
+        openUrl: 'https://3000--fresh.tunnel.example.com/?token=secret',
       } as DeviceTunnelLink),
     );
 

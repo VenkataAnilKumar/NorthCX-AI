@@ -277,11 +277,11 @@ describe('expandShorthand', () => {
     ],
     [
       'border',
-      '1px solid __lobeX0__',
+      '1px solid __northcxX0__',
       [
         ['borderWidth', '1px'],
         ['borderStyle', 'solid'],
-        ['borderColor', '__lobeX0__'],
+        ['borderColor', '__northcxX0__'],
       ],
     ],
     ['borderBlockEnd', 'none', [['borderBlockEndStyle', 'none']]],
@@ -305,9 +305,9 @@ describe('expandShorthand', () => {
     ],
     [
       'background',
-      '__lobeX0__',
+      '__northcxX0__',
       [
-        ['backgroundColor', '__lobeX0__'],
+        ['backgroundColor', '__northcxX0__'],
         ['backgroundImage', 'none'],
       ],
     ],

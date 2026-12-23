@@ -15,7 +15,7 @@ import debug from 'debug';
 
 import type { RunAgentFiles } from '../types';
 
-const log = debug('lobe-server:agent-file-discovery');
+const log = debug('northcx-server:agent-file-discovery');
 
 /**
  * The file tools whose target brings a directory into the run's scope, and the

@@ -4,7 +4,7 @@ import { normalizeRedirectUris, validateRedirectUri } from './oauthApp';
 
 describe('validateRedirectUri', () => {
   it('accepts https urls', () => {
-    expect(validateRedirectUri('https://dc.lobehub.com/api/auth/callback/lobehub')).toBeUndefined();
+    expect(validateRedirectUri('https://dc.example.com/api/auth/callback/northcx')).toBeUndefined();
   });
 
   it('accepts http on loopback hosts', () => {
@@ -13,7 +13,7 @@ describe('validateRedirectUri', () => {
   });
 
   it('rejects plain http on a public host', () => {
-    expect(validateRedirectUri('http://dc.lobehub.com/callback')).toBe('insecure');
+    expect(validateRedirectUri('http://dc.example.com/callback')).toBe('insecure');
   });
 
   it('rejects non-http schemes', () => {
@@ -22,12 +22,12 @@ describe('validateRedirectUri', () => {
   });
 
   it('rejects wildcards so matching stays exact', () => {
-    expect(validateRedirectUri('https://*.lobehub.com/callback')).toBe('wildcard');
+    expect(validateRedirectUri('https://*.example.com/callback')).toBe('wildcard');
   });
 
   it('rejects fragments and embedded credentials', () => {
-    expect(validateRedirectUri('https://dc.lobehub.com/cb#token')).toBe('fragment');
-    expect(validateRedirectUri('https://user:pw@dc.lobehub.com/cb')).toBe('credentials');
+    expect(validateRedirectUri('https://dc.example.com/cb#token')).toBe('fragment');
+    expect(validateRedirectUri('https://user:pw@dc.example.com/cb')).toBe('credentials');
   });
 
   it('rejects relative or garbage values', () => {

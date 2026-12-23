@@ -21,7 +21,7 @@ describe('hasUnfinishedGoalProposal', () => {
   });
 
   it('accepts calls persisted under the legacy identifier', () => {
-    expect(hasUnfinishedGoalProposal([goalCall(undefined, 'lobe-goal')])).toBe(true);
+    expect(hasUnfinishedGoalProposal([goalCall(undefined, 'northcx-goal')])).toBe(true);
   });
 
   it('is false once the latest proposal created a goal', () => {
@@ -31,6 +31,6 @@ describe('hasUnfinishedGoalProposal', () => {
   });
 
   it('ignores createGoal on other tools', () => {
-    expect(hasUnfinishedGoalProposal([goalCall(undefined, 'lobe-task')])).toBe(false);
+    expect(hasUnfinishedGoalProposal([goalCall(undefined, 'northcx-task')])).toBe(false);
   });
 });

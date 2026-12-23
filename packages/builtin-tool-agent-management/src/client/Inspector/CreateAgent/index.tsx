@@ -36,7 +36,7 @@ export const CreateAgentInspector = memo<BuiltinInspectorProps<CreateAgentParams
       return (
         <div className={styles.root}>
           <span className={shinyTextStyles.shinyText}>
-            {t('builtins.lobe-agent-management.apiName.createAgent')}
+            {t('builtins.northcx-agent-management.apiName.createAgent')}
           </span>
         </div>
       );
@@ -45,7 +45,7 @@ export const CreateAgentInspector = memo<BuiltinInspectorProps<CreateAgentParams
     return (
       <Flexbox horizontal align={'center'} className={styles.root} gap={8}>
         <span className={cx(styles.title, isArgumentsStreaming && shinyTextStyles.shinyText)}>
-          {t('builtins.lobe-agent-management.inspector.createAgent.title')}
+          {t('builtins.northcx-agent-management.inspector.createAgent.title')}
         </span>
         <AgentAvatar
           avatar={avatar}

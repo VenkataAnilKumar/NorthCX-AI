@@ -1,7 +1,7 @@
 import { and, eq } from 'drizzle-orm';
 
 import { agentOperations, topics } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { OperationCompletionShareVisitor } from '@/server/services/agentRuntime/CompletionLifecycle/types';
 
 /**
@@ -13,7 +13,7 @@ import type { OperationCompletionShareVisitor } from '@/server/services/agentRun
  * run's output rather than exposing it to the wrong scope.
  */
 export const resolveHeteroRunShareVisitor = async (params: {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   operationId: string;
   topicId: string;
 }): Promise<OperationCompletionShareVisitor | undefined> => {

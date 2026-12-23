@@ -26,7 +26,7 @@ import { appEnv } from '@/envs/app';
 import { mcpSsrfSafeFetch } from '@/libs/mcp/ssrf';
 import { isPublicHttpsUrl } from '@/server/utils/publicHttpsUrl';
 
-const log = debug('lobe-server:connector:oauth');
+const log = debug('northcx-server:connector:oauth');
 
 export const CONNECTOR_OAUTH_CALLBACK_PATH = '/oauth/connector/callback';
 export const CONNECTOR_CLIENT_METADATA_PATH = '/oauth/connector/client-metadata.json';
@@ -47,7 +47,7 @@ const appUrl = (path: string): string => {
 export const getConnectorRedirectUri = (): string => appUrl(CONNECTOR_OAUTH_CALLBACK_PATH);
 
 /**
- * URL of LobeHub's OAuth Client ID Metadata Document (CIMD, SEP-991). It is
+ * URL of NorthCX's OAuth Client ID Metadata Document (CIMD, SEP-991). It is
  * also the client_id: authorization servers that support CIMD fetch it to
  * learn the client instead of requiring registration.
  */

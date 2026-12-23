@@ -25,7 +25,7 @@ import type { CustomWorld } from '../../support/world';
 const AT_BOTTOM_EPSILON = 320;
 // Distance the user manually scrolls up for scenario 3.
 const MANUAL_SCROLL_UP_DELTA = 200;
-const SCROLL_SCENARIO_LOCK_DIR = path.join(tmpdir(), 'lobehub-e2e-agent-scroll.lock');
+const SCROLL_SCENARIO_LOCK_DIR = path.join(tmpdir(), 'northcx-e2e-agent-scroll.lock');
 
 interface ScrollSnapshot {
   bottomCompensationHeight: number;
@@ -154,7 +154,7 @@ async function waitForAssistantMessageToSettle(
 ): Promise<void> {
   const assistantMessage = world.page
     .locator('.message-wrapper')
-    .filter({ has: world.page.locator('text=Lobe AI') })
+    .filter({ has: world.page.locator('text=NorthCX AI') })
     .last();
 
   await expect(assistantMessage).toBeVisible({ timeout: 15_000 });
@@ -307,7 +307,7 @@ When('用户发送长文消息并等待回复完成', { timeout: 45_000 }, async
 
   const assistantMessage = this.page
     .locator('.message-wrapper')
-    .filter({ has: this.page.locator('text=Lobe AI') })
+    .filter({ has: this.page.locator('text=NorthCX AI') })
     .last();
   await expect(assistantMessage).toBeVisible({ timeout: 15_000 });
 

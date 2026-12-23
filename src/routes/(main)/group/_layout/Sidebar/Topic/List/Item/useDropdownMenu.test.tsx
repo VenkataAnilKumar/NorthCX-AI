@@ -138,7 +138,7 @@ describe('group useTopicItemDropdownMenu', () => {
   });
 
   it('keeps the active workspace prefix in the copied link', () => {
-    workspaceMock.slug = 'lobehub';
+    workspaceMock.slug = 'northcx';
     const writeText = vi.fn();
     vi.spyOn(navigator, 'clipboard', 'get').mockReturnValue({ writeText } as unknown as Clipboard);
     const { result } = renderHook(() =>
@@ -147,7 +147,7 @@ describe('group useTopicItemDropdownMenu', () => {
 
     copyLink(result.current());
 
-    expect(writeText).toHaveBeenCalledWith('https://example.com/lobehub/group/group-1/topic-1');
+    expect(writeText).toHaveBeenCalledWith('https://example.com/northcx/group/group-1/topic-1');
   });
 
   it('favorites the topic by its group chat link', () => {

@@ -26,7 +26,7 @@ import type {
   PublishAgentRuntimeEndParams,
 } from './types';
 
-const log = debug('lobe-server:agent-runtime:gateway-notifier');
+const log = debug('northcx-server:agent-runtime:gateway-notifier');
 
 const POST_TIMEOUT = 5000; // 5s per request
 const MAX_INFLIGHT = 20; // bounded concurrency
@@ -36,7 +36,7 @@ const MAX_WAITERS = 500; // bounded wait queue for stored-event pushes
  * Extra tries for the run's terminal push. Every other event has a later one or
  * a refetch to cover for it; `agent_runtime_end` is the last thing the run says,
  * and a client whose socket stays open never learns the run ended without it
- * (lobehub#24202). Only a failed POST is retried (network error, timeout, 5xx).
+ * (northcx#24202). Only a failed POST is retried (network error, timeout, 5xx).
  */
 const TERMINAL_PUSH_RETRIES = 2;
 const TERMINAL_PUSH_RETRY_DELAY_MS = 500;
@@ -296,7 +296,7 @@ export class GatewayStreamNotifier implements IStreamEventManager {
     // A heterogeneous run ends through this path (`heteroFinish` publishes its
     // `agent_runtime_end` as a stored event), not `publishAgentRuntimeEnd`, so
     // its terminal needs the same treatment: nothing else covers for a lost one
-    // (lobehub#24202), and as a barrier it lands after every chunk issued before.
+    // (northcx#24202), and as a barrier it lands after every chunk issued before.
     if (event.type === 'agent_runtime_end') {
       await this.issuePush(operationId, gatewayEvent, {
         barrier: true,

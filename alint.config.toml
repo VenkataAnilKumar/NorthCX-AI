@@ -31,11 +31,11 @@ files = [ "apps/server/src/**/*.ts", "packages/database/src/**/*.ts" ]
 ignores = [ "**/*.test.ts", "**/__tests__/**", "**/migrations/**" ]
 
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 
 [config.group.rules]
-"lobehub/pmap-over-promise-all" = "error"
-"lobehub/no-dynamic-import-in-server" = "error"
+"northcx/pmap-over-promise-all" = "error"
+"northcx/no-dynamic-import-in-server" = "error"
 
 # Database models layer: cross-table write transactions belong in repositories.
 [[config.group]]
@@ -43,10 +43,10 @@ files = [ "packages/database/src/models/**/*.ts" ]
 ignores = [ "**/*.test.ts", "**/__tests__/**" ]
 
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 
 [config.group.rules]
-"lobehub/no-transactions-in-models" = "error"
+"northcx/no-transactions-in-models" = "error"
 
 # Web client components.
 [[config.group]]
@@ -54,12 +54,12 @@ files = [ "src/**/*.tsx" ]
 ignores = [ "**/*.test.tsx" ]
 
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 
 [config.group.rules]
-"lobehub/no-effect-fetching" = "error"
-"lobehub/no-mode-flags" = "warn"
-"lobehub/no-unguarded-response-field" = "error"
+"northcx/no-effect-fetching" = "error"
+"northcx/no-mode-flags" = "warn"
+"northcx/no-unguarded-response-field" = "error"
 
 # Web client data types: payload shapes are declared in @northcx/types, not
 # inferred with Awaited<ReturnType<typeof someService.method>>.
@@ -68,17 +68,17 @@ files = [ "src/**/*.ts", "src/**/*.tsx" ]
 ignores = [ "**/*.test.ts", "**/*.test.tsx", "**/__tests__/**", "**/__mocks__/**", "**/*.stories.tsx" ]
 
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 
 [config.group.rules]
-"lobehub/no-inferred-service-types" = "warn"
+"northcx/no-inferred-service-types" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-inferred-service-types/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-inferred-service-types" = "warn"
+"northcx/no-inferred-service-types" = "warn"
 
 # Row types: declared in @northcx/types, not inferred from a Drizzle table
 # (typeof table.$inferSelect / $inferInsert) or imported from a schema module.
@@ -88,33 +88,33 @@ files = [ "packages/*/src/**/*.ts", "packages/*/src/**/*.tsx", "apps/server/src/
 ignores = [ "packages/database/src/schemas/**", "packages/database/migrations/**", "packages/alint/**", "**/*.test.ts", "**/*.test.tsx", "**/__tests__/**", "**/__mocks__/**", "**/fixtures/**", "**/*.stories.tsx" ]
 
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 
 [config.group.rules]
-"lobehub/no-inferred-schema-types" = "warn"
+"northcx/no-inferred-schema-types" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-inferred-schema-types/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-inferred-schema-types" = "warn"
+"northcx/no-inferred-schema-types" = "warn"
 
 # Fixed product images and App-owned resource requests have different namespaces.
 [[config.group]]
 files = [ "src/**/*.{ts,tsx,css}", "packages/const/src/**/*.ts", "apps/*/app/**/*.{ts,tsx,css}", "apps/{share,workbench}/src/**/*.{ts,tsx,css}", "apps/desktop/vite.*.config.{ts,mts}", "scripts/**/*.{ts,mts}" ]
 ignores = [ "**/*.{test,spec}.{ts,tsx}", "**/__tests__/**", "**/fixtures/**", "**/generated/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/static-app-image-namespace" = "warn"
+"northcx/static-app-image-namespace" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/static-app-image-namespace/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/static-app-image-namespace" = "warn"
+"northcx/static-app-image-namespace" = "warn"
 
 
 # Browser code, everywhere: no third-party package that needs Node may be
@@ -152,10 +152,10 @@ files = [
 ignores = [ "**/*.test.ts", "**/*.test.tsx", "**/__tests__/**", "**/*.server.ts" ]
 
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 
 [config.group.rules]
-"lobehub/no-node-in-browser" = "error"
+"northcx/no-node-in-browser" = "error"
 
 # Heterogeneous agents: the browser-reachable layer (root, adapters, …) stays
 # pure and I/O lives behind Node-only subpaths. A package-level rule, kept
@@ -240,13 +240,13 @@ files = [ "src/**/*.tsx", "packages/*/src/**/*.tsx" ]
 ignores = [ "**/*.test.tsx", "**/__tests__/**", "src/app/**", "**/DevPanel/**", "**/*.stories.tsx" ]
 
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 
 [config.group.rules]
-"lobehub/ui-button-hierarchy" = "error"
-"lobehub/ui-view-switch-tabs" = "warn"
-"lobehub/ui-edit-in-modal" = "warn"
-"lobehub/ui-lightweight-errors" = "warn"
+"northcx/ui-button-hierarchy" = "error"
+"northcx/ui-view-switch-tabs" = "warn"
+"northcx/ui-edit-in-modal" = "warn"
+"northcx/ui-lightweight-errors" = "warn"
 
 # Page width: only page bodies, where a missing width container is visible.
 # A per-file model cannot see the layout, so layouts that already cap the
@@ -256,36 +256,36 @@ files = [ "src/routes/**/*.tsx", "src/features/Settings/*/index.tsx", "src/featu
 ignores = [ "**/*.test.tsx", "**/_layout/**", "src/routes/(main)/community/**", "**/workspace/settings/**", "**/features/**/components/**" ]
 
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 
 [config.group.rules]
-"lobehub/ui-content-width" = "warn"
+"northcx/ui-content-width" = "warn"
 
 # Test value: semantic checks of retained behavior, not assertion syntax.
 [[config.group]]
 files = [ "src/**/*.{test,spec}.{ts,tsx,mts,cts,js,jsx,mjs}", "apps/**/*.{test,spec}.{ts,tsx,mts,cts,js,jsx,mjs}", "packages/**/*.{test,spec}.{ts,tsx,mts,cts,js,jsx,mjs}" ]
 ignores = [ "**/fixtures/**", "**/__mocks__/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-removal-only-tests" = "warn"
-"lobehub/no-constant-stub-tests" = "warn"
-"lobehub/no-self-proving-tests" = "warn"
-"lobehub/no-redundant-test-cases" = "warn"
+"northcx/no-removal-only-tests" = "warn"
+"northcx/no-constant-stub-tests" = "warn"
+"northcx/no-self-proving-tests" = "warn"
+"northcx/no-redundant-test-cases" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-self-proving-tests/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-self-proving-tests" = "warn"
+"northcx/no-self-proving-tests" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-redundant-test-cases/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-redundant-test-cases" = "warn"
+"northcx/no-redundant-test-cases" = "warn"
 
 # Ordinary API instructions: avoid removal announcements and locally redundant
 # descriptions while preserving migration guidance and useful input semantics.
@@ -293,80 +293,80 @@ lobehub = "./packages/alint/rules"
 files = [ "packages/builtin-skills/**/*.md", "packages/builtin-skills/src/**/content.ts", "packages/builtin-skills/src/**/references/**/*.ts", "apps/cli/src/commands/**/*.ts", "packages/openapi/src/types/**/*.ts" ]
 ignores = [ "**/*.test.ts", "**/__tests__/**", "**/generated/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-redundant-api-copy" = "warn"
+"northcx/no-redundant-api-copy" = "warn"
 
 # Calibration fixtures: one group per rule so a fixture only meets its own rule.
 [[config.group]]
 files = [ "packages/alint/fixtures/no-redundant-api-copy/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-redundant-api-copy" = "warn"
+"northcx/no-redundant-api-copy" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-constant-stub-tests/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-constant-stub-tests" = "warn"
+"northcx/no-constant-stub-tests" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-removal-only-tests/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-removal-only-tests" = "warn"
+"northcx/no-removal-only-tests" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/pmap-over-promise-all/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/pmap-over-promise-all" = "warn"
+"northcx/pmap-over-promise-all" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-dynamic-import-in-server/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-dynamic-import-in-server" = "warn"
+"northcx/no-dynamic-import-in-server" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-effect-fetching/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-effect-fetching" = "warn"
+"northcx/no-effect-fetching" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-unguarded-response-field/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-unguarded-response-field" = "warn"
+"northcx/no-unguarded-response-field" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-mode-flags/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-mode-flags" = "warn"
+"northcx/no-mode-flags" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-transactions-in-models/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-transactions-in-models" = "warn"
+"northcx/no-transactions-in-models" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-node-in-browser/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-node-in-browser" = "warn"
+"northcx/no-node-in-browser" = "warn"
 
 [[config.group]]
 files = [ "packages/heterogeneous-agents/alint/fixtures/agent-layering/**" ]
@@ -385,97 +385,97 @@ hetero = "./packages/heterogeneous-agents/alint/rules"
 [[config.group]]
 files = [ "packages/alint/fixtures/ui-button-hierarchy/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/ui-button-hierarchy" = "warn"
+"northcx/ui-button-hierarchy" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/ui-restrained-color/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/ui-restrained-color" = "warn"
+"northcx/ui-restrained-color" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/ui-no-decorative-chrome/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/ui-no-decorative-chrome" = "warn"
+"northcx/ui-no-decorative-chrome" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/ui-view-switch-tabs/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/ui-view-switch-tabs" = "warn"
+"northcx/ui-view-switch-tabs" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/ui-edit-in-modal/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/ui-edit-in-modal" = "warn"
+"northcx/ui-edit-in-modal" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/ui-lightweight-errors/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/ui-lightweight-errors" = "warn"
+"northcx/ui-lightweight-errors" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/ui-user-facing-copy/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/ui-user-facing-copy" = "warn"
+"northcx/ui-user-facing-copy" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/ui-in-app-links/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/ui-in-app-links" = "warn"
+"northcx/ui-in-app-links" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/ui-content-width/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/ui-content-width" = "warn"
+"northcx/ui-content-width" = "warn"
 
 # Security: no-unsafe-user-url-fetch.
 [[config.group]]
 files = [ "apps/server/src/**/*.ts" ]
 ignores = [ "**/*.test.ts", "**/__tests__/**", "**/__mocks__/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-unsafe-user-url-fetch" = "warn"
+"northcx/no-unsafe-user-url-fetch" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-unsafe-user-url-fetch/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-unsafe-user-url-fetch" = "warn"
+"northcx/no-unsafe-user-url-fetch" = "warn"
 
 # Security: no-unscoped-resource-mutation.
 [[config.group]]
 files = [ "packages/database/src/models/**/*.ts", "packages/database/src/repositories/**/*.ts" ]
 ignores = [ "**/*.test.ts", "**/__tests__/**", "**/__mocks__/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-unscoped-resource-mutation" = "warn"
+"northcx/no-unscoped-resource-mutation" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-unscoped-resource-mutation/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-unscoped-resource-mutation" = "warn"
+"northcx/no-unscoped-resource-mutation" = "warn"
 
 # Security: no-unguarded-topic-read (T-15570). Workspace topic reads by a
 # caller-supplied id go through the shared topic view check.
@@ -494,176 +494,176 @@ ignores = [
   "apps/server/src/routers/lambda/_helpers/messageReadGuard.ts",
 ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-unguarded-topic-read" = "warn"
+"northcx/no-unguarded-topic-read" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-unguarded-topic-read/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-unguarded-topic-read" = "warn"
+"northcx/no-unguarded-topic-read" = "warn"
 
 # Security: no-untrusted-path-io.
 [[config.group]]
 files = [ "apps/server/src/**/*.ts", "apps/desktop/src/main/**/*.ts" ]
 ignores = [ "**/*.test.ts", "**/__tests__/**", "**/__mocks__/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-untrusted-path-io" = "warn"
+"northcx/no-untrusted-path-io" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-untrusted-path-io/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-untrusted-path-io" = "warn"
+"northcx/no-untrusted-path-io" = "warn"
 
 # Security: no-shell-command-injection.
 [[config.group]]
 files = [ "apps/server/src/**/*.ts", "apps/desktop/src/main/**/*.ts", "apps/cli/src/**/*.ts", "packages/agent-runtime/src/**/*.ts", "packages/local-file-shell/src/**/*.ts", "packages/heterogeneous-agents/src/**/*.ts" ]
 ignores = [ "**/*.test.ts", "**/*.test.tsx", "**/__tests__/**", "**/__mocks__/**", "**/migrations/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-shell-command-injection" = "warn"
+"northcx/no-shell-command-injection" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-shell-command-injection/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-shell-command-injection" = "warn"
+"northcx/no-shell-command-injection" = "warn"
 
 # Security: no-untrusted-code-execution.
 [[config.group]]
 files = [ "apps/server/src/**/*.ts", "apps/desktop/src/main/**/*.ts", "packages/agent-runtime/src/**/*.ts", "packages/local-file-shell/src/**/*.ts", "packages/heterogeneous-agents/src/**/*.ts" ]
 ignores = [ "**/*.test.ts", "**/*.test.tsx", "**/__tests__/**", "**/__mocks__/**", "**/migrations/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-untrusted-code-execution" = "warn"
+"northcx/no-untrusted-code-execution" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-untrusted-code-execution/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-untrusted-code-execution" = "warn"
+"northcx/no-untrusted-code-execution" = "warn"
 
 # Security: no-unsafe-html-execution.
 [[config.group]]
 files = [ "src/**/*.ts", "src/**/*.tsx", "apps/server/src/**/*.ts", "packages/utils/src/**/*.ts" ]
 ignores = [ "**/*.test.ts", "**/*.test.tsx", "**/__tests__/**", "**/__mocks__/**", "**/migrations/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-unsafe-html-execution" = "warn"
+"northcx/no-unsafe-html-execution" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-unsafe-html-execution/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-unsafe-html-execution" = "warn"
+"northcx/no-unsafe-html-execution" = "warn"
 
 # Security: no-unsafe-raw-sql.
 [[config.group]]
 files = [ "apps/server/src/**/*.ts", "packages/database/src/**/*.ts" ]
 ignores = [ "**/*.test.ts", "**/*.test.tsx", "**/__tests__/**", "**/__mocks__/**", "**/migrations/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-unsafe-raw-sql" = "warn"
+"northcx/no-unsafe-raw-sql" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-unsafe-raw-sql/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-unsafe-raw-sql" = "warn"
+"northcx/no-unsafe-raw-sql" = "warn"
 
 # Security: no-secret-exposure.
 [[config.group]]
 files = [ "apps/server/src/**/*.ts", "apps/desktop/src/main/**/*.ts", "apps/cli/src/**/*.ts", "src/**/*.ts", "src/**/*.tsx", "packages/env/src/**/*.ts" ]
 ignores = [ "**/*.test.ts", "**/*.test.tsx", "**/__tests__/**", "**/__mocks__/**", "**/migrations/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-secret-exposure" = "warn"
+"northcx/no-secret-exposure" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-secret-exposure/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-secret-exposure" = "warn"
+"northcx/no-secret-exposure" = "warn"
 
 # Security: no-auth-verification-bypass.
 [[config.group]]
 files = [ "apps/server/src/**/*.ts", "src/app/**/*.ts", "src/libs/**/*.ts" ]
 ignores = [ "**/*.test.ts", "**/*.test.tsx", "**/__tests__/**", "**/__mocks__/**", "**/migrations/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-auth-verification-bypass" = "warn"
+"northcx/no-auth-verification-bypass" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-auth-verification-bypass/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-auth-verification-bypass" = "warn"
+"northcx/no-auth-verification-bypass" = "warn"
 
 # Security: no-unvalidated-redirect.
 [[config.group]]
 files = [ "apps/server/src/**/*.ts", "src/**/*.ts", "src/**/*.tsx" ]
 ignores = [ "**/*.test.ts", "**/*.test.tsx", "**/__tests__/**", "**/__mocks__/**", "**/migrations/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-unvalidated-redirect" = "warn"
+"northcx/no-unvalidated-redirect" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-unvalidated-redirect/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-unvalidated-redirect" = "warn"
+"northcx/no-unvalidated-redirect" = "warn"
 
 # Security: no-prototype-pollution.
 [[config.group]]
 files = [ "apps/server/src/**/*.ts", "packages/utils/src/**/*.ts", "apps/desktop/src/main/**/*.ts" ]
 ignores = [ "**/*.test.ts", "**/*.test.tsx", "**/__tests__/**", "**/__mocks__/**", "**/migrations/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-prototype-pollution" = "warn"
+"northcx/no-prototype-pollution" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-prototype-pollution/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-prototype-pollution" = "warn"
+"northcx/no-prototype-pollution" = "warn"
 
 # Security: no-privileged-untrusted-electron.
 [[config.group]]
 files = [ "apps/desktop/src/main/**/*.ts", "apps/desktop/src/preload/**/*.ts" ]
 ignores = [ "**/*.test.ts", "**/*.test.tsx", "**/__tests__/**", "**/__mocks__/**", "**/migrations/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-privileged-untrusted-electron" = "warn"
+"northcx/no-privileged-untrusted-electron" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-privileged-untrusted-electron/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-privileged-untrusted-electron" = "warn"
+"northcx/no-privileged-untrusted-electron" = "warn"
 
 # Tests: a unit test asserts on behaviour, never on how long a wall-clock
 # measurement happened to take. Scope is every business test in the repo;
@@ -674,55 +674,55 @@ files = [ "**/*.test.ts", "**/*.test.tsx" ]
 ignores = [ "packages/database/**", "packages/alint/fixtures/**" ]
 
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 
 [config.group.rules]
-"lobehub/no-benchmark-in-tests" = "warn"
+"northcx/no-benchmark-in-tests" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-benchmark-in-tests/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-benchmark-in-tests" = "warn"
+"northcx/no-benchmark-in-tests" = "warn"
 
 # Cost: bytes paid per repeated read or write (database egress, Redis
 # bandwidth, function invocations, prompt-cache writes). Sourced from
-# lobehub#23142, #23144, #23148, #23160, #23169, #23170, #23210, #23745,
+# northcx#23142, #23144, #23148, #23160, #23169, #23170, #23210, #23745,
 # #23860, #22965, #22989. All start at `warn`.
 [[config.group]]
 files = [ "apps/server/src/**/*.ts", "packages/database/src/**/*.ts" ]
 ignores = [ "**/*.test.ts", "**/__tests__/**", "**/__mocks__/**", "**/migrations/**", "**/*TestUtils.ts" ]
 
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 
 [config.group.rules]
-"lobehub/no-hot-path-full-read" = "warn"
+"northcx/no-hot-path-full-read" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-hot-path-full-read/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-hot-path-full-read" = "warn"
+"northcx/no-hot-path-full-read" = "warn"
 
 [[config.group]]
 files = [ "apps/server/src/**/*.ts" ]
 ignores = [ "**/*.test.ts", "**/__tests__/**", "**/__mocks__/**", "**/*TestUtils.ts" ]
 
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 
 [config.group.rules]
-"lobehub/no-redis-blob-for-field" = "warn"
+"northcx/no-redis-blob-for-field" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-redis-blob-for-field/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-redis-blob-for-field" = "warn"
+"northcx/no-redis-blob-for-field" = "warn"
 
 # Expected business outcomes (out of credits, state conflict, not found, bad
 # input) answer a 4xx, not a 500: tRPC procedures, the services they call and
@@ -733,17 +733,17 @@ files = [ "apps/server/src/routers/**/*.ts", "apps/server/src/services/**/*.ts",
 ignores = [ "**/*.test.ts", "**/__tests__/**", "**/__mocks__/**", "**/*TestUtils.ts" ]
 
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 
 [config.group.rules]
-"lobehub/no-business-error-as-500" = "warn"
+"northcx/no-business-error-as-500" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-business-error-as-500/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-business-error-as-500" = "warn"
+"northcx/no-business-error-as-500" = "warn"
 
 # Application code never answers 502 / 504 (nor tRPC BAD_GATEWAY /
 # GATEWAY_TIMEOUT): they are gateway statuses, and the CDN in front of the app
@@ -764,34 +764,34 @@ files = [
 ignores = [ "**/*.test.ts", "**/__tests__/**", "**/__mocks__/**", "**/*TestUtils.ts", "packages/trpc/src/client/**" ]
 
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 
 [config.group.rules]
-"lobehub/no-gateway-status-code" = "warn"
+"northcx/no-gateway-status-code" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-gateway-status-code/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-gateway-status-code" = "warn"
+"northcx/no-gateway-status-code" = "warn"
 
 [[config.group]]
 files = [ "src/**/*.ts", "src/**/*.tsx", "apps/desktop/src/main/**/*.ts" ]
 ignores = [ "**/*.test.ts", "**/*.test.tsx", "**/__tests__/**", "**/__mocks__/**", "**/*.stories.tsx" ]
 
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 
 [config.group.rules]
-"lobehub/no-unbounded-refetch" = "warn"
+"northcx/no-unbounded-refetch" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-unbounded-refetch/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-unbounded-refetch" = "warn"
+"northcx/no-unbounded-refetch" = "warn"
 
 [[config.group]]
 files = [
@@ -806,17 +806,17 @@ files = [
 ignores = [ "**/*.test.ts", "**/__tests__/**", "**/__mocks__/**", "**/client/**", "**/*.d.ts" ]
 
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 
 [config.group.rules]
-"lobehub/no-duplicate-persisted-payload" = "warn"
+"northcx/no-duplicate-persisted-payload" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-duplicate-persisted-payload/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-duplicate-persisted-payload" = "warn"
+"northcx/no-duplicate-persisted-payload" = "warn"
 
 [[config.group]]
 files = [
@@ -827,19 +827,19 @@ files = [
 ignores = [ "**/*.test.ts", "**/__tests__/**", "**/__mocks__/**", "**/__snapshots__/**" ]
 
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 
 [config.group.rules]
-"lobehub/no-volatile-prompt-prefix" = "warn"
+"northcx/no-volatile-prompt-prefix" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/no-volatile-prompt-prefix/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/no-volatile-prompt-prefix" = "warn"
+"northcx/no-volatile-prompt-prefix" = "warn"
 
-# Taste rules distilled from PR review feedback (lobehub#24730):
+# Taste rules distilled from PR review feedback (northcx#24730):
 # prefer Node.js stdlib / vetted libraries over hand-rolled plumbing, and reuse
 # shared SIGINT/SIGTERM AbortController lifecycle wrappers. Both start at `warn`.
 [[config.group]]
@@ -856,46 +856,46 @@ ignores = [
 ]
 
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 
 [config.group.rules]
-"lobehub/prefer-stdlib-and-vetted-libs" = "warn"
-"lobehub/reuse-signal-and-lifecycle-wrappers" = "warn"
+"northcx/prefer-stdlib-and-vetted-libs" = "warn"
+"northcx/reuse-signal-and-lifecycle-wrappers" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/prefer-stdlib-and-vetted-libs/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/prefer-stdlib-and-vetted-libs" = "warn"
+"northcx/prefer-stdlib-and-vetted-libs" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/reuse-signal-and-lifecycle-wrappers/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/reuse-signal-and-lifecycle-wrappers" = "warn"
+"northcx/reuse-signal-and-lifecycle-wrappers" = "warn"
 
 # Docker images: stable layers (runtime, system binaries such as ffmpeg, dependencies) come
 # before the app layers and stay reproducible, so a code change re-uploads only the app
-# (lobehub#24874, lobehub#24875). Starts at `warn`.
+# (northcx#24874, northcx#24875). Starts at `warn`.
 [[config.group]]
 # alint plans no job for a `*.Dockerfile` name, so the fixtures carry no extension.
 files = [ "**/Dockerfile", "**/Dockerfile.*" ]
 ignores = [ "**/*.dockerignore", ".agents/**", "packages/alint/fixtures/**" ]
 
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 
 [config.group.rules]
-"lobehub/docker-layer-cache" = "warn"
+"northcx/docker-layer-cache" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/docker-layer-cache/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/docker-layer-cache" = "warn"
+"northcx/docker-layer-cache" = "warn"
 
 # CLI command hierarchy: group multi-action sub-resources as singular nested groups,
 # keep legacy aliases hidden via `{ hidden: true }`, and avoid `.helpInformation` hacks.
@@ -909,14 +909,14 @@ ignores = [
 ]
 
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 
 [config.group.rules]
-"lobehub/cli-command-naming" = "warn"
+"northcx/cli-command-naming" = "warn"
 
 [[config.group]]
 files = [ "packages/alint/fixtures/cli-command-naming/**" ]
 [config.group.plugins]
-lobehub = "./packages/alint/rules"
+northcx = "./packages/alint/rules"
 [config.group.rules]
-"lobehub/cli-command-naming" = "warn"
+"northcx/cli-command-naming" = "warn"

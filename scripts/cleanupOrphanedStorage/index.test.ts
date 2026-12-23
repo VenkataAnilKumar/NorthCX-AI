@@ -6,10 +6,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getTestDB } from '../../packages/database/src/core/getTestDB';
 import { deleteTestUsers } from '../../packages/database/src/core/testCleanup';
 import { files, globalFiles, users } from '../../packages/database/src/schemas';
-import type { LobeChatDatabase } from '../../packages/database/src/type';
+import type { NorthCXDatabase } from '../../packages/database/src/type';
 import { type CleanupOptions, cleanupOrphanedStorage } from './index';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'cleanup-script-user';
 
 const options: CleanupOptions = {

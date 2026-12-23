@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 const { desktop, remoteServerUrl } = vi.hoisted(() => ({
   desktop: { value: false },
-  remoteServerUrl: vi.fn(() => 'https://lobe.example.com/'),
+  remoteServerUrl: vi.fn(() => 'https://northcx.example.com/'),
 }));
 
 vi.mock('@northcx/const', async (importOriginal) => ({
@@ -25,7 +25,7 @@ describe('resolveArtboardFileBase', () => {
   it('points the desktop app at its remote server', () => {
     desktop.value = true;
     expect(resolveArtboardFileBase('/artboard-files/tok/')).toBe(
-      'https://lobe.example.com/artboard-files/tok/',
+      'https://northcx.example.com/artboard-files/tok/',
     );
   });
 

@@ -30,11 +30,11 @@ const link = (n: number, source: 'branch' | 'manual' = 'manual') => ({
 
 describe('parsePullRequestUrl', () => {
   it('reads a github.com pull request URL into its identity', () => {
-    expect(parsePullRequestUrl(' https://github.com/LobeHub/lobehub/pull/12/files?x=1 ')).toEqual({
-      identifier: 'LobeHub/lobehub#12',
+    expect(parsePullRequestUrl(' https://github.com/NorthCX/northcx/pull/12/files?x=1 ')).toEqual({
+      identifier: 'NorthCX/northcx#12',
       number: 12,
-      repoFullName: 'LobeHub/lobehub',
-      url: 'https://github.com/LobeHub/lobehub/pull/12',
+      repoFullName: 'NorthCX/northcx',
+      url: 'https://github.com/NorthCX/northcx/pull/12',
     });
     expect(parsePullRequestUrl('https://github.com/a/b/issues/1')).toBeNull();
     expect(parsePullRequestUrl('https://github.com/a/b/pull/0')).toBeNull();

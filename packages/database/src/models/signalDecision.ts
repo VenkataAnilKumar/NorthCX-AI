@@ -10,7 +10,7 @@ import { and, asc, desc, eq, gte, inArray, isNull, ne, sql } from 'drizzle-orm';
 
 import type { NewSignalDecision, SignalDecisionItem, SignalDecisionLabelItem } from '../schemas';
 import { signalDecisionLabels, signalDecisions, signals } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 
 export type RecordSignalDecisionInput = Omit<
   NewSignalDecision,
@@ -128,10 +128,10 @@ const createdAtIso = sql<string>`to_char(${signalDecisions.createdAt} at time zo
  */
 export class SignalDecisionModel {
   private userId: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

@@ -45,7 +45,7 @@ import {
   users,
   userSettings,
 } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { notTrashed } from '../utils/softDelete';
 import { hasLiveParentTopic } from '../utils/topicVisibility';
 import { AGENT_TRANSFER_PENDING_OWNER_DELETE, AgentTransferJobModel } from './agentTransferJob';
@@ -112,9 +112,9 @@ interface LastActiveAtTransition {
 
 export class UserModel {
   private userId: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
 
-  constructor(db: LobeChatDatabase, userId: string) {
+  constructor(db: NorthCXDatabase, userId: string) {
     this.userId = userId;
     this.db = db;
   }
@@ -717,11 +717,11 @@ export class UserModel {
   };
 
   // Static method
-  static makeSureUserExist = async (db: LobeChatDatabase, userId: string) => {
+  static makeSureUserExist = async (db: NorthCXDatabase, userId: string) => {
     await db.insert(users).values({ id: userId }).onConflictDoNothing();
   };
 
-  static createUser = async (db: LobeChatDatabase, params: NewUser) => {
+  static createUser = async (db: NorthCXDatabase, params: NewUser) => {
     // if user already exists, skip creation
     if (params.id) {
       const user = await db.query.users.findFirst({ where: eq(users.id, params.id) });
@@ -746,7 +746,7 @@ export class UserModel {
    * documents cascade from `topics.id`, so the topic delete is enough.
    */
   static deleteUser = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
     options: { statementTimeoutMs?: number; transactionTimeoutMs?: number } = {},
   ) => {
@@ -824,7 +824,7 @@ export class UserModel {
       await applyRemainingTimeout();
       // The projects cascade away with the account; their environments would
       // otherwise hold it back through `environments.user_id`.
-      await releaseProjectEnvironments(tx as unknown as LobeChatDatabase, { userId: id });
+      await releaseProjectEnvironments(tx as unknown as NorthCXDatabase, { userId: id });
       await applyRemainingTimeout();
       const result = await tx.delete(users).where(eq(users.id, id));
       if (deadline !== undefined && Date.now() >= deadline)
@@ -840,7 +840,7 @@ export class UserModel {
    * Call only after account deletion has become irreversible, because each batch commits.
    */
   static deleteUserInBatches = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
     options: {
       batchSize?: number;
@@ -980,22 +980,22 @@ export class UserModel {
     return true;
   };
 
-  static findById = async (db: LobeChatDatabase, id: string) => {
+  static findById = async (db: NorthCXDatabase, id: string) => {
     return db.query.users.findFirst({ where: eq(users.id, id) });
   };
 
-  static findByUsername = async (db: LobeChatDatabase, username: string) => {
+  static findByUsername = async (db: NorthCXDatabase, username: string) => {
     const normalizedUsername = username.trim();
     if (!normalizedUsername) return null;
 
     return db.query.users.findFirst({ where: eq(users.username, normalizedUsername) });
   };
 
-  static findByEmail = async (db: LobeChatDatabase, email: string) => {
+  static findByEmail = async (db: NorthCXDatabase, email: string) => {
     return db.query.users.findFirst({ where: eq(users.email, email) });
   };
 
-  static findByIds = async (db: LobeChatDatabase, ids: string[]) => {
+  static findByIds = async (db: NorthCXDatabase, ids: string[]) => {
     if (ids.length === 0) return [];
     return db.query.users.findMany({ where: inArray(users.id, ids) });
   };
@@ -1009,7 +1009,7 @@ export class UserModel {
    * see (e.g. userIds harvested from workspace-scoped connector rows).
    */
   static getDisplayInfoByIds = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     ids: string[],
   ): Promise<
     Array<{ avatar: string | null; fullName: string | null; id: string; username: string | null }>
@@ -1033,7 +1033,7 @@ export class UserModel {
    * see addresses (e.g. workspace members resolving a teammate to assign).
    */
   static getEmailsByIds = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     ids: string[],
   ): Promise<Array<{ email: string | null; id: string }>> => {
     if (ids.length === 0) return [];
@@ -1044,7 +1044,7 @@ export class UserModel {
   };
 
   static getUserApiKeys = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
     decryptor: DecryptUserKeyVaults,
   ) => {
@@ -1066,7 +1066,7 @@ export class UserModel {
   };
 
   static listUsersForMemoryExtractor = (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     options: ListUsersForMemoryExtractorOptions = {},
   ) => {
     const cursorCondition = options.cursor
@@ -1092,7 +1092,7 @@ export class UserModel {
   };
 
   static listUsersForHourlyMemoryExtractor = (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     options: ListUsersForHourlyMemoryExtractorOptions = {},
   ) => {
     const cursorCondition = options.cursor
@@ -1145,7 +1145,7 @@ export class UserModel {
   };
 
   /** Whether the account is banned; background model work must stop for these users. */
-  static isBanned = async (db: LobeChatDatabase, userId: string): Promise<boolean> => {
+  static isBanned = async (db: NorthCXDatabase, userId: string): Promise<boolean> => {
     const [row] = await db
       .select({ banned: users.banned })
       .from(users)
@@ -1158,7 +1158,7 @@ export class UserModel {
    * Get user info for AI generation (name and language preference)
    */
   static getInfoForAIGeneration = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
   ): Promise<UserInfoForAIGeneration> => {
     const result = await db

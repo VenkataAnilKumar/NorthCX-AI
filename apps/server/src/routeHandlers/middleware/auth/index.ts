@@ -6,8 +6,8 @@ import { ChatErrorType } from '@northcx/types';
 
 import { auth } from '@/auth';
 import { getServerDB } from '@/database/core/db-adaptor';
-import type { LobeChatDatabase } from '@/database/type';
-import { LOBE_CHAT_OIDC_AUTH_HEADER } from '@/envs/auth';
+import type { NorthCXDatabase } from '@/database/type';
+import { NORTHCX_OIDC_AUTH_HEADER } from '@/envs/auth';
 import { extractTraceContext, injectActiveTraceHeaders } from '@/libs/observability/traceparent';
 import { assertOIDCUserActive, revocableIssuedAt } from '@/libs/oidc-provider/access-control';
 import { validateOIDCJWT } from '@/libs/oidc-provider/jwt';
@@ -23,7 +23,7 @@ export type RequestHandler = (
   req: Request,
   options: RequestOptions & {
     jwtPayload: ClientSecretPayload;
-    serverDB: LobeChatDatabase;
+    serverDB: NorthCXDatabase;
     userId: string;
   },
 ) => Promise<Response>;
@@ -72,7 +72,7 @@ export const checkAuth =
     const serverDB = await getServerDB();
 
     // we have a special header to debug the api endpoint in development mode
-    const isDebugApi = req.headers.get('lobe-auth-dev-backend-api') === '1';
+    const isDebugApi = req.headers.get('northcx-auth-dev-backend-api') === '1';
     const isMockUser = process.env.ENABLE_MOCK_DEV_USER === '1';
     if (process.env.NODE_ENV === 'development' && (isDebugApi || isMockUser)) {
       const mockUserId = process.env.MOCK_DEV_USER_ID || 'DEV_USER';
@@ -88,7 +88,7 @@ export const checkAuth =
 
     try {
       // OIDC authentication (CLI)
-      const oidcAuthorization = req.headers.get(LOBE_CHAT_OIDC_AUTH_HEADER);
+      const oidcAuthorization = req.headers.get(NORTHCX_OIDC_AUTH_HEADER);
       if (oidcAuthorization) {
         const oidc = await validateOIDCJWT(oidcAuthorization);
         userId = oidc.userId;
@@ -129,7 +129,7 @@ export const checkAuth =
       }
     } catch (e) {
       const params = await options.params;
-      const oidcAuthorization = req.headers.get(LOBE_CHAT_OIDC_AUTH_HEADER);
+      const oidcAuthorization = req.headers.get(NORTHCX_OIDC_AUTH_HEADER);
 
       // Only log OIDC auth failures — better-auth session failures are a common
       // baseline (unauthenticated browser hits) and would otherwise flood logs.

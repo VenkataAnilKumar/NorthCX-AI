@@ -1,8 +1,8 @@
 import { lambdaClient } from '@/libs/trpc/client';
-import { type LobeAgentConfig } from '@/types/agent';
+import { type NorthCXAgentConfig } from '@/types/agent';
 import {
-  type LobeAgentSession,
-  type LobeSessionType,
+  type NorthCXAgentSession,
+  type NorthCXSessionType,
   type SessionGroupItem,
   type UpdateSessionParams,
 } from '@/types/session';
@@ -14,8 +14,8 @@ import {
 export class SessionService {
   /** @deprecated Use agentService.createAgent instead */
   createSession = async (
-    type: LobeSessionType,
-    data: Partial<LobeAgentSession>,
+    type: NorthCXSessionType,
+    data: Partial<NorthCXAgentSession>,
   ): Promise<string> => {
     const { config, group, meta, ...session } = data;
     return lambdaClient.session.createSession.mutate({
@@ -34,7 +34,7 @@ export class SessionService {
   };
 
   // TODO: Need to be fixed
-  getSessionConfig = async (id: string): Promise<LobeAgentConfig> => {
+  getSessionConfig = async (id: string): Promise<NorthCXAgentConfig> => {
     // @ts-ignore
     return lambdaClient.agent.getAgentConfig.query({ sessionId: id });
   };

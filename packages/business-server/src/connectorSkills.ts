@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { BuiltinSkill } from '@northcx/types';
 
 /**
@@ -25,11 +25,11 @@ export interface BusinessConnectorSkillContext {
    */
   agentSkillIds?: string[];
   /**
-   * The run has the cloud sandbox tool (`lobe-cloud-sandbox`) enabled, where
+   * The run has the cloud sandbox tool (`northcx-cloud-sandbox`) enabled, where
    * connector CLIs are given the user's credentials.
    */
   cloudSandboxAvailable: boolean;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /**
    * Whether the agent has the connector of `identifier` on: the same two-state
    * switch as any connector (`getConnectorMode`), so turning Feishu off on one

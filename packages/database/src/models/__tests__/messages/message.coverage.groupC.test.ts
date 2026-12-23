@@ -19,7 +19,7 @@ import {
   topics,
   users,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { MessageModel } from '../../message';
 import { MessageByIdsQueries } from '../../message/queryByIds';
 import { MessageRelationQueries } from '../../message/relations';
@@ -27,7 +27,7 @@ import type { MessageScopeArgs } from '../../message/scope';
 import { exactTermPattern } from '../../message/search';
 import { buildMessageSearchSnippet } from '../../message/searchSnippet';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'message-coverage-group-c';
 const otherUserId = 'message-coverage-group-c-other';

@@ -6,7 +6,7 @@ import {
   type JudgedTurnMessage,
   OperationAnalysisModel,
 } from '@/database/models/operationAnalysis';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import type { AgentSignalFeedbackSatisfactionStagePayload } from '../policies/types';
 
@@ -65,7 +65,7 @@ export const summarizeJudgedTurn = (turn: JudgedTurnMessage[]) => {
 };
 
 export interface JudgedTurnScope {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   userId: string;
   workspaceId?: string;
 }

@@ -96,7 +96,7 @@ vi.mock('../agentBuilder', () => ({
       installPlugin: mockBuilderInstallPlugin,
       updateConfig: mockBuilderUpdateConfig,
     }),
-    identifier: 'lobe-agent-builder',
+    identifier: 'northcx-agent-builder',
   },
 }));
 
@@ -126,7 +126,7 @@ describe('groupAgentBuilderRuntime', () => {
   // registry entry makes `executeBuiltinTool` throw "is not implemented", so no
   // member ever reaches the group.
   it('is registered in the server runtime registry', () => {
-    expect(hasServerRuntime('lobe-group-agent-builder')).toBe(true);
+    expect(hasServerRuntime('northcx-group-agent-builder')).toBe(true);
   });
 
   describe('createAgent', () => {
@@ -137,14 +137,14 @@ describe('groupAgentBuilderRuntime', () => {
         {
           systemRole: 'You drive launches.',
           title: 'Product Manager',
-          tools: ['lobe-web-browsing'],
+          tools: ['northcx-web-browsing'],
         },
         groupCtx,
       );
 
       expect(mockBatchCreate).toHaveBeenCalledWith([
         expect.objectContaining({
-          plugins: ['lobe-web-browsing'],
+          plugins: ['northcx-web-browsing'],
           title: 'Product Manager',
           virtual: true,
           visibility: 'public',
@@ -366,12 +366,12 @@ describe('groupAgentBuilderRuntime', () => {
   describe('installPlugin', () => {
     it('installs onto the supervisor when the caller has full config access', async () => {
       await createRuntime('ws_1').installPlugin(
-        { identifier: 'lobe-web-browsing', source: 'official' },
+        { identifier: 'northcx-web-browsing', source: 'official' },
         groupCtx,
       );
 
       expect(mockBuilderInstallPlugin).toHaveBeenCalledWith(
-        { identifier: 'lobe-web-browsing', source: 'official' },
+        { identifier: 'northcx-web-browsing', source: 'official' },
         expect.objectContaining({ editingAgentId: 'agt_sup' }),
       );
     });
@@ -380,7 +380,7 @@ describe('groupAgentBuilderRuntime', () => {
       mockGetResourceConfigAccess.mockResolvedValue('profile');
 
       const result = await createRuntime('ws_1').installPlugin(
-        { identifier: 'lobe-web-browsing', source: 'official' },
+        { identifier: 'northcx-web-browsing', source: 'official' },
         groupCtx,
       );
 
@@ -394,7 +394,7 @@ describe('groupAgentBuilderRuntime', () => {
       );
 
       const result = await createRuntime('ws_1').installPlugin(
-        { identifier: 'lobe-web-browsing', source: 'official' },
+        { identifier: 'northcx-web-browsing', source: 'official' },
         groupCtx,
       );
 

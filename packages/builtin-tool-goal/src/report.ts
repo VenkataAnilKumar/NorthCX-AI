@@ -1,6 +1,6 @@
 import type { BuiltinToolManifest, GoalReportMetadata } from '@northcx/types';
 
-export const GoalReportIdentifier = 'lobe-goal-report';
+export const GoalReportIdentifier = 'northcx-goal-report';
 export const GoalReportApiName = {
   readGoalGraph: 'readGoalGraph',
   submitGoalReport: 'submitGoalReport',

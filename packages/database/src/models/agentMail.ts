@@ -3,7 +3,7 @@ import { and, eq, gte, or, sql } from 'drizzle-orm';
 
 import type { AgentMailItem, NewAgentMail } from '../schemas';
 import { agentMails } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { agentUsableBy } from '../utils/agent-access';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 
@@ -56,11 +56,11 @@ export const normalizeMailAddress = (address: string): string => address.trim().
  * because mail carries whatever outsiders sent the agent, codes included.
  */
 export class AgentMailModel {
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private userId: string;
   private workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;
@@ -80,7 +80,7 @@ export class AgentMailModel {
    * same provider message recorded again returns the stored row.
    */
   static record = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     params: RecordAgentMailParams,
     scope: { userId: string; workspaceId?: string },
   ): Promise<RecordAgentMailResult> => {
@@ -260,7 +260,7 @@ export class AgentMailModel {
    * recipient). Unscoped: the inbound edge asks before any user is known.
    */
   static hasSentInThreadTo = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     params: { accountId: string; address: string; threadKey: string },
   ): Promise<boolean> => {
     const [row] = await db

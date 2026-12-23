@@ -51,10 +51,10 @@ describe('AgentRow', () => {
   });
 
   it('leaves the role column empty when the title is already the primary label', () => {
-    render(<AgentRow item={{ ...baseItem, description: null, title: 'LobeHub' }} />);
+    render(<AgentRow item={{ ...baseItem, description: null, title: 'NorthCX' }} />);
 
     const link = screen.getByTestId('identity-link');
-    expect(screen.getAllByText('LobeHub')).toHaveLength(1);
-    expect(link.textContent).toBe('LobeHub');
+    expect(screen.getAllByText('NorthCX')).toHaveLength(1);
+    expect(link.textContent).toBe('NorthCX');
   });
 });

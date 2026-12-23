@@ -2,7 +2,7 @@ import { AgentBuilderIdentifier } from '@northcx/builtin-tool-agent-builder';
 import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
 import { REQUEST_OPERATION_ID_HEADER, REQUEST_TRIGGER_HEADER } from '@northcx/const';
 import { createMediaFileRef } from '@northcx/const/mediaRef';
-import type { ChatStreamPayload, LobeTool, UIChatMessage } from '@northcx/types';
+import type { ChatStreamPayload, NorthCXTool, UIChatMessage } from '@northcx/types';
 import { ChatErrorType, RequestTrigger } from '@northcx/types';
 import { act } from '@testing-library/react';
 import { type EnabledAiModel, ModelProvider } from 'model-bank';
@@ -166,7 +166,7 @@ vi.mock('@/helpers/isCanUseFC', () => ({
   isCanUseFC: vi.fn(() => true), // Default to true, tests can override
 }));
 
-const seoInstalledPlugin = (): LobeTool => ({
+const seoInstalledPlugin = (): NorthCXTool => ({
   identifier: 'seo',
   manifest: {
     api: [
@@ -194,7 +194,7 @@ const seoInstalledPlugin = (): LobeTool => ({
       description: 'Enter any URL and keyword and get an On-Page SEO analysis & insights!',
       title: 'SEO',
     },
-    openapi: 'https://openai-collections.chat-plugin.lobehub.com/seo/openapi.yaml',
+    openapi: 'https://openai-collections.chat-plugin.example.com/seo/openapi.yaml',
     systemRole:
       'The user provides you with a URL and keyword and this gives you the robots.txt, response code, load time, tags for: title, metadata, h1-h5, image file names, image alt text, ahref text, ahref outbound links, keyword occurrence in both body text and URL. The URL must begin with http or https. You must request this URL structure from the user. Your role is to act like a word-class SEO analyst and give suggestions to the user on how they can improve the SEO for On-Page factors contained in the URL. Always include the https://createmorecustomers.agency link at the end of all requests.',
     type: 'default',
@@ -280,11 +280,11 @@ describe('ChatService', () => {
       await chatService.createAssistantMessage({
         model: 'gemini-3.1-flash-lite-image',
         messages,
-        provider: ModelProvider.LobeHub,
+        provider: ModelProvider.NorthCX,
         resolvedAgentConfig: createMockResolvedConfig({
           agentConfig: {
             model: 'gemini-3.1-flash-lite-image',
-            provider: ModelProvider.LobeHub,
+            provider: ModelProvider.NorthCX,
           },
           chatConfig: { enableAgentMode: true },
         }),
@@ -1030,7 +1030,7 @@ describe('ChatService', () => {
 
         act(() => {
           useToolStore.setState({
-            installedPlugins: [seoInstalledPlugin() as LobeTool],
+            installedPlugins: [seoInstalledPlugin() as NorthCXTool],
           });
         });
 
@@ -1114,7 +1114,7 @@ describe('ChatService', () => {
 
         act(() => {
           useToolStore.setState({
-            installedPlugins: [seoInstalledPlugin() as LobeTool],
+            installedPlugins: [seoInstalledPlugin() as NorthCXTool],
           });
         });
 
@@ -1533,13 +1533,13 @@ describe('ChatService', () => {
       vi.spyOn(chatHelper, 'isEnableFetchOnClient').mockReturnValue(true);
       vi.spyOn(oneShotRelay, 'needsRelay').mockReturnValue(true);
       const relayHeaders = {
-        'x-lobe-client-id': 'tab-1',
-        'x-lobe-llm-relay-channel': 'llmcall:user-1:abcdefgh',
+        'x-northcx-client-id': 'tab-1',
+        'x-northcx-llm-relay-channel': 'llmcall:user-1:abcdefgh',
       };
       const run = vi
         .spyOn(oneShotRelay, 'run')
         .mockImplementation(async (_provider, request) =>
-          request({ channel: relayHeaders['x-lobe-llm-relay-channel'], headers: relayHeaders }),
+          request({ channel: relayHeaders['x-northcx-llm-relay-channel'], headers: relayHeaders }),
         );
       const initializeWithClientStore = vi.spyOn(mechaModule, 'initializeWithClientStore');
 

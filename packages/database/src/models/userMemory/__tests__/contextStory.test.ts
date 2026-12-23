@@ -4,13 +4,13 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { agents, topics, userMemories, userMemoriesContexts, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { UserMemoryConsolidationModel } from '../consolidation';
 import { UserMemoryContextStoryModel } from '../contextStory';
 
 const userId = 'context-story-test-user';
 const otherUserId = 'context-story-other-user';
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const createLegacy = async (title: string, day: string, owner = userId) => {
   const capturedAt = new Date(`${day}T08:00:00.000Z`);

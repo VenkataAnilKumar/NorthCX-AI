@@ -2,7 +2,7 @@
 import type { ModelRuntime } from '@northcx/model-runtime';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import * as ModelRuntimeModule from '@/server/modules/ModelRuntime';
 
 import { TaskReviewService } from './index';
@@ -55,7 +55,7 @@ describe('TaskReviewService with a device-only judge model', () => {
     const init = vi.spyOn(ModelRuntimeModule, 'initModelRuntimeFromDB').mockResolvedValue({
       generateObject: vi.fn().mockResolvedValue({ reason: 'ok', score: 1 }),
     } as unknown as ModelRuntime);
-    const service = new TaskReviewService({} as LobeChatDatabase, 'user-1');
+    const service = new TaskReviewService({} as NorthCXDatabase, 'user-1');
 
     await expect(service.review(reviewParams)).rejects.toMatchObject({
       error: expect.objectContaining({ reason: 'no_executor' }),
@@ -70,7 +70,7 @@ describe('TaskReviewService with a device-only judge model', () => {
     const init = vi
       .spyOn(ModelRuntimeModule, 'initModelRuntimeFromDB')
       .mockResolvedValue({ generateObject } as unknown as ModelRuntime);
-    const service = new TaskReviewService({} as LobeChatDatabase, 'user-1');
+    const service = new TaskReviewService({} as NorthCXDatabase, 'user-1');
 
     const result = await service.review(reviewParams);
 

@@ -5,7 +5,7 @@ import { recoverChannels } from '@/business/server/channel/recover';
 import { getServerDB } from '@/database/core/db-adaptor';
 import { StaleOperationReaper } from '@/server/services/agentRuntime';
 
-const log = debug('lobe-server:agent:reap-operations');
+const log = debug('northcx-server:agent:reap-operations');
 
 /**
  * Cron entry point for recovering operations whose executing host died

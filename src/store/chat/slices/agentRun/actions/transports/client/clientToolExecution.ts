@@ -18,7 +18,7 @@ import { userProfileSelectors } from '@/store/user/selectors';
 import { takeWorkIntent } from '@/utils/clientWorkIntentStash';
 import { safeParseJSON } from '@/utils/safeParseJSON';
 
-const log = debug('lobe-store:client-tool-execution');
+const log = debug('northcx-store:client-tool-execution');
 
 type Setter = StoreSetter<ChatStore>;
 

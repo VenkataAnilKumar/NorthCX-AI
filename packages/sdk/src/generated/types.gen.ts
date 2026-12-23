@@ -5140,7 +5140,7 @@ export type TaskTemplate = {
     connectors: Array<{
         identifier: string;
         required: boolean;
-        source: 'composio' | 'lobehub';
+        source: 'composio' | 'northcx';
     }>;
     cronPattern: string;
     description: string;
@@ -5503,7 +5503,7 @@ export type Project = {
     avatar: string | null;
     completedAt: string | null;
     /**
-     * The project's main agent; LobeAI when the project has none of its own.
+     * The project's main agent; NorthCXAI when the project has none of its own.
      */
     coordinatorAgentId: string;
     createdAt: string;
@@ -30694,7 +30694,7 @@ export type PostApiV1TextGenerationsData = {
          */
         prompt?: string;
         /**
-         * Provider id (for example `lobehub`, `openai`). Omit with `model` for the default.
+         * Provider id (for example `northcx`, `openai`). Omit with `model` for the default.
          */
         provider?: string;
         /**
@@ -30839,7 +30839,7 @@ export type PostApiV1ObjectsGenerationsData = {
          */
         prompt?: string;
         /**
-         * Provider id (for example `lobehub`, `openai`). Omit with `model` for the default.
+         * Provider id (for example `northcx`, `openai`). Omit with `model` for the default.
          */
         provider?: string;
         /**
@@ -33993,7 +33993,7 @@ export type PostApiV1ProjectsData = {
         coordinatorAgentId?: string;
         description?: string;
         /**
-         * Task prefix, 3–6 letters or digits starting with a letter (e.g. `LOBE`).
+         * Task prefix, 3–6 letters or digits starting with a letter (e.g. `NORTHCX`).
          */
         identifier?: string;
         name: string;

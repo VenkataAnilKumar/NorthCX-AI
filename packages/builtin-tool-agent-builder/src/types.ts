@@ -1,10 +1,10 @@
-import type { LobeAgentConfig, MetaData } from '@northcx/types';
+import type { MetaData, NorthCXAgentConfig } from '@northcx/types';
 import type { PartialDeep } from 'type-fest';
 
 /**
  * Agent Builder Tool Identifier
  */
-export const AgentBuilderIdentifier = 'lobe-agent-builder';
+export const AgentBuilderIdentifier = 'northcx-agent-builder';
 
 /**
  * Agent Builder API Names
@@ -32,7 +32,7 @@ export interface UpdateAgentConfigParams {
   /**
    * Partial agent configuration to update
    */
-  config?: PartialDeep<LobeAgentConfig>;
+  config?: PartialDeep<NorthCXAgentConfig>;
   /**
    * Partial metadata to update
    */
@@ -168,7 +168,7 @@ export interface InstallPluginParams {
    */
   identifier: string;
   /**
-   * Plugin source type: 'market' for MCP marketplace, 'official' for builtin/composio/lobehubSkill tools
+   * Plugin source type: 'market' for MCP marketplace, 'official' for builtin/composio/northcxSkill tools
    */
   source: 'market' | 'official';
 }
@@ -194,9 +194,9 @@ export interface InstallPluginState {
    */
   isComposio?: boolean;
   /**
-   * Whether the plugin is a LobehubSkill provider that needs OAuth connection
+   * Whether the plugin is a NorthCXSkill provider that needs OAuth connection
    */
-  isLobehubSkill?: boolean;
+  isNorthCXSkill?: boolean;
   /**
    * Plugin identifier
    */
@@ -214,7 +214,7 @@ export interface InstallPluginState {
    */
   serverName?: string;
   /**
-   * Server status (for Composio tools and LobehubSkill providers)
+   * Server status (for Composio tools and NorthCXSkill providers)
    */
   serverStatus?: 'connected' | 'pending_auth' | 'error' | 'not_connected';
   /**

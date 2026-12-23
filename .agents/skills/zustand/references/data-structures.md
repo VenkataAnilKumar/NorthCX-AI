@@ -1,4 +1,4 @@
-# LobeHub Store Data Structures
+# NorthCX Store Data Structures
 
 How to shape list and detail data in Zustand stores. Request lifecycle, loading and error rendering belong to [data-fetching-architecture](../../data-fetching-architecture/SKILL.md).
 
@@ -15,10 +15,10 @@ A replica's view is always a map keyed by the resource's `key(params)`:
 
 ```ts
 export interface PageListSliceState {
-  pageListMap: Record<string, ReplicaPagedData<LobeDocument, number>>; // one entry per list query
-  pageListReplica: ReplicaState<ReplicaPagedData<LobeDocument, number>>;
-  pageDetailMap: Record<string, LobeDocument>; // one entry per id
-  pageDetailReplica: ReplicaState<LobeDocument>;
+  pageListMap: Record<string, ReplicaPagedData<NorthCXDocument, number>>; // one entry per list query
+  pageListReplica: ReplicaState<ReplicaPagedData<NorthCXDocument, number>>;
+  pageDetailMap: Record<string, NorthCXDocument>; // one entry per id
+  pageDetailReplica: ReplicaState<NorthCXDocument>;
 }
 ```
 

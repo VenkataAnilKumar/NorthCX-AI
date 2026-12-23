@@ -14,9 +14,7 @@ import { stepMessagesScopeKey } from '../executeStep/messagePatch';
 import { stubRunningDurableOperation } from './testUtils';
 
 vi.mock('@northcx/model-runtime', (...args) =>
-  import('./testUtils').then((m) =>
-    (m.lobechatModelRuntimeModule as (...a: any[]) => any)(...args),
-  ),
+  import('./testUtils').then((m) => (m.northcxModelRuntimeModule as (...a: any[]) => any)(...args)),
 );
 
 vi.mock('@northcx/ssrf-safe-fetch', () => ({ ssrfSafeFetch: vi.fn() }));
@@ -76,9 +74,7 @@ vi.mock('@/server/modules/AgentRuntime', (...args) =>
 );
 
 vi.mock('@northcx/agent-runtime', (...args) =>
-  import('./testUtils').then((m) =>
-    (m.lobechatAgentRuntimeModule as (...a: any[]) => any)(...args),
-  ),
+  import('./testUtils').then((m) => (m.northcxAgentRuntimeModule as (...a: any[]) => any)(...args)),
 );
 
 vi.mock('@/server/services/queue', (...args) =>

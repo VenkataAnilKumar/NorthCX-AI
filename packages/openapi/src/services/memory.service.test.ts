@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { DeletedResourceSchema, DeletedResourcesSchema } from '../types/common.type';
 import { MemoryRestService } from './memory.service';
@@ -56,7 +56,7 @@ const fakeDb = (rows: number) => {
   };
   return {
     transaction: async (fn: (t: typeof tx) => unknown) => fn(tx),
-  } as unknown as LobeChatDatabase;
+  } as unknown as NorthCXDatabase;
 };
 
 describe('MemoryRestService deletes', () => {

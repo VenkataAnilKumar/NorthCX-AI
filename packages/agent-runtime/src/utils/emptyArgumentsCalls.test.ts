@@ -189,11 +189,11 @@ describe('partitionEmptyArgumentsCalls', () => {
 describe('buildEmptyArgsToolContent', () => {
   it('names the tool and call id so a rejected parallel call is diagnosable', () => {
     const content = buildEmptyArgsToolContent(
-      call({ apiName: 'writeFile', id: 'call_7', identifier: 'lobe-local-system' }),
+      call({ apiName: 'writeFile', id: 'call_7', identifier: 'northcx-local-system' }),
     );
 
     expect(content).toContain(
-      'the arguments of this call (tool: lobe-local-system.writeFile, call id: call_7) arrived empty',
+      'the arguments of this call (tool: northcx-local-system.writeFile, call id: call_7) arrived empty',
     );
     expect(content).toContain('The call was not executed.');
     expect(content).not.toBe(EMPTY_ARGS_TOOL_CONTENT);

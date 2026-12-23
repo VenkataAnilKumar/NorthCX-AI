@@ -12,14 +12,14 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AgentModel } from '../agent';
 import { AgentLabelModel } from '../agentLabel';
 import type { CreateProjectInput } from '../project';
 import { createProjectMainAgent, PROJECT_AGENT_LABEL } from '../projectMainAgent';
 import { createProxyTestDB } from './_proxyTestDB';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'project-main-agent-user';
 const memberId = 'project-main-agent-member';
 const workspaceId = 'project-main-agent-workspace';

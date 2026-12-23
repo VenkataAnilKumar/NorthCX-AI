@@ -213,7 +213,7 @@ describe('buildJudgeEvidence', () => {
   const memoryCall = (id: string, apiName: string, content: string) => ({
     content,
     id,
-    plugin: { apiName, arguments: '{"title":"Workout habits"}', identifier: 'lobe-user-memory' },
+    plugin: { apiName, arguments: '{"title":"Workout habits"}', identifier: 'northcx-user-memory' },
     role: 'tool',
   });
 
@@ -241,7 +241,7 @@ describe('buildJudgeEvidence', () => {
       ],
     });
 
-    expect(evidence).toContain('1. lobe-user-memory.addPreferenceMemory(');
+    expect(evidence).toContain('1. northcx-user-memory.addPreferenceMemory(');
     expect(evidence).toContain('-> Saved preference');
     expect(evidence).toContain('Memory at the end of the attempt (1 entries');
     expect(evidence).toContain('[preference, agent, 2026-10-21] Workout habits');
@@ -263,7 +263,7 @@ describe('buildJudgeEvidence', () => {
 
     const evidence = buildJudgeEvidence({ messages: calls });
 
-    expect(evidence).toContain('120. lobe-user-memory.searchUserMemory(');
+    expect(evidence).toContain('120. northcx-user-memory.searchUserMemory(');
     // 160k budget / 120 calls, minus the argument allowance, caps each result
     // well under its 5000 characters, and the cut is marked on every call.
     expect(evidence.length).toBeLessThan(200_000);
@@ -301,7 +301,7 @@ describe('buildJudgeEvidence', () => {
       plugin: {
         apiName: 'replaceDocumentContent',
         arguments: 'w'.repeat(20_000),
-        identifier: 'lobe-agent-documents',
+        identifier: 'northcx-agent-documents',
       },
       role: 'tool',
     }));
@@ -318,8 +318,8 @@ describe('buildJudgeEvidence', () => {
 
     const evidence = buildJudgeEvidence({ messages: calls });
 
-    expect(evidence).toContain('150. lobe-user-memory.searchUserMemory(');
-    expect(evidence).not.toContain('151. lobe-user-memory');
+    expect(evidence).toContain('150. northcx-user-memory.searchUserMemory(');
+    expect(evidence).not.toContain('151. northcx-user-memory');
     expect(evidence).toContain('… 10 more tool calls not shown.');
   });
 

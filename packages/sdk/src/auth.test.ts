@@ -5,8 +5,8 @@ import {
   createPkcePair,
   DEFAULT_OAUTH_SCOPE,
   exchangeAuthorizationCode,
-  LOBEHUB_API_RESOURCE,
-  LobeHubOAuthError,
+  NORTHCX_API_RESOURCE,
+  NorthCXOAuthError,
   parseAuthorizationCallback,
   refreshAccessToken,
 } from './auth';
@@ -33,7 +33,7 @@ describe('createAuthorizationUrl', () => {
       createAuthorizationUrl({
         clientId: 'toby',
         codeChallenge: 'challenge',
-        redirectUri: 'https://app.lobehub.com/oidc/callback/toby',
+        redirectUri: 'https://app.example.com/oidc/callback/toby',
         state: 'st',
       }),
     );
@@ -44,8 +44,8 @@ describe('createAuthorizationUrl', () => {
       code_challenge: 'challenge',
       code_challenge_method: 'S256',
       prompt: 'consent',
-      redirect_uri: 'https://app.lobehub.com/oidc/callback/toby',
-      resource: LOBEHUB_API_RESOURCE,
+      redirect_uri: 'https://app.example.com/oidc/callback/toby',
+      resource: NORTHCX_API_RESOURCE,
       response_type: 'code',
       scope: DEFAULT_OAUTH_SCOPE,
       state: 'st',
@@ -108,7 +108,7 @@ describe('token requests', () => {
       code: 'abc',
       codeVerifier: 'ver',
       fetch,
-      redirectUri: 'https://app.lobehub.com/oidc/callback/toby',
+      redirectUri: 'https://app.example.com/oidc/callback/toby',
     });
 
     expect(requests[0].url).toBe('http://localhost:3210/oidc/token');
@@ -118,7 +118,7 @@ describe('token requests', () => {
       code: 'abc',
       code_verifier: 'ver',
       grant_type: 'authorization_code',
-      redirect_uri: 'https://app.lobehub.com/oidc/callback/toby',
+      redirect_uri: 'https://app.example.com/oidc/callback/toby',
     });
     expect(tokens).toEqual({
       accessToken: 'at',
@@ -148,7 +148,7 @@ describe('token requests', () => {
     expect(tokens.tokenType).toBe('Bearer');
   });
 
-  it('maps an OAuth error response to LobeHubOAuthError', async () => {
+  it('maps an OAuth error response to NorthCXOAuthError', async () => {
     const { fetch } = tokenFetch(400, {
       error: 'invalid_grant',
       error_description: 'grant request is invalid',
@@ -156,7 +156,7 @@ describe('token requests', () => {
 
     const failure = refreshAccessToken({ clientId: 'toby', fetch, refreshToken: 'gone' });
 
-    await expect(failure).rejects.toBeInstanceOf(LobeHubOAuthError);
+    await expect(failure).rejects.toBeInstanceOf(NorthCXOAuthError);
     await expect(failure).rejects.toMatchObject({
       code: 'invalid_grant',
       message: 'grant request is invalid',

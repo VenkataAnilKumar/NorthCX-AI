@@ -101,7 +101,7 @@ describe('StaleOperationReaper', () => {
     releaseStaleRedriveMock.mockReset().mockResolvedValue(true);
     finalizeAbandonedMock.mockClear();
     whereConditions.length = 0;
-    process.env.APP_URL = 'https://app.lobehub.test';
+    process.env.APP_URL = 'https://app.northcx.test';
   });
 
   it('re-queues the unfinished step of a resumable operation', async () => {
@@ -115,7 +115,7 @@ describe('StaleOperationReaper', () => {
         context: { phase: 'tool_result' },
         // stepCount is the count of COMPLETED steps, so it is also the index
         // of the one that never finished.
-        endpoint: 'https://app.lobehub.test/api/agent/run',
+        endpoint: 'https://app.northcx.test/api/agent/run',
         operationId: 'op_x',
         stepIndex: 7,
       }),

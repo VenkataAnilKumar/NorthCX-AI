@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import {
   agents,
   agentsToSessions,
@@ -28,7 +28,7 @@ vi.mock('@/server/services/file', () => ({
   }),
 }));
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'thread-compression-integration-test';
 const agentId = 'agent-1';

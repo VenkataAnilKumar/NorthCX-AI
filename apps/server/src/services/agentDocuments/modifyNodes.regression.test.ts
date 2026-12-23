@@ -234,7 +234,7 @@ describe('agent document markdown writes regressions', () => {
     const base = await load('| a | b | c |\n| --- | --- | --- |\n| x | y | z |\n');
     const span = base.litexml!.match(/<span id="(\w+)">y<\/span>/)![1];
     const back = await editThenRead(base, [
-      { action: 'modify', litexml: `<span id="${span}">D:\\lobechat\\{id}_search\\</span>` },
+      { action: 'modify', litexml: `<span id="${span}">D:\\northcx\\{id}_search\\</span>` },
     ]);
     const header = back.content.split('\n')[0];
     expect(header.split('|').length - 2).toBe(3);

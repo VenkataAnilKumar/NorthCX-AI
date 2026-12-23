@@ -52,7 +52,7 @@ const styles = stylex.create({
  * The offline acceptance page: the workbench detail's reading and reviewing
  * atoms over the local bundle, and the decision on the whole delivery.
  * Sharing, the comment composer and every other collaboration surface are
- * simply not mounted — they need LobeHub.
+ * simply not mounted — they need NorthCX.
  */
 export const LocalAcceptanceReport = ({ acceptanceId }: { acceptanceId: string }) => {
   const { t } = useTranslation('verify');

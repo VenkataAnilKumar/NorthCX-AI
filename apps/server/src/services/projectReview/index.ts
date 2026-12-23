@@ -12,7 +12,7 @@ import { ProjectMemberModel, ProjectSiteModel } from '@/database/models/projectR
 import { WorkspaceMemberModel } from '@/database/models/workspaceMember';
 import { ProjectOwnershipRepository } from '@/database/repositories/projectOwnership';
 import { acceptances, projectSites, users, verifyRuns, workspaceMembers } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import {
   findProjectReviewScope,
   type ProjectReviewScope,
@@ -34,7 +34,7 @@ export class ProjectReviewService {
   private members: ProjectMemberModel;
 
   constructor(
-    private db: LobeChatDatabase,
+    private db: NorthCXDatabase,
     private userId: string,
   ) {
     this.sites = new ProjectSiteModel(db);

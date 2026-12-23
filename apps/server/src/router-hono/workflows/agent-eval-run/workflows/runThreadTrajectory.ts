@@ -10,7 +10,7 @@ import {
 import { resolveAgentEvalRunWorkspace } from '@/server/workflows/agentEvalRun/utils';
 import { runStep } from '@/server/workflows/step';
 
-const log = debug('lobe-server:workflows:run-thread-trajectory');
+const log = debug('northcx-server:workflows:run-thread-trajectory');
 
 /**
  * Run thread trajectory workflow - executes a single agent runtime call within a thread (for pass@k).

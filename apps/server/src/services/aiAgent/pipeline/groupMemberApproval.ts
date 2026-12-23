@@ -148,7 +148,7 @@ export const resolveGroupMemberApprovalContinuation = async (
     },
     hooks: [...threadHooks, deps.createBridgeHook(bridge)],
     // The continuation is a fresh op; without this the resumed member would run
-    // unbounded again (lobehub#17284).
+    // unbounded again (northcx#17284).
     maxSteps: params.maxSteps ?? DEFAULT_SUB_AGENT_MAX_STEPS,
     parentOperationId: bridge.parentOperationId,
     slug: undefined,

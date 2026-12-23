@@ -6,7 +6,7 @@ import {
 import { and, asc, eq, sql } from 'drizzle-orm';
 
 import { expertiseDomains, expertiseHits, expertiseLessons, expertiseRuns } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { domainScopeWhere, type ExpertiseContext } from './context';
 
 /**
@@ -17,7 +17,7 @@ import { domainScopeWhere, type ExpertiseContext } from './context';
  * unique index reject one of them. The lock lasts until the caller's transaction commits.
  */
 const nextLessonCode = async (
-  tx: Pick<LobeChatDatabase, 'select'>,
+  tx: Pick<NorthCXDatabase, 'select'>,
   domainId: string,
 ): Promise<string> => {
   await tx

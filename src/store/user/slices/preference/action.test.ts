@@ -152,7 +152,7 @@ describe('createPreferenceSlice', () => {
   });
 
   describe('setFavoriteModel', () => {
-    const sonnet = { model: 'claude-sonnet-5-5', provider: 'lobehub' };
+    const sonnet = { model: 'claude-sonnet-5-5', provider: 'northcx' };
     const luna = { model: 'gpt-6-luna', provider: 'openai' };
 
     beforeEach(() => {

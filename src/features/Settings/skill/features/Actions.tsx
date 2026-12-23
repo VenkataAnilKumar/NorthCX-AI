@@ -21,7 +21,7 @@ import { useServerConfigStore } from '@/store/serverConfig';
 import { useToolStore } from '@/store/tool';
 import { mcpStoreSelectors, pluginSelectors } from '@/store/tool/selectors';
 import { connectorSelectors } from '@/store/tool/slices/connector';
-import { type LobeToolType } from '@/types/tool/tool';
+import { type NorthCXToolType } from '@/types/tool/tool';
 
 import ConnectorConfigureButton from './ConnectorConfigureButton';
 import EditCustomPlugin from './EditCustomPlugin';
@@ -29,7 +29,7 @@ import EditCustomPlugin from './EditCustomPlugin';
 interface ActionsProps {
   identifier: string;
   isMCP?: boolean;
-  type: LobeToolType;
+  type: NorthCXToolType;
 }
 
 const Actions = memo<ActionsProps>(({ identifier, type, isMCP }) => {

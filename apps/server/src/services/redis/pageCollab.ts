@@ -2,7 +2,7 @@ import { RedisKeys } from '@/server/modules/Redis';
 
 import { getRedisServiceClient } from './client';
 
-const getClient = () => getRedisServiceClient('lobechat');
+const getClient = () => getRedisServiceClient('northcx');
 
 const PROJECTION_TTL_SECONDS = 24 * 60 * 60;
 
@@ -16,7 +16,7 @@ export const pageCollab = {
     const redis = await getClient();
     if (!redis) return null;
     try {
-      return await redis.get(RedisKeys.lobechat.pageProjection(documentId));
+      return await redis.get(RedisKeys.northcx.pageProjection(documentId));
     } catch {
       return null;
     }
@@ -26,7 +26,7 @@ export const pageCollab = {
     const redis = await getClient();
     if (!redis) return;
     await redis
-      .set(RedisKeys.lobechat.pageProjection(documentId), digest, { ex: PROJECTION_TTL_SECONDS })
+      .set(RedisKeys.northcx.pageProjection(documentId), digest, { ex: PROJECTION_TTL_SECONDS })
       .catch(() => undefined);
   },
 
@@ -40,7 +40,7 @@ export const pageCollab = {
     const redis = await getClient();
     if (!redis) return undefined;
     try {
-      const value = await redis.get(RedisKeys.lobechat.pageRoomState(documentId));
+      const value = await redis.get(RedisKeys.northcx.pageRoomState(documentId));
       return value ? new Uint8Array(Buffer.from(value, 'base64')) : null;
     } catch {
       return undefined;
@@ -52,7 +52,7 @@ export const pageCollab = {
     if (!redis) return;
     await redis
       .set(
-        RedisKeys.lobechat.pageRoomState(documentId),
+        RedisKeys.northcx.pageRoomState(documentId),
         Buffer.from(stateVector).toString('base64'),
         { ex: PROJECTION_TTL_SECONDS },
       )

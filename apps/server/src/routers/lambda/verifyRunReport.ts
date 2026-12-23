@@ -1,5 +1,5 @@
 import { isWorkspaceReadableVisibility } from '@northcx/const/verify';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { asc, eq } from 'drizzle-orm';
 import pMap from 'p-map';
 import { z } from 'zod';
@@ -30,7 +30,7 @@ const verifyRunIdInputSchema = z.object({ verifyRunId: z.string() });
  * read as `null` — existence must not leak.
  */
 const findReadableVerifyRun = async (
-  ctx: { serverDB: LobeChatDatabase; userId?: string | null },
+  ctx: { serverDB: NorthCXDatabase; userId?: string | null },
   verifyRunId: string,
 ) => {
   // Public entry fed by shared links: a chat autolinker can glue trailing

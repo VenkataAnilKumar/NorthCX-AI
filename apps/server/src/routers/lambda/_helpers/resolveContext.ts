@@ -2,7 +2,7 @@ import { TRPCError } from '@trpc/server';
 import { and, eq } from 'drizzle-orm';
 
 import { agentsToSessions } from '@/database/schemas';
-import { type LobeChatDatabase } from '@/database/type';
+import { type NorthCXDatabase } from '@/database/type';
 import { buildWorkspaceWhere } from '@/database/utils/workspace';
 import {
   batchResolveSessionAgentIds,
@@ -32,7 +32,7 @@ export interface ResolvedContext {
  */
 export const resolveContext = async (
   input: ConversationContextInput,
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId?: string,
 ): Promise<ResolvedContext> => {
@@ -103,7 +103,7 @@ export const resolveContext = async (
  */
 export const resolveAgentIdFromSession = async (
   sessionId: string,
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId?: string,
 ): Promise<string | undefined> => {
@@ -116,7 +116,7 @@ export const resolveAgentIdFromSession = async (
  */
 export const resolveContextWithAgentId = async (
   input: ConversationContextInput,
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId?: string,
 ): Promise<ResolvedContext> => {
@@ -135,7 +135,7 @@ export const resolveContextWithAgentId = async (
  */
 export const batchResolveAgentIdFromSessions = async (
   sessionIds: string[],
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId?: string,
 ): Promise<Map<string, string>> => {

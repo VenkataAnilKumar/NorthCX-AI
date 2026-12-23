@@ -69,7 +69,7 @@ describe('Task stable refs', () => {
       taskIdentifier: a.identifier,
       changeType: 'created',
       toolName: 'createTask',
-      toolIdentifier: 'lobe-task',
+      toolIdentifier: 'northcx-task',
     });
     expect(result).toBeNull();
   });

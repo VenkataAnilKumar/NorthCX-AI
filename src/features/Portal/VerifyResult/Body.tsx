@@ -21,7 +21,7 @@ import { densityTokens } from '@/styles/density.stylex';
 
 const styles = stylex.create({
   confidenceCard: {
-    padding: densityTokens['--lobe-density-content-gap'],
+    padding: densityTokens['--northcx-density-content-gap'],
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: cssVar.colorBorderSecondary,
@@ -44,7 +44,7 @@ const styles = stylex.create({
   metaKey: { color: cssVar.colorTextTertiary },
   metaRow: {
     display: 'flex',
-    gap: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
     alignItems: 'center',
     justifyContent: 'space-between',
     fontSize: '13px',

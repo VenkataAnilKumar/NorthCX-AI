@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { DeletedResourceSchema, DeletedResourcesSchema } from '../types/common.type';
 import { RoleListSchema, RolePermissionsUpdateResultSchema } from '../types/role.type';
@@ -57,7 +57,7 @@ describe('RoleService response payloads', () => {
     db.transaction = vi.fn((run: (tx: unknown) => unknown) => run(db));
   });
 
-  const service = () => new RoleService(db as LobeChatDatabase, 'user-1');
+  const service = () => new RoleService(db as NorthCXDatabase, 'user-1');
 
   it('lists roles as the public projection', async () => {
     const result = await service().getRoles({});

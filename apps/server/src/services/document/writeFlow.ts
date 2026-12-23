@@ -6,7 +6,7 @@ import type { DocumentModel } from '@/database/models/document';
 import { RbacModel } from '@/database/models/rbac';
 import { ResourcePermissionModel } from '@/database/models/resourcePermission';
 import { DEFAULT_RESOURCE_ACCESS_LEVELS } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { canViewDocumentContent } from '@/server/services/documentAccess';
 import {
   assertContentsNotInRestrictedKnowledgeBase,
@@ -30,7 +30,7 @@ import type { UpdateDocumentParams, UpdateDocumentResult } from './types';
 export interface DocumentWriteContext {
   documentModel: DocumentModel;
   documentService: DocumentService;
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: string | null;
 }
@@ -78,7 +78,7 @@ export const assertCanCreateInKnowledgeBase = async (
  * business slot is a no-op outside Cloud.
  */
 const notifyDocumentMentionsBestEffort = (
-  ctx: { serverDB: LobeChatDatabase; userId: string; workspaceId: string },
+  ctx: { serverDB: NorthCXDatabase; userId: string; workspaceId: string },
   params: { documentId: string; mentionedUserIds: string[]; savedAt: Date },
 ) => {
   const recipientUserIds = [...new Set(params.mentionedUserIds)].filter(

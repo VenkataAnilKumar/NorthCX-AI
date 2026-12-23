@@ -1,10 +1,10 @@
 // @vitest-environment node
-import type { LobeAgentAgencyConfig } from '@northcx/types';
+import type { NorthCXAgentAgencyConfig } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { translateSubAgentLegacyEffort } from '../agent/subAgentEffort';
 
-const agency = (subagent: unknown) => ({ subagent }) as unknown as LobeAgentAgencyConfig;
+const agency = (subagent: unknown) => ({ subagent }) as unknown as NorthCXAgentAgencyConfig;
 
 describe('translateSubAgentLegacyEffort', () => {
   it('returns the same config object when the sub-agent carries no legacy effort key', () => {
@@ -18,7 +18,7 @@ describe('translateSubAgentLegacyEffort', () => {
   it('passes a config without a sub-agent straight through', () => {
     expect(translateSubAgentLegacyEffort(null)).toBeNull();
 
-    const empty = {} as LobeAgentAgencyConfig;
+    const empty = {} as NorthCXAgentAgencyConfig;
     expect(translateSubAgentLegacyEffort(empty)).toBe(empty);
   });
 

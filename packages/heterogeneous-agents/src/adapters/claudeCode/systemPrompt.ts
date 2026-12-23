@@ -88,7 +88,7 @@ export const prepareClaudeCodeSystemPrompt = async (
     return;
   }
 
-  const dir = await mkdtemp(path.join(tmpdir(), 'lobehub-system-prompt-'));
+  const dir = await mkdtemp(path.join(tmpdir(), 'northcx-system-prompt-'));
   const filePath = path.join(dir, 'system-prompt.md');
   let removed = false;
   const removeSync = () => {

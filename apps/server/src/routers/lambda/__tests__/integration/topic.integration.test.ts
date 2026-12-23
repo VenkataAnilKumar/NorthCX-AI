@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { messages, sessions, topics, trashItems } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { and, eq, isNull } from 'drizzle-orm';
@@ -9,7 +9,7 @@ import { topicRouter } from '../../topic';
 import { cleanupTestUser, createTestAgent, createTestContext, createTestUser } from './setup';
 
 // We need to mock getServerDB to return our test database instance
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
@@ -41,7 +41,7 @@ const legacyInboxTopic = (userId: string): typeof topics.$inferInsert => ({
  * 3. Verify database constraints and associations
  */
 describe('Topic Router Integration Tests', () => {
-  let serverDB: LobeChatDatabase;
+  let serverDB: NorthCXDatabase;
   let userId: string;
   let otherUserId: string | undefined;
   let testSessionId: string;

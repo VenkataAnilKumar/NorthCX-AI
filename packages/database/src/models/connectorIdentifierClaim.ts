@@ -4,7 +4,7 @@ import { and, asc, eq, inArray, isNull, sql } from 'drizzle-orm';
 
 import type { UserConnectorItem } from '../schemas';
 import { userConnectors } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { NorthCXDatabase, Transaction } from '../type';
 import { normalizeWorkspaceId } from '../utils/workspace';
 
 /**
@@ -111,7 +111,7 @@ const findBaseHolders = async (
  * every one of them.
  */
 export const queryBaseHolders = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: BaseIdentifierScope,
   identifier: string,
   visibility?: ConnectorVisibility,
@@ -165,7 +165,7 @@ export const claimBaseIdentifier = async (
  * time) is reported as moved, not as holding its own identifier.
  */
 export const moveToBaseUnlessIdentifierHeld = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: BaseIdentifierScope,
   id: string,
   identifier: string,
@@ -203,7 +203,7 @@ export const moveToBaseUnlessIdentifierHeld = async (
  * shared slot.
  */
 export const changeBaseVisibilityUnlessHeld = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: BaseIdentifierScope,
   id: string,
   identifier: string,

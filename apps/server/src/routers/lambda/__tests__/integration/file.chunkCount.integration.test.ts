@@ -9,13 +9,13 @@ import { ChunkModel } from '@/database/models/chunk';
 import { FileModel } from '@/database/models/file';
 import { KnowledgeRepo } from '@/database/repositories/knowledge';
 import * as schema from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { getKnowledgeItemStatusMap } from '../../file/procedures';
 import { queriesRouter } from '../../file/queries';
 import { knowledgeRouter } from '../../knowledge';
 
-const boundary = vi.hoisted(() => ({ db: undefined as LobeChatDatabase | undefined }));
+const boundary = vi.hoisted(() => ({ db: undefined as NorthCXDatabase | undefined }));
 vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: () => boundary.db }));
 vi.mock('@/server/services/file', () => ({
   FileService: vi.fn(function () {
@@ -34,11 +34,11 @@ const zeroChunkTaskId = '66666666-6666-4666-8666-666666666666';
 const embeddingTaskId = '22222222-2222-4222-8222-222222222222';
 const embeddingError = { name: 'EmbeddingError', message: 'Embedding provider unavailable' };
 let client: ReturnType<typeof createPGlite>;
-let db: LobeChatDatabase;
+let db: NorthCXDatabase;
 
 beforeAll(async () => {
   client = createPGlite(readPGliteSnapshot());
-  db = drizzle({ client, schema }) as unknown as LobeChatDatabase;
+  db = drizzle({ client, schema }) as unknown as NorthCXDatabase;
   boundary.db = db;
   await db.insert(schema.users).values({ id: userId });
   await db.insert(schema.asyncTasks).values([
@@ -144,7 +144,7 @@ describe('knowledge item physical chunk counts', () => {
     });
   });
 
-  // https://github.com/lobehub/lobehub/issues/18051
+  // https://github.com/northcx/northcx/issues/18051
   it('reports zero, not unknown, for a file whose chunking finished without chunks', async () => {
     const [file] = await new FileModel(db, userId).findByIds([zeroChunkFileId]);
     const statusMap = await getKnowledgeItemStatusMap(context(), [file]);
@@ -154,7 +154,7 @@ describe('knowledge item physical chunk counts', () => {
     });
   });
 
-  // https://github.com/lobehub/lobehub/issues/18051
+  // https://github.com/northcx/northcx/issues/18051
   it('counts the backing file chunks for a derived page in the legacy knowledge list', async () => {
     const rows = await knowledgeRouter.createCaller({ userId } as never).getKnowledgeItems({});
     expect(rows.find((row) => row.id === logicalItemId)).toMatchObject({

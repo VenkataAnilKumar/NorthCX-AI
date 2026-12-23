@@ -2,7 +2,7 @@ import { LINEAR_TOOL_NAMES, LinearInspector } from '@northcx/shared-tool-ui/insp
 import { LinearRender } from '@northcx/shared-tool-ui/renders';
 import type { BuiltinInspector, BuiltinRender } from '@northcx/types';
 
-// LobeHub built-in Linear skill: tool calls arrive with
+// NorthCX built-in Linear skill: tool calls arrive with
 // `identifier='linear'` and bare `apiName` like 'get_issue'. The shared
 // inspector / render tolerate both bare and MCP-prefixed names, so we just
 // register them under every supported tool suffix.

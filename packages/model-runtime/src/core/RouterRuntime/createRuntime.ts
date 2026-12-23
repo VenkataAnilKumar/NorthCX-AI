@@ -30,7 +30,7 @@ import type {
 import { postProcessModelList } from '../../utils/postProcessModelList';
 import { getDurationMs } from '../../utils/timing';
 import { createVideoWithCompletionMode } from '../../utils/videoCompletionMode';
-import type { LobeRuntimeAI } from '../BaseAI';
+import type { NorthCXRuntimeAI } from '../BaseAI';
 import type { ApiType } from './apiTypes';
 import { withAttemptUsage } from './attemptIdentity';
 import { getChatAttemptObservation, observeChatAttempt } from './chatAttempt';
@@ -43,7 +43,7 @@ import type { RouteAttemptStart } from './routeAttempt';
 import { createRouteRequestTasks } from './routeRequestTasks';
 import type {
   CreateRouterRuntimeOptions,
-  LobeClientOptions,
+  NorthCXClientOptions,
   RouterInstance,
   Routers,
 } from './routerOptions';
@@ -67,7 +67,7 @@ export type {
   SortRouterOptionsParams,
 } from './routerOptions';
 
-const log = debug('lobe-model-runtime:router-runtime');
+const log = debug('northcx-model-runtime:router-runtime');
 
 const RAW_AUDIO_API_TYPES = new Set<ApiType>(['google', 'openai', 'vertexai', 'xiaomimimo']);
 
@@ -84,8 +84,8 @@ export const createRouterRuntime = ({
   models: modelsOption,
   ...params
 }: CreateRouterRuntimeOptions) => {
-  return class UniformRuntime implements LobeRuntimeAI {
-    public _options: LobeClientOptions & Record<string, any>;
+  return class UniformRuntime implements NorthCXRuntimeAI {
+    public _options: NorthCXClientOptions & Record<string, any>;
     orchestratesVideoGenerationCompletion = true;
     private _routers: Routers;
     private _params: any;
@@ -111,7 +111,7 @@ export const createRouterRuntime = ({
       return normalizeRouterOptions(this.deps, router);
     }
 
-    constructor(options: LobeClientOptions & Record<string, any> = {}) {
+    constructor(options: NorthCXClientOptions & Record<string, any> = {}) {
       const startedAt = Date.now();
       this._options = {
         ...options,
@@ -253,7 +253,7 @@ export const createRouterRuntime = ({
     /** Try channels in order; an attempt commits as soon as its method returns. */
     private async runWithFallback<T>(
       model: string,
-      requestHandler: (runtime: LobeRuntimeAI, attempt: RouteAttemptStart) => Promise<T>,
+      requestHandler: (runtime: NorthCXRuntimeAI, attempt: RouteAttemptStart) => Promise<T>,
       routeContext: RouteAttemptContext,
       signal?: AbortSignal,
     ): Promise<T> {
@@ -587,7 +587,7 @@ export const createRouterRuntime = ({
         signal: options?.signal,
       });
       const prepared = await run.prepareAttempt(0);
-      const musicRuntime: LobeRuntimeAI = prepared.runtime;
+      const musicRuntime: NorthCXRuntimeAI = prepared.runtime;
       if (!musicRuntime.createMusic) {
         throw new Error('Music generation is not supported by the matched runtime');
       }
@@ -634,7 +634,7 @@ export const createRouterRuntime = ({
     ) {
       const { option, router } = await this.resolveMusicRoute(model, route);
       const { runtime } = await createRuntimeFromOption(this.deps, router, option);
-      const musicRuntime: LobeRuntimeAI = runtime;
+      const musicRuntime: NorthCXRuntimeAI = runtime;
       if (!musicRuntime.handlePollMusicStatus) {
         throw new Error('Music polling is not supported by the matched runtime');
       }

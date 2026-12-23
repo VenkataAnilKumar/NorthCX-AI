@@ -4,12 +4,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../core/getTestDB';
 import { users } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { GoalModel } from './goal';
 import { GoalExplorationModel, goalExplorationSnapshot } from './goalExploration';
 import { GoalGraphModel } from './goalGraph';
 
-const db: LobeChatDatabase = await getTestDB();
+const db: NorthCXDatabase = await getTestDB();
 
 const userId = 'exploration-guards-owner';
 const graphModel = new GoalGraphModel(db, userId);
@@ -25,13 +25,13 @@ type NodeKind = Parameters<GoalGraphModel['createNode']>[1]['kind'];
  */
 const loseCreateNodeFor = (lostKind: NodeKind) => {
   const buildGraph = (GoalExplorationModel.prototype as any).graph as (
-    tx: LobeChatDatabase,
+    tx: NorthCXDatabase,
   ) => GoalGraphModel;
   vi.spyOn(GoalExplorationModel.prototype as any, 'graph').mockImplementation(function (
     this: GoalExplorationModel,
     tx: unknown,
   ) {
-    const graph = buildGraph.call(this, tx as LobeChatDatabase);
+    const graph = buildGraph.call(this, tx as NorthCXDatabase);
     const createNode = graph.createNode;
     vi.spyOn(graph, 'createNode').mockImplementation(async (goalId, input) =>
       input.kind === lostKind ? undefined : createNode(goalId, input),

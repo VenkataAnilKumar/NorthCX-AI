@@ -2,7 +2,7 @@
 import { HOLISTIC_CHECK_TITLE } from '@northcx/const/verify';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { fileCheckDispute } from '../dispute';
 
@@ -64,7 +64,7 @@ vi.mock('../goalReviewModelConfig', () => ({
   resolveDisputePanelModelConfigs: mocks.panel,
 }));
 
-const db = {} as LobeChatDatabase;
+const db = {} as NorthCXDatabase;
 const item = {
   id: 'c2',
   index: 1,

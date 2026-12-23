@@ -12,7 +12,7 @@ import type {
 } from './machine';
 import { DEFAULT_RUN_LEASE_MS, transitionScheduler } from './machine';
 
-const log = debug('lobe-server:bot:wake-scheduler');
+const log = debug('northcx-server:bot:wake-scheduler');
 
 /** Persists one channel's scheduler state; applies `mutate` atomically. */
 export interface SchedulerStore {

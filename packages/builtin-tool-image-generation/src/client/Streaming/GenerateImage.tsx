@@ -28,7 +28,7 @@ export const GenerateImageStreaming = memo<BuiltinStreamingProps<Partial<Generat
       <ImageCanvasGrid count={count} ratio={ratio}>
         {Array.from({ length: count }, (_, index) => (
           <ImageCanvas
-            badge={t('builtins.lobe-image-generation.render.status.processing')}
+            badge={t('builtins.northcx-image-generation.render.status.processing')}
             key={index}
             ratio={ratio}
             seed={index}

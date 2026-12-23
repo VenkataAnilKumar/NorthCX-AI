@@ -12,7 +12,7 @@ import debug from 'debug';
 
 import { getLlmRelayClientId } from './clientId';
 
-const log = debug('lobe-client:llm-relay:one-shot');
+const log = debug('northcx-client:llm-relay:one-shot');
 
 /**
  * Client half of the one-shot relay (T-667): an LLM call this tab asks the

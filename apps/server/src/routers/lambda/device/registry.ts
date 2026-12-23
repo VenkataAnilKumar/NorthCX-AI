@@ -34,7 +34,7 @@ import { reportManagedDevicesRemoved } from './managedDeviceRemoval';
 import { readOwnDeviceQuota, withOwnDeviceSlot } from './ownDeviceLimit';
 import { deviceProcedure } from './procedures';
 
-const log = debug('lobe-server:device-registry');
+const log = debug('northcx-server:device-registry');
 
 /** How long the device list waits for managed device phases. */
 export const MANAGED_PHASES_TIMEOUT_MS = 3000;
@@ -434,7 +434,7 @@ export const registryRouter = router({
   // ─── Tunnel links ───
   //
   // A tunnel makes one loopback port on a device reachable at
-  // `https://<port>--<slug>.lobe.sh/`. Creating one is gated exactly like
+  // `https://<port>--<slug>.tunnel.example.com/`. Creating one is gated exactly like
   // browsing the device's filesystem: on a public workspace device any
   // non-viewer member may expose a port; on a private one, only the enrolling
   // member or an owner.

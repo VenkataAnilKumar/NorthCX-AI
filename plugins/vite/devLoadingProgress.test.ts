@@ -51,7 +51,7 @@ describe('devLoadingProgress', () => {
     onConnect(undefined, client);
 
     expect(event).toBe('vite:client:connect');
-    expect(client.send).toHaveBeenCalledWith('lobe:dev-loading-progress', {
+    expect(client.send).toHaveBeenCalledWith('northcx:dev-loading-progress', {
       count: 1,
       file: 'src/a.tsx',
     });
@@ -72,7 +72,7 @@ describe('devLoadingProgress', () => {
         }
       },
     );
-    localStorage.setItem('lobe-dev-loading-progress:total', '200');
+    localStorage.setItem('northcx-dev-loading-progress:total', '200');
     document.body.innerHTML = '<div id="loading-screen"></div>';
     const { plugin } = setup();
     const [, scriptTag] = plugin.transformIndexHtml();
@@ -81,7 +81,7 @@ describe('devLoadingProgress', () => {
     sockets[0].onmessage({
       data: JSON.stringify({
         data: { count: 50, file: 'src/features/Chat/index.tsx' },
-        event: 'lobe:dev-loading-progress',
+        event: 'northcx:dev-loading-progress',
         type: 'custom',
       }),
     });
@@ -101,7 +101,7 @@ describe('devLoadingProgress', () => {
 
     expect(root.isConnected).toBe(false);
     expect(sockets[0].close).toHaveBeenCalled();
-    expect(localStorage.getItem('lobe-dev-loading-progress:total')).toBe('50');
+    expect(localStorage.getItem('northcx-dev-loading-progress:total')).toBe('50');
     vi.unstubAllGlobals();
   });
 
@@ -124,7 +124,7 @@ describe('devLoadingProgress', () => {
     expect(server.hot.send).toHaveBeenCalledTimes(1);
     expect(server.hot.send).toHaveBeenCalledWith({
       data: { count: 2, file: 'src/b.tsx' },
-      event: 'lobe:dev-loading-progress',
+      event: 'northcx:dev-loading-progress',
       type: 'custom',
     });
   });

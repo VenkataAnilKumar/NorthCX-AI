@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { projectSites, users, workspaceMembers, workspaces } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { eq } from 'drizzle-orm';
@@ -13,12 +13,12 @@ import {
 } from '@/server/routers/lambda/__tests__/integration/setup';
 import { ProjectReviewService } from '@/server/services/projectReview';
 
-let serverDB: LobeChatDatabase;
+let serverDB: NorthCXDatabase;
 
 vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: async () => serverDB }));
 vi.mock('@/libs/oidc-provider/jwt', () => ({
   verifyAcceptanceReviewJWT: async (token: string) => {
-    const [userId, siteId, origin, clientId = 'lobehub-acceptance'] = token.split('|');
+    const [userId, siteId, origin, clientId = 'northcx-acceptance'] = token.split('|');
     if (!origin) throw new Error('invalid');
     return { clientId, expiresAt: 2_000_000_000, site: { origin, siteId }, userId };
   },
@@ -113,33 +113,33 @@ describe('site review tokens', () => {
       });
 
     it('checks the Origin of a site token the extension handed to the page', async () => {
-      const onSite = await extensionCall(ownerId, 'lobehub-acceptance-extension', ORIGIN);
+      const onSite = await extensionCall(ownerId, 'northcx-acceptance-extension', ORIGIN);
       expect(onSite.status).toBe(200);
       expect(await onSite.json()).toMatchObject({ site: { id: site.id } });
       const elsewhere = await extensionCall(
         ownerId,
-        'lobehub-acceptance-extension',
+        'northcx-acceptance-extension',
         EXTENSION_ORIGIN,
       );
       expect(elsewhere.status).toBe(403);
       expect(await elsewhere.json()).toMatchObject({ error: { code: 'FORBIDDEN' } });
-      expect((await extensionCall(ownerId, 'lobehub-acceptance-extension')).status).toBe(403);
+      expect((await extensionCall(ownerId, 'northcx-acceptance-extension')).status).toBe(403);
     });
 
     it('still checks access for an extension-minted token', async () => {
-      const response = await extensionCall(guestId, 'lobehub-acceptance-extension', ORIGIN);
+      const response = await extensionCall(guestId, 'northcx-acceptance-extension', ORIGIN);
       expect(response.status).toBe(403);
       expect(await response.json()).toMatchObject({ error: { code: 'SITE_ACCESS_REVOKED' } });
     });
 
     it('keeps the Origin check for tokens the page signed in for', async () => {
-      expect((await extensionCall(ownerId, 'lobehub-acceptance', EXTENSION_ORIGIN)).status).toBe(
+      expect((await extensionCall(ownerId, 'northcx-acceptance', EXTENSION_ORIGIN)).status).toBe(
         403,
       );
     });
   });
 
-  describe('on the LobeHub app origin itself', () => {
+  describe('on the NorthCX app origin itself', () => {
     const sameOriginCall = (headers: Record<string, string>) =>
       app.request(`${BASE}/session`, {
         headers: { authorization: `Bearer ${ownerId}|${site.id}|${APP_ORIGIN}`, ...headers },
@@ -147,7 +147,7 @@ describe('site review tokens', () => {
 
     beforeEach(async () => {
       site = await new ProjectReviewService(serverDB, ownerId).createSite(projectId, {
-        name: 'LobeHub app',
+        name: 'NorthCX app',
         origins: [APP_ORIGIN, ORIGIN],
       });
     });

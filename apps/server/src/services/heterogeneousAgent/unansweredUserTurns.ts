@@ -33,7 +33,7 @@ const attachedFiles = (m: TopicMessageLike): HeteroAttachedFileRef[] => [
  * A resumed CLI session knows only the turns the CLI wrote to its own
  * transcript. When the user stops a run before the CLI records the prompt
  * (Claude Code writes it about half a second after reading it), the prompt
- * exists only in LobeHub, and the next turn resumes a session that never saw
+ * exists only in NorthCX, and the next turn resumes a session that never saw
  * it. Any output from the stopped run (text, reasoning, a tool call) proves the
  * CLI read the prompt, so only messages with nothing after them are returned.
  * Their attachments come along: the current turn carries only its own.

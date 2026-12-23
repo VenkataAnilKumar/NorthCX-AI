@@ -25,7 +25,7 @@ describe('defineCase', () => {
       name: 'Tool only',
       steps: [
         toolStep({
-          identifier: 'lobe-todo-write',
+          identifier: 'northcx-todo-write',
           apiName: 'addTodo',
           arguments: '{}',
           result: { success: true },

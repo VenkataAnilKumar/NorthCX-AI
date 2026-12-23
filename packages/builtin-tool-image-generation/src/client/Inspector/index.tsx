@@ -102,9 +102,9 @@ const ImageGenerationInspector = memo<
   const tense = getGenerateImageLabelTense(isRunning, pluginState);
   const label = isGenerateImage
     ? tense === 'neutral'
-      ? t('builtins.lobe-image-generation.apiName.generateImage')
-      : t(`builtins.lobe-image-generation.apiName.generateImage.${tense}`)
-    : t(`builtins.lobe-image-generation.apiName.${apiName}`, {
+      ? t('builtins.northcx-image-generation.apiName.generateImage')
+      : t(`builtins.northcx-image-generation.apiName.generateImage.${tense}`)
+    : t(`builtins.northcx-image-generation.apiName.${apiName}`, {
         defaultValue: meta.defaultLabel,
       });
   const Icon = meta.Icon;

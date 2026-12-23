@@ -1,6 +1,6 @@
 import { Alert, Button, Flexbox, TextArea } from '@lobehub/ui';
 import { type FormInstance } from '@lobehub/ui/form';
-import { type LobeToolCustomPlugin } from '@northcx/types';
+import { type NorthCXToolCustomPlugin } from '@northcx/types';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -12,7 +12,7 @@ import { electronStylish } from '@/styles/electron';
 import { parseMcpInput } from './utils';
 
 interface QuickImportSectionProps {
-  form: FormInstance<LobeToolCustomPlugin>;
+  form: FormInstance<NorthCXToolCustomPlugin>;
   isEditMode?: boolean;
   onClearConnectionError?: () => void;
 }

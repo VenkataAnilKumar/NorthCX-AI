@@ -37,7 +37,7 @@ describe('useForeignTaskDetail', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.portalStack = [
-      { taskId: 'T-198', type: 'taskDetail', workspace: { id: 'ws-1', slug: 'lobe-team' } },
+      { taskId: 'T-198', type: 'taskDetail', workspace: { id: 'ws-1', slug: 'northcx-team' } },
     ];
   });
 

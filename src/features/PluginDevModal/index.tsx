@@ -1,6 +1,6 @@
 import { Button, confirmModal, Flexbox, Modal, toast } from '@lobehub/ui';
 import { useForm, useWatch } from '@lobehub/ui/form';
-import { type LobeToolCustomPlugin } from '@northcx/types';
+import { type NorthCXToolCustomPlugin } from '@northcx/types';
 import { memo, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -19,7 +19,7 @@ import { getSaveErrorToast } from './saveErrorToast';
 
 const INITIAL_VALUES = {
   customParams: { mcp: { auth: { type: 'none' }, type: 'http' } },
-} as LobeToolCustomPlugin;
+} as NorthCXToolCustomPlugin;
 
 export type { DevModalOAuthFields, DevModalOAuthPlan } from './oauthSavePlan';
 
@@ -38,14 +38,14 @@ interface DevModalProps {
   onDelete?: () => void;
   onOpenChange: (open: boolean) => void;
   onSave?: (
-    value: LobeToolCustomPlugin,
+    value: NorthCXToolCustomPlugin,
     ctx?: { oauthPopup?: Window | null },
   ) => Promise<void> | void;
-  onValueChange?: (value: Partial<LobeToolCustomPlugin>) => void;
+  onValueChange?: (value: Partial<NorthCXToolCustomPlugin>) => void;
   open?: boolean;
   /** The edited connector is private to its creator (see MCPManifestForm). */
   privateConnector?: boolean;
-  value?: LobeToolCustomPlugin;
+  value?: NorthCXToolCustomPlugin;
 }
 
 const DevModal = memo<DevModalProps>(
@@ -68,7 +68,7 @@ const DevModal = memo<DevModalProps>(
     const [submitting, setSubmitting] = useState(false);
     const [saveError, setSaveError] = useState<{ detail?: string; summary: string } | null>(null);
 
-    const form = useForm<LobeToolCustomPlugin>({
+    const form = useForm<NorthCXToolCustomPlugin>({
       initialValues: INITIAL_VALUES,
       onSubmit: async (values) => {
         await doSave(values);
@@ -98,7 +98,10 @@ const DevModal = memo<DevModalProps>(
       }
     }, [open, value]);
 
-    const doSave = async (values: LobeToolCustomPlugin, ctx?: { oauthPopup?: Window | null }) => {
+    const doSave = async (
+      values: NorthCXToolCustomPlugin,
+      ctx?: { oauthPopup?: Window | null },
+    ) => {
       if (!onSave) {
         toast.success(t(isEditMode ? 'dev.updateSuccess' : 'dev.saveSuccess'));
         onOpenChange(false);

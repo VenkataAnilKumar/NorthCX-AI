@@ -21,11 +21,11 @@ import {
 } from '../../schemas';
 import { taskTopics } from '../../schemas/task';
 import { works } from '../../schemas/work';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { taskActivityActor, TaskModel } from '../task';
 import { WorkModel } from '../work';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'task-test-user-id';
 const userId2 = 'task-test-user-id-2';
@@ -309,7 +309,7 @@ describe('TaskModel', () => {
       await workModel.registerTask({
         changeType: 'created',
         toolCallId: 'tool-call-task-keep',
-        toolIdentifier: 'lobe-task',
+        toolIdentifier: 'northcx-task',
         toolName: 'createTask',
         taskId: task.id,
       });
@@ -1726,7 +1726,7 @@ describe('TaskModel', () => {
       const task = await model.create({ assigneeAgentId: 'agt_repos_a', instruction: 'Test' });
       await model.updateTaskConfig(task.id, {
         execution: toTaskExecutionConfigPatch(
-          applyTaskReposSelection(undefined, ['lobehub/lobehub']),
+          applyTaskReposSelection(undefined, ['northcx/northcx']),
         ),
       });
 
@@ -1780,14 +1780,14 @@ describe('TaskModel', () => {
       const task = await model.create({ assigneeAgentId: 'agt_stable', instruction: 'Test' });
       await model.updateTaskConfig(task.id, {
         execution: toTaskExecutionConfigPatch(
-          applyTaskReposSelection(undefined, ['lobehub/lobehub']),
+          applyTaskReposSelection(undefined, ['northcx/northcx']),
         ),
       });
 
       const updated = await model.updateWithLog(task.id, { name: 'Renamed' }, { userId });
 
       expect(readTaskExecutionConfig(updated?.config as Record<string, unknown>)?.repos).toEqual([
-        'lobehub/lobehub',
+        'northcx/northcx',
       ]);
     });
 
@@ -1797,7 +1797,7 @@ describe('TaskModel', () => {
       const task = await model.create({ instruction: 'Test' });
       await model.updateTaskConfig(task.id, {
         execution: toTaskExecutionConfigPatch(
-          applyTaskReposSelection(undefined, ['lobehub/lobehub']),
+          applyTaskReposSelection(undefined, ['northcx/northcx']),
         ),
       });
 
@@ -1807,7 +1807,7 @@ describe('TaskModel', () => {
       const updated = await model.updateWithLog(task.id, { assigneeAgentId: 'agt_fallback' }, {});
 
       expect(readTaskExecutionConfig(updated?.config as Record<string, unknown>)?.repos).toEqual([
-        'lobehub/lobehub',
+        'northcx/northcx',
       ]);
     });
 
@@ -1818,7 +1818,7 @@ describe('TaskModel', () => {
       const task = await model.create({ assigneeAgentId: 'agt_stated_a', instruction: 'Test' });
       await model.updateTaskConfig(task.id, {
         execution: toTaskExecutionConfigPatch(
-          applyTaskReposSelection(undefined, ['lobehub/lobehub']),
+          applyTaskReposSelection(undefined, ['northcx/northcx']),
         ),
       });
 
@@ -1828,7 +1828,7 @@ describe('TaskModel', () => {
           assigneeAgentId: 'agt_stated_b',
           config: {
             execution: toTaskExecutionConfigPatch(
-              applyTaskReposSelection(undefined, ['lobehub/other']),
+              applyTaskReposSelection(undefined, ['northcx/other']),
             ),
           },
         },
@@ -1838,7 +1838,7 @@ describe('TaskModel', () => {
       // Moving the assignee and naming a directory in one write means the new
       // agent's run — the caller's intent, not a leftover to clean up.
       expect(readTaskExecutionConfig(updated?.config as Record<string, unknown>)?.repos).toEqual([
-        'lobehub/other',
+        'northcx/other',
       ]);
     });
 
@@ -1849,7 +1849,7 @@ describe('TaskModel', () => {
       const task = await model.create({ assigneeAgentId: 'agt_coord_a', instruction: 'Test' });
       await model.updateTaskConfig(task.id, {
         execution: toTaskExecutionConfigPatch(
-          applyTaskReposSelection(undefined, ['lobehub/lobehub']),
+          applyTaskReposSelection(undefined, ['northcx/northcx']),
         ),
       });
 
@@ -2960,9 +2960,9 @@ describe('TaskModel', () => {
         config: {
           execution: toTaskExecutionConfigPatch({
             boundDeviceId: 'device-of-the-copier',
-            repos: ['lobehub/lobehub'],
-            workingDirectory: '/Users/copier/code/lobehub',
-            workingDirectoryConfig: { path: '/Users/copier/code/lobehub', repoType: 'git' },
+            repos: ['northcx/northcx'],
+            workingDirectory: '/Users/copier/code/northcx',
+            workingDirectoryConfig: { path: '/Users/copier/code/northcx', repoType: 'git' },
           }),
           review: { enabled: true },
         },

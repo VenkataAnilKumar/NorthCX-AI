@@ -11,8 +11,8 @@ import type {
   FileContextConfig,
   GroupAgentBuilderContext,
   KnowledgeConfig,
-  LobeToolManifest,
   ModelCapabilityChecker,
+  NorthCXToolManifest,
   PlanTodoConfig,
   ProjectInstructionFile,
   RevokedDocumentReads,
@@ -110,7 +110,7 @@ export interface ContextToolsSnapshot {
   disabledToolIdentifiers?: string[];
   enabledSkills?: SkillMeta[];
   enabledToolIds?: string[];
-  manifests?: LobeToolManifest[];
+  manifests?: NorthCXToolManifest[];
   /** Change notes for the cloud-sandbox prompt blocks, keyed by the user message each belongs to. */
   sandboxChanges?: SandboxChangesByMessage;
   /** Skills the user pinned for this request. */
@@ -135,7 +135,7 @@ export interface ContextWorldSnapshot {
   group?: AgentGroupConfig;
   inlineVisuals?: boolean;
   projectInstructions?: ProjectInstructionFile[];
-  /** `none`: leave out every injector that is LobeHub's own runtime prompt. */
+  /** `none`: leave out every injector that is NorthCX's own runtime prompt. */
   runtimePrompt?: 'none';
   userMemory?: UserMemoryConfig;
   userTimezone?: string;

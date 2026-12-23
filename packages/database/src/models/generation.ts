@@ -25,7 +25,7 @@ import type {
   NewGeneration,
 } from '../schemas/generation';
 import { generationBatches, generations, generationTopics } from '../schemas/generation';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { NorthCXDatabase, Transaction } from '../type';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 import { FileModel } from './file';
 
@@ -33,7 +33,7 @@ import { FileModel } from './file';
 const LAYER_URL_CONCURRENCY = 4;
 
 // Create debug logger
-const log = debug('lobe-image:generation-model');
+const log = debug('northcx-image:generation-model');
 
 export type GenerationKind = 'image' | 'music' | 'video';
 
@@ -50,13 +50,13 @@ const BATCH_RELATION = {
 } as const;
 
 export class GenerationModel {
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private userId: string;
   private workspaceId?: string;
   private fileModel: FileModel;
   private fileService: FileService;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

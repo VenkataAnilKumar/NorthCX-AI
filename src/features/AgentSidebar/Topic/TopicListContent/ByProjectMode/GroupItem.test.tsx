@@ -13,7 +13,7 @@ const switchTopicMock = vi.hoisted(() => vi.fn());
 const routerPushMock = vi.hoisted(() => vi.fn());
 const routeParamsMock = vi.hoisted(() => ({ aid: 'agent-1' as string | undefined }));
 const agentStoreStateMock = vi.hoisted(() => ({ activeAgentId: 'agent-1' as string | undefined }));
-const activeWorkspaceSlugMock = vi.hoisted(() => ({ value: 'lobehub' as string | null }));
+const activeWorkspaceSlugMock = vi.hoisted(() => ({ value: 'northcx' as string | null }));
 
 const startTopicMock = vi.hoisted(() => vi.fn());
 const setPendingNewTopicDirectoryMock = vi.hoisted(() => vi.fn());
@@ -141,7 +141,7 @@ vi.mock('@/hooks/useQueryRoute', () => ({
 }));
 
 vi.mock('@/hooks/useActiveLocation', () => ({
-  useActiveLocation: () => ({ hash: '', pathname: '/lobehub/agent/agent-1/profile', search: '' }),
+  useActiveLocation: () => ({ hash: '', pathname: '/northcx/agent/agent-1/profile', search: '' }),
 }));
 
 vi.mock('@/store/agent', () => ({
@@ -225,7 +225,7 @@ describe('Project topic group item', () => {
     routerPushMock.mockReset();
     routeParamsMock.aid = 'agent-1';
     agentStoreStateMock.activeAgentId = 'agent-1';
-    activeWorkspaceSlugMock.value = 'lobehub';
+    activeWorkspaceSlugMock.value = 'northcx';
     subGroupModeMock.value = 'none';
     updateTopicStatusMock.mockReset();
     refreshTopicMock.mockReset();
@@ -241,7 +241,7 @@ describe('Project topic group item', () => {
           group={{
             children: [{ id: 't1', title: 'Conversation only' }] as any,
             id: 'project-id:prj-1',
-            title: 'LobeHub',
+            title: 'NorthCX',
           }}
         />
       </AccordionRoot>,
@@ -260,7 +260,7 @@ describe('Project topic group item', () => {
           group={{
             children: [{ id: 't1', title: 'Topic' }] as any,
             id: 'project-id:prj-1',
-            title: 'LobeHub',
+            title: 'NorthCX',
           }}
         />
       </AccordionRoot>,
@@ -284,8 +284,8 @@ describe('Project topic group item', () => {
         path: '/Users/me/project',
         projectAvatar: '',
         projectId: 'prj-1',
-        projectName: 'LobeHub',
-        projectSlug: 'lobehub',
+        projectName: 'NorthCX',
+        projectSlug: 'northcx',
       },
       {
         deviceId: 'device-2',
@@ -293,8 +293,8 @@ describe('Project topic group item', () => {
         path: '/home/me/project',
         projectAvatar: '',
         projectId: 'prj-1',
-        projectName: 'LobeHub',
-        projectSlug: 'lobehub',
+        projectName: 'NorthCX',
+        projectSlug: 'northcx',
       },
     );
 
@@ -309,7 +309,7 @@ describe('Project topic group item', () => {
               { id: 't3', projectWorkingDirectoryId: 'binding-mac', title: 'Mac topic' },
             ] as any,
             id: 'project-id:prj-1',
-            title: 'LobeHub',
+            title: 'NorthCX',
           }}
         />
       </AccordionRoot>,
@@ -456,10 +456,10 @@ describe('Project topic group item', () => {
 
   it('archives only this group\'s merged-PR topics from the group "more" menu', async () => {
     const pullRequest = (number: number, status: string) => ({
-      identifier: `lobehub/lobehub#${number}`,
+      identifier: `northcx/northcx#${number}`,
       linkedAt: new Date('2026-11-20T00:00:00Z'),
       number,
-      repoFullName: 'lobehub/lobehub',
+      repoFullName: 'northcx/northcx',
       scm: null,
       source: 'created',
       status,
@@ -522,8 +522,8 @@ describe('Project topic group item', () => {
       path: '/home/me/project',
       projectAvatar: '',
       projectId: 'prj-1',
-      projectName: 'LobeHub',
-      projectSlug: 'lobehub',
+      projectName: 'NorthCX',
+      projectSlug: 'northcx',
     });
 
     render(
@@ -536,7 +536,7 @@ describe('Project topic group item', () => {
               { id: 't2', title: 'Loose topic' },
             ] as any,
             id: 'project-id:prj-1',
-            title: 'LobeHub',
+            title: 'NorthCX',
           }}
         />
       </AccordionRoot>,
@@ -563,8 +563,8 @@ describe('Project topic group item', () => {
         runnable: true,
         projectAvatar: '',
         projectId: 'prj-1',
-        projectName: 'LobeHub',
-        projectSlug: 'lobehub',
+        projectName: 'NorthCX',
+        projectSlug: 'northcx',
       },
       {
         deviceId: 'device-2',
@@ -576,8 +576,8 @@ describe('Project topic group item', () => {
         runnable: true,
         projectAvatar: '',
         projectId: 'prj-1',
-        projectName: 'LobeHub',
-        projectSlug: 'lobehub',
+        projectName: 'NorthCX',
+        projectSlug: 'northcx',
       },
       // A read-only directory on a third device cannot start a run, so it must
       // not seed an empty device section with a "+".
@@ -591,8 +591,8 @@ describe('Project topic group item', () => {
         runnable: false,
         projectAvatar: '',
         projectId: 'prj-1',
-        projectName: 'LobeHub',
-        projectSlug: 'lobehub',
+        projectName: 'NorthCX',
+        projectSlug: 'northcx',
       },
     );
 
@@ -606,7 +606,7 @@ describe('Project topic group item', () => {
               { id: 't2', title: 'Loose topic' },
             ] as any,
             id: 'project-id:prj-1',
-            title: 'LobeHub',
+            title: 'NorthCX',
           }}
         />
       </AccordionRoot>,
@@ -641,8 +641,8 @@ describe('Project topic group item', () => {
       path: '/Users/me/project',
       projectAvatar: '',
       projectId: 'prj-1',
-      projectName: 'LobeHub',
-      projectSlug: 'lobehub',
+      projectName: 'NorthCX',
+      projectSlug: 'northcx',
     });
     commitAgentDefaultMock.mockResolvedValue(undefined);
 
@@ -678,8 +678,8 @@ describe('Project topic group item', () => {
       path: '/Users/me/project',
       projectAvatar: '',
       projectId: 'prj-1',
-      projectName: 'LobeHub',
-      projectSlug: 'lobehub',
+      projectName: 'NorthCX',
+      projectSlug: 'northcx',
     });
     openBindDirectoryModalMock.mockReset();
 
@@ -731,7 +731,7 @@ describe('Project topic group item', () => {
     fireEvent.click(screen.getByRole('button', { name: 'directories.start' }));
 
     await expect.poll(() => routerPushMock.mock.calls.length).toBe(1);
-    expect(routerPushMock).toHaveBeenCalledWith('/lobehub/agent/agent-1');
+    expect(routerPushMock).toHaveBeenCalledWith('/northcx/agent/agent-1');
   });
 
   it('falls back to the pathname agent id when route params and store state are unavailable', () => {
@@ -791,7 +791,7 @@ it('uses the bound project name and lets the user jump directly to that project'
 });
 
 it('keeps the workspace scope in the project link and leaves modified clicks to the browser', () => {
-  activeWorkspaceSlugMock.value = 'lobehub';
+  activeWorkspaceSlugMock.value = 'northcx';
   routerPushMock.mockClear();
   directoryRows.push({
     id: 'binding-2',
@@ -822,7 +822,7 @@ it('keeps the workspace scope in the project link and leaves modified clicks to 
     </AccordionRoot>,
   );
   const link = screen.getByRole('link', { name: 'Workspace Project' });
-  expect(link).toHaveAttribute('href', '/lobehub/project/workspace-project');
+  expect(link).toHaveAttribute('href', '/northcx/project/workspace-project');
 
   // fireEvent returns false when the default action was prevented.
   expect(fireEvent.click(link, { metaKey: true })).toBe(true);
@@ -872,15 +872,15 @@ it('resolves a merged project group through any directory of that project', () =
   directoryRows.push(
     {
       id: 'binding-a',
-      projectName: 'LobeHub',
-      projectSlug: 'lobehub',
+      projectName: 'NorthCX',
+      projectSlug: 'northcx',
       projectId: 'prj-merged',
       projectAvatar: '📦',
     },
     {
       id: 'binding-b',
-      projectName: 'LobeHub',
-      projectSlug: 'lobehub',
+      projectName: 'NorthCX',
+      projectSlug: 'northcx',
       projectId: 'prj-merged',
       projectAvatar: '📦',
     },
@@ -891,7 +891,7 @@ it('resolves a merged project group through any directory of that project', () =
         expanded
         group={{
           id: 'project-id:prj-merged',
-          title: 'lobehub',
+          title: 'northcx',
           children: [
             {
               id: 'topic-conversation-only',
@@ -907,15 +907,15 @@ it('resolves a merged project group through any directory of that project', () =
               updatedAt: 2,
               projectId: 'prj-merged',
               projectWorkingDirectoryId: 'binding-b',
-              metadata: { workingDirectory: '/other/lobehub' },
+              metadata: { workingDirectory: '/other/northcx' },
             },
           ],
         }}
       />
     </AccordionRoot>,
   );
-  fireEvent.click(screen.getByRole('link', { name: 'LobeHub' }));
-  expect(routerPushMock).toHaveBeenCalledWith('/project/lobehub');
+  fireEvent.click(screen.getByRole('link', { name: 'NorthCX' }));
+  expect(routerPushMock).toHaveBeenCalledWith('/project/northcx');
 });
 
 it('opens the plain new-topic composer when a merged project group spans multiple directories', () => {

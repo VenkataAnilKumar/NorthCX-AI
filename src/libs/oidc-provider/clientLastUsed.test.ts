@@ -40,7 +40,7 @@ describe('stampClientLastUsed', () => {
   it('ignores static first-party clients and missing ids', () => {
     const { db } = createDb();
 
-    stampClientLastUsed(db as any, 'lobehub-cli');
+    stampClientLastUsed(db as any, 'northcx-cli');
     stampClientLastUsed(db as any, undefined);
 
     expect(db.update).not.toHaveBeenCalled();
@@ -89,7 +89,7 @@ describe('oidc-provider JWT access tokens', () => {
       accountId: 'user-1',
       client,
       grantId: 'grant-1',
-      resourceServer: { accessTokenFormat: 'jwt', audience: 'urn:lobehub:chat' },
+      resourceServer: { accessTokenFormat: 'jwt', audience: 'urn:northcx:chat' },
     } as any);
     await token.save();
 

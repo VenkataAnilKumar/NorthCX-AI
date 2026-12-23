@@ -1,9 +1,9 @@
-export type CompletionNotificationSound = 'lobehub' | 'system';
+export type CompletionNotificationSound = 'northcx' | 'system';
 
-export type CompletionBuiltinSound = 'glassBell' | 'lobehub' | 'softTone' | 'xylophone';
+export type CompletionBuiltinSound = 'glassBell' | 'northcx' | 'softTone' | 'xylophone';
 
 export const COMPLETION_BUILTIN_SOUNDS = [
-  'lobehub',
+  'northcx',
   'glassBell',
   'softTone',
   'xylophone',

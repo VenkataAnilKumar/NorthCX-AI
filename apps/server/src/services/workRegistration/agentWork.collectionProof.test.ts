@@ -33,7 +33,7 @@ const toolCall = async (
 const exportCall = (id: string, state: unknown, topic?: string) =>
   toolCall(
     id,
-    { apiName: 'exportFile', identifier: 'lobe-cloud-sandbox', state },
+    { apiName: 'exportFile', identifier: 'northcx-cloud-sandbox', state },
     `File exported successfully.\n\nDownload URL: https://app.example.com/f/${fileId}`,
     topic,
   );
@@ -90,12 +90,16 @@ describe('resolveAgentWorkCollectionItems for an image without a source', () => 
     // their text; neither produced the file.
     await toolCall(
       'msg_refusal',
-      { apiName: 'createWork', identifier: 'lobe-work', state: { error: { code: 'not_found' } } },
+      {
+        apiName: 'createWork',
+        identifier: 'northcx-work',
+        state: { error: { code: 'not_found' } },
+      },
       `Image ${fileId} not found`,
     );
     await toolCall(
       'msg_echo',
-      { apiName: 'runCommand', identifier: 'lobe-cloud-sandbox', state: { success: true } },
+      { apiName: 'runCommand', identifier: 'northcx-cloud-sandbox', state: { success: true } },
       `Download URL: https://app.example.com/f/${fileId}`,
     );
 

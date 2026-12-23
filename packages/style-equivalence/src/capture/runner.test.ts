@@ -42,7 +42,7 @@ beforeAll(async () => {
       'class="row"',
       `class="${name}"`,
     );
-  await write('base-scrollbar', scrollbar('lobe-share-7976-preview', '4px'));
+  await write('base-scrollbar', scrollbar('northcx-share-7976-preview', '4px'));
   await write('head-scrollbar', scrollbar('css-1x2y3z', '4px'));
   await write('head-scrollbar-wide', scrollbar('css-1x2y3z', '8px'));
   await write(
@@ -58,7 +58,7 @@ beforeAll(async () => {
   await write(
     'base-ancestor-not',
     page(
-      '.t { color: black; } @media (hover: hover) and (pointer: fine) { .x1a2b3c.x1a2b3c.x1a2b3c:where(.lhewz77w:not(:hover, :focus-within) *) { opacity: 0; } }',
+      '.t { color: black; } @media (hover: hover) and (pointer: fine) { .x1a2b3c.x1a2b3c.x1a2b3c:where(.ncxewz77w:not(:hover, :focus-within) *) { opacity: 0; } }',
     ),
   );
   await write(
@@ -130,7 +130,7 @@ ${Array.from({ length: 800 }, (_, index) => `<section data-case="a.tsx|A#${index
   await write('paired-base', paired('A#0/0'));
   await write('paired-head', paired('A#1'));
   await write('base-fade', fade('enter'));
-  await write('head-fade', fade('lobe-x-enter'));
+  await write('head-fade', fade('northcx-x-enter'));
   server = await serveDirectories(root);
   browser = await launchBrowser();
 }, 60_000);

@@ -6,7 +6,7 @@ import { gridLayout, gridTemplate } from './grid';
 import { FlowSlot, NodesSlot, Slot } from './shared';
 
 const TabsView = memo<{ context: CanvasViewContext }>(({ context }) => {
-  const tabs = context.items.filter((item) => item.tag === 'lobe-tab');
+  const tabs = context.items.filter((item) => item.tag === 'northcx-tab');
   const [active, setActive] = useState<string | undefined>(
     (context.props.value as string | undefined) ?? tabs[0]?.attrs.value,
   );
@@ -27,10 +27,10 @@ const TabsView = memo<{ context: CanvasViewContext }>(({ context }) => {
 });
 
 export const layoutViews: Record<string, CanvasView> = {
-  'lobe-accordion': ({ items }) => {
-    const sections = items.filter((item) => item.tag === 'lobe-accordion-item');
+  'northcx-accordion': ({ items }) => {
+    const sections = items.filter((item) => item.tag === 'northcx-accordion-item');
     return (
-      <div data-lobe-canvas-block="">
+      <div data-northcx-canvas-block="">
         <Accordion
           defaultValue={sections.flatMap((section, index) =>
             'open' in section.attrs ? [`s${index}`] : [],
@@ -44,19 +44,19 @@ export const layoutViews: Record<string, CanvasView> = {
       </div>
     );
   },
-  'lobe-card': ({ props, slot }) => (
+  'northcx-card': ({ props, slot }) => (
     <div
-      data-lobe-canvas-card={props.variant ?? 'outlined'}
+      data-northcx-canvas-card={props.variant ?? 'outlined'}
       style={props.padding === undefined ? undefined : { padding: props.padding }}
     >
-      {props.title && <div data-lobe-canvas-card-title="">{props.title}</div>}
-      <div data-lobe-canvas-card-body="">
+      {props.title && <div data-northcx-canvas-card-title="">{props.title}</div>}
+      <div data-northcx-canvas-card-body="">
         <FlowSlot slot={slot} />
       </div>
     </div>
   ),
-  'lobe-divider': ({ props }) => <Divider dashed={props.dashed} />,
-  'lobe-flex': ({ props, slot }) => (
+  'northcx-divider': ({ props }) => <Divider dashed={props.dashed} />,
+  'northcx-flex': ({ props, slot }) => (
     <Flexbox
       align={props.align}
       gap={props.gap ?? 12}
@@ -67,12 +67,12 @@ export const layoutViews: Record<string, CanvasView> = {
       <Slot slot={slot} />
     </Flexbox>
   ),
-  'lobe-grid': ({ props, slot }) => {
+  'northcx-grid': ({ props, slot }) => {
     const layout = gridLayout(props);
     const template = gridTemplate(layout, props.gap ?? 12);
     return (
       <div
-        data-lobe-canvas-grid={template === undefined ? layout.columns : 'auto'}
+        data-northcx-canvas-grid={template === undefined ? layout.columns : 'auto'}
         style={{
           ...(props.gap === undefined ? {} : { gap: props.gap }),
           ...(template === undefined ? {} : { gridTemplateColumns: template }),
@@ -82,5 +82,5 @@ export const layoutViews: Record<string, CanvasView> = {
       </div>
     );
   },
-  'lobe-tabs': (context) => <TabsView context={context} />,
+  'northcx-tabs': (context) => <TabsView context={context} />,
 };

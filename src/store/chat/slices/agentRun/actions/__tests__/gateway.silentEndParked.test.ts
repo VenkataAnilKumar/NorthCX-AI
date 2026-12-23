@@ -132,7 +132,7 @@ const operationStatus = (status: string) =>
   ({ currentState: { status }, operationId: 'server-op-1' }) as any;
 
 describe('silent end of a run parked on a human answer', () => {
-  // Regression (lobehub#23933): the desktop app missed the park's terminal frame,
+  // Regression (northcx#23933): the desktop app missed the park's terminal frame,
   // and the reconcile read the still-present topic marker as "alive". The local op
   // stayed running, the transcript never refetched, and the askUserQuestion card
   // never appeared while a fresh web tab showed it at once.

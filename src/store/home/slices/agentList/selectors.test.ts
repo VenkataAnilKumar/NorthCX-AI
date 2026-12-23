@@ -45,7 +45,7 @@ describe('homeAgentListSelectors - private pinned', () => {
 });
 
 describe('homeAgentListSelectors.hasInboxAgent', () => {
-  it('finds Lobe AI in any bucket', () => {
+  it('finds NorthCX AI in any bucket', () => {
     const inbox = { ...agent('inbox-agent'), slug: 'inbox' };
 
     expect(

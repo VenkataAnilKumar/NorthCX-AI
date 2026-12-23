@@ -1,4 +1,4 @@
-import { INBOX_SESSION_ID, LOBE_CHAT_OBSERVATION_ID, LOBE_CHAT_TRACE_ID } from '@northcx/const';
+import { INBOX_SESSION_ID, NORTHCX_OBSERVATION_ID, NORTHCX_TRACE_ID } from '@northcx/const';
 import { type ChatStreamCallbacks, type ChatStreamPayload } from '@northcx/model-runtime';
 import { type TracePayload } from '@northcx/types';
 import { TraceTagMap } from '@northcx/types';
@@ -46,11 +46,11 @@ export const createTraceOptions = (
   const headers = new Headers();
 
   if (trace?.id) {
-    headers.set(LOBE_CHAT_TRACE_ID, trace.id);
+    headers.set(NORTHCX_TRACE_ID, trace.id);
   }
 
   if (generation?.id) {
-    headers.set(LOBE_CHAT_OBSERVATION_ID, generation.id);
+    headers.set(NORTHCX_OBSERVATION_ID, generation.id);
   }
 
   return {

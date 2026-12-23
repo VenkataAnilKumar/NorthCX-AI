@@ -4,11 +4,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { documentComments, documents, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { DocumentCommentModel } from '../documentComment';
 import { createProxyTestDB } from './_proxyTestDB';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const authorId = 'dccov-author';
 const workspaceId = 'dccov-workspace';
@@ -20,7 +20,7 @@ const authorModel = new DocumentCommentModel(serverDB, authorId, workspaceId);
 /** Every unfiltered `count(*)` over document_comments comes back without a row. */
 const emptyCountDB = () =>
   createProxyTestDB(serverDB, (query, result) =>
-    /^select count\(\*\) from "document_comments"/.test(query) ? [] : result.rows,
+    query.startsWith('select count(*) from "document_comments"') ? [] : result.rows,
   );
 
 const insertComment = async (values: Partial<typeof documentComments.$inferInsert>) => {
@@ -188,7 +188,7 @@ describe('DocumentCommentModel coverage edges', () => {
       // Run the transaction body on a driver seam whose count(*) aggregates return no row.
       const proxyDB = emptyCountDB();
       vi.spyOn(serverDB, 'transaction').mockImplementation(((fn: (tx: unknown) => unknown) =>
-        fn(proxyDB)) as unknown as LobeChatDatabase['transaction']);
+        fn(proxyDB)) as unknown as NorthCXDatabase['transaction']);
 
       expect(await authorModel.delete(reply.id)).toBe('hard');
 

@@ -21,7 +21,7 @@ describe('createShellWorkScan', () => {
     scan.track(
       'call_1',
       'msg_step1',
-      shell('"$LOBEHUB_CLI" artboard create --task T-1 --ops @a.json'),
+      shell('"$NORTHCX_CLI" artboard create --task T-1 --ops @a.json'),
     );
     scan.resolve('call_1', 'msg_tool1', false);
     await vi.waitFor(() => expect(deps.refresh).toHaveBeenCalledWith('tpc_1'));

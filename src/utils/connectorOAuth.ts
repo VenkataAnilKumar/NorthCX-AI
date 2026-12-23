@@ -28,7 +28,7 @@ const reportedOutcome = (data: {
 export const openConnectorOAuthPopup = () =>
   isDesktop
     ? undefined
-    : window.open('about:blank', 'lobe-connector-oauth', 'width=600,height=720');
+    : window.open('about:blank', 'northcx-connector-oauth', 'width=600,height=720');
 
 /**
  * Navigate and wait for the server callback, not messages from the provider.
@@ -88,7 +88,7 @@ export const waitForConnectorOAuth = async (
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== callbackOrigin || event.source !== popup) return;
       const data = event.data;
-      if (!data || data.type !== 'lobe-connector-oauth') return;
+      if (!data || data.type !== 'northcx-connector-oauth') return;
       // Early callback failures (e.g. access_denied) have no connector ID.
       if (data.connectorId && data.connectorId !== connectorId) return;
       if (data.success === true && data.connectorId === connectorId)

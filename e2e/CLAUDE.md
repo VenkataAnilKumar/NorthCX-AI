@@ -1,6 +1,6 @@
 # E2E Testing Guide for Claude
 
-本文档记录了在 LobeHub E2E 测试开发中的经验和最佳实践。
+本文档记录了在 NorthCX E2E 测试开发中的经验和最佳实践。
 
 ## 测试策略：体验驱动的 E2E 测试
 
@@ -49,17 +49,17 @@
 
 ### 渲染预算（`@perf`）
 
-`@perf` 场景读取 React `<Profiler>` 的渲染次数和耗时，只能跑在 `LOBE_REACT_PROFILING=1` 构建上；普通套件会跳过它们，PR CI 的 `Render Budget` job 单独构建并运行，超预算即失败。
+`@perf` 场景读取 React `<Profiler>` 的渲染次数和耗时，只能跑在 `NORTHCX_REACT_PROFILING=1` 构建上；普通套件会跳过它们，PR CI 的 `Render Budget` job 单独构建并运行，超预算即失败。
 
 ```bash
 # 在项目根目录构建 profiling 版本并启动服务
-LOBE_REACT_PROFILING=1 SKIP_LINT=1 bun run build && bunx next start -p 3006
+NORTHCX_REACT_PROFILING=1 SKIP_LINT=1 bun run build && bunx next start -p 3006
 
 # 在 e2e 目录运行（串行执行，回执写入 reports/render-budget/<scenario>.json）
 BASE_URL=http://localhost:3006 DATABASE_URL=... bun run test:perf
 ```
 
-- 区域：`src/components/RenderProfiler` 包住侧栏（`sidebar`）、会话区（`conversation`，含消息区）和消息区（`messages`）；页面通过 `window.__LOBE_RENDER_PROFILE__` 暴露 `begin` / `end` / `status`，profiling 构建在启动时自动开始 `boot` 场景。
+- 区域：`src/components/RenderProfiler` 包住侧栏（`sidebar`）、会话区（`conversation`，含消息区）和消息区（`messages`）；页面通过 `window.__NORTHCX_RENDER_PROFILE__` 暴露 `begin` / `end` / `status`，profiling 构建在启动时自动开始 `boot` 场景。
 - 预算：`src/performance/chatRenderBudgets.ts`，按 p50 判定，本地与 CI（`CI` 环境变量）分别设置。调整预算时用多次运行的回执实测值，不要凭感觉改。
 - 流式预算：`streaming-render-budget.feature` 覆盖大段文本、密集工具调用、富文本回复和后台对话流式输出，回复内容与节奏在 `src/performance/streamingWorkloads.ts`（通过 `llmMockManager.addResponder` 注入），预算在 `src/performance/streamingRenderBudgets.ts`，另外按 p50 卡强制 GC 后的堆内存增长（CDP `JSHeapUsedSize`），回执为 `reports/render-budget/stream-<scenario>.json`。改动回复内容或节奏会改变渲染次数，必须同时重测预算。
 
@@ -183,7 +183,7 @@ LLM Mock 通过 Playwright 的 `page.route()` 拦截对 `/webapi/chat/openai` �
 
 ### SSE 响应格式
 
-LobeHub 使用特定的 SSE 格式，必须严格匹配：
+NorthCX 使用特定的 SSE 格式，必须严格匹配：
 
 ```typescript
 // 1. 初始 data 事件
@@ -230,7 +230,7 @@ await llmMockManager.setup(this.page);
 
 ```typescript
 // 为特定用户消息设置响应
-llmMockManager.setResponse('你好', '你好！我是 Lobe AI，有什么可以帮助你的？');
+llmMockManager.setResponse('你好', '你好！我是 NorthCX AI，有什么可以帮助你的？');
 
 // 清除所有自定义响应
 llmMockManager.clearResponses();
@@ -240,7 +240,7 @@ llmMockManager.clearResponses();
 
 ### 富文本编辑器 (contenteditable) 输入
 
-LobeHub 使用 `@lobehub/editor` 作为聊天输入框，是一个 contenteditable 的富文本编辑器。
+NorthCX 使用 `@lobehub/editor` 作为聊天输入框，是一个 contenteditable 的富文本编辑器。
 
 **关键点**:
 

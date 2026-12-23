@@ -5,7 +5,7 @@ import { BOT_SLEEP_ERROR_CODES } from '@/types/botRuntimeStatus';
 
 import { BOT_RUNTIME_STATUSES, getBotRuntimeStatus, updateBotRuntimeStatus } from './runtimeStatus';
 
-const log = debug('lobe-server:service:gateway:sleep');
+const log = debug('northcx-server:service:gateway:sleep');
 
 interface SleepCheckProvider {
   applicationId: string;

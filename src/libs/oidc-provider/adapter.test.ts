@@ -6,8 +6,8 @@ vi.mock('debug', () => ({
   default: () => vi.fn(),
 }));
 
-vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'https://app.lobehub.com' } }));
-vi.mock('@/envs/auth', () => ({ authEnv: { OIDC_ISSUER_ORIGIN: 'https://lobehub.com' } }));
+vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'https://app.example.com' } }));
+vi.mock('@/envs/auth', () => ({ authEnv: { OIDC_ISSUER_ORIGIN: 'https://example.com' } }));
 
 const mockDecrypt = vi.hoisted(() => vi.fn());
 const mockEncrypt = vi.hoisted(() => vi.fn());
@@ -163,8 +163,8 @@ describe('OIDCAdapter (DrizzleAdapter)', () => {
       client_name: 'Partner App',
       client_secret: 'plain',
       grant_types: ['client_credentials'],
-      lobehub_owner_user_id: 'user-1',
-      lobehub_owner_workspace_id: 'ws-1',
+      northcx_owner_user_id: 'user-1',
+      northcx_owner_workspace_id: 'ws-1',
       redirect_uris: ['https://partner.example.com/cb'],
       response_types: [],
       scope: 'agent:read chat:read',
@@ -213,7 +213,7 @@ describe('OIDCAdapter (DrizzleAdapter)', () => {
       const insertChain = (db.insert as any)();
       const adapter = new DrizzleAdapter('Client', db as any);
 
-      await adapter.upsert('lcd_client_1', { ...registration, lobehub_pending_approval: true }, 0);
+      await adapter.upsert('lcd_client_1', { ...registration, northcx_pending_approval: true }, 0);
 
       expect(insertChain.values).toHaveBeenCalledWith(expect.objectContaining({ enabled: false }));
     });
@@ -221,7 +221,7 @@ describe('OIDCAdapter (DrizzleAdapter)', () => {
     it('refuses a registration without an owner', async () => {
       const { db } = createUpsertDb();
       const adapter = new DrizzleAdapter('Client', db as any);
-      const { lobehub_owner_user_id: _owner, ...ownerless } = registration;
+      const { northcx_owner_user_id: _owner, ...ownerless } = registration;
 
       await expect(adapter.upsert('lcd_client_1', ownerless, 0)).rejects.toThrow(/no owner/);
       expect(db.insert).not.toHaveBeenCalled();
@@ -262,7 +262,7 @@ describe('OIDCAdapter (DrizzleAdapter)', () => {
       const { db, update } = createUpsertDb();
       const adapter = new DrizzleAdapter('AccessToken', db as any);
 
-      await adapter.upsert('token-2', { accountId: 'user-1', clientId: 'lobehub-cli' }, 3600);
+      await adapter.upsert('token-2', { accountId: 'user-1', clientId: 'northcx-cli' }, 3600);
       await flush();
 
       expect(update).not.toHaveBeenCalled();
@@ -301,7 +301,7 @@ describe('OIDCAdapter (DrizzleAdapter)', () => {
 
       expect(insertChain.values).toHaveBeenCalledWith(
         expect.objectContaining({
-          data: expect.objectContaining({ lobeIssuer: 'https://lobehub.com/oidc' }),
+          data: expect.objectContaining({ northcxIssuer: 'https://example.com/oidc' }),
         }),
       );
     });
@@ -318,7 +318,7 @@ describe('OIDCAdapter (DrizzleAdapter)', () => {
       expect(insertChain.onConflictDoUpdate).toHaveBeenCalledWith(
         expect.objectContaining({
           set: expect.objectContaining({
-            data: expect.objectContaining({ lobeIssuer: 'https://app.lobehub.com/oidc' }),
+            data: expect.objectContaining({ northcxIssuer: 'https://app.example.com/oidc' }),
           }),
         }),
       );

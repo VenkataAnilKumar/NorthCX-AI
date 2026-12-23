@@ -30,7 +30,7 @@ vi.mock('@/database/models/connector', () => ({
     updateStatus = mocks.updateStatus;
   },
 }));
-vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'https://lobehub.example.com' } }));
+vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'https://northcx.example.com' } }));
 vi.mock('@/server/services/inboundWebhook/featureGate', () => ({
   isWebhookEnabled: mocks.enabled,
 }));
@@ -67,7 +67,7 @@ const remoteInput: McpSubscribeEventParams = {
   delivery: {
     mode: 'webhook',
     secret: 'whsec_example',
-    url: 'https://lobehub.example.com/api/webhooks/inbound/id',
+    url: 'https://northcx.example.com/api/webhooks/inbound/id',
   },
   name: 'issue.created',
   ttlMs: null,
@@ -259,7 +259,7 @@ describe('subscription maintenance', () => {
       delivery: {
         mode: 'webhook',
         secret: 'whsec_example',
-        url: 'https://lobehub.example.com/api/webhooks/inbound/webhook',
+        url: 'https://northcx.example.com/api/webhooks/inbound/webhook',
       },
     });
     expect(stored.nextMaintenanceAt).toEqual(new Date(NOW.getTime() + 60_000));

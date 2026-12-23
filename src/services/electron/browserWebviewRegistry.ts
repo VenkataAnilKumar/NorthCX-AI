@@ -1,7 +1,7 @@
 import { ensureElectronIpc } from '@/utils/electron/ipc';
 
-const BROWSER_PARTITION = 'persist:lobe-browser-app';
-const HIDDEN_HOST_ID = 'lobe-browser-retained-webviews';
+const BROWSER_PARTITION = 'persist:northcx-browser-app';
+const HIDDEN_HOST_ID = 'northcx-browser-retained-webviews';
 const PORTAL_ROOT_ID = 'lobe-ui-theme-app';
 /**
  * Live guests across every conversation. Room for two conversations' worth of

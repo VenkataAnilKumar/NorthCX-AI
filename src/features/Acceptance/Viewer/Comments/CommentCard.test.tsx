@@ -8,7 +8,7 @@ vi.mock('@/hooks/useActivityTime', () => ({
   useActivityTime: () => ({ text: 'just now', title: 'just now' }),
 }));
 // Desktop renders from `app://renderer`; shared links must use the server origin instead.
-vi.mock('@/hooks/useAppOrigin', () => ({ useAppOrigin: () => 'https://app.lobehub.com' }));
+vi.mock('@/hooks/useAppOrigin', () => ({ useAppOrigin: () => 'https://app.example.com' }));
 vi.mock('@/store/user', () => ({
   useUserStore: (selector: (state: Record<string, unknown>) => unknown) => selector({}),
 }));
@@ -28,7 +28,7 @@ afterEach(cleanup);
 
 describe('CommentCard permalink', () => {
   it('copies the comment link under the app origin, not the page origin', async () => {
-    window.history.replaceState(null, '', '/lobehub/project/p1/acceptance/a1');
+    window.history.replaceState(null, '', '/northcx/project/p1/acceptance/a1');
     const writeText = vi.fn().mockResolvedValue(undefined);
     vi.spyOn(navigator, 'clipboard', 'get').mockReturnValue({ writeText } as unknown as Clipboard);
     render(<CommentCard anchored comment={comment} />);
@@ -37,7 +37,7 @@ describe('CommentCard permalink', () => {
 
     await vi.waitFor(() =>
       expect(writeText).toHaveBeenCalledWith(
-        'https://app.lobehub.com/lobehub/project/p1/acceptance/a1#comment-c1',
+        'https://app.example.com/northcx/project/p1/acceptance/a1#comment-c1',
       ),
     );
   });

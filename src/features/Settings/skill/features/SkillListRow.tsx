@@ -45,8 +45,8 @@ const styles = stylex.create({
     width: 32,
   },
   iconTileCatalog: {
-    height: densityTokens['--lobe-density-list-icon-size'],
-    width: densityTokens['--lobe-density-list-icon-size'],
+    height: densityTokens['--northcx-density-list-icon-size'],
+    width: densityTokens['--northcx-density-list-icon-size'],
   },
   row: {
     minHeight: 64,
@@ -56,7 +56,7 @@ const styles = stylex.create({
     minHeight: 48,
   },
   rowCatalog: {
-    minHeight: `calc(${densityTokens['--lobe-density-list-icon-size']} + 20px)`,
+    minHeight: `calc(${densityTokens['--northcx-density-list-icon-size']} + 20px)`,
   },
   trailing: {
     alignItems: 'center',

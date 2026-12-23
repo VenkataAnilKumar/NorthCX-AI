@@ -329,8 +329,8 @@ export class CodexAppServerClient {
           requestAttestation: false,
         },
         clientInfo: {
-          name: 'lobehub-desktop',
-          title: 'LobeHub Desktop',
+          name: 'northcx-desktop',
+          title: 'NorthCX Desktop',
           version: this.options.clientVersion,
         },
       };

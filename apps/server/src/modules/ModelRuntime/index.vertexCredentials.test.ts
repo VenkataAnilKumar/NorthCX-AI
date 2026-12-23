@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { LobeVertexAI } from '@northcx/model-runtime/vertexai';
+import { NorthCXVertexAI } from '@northcx/model-runtime/vertexai';
 import { ModelProvider } from 'model-bank';
 import { afterEach, expect, it, vi } from 'vitest';
 
@@ -10,7 +10,7 @@ afterEach(() => vi.restoreAllMocks());
 it.each(['external_account', 'authorized_user', 'service_account'])(
   'rejects unsupported or incomplete %s credentials before SDK initialization',
   (type) => {
-    const init = vi.spyOn(LobeVertexAI, 'initFromVertexAI');
+    const init = vi.spyOn(NorthCXVertexAI, 'initFromVertexAI');
     expect(() =>
       initModelRuntimeWithUserPayload(ModelProvider.VertexAI, { apiKey: JSON.stringify({ type }) }),
     ).toThrow();
@@ -20,7 +20,7 @@ it.each(['external_account', 'authorized_user', 'service_account'])(
 
 it('passes only service-account identity fields from user credentials', () => {
   const stop = new Error('captured SDK arguments');
-  const init = vi.spyOn(LobeVertexAI, 'initFromVertexAI').mockImplementation(() => {
+  const init = vi.spyOn(NorthCXVertexAI, 'initFromVertexAI').mockImplementation(() => {
     throw stop;
   });
   const credential = {

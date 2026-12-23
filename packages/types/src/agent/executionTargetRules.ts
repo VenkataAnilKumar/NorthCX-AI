@@ -3,10 +3,10 @@ import { BRANDING_NAME } from '@northcx/business-const';
 import type { ConversationMode } from '../topic';
 import type { DeviceExecutionTarget, ExecutionPlan } from './agencyConfig';
 import type { RuntimeEnvMode } from './agentConfig';
-import type { LobeAgentChatConfig } from './chatConfig';
+import type { NorthCXAgentChatConfig } from './chatConfig';
 
 export const normalizeAgentChatConfigMode = <
-  T extends Pick<LobeAgentChatConfig, 'enableAgentMode' | 'toolMode'>,
+  T extends Pick<NorthCXAgentChatConfig, 'enableAgentMode' | 'toolMode'>,
 >(
   config: T,
 ): T => {
@@ -20,9 +20,9 @@ export const normalizeAgentChatConfigMode = <
 };
 
 export const withConversationMode = (
-  config: LobeAgentChatConfig,
+  config: NorthCXAgentChatConfig,
   mode?: ConversationMode,
-): LobeAgentChatConfig => {
+): NorthCXAgentChatConfig => {
   if (config?.toolMode === 'custom') {
     return mode === 'agent' ? { ...config, enableAgentMode: true } : config;
   }
@@ -38,7 +38,7 @@ export const withConversationMode = (
  * is preserved for focused builtin system agents.
  */
 export const resolveToolMode = (
-  chatConfig: Pick<LobeAgentChatConfig, 'enableAgentMode' | 'toolMode'> | undefined | null,
+  chatConfig: Pick<NorthCXAgentChatConfig, 'enableAgentMode' | 'toolMode'> | undefined | null,
 ): 'agent' | 'chat' | 'custom' => (chatConfig?.toolMode === 'custom' ? 'custom' : 'agent');
 
 /** The runtime-mode tool gate (`cloud` / `local` / `none`) of an execution target. */

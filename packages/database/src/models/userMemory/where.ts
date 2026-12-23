@@ -2,7 +2,7 @@ import { and, eq, inArray, isNull, or, type SQL, sql } from 'drizzle-orm';
 import { alias, type AnyPgColumn } from 'drizzle-orm/pg-core';
 
 import { userMemories } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { visibleMemoryState } from '../../utils/memoryVisibility';
 import { notTrashed } from '../../utils/softDelete';
 
@@ -16,7 +16,7 @@ interface UserMemoryScopedTable {
   userMemoryIds?: AnyPgColumn;
 }
 
-const liveMemoryIds = (db: LobeChatDatabase, userId: string) =>
+const liveMemoryIds = (db: NorthCXDatabase, userId: string) =>
   db
     .select({ id: liveUserMemories.id })
     .from(liveUserMemories)
@@ -28,10 +28,10 @@ const liveMemoryIds = (db: LobeChatDatabase, userId: string) =>
       ),
     );
 
-const liveParentMemory = (db: LobeChatDatabase, userId: string, userMemoryId: AnyPgColumn): SQL =>
+const liveParentMemory = (db: NorthCXDatabase, userId: string, userMemoryId: AnyPgColumn): SQL =>
   or(isNull(userMemoryId), inArray(userMemoryId, liveMemoryIds(db, userId))) as SQL;
 
-const liveContextMemory = (db: LobeChatDatabase, userId: string, userMemoryIds: AnyPgColumn): SQL =>
+const liveContextMemory = (db: NorthCXDatabase, userId: string, userMemoryIds: AnyPgColumn): SQL =>
   or(
     isNull(userMemoryIds),
     sql`jsonb_array_length(${userMemoryIds}) = 0`,
@@ -40,7 +40,7 @@ const liveContextMemory = (db: LobeChatDatabase, userId: string, userMemoryIds: 
 
 /** User memories have no workspace column, so they cannot use buildWorkspaceWhere. */
 export const buildUserMemoryWhere = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   table: UserMemoryScopedTable,
 ): SQL => {

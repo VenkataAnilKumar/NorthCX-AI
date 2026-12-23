@@ -6,7 +6,7 @@ import type {
 } from '@northcx/agent-templates';
 import { DocumentLoadPosition, getDocumentTemplate, PolicyLoad } from '@northcx/agent-templates';
 import { buildAgentSkillIdentifier, WEB_DOCUMENT_SOURCE_TYPE } from '@northcx/const';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { DOCUMENT_FOLDER_TYPE } from '@northcx/database/schemas';
 import type { DocumentAccessScope, DocumentWriteSource } from '@northcx/types';
 import { FileSource, ordinaryDocumentAccessScope } from '@northcx/types';
@@ -137,7 +137,7 @@ export class AgentDocumentsService {
   private topicDocumentModel: TopicDocumentModel;
 
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
     callerAgentVisibility?: 'private' | 'public' | null,
@@ -673,7 +673,7 @@ export class AgentDocumentsService {
     const metadata = options.hintIsSkill
       ? {
           agentSignal: {
-            hintedByTool: 'lobe-agent-documents.createDocument',
+            hintedByTool: 'northcx-agent-documents.createDocument',
             hintIsSkill: true,
           },
         }

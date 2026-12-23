@@ -1,6 +1,6 @@
 'use client';
 
-import { cssVar as lobeCssVar, Flexbox, toast } from '@lobehub/ui';
+import { cssVar as northcxCssVar, Flexbox, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { useSize } from 'ahooks';
@@ -50,7 +50,7 @@ const inputContainerProps = {
   resize: false,
   style: {
     borderRadius: CONTAINER_RADIUS,
-    boxShadow: lobeCssVar.boxShadowSecondary,
+    boxShadow: northcxCssVar.boxShadowSecondary,
   },
 };
 

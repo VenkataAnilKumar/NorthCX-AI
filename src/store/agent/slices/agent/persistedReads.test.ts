@@ -70,7 +70,7 @@ const cachedAgents = [
 const cachedCapability = {
   agents: ['claude-code'],
   enabled: true,
-  model: 'lobehub-default',
+  model: 'northcx-default',
   models: { 'claude-code': ['claude-sonnet'] },
 };
 

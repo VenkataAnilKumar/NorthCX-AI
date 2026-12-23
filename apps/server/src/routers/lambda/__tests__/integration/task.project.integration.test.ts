@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { getTestDB } from '@northcx/database/test-utils';
 import { TaskRestService } from '@northcx/openapi/src/services/task.service';
 import { eq } from 'drizzle-orm';
@@ -12,7 +12,7 @@ import { projects, tasks, workspaceMembers, workspaces } from '@/database/schema
 import { taskRouter } from '../../task';
 import { cleanupTestUser, createTestAgent, createTestContext, createTestUser } from './setup';
 
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;

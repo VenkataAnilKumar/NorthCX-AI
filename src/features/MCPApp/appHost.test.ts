@@ -203,7 +203,7 @@ describe('connectAppView', () => {
   it('reports a view that left its document, only from its own frame', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const { onNavigated, target } = setup();
-    const notice = { source: 'lobe-mcp-app-frame', type: 'navigated' };
+    const notice = { source: 'northcx-mcp-app-frame', type: 'navigated' };
 
     window.dispatchEvent(new MessageEvent('message', { data: notice, source: window }));
     await flush();

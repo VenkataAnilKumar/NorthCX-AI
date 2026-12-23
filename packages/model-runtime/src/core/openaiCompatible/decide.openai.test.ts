@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { LobeOpenAI } from '../../providers/openai';
+import { NorthCXOpenAI } from '../../providers/openai';
 import type { DecisionPayload } from '../../types';
 import { AgentRuntimeErrorType } from '../../types/error';
 
@@ -13,7 +13,7 @@ vi.mock('@northcx/business-model-bank/model-config', async () => {
   };
 });
 
-const createInstance = () => new LobeOpenAI({ apiKey: 'test-key' });
+const createInstance = () => new NorthCXOpenAI({ apiKey: 'test-key' });
 
 const payload = {
   model: 'gpt-6-luna:decision',

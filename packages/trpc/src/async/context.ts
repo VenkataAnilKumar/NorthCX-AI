@@ -1,14 +1,14 @@
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import debug from 'debug';
 
-import { LOBE_CHAT_AUTH_HEADER } from '@/envs/auth';
+import { NORTHCX_AUTH_HEADER } from '@/envs/auth';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 
-const log = debug('lobe-async:context');
+const log = debug('northcx-async:context');
 
 export interface AsyncAuthContext {
   authorizationToken?: string;
-  serverDB?: LobeChatDatabase;
+  serverDB?: NorthCXDatabase;
   userId?: string | null;
 }
 
@@ -32,27 +32,27 @@ export const createAsyncRouteContext = async (request: Request): Promise<AsyncCo
   log('Creating async route context');
 
   const authorization = request.headers.get('Authorization');
-  const lobeChatAuthorization = request.headers.get(LOBE_CHAT_AUTH_HEADER);
+  const northcxChatAuthorization = request.headers.get(NORTHCX_AUTH_HEADER);
 
   log('Authorization header present: %s', !!authorization);
-  log('LobeChat auth header present: %s', !!lobeChatAuthorization);
+  log('NorthCX auth header present: %s', !!northcxChatAuthorization);
 
   if (!authorization) {
     log('No authorization header found');
     throw new Error('No authorization header found');
   }
 
-  if (!lobeChatAuthorization) {
-    log('No LobeChat authorization header found');
-    throw new Error('No LobeChat authorization header found');
+  if (!northcxChatAuthorization) {
+    log('No NorthCX authorization header found');
+    throw new Error('No NorthCX authorization header found');
   }
 
   try {
     log('Initializing KeyVaultsGateKeeper');
     const gateKeeper = await KeyVaultsGateKeeper.initWithEnvKey();
 
-    log('Decrypting LobeChat authorization');
-    const { plaintext } = await gateKeeper.decrypt(lobeChatAuthorization);
+    log('Decrypting NorthCX authorization');
+    const { plaintext } = await gateKeeper.decrypt(northcxChatAuthorization);
 
     log('Parsing decrypted authorization data');
     const { userId } = JSON.parse(plaintext);

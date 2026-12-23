@@ -2,7 +2,7 @@ import { TRPCError } from '@trpc/server';
 
 import type { DecryptedConnector } from '@/database/models/connector';
 import { WorkspaceMemberModel } from '@/database/models/workspaceMember';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { assertConnectorMaintainable } from '@/server/routers/lambda/_helpers/connectorManagePolicy';
 
 /**
@@ -12,7 +12,7 @@ import { assertConnectorMaintainable } from '@/server/routers/lambda/_helpers/co
  * applied is applied again with the user's current role. Personal flows pass.
  */
 export const canFinishConnectorOAuth = async (
-  serverDB: LobeChatDatabase,
+  serverDB: NorthCXDatabase,
   {
     connector,
     userId,

@@ -1,9 +1,9 @@
 // Fixture: a model annotates a vector-free row and checks an insert against the table.
 import type { userMemoriesActivities, userMemoriesContexts } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 export const listActivities = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   // alint-expect
 ): Promise<

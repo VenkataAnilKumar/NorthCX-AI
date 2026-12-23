@@ -8,7 +8,7 @@ import * as stylex from '@stylexjs/stylex';
 const BASE = 'color-mix(in srgb, var(--lobe-geekblue) 50%, var(--lobe-purple))';
 
 export const mentionTokens = stylex.defineConsts({
-  color: `var(--lobe-mention-color, ${BASE})`,
-  bg: `var(--lobe-mention-bg, color-mix(in srgb, ${BASE} 14%, transparent))`,
-  bgHover: `var(--lobe-mention-bg-hover, color-mix(in srgb, ${BASE} 22%, transparent))`,
+  color: `var(--northcx-mention-color, ${BASE})`,
+  bg: `var(--northcx-mention-bg, color-mix(in srgb, ${BASE} 14%, transparent))`,
+  bgHover: `var(--northcx-mention-bg-hover, color-mix(in srgb, ${BASE} 22%, transparent))`,
 });

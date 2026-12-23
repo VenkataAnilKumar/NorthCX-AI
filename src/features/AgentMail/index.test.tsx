@@ -110,7 +110,10 @@ beforeEach(() => {
   surface.mobile = false;
   server.providers = ['agent-mail'];
   server.loaded = true;
-  service.list.mockResolvedValue([account('acc_a', 'a@lobe.id'), account('acc_b', 'b@lobe.id')]);
+  service.list.mockResolvedValue([
+    account('acc_a', 'a@mail.example.com'),
+    account('acc_b', 'b@mail.example.com'),
+  ]);
   service.listInbox.mockImplementation(async ({ accountId }: { accountId?: string }) =>
     accountId === 'acc_b' ? [row('msg_b', 'For B')] : [row('msg_a', 'For A')],
   );
@@ -120,7 +123,7 @@ beforeEach(() => {
     ...row(id, 'Opened'),
     attachments: [],
     text: `Full body of ${id}`,
-    to: 'agent@lobe.id',
+    to: 'agent@mail.example.com',
   }));
 });
 
@@ -152,7 +155,7 @@ describe('AgentMail', () => {
     page('/agent/agt_1/mail/msg_a');
     expect(await screen.findByText('Full body of msg_a')).toBeInTheDocument();
 
-    fireEvent.click(await screen.findByText('menu:b@lobe.id'));
+    fireEvent.click(await screen.findByText('menu:b@mail.example.com'));
 
     expect(await screen.findByText('preview of For B')).toBeInTheDocument();
     expect(screen.queryByText('preview of For A')).not.toBeInTheDocument();
@@ -166,7 +169,7 @@ describe('AgentMail', () => {
       accountId: 'acc_b',
       attachments: [],
       text: 'Full body of msg_b',
-      to: 'b@lobe.id',
+      to: 'b@mail.example.com',
     });
     page('/agent/agt_1/mail/msg_b');
 
@@ -195,7 +198,7 @@ describe('AgentMail', () => {
       attachments: [],
       readAt: new Date(),
       text: 'Full body of msg_a',
-      to: 'a@lobe.id',
+      to: 'a@mail.example.com',
     });
     page('/agent/agt_1/mail/msg_a');
 
@@ -323,14 +326,14 @@ describe('AgentMail', () => {
     server.providers = [];
     page();
 
-    expect(await screen.findByText('a@lobe.id')).toBeInTheDocument();
+    expect(await screen.findByText('a@mail.example.com')).toBeInTheDocument();
     expect(screen.queryByText('profile page')).not.toBeInTheDocument();
   });
 
   it('shows the address on one row without labelling a working mailbox', async () => {
     page();
 
-    expect(await screen.findByText('a@lobe.id')).toBeInTheDocument();
+    expect(await screen.findByText('a@mail.example.com')).toBeInTheDocument();
     expect(screen.queryByText('identity.status.active')).not.toBeInTheDocument();
   });
 
@@ -340,7 +343,7 @@ describe('AgentMail', () => {
     service.listInbox.mockImplementation(async ({ accountId }: { accountId?: string }) =>
       accountId ? [row('msg_a', 'For A')] : [],
     );
-    service.provision.mockResolvedValue(account('acc_a', 'a@lobe.id'));
+    service.provision.mockResolvedValue(account('acc_a', 'a@mail.example.com'));
     page();
 
     fireEvent.change(await screen.findByLabelText('identity.prefix.required'), {
@@ -426,7 +429,7 @@ describe('AddMailboxForm', () => {
   });
 
   it('opens the mailbox for the typed prefix and reports it', async () => {
-    const issued = account('acc_new', 'growth@lobe.id');
+    const issued = account('acc_new', 'growth@mail.example.com');
     service.provision.mockResolvedValue(issued);
     const onAdded = setup();
 

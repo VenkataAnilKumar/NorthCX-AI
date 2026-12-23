@@ -42,7 +42,7 @@ const stubModelsApi = (decisionResponse: () => Promise<unknown>) =>
     ),
   );
 
-describe('LobeOpenRouterAI decision models', () => {
+describe('NorthCXOpenRouterAI decision models', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.clearAllMocks();

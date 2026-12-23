@@ -12,19 +12,19 @@ import {
   messagePlugins,
   messages,
 } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { buildWorkspaceWhere } from '../utils/workspace';
 
 /** MCP dispatch markers live on the existing durable operation, beside intervention recovery. */
 export class McpInvocationModel {
   constructor(
-    readonly db: LobeChatDatabase,
+    readonly db: NorthCXDatabase,
     readonly userId: string,
     readonly workspaceId?: string,
   ) {}
 
   /** Queries remain inspectable with toSQL() for real PostgreSQL plan verification. */
-  static recoveryQueries(db: LobeChatDatabase, now = Date.now()) {
+  static recoveryQueries(db: NorthCXDatabase, now = Date.now()) {
     const interactions = db
       .select({
         itemId: agentInterventions.id,
@@ -115,7 +115,7 @@ export class McpInvocationModel {
   }
 
   /** Bounded, fair, multi-worker claims. No response values or process-local cursors. */
-  static async recoveryWork(db: LobeChatDatabase, now = Date.now()) {
+  static async recoveryWork(db: NorthCXDatabase, now = Date.now()) {
     const queries = this.recoveryQueries(db, now);
     const [interactions, clients] = await Promise.all([queries.interactions, queries.clients]);
     const claimedInteractions: typeof interactions = [];

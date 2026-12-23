@@ -7,7 +7,7 @@ vi.mock('@/server/routers/lambda/task', () => ({ taskRouter: { createCaller: vi.
 vi.mock('@/server/routers/lambda/taskLabel', () => ({
   taskLabelRouter: { createCaller: vi.fn() },
 }));
-vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'https://app.lobehub.com' } }));
+vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'https://app.example.com' } }));
 vi.mock('@/server/services/task', () => ({ TaskService: vi.fn() }));
 
 const registry = [

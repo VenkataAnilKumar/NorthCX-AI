@@ -4,7 +4,7 @@ import type { Context } from 'hono';
 import { getServerDB } from '@/database/server';
 import { TrashService } from '@/server/services/trash';
 
-const log = debug('lobe-server:workflows:trash:purge');
+const log = debug('northcx-server:workflows:trash:purge');
 
 /**
  * Cron-style purge of recycle-bin roots past their retention window — see

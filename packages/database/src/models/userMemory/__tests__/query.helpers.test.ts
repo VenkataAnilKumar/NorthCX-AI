@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import type { LayerBaseMemorySignals } from '../query';
 import { buildBm25MatchCondition, scoreHybridCandidates, UserMemoryQueryModel } from '../query';
 import { DEFAULT_HYBRID_SEARCH_LIMIT } from '../query/constants';
@@ -27,7 +27,7 @@ interface QueryContextHelpers {
 const createContext = (ftsSearchCandidateSource?: unknown) =>
   Reflect.get(
     new UserMemoryQueryModel(
-      {} as LobeChatDatabase,
+      {} as NorthCXDatabase,
       'query-helpers-user',
       ftsSearchCandidateSource as never,
     ),

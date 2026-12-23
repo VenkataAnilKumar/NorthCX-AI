@@ -19,7 +19,7 @@ vi.mock('@/server/modules/Redis', async (importOriginal) => ({
 
 const enabledConfig = {
   enabled: true,
-  prefix: 'lobe',
+  prefix: 'northcx',
   tls: false,
   url: 'redis://localhost:6379',
 };
@@ -39,7 +39,7 @@ beforeEach(() => {
 
 describe('getRedisServiceClient', () => {
   it('skips Redis entirely when it is disabled', async () => {
-    mockGetRedisConfig.mockReturnValue({ enabled: false, prefix: 'lobe', tls: false, url: '' });
+    mockGetRedisConfig.mockReturnValue({ enabled: false, prefix: 'northcx', tls: false, url: '' });
     const { getRedisServiceClient } = await loadClient();
 
     await expect(getRedisServiceClient('sendPathCache')).resolves.toBeNull();
@@ -58,7 +58,7 @@ describe('getRedisServiceClient', () => {
 
     expect(mockTryInitializeRedisWithPrefix).toHaveBeenCalledWith(
       expect.objectContaining({ commandTimeoutMs: 1000, connectTimeoutMs: 1000 }),
-      'lobe:sendPathCache',
+      'northcx:sendPathCache',
     );
   });
 
@@ -315,14 +315,14 @@ describe('getRedisServiceClient', () => {
 
     expect(mockTryInitializeRedisWithPrefix).toHaveBeenCalledWith(
       expect.anything(),
-      'lobe:agent-signal',
+      'northcx:agent-signal',
     );
   });
 
   it('keeps one scope serving while another scope is cooling down', async () => {
     mockGetRedisConfig.mockReturnValue(enabledConfig);
     mockTryInitializeRedisWithPrefix.mockImplementation(async (_config, prefix: string) =>
-      prefix === 'lobe:sendPathCache' ? null : { get: vi.fn(), set: vi.fn() },
+      prefix === 'northcx:sendPathCache' ? null : { get: vi.fn(), set: vi.fn() },
     );
     const { getRedisServiceClient } = await loadClient();
 
@@ -345,7 +345,7 @@ describe('getRedisServiceReadClient', () => {
     await expect(getRedisServiceReadClient('agentSteer')).resolves.toBe(patient);
     expect(mockCreateRedisWithPrefix).toHaveBeenCalledWith(
       expect.objectContaining({ commandTimeoutMs: 4000 }),
-      'lobe:agentSteer',
+      'northcx:agentSteer',
     );
 
     for (let i = 0; i < DEFAULT_REDIS_CIRCUIT_POLICY.failureThreshold; i++) {
@@ -370,7 +370,7 @@ describe('getPatientRedisServiceClient', () => {
     await expect(getPatientRedisServiceClient('agentTrace')).resolves.toBe(patient);
     expect(mockCreateRedisWithPrefix).toHaveBeenCalledWith(
       expect.objectContaining({ commandTimeoutMs: 4000 }),
-      'lobe:agentTrace',
+      'northcx:agentTrace',
     );
     // Shared across reads, not one connection per finish.
     await getPatientRedisServiceClient('agentTrace');
@@ -378,7 +378,7 @@ describe('getPatientRedisServiceClient', () => {
   });
 
   it('answers null when Redis is disabled, and retries a failed connect next time', async () => {
-    mockGetRedisConfig.mockReturnValue({ enabled: false, prefix: 'lobe', tls: false, url: '' });
+    mockGetRedisConfig.mockReturnValue({ enabled: false, prefix: 'northcx', tls: false, url: '' });
     const { getPatientRedisServiceClient } = await loadClient();
     await expect(getPatientRedisServiceClient('agentTrace')).resolves.toBeNull();
 

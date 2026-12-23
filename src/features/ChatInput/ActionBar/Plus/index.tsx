@@ -47,7 +47,7 @@ import { useVaultMenuItem } from './useVaultMenuItem';
 const styles = stylex.create({
   activeLabel: {
     display: 'flex',
-    gap: densityTokens['--lobe-density-section-gap'],
+    gap: densityTokens['--northcx-density-section-gap'],
     alignItems: 'center',
     justifyContent: 'space-between',
     width: '100%',
@@ -325,7 +325,7 @@ const useConversationPlusMenuItems = ({
                   : []),
             ],
             // Trailing chevron (replaces base-ui's default triangle submenu arrow,
-            // which is hidden via the .lobe-submenu-chevron rule in ActionDropdown).
+            // which is hidden via the .northcx-submenu-chevron rule in ActionDropdown).
             extra: <SubmenuChevron />,
             footer: canConfigureResource ? knowledgeFooter : undefined,
             icon: LibraryBig,

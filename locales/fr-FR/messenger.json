@@ -203,7 +203,7 @@
   "verify.confirm.defaultAgent": "Agent par défaut",
   "verify.confirm.defaultAgentMarketplaceHint": "Vos messages seront d'abord dirigés ici. Vous pouvez changer à tout moment via /agents dans le bot ou depuis Marketplace → Apps.",
   "verify.confirm.defaultAgentPlaceholder": "Sélectionnez un agent",
-  "verify.confirm.fields.lobeHubAccount": "Compte NorthCX",
+  "verify.confirm.fields.northcxHubAccount": "Compte NorthCX",
   "verify.confirm.fields.platformAccount": "Compte {{platform}}",
   "verify.confirm.fields.workspace": "Espace de travail",
   "verify.confirm.noAgents": "Vous n'avez pas encore d'agents. Créez-en un dans NorthCX, puis revenez pour terminer la liaison.",
@@ -222,7 +222,7 @@
   "verify.error.unlinkBeforeRelink": "Ce compte NorthCX est déjà lié à un autre compte sur cette plateforme. Déconnectez-le dans Marketplace → Apps avant d'en lier un nouveau.",
   "verify.signInCta": "Connectez-vous pour continuer",
   "verify.signInRequired": "Veuillez vous connecter à NorthCX pour confirmer la liaison.",
-  "verify.success.backToLobeHub": "Retour à NorthCX",
+  "verify.success.backToNorthCX": "Retour à NorthCX",
   "verify.success.description": "Votre compte est maintenant connecté à {{platform}}. Ouvrez {{platform}} et envoyez votre premier message.",
   "verify.success.openBot": "Ouvrir dans {{platform}}",
   "verify.success.title": "Liaison réussie !"

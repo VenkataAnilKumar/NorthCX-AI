@@ -125,7 +125,7 @@ const DatasetDetail = memo(() => {
   const benchmarkId: string | null =
     (dataset as { benchmarkId?: string | null })?.benchmarkId ?? null;
   useFetchDatasetRuns(datasetId);
-  const { createRun, lobeBench } = useCreateRun(benchmarkId ?? undefined);
+  const { createRun, northcxBench } = useCreateRun(benchmarkId ?? undefined);
 
   const sortedRuns = useMemo(
     () =>
@@ -376,8 +376,8 @@ const DatasetDetail = memo(() => {
                     size="small"
                     onClick={() => createRun({ id: datasetId!, name: dataset.name })}
                   >
-                    {lobeBench
-                      ? t('lobeBench.benchmark.newExperiment')
+                    {northcxBench
+                      ? t('northcxBench.benchmark.newExperiment')
                       : t('dataset.detail.addRun')}
                   </Button>
                 </Flexbox>
@@ -389,7 +389,9 @@ const DatasetDetail = memo(() => {
                   </Flexbox>
                 ) : (
                   <EmptyState
-                    createLabel={lobeBench ? t('lobeBench.benchmark.newExperiment') : undefined}
+                    createLabel={
+                      northcxBench ? t('northcxBench.benchmark.newExperiment') : undefined
+                    }
                     onCreate={() => createRun({ id: datasetId!, name: dataset.name })}
                   />
                 )}

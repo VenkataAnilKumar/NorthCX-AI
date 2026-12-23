@@ -8,7 +8,7 @@ import debug from 'debug';
 
 import type { MessageModel } from '@/database/models/message';
 
-const log = debug('lobe-server:agent-runtime:async-shell');
+const log = debug('northcx-server:agent-runtime:async-shell');
 
 export interface DeferredShellResult {
   content: string | null;

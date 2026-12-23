@@ -157,13 +157,13 @@ describe('onboarding actions', () => {
       const { result } = renderHook(() => useUserStore());
 
       await act(async () => {
-        await result.current.toggleInboxAgentDefaultPlugin('lobe-artifacts', true);
+        await result.current.toggleInboxAgentDefaultPlugin('northcx-artifacts', true);
       });
 
       expect(updateAgentConfigById).toHaveBeenCalledWith('inbox-agent-id', {
         plugins: [
           'plugin-1',
-          { builtinOverride: true, identifier: 'lobe-artifacts', mode: 'auto' },
+          { builtinOverride: true, identifier: 'northcx-artifacts', mode: 'auto' },
         ],
       });
     });

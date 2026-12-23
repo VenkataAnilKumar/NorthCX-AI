@@ -4,7 +4,7 @@ import type { DocumentWriteSource } from '@northcx/types';
 import debug from 'debug';
 import * as Y from 'yjs';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { withHeadlessEditorLock } from '@/server/services/agentDocuments/headlessEditor';
 import { DocumentService } from '@/server/services/document';
 import type {
@@ -17,7 +17,7 @@ import { getResourceMeta } from '@/server/services/resourcePermission';
 import { toStoredMarkdown } from './editorData';
 import { projectPageState } from './fork';
 
-const log = debug('lobe-server:page-collab:persist');
+const log = debug('northcx-server:page-collab:persist');
 
 // jsonb does not keep key order, so the digest sorts keys first.
 const canonical = (value: unknown): unknown => {
@@ -48,7 +48,7 @@ export class PageProjectionRejectedError extends Error {
  * `saveSource`, attributed to `history`.
  */
 export const persistPageState = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   documentId: string,
   state: Uint8Array,
   options: {

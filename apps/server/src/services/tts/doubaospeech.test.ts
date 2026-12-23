@@ -1,6 +1,6 @@
 // @vitest-environment node
 /**
- * TTSService → initModelRuntimeFromDB → ModelRuntime → LobeDoubaoSpeechAI → fetch, with
+ * TTSService → initModelRuntimeFromDB → ModelRuntime → NorthCXDoubaoSpeechAI → fetch, with
  * only the provider row, the server env and the network mocked, so provider='doubaospeech'
  * runs through the same code a tRPC / OpenAPI request does.
  */

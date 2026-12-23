@@ -52,7 +52,7 @@ describe('resolveLlmExecutionSite', () => {
   });
 
   it('never relays the platform provider or a shared-agent visitor run', async () => {
-    expect(await resolve('lobehub', executor(['lobehub']))).toEqual({ site: 'server' });
+    expect(await resolve('northcx', executor(['northcx']))).toEqual({ site: 'server' });
     expect(
       await resolve('ollama', {
         ...executor(['ollama']),

@@ -23,7 +23,7 @@ import { serverConfigSelectors } from '@/store/serverConfig/selectors';
 import { getToolStoreState } from '@/store/tool';
 import {
   composioStoreSelectors,
-  lobehubSkillStoreSelectors,
+  northcxSkillStoreSelectors,
   pluginSelectors,
 } from '@/store/tool/selectors';
 import { ComposioServerStatus } from '@/store/tool/slices/composioStore';
@@ -57,10 +57,10 @@ interface StoredTopicOwnership {
 /** Which connector families this deployment offers, as the server config reports. */
 export const resolveBrowserConnectorFeatures = (): ContextFactRequest['features'] => {
   const serverConfig = getServerConfigStoreState();
-  if (!serverConfig) return { composio: false, lobehubSkill: false };
+  if (!serverConfig) return { composio: false, northcxSkill: false };
   return {
     composio: serverConfigSelectors.enableComposio(serverConfig),
-    lobehubSkill: serverConfigSelectors.enableLobehubSkill(serverConfig),
+    northcxSkill: serverConfigSelectors.enableNorthCXSkill(serverConfig),
   };
 };
 
@@ -206,7 +206,7 @@ export const createBrowserContextFactProviders = ({
     for (const server of composioStoreSelectors.getServers(toolState)) {
       if (server.status === ComposioServerStatus.ACTIVE) connected.add(server.identifier);
     }
-    for (const server of lobehubSkillStoreSelectors.getServers(toolState)) {
+    for (const server of northcxSkillStoreSelectors.getServers(toolState)) {
       connected.add(server.identifier);
     }
     return connected;

@@ -13,7 +13,7 @@ const providers = (list: [string, ReturnType<typeof card>[]][]): EnabledProvider
 describe('resolveAIEditModel', () => {
   const enabled = providers([
     [
-      'lobehub',
+      'northcx',
       [
         card('text-only', { prompt: { default: '' } }),
         card('gemini-3.1-flash-image:image', { imageUrls: { default: [] }, prompt: {} }),
@@ -31,9 +31,9 @@ describe('resolveAIEditModel', () => {
   });
 
   it('skips a last selected model that cannot take a reference image', () => {
-    expect(resolveAIEditModel(enabled, { model: 'text-only', provider: 'lobehub' })).toEqual({
+    expect(resolveAIEditModel(enabled, { model: 'text-only', provider: 'northcx' })).toEqual({
       model: 'gemini-3.1-flash-image:image',
-      provider: 'lobehub',
+      provider: 'northcx',
       referenceParam: 'imageUrls',
     });
   });
@@ -67,10 +67,10 @@ describe('buildAIEditRequest', () => {
     expect(
       buildAIEditRequest({
         generationTopicId: 'gt_1',
-        imageUrl: 'https://app.lobehub.com/f/file_src',
+        imageUrl: 'https://app.example.com/f/file_src',
         model: {
           model: 'gemini-3.1-flash-image:image',
-          provider: 'lobehub',
+          provider: 'northcx',
           referenceParam: 'imageUrls',
         },
         operation: 'removeBackground',
@@ -80,10 +80,10 @@ describe('buildAIEditRequest', () => {
       imageNum: 1,
       model: 'gemini-3.1-flash-image:image',
       params: {
-        imageUrls: ['https://app.lobehub.com/f/file_src'],
+        imageUrls: ['https://app.example.com/f/file_src'],
         prompt: AI_EDIT_PROMPTS.removeBackground,
       },
-      provider: 'lobehub',
+      provider: 'northcx',
     });
   });
 

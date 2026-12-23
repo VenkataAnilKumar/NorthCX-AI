@@ -77,13 +77,13 @@ export const bindingOptionsRouter = router({
    * Agent list for the verify-im UI's "pick an initial agent" dropdown.
    *
    * Excludes virtual agents (page-copilot, etc.) but explicitly keeps the
-   * inbox/LobeAI agent — historical inbox sessions get migrated with
-   * `virtual=true`, so a plain virtual filter would hide LobeAI even though
+   * inbox/NorthCXAI agent — historical inbox sessions get migrated with
+   * `virtual=true`, so a plain virtual filter would hide NorthCXAI even though
    * the home sidebar shows it (sidebar fetches it separately via
    * `agent.getBuiltinAgent`).
    *
    * Order matches the home sidebar (`updatedAt DESC`). Title fallback for the
-   * inbox agent resolves to `"LobeAI"` + default avatar; everything else falls
+   * inbox agent resolves to `"NorthCXAI"` + default avatar; everything else falls
    * back on the client via `common.defaultSession`.
    */
   listAgentsForBinding: messengerProcedure

@@ -94,7 +94,7 @@ describe('uploadRouter.createFile global hash pointer', () => {
     mocks.create.mockResolvedValue({ id: 'new-file-id' });
     mocks.getFileAccessUrl.mockImplementation(async ({ id }: { id: string }) => {
       expect(mocks.state.inTransaction).toBe(false);
-      return `https://lobehub.com/f/${id}`;
+      return `https://example.com/f/${id}`;
     });
     // The uploaded object itself is present; `old/path.txt` is the hash row's previous object.
     mocks.getFileMetadata.mockImplementation(async (url: string) => {

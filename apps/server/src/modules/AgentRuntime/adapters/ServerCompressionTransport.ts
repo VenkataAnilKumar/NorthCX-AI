@@ -19,7 +19,7 @@ import { getTextInputUnitRate } from '@northcx/utils';
 import type { Pricing } from 'model-bank';
 
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { appEnv } from '@/envs/app';
 import { parseSystemAgent } from '@/server/globalConfig/parseSystemAgent';
 import { MessageService } from '@/server/services/message';
@@ -30,7 +30,7 @@ import { MessageService } from '@/server/services/message';
  */
 export class ServerCompressionTransport implements CompressionTransport {
   constructor(
-    private readonly serverDB: LobeChatDatabase,
+    private readonly serverDB: NorthCXDatabase,
     private readonly userId: string,
     private readonly defaultWorkspaceId?: string,
   ) {}

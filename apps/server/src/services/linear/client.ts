@@ -4,7 +4,7 @@ import debug from 'debug';
 import { appEnv } from '@/envs/app';
 import { linearEnv } from '@/envs/linear';
 
-const log = debug('lobe-server:linear:client');
+const log = debug('northcx-server:linear:client');
 
 const AUTHORIZE_URL = 'https://linear.app/oauth/authorize';
 const TOKEN_URL = 'https://api.linear.app/oauth/token';

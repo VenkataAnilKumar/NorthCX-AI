@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { randomUUID } from 'node:crypto';
 
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import {
   acceptanceComments,
   acceptances,
@@ -19,7 +19,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { acceptanceRouter } from '../acceptance';
 import { cleanupTestUser, createTestContext, createTestUser } from './integration/setup';
 
-let serverDB: LobeChatDatabase;
+let serverDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: () => serverDB }));
 vi.mock('@/server/services/file', () => ({
   FileService: class {

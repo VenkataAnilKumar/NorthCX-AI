@@ -41,7 +41,7 @@ const createOptions = () => {
         getAgentConfig: vi.fn().mockResolvedValue({
           chatConfig: {},
           model: 'glm-5.3-flash',
-          provider: 'lobehub',
+          provider: 'northcx',
         }),
       },
       db: {} as never,

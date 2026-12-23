@@ -2,7 +2,7 @@
 import { ModelProvider } from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { LobeCerebrasAI, params } from './index';
+import { NorthCXCerebrasAI, params } from './index';
 
 const loadModelsMock = vi.hoisted(() => vi.fn().mockResolvedValue([]));
 
@@ -10,11 +10,11 @@ vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: loadModelsMock,
 }));
 
-describe('LobeCerebrasAI - custom features', () => {
-  let instance: InstanceType<typeof LobeCerebrasAI>;
+describe('NorthCXCerebrasAI - custom features', () => {
+  let instance: InstanceType<typeof NorthCXCerebrasAI>;
 
   beforeEach(() => {
-    instance = new LobeCerebrasAI({ apiKey: 'test_api_key' });
+    instance = new NorthCXCerebrasAI({ apiKey: 'test_api_key' });
     vi.spyOn(instance['client'].chat.completions, 'create').mockResolvedValue(
       new ReadableStream() as any,
     );

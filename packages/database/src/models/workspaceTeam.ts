@@ -6,7 +6,7 @@ import {
   workspaceTeamMembers,
   workspaceTeams,
 } from '../schemas/workspace';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { NorthCXDatabase, Transaction } from '../type';
 
 export interface WorkspaceTeamWithMemberCount extends WorkspaceTeamItem {
   memberCount: number;
@@ -46,10 +46,10 @@ export const deriveTeamIdentifier = (name: string): string => {
  * resolves — callers can pass client-provided ids straight through.
  */
 export class WorkspaceTeamModel {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly workspaceId: string;
 
-  constructor(db: LobeChatDatabase, workspaceId: string) {
+  constructor(db: NorthCXDatabase, workspaceId: string) {
     this.db = db;
     this.workspaceId = workspaceId;
   }

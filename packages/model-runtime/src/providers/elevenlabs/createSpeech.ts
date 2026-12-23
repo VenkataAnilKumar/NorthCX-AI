@@ -11,7 +11,7 @@ import {
   convertTextToSpeechUsage,
   countTextToSpeechCharacters,
 } from '../../core/usageConverters/tts';
-import type { ILobeAgentRuntimeErrorType } from '../../types/error';
+import type { INorthCXAgentRuntimeErrorType } from '../../types/error';
 import type {
   TextToSpeechOptions,
   TextToSpeechPayload,
@@ -24,7 +24,7 @@ import { getModelPricing } from '../../utils/getModelPricing';
 import type { ModelIdMappingOptions } from '../../utils/modelIdMapping';
 import { resolveMappedModelId } from '../../utils/modelIdMapping';
 
-const log = createDebug('lobe-tts:elevenlabs');
+const log = createDebug('northcx-tts:elevenlabs');
 
 export const DEFAULT_ELEVENLABS_BASE_URL = 'https://api.elevenlabs.io';
 
@@ -80,7 +80,7 @@ const ELEVENLABS_OUTPUT_FORMATS: Partial<
   },
 };
 
-const HTTP_ERROR_TYPES: Record<number, ILobeAgentRuntimeErrorType> = {
+const HTTP_ERROR_TYPES: Record<number, INorthCXAgentRuntimeErrorType> = {
   401: AgentRuntimeErrorType.InvalidProviderAPIKey,
   402: AgentRuntimeErrorType.InsufficientQuota,
   403: AgentRuntimeErrorType.PermissionDenied,
@@ -92,7 +92,7 @@ const HTTP_ERROR_TYPES: Record<number, ILobeAgentRuntimeErrorType> = {
  * comes back as a 401 but is not a bad key.
  * @see https://elevenlabs.io/docs/developers/resources/errors
  */
-const DETAIL_STATUS_ERROR_TYPES: Record<string, ILobeAgentRuntimeErrorType> = {
+const DETAIL_STATUS_ERROR_TYPES: Record<string, INorthCXAgentRuntimeErrorType> = {
   concurrent_limit_exceeded: AgentRuntimeErrorType.RateLimitExceeded,
   insufficient_credits: AgentRuntimeErrorType.InsufficientQuota,
   invalid_api_key: AgentRuntimeErrorType.InvalidProviderAPIKey,
@@ -119,7 +119,7 @@ export const ELEVENLABS_PAID_VOICE_HINT =
 class ElevenLabsSpeechError extends Error {
   constructor(
     message: string,
-    readonly errorType: ILobeAgentRuntimeErrorType,
+    readonly errorType: INorthCXAgentRuntimeErrorType,
     readonly detail?: Record<string, unknown>,
     /** The request failed because of the voice, so another voice might succeed. */
     readonly voiceUnavailable = false,

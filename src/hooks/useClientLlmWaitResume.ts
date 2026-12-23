@@ -12,7 +12,7 @@ import { useUserStore } from '@/store/user';
 /**
  * Pick up runs parked in `waiting_for_client` when this client comes online
  * (U4c): a schedule, a bot or a CLI run whose next LLM call needs a provider
- * only the user's device can reach, started while no LobeHub client was open.
+ * only the user's device can reach, started while no NorthCX client was open.
  * Checked on entry, after the provider list this client can run is known, then
  * polled while the app stays open — a run can park long after this client
  * started. The poll backs off while nothing is waiting (30 s up to 2 min, well

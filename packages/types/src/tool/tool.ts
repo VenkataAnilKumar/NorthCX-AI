@@ -2,19 +2,19 @@ import { z } from 'zod';
 
 import type { MetaData } from '../meta';
 
-export type LobeToolType = 'builtin' | 'customPlugin' | 'plugin';
+export type NorthCXToolType = 'builtin' | 'customPlugin' | 'plugin';
 
-export interface LobeToolMeta extends MetaData {
+export interface NorthCXToolMeta extends MetaData {
   author?: string;
   identifier: string;
   /**
    * @deprecated
    */
   meta: MetaData;
-  type: LobeToolType;
+  type: NorthCXToolType;
 }
 
-export interface LobeUniformTool {
+export interface NorthCXUniformTool {
   /**
    * The description of what the function does.
    */
@@ -34,7 +34,7 @@ export interface LobeUniformTool {
   };
 }
 
-export const LobeUniformToolSchema = z.object({
+export const NorthCXUniformToolSchema = z.object({
   description: z.string().optional(),
   name: z.string(),
   parameters: z.object({

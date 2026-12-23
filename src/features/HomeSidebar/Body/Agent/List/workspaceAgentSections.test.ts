@@ -55,7 +55,7 @@ describe('isListedInWorkspaceSidebar', () => {
     );
   });
 
-  it('lists the shared Lobe AI for every member until they hide it', () => {
+  it('lists the shared NorthCX AI for every member until they hide it', () => {
     const inbox = item('inbox-agent', 'public', '2026-01-01', { slug: 'inbox' });
 
     expect(isListedInWorkspaceSidebar(inbox, membership)).toBe(true);
@@ -254,8 +254,8 @@ describe('resolveWorkspaceAgentSections', () => {
   });
 });
 
-describe('resolveWorkspaceAgentSections with Lobe AI', () => {
-  it('leads the rest with Lobe AI even when other rows are newer', () => {
+describe('resolveWorkspaceAgentSections with NorthCX AI', () => {
+  it('leads the rest with NorthCX AI even when other rows are newer', () => {
     const sections = resolveWorkspaceAgentSections({
       ...base,
       ungrouped: [

@@ -520,7 +520,7 @@ describe('RelayModelRuntime non-chat methods', () => {
     const { events, manager } = createStreamManager();
     const runtime = createRuntime(manager);
 
-    const response = runtime.chat(payload, { headers: { 'x-lobe-chat-trace-id': 'trace-1' } });
+    const response = runtime.chat(payload, { headers: { 'x-northcx-trace-id': 'trace-1' } });
     const execute = await waitForExecute(events);
     await post(execute.leaseToken, {
       chunks: [],
@@ -529,7 +529,7 @@ describe('RelayModelRuntime non-chat methods', () => {
       seq: 1,
     });
 
-    expect((await response).headers.get('x-lobe-chat-trace-id')).toBe('trace-1');
+    expect((await response).headers.get('x-northcx-trace-id')).toBe('trace-1');
   });
 
   it('keeps method off the chat dispatch, for executors that predate it', async () => {

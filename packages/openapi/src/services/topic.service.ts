@@ -3,7 +3,7 @@ import { and, count, desc, eq, ilike, inArray, isNull, notInArray, sql } from 'd
 
 import { TopicModel } from '@/database/models/topic';
 import { agentsToSessions, messages, topics, users } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { idGenerator } from '@/database/utils/idGenerator';
 import {
   assertCanUseTopicTargets,
@@ -26,7 +26,7 @@ import type {
 } from '../types/topic.type';
 
 export class TopicService extends BaseService {
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
   }
 

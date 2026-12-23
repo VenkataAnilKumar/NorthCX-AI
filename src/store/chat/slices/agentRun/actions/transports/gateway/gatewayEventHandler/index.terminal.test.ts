@@ -97,7 +97,7 @@ describe('createGatewayEventHandler — terminal and error events', () => {
               apiName: 'createTask',
               arguments: '{}',
               id: 'tool-call-1',
-              identifier: 'lobe-task',
+              identifier: 'northcx-task',
             },
           },
           result: { success: true, workRegistration: { type: 'task' } },

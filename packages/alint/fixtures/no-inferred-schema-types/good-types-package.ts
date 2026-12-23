@@ -7,7 +7,7 @@ import type {
 } from '@northcx/types';
 
 import { userMemoriesActivities } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 export interface UserPersonaAgentResult {
   diff?: UserPersonaDocumentHistory;
@@ -15,7 +15,7 @@ export interface UserPersonaAgentResult {
 }
 
 export const listActivities = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
 ): Promise<UserMemoryActivityWithoutVectors[]> =>
   db

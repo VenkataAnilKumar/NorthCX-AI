@@ -16,7 +16,7 @@ const styles = stylex.create({
   month: {
     display: 'flex',
     flexDirection: 'column',
-    gap: densityTokens['--lobe-density-section-gap'],
+    gap: densityTokens['--northcx-density-section-gap'],
   },
   monthLabel: {
     backgroundColor: cssVar.colorBgContainer,

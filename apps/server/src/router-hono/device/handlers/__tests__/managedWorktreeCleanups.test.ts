@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { generateKeyPairSync, randomUUID } from 'node:crypto';
 
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { devices, topics, users, workspaceMembers, workspaces } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import type { OwnedWorktree } from '@northcx/types';
@@ -31,7 +31,7 @@ vi.mock('@/database/core/web-server', async (importOriginal) => ({
   getServerDB: async () => db,
 }));
 
-let db: LobeChatDatabase;
+let db: NorthCXDatabase;
 const userId = randomUUID();
 const otherUserId = randomUUID();
 const workspaceId = randomUUID();

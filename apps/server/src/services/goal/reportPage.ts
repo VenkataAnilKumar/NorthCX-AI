@@ -3,12 +3,12 @@ import { HTML_DOCUMENT_FILE_TYPE } from '@northcx/const';
 import { DocumentModel } from '@/database/models/document';
 import { ResourcePermissionModel } from '@/database/models/resourcePermission';
 import { DEFAULT_RESOURCE_ACCESS_LEVELS } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { DocumentService } from '../document';
 
 interface ReportPageOwner {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   userId: string;
   workspaceId?: string;
 }

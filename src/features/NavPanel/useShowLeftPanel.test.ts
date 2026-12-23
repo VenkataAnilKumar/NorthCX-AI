@@ -12,7 +12,7 @@ vi.mock('react-router', () => ({
 }));
 
 vi.mock('@/business/client/hooks/useActiveWorkspaceSlug', () => ({
-  useActiveWorkspaceSlug: () => 'lobe-team',
+  useActiveWorkspaceSlug: () => 'northcx-team',
 }));
 
 const setShowLeftPanel = (showLeftPanel: boolean) =>
@@ -25,7 +25,7 @@ describe('useShowLeftPanel', () => {
   });
 
   it('follows the saved preference on ordinary routes', () => {
-    pathname = '/lobe-team/resource';
+    pathname = '/northcx-team/resource';
     const { result, rerender } = renderHook(() => useShowLeftPanel());
     expect(result.current).toBe(true);
 
@@ -35,7 +35,7 @@ describe('useShowLeftPanel', () => {
   });
 
   it('hides the panel on an artboard page without changing the preference', () => {
-    pathname = '/lobe-team/artboards/art-1';
+    pathname = '/northcx-team/artboards/art-1';
     const { result } = renderHook(() => useShowLeftPanel());
 
     expect(result.current).toBe(false);

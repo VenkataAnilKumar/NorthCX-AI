@@ -3,7 +3,7 @@ import { inArray } from 'drizzle-orm';
 import { DeviceModel } from '../../models/device';
 import type { DeviceItem } from '../../schemas';
 import { environmentInstances, projectEnvironments } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 /**
  * Removing a device together with the environment instances that live on it.
@@ -22,7 +22,7 @@ import type { LobeChatDatabase } from '../../type';
  */
 export class DeviceDeletionRepository {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}
@@ -49,7 +49,7 @@ export class DeviceDeletionRepository {
     });
   };
 
-  private static async clearInstances(db: LobeChatDatabase, deviceIds: string[]) {
+  private static async clearInstances(db: NorthCXDatabase, deviceIds: string[]) {
     const instances = await db
       .select({ id: environmentInstances.id })
       .from(environmentInstances)

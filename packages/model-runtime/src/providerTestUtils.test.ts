@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { ILobeAgentRuntimeErrorType } from '@northcx/types';
+import type { INorthCXAgentRuntimeErrorType } from '@northcx/types';
 import { describe } from 'vitest';
 
 import { createOpenAICompatibleRuntime } from './core/openaiCompatible';
@@ -7,8 +7,8 @@ import { testProvider } from './providerTestUtils';
 
 // Provider plumbing compares error codes as strings; this suite intentionally
 // uses non-canonical codes to prove pass-through, which the factory's narrow
-// ILobeAgentRuntimeErrorType cannot express.
-const customErrorType = (value: string) => value as ILobeAgentRuntimeErrorType;
+// INorthCXAgentRuntimeErrorType cannot express.
+const customErrorType = (value: string) => value as INorthCXAgentRuntimeErrorType;
 
 // testProvider registers its own suites, so it must be called at suite-definition
 // time. Build the runtime with the real factory so the generated tests exercise

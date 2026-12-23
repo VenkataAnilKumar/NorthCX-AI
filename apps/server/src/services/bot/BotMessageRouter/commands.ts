@@ -2,7 +2,7 @@ import type { Chat } from 'chat';
 import debug from 'debug';
 
 import { AgentBotProviderModel } from '@/database/models/agentBotProvider';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { AiAgentService } from '@/server/services/aiAgent';
 
@@ -24,7 +24,7 @@ import {
 import type { BotCommand } from './types';
 import { dispatchTextCommand } from './utils';
 
-const log = debug('lobe-server:bot:message-router');
+const log = debug('northcx-server:bot:message-router');
 
 /**
  * Build the list of bot commands. Each entry defines a name, description,
@@ -35,7 +35,7 @@ const log = debug('lobe-server:bot:message-router');
  * needing every command entry threaded through CommandContext.
  */
 export function buildCommands(
-  serverDB: LobeChatDatabase,
+  serverDB: NorthCXDatabase,
   info: {
     agentId: string;
     applicationId: string;

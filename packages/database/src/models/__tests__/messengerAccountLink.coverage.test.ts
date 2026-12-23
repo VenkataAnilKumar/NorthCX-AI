@@ -4,14 +4,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { agents, messengerAccountLinks, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import {
   MessengerAccountLinkConflictError,
   MessengerAccountLinkModel,
   MessengerAccountLinkRelinkRequiredError,
 } from '../messengerAccountLink';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userA = 't863-msg-user-a';
 const userB = 't863-msg-user-b';

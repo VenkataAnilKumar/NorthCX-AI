@@ -22,9 +22,9 @@ const pullRequestRow = (overrides: Partial<ScmUpsertChangeRequestParams> = {}) =
   ScmChangeRequestModel.upsert(serverDB, {
     number: 7,
     provider: 'github',
-    repoFullName: 'lobehub/lobehub',
+    repoFullName: 'northcx/northcx',
     state: 'open',
-    url: 'https://github.com/lobehub/lobehub/pull/7',
+    url: 'https://github.com/northcx/northcx/pull/7',
     userId,
     ...overrides,
   });
@@ -32,9 +32,9 @@ const pullRequestRow = (overrides: Partial<ScmUpsertChangeRequestParams> = {}) =
 const registerPullRequest = (model: WorkModel, toolCallId = 'call-pr') =>
   model.registerExternal({
     changeType: 'created',
-    identifier: 'lobehub/lobehub#7',
+    identifier: 'northcx/northcx#7',
     patchFields: ['identifier'],
-    resourceId: 'lobehub/lobehub#7',
+    resourceId: 'northcx/northcx#7',
     resourceType: 'github_pull_request',
     toolCallId,
     toolIdentifier: 'github',
@@ -118,9 +118,9 @@ describe('WorkModel · pull-request work survives a failing backfill', () => {
   it('skips the backfill for an identifier that carries no pull-request number', async () => {
     const work = await new WorkModel(serverDB, userId).registerExternal({
       changeType: 'created',
-      identifier: 'lobehub/lobehub',
+      identifier: 'northcx/northcx',
       patchFields: ['identifier'],
-      resourceId: 'lobehub/lobehub',
+      resourceId: 'northcx/northcx',
       resourceType: 'github_pull_request',
       toolCallId: 'call-no-number',
       toolIdentifier: 'github',
@@ -138,9 +138,9 @@ describe('WorkModel · pull-request work without a topic', () => {
 
     await new WorkModel(serverDB, userId).registerExternal({
       changeType: 'created',
-      identifier: 'lobehub/lobehub#8',
+      identifier: 'northcx/northcx#8',
       patchFields: ['identifier'],
-      resourceId: 'lobehub/lobehub#8',
+      resourceId: 'northcx/northcx#8',
       resourceType: 'github_pull_request',
       toolCallId: 'call-no-topic',
       toolIdentifier: 'github',

@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 import { InboundWebhookModel } from '@/database/models/inboundWebhook';
 import { SignalModel } from '@/database/models/signal';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { redisService } from '@/server/services/redis';
 import { afterUnscoped } from '@/server/utils/scheduleAfterResponse';
@@ -42,7 +42,7 @@ export interface InboundDeliveryInput {
 
 /** Deliveries per minute the row's scope accepts: per member of a workspace, one personal space. */
 const deliveryLimitOf = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   row: { userId: string; workspaceId: string | null },
 ) => {
   const { workspaceId } = row;
@@ -54,7 +54,7 @@ const deliveryLimitOf = async (
 };
 
 export async function receiveInboundWebhook(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   input: InboundDeliveryInput,
 ): Promise<InboundDeliveryResponse> {
   if (!z.uuid().safeParse(input.id).success)

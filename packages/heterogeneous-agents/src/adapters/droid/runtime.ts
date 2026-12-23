@@ -27,11 +27,11 @@ export class DroidRuntime implements HarnessRuntime {
       if (!args[index].startsWith('--settings=')) sanitized.push(args[index]);
     }
     const bindingEnv = { ...env };
-    delete bindingEnv.LOBEHUB_DROID_API_KEY;
+    delete bindingEnv.NORTHCX_DROID_API_KEY;
     const customModel = {
-      apiKey: '${LOBEHUB_DROID_API_KEY}',
+      apiKey: '${NORTHCX_DROID_API_KEY}',
       baseUrl: `${endpoint}/api/v1/anthropic`,
-      displayName: 'LobeHub Server Default',
+      displayName: 'NorthCX Server Default',
       maxOutputTokens:
         modelDescriptor?.maxOutput && modelDescriptor.maxOutput > 0
           ? modelDescriptor.maxOutput
@@ -43,8 +43,8 @@ export class DroidRuntime implements HarnessRuntime {
     return {
       args: ['--settings', path.join(profileDir, 'settings.json'), ...sanitized],
       env: bindingEnv,
-      model: 'custom:LobeHub-Server-Default-0',
-      operationTokenEnvKey: 'LOBEHUB_DROID_API_KEY',
+      model: 'custom:NorthCX-Server-Default-0',
+      operationTokenEnvKey: 'NORTHCX_DROID_API_KEY',
       profileFiles: [
         {
           content: `${JSON.stringify({ customModels: [customModel] }, null, 2)}\n`,

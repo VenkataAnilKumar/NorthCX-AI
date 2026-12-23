@@ -47,9 +47,9 @@ const {
   restoreOwnedWorktree,
 } = await import('./ownedWorktree');
 
-const WT = '/Users/me/.lobehub/worktrees/repo-1a2b3c4d/quiet-hill';
+const WT = '/Users/me/.northcx/worktrees/repo-1a2b3c4d/quiet-hill';
 const entry = (deviceId?: string): OwnedWorktree => ({
-  branch: 'lobehub/quiet-hill',
+  branch: 'northcx/quiet-hill',
   createdAt: 'y',
   ...(deviceId && { deviceId }),
   path: WT,
@@ -138,7 +138,7 @@ describe('discardOwnedWorktree', () => {
 describe('restoreOwnedWorktree', () => {
   it('lets the server decide, then re-adds a worktree on this desktop over IPC', async () => {
     mocks.restore
-      .mockResolvedValueOnce({ branch: 'lobehub/renamed', outcome: 'needsLocal' })
+      .mockResolvedValueOnce({ branch: 'northcx/renamed', outcome: 'needsLocal' })
       .mockResolvedValueOnce({ outcome: 'restored' });
     mocks.ipcRestore.mockResolvedValue({ outcome: 'restored' });
 
@@ -146,7 +146,7 @@ describe('restoreOwnedWorktree', () => {
     expect(mocks.restore).toHaveBeenNthCalledWith(1, { local: true, path: WT, topicId: 't1' });
     // The branch the server last recorded wins over the stale list row.
     expect(mocks.ipcRestore).toHaveBeenCalledWith({
-      branch: 'lobehub/renamed',
+      branch: 'northcx/renamed',
       sourcePath: '/code/repo',
       worktreePath: WT,
     });

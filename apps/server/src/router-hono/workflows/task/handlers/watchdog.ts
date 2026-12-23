@@ -8,7 +8,7 @@ import { reconcileInterruptedTaskRuns } from '@/server/services/taskLifecycle/re
 import { TaskResultBridgeService } from '@/server/services/taskResultBridge';
 import { TaskResultCallbackRedisStore } from '@/server/services/taskResultBridge/redisStore';
 
-const log = debug('lobe-server:workflows:task:watchdog');
+const log = debug('northcx-server:workflows:task:watchdog');
 
 /**
  * Cron-style watchdog. Two nets over Tasks that are `running` with nothing

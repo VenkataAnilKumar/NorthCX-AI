@@ -50,7 +50,7 @@ const moveArgsTargetEntityFile = (rawArguments: string): boolean => {
  * shapes must be handled (mirrors `messageSelectors.collectToolInvocations`):
  * raw in-memory assistant rows carrying OpenAI-style `tool_calls` (wire names
  * follow `identifier____apiName[____type]`, see ToolNameResolver;
- * `lobe-cloud-sandbox` and its apiNames survive normalization verbatim), and
+ * `northcx-cloud-sandbox` and its apiNames survive normalization verbatim), and
  * conversation-flow grouped nodes — the runtime re-queries `state.messages`
  * with `flatten: true` after every tool batch (see `callToolsBatch`), which
  * folds this run's turn into `assistantGroup`/`supervisor` nodes whose tool

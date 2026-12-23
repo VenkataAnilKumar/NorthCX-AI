@@ -40,7 +40,7 @@
 | 维度             | HTTP 回调                                         | Stream 模式（选用）                                    |
 | ---------------- | ------------------------------------------------- | ------------------------------------------------------ |
 | 公网入口         | 需要公网 HTTPS 地址，用户要在钉钉后台填我们的 URL | **不需要**公网服务器、IP、域名（官方原文）             |
-| 自部署 LobeHub   | 内网部署收不到消息                                | 只要能出站访问 `api.dingtalk.com` 即可                 |
+| 自部署 NorthCX   | 内网部署收不到消息                                | 只要能出站访问 `api.dingtalk.com` 即可                 |
 | 用户配置步骤     | 填 URL + 校验签名                                 | 后台选「Stream 模式」即可                              |
 | 与现有渠道一致性 | 与 Slack Events / Telegram webhook 一致           | **与飞书长连接、QQ WebSocket、Slack Socket Mode 一致** |
 | 官方态度         | 支持                                              | 官方推荐                                               |
@@ -98,7 +98,7 @@
   "clientId": "dingxxxxxxxx",
   "clientSecret": "xxxxxxxx",
   "subscriptions": [{ "type": "CALLBACK", "topic": "/v1.0/im/bot/messages/get" }],
-  "ua": "lobehub-chat-adapter-dingtalk/0.1.0"
+  "ua": "northcx-chat-adapter-dingtalk/0.1.0"
 }
 ```
 
@@ -421,7 +421,7 @@ sequenceDiagram
 | 群聊触发 | @ 或群内全部（取决于权限） | 仅 @                               | 仅 @                                                |
 | 回复     | message API（可编辑）      | 被动回复需 `msg_id`                | `sessionWebhook`（临时）或 OpenAPI 主动发送         |
 | 编辑消息 | 支持                       | 不支持                             | 普通消息不支持（AI 卡片可流式更新）                 |
-| 认证     | app_id + app_secret        | appId + clientSecret               | Client ID + Client Secret（2h accessToken）         |
+| 认证     | app\_id + app\_secret      | appId + clientSecret               | Client ID + Client Secret（2h accessToken）         |
 
 ## 10. 实现与验证记录
 
@@ -465,7 +465,7 @@ sequenceDiagram
 | `send.ts`            | 出站：sessionWebhook 优先，失败或缺失时回退 `groupMessages/send` / `oToMessages/batchSend`                                             |
 | `sendAttachments.ts` | 出站附件：公网图片走 `sampleImageMsg`，其余降级为链接并上报 `failures`                                                                 |
 | `sessionWebhook.ts`  | 验签通过的回调把 `sessionWebhook` 写入 Redis（`bot-reply` scope），供另一个进程发最终回复                                              |
-| `service.ts`         | `lobe-message` 运行时：仅 `sendMessage`，其余抛 `PlatformUnsupportedError`                                                             |
+| `service.ts`         | `northcx-message` 运行时：仅 `sendMessage`，其余抛 `PlatformUnsupportedError`                                                          |
 | `threadId.ts`        | `dingtalk:<single\|group>:<id>` 编解码（id 内可含 `:`）                                                                                |
 
 不加 AgentId 字段：机器人收发接口（`oToMessages/batchSend`、`groupMessages/send`、sessionWebhook、Stream）只认 Client ID / Secret 与 RobotCode，AgentId 只用于工作通知。

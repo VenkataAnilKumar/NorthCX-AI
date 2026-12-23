@@ -17,7 +17,7 @@ import { useTranslation } from 'react-i18next';
 
 import { ICON_SIZE } from '@/const/iconSize';
 
-import LobeMessage from '../components/LobeMessage';
+import NorthCXMessage from '../components/NorthCXMessage';
 import OnboardingFooterActions from '../components/OnboardingFooterActions';
 import type { PermissionId, PermissionStatus } from './usePermissionStatuses';
 import { GUIDED_PERMISSIONS, PERMISSION_IDS, usePermissionStatuses } from './usePermissionStatuses';
@@ -73,7 +73,9 @@ const PermissionsStep = memo<PermissionsStepProps>(({ onBack, onNext }) => {
   return (
     <Flexbox gap={16} style={{ height: '100%', minHeight: '100%' }}>
       <Flexbox>
-        <LobeMessage sentences={[t('screen3.title'), t('screen3.title2'), t('screen3.title3')]} />
+        <NorthCXMessage
+          sentences={[t('screen3.title'), t('screen3.title2'), t('screen3.title3')]}
+        />
         <Text as={'p'}>{t('screen3.description')}</Text>
       </Flexbox>
       <Block gap={12} padding={4} style={{ width: '100%' }} variant={'outlined'}>

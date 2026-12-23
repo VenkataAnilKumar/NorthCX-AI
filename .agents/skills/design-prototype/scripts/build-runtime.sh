@@ -23,7 +23,7 @@ cd "$REPO_ROOT"
   --platform=browser --define:process.env.NODE_ENV='"production"' --minify \
   --loader:.woff=dataurl --loader:.woff2=dataurl \
   --loader:.svg=dataurl --loader:.png=dataurl \
-  --outfile="$OUT_DIR/lobe-prototype-runtime.js"
+  --outfile="$OUT_DIR/northcx-prototype-runtime.js"
 
 # Vendor babel-standalone (pinned) for offline JSX compilation.
 BABEL="$OUT_DIR/babel.min.js"
@@ -31,5 +31,5 @@ if [ ! -s "$BABEL" ]; then
   curl -fsSL "https://unpkg.com/@babel/standalone@7.26.4/babel.min.js" -o "$BABEL"
 fi
 
-ls -lh "$OUT_DIR/lobe-prototype-runtime.js" "$OUT_DIR/lobe-prototype-runtime.css" "$BABEL" | awk '{print $5, $NF}'
+ls -lh "$OUT_DIR/northcx-prototype-runtime.js" "$OUT_DIR/northcx-prototype-runtime.css" "$BABEL" | awk '{print $5, $NF}'
 echo "done → $OUT_DIR"

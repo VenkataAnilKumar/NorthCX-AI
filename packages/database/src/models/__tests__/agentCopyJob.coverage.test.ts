@@ -13,11 +13,11 @@ import {
   topics,
   users,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { INSERT_BATCH_SIZE } from '../../utils/batchInsert';
 import { AgentCopyJobModel } from '../agentCopyJob';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'acj-cov-user';
 const scope = { userId, workspaceId: null };

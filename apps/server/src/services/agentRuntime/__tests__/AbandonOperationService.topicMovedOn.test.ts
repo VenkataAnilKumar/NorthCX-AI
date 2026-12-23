@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { randomUUID } from 'node:crypto';
 
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { agentOperations, threads, topics, users } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { eq } from 'drizzle-orm';
@@ -16,7 +16,7 @@ import { AbandonOperationService } from '../AbandonOperationService';
  * thread scoping and child exclusion are the whole point.
  */
 describe('AbandonOperationService.topicMovedOn', () => {
-  let serverDB: LobeChatDatabase;
+  let serverDB: NorthCXDatabase;
   let userId: string;
   let topicId: string;
 

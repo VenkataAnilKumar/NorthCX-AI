@@ -3,10 +3,10 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { agentAccounts, agents, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AgentAccountModel } from '../agentAccount';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'agent-account-routing-user';
 const agentId = 'agent-account-routing-agent';
 
@@ -37,32 +37,32 @@ const createAccount = async (identifier: string) =>
 
 describe('AgentAccountModel.isRoutingKeyHeld', () => {
   it('reports a handle a live account still routes on', async () => {
-    await createAccount('held@lobe.id');
+    await createAccount('held@mail.example.com');
 
-    expect(await AgentAccountModel.isRoutingKeyHeld(serverDB, 'agent-mail', 'held@lobe.id')).toBe(
-      true,
-    );
+    expect(
+      await AgentAccountModel.isRoutingKeyHeld(serverDB, 'agent-mail', 'held@mail.example.com'),
+    ).toBe(true);
   });
 
   it('releases the handle once the account is revoked', async () => {
     const model = new AgentAccountModel(serverDB, userId, gateKeeper);
-    const created = await createAccount('released@lobe.id');
+    const created = await createAccount('released@mail.example.com');
 
     await model.revoke(created.id);
 
     expect(
-      await AgentAccountModel.isRoutingKeyHeld(serverDB, 'agent-mail', 'released@lobe.id'),
+      await AgentAccountModel.isRoutingKeyHeld(serverDB, 'agent-mail', 'released@mail.example.com'),
     ).toBe(false);
   });
 
   it('reports a handle nobody holds', async () => {
-    expect(await AgentAccountModel.isRoutingKeyHeld(serverDB, 'agent-mail', 'free@lobe.id')).toBe(
-      false,
-    );
+    expect(
+      await AgentAccountModel.isRoutingKeyHeld(serverDB, 'agent-mail', 'free@mail.example.com'),
+    ).toBe(false);
     // Same handle, different provider: the key is the pair.
-    await createAccount('paired@lobe.id');
-    expect(await AgentAccountModel.isRoutingKeyHeld(serverDB, 'other-mail', 'paired@lobe.id')).toBe(
-      false,
-    );
+    await createAccount('paired@mail.example.com');
+    expect(
+      await AgentAccountModel.isRoutingKeyHeld(serverDB, 'other-mail', 'paired@mail.example.com'),
+    ).toBe(false);
   });
 });

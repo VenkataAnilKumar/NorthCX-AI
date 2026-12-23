@@ -53,7 +53,7 @@ export interface AssembleSkillPoolOptions {
   skillActivateMode?: 'auto' | 'manual';
   /**
    * Skills this turn needs to stay selectable even in `manual` mode (e.g. the
-   * lobehub skill for a `<refer_topic>` turn). They are not pinned, so their
+   * northcx skill for a `<refer_topic>` turn). They are not pinned, so their
    * content is only loaded through `activateSkill`.
    */
   turnSkillIds?: readonly string[];

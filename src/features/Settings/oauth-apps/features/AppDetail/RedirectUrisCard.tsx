@@ -21,7 +21,7 @@ import SectionCard from './SectionCard';
 
 const styles = stylex.create({
   empty: {
-    padding: densityTokens['--lobe-density-card-padding'],
+    padding: densityTokens['--northcx-density-card-padding'],
     borderWidth: '1px',
     borderStyle: 'dashed',
     borderColor: cssVar.colorBorder,
@@ -29,13 +29,13 @@ const styles = stylex.create({
   },
   fieldError: { fontSize: '12px', color: cssVar.colorError },
   listError: {
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     lineHeight: 1.5,
     color: cssVar.colorError,
   },
   uri: {
     paddingBlock: '8px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderRadius: cssVar.borderRadius,
     fontFamily: cssVar.fontFamilyCode,
     fontSize: '13px',

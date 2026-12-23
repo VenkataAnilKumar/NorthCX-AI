@@ -316,7 +316,7 @@ describe('projectFileService', () => {
   it('copies a publish asset through the remote RPC or the desktop service', async () => {
     const params = {
       from: '/outside/logo.png',
-      to: '/repo/.lobe-artifacts/site/logo.png',
+      to: '/repo/.northcx-artifacts/site/logo.png',
       workingDirectory: '/repo',
     };
     mockDeviceClient.copyAssetForPublish.mutate.mockResolvedValue({ success: true });

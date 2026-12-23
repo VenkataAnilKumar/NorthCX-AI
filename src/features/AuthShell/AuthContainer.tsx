@@ -18,7 +18,7 @@ import { styles } from './style';
 const AuthContainer: FC<PropsWithChildren> = ({ children }) => {
   const isDarkMode = useIsDark();
   const { pathname, search } = useLocation();
-  // Pages of an app's own sign-in flow carry the app's icon; its home is not LobeHub's, so
+  // Pages of an app's own sign-in flow carry the app's icon; its home is not NorthCX's, so
   // the icon links nowhere.
   const app = findAppSignInForAuthPage(pathname, search);
 

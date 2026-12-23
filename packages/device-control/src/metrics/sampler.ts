@@ -43,11 +43,11 @@ export interface DeviceMetricsSamplerOptions {
   sampleIntervalMs?: number;
   /**
    * File holding samples not yet uploaded, so a backlog collected while the
-   * device could not reach LobeHub survives a restart. Omit to keep it in
+   * device could not reach NorthCX survives a restart. Omit to keep it in
    * memory only.
    */
   storagePath?: string;
-  /** Deliver a batch to LobeHub; throw to keep the batch for the next attempt. */
+  /** Deliver a batch to NorthCX; throw to keep the batch for the next attempt. */
   upload: (samples: DeviceMetricSample[]) => Promise<void>;
 }
 

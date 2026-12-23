@@ -5,14 +5,14 @@ import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
 import { RemoteDeviceManifest } from '@northcx/builtin-tool-remote-device';
 import { WebBrowsingManifest } from '@northcx/builtin-tool-web-browsing';
 import { runtimeManagedToolIds } from '@northcx/builtin-tools';
-import type { GenerateToolsParams, LobeToolManifest } from '@northcx/context-engine';
+import type { GenerateToolsParams, NorthCXToolManifest } from '@northcx/context-engine';
 import {
   type BuiltinToolResolveContext,
   type DeviceExecutionTarget,
   executionTargetToRuntimeMode,
-  type LobeAgentChatConfig,
-  type LobeBuiltinTool,
   manifestBaseIdentifier,
+  type NorthCXAgentChatConfig,
+  type NorthCXBuiltinTool,
   resolveToolMode,
   type ToolExecutor,
   type ToolSource,
@@ -29,7 +29,7 @@ export interface InvocationToolIdsRequest {
   disableLocalSystem?: boolean;
   /** An exact toolset (verify agent, goal supervisor): nothing is added. */
   exclusivePluginIds?: readonly string[];
-  lobehubSkillIds?: readonly string[];
+  northcxSkillIds?: readonly string[];
 }
 
 /**
@@ -47,7 +47,7 @@ export const resolveInvocationToolIds = (request: InvocationToolIdsRequest): str
         ? []
         : [LocalSystemManifest.identifier, AuvManifest.identifier]),
       RemoteDeviceManifest.identifier,
-      ...(request.lobehubSkillIds ?? []),
+      ...(request.northcxSkillIds ?? []),
       ...(request.composioIds ?? []),
       ...(request.connectorIds ?? []),
     ]),
@@ -63,7 +63,7 @@ export const resolveInvocationToolIds = (request: InvocationToolIdsRequest): str
  */
 export const initialToolSelection = (
   toolIds: string[] | undefined,
-  chatConfig?: Pick<LobeAgentChatConfig, 'enableAgentMode' | 'toolMode'> | null,
+  chatConfig?: Pick<NorthCXAgentChatConfig, 'enableAgentMode' | 'toolMode'> | null,
   skipDefaultTools?: boolean,
 ): Pick<GenerateToolsParams, 'toolIds' | 'excludeDefaultToolIds' | 'skipDefaultTools'> => {
   const deferCapabilities = !skipDefaultTools && resolveToolMode(chatConfig) === 'agent';
@@ -93,11 +93,11 @@ export const initialToolSelection = (
 export interface DiscoveryPoolRequest {
   /** Builtin tools after the device walls, with their `discoverable` flag. */
   builtinTools: readonly Pick<
-    LobeBuiltinTool,
+    NorthCXBuiltinTool,
     'discoverable' | 'identifier' | 'manifest' | 'resolveManifest'
   >[];
   /** Disabled-filtered Composio manifests. */
-  composio?: readonly LobeToolManifest[];
+  composio?: readonly NorthCXToolManifest[];
   /** Gateway device facts; absent without a gateway. */
   device?: Pick<ToolRuleDeviceFacts, 'supportedTools'>;
   deviceAccess?: ToolRuleDeviceAccess;
@@ -111,7 +111,7 @@ export interface DiscoveryPoolRequest {
   disabledPluginIds?: readonly string[];
   disableLocalSystem?: boolean;
   /** The manifests the engine enabled for the invocation set. */
-  enabledManifests: ReadonlyMap<string, LobeToolManifest>;
+  enabledManifests: ReadonlyMap<string, NorthCXToolManifest>;
   exclusivePluginIds?: readonly string[];
   executionTarget: DeviceExecutionTarget;
   /**
@@ -123,9 +123,7 @@ export interface DiscoveryPoolRequest {
    * reaches the enable rules: `enabledToolIds` stays pinned-only, and the
    * activator is the only way one of these becomes callable.
    */
-  installedManifests?: readonly LobeToolManifest[];
-  /** Disabled-filtered LobeHub skill manifests. */
-  lobehubSkills?: readonly LobeToolManifest[];
+  installedManifests?: readonly NorthCXToolManifest[];
   /**
    * Runtime context for context-aware builtin manifests — the same one the
    * tools engine resolved the enabled set with. A discoverable builtin is
@@ -133,6 +131,8 @@ export interface DiscoveryPoolRequest {
    * (e.g. agent-management drops `callAgent` inside a sub-agent run).
    */
   manifestContext?: BuiltinToolResolveContext;
+  /** Disabled-filtered NorthCX skill manifests. */
+  northcxSkills?: readonly NorthCXToolManifest[];
   /** The page agent edits the open page through the conversation sandbox. */
   pageScope?: boolean;
 }
@@ -145,7 +145,7 @@ export interface DiscoveryPool {
    */
   isManifestIngestAllowed: (identifier: string, baseIdentifier?: string) => boolean;
   /** What the activator may discover and enable mid-run. */
-  manifestMap: Record<string, LobeToolManifest>;
+  manifestMap: Record<string, NorthCXToolManifest>;
   /** Which family a discovered tool executes through. */
   sourceMap: Record<string, ToolSource>;
 }
@@ -184,7 +184,7 @@ export const resolveDiscoveryPool = (request: DiscoveryPoolRequest): DiscoveryPo
     return true;
   };
 
-  const manifestMap: Record<string, LobeToolManifest> = {};
+  const manifestMap: Record<string, NorthCXToolManifest> = {};
   const sourceMap: Record<string, ToolSource> = {};
 
   // Seed with the invocation set (candidates ∪ defaults the engine enabled).
@@ -221,7 +221,7 @@ export const resolveDiscoveryPool = (request: DiscoveryPoolRequest): DiscoveryPo
         ? tool.resolveManifest(request.manifestContext)
         : tool.manifest;
     // A resolver returning `null` opts the tool out of this run entirely.
-    if (manifest) manifestMap[tool.identifier] = manifest as LobeToolManifest;
+    if (manifest) manifestMap[tool.identifier] = manifest as NorthCXToolManifest;
   }
 
   // Local-system and Computer Use are only `discoverable` on the desktop, so
@@ -234,19 +234,19 @@ export const resolveDiscoveryPool = (request: DiscoveryPoolRequest): DiscoveryPo
       runtimeMode === 'local' &&
       !manifestMap[manifest.identifier]
     ) {
-      manifestMap[manifest.identifier] = manifest as LobeToolManifest;
+      manifestMap[manifest.identifier] = manifest as NorthCXToolManifest;
     }
   }
 
   // Connector families, with the source the runtime executes them through.
-  const ingestFamily = (manifests: readonly LobeToolManifest[], source: ToolSource) => {
+  const ingestFamily = (manifests: readonly NorthCXToolManifest[], source: ToolSource) => {
     for (const manifest of manifests) {
       if (!isManifestIngestAllowed(manifest.identifier, manifestBaseIdentifier(manifest))) continue;
       if (!manifestMap[manifest.identifier]) manifestMap[manifest.identifier] = manifest;
       sourceMap[manifest.identifier] = source;
     }
   };
-  ingestFamily(request.lobehubSkills ?? [], 'lobehubSkill');
+  ingestFamily(request.northcxSkills ?? [], 'northcxSkill');
   ingestFamily(request.composio ?? [], 'composio');
 
   // Installed-but-not-pinned plugins (`auto` in the agent's three-state
@@ -272,7 +272,7 @@ export const resolveDiscoveryPool = (request: DiscoveryPoolRequest): DiscoveryPo
 export interface ClientExecutorsRequest {
   /** A device gateway exists; tool calls tunnel to a registered device. */
   hasDeviceProxy: boolean;
-  manifestMap: Readonly<Record<string, LobeToolManifest>>;
+  manifestMap: Readonly<Record<string, NorthCXToolManifest>>;
   /** Connectors and installed plugins that run over stdio (a local process). */
   stdioIdentifiers?: readonly string[];
 }

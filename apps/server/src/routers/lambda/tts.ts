@@ -64,7 +64,7 @@ export const ttsRouter = router({
       const service = new TTSService(ctx.serverDB, ctx.userId, ctx.workspaceId ?? undefined);
 
       try {
-        // Without a provider, `lobehub/speech-2.8-hd` splits into provider and model, and a
+        // Without a provider, `northcx/speech-2.8-hd` splits into provider and model, and a
         // bare id takes the provider of its built-in card (`gemini-3.8-flash-tts` → google).
         const ref = resolveTTSModelRef(input.model, input.provider);
         const result = await service.synthesize({ ...input, ...ref });

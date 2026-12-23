@@ -85,10 +85,10 @@ vi.mock('@lobehub/ui', async (importOriginal) => {
 });
 
 vi.mock('@lobehub/icons', () => ({
-  LobeHub: { Morden: () => <span /> },
+  NorthCX: { Morden: () => <span /> },
 }));
 
-vi.mock('@/components/LobeIcons', () => ({
+vi.mock('@/components/NorthCXIcons', () => ({
   ModelIcon: () => <span />,
   ProviderIcon: () => <span />,
 }));
@@ -152,7 +152,7 @@ describe('MultipleProvidersModelItem', () => {
   it('renders model detail panel even when info tags are hidden', () => {
     render(
       <MultipleProvidersModelItem
-        activeKey="lobehub/gpt-5.4"
+        activeKey="northcx/gpt-5.4"
         newLabel="new"
         data={{
           displayName: 'GPT-5.4',
@@ -162,7 +162,7 @@ describe('MultipleProvidersModelItem', () => {
             id: 'gpt-5.4',
           } as any,
           providers: [
-            { id: 'lobehub', name: 'LobeHub' },
+            { id: 'northcx', name: 'NorthCX' },
             { id: 'openai', name: 'OpenAI' },
           ],
         }}
@@ -171,7 +171,7 @@ describe('MultipleProvidersModelItem', () => {
       />,
     );
 
-    expect(screen.getByTestId('model-detail-panel')).toHaveTextContent('lobehub/gpt-5.4');
+    expect(screen.getByTestId('model-detail-panel')).toHaveTextContent('northcx/gpt-5.4');
     expect(screen.getByText('ModelSwitchPanel.useModelFrom')).toBeInTheDocument();
   });
 
@@ -193,12 +193,12 @@ describe('MultipleProvidersModelItem', () => {
             id: 'claude-opus-4-7',
           } as any,
           providers: [
-            { id: 'lobehub', name: 'LobeHub' },
+            { id: 'northcx', name: 'NorthCX' },
             { id: 'anthropic', name: 'Anthropic' },
           ],
         }}
         isModelRestricted={(modelId, providerId) =>
-          modelId === 'claude-opus-4-7' && providerId === 'lobehub'
+          modelId === 'claude-opus-4-7' && providerId === 'northcx'
         }
         onClose={onClose}
         onModelChange={onModelChange}
@@ -209,15 +209,15 @@ describe('MultipleProvidersModelItem', () => {
     fireEvent.click(screen.getByText('Claude Opus 4.7'));
 
     expect(onRestrictedModelClick).toHaveBeenCalledTimes(1);
-    expect(onRestrictedModelClick).toHaveBeenCalledWith('claude-opus-4-7', 'lobehub');
+    expect(onRestrictedModelClick).toHaveBeenCalledWith('claude-opus-4-7', 'northcx');
     expect(onClose).toHaveBeenCalledTimes(1);
     expect(onModelChange).not.toHaveBeenCalled();
     expect(screen.getByTestId('model-pro-badge')).toHaveTextContent('pro');
   });
 
   it.each([
-    { name: 'every provider is restricted', restrictedProviders: ['lobehub', 'anthropic'] },
-    { name: 'another provider is available', restrictedProviders: ['lobehub'] },
+    { name: 'every provider is restricted', restrictedProviders: ['northcx', 'anthropic'] },
+    { name: 'another provider is available', restrictedProviders: ['northcx'] },
   ])('dims the row content only when $name', ({ restrictedProviders }) => {
     render(
       <MultipleProvidersModelItem
@@ -229,7 +229,7 @@ describe('MultipleProvidersModelItem', () => {
           displayName: 'Claude Opus 4.7',
           model: { abilities: {}, displayName: 'Claude Opus 4.7', id: 'claude-opus-4-7' } as any,
           providers: [
-            { id: 'lobehub', name: 'LobeHub' },
+            { id: 'northcx', name: 'NorthCX' },
             { id: 'anthropic', name: 'Anthropic' },
           ],
         }}
@@ -259,7 +259,7 @@ describe('MultipleProvidersModelItem', () => {
             displayName: 'Claude Opus 4.8',
             id: 'claude-opus-4-8',
           } as any,
-          providers: [{ id: 'lobehub', name: 'LobeHub' }],
+          providers: [{ id: 'northcx', name: 'NorthCX' }],
         }}
         onBeforeModelSelect={onBeforeModelSelect}
         onClose={vi.fn()}
@@ -269,7 +269,7 @@ describe('MultipleProvidersModelItem', () => {
 
     fireEvent.click(screen.getByText('Claude Opus 4.8'));
 
-    expect(onBeforeModelSelect).toHaveBeenCalledWith('claude-opus-4-8', 'lobehub');
+    expect(onBeforeModelSelect).toHaveBeenCalledWith('claude-opus-4-8', 'northcx');
     await vi.waitFor(() => expect(onModelChange).not.toHaveBeenCalled());
   });
 
@@ -278,7 +278,7 @@ describe('MultipleProvidersModelItem', () => {
       displayName: 'Claude Opus 4.7',
       model: { abilities: {}, displayName: 'Claude Opus 4.7', id: 'claude-opus-4-7' } as any,
       providers: [
-        { id: 'lobehub', name: 'LobeHub' },
+        { id: 'northcx', name: 'NorthCX' },
         { id: 'anthropic', name: 'Anthropic' },
       ],
     };
@@ -293,7 +293,7 @@ describe('MultipleProvidersModelItem', () => {
         <MultipleProvidersModelItem
           activeKey=""
           data={data}
-          getDisabledReason={(_, providerId) => (providerId === 'lobehub' ? reason : undefined)}
+          getDisabledReason={(_, providerId) => (providerId === 'northcx' ? reason : undefined)}
           newLabel="new"
           onClose={onClose}
           onModelChange={onModelChange}
@@ -309,7 +309,7 @@ describe('MultipleProvidersModelItem', () => {
       expect(screen.getByRole('note')).toHaveTextContent(reason);
       // Another provider of the same model can still be picked.
       expect(screen.getByTestId('row-trigger')).not.toHaveAttribute('aria-disabled');
-      expect(screen.getByText('LobeHub').closest('button')).toHaveAttribute(
+      expect(screen.getByText('NorthCX').closest('button')).toHaveAttribute(
         'aria-disabled',
         'true',
       );
@@ -320,7 +320,7 @@ describe('MultipleProvidersModelItem', () => {
         <MultipleProvidersModelItem
           activeKey="anthropic-claude-opus-4-7"
           data={data}
-          getDisabledReason={(_, providerId) => (providerId === 'lobehub' ? reason : undefined)}
+          getDisabledReason={(_, providerId) => (providerId === 'northcx' ? reason : undefined)}
           newLabel="new"
           onClose={vi.fn()}
           onModelChange={vi.fn()}
@@ -357,7 +357,7 @@ describe('MultipleProvidersModelItem', () => {
           data={data}
           getDisabledReason={() => reason}
           getRestrictedLabel={() => 'pro'}
-          isModelRestricted={(_, providerId) => providerId === 'lobehub'}
+          isModelRestricted={(_, providerId) => providerId === 'northcx'}
           newLabel="new"
           onClose={vi.fn()}
           onModelChange={vi.fn()}
@@ -367,7 +367,7 @@ describe('MultipleProvidersModelItem', () => {
 
       fireEvent.click(screen.getByText('Claude Opus 4.7'));
 
-      expect(onRestrictedModelClick).toHaveBeenCalledWith('claude-opus-4-7', 'lobehub');
+      expect(onRestrictedModelClick).toHaveBeenCalledWith('claude-opus-4-7', 'northcx');
       expect(screen.queryByRole('note')).toBeNull();
     });
   });

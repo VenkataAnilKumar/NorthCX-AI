@@ -22,7 +22,7 @@ import { userService } from '@/services/user';
 import { type StoreSetter } from '@/store/types';
 import { type UserStore } from '@/store/user';
 import { type GlobalServerConfig } from '@/types/serverConfig';
-import { type LobeUser, type UserInitializationState } from '@/types/user';
+import { type NorthCXUser, type UserInitializationState } from '@/types/user';
 import { type UserSettings } from '@/types/user/settings';
 import { merge } from '@/utils/merge';
 import { setNamespace } from '@/utils/storeDebug';
@@ -109,7 +109,7 @@ export class CommonActionImpl {
             interests: data.interests,
             latestName: data.lastName,
             username: data.username,
-          } as LobeUser)
+          } as NorthCXUser)
         : state.user;
 
     return {
@@ -177,7 +177,7 @@ export class CommonActionImpl {
       {
         isLoaded: true,
         isSignedIn: true,
-        user: user?.id === userId ? user : ({ id: userId } as LobeUser),
+        user: user?.id === userId ? user : ({ id: userId } as NorthCXUser),
       },
       false,
       n('adoptBootstrapIdentity'),

@@ -13,7 +13,7 @@ import type { AddressInfo } from 'node:net';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 const USER_ID = 'user_desktop';
-const DESKTOP_CLIENT_ID = 'lobehub-desktop';
+const DESKTOP_CLIENT_ID = 'northcx-desktop';
 const DESKTOP_REDIRECT_URI = 'http://localhost:3210/oidc/callback/desktop';
 const CONSENT_PATH = '/oauth/consent/';
 

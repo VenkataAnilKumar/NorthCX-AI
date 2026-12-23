@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { ModelRuntime } from '@northcx/model-runtime';
 import { SpanStatusCode } from '@northcx/observability-otel/api';
 import {
@@ -55,7 +55,7 @@ export interface MemoryExtractionRuntimeOptions {
 export interface MemoryExtractionServiceOptions {
   callbacks?: ExtractorOptions['callbacks'];
   config: MemoryExtractionLLMConfig;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   language?: string;
   runtimes: MemoryExtractionRuntimeOptions;
 }

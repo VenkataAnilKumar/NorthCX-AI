@@ -15,8 +15,8 @@ const { guard, state } = vi.hoisted(() => ({
           { abilities: { vision: true }, displayName: 'Mini', id: 'mini' },
           { abilities: { vision: true }, displayName: 'Opus', id: 'opus' },
         ],
-        id: 'lobehub',
-        name: 'LobeHub',
+        id: 'northcx',
+        name: 'NorthCX',
       },
       { children: [{ abilities: {}, id: 'gpt' }], id: 'openai', name: 'OpenAI' },
     ],
@@ -46,15 +46,15 @@ describe('useModelOptions', () => {
   });
 
   it('offers every enabled chat model without a hiding policy', () => {
-    expect(values('chat')).toEqual(['lobehub/mini', 'lobehub/opus', 'openai/gpt']);
+    expect(values('chat')).toEqual(['northcx/mini', 'northcx/opus', 'openai/gpt']);
   });
 
   it('leaves out chat and vision models the business policy hides', () => {
     guard.current = {
-      isModelHidden: (model, provider) => provider === 'lobehub' && model === 'opus',
+      isModelHidden: (model, provider) => provider === 'northcx' && model === 'opus',
     };
 
-    expect(values('chat')).toEqual(['lobehub/mini', 'openai/gpt']);
-    expect(values('vision')).toEqual(['lobehub/mini']);
+    expect(values('chat')).toEqual(['northcx/mini', 'openai/gpt']);
+    expect(values('vision')).toEqual(['northcx/mini']);
   });
 });

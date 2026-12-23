@@ -21,7 +21,7 @@ import { APP_IFRAME_ALLOW, injectCsp } from './utils';
  * the resource declared.
  */
 
-export const MCP_APP_FRAME_SOURCE = 'lobe-mcp-app-frame';
+export const MCP_APP_FRAME_SOURCE = 'northcx-mcp-app-frame';
 
 /** The view frame tried to leave its document; the wrapper dropped it. */
 export interface McpAppFrameNavigatedNotice {

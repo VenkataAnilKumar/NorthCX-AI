@@ -17,12 +17,12 @@ import {
   workspaceMembers,
   workspaces,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { ProjectRepository } from '../../project';
 import { ProjectEnvironmentRepository } from '../../projectEnvironment';
 import { ProjectOwnershipRepository } from '../index';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const ownerId = 'project-ownership-owner';
 const memberId = 'project-ownership-member';
 

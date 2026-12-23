@@ -1,5 +1,5 @@
 import { BRANDING_PROVIDER, ENABLE_BUSINESS_FEATURES } from '@northcx/business-const';
-import { isLobeHubModelAvailable } from '@northcx/business-model-bank/model-config';
+import { isNorthCXModelAvailable } from '@northcx/business-model-bank/model-config';
 import { resolveBusinessModelMapping } from '@northcx/business-model-runtime';
 import { ChatErrorType } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
@@ -54,7 +54,7 @@ import {
   validateNoUrlsInConfig,
 } from './utils';
 
-const log = debug('lobe-image:lambda');
+const log = debug('northcx-image:lambda');
 
 /** Bounds the task updates and refunds when failing a large batch at once. */
 const FAIL_UNSTARTED_CONCURRENCY = 5;
@@ -194,19 +194,19 @@ export const imageRouter = router({
 
       const { resolvedModelId } = await resolveBusinessModelMapping(provider, model);
 
-      // Reject lobehub model ids that are no longer in the model bank so callers get a
+      // Reject northcx model ids that are no longer in the model bank so callers get a
       // clear error instead of an opaque downstream failure when the underlying channel
       // can't serve the requested id.
       if (
         provider === BRANDING_PROVIDER &&
-        !(await isLobeHubModelAvailable(resolvedModelId, 'image', {
+        !(await isNorthCXModelAvailable(resolvedModelId, 'image', {
           getUserEmail: async () => (await UserModel.findById(serverDB, userId))?.email,
         }))
       ) {
         throw new TRPCError({
           cause: { data: { modelType: 'image', requestedModel: model } },
           code: 'BAD_REQUEST',
-          message: ChatErrorType.LobeHubModelDeprecated,
+          message: ChatErrorType.NorthCXModelDeprecated,
         });
       }
 

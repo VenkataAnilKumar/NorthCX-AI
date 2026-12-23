@@ -1,11 +1,11 @@
 import { CanvasApiName, CanvasIdentifier } from '@northcx/builtin-tool-canvas';
 import { CanvasExecutionRuntime } from '@northcx/builtin-tool-canvas/executionRuntime';
-import { createMediaFileItemsFromMessage } from '@northcx/builtin-tool-lobe-agent';
+import { createMediaFileItemsFromMessage } from '@northcx/builtin-tool-northcx-agent';
 
 import { FileModel } from '@/database/models/file';
 import { MessageModel } from '@/database/models/message';
 import { WorkModel } from '@/database/models/work';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { FileService } from '@/server/services/file';
 
 import { type CanvasFileRefResolver, createCanvasFileRefResolver } from './fileRefs';
@@ -21,7 +21,7 @@ export interface CanvasAgentRuntimeScope {
 }
 
 export const createCanvasFileRefResolverFor = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: CanvasAgentRuntimeScope,
 ): CanvasFileRefResolver => {
   const { userId, workspaceId } = scope;
@@ -51,7 +51,7 @@ export const createCanvasFileRefResolverFor = (
   });
 };
 
-export const createCanvasAgentRuntime = (db: LobeChatDatabase, scope: CanvasAgentRuntimeScope) => {
+export const createCanvasAgentRuntime = (db: NorthCXDatabase, scope: CanvasAgentRuntimeScope) => {
   const { userId, workspaceId } = scope;
 
   return new CanvasExecutionRuntime(

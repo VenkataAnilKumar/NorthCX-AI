@@ -13,7 +13,7 @@ const execFileAsync = promisify(execFile);
  * cleanup must present the same token, so a topic that merely claims a path —
  * its metadata is client-written — can never delete another topic's worktree.
  */
-export const OWNER_MARKER_FILE = 'lobehub-owner';
+export const OWNER_MARKER_FILE = 'northcx-owner';
 const OWNER_TOKEN_PATTERN = /^[\w-]{16,128}$/;
 
 export const isValidOwnerToken = (token: unknown): token is string =>

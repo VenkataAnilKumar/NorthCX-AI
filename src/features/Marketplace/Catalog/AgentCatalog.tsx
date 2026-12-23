@@ -123,7 +123,7 @@ const CommunityCategory = memo<{
 CommunityCategory.displayName = 'MarketplaceCommunityCategory';
 
 /**
- * LobeHub Market's community Agents: the recommended ones, then each category
+ * NorthCX Market's community Agents: the recommended ones, then each category
  * with a preview whose "View all" opens the whole, paged category.
  */
 const CommunityAgents = memo<{ q?: string; source?: AssistantMarketSource }>(({ q, source }) => {
@@ -194,7 +194,7 @@ const CommunityAgents = memo<{ q?: string; source?: AssistantMarketSource }>(({ 
 CommunityAgents.displayName = 'MarketplaceCommunityAgents';
 
 /**
- * LobeHub's own Agents (all reviewed), by category. "All" leads with the
+ * NorthCX's own Agents (all reviewed), by category. "All" leads with the
  * featured cards.
  */
 const VerifiedAgents = memo<{ all: boolean; onMore: (category: string) => void; q: string }>(
@@ -266,7 +266,7 @@ const VerifiedAgents = memo<{ all: boolean; onMore: (category: string) => void; 
 
 VerifiedAgents.displayName = 'MarketplaceVerifiedAgents';
 
-/** One LobeHub category's own page: every Agent in it. */
+/** One NorthCX category's own page: every Agent in it. */
 const AgentGroupPage = memo<{ category: string; q: string }>(({ category, q }) => {
   const { data: templates, isLoading } = useOnboardingAgentTemplates();
   const agents = useMemo(
@@ -337,7 +337,7 @@ CommunityListPage.displayName = 'MarketplaceCommunityListPage';
 
 /**
  * The Agents page: ready-made Agents with their own instructions and skills.
- * "Verified" is LobeHub's own set by category; "Public" is the LobeHub Market
+ * "Verified" is NorthCX's own set by category; "Public" is the NorthCX Market
  * community; "All" is the verified set with featured picks on top. "+" adds a
  * copy to my Agents. The tab (`?tab=`), a category page (`?group=`) and the
  * search (`?q=`) live in the URL, so Back returns to the same view.

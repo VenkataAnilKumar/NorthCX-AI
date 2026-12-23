@@ -1,6 +1,6 @@
 import { ClaudeCodeIdentifier } from '@northcx/builtin-tool-claude-code';
 import { CredsApiName, CredsIdentifier } from '@northcx/builtin-tool-creds';
-import { LobeAgentApiName, LobeAgentIdentifier } from '@northcx/builtin-tool-lobe-agent';
+import { NorthCXAgentApiName, NorthCXAgentIdentifier } from '@northcx/builtin-tool-northcx-agent';
 import {
   UserInteractionApiName,
   UserInteractionIdentifier,
@@ -28,13 +28,13 @@ type CustomInteractionSubmitHandler = (
   payload: Record<string, unknown>,
 ) => Promise<CustomInteractionSubmitResult | undefined>;
 
-const isLobeAgentAskUserQuestion = (identifier: string, apiName?: string) =>
-  identifier === LobeAgentIdentifier && apiName === LobeAgentApiName.askUserQuestion;
+const isNorthCXAgentAskUserQuestion = (identifier: string, apiName?: string) =>
+  identifier === NorthCXAgentIdentifier && apiName === NorthCXAgentApiName.askUserQuestion;
 
 const isAskUserQuestionCall = (identifier: string, apiName?: string) =>
   (identifier === UserInteractionIdentifier &&
     apiName === UserInteractionApiName.askUserQuestion) ||
-  isLobeAgentAskUserQuestion(identifier, apiName);
+  isNorthCXAgentAskUserQuestion(identifier, apiName);
 
 const customInteractionSubmitHandlers: Array<{
   handler: CustomInteractionSubmitHandler;
@@ -105,14 +105,14 @@ export const toApprovalDecision = (
     : { reason: action.type === 'skip' ? action.reason : undefined, type: 'reject' };
 
 /**
- * lobe-agent reuses the user-interaction `askUserQuestion` card. Unlike the
- * standalone tool (whose whole identifier is a custom interaction), lobe-agent
+ * northcx-agent reuses the user-interaction `askUserQuestion` card. Unlike the
+ * standalone tool (whose whole identifier is a custom interaction), northcx-agent
  * has other APIs (createPlan / clearTodos …) that must keep the default
  * approve/reject UI — so only its `askUserQuestion` API is a custom interaction.
  */
 export const isCustomInteractionIdentifier = (identifier: string, apiName?: string) =>
   identifier === UserInteractionIdentifier ||
-  isLobeAgentAskUserQuestion(identifier, apiName) ||
+  isNorthCXAgentAskUserQuestion(identifier, apiName) ||
   isHeteroInteractionIdentifier(identifier) ||
   isApprovalBackedInteraction(identifier, apiName) ||
   Boolean(findCustomInteractionSubmitHandler(identifier, apiName));

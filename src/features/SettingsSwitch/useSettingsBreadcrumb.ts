@@ -27,8 +27,8 @@ interface UseSettingsBreadcrumbOptions<Group extends ScopedSettingsGroup> {
 
 /**
  * Settings sidebar breadcrumb. The space's settings are the root
- * ("LobeHub Settings", "Personal Space Settings"); account settings sit one
- * level below it ("LobeHub Settings › Account Settings"), so the root also
+ * ("NorthCX Settings", "Personal Space Settings"); account settings sit one
+ * level below it ("NorthCX Settings › Account Settings"), so the root also
  * leads back from account settings to the space's own.
  */
 export const useSettingsBreadcrumb = <Group extends ScopedSettingsGroup>({

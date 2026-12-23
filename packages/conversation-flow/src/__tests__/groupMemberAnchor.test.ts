@@ -31,7 +31,7 @@ const message = (
 const plugin = {
   apiName: 'executeAgentTasks',
   arguments: '{"tasks":[{"agentId":"pm"},{"agentId":"eng"}]}',
-  identifier: 'lobe-group-management',
+  identifier: 'northcx-group-management',
   type: 'builtin',
 } as const;
 

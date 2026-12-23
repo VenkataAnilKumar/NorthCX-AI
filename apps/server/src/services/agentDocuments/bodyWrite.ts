@@ -1,14 +1,14 @@
 import type { DocumentWriteSource } from '@northcx/types';
 
 import type { AgentDocumentModel } from '@/database/models/agentDocuments';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import type { DocumentService } from '../document';
 import { writePageBodyThroughRoom } from '../pageCollab/bodyWriter';
 
 export interface AgentDocumentBodyWriter {
   agentDocumentModel: Pick<AgentDocumentModel, 'update'>;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   documentService: Pick<DocumentService, 'trySaveCurrentDocumentHistory'>;
   userId: string;
   workspaceId?: string;

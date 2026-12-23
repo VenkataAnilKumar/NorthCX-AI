@@ -35,7 +35,7 @@ import {
 } from './index';
 import { isRunAlive } from './liveRuns';
 
-const log = debug('lobe-server:steer-queue:hetero');
+const log = debug('northcx-server:steer-queue:hetero');
 
 type StoreContext = Pick<ComposerRunContext, 'db' | 'userId' | 'workspaceId'>;
 

@@ -276,7 +276,7 @@ type AnthropicEffort = 'high' | 'low' | 'max' | 'medium' | 'xhigh';
 /**
  * The `output_config.effort` to send for a request: an explicit `effort` wins, otherwise
  * the unified `reasoning_effort`. Claude models only take levels they support. Other
- * models served through an Anthropic-compatible endpoint (MiniMax behind the LobeHub
+ * models served through an Anthropic-compatible endpoint (MiniMax behind the NorthCX
  * router) forward any Anthropic level — their model card already bounds the value.
  */
 export const resolveAnthropicEffort = (

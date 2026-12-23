@@ -11,8 +11,8 @@ import { toOrdinaryStats } from './nodes';
 import { resolveOrdinaryPath } from './ordinaryTree';
 import {
   buildOrdinaryPath,
-  LOBE_PATH,
   normalizeOrdinaryDocumentPath,
+  NORTHCX_PATH,
   splitAgentDocumentPath,
 } from './paths';
 import type {
@@ -31,7 +31,7 @@ export async function writeOrdinaryDocument(
   contentFormat: NonNullable<AgentDocumentWriteOptions['contentFormat']>,
   source: DocumentWriteSource = 'user',
 ): Promise<AgentDocumentStats> {
-  if (path === './' || path === LOBE_PATH || path.startsWith(`${LOBE_PATH}/`)) {
+  if (path === './' || path === NORTHCX_PATH || path.startsWith(`${NORTHCX_PATH}/`)) {
     throw new AgentDocumentVfsError(`Cannot write reserved path: ${path}`, 'BAD_REQUEST');
   }
 
@@ -154,8 +154,8 @@ export async function renameOrdinaryPath(
 ): Promise<AgentDocumentStats> {
   if (
     destinationPath === './' ||
-    destinationPath === LOBE_PATH ||
-    destinationPath.startsWith(`${LOBE_PATH}/`)
+    destinationPath === NORTHCX_PATH ||
+    destinationPath.startsWith(`${NORTHCX_PATH}/`)
   ) {
     throw new AgentDocumentVfsError(
       `Cannot rename to reserved path: ${destinationPath}`,

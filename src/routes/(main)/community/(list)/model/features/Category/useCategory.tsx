@@ -4,7 +4,7 @@ import { getDefaultModelProviderList } from 'model-bank/modelProviders';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ProviderIcon } from '@/components/LobeIcons';
+import { ProviderIcon } from '@/components/NorthCXIcons';
 import { ICON_SIZE } from '@/const/iconSize';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 

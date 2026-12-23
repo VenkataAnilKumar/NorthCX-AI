@@ -66,6 +66,25 @@ pnpm start
 
 It listens on port 3210, so set `APP_URL` to `http://localhost:3210` first. The second line loads `.env`: `pnpm start` does not read it by itself, and stops with a message about a default secret.
 
+## Optional services
+
+These are off until you set them. The app does not fill in an address for you.
+
+| Feature                   | Setting                                                     |
+| ------------------------- | ----------------------------------------------------------- |
+| Marketplace               | `MARKET_BASE_URL`                                           |
+| Agent and plugin lists    | `AGENTS_INDEX_URL`, `PLUGINS_INDEX_URL`                     |
+| An inbox for an assistant | `AGENT_MAIL_API_BASE_URL` and the key beside it in the file |
+
+## Move an earlier copy to this version
+
+1. Back up the database.
+2. In `.env`, rename any setting that starts with `LOBE_` or `LOBEHUB_` so it starts with `NORTHCX_`. For example, `LOBE_LINK_TOKEN_TTL_SECONDS` becomes `NORTHCX_LINK_TOKEN_TTL_SECONDS`.
+3. If you did not set `REDIS_PREFIX`, its default is now `northcx`, so what Redis held is not used again.
+4. Run `pnpm install` and `pnpm db:migrate`.
+5. Everyone signs in again and chooses their language and display settings again.
+6. If you use the app's API, make new access keys. They now start with `sk-ncx-`, and older ones are refused.
+
 ## When something goes wrong
 
 | What you see                                   | What to check                                         |

@@ -12,12 +12,12 @@ import {
   AgentQuotaWindowModel,
 } from '@/database/models/agentQuota';
 import { agentOperations, agentQuotaUsageLedger, agents, users } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { QuotaBindingRole } from '@/database/types/agentQuota';
 
 import { AgentQuotaService } from '../index';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'agent-quota-service-user';
 const identity = { email: 'a@example.com', externalAccountId: 'acc-uuid-1' };

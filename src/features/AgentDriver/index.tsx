@@ -29,7 +29,7 @@ import {
   runDriverSwitch,
 } from './switchPlan';
 
-const HARNESS = 'lobehub';
+const HARNESS = 'northcx';
 
 interface AgentDriverSelectProps {
   agentId: string;
@@ -79,7 +79,7 @@ const DriverTile = memo<DriverTileProps>(({ disabled, icon, label, onChoose, sel
 DriverTile.displayName = 'DriverTile';
 
 /**
- * Which engine runs this agent: LobeHub Harness, where the model, tools and instruction are
+ * Which engine runs this agent: NorthCX Harness, where the model, tools and instruction are
  * all chosen on this agent, a heterogeneous agent CLI (Claude Code, Codex, …) that brings its
  * own runtime, or an external agent — one with its own runtime, identity and memory (OpenClaw,
  * Hermes, or any agent registered on a device). It is one field whose value is the current

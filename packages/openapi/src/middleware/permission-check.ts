@@ -17,7 +17,7 @@ import { RbacModel } from '@/database/models/rbac';
 import { SPEC_ERROR_EXTENSION } from '../common/openapi';
 
 // Create context logger namespace
-const log = debug('lobe-hono:permission-middleware');
+const log = debug('northcx-hono:permission-middleware');
 
 export interface PermissionCheckOptions {
   /**

@@ -854,7 +854,7 @@ const connectorCoreRouter = router({
     }),
 
   /**
-   * Sync tools from a client-provided list (for Lobehub OAuth skills, Composio, etc.
+   * Sync tools from a client-provided list (for NorthCX OAuth skills, Composio, etc.
    * that already have their tool list available on the client side).
    * Idempotent — safe to call whenever the detail panel opens.
    */
@@ -951,7 +951,7 @@ const connectorCoreRouter = router({
     }),
 
   /**
-   * Bootstrap a connector entry for a builtin tool (lobe-creds, lobe-local-system, etc.)
+   * Bootstrap a connector entry for a builtin tool (northcx-creds, northcx-local-system, etc.)
    * by reading its manifest from @northcx/builtin-tools.
    * Idempotent — safe to call on every open of the detail panel.
    */

@@ -8,7 +8,7 @@ import { mapOpenAICompatibleError } from './errors';
 const runtime = {
   baseURL: 'https://api.example.com/v1',
   id: 'groq',
-  logPrefix: 'lobe-model-runtime:test',
+  logPrefix: 'northcx-model-runtime:test',
 } as any;
 
 describe('mapOpenAICompatibleError', () => {

@@ -103,7 +103,7 @@ describe('GatewayStreamNotifier', () => {
         isSuccess: true,
         payload: {
           parentMessageId: 'msg-1',
-          toolCalling: { apiName: 'crawlSinglePage', identifier: 'lobe-web-browsing' },
+          toolCalling: { apiName: 'crawlSinglePage', identifier: 'northcx-web-browsing' },
         },
         result,
       };
@@ -124,7 +124,7 @@ describe('GatewayStreamNotifier', () => {
     it('keeps a shell result body, whose renderer-side hook parses it', async () => {
       const data = {
         isSuccess: true,
-        payload: { toolCalling: { apiName: 'runCommand', identifier: 'lobe-local-system' } },
+        payload: { toolCalling: { apiName: 'runCommand', identifier: 'northcx-local-system' } },
         result: { content: 'Switched to branch feat/x', state: { exitCode: 0 }, success: true },
       };
 

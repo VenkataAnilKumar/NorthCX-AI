@@ -4,14 +4,14 @@ import pMap from 'p-map';
 
 import { WidgetModel } from '@/database/models/widget';
 import type { WidgetRow, WidgetRunRow, WidgetVersionRow } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { GoalSubscriptionService } from '../goal/subscriptions';
 import { type ExecuteWidgetRunDeps, executeWidgetRunDetailed } from './executeRun';
 import { widgetRunLeaseMs } from './lease';
 import { nextScheduleOccurrence } from './schedule';
 
-const log = debug('lobe-server:widget:scheduler');
+const log = debug('northcx-server:widget:scheduler');
 let subscriptionAfter: string | undefined;
 
 const DEFAULT_TICK_LIMIT = 50;
@@ -96,7 +96,7 @@ const nextOccurrence = (
  * possible lease; each run's own lease (from its version's timeout) decides.
  */
 const findStaleRuns = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   now: Date,
   filter: { limit: number; runId?: string; widgetId?: string },
 ): Promise<RunTarget[]> => {
@@ -112,10 +112,7 @@ const findStaleRuns = async (
 };
 
 /** Take over a stale run (compare-and-set on its lease); undefined when another worker won. */
-const takeOver = async (
-  db: LobeChatDatabase,
-  target: RunTarget,
-): Promise<RunTarget | undefined> => {
+const takeOver = async (db: NorthCXDatabase, target: RunTarget): Promise<RunTarget | undefined> => {
   const run = await WidgetModel.renewRunLease(db, {
     expectedStartedAt: target.run.startedAt,
     runId: target.run.id,
@@ -150,7 +147,7 @@ export type DispatchedWidgetResult =
  * within its lease is left to its worker and the message is acknowledged.
  */
 export const runDispatchedWidget = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   target: WidgetSlotTarget,
   deps: ExecuteWidgetRunDeps,
   options: { now?: Date } = {},
@@ -186,7 +183,7 @@ export const runDispatchedWidget = async (
  * execute it.
  */
 export const resumeDispatchedRun = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   target: Pick<WidgetResumeTarget, 'runId' | 'widgetId'>,
   deps: ExecuteWidgetRunDeps,
   options: { now?: Date } = {},
@@ -224,7 +221,7 @@ export const resumeDispatchedRun = async (
  * stored pattern clears `next_run_at`, parking the widget until it is fixed.
  */
 export const runWidgetSchedulerTick = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   deps: ExecuteWidgetRunDeps,
   options: WidgetTickOptions = {},
 ): Promise<WidgetTickResult> => {

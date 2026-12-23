@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>LobeHub Debug Proxy</title>
+    <title>NorthCX Debug Proxy</title>
     <script type="module">
       globalThis['__DEBUG_PROXY__'] = true;
 
@@ -68,7 +68,7 @@
       // --- 4. 注入 __SERVER_CONFIG__（从线上 SPA route 获取）---
       var locale =
         decodeURIComponent(
-          (document.cookie.match(/(?:^|;\s*)LOBE_LOCALE=([^;]*)/) || [])[1] || '',
+          (document.cookie.match(/(?:^|;\s*)NORTHCX_LOCALE=([^;]*)/) || [])[1] || '',
         ) || 'en-US';
 
       var configReady = fetch('/spa/' + locale + '/chat')
@@ -126,7 +126,7 @@
               // StyleX's dev runtime fetches its CSS root-relative, which here is
               // this page's origin, so swap in the shim that fetches from `host`.
               if (srcPath.indexOf('virtual:stylex:runtime') !== -1) {
-                srcPath = '/@id/virtual:lobe-stylex-dev-css';
+                srcPath = '/@id/virtual:northcx-stylex-dev-css';
               }
               s.src = new URL(srcPath, host).toString();
             } else if (script.textContent) {

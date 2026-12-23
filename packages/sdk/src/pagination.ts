@@ -39,7 +39,7 @@ export const pageItems = (page: Record<string, unknown>): unknown[] => {
  * Walk every page of a cursor-paginated list, yielding its items: pass
  * `nextCursor` back as `cursor` until `hasMore` is false or `nextCursor` null.
  *
- * `method` may be passed unbound (`lobehub.agents.list`): the call carries the
+ * `method` may be passed unbound (`northcx.agents.list`): the call carries the
  * client explicitly.
  */
 export async function* paginate<M extends AnyFn>(

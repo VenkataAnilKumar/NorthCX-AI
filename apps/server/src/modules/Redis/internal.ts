@@ -31,7 +31,7 @@ interface ClientSlot {
 }
 
 // On globalThis so every bundle that inlines this module shares one connection per process.
-const SLOT_KEY = Symbol.for('lobehub.internalRedis.client');
+const SLOT_KEY = Symbol.for('northcx.internalRedis.client');
 type GlobalWithSlot = typeof globalThis & { [SLOT_KEY]?: ClientSlot };
 const globalSlot = globalThis as GlobalWithSlot;
 

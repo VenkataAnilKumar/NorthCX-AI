@@ -1,4 +1,4 @@
-import { type LobeTool } from '@northcx/types';
+import { type NorthCXTool } from '@northcx/types';
 import { z } from 'zod';
 
 import { withScopedPermission } from '@/business/server/trpc-middlewares/rbacPermission';
@@ -26,11 +26,13 @@ const pluginProcedure = wsCompatProcedure.use(serverDatabase).use(async (opts) =
  */
 
 export const pluginRouter = router({
-  getPlugins: wsCompatProcedure.use(serverDatabase).query(async ({ ctx }): Promise<LobeTool[]> => {
-    const pluginModel = new PluginModel(ctx.serverDB, ctx.userId, ctx.workspaceId ?? undefined);
+  getPlugins: wsCompatProcedure
+    .use(serverDatabase)
+    .query(async ({ ctx }): Promise<NorthCXTool[]> => {
+      const pluginModel = new PluginModel(ctx.serverDB, ctx.userId, ctx.workspaceId ?? undefined);
 
-    return redactForeignComposioLinks(await pluginModel.query({ forClient: true }), ctx);
-  }),
+      return redactForeignComposioLinks(await pluginModel.query({ forClient: true }), ctx);
+    }),
 
   removePlugin: pluginProcedure
     .use(withScopedPermission('agent:update'))

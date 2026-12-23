@@ -41,7 +41,7 @@ import type {
   SandboxServiceOptions,
 } from './types';
 
-const log = debug('lobe-server:sandbox:service');
+const log = debug('northcx-server:sandbox:service');
 
 /** `readLocalFile` is the legacy name still used by ComputerRuntime and remote sandboxes. */
 const READ_FILE_TOOL_NAMES = new Set(['readFile', 'readLocalFile']);

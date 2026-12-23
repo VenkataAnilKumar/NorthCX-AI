@@ -48,7 +48,7 @@ describe('AgentAccountRestService workspace isolation', () => {
       agentId: PRIVATE_AGENT,
       capabilities: { receive: true, send: true },
       credential: { apiKey: 'owner-secret' },
-      identifier: 'private@lobe.id',
+      identifier: 'private@mail.example.com',
       kind: 'mail',
       provider: 'user',
     });

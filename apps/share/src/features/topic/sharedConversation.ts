@@ -24,7 +24,7 @@ interface DocumentSharedTopicMessages {
 
 declare global {
   interface Window {
-    __LOBE_SHARED_TOPIC_MESSAGES__?: DocumentSharedTopicMessages;
+    __NORTHCX_SHARED_TOPIC_MESSAGES__?: DocumentSharedTopicMessages;
   }
 }
 
@@ -122,15 +122,15 @@ export const sharedTopicMessagesScript = (topic: SharedTopicTarget) => {
     `var r=fetch(${url},{credentials:'include',headers:${headers}})`,
     `.then(function(res){if(!res.ok)throw new Error(res.status);return res.json()});`,
     `r.catch(function(){});`,
-    `window.__LOBE_SHARED_TOPIC_MESSAGES__={response:r,shareId:${toScriptLiteral(topic.shareId)}};`,
+    `window.__NORTHCX_SHARED_TOPIC_MESSAGES__={response:r,shareId:${toScriptLiteral(topic.shareId)}};`,
   ].join('');
 };
 
 const takeDocumentSharedTopicMessages = (shareId: string) => {
-  const started = window.__LOBE_SHARED_TOPIC_MESSAGES__;
+  const started = window.__NORTHCX_SHARED_TOPIC_MESSAGES__;
   if (started?.shareId !== shareId) return;
 
-  delete window.__LOBE_SHARED_TOPIC_MESSAGES__;
+  delete window.__NORTHCX_SHARED_TOPIC_MESSAGES__;
 
   return started.response.then((body) =>
     toMessageListPage(

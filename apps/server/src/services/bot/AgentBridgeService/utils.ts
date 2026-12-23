@@ -3,7 +3,7 @@ import debug from 'debug';
 
 import type { PlatformClient } from '../platforms';
 
-const log = debug('lobe-server:bot:agent-bridge');
+const log = debug('northcx-server:bot:agent-bridge');
 
 /**
  * `acquireTopicStartReservation` gives up with this message when the topic's
@@ -99,7 +99,7 @@ export async function safeSideEffect(fn: () => Promise<unknown>, label: string):
 }
 
 /**
- * Resolve the `{ platform, channelId }` pair the `lobe-message` tool needs to
+ * Resolve the `{ platform, channelId }` pair the `northcx-message` tool needs to
  * act on the conversation this run is replying in.
  *
  * `PlatformClient.extractChatId` is the decoder each platform already uses for

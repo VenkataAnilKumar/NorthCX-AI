@@ -38,7 +38,7 @@ describe('getLatestCanvasVersion', () => {
 const saved = (canvasId: string, manifestKey: string, extra: Record<string, unknown> = {}) => ({
   content: 'Saved',
   id: `msg_${manifestKey}`,
-  plugin: { apiName: 'updateCanvas', identifier: 'lobe-canvas' },
+  plugin: { apiName: 'updateCanvas', identifier: 'northcx-canvas' },
   pluginState: { canvasId, metadata: { manifestKey } },
   role: 'tool',
   ...extra,
@@ -52,7 +52,7 @@ describe('getLatestSavedManifestKey', () => {
       saved('cvs_1', 'm/b.json'),
       {
         ...saved('cvs_1', 'm/c.json'),
-        plugin: { apiName: 'readCanvas', identifier: 'lobe-canvas' },
+        plugin: { apiName: 'readCanvas', identifier: 'northcx-canvas' },
       },
       { ...saved('cvs_1', 'm/d.json'), plugin: { apiName: 'updateCanvas', identifier: 'other' } },
     ];

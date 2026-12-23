@@ -4,7 +4,7 @@ import { projectToolEndResult } from './projectToolEvent';
 
 const toolEndData = (
   result: Record<string, unknown>,
-  identifier = 'lobe-web-browsing',
+  identifier = 'northcx-web-browsing',
   apiName = 'crawlSinglePage',
 ) => ({
   executionTime: 12,
@@ -35,7 +35,7 @@ describe('projectToolEndResult', () => {
     expect(projected.executionTime).toBe(12);
     expect(projected.payload).toEqual({
       parentMessageId: 'msg-1',
-      toolCalling: { apiName: 'crawlSinglePage', identifier: 'lobe-web-browsing' },
+      toolCalling: { apiName: 'crawlSinglePage', identifier: 'northcx-web-browsing' },
     });
   });
 
@@ -56,7 +56,7 @@ describe('projectToolEndResult', () => {
   // The renderer-side hooks parse a shell result's body to learn the branch a
   // run switched to and the PR it opened. Dropping it loses the topic binding.
   it.each([
-    ['lobe-local-system', 'runCommand'],
+    ['northcx-local-system', 'runCommand'],
     ['claude-code', 'Bash'],
     ['codex', 'command_execution'],
     ['opencode', 'bash'],
@@ -76,28 +76,33 @@ describe('projectToolEndResult', () => {
   });
 
   it.each([
-    ['lobe-agent-documents', 'listDocuments', { documents: [{ id: 'a' }] }, { documentCount: 1 }],
-    ['lobe-user-memory', 'searchUserMemory', { identities: [{ id: 'a' }] }, { resultCount: 1 }],
     [
-      'lobe-local-system',
+      'northcx-agent-documents',
+      'listDocuments',
+      { documents: [{ id: 'a' }] },
+      { documentCount: 1 },
+    ],
+    ['northcx-user-memory', 'searchUserMemory', { identities: [{ id: 'a' }] }, { resultCount: 1 }],
+    [
+      'northcx-local-system',
       'grepContent',
       { matches: ['/a.ts'], pattern: 'x', totalMatches: 1 },
       { pattern: 'x', totalMatches: 1 },
     ],
     [
-      'lobe-cloud-sandbox',
+      'northcx-cloud-sandbox',
       'grepContent',
       { matches: ['/a.ts'], pattern: 'x', totalMatches: 1 },
       { pattern: 'x', totalMatches: 1 },
     ],
     [
-      'lobe-web-browsing',
+      'northcx-web-browsing',
       'search',
       { query: 'x', results: [{ url: 'https://a' }] },
       { query: 'x', resultCount: 1 },
     ],
     [
-      'lobe-knowledge-base',
+      'northcx-knowledge-base',
       'searchKnowledgeBase',
       { chunks: [], fileResults: [{ id: 'f1' }] },
       { resultCount: 1 },

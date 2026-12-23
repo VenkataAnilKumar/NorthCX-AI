@@ -3,7 +3,7 @@ import { inArray } from 'drizzle-orm';
 import { drizzle as drizzleProxy } from 'drizzle-orm/pg-proxy';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { getTestDB } from '../../core/getTestDB';
 import * as schema from '../../schemas';
@@ -13,7 +13,7 @@ import { ChatGroupModel } from '../chatGroup';
 const userId = 'chat-group-coverage-user';
 const otherUserId = 'chat-group-coverage-other';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const chatGroupModel = new ChatGroupModel(serverDB, userId);
 
@@ -81,7 +81,7 @@ describe('ChatGroupModel coverage', () => {
   it('counts 0 blocking groups when the aggregate comes back without a row', async () => {
     const proxyDB = drizzleProxy(async () => ({ rows: [] }), {
       schema,
-    }) as unknown as LobeChatDatabase;
+    }) as unknown as NorthCXDatabase;
     const model = new ChatGroupModel(proxyDB, otherUserId, 'chat-group-coverage-ws');
 
     expect(await model.countGroupsBlockingAgentDemotion('any-agent', userId)).toBe(0);

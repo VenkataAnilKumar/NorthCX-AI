@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createLobeHub, LobeHubConnectionError, LobeHubTimeoutError } from './index';
+import { createNorthCX, NorthCXConnectionError, NorthCXTimeoutError } from './index';
 import { backoffDelay, parseRetryAfter } from './transport';
 
 const ok = () =>
@@ -34,9 +34,9 @@ describe('retries', () => {
 
   it('retries 429 after the Retry-After seconds', async () => {
     const { calls, fetch } = scripted([() => status(429, { 'Retry-After': '2' }), ok]);
-    const lobehub = createLobeHub({ apiKey: 'k', fetch });
+    const northcx = createNorthCX({ apiKey: 'k', fetch });
 
-    const pending = lobehub.agents.list();
+    const pending = northcx.agents.list();
     await vi.advanceTimersByTimeAsync(1999);
     expect(calls).toHaveLength(1);
     await vi.advanceTimersByTimeAsync(1);
@@ -49,10 +49,10 @@ describe('retries', () => {
 
   it('does not retry a streaming POST even though it carries an idempotency key', async () => {
     const { calls, fetch } = scripted([() => status(503), ok]);
-    const lobehub = createLobeHub({ apiKey: 'k', fetch, maxRetries: 3 });
+    const northcx = createNorthCX({ apiKey: 'k', fetch, maxRetries: 3 });
 
     const iterate = async () => {
-      for await (const _ of lobehub.responses.stream(
+      for await (const _ of northcx.responses.stream(
         { input: 'hi', model: 'agt_1' },
         { idempotencyKey: 'run-1' },
       )) {
@@ -67,10 +67,10 @@ describe('retries', () => {
 
   it('backs off exponentially on 5xx and gives up after maxRetries', async () => {
     const { calls, fetch } = scripted([() => status(503)]);
-    const lobehub = createLobeHub({ apiKey: 'k', fetch, maxRetries: 3 });
+    const northcx = createNorthCX({ apiKey: 'k', fetch, maxRetries: 3 });
     vi.spyOn(Math, 'random').mockReturnValue(0.5); // no jitter
 
-    const pending = lobehub.agents.list();
+    const pending = northcx.agents.list();
     await vi.runAllTimersAsync();
     const { error, response } = await pending;
 
@@ -88,9 +88,9 @@ describe('retries', () => {
       if (++attempt < 3) throw new TypeError('fetch failed');
       return ok();
     }) as typeof globalThis.fetch;
-    const lobehub = createLobeHub({ apiKey: 'k', fetch });
+    const northcx = createNorthCX({ apiKey: 'k', fetch });
 
-    const pending = lobehub.agents.delete({ path: { id: 'agt_1' } });
+    const pending = northcx.agents.delete({ path: { id: 'agt_1' } });
     await vi.runAllTimersAsync();
 
     expect((await pending).error).toBeUndefined();
@@ -99,15 +99,15 @@ describe('retries', () => {
 
   it('does not retry 4xx answers other than 408/429', async () => {
     const { calls, fetch } = scripted([() => status(404)]);
-    await createLobeHub({ apiKey: 'k', fetch }).agents.list();
+    await createNorthCX({ apiKey: 'k', fetch }).agents.list();
     expect(calls).toHaveLength(1);
   });
 
   it('honors a per-call maxRetries', async () => {
     const { calls, fetch } = scripted([() => status(500)]);
-    const lobehub = createLobeHub({ apiKey: 'k', fetch, maxRetries: 5 });
+    const northcx = createNorthCX({ apiKey: 'k', fetch, maxRetries: 5 });
 
-    const pending = lobehub.agents.list({ maxRetries: 1 });
+    const pending = northcx.agents.list({ maxRetries: 1 });
     await vi.runAllTimersAsync();
     await pending;
 
@@ -116,7 +116,7 @@ describe('retries', () => {
 
   it('returns the answer instead of waiting out a long Retry-After', async () => {
     const { calls, fetch } = scripted([() => status(429, { 'Retry-After': '3600' }), ok]);
-    const { response } = await createLobeHub({ apiKey: 'k', fetch }).agents.list();
+    const { response } = await createNorthCX({ apiKey: 'k', fetch }).agents.list();
 
     expect(response?.status).toBe(429);
     expect(calls).toHaveLength(1);
@@ -136,13 +136,13 @@ describe('timeout', () => {
   })();
 
   it('fails a request without response headers within `timeout`', async () => {
-    const lobehub = createLobeHub({ apiKey: 'k', fetch: hanging, maxRetries: 0, timeout: 20 });
+    const northcx = createNorthCX({ apiKey: 'k', fetch: hanging, maxRetries: 0, timeout: 20 });
 
-    const { error } = await lobehub.agents.list();
+    const { error } = await northcx.agents.list();
 
-    expect(error).toBeInstanceOf(LobeHubTimeoutError);
-    expect(error).toBeInstanceOf(LobeHubConnectionError);
-    expect((error as unknown as LobeHubTimeoutError).timeout).toBe(20);
+    expect(error).toBeInstanceOf(NorthCXTimeoutError);
+    expect(error).toBeInstanceOf(NorthCXConnectionError);
+    expect((error as unknown as NorthCXTimeoutError).timeout).toBe(20);
   });
 
   it('applies a per-call timeout and retries a timed-out GET', async () => {
@@ -151,9 +151,9 @@ describe('timeout', () => {
       attempts++;
       return attempts === 1 ? hanging(request, init) : Promise.resolve(ok());
     }) as typeof globalThis.fetch;
-    const lobehub = createLobeHub({ apiKey: 'k', fetch, timeout: 60_000 });
+    const northcx = createNorthCX({ apiKey: 'k', fetch, timeout: 60_000 });
 
-    const { error } = await lobehub.agents.list({ timeout: 10 });
+    const { error } = await northcx.agents.list({ timeout: 10 });
 
     expect(error).toBeUndefined();
     expect(attempts).toBe(2);
@@ -166,9 +166,9 @@ describe('timeout', () => {
       return hanging(request, init);
     }) as typeof globalThis.fetch;
     const controller = new AbortController();
-    const lobehub = createLobeHub({ apiKey: 'k', fetch });
+    const northcx = createNorthCX({ apiKey: 'k', fetch });
 
-    const pending = lobehub.agents.list({ signal: controller.signal });
+    const pending = northcx.agents.list({ signal: controller.signal });
     await new Promise((resolve) => setTimeout(resolve, 5));
     expect(attempts).toBe(1);
     controller.abort();
@@ -178,7 +178,7 @@ describe('timeout', () => {
     expect(attempts).toBe(1);
 
     // Aborted before it was sent: never reaches fetch at all.
-    const { error: early } = await lobehub.agents.list({ signal: AbortSignal.abort() });
+    const { error: early } = await northcx.agents.list({ signal: AbortSignal.abort() });
     expect((early as unknown as Error).name).toBe('AbortError');
     expect(attempts).toBe(1);
   });

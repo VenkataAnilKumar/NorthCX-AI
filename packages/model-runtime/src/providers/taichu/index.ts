@@ -4,7 +4,7 @@ import type OpenAI from 'openai';
 import { createOpenAICompatibleRuntime } from '../../core/openaiCompatible';
 import type { ChatStreamPayload } from '../../types';
 
-export const LobeTaichuAI = createOpenAICompatibleRuntime({
+export const NorthCXTaichuAI = createOpenAICompatibleRuntime({
   baseURL: 'https://cloud.zidongtaichu.com/maas/v1',
   chatCompletion: {
     handlePayload: (payload: ChatStreamPayload) => {

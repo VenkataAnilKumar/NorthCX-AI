@@ -35,7 +35,7 @@ import { failHeteroDispatch, heteroErrorResult, settleInOrder } from './utils';
 
 export type { HeteroDispatchDeps, HeteroDispatchInput } from './types';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 /**
  * Stage 3.5 of {@link AiAgentService.execAgent}: heterogeneous-agent early

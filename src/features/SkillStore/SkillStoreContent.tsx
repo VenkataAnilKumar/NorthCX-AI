@@ -8,20 +8,20 @@ import { useToolStore } from '@/store/tool';
 
 import Search from './Search';
 import AddSkillButton from './SkillList/AddSkillButton';
-import LobeHubList from './SkillList/LobeHub';
 import MarketSkillList from './SkillList/MarketSkills';
 import MCPList from './SkillList/MCP';
+import NorthCXList from './SkillList/NorthCX';
 
 export enum SkillStoreTab {
-  LobeHub = 'lobehub',
   MCP = 'mcp',
+  NorthCX = 'northcx',
   Skills = 'skills',
 }
 
 export const SkillStoreContent = () => {
   const { t } = useTranslation('setting');
-  const [activeTab, setActiveTab] = useState<SkillStoreTab>(SkillStoreTab.LobeHub);
-  const [lobehubKeywords, setLobehubKeywords] = useState('');
+  const [activeTab, setActiveTab] = useState<SkillStoreTab>(SkillStoreTab.NorthCX);
+  const [northcxKeywords, setNorthCXKeywords] = useState('');
   const [skillKeywords, setSkillKeywords] = useState('');
   // A tab's list mounts (and fetches) on first open, then stays to keep its scroll and pages.
   const [visited, setVisited] = useState<Set<SkillStoreTab>>(() => new Set([activeTab]));
@@ -34,12 +34,12 @@ export const SkillStoreContent = () => {
   useFetchUninstalledBuiltinTools(true);
 
   const options = [
-    { label: t('skillStore.tabs.lobehub'), value: SkillStoreTab.LobeHub },
+    { label: t('skillStore.tabs.northcx'), value: SkillStoreTab.NorthCX },
     { label: t('skillStore.tabs.skills'), value: SkillStoreTab.Skills },
     { label: t('skillStore.tabs.mcp'), value: SkillStoreTab.MCP },
   ];
 
-  const isLobeHub = activeTab === SkillStoreTab.LobeHub;
+  const isNorthCX = activeTab === SkillStoreTab.NorthCX;
   const isSkills = activeTab === SkillStoreTab.Skills;
   const isMCP = activeTab === SkillStoreTab.MCP;
 
@@ -58,7 +58,7 @@ export const SkillStoreContent = () => {
           <Flexbox flex={1}>
             <Search
               activeTab={activeTab}
-              onLobeHubSearch={setLobehubKeywords}
+              onNorthCXSearch={setNorthCXKeywords}
               onSkillSearch={setSkillKeywords}
             />
           </Flexbox>
@@ -66,8 +66,8 @@ export const SkillStoreContent = () => {
         </Flexbox>
       </Flexbox>
       <Flexbox height={496} style={{ marginBlockEnd: -12, marginInline: -16 }}>
-        <Flexbox flex={1} style={{ display: isLobeHub ? 'flex' : 'none', overflow: 'auto' }}>
-          {visited.has(SkillStoreTab.LobeHub) && <LobeHubList keywords={lobehubKeywords} />}
+        <Flexbox flex={1} style={{ display: isNorthCX ? 'flex' : 'none', overflow: 'auto' }}>
+          {visited.has(SkillStoreTab.NorthCX) && <NorthCXList keywords={northcxKeywords} />}
         </Flexbox>
         <Flexbox flex={1} style={{ display: isSkills ? 'flex' : 'none', overflow: 'auto' }}>
           {visited.has(SkillStoreTab.Skills) && <MarketSkillList keywords={skillKeywords} />}

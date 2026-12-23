@@ -174,7 +174,7 @@ const Tools = ({ agentId, group, onOpenDetail }: Props) => {
     );
   };
 
-  const items: ItemType[] = (['lobehub', 'community', 'custom'] as const).flatMap((source) => {
+  const items: ItemType[] = (['northcx', 'community', 'custom'] as const).flatMap((source) => {
     const children = tools.toolOptions
       .filter((tool) => tool.group === source)
       .map((tool) => ({

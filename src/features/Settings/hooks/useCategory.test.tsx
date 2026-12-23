@@ -337,7 +337,7 @@ describe('settings useCategory automations', () => {
     expect(keys.indexOf(SettingsGroupKey.Resource)).toBe(keys.indexOf(SettingsGroupKey.Data) + 1);
   });
 
-  // Unreleased: the tab follows the `webhook` flag (LOBE-UX-015).
+  // Unreleased: the tab follows the `webhook` flag (NORTHCX-UX-015).
   it('hides Automations while MCP Events is off', () => {
     expect(connectionKeys(false) ?? []).not.toContain(SettingsTabs.Automations);
   });

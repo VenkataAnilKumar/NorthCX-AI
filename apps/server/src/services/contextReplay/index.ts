@@ -20,7 +20,7 @@ import { UserMemoryContextModel } from '@/database/models/userMemory/context';
 import { UserMemoryIdentityModel } from '@/database/models/userMemory/identity';
 import { UserPersonaModel } from '@/database/models/userMemory/persona';
 import { UserMemoryPreferenceModel } from '@/database/models/userMemory/preference';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import {
   assertCanViewMessageTargets,
   assertCanViewTopicTargets,
@@ -32,7 +32,7 @@ import { canPerformResourceAction, getResourceMeta } from '@/server/services/res
 
 interface ReplayAccessContext {
   agentId?: string;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   shareVisitor?: AgentShareVisitorContext;
   topicId?: string;
   userId: string;

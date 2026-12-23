@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AgentDocumentModel } from '@/database/models/agentDocuments';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { DocumentService } from '../document';
 import { AgentDocumentsService } from './index';
@@ -72,7 +72,7 @@ describe('AgentDocumentsService writes to a document in a live room', () => {
   it('puts a full rewrite into the room instead of the row', async () => {
     writePageBodyThroughRoom.mockResolvedValue(true);
 
-    await new AgentDocumentsService({} as LobeChatDatabase, 'user-1').replaceDocumentContentById(
+    await new AgentDocumentsService({} as NorthCXDatabase, 'user-1').replaceDocumentContentById(
       'agent-doc-1',
       'new',
       'agent-1',
@@ -92,7 +92,7 @@ describe('AgentDocumentsService writes to a document in a live room', () => {
   it('writes the row as before when the document has no live room', async () => {
     writePageBodyThroughRoom.mockResolvedValue(false);
 
-    await new AgentDocumentsService({} as LobeChatDatabase, 'user-1').replaceDocumentContentById(
+    await new AgentDocumentsService({} as NorthCXDatabase, 'user-1').replaceDocumentContentById(
       'agent-doc-1',
       'new',
       'agent-1',
@@ -108,7 +108,7 @@ describe('AgentDocumentsService writes to a document in a live room', () => {
   it('puts an upsert of an existing document into the room', async () => {
     writePageBodyThroughRoom.mockResolvedValue(true);
 
-    await new AgentDocumentsService({} as LobeChatDatabase, 'user-1').upsertDocumentByFilename({
+    await new AgentDocumentsService({} as NorthCXDatabase, 'user-1').upsertDocumentByFilename({
       agentId: 'agent-1',
       content: 'new',
       filename: 'doc.md',

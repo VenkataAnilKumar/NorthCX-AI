@@ -46,7 +46,7 @@ describe('FollowUpActionService.extract', () => {
 
   it('preserves the originating mobile request through the router and service', async () => {
     const { followUpActionRouter } = await import('@/server/routers/lambda/followUpAction');
-    const userAgent = 'LobeHub-Mobile/ios-v1.0.5';
+    const userAgent = 'NorthCX-Mobile/ios-v1.0.5';
     queryFindFirstSpy.mockResolvedValue({ id: FOUND_MSG, content: 'Choose a next step.' });
     runtimeMock.generateObject.mockImplementation(async (_payload, options) => {
       if (options.metadata.userAgent !== userAgent) throw new Error('Missing request identity');

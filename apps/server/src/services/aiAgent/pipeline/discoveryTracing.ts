@@ -16,7 +16,7 @@ export const traceDiscoveryStage = createStageTracer('tool_discovery');
  * timeout is indistinguishable from "nothing to discover".
  */
 export const markDegradedStage = (span: Span, failureCount: number, failedWhat: string) => {
-  span.setAttribute('lobehub.tool_discovery.failure_count', failureCount);
+  span.setAttribute('northcx.tool_discovery.failure_count', failureCount);
   if (failureCount > 0) {
     span.setStatus({
       code: SpanStatusCode.ERROR,

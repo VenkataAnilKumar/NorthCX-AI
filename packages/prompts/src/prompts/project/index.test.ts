@@ -152,7 +152,7 @@ describe('buildProjectContextPrompt', () => {
         envNames: ['REGION'],
         notes: 'dev needs 8 GB of memory',
         repositories: [
-          { ref: 'main', setupCommand: 'pnpm i', url: 'https://github.com/lobehub/lobe-pet' },
+          { ref: 'main', setupCommand: 'pnpm i', url: 'https://github.com/northcx/northcx-pet' },
         ],
       },
       runners: [
@@ -173,7 +173,9 @@ describe('buildProjectContextPrompt', () => {
     );
     expect(prompt).toMatch(/ {2}2\. Cloud sandbox/);
     expect(prompt).toContain('3. Device "Lin-PC" (presence unknown)');
-    expect(prompt).toContain('    - https://github.com/lobehub/lobe-pet (ref main; setup: pnpm i)');
+    expect(prompt).toContain(
+      '    - https://github.com/northcx/northcx-pet (ref main; setup: pnpm i)',
+    );
     expect(prompt).toContain('<setup>pnpm install</setup>');
     expect(prompt).toContain('<variables only_in="cloud sandbox">REGION</variables>');
     expect(prompt).toContain('dev needs 8 GB of memory');
@@ -222,7 +224,7 @@ describe('HETERO_ARTBOARD_RULES', () => {
     expect(HETERO_ARTBOARD_RULES.endsWith('</artboard_rules>')).toBe(true);
     expect(HETERO_ARTBOARD_RULES).toContain('claude.ai Artifact');
     expect(HETERO_ARTBOARD_RULES).toContain('lh artboard files write');
-    expect(HETERO_ARTBOARD_RULES).toContain('LOBEHUB_CLI');
+    expect(HETERO_ARTBOARD_RULES).toContain('NORTHCX_CLI');
   });
 
   it("asks for the artboard's link in the reply so the app can open it", () => {

@@ -97,7 +97,7 @@ export const agentTitleSql = () =>
 export const listedAgentWhere = (): SQL =>
   or(not(eq(agents.virtual, true)), eq(agents.slug, INBOX_SESSION_ID)) as SQL;
 
-/** Search text compared loosely: case and whitespace ignored, so "lobe ai" finds "LobeAI". */
+/** Search text compared loosely: case and whitespace ignored, so "northcx ai" finds "NorthCXAI". */
 const compactSearchText = (value: string) => value.toLowerCase().replaceAll(/\s+/g, '');
 
 /**

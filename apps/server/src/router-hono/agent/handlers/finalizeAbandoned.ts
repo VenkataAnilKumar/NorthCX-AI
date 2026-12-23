@@ -6,7 +6,7 @@ import { AbandonOperationService } from '@/server/services/agentRuntime';
 
 import { resumeAbandonedParent } from './resumeAbandonedParent';
 
-const log = debug('lobe-server:agent:finalize-abandoned');
+const log = debug('northcx-server:agent:finalize-abandoned');
 
 /**
  * Reverse-trigger finalization for an operation whose Vercel function was

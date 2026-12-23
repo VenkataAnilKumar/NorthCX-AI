@@ -76,7 +76,7 @@ const renderInspector = (args: Partial<EditTaskParams>) =>
     <EditTaskInspector
       apiName="editTask"
       args={{ identifier: 'T-1', ...args }}
-      identifier="lobe-task"
+      identifier="northcx-task"
     />,
   );
 
@@ -115,18 +115,18 @@ describe('EditTaskInspector', () => {
   });
 
   it('renders the resolved agent name instead of the raw assignee id', () => {
-    mocks.agentMetaById.agt_lobe = {
-      avatar: 'lobe-avatar',
+    mocks.agentMetaById.agt_northcx = {
+      avatar: 'northcx-avatar',
       backgroundColor: '#123456',
-      title: 'Lobe AI',
+      title: 'NorthCX AI',
     };
 
-    renderInspector({ assigneeAgentId: 'agt_lobe' });
+    renderInspector({ assigneeAgentId: 'agt_northcx' });
 
-    expect(screen.getByTestId('assignee-avatar').dataset.agentId).toBe('agt_lobe');
+    expect(screen.getByTestId('assignee-avatar').dataset.agentId).toBe('agt_northcx');
     expect(screen.getByTestId('assignee-avatar').dataset.fallbackToDefault).toBe('false');
-    expect(screen.getByText('Lobe AI')).toBeTruthy();
-    expect(screen.queryByText('agt_lobe')).toBeNull();
+    expect(screen.getByText('NorthCX AI')).toBeTruthy();
+    expect(screen.queryByText('agt_northcx')).toBeNull();
   });
 });
 

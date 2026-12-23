@@ -32,7 +32,7 @@ export const DURATION_LABEL_KEY: Record<string, string> = {
 };
 
 const styles = stylex.create({
-  footer: { paddingBlock: densityTokens['--lobe-density-card-padding'], paddingInline: 24 },
+  footer: { paddingBlock: densityTokens['--northcx-density-card-padding'], paddingInline: 24 },
 });
 
 interface GrantExecContentProps {

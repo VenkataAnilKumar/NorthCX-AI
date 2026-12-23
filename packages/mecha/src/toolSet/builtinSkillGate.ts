@@ -1,10 +1,10 @@
 import {
   AgentBrowserIdentifier,
   ArtifactsIdentifier,
-  LobeHubIdentifier,
+  NorthCXIdentifier,
 } from '@northcx/builtin-skills/manifests';
 import { BRANDING_CLI_PACKAGE } from '@northcx/business-const';
-import { type LobeAgentChatConfig, resolveToolMode } from '@northcx/types';
+import { type NorthCXAgentChatConfig, resolveToolMode } from '@northcx/types';
 
 // #23412 changed an absent builtin skill preference from Auto to off. Older
 // clients did not write an entry even when a user explicitly chose Auto.
@@ -12,7 +12,7 @@ const SKILL_OPT_IN_SINCE = Date.parse('2026-11-18T15:53:51Z');
 export const legacyBuiltinSkillIds: readonly string[] = [
   AgentBrowserIdentifier,
   ArtifactsIdentifier,
-  LobeHubIdentifier,
+  NorthCXIdentifier,
 ];
 
 /** Only the bundled skills that used to have a library uninstall action need this fallback. */
@@ -25,7 +25,7 @@ export const getLegacyDisabledBuiltinSkillIds = (
 const noImplicitSkills: readonly string[] = [];
 
 export type SkillDiscoveryChatConfig = Pick<
-  LobeAgentChatConfig,
+  NorthCXAgentChatConfig,
   'enableAgentMode' | 'skillActivateMode' | 'toolMode'
 >;
 
@@ -64,7 +64,7 @@ export const isBuiltinSkillEnabled = (
   environment: BuiltinSkillEnvironment,
 ): boolean => {
   // Teaches the command-line tool, so it is no use without one.
-  if (skillId === LobeHubIdentifier && !BRANDING_CLI_PACKAGE) return false;
+  if (skillId === NorthCXIdentifier && !BRANDING_CLI_PACKAGE) return false;
   if (DEVICE_ONLY_BUILTIN_SKILLS.has(skillId)) return environment.canExecuteOnDevice;
   return true;
 };

@@ -15,7 +15,7 @@ describe('resolveImageModelSelection', () => {
   it('prefers the default model on the default provider', () => {
     expect(
       resolveImageModelSelection([
-        provider('lobehub', DEFAULT_AI_IMAGE_MODEL),
+        provider('northcx', DEFAULT_AI_IMAGE_MODEL),
         provider(DEFAULT_AI_IMAGE_PROVIDER, 'imagen-4', DEFAULT_AI_IMAGE_MODEL),
       ]),
     ).toEqual({ model: DEFAULT_AI_IMAGE_MODEL, provider: DEFAULT_AI_IMAGE_PROVIDER });
@@ -25,9 +25,9 @@ describe('resolveImageModelSelection', () => {
     expect(
       resolveImageModelSelection([
         provider('openai', 'gpt-image-2'),
-        provider('lobehub', 'gpt-image-2', DEFAULT_AI_IMAGE_MODEL),
+        provider('northcx', 'gpt-image-2', DEFAULT_AI_IMAGE_MODEL),
       ]),
-    ).toEqual({ model: DEFAULT_AI_IMAGE_MODEL, provider: 'lobehub' });
+    ).toEqual({ model: DEFAULT_AI_IMAGE_MODEL, provider: 'northcx' });
   });
 
   it('falls back to the first enabled model when no provider serves the default model', () => {
@@ -42,7 +42,7 @@ describe('resolveImageModelSelection', () => {
   });
 
   it('finds the first provider serving an explicit model', () => {
-    const providers = [provider('openai', 'gpt-image-2'), provider('lobehub', 'gpt-image-2')];
+    const providers = [provider('openai', 'gpt-image-2'), provider('northcx', 'gpt-image-2')];
 
     expect(resolveImageModelSelection(providers, { model: 'gpt-image-2' })).toEqual({
       model: 'gpt-image-2',
@@ -52,15 +52,15 @@ describe('resolveImageModelSelection', () => {
   });
 
   it('applies the default rule within an explicit provider', () => {
-    const providers = [provider('lobehub', DEFAULT_AI_IMAGE_MODEL), provider('fal', 'flux-dev')];
+    const providers = [provider('northcx', DEFAULT_AI_IMAGE_MODEL), provider('fal', 'flux-dev')];
 
     expect(resolveImageModelSelection(providers, { provider: 'fal' })).toEqual({
       model: 'flux-dev',
       provider: 'fal',
     });
-    expect(resolveImageModelSelection(providers, { provider: 'lobehub' })).toEqual({
+    expect(resolveImageModelSelection(providers, { provider: 'northcx' })).toEqual({
       model: DEFAULT_AI_IMAGE_MODEL,
-      provider: 'lobehub',
+      provider: 'northcx',
     });
     expect(resolveImageModelSelection(providers, { provider: 'openai' })).toBeUndefined();
   });

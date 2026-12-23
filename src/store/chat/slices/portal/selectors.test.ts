@@ -685,7 +685,7 @@ describe('chatDockSelectors', () => {
           'test-id_null': [
             {
               id: 'test-id',
-              content: `<lobeArtifact type="text">${artifactContent}</lobeArtifact>`,
+              content: `<northcxArtifact type="text">${artifactContent}</northcxArtifact>`,
               createdAt: Date.now(),
               updatedAt: Date.now(),
               role: 'user',
@@ -712,11 +712,11 @@ describe('chatDockSelectors', () => {
           'test-id_null': [
             {
               id: 'test-id',
-              content: `<lobeArtifact type="text/html">
+              content: `<northcxArtifact type="text/html">
 \`\`\`html
 ${htmlContent}
 \`\`\`
-</lobeArtifact>`,
+</northcxArtifact>`,
               createdAt: Date.now(),
               updatedAt: Date.now(),
               role: 'user',
@@ -738,7 +738,7 @@ ${htmlContent}
           'test-id_null': [
             {
               id: 'test-id',
-              content: `<lobeArtifact type="text/html">
+              content: `<northcxArtifact type="text/html">
 \`\`\`html
 ${htmlContent}`,
               createdAt: Date.now(),
@@ -760,7 +760,7 @@ ${htmlContent}`,
           'test-id_null': [
             {
               id: 'test-id',
-              content: `<lobeArtifact identifier="first" type="text">${content1}</lobeArtifact>\n\n<lobeArtifact identifier="second" type="text">${content2}</lobeArtifact>`,
+              content: `<northcxArtifact identifier="first" type="text">${content1}</northcxArtifact>\n\n<northcxArtifact identifier="second" type="text">${content2}</northcxArtifact>`,
               createdAt: Date.now(),
               updatedAt: Date.now(),
               role: 'user',
@@ -779,7 +779,7 @@ ${htmlContent}`,
           'test-id_null': [
             {
               id: 'test-id',
-              content: `<lobeArtifact identifier="real" type="text">Real content</lobeArtifact>`,
+              content: `<northcxArtifact identifier="real" type="text">Real content</northcxArtifact>`,
               createdAt: Date.now(),
               updatedAt: Date.now(),
               role: 'user',
@@ -797,7 +797,7 @@ ${htmlContent}`,
           'test-id_null': [
             {
               id: 'test-id',
-              content: `<lobeArtifact identifier="done" type="text">Done</lobeArtifact>\n\n<lobeArtifact identifier="wip" type="text">Still generating...`,
+              content: `<northcxArtifact identifier="done" type="text">Done</northcxArtifact>\n\n<northcxArtifact identifier="wip" type="text">Still generating...`,
               createdAt: Date.now(),
               updatedAt: Date.now(),
               role: 'user',
@@ -816,7 +816,7 @@ ${htmlContent}`,
           'test-id_null': [
             {
               id: 'test-id',
-              content: `<lobeArtifact identifier="test+id(1)[2]" type="text">Special content</lobeArtifact>`,
+              content: `<northcxArtifact identifier="test+id(1)[2]" type="text">Special content</northcxArtifact>`,
               createdAt: Date.now(),
               updatedAt: Date.now(),
               role: 'user',
@@ -838,7 +838,7 @@ ${htmlContent}`,
           'test-id_null': [
             {
               id: 'test-id',
-              content: `<lobeArtifact identifier="a" type="text">${content1}</lobeArtifact>\n\n<lobeArtifact identifier="b" type="text">Second</lobeArtifact>`,
+              content: `<northcxArtifact identifier="a" type="text">${content1}</northcxArtifact>\n\n<northcxArtifact identifier="b" type="text">Second</northcxArtifact>`,
               createdAt: Date.now(),
               updatedAt: Date.now(),
               role: 'user',
@@ -858,7 +858,7 @@ ${htmlContent}`,
           'test-id_null': [
             {
               id: 'test-id',
-              content: '<lobeArtifact type="text">Test content',
+              content: '<northcxArtifact type="text">Test content',
               createdAt: Date.now(),
               updatedAt: Date.now(),
               role: 'user',
@@ -876,7 +876,7 @@ ${htmlContent}`,
           'test-id_null': [
             {
               id: 'test-id',
-              content: '<lobeArtifact type="text">Test content</lobeArtifact>',
+              content: '<northcxArtifact type="text">Test content</northcxArtifact>',
               createdAt: Date.now(),
               updatedAt: Date.now(),
               role: 'user',
@@ -913,7 +913,7 @@ ${htmlContent}`,
             {
               id: 'test-id',
               content:
-                '<lobeArtifact identifier="a" type="text">A</lobeArtifact>\n\n<lobeArtifact identifier="b" type="text">B</lobeArtifact>',
+                '<northcxArtifact identifier="a" type="text">A</northcxArtifact>\n\n<northcxArtifact identifier="b" type="text">B</northcxArtifact>',
               createdAt: Date.now(),
               updatedAt: Date.now(),
               role: 'user',
@@ -932,7 +932,7 @@ ${htmlContent}`,
           'test-id_null': [
             {
               id: 'test-id',
-              content: '<lobeArtifact identifier="exists" type="text">Content</lobeArtifact>',
+              content: '<northcxArtifact identifier="exists" type="text">Content</northcxArtifact>',
               createdAt: Date.now(),
               updatedAt: Date.now(),
               role: 'user',
@@ -951,7 +951,7 @@ ${htmlContent}`,
             {
               id: 'test-id',
               content:
-                '<lobeArtifact identifier="done" type="text">Content 1</lobeArtifact>\n\n<lobeArtifact identifier="generating" type="text">Content 2 still going',
+                '<northcxArtifact identifier="done" type="text">Content 1</northcxArtifact>\n\n<northcxArtifact identifier="generating" type="text">Content 2 still going',
               createdAt: Date.now(),
               updatedAt: Date.now(),
               role: 'user',

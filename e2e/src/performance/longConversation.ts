@@ -138,7 +138,7 @@ export const buildLongConversationRows = (
       apiName: 'runCommand',
       arguments: JSON.stringify({ command: 'ls -la src', description: 'List source files' }),
       id: toolCallId,
-      identifier: 'lobe-cloud-sandbox',
+      identifier: 'northcx-cloud-sandbox',
       type: 'builtin',
     };
     push('assistant', '', [toolCall]);

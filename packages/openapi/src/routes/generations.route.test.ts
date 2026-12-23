@@ -154,11 +154,11 @@ const WORKSPACE = 'r6-gen-ws';
 const OTHER_WORKSPACE = 'r6-gen-other-ws';
 
 const KEYS = {
-  chatOnly: 'sk-lh-r6genchatonly001',
-  ownerRead: 'sk-lh-r6genownerread01',
-  ownerWrite: 'sk-lh-r6genownerwrite1',
-  stranger: 'sk-lh-r6genstranger001',
-  workspace: 'sk-lh-r6genworkspace01',
+  chatOnly: 'sk-ncx-r6genchatonly001',
+  ownerRead: 'sk-ncx-r6genownerread01',
+  ownerWrite: 'sk-ncx-r6genownerwrite1',
+  stranger: 'sk-ncx-r6genstranger001',
+  workspace: 'sk-ncx-r6genworkspace01',
 } as const;
 
 const call = (

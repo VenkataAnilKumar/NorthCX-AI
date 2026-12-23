@@ -1,12 +1,12 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from 'vitest';
 
-import { LobeReplicateAI } from './index';
+import { NorthCXReplicateAI } from './index';
 
 const { mockSsrfSafeFetch } = vi.hoisted(() => ({ mockSsrfSafeFetch: vi.fn() }));
 vi.mock('@northcx/ssrf-safe-fetch', () => ({ ssrfSafeFetch: mockSsrfSafeFetch }));
 
-describe('LobeReplicateAI createImage', () => {
+describe('NorthCXReplicateAI createImage', () => {
   it('releases the unread body when a local reference image fails to download', async () => {
     const cancel = vi.fn();
     mockSsrfSafeFetch.mockResolvedValue(
@@ -14,7 +14,7 @@ describe('LobeReplicateAI createImage', () => {
         status: 502,
       }),
     );
-    const runtime = new LobeReplicateAI({ apiKey: 'test-key' });
+    const runtime = new NorthCXReplicateAI({ apiKey: 'test-key' });
 
     await expect(
       runtime.createImage({

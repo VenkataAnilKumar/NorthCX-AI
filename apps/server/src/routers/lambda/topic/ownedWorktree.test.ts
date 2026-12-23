@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { topics, workspaces } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import type { ChatTopicMetadata } from '@northcx/types';
@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanupTestUser, createTestUser } from '../__tests__/integration/setup';
 
 // Opened once: a first PGlite boot inside a hook can outlast the hook timeout.
-const testDB: LobeChatDatabase = await getTestDB();
+const testDB: NorthCXDatabase = await getTestDB();
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
@@ -31,7 +31,7 @@ vi.mock('@/server/services/worktreeCleanup', () => ({
 
 const { topicRouter } = await import('./index');
 
-const WT = '/Users/me/.lobehub/worktrees/repo-1a2b3c4d/quiet-hill';
+const WT = '/Users/me/.northcx/worktrees/repo-1a2b3c4d/quiet-hill';
 
 /**
  * "Discard changes and delete" force-removes a worktree's uncommitted work, so
@@ -63,7 +63,7 @@ describe('topic.discardOwnedWorktree authorization', () => {
     const metadata: ChatTopicMetadata = {
       ownedWorktrees: [
         {
-          branch: 'lobehub/quiet-hill',
+          branch: 'northcx/quiet-hill',
           cleanup: { at: 'x', dirtyFiles: 2, state: 'keptDirty', trigger: 'archived' },
           createdAt: 'y',
           ...(deviceId && { deviceId }),

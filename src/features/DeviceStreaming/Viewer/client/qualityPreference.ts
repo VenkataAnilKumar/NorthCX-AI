@@ -1,6 +1,6 @@
 import type { StreamQuality } from '@northcx/electron-client-ipc/streaming';
 
-const KEY_PREFIX = 'lobehub:streaming:quality:';
+const KEY_PREFIX = 'northcx:streaming:quality:';
 
 /** What the menu offers, best first. */
 export const RESOLUTIONS = [1440, 1080, 720];

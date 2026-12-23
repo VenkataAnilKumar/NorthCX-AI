@@ -17,7 +17,7 @@ import { buildClientLlmWaitResumeContext } from '@/server/modules/AgentRuntime/l
 import { type AgentExecutionParams } from '../../types';
 import type { AgentRuntimeServiceContext } from '../types';
 
-const log = debug('lobe-server:agent-runtime-service');
+const log = debug('northcx-server:agent-runtime-service');
 
 /**
  * Decision points after which the agent calls the LLM again: the tool (or

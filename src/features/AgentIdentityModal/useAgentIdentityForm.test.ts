@@ -156,7 +156,7 @@ describe('useAgentIdentityForm', () => {
 
   describe('builtin agents', () => {
     beforeEach(() => {
-      mocks.agentMap = { 'agent-a': { slug: 'inbox', title: 'Lobe AI' } };
+      mocks.agentMap = { 'agent-a': { slug: 'inbox', title: 'NorthCX AI' } };
     });
 
     it('locks the slug of a builtin agent', () => {
@@ -188,7 +188,7 @@ describe('useAgentIdentityForm', () => {
       expect(mocks.updateAgentMeta).toHaveBeenCalledExactlyOnceWith('agent-a', {
         description: '',
         name: '',
-        title: 'Lobe AI',
+        title: 'NorthCX AI',
       });
       expect(onSaved).toHaveBeenCalled();
     });

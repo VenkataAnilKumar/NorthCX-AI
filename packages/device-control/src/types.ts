@@ -356,7 +356,7 @@ export interface PrepareSkillDirectoryResult {
 export interface SkillDirectoryDeps {
   /** Fetch used to download skill archives. Desktop injects Electron's `net` fetch (proxy-aware); defaults to global `fetch`. */
   fetchSkillArchive?: (url: string) => Promise<Response>;
-  /** Skill zip cache root. Desktop: `<appStoragePath>/file-storage/skills`; defaults to `~/.lobehub/skills`. */
+  /** Skill zip cache root. Desktop: `<appStoragePath>/file-storage/skills`; defaults to `~/.northcx/skills`. */
   skillCacheRoot?: string;
 }
 
@@ -453,7 +453,7 @@ export interface DeviceSecretRpcDeps {
 
 export interface DeviceControlDeps extends SkillDirectoryDeps, WorkspaceScanDeps {
   /**
-   * The agent-credential store (`~/.lobehub/agent-credentials`) file RPCs must
+   * The agent-credential store (`~/.northcx/agent-credentials`) file RPCs must
    * never enter. Defaults to the OS home's store; the desktop passes the one
    * under Electron's home path.
    */

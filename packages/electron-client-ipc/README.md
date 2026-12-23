@@ -1,6 +1,6 @@
 # @northcx/electron-client-ipc
 
-This package is a client-side toolkit for handling IPC (Inter-Process Communication) in LobeHub's Electron environment.
+This package is a client-side toolkit for handling IPC (Inter-Process Communication) in NorthCX's Electron environment.
 
 ## Introduction
 
@@ -46,28 +46,3 @@ This separated package design follows the principle of separation of concerns, e
 - IPC communication interfaces are clear and maintainable
 - Client-side and server-side code are decoupled
 - TypeScript type definitions are shared, ensuring type safety
-
-## 🤝 Contribution
-
-IPC communication needs vary across different use cases and platforms. We welcome community contributions to improve and extend the IPC functionality. You can participate in improvements through:
-
-### How to Contribute
-
-1. **Bug Reports**: Report issues with IPC communication or type definitions
-2. **Feature Requests**: Suggest new IPC methods or improvements to existing interfaces
-3. **Code Contributions**: Submit pull requests for bug fixes or new features
-
-### Contribution Process
-
-1. Fork the [LobeHub repository](https://github.com/lobehub/lobe-chat)
-2. Make your changes to the IPC client package
-3. Submit a Pull Request describing:
-
-- The problem being solved
-- Implementation details
-- Test cases or usage examples
-- Impact on existing functionality
-
-## 📌 Note
-
-This is an internal module of LobeHub (`"private": true`), designed specifically for LobeHub and not published as a standalone package.

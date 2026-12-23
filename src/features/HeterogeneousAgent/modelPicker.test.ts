@@ -1,4 +1,4 @@
-import type { LobeDefaultAiModelListItem } from 'model-bank';
+import type { NorthCXDefaultAiModelListItem } from 'model-bank';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -12,11 +12,11 @@ const catalogItem = (partial: {
   displayName?: string;
   id: string;
   providerId: string;
-}): LobeDefaultAiModelListItem =>
+}): NorthCXDefaultAiModelListItem =>
   ({
     abilities: {},
     ...partial,
-  }) as LobeDefaultAiModelListItem;
+  }) as NorthCXDefaultAiModelListItem;
 
 describe('resolveServerDefaultAgentModels', () => {
   it('returns an empty list when an older server omits the requested agent entry', () => {
@@ -33,10 +33,10 @@ describe('resolveServerDefaultAgentModels', () => {
 });
 
 describe('resolveServerDefaultModelMeta', () => {
-  it('prefers the LobeHub catalog entry over another provider with the same id', () => {
+  it('prefers the NorthCX catalog entry over another provider with the same id', () => {
     const meta = resolveServerDefaultModelMeta('gpt-5.6', [
       catalogItem({ displayName: 'OpenAI GPT', id: 'gpt-5.6', providerId: 'openai' }),
-      catalogItem({ displayName: 'GPT-5.6', id: 'gpt-5.6', providerId: 'lobehub' }),
+      catalogItem({ displayName: 'GPT-5.6', id: 'gpt-5.6', providerId: 'northcx' }),
     ]);
 
     expect(meta?.displayName).toBe('GPT-5.6');
@@ -70,7 +70,7 @@ describe('buildServerDefaultModelOptions', () => {
   it('puts the catalog display name on Select title for the closed trigger', () => {
     const options = buildServerDefaultModelOptions(
       [{ model: 'gpt-5.6' }],
-      [catalogItem({ displayName: 'GPT-5.6', id: 'gpt-5.6', providerId: 'lobehub' })],
+      [catalogItem({ displayName: 'GPT-5.6', id: 'gpt-5.6', providerId: 'northcx' })],
     );
 
     expect(options[0]).toMatchObject({ title: 'GPT-5.6', value: 'gpt-5.6' });

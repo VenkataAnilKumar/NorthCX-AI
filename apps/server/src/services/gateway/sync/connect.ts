@@ -42,7 +42,7 @@ const sampleIds = (ids: string[], limit: number): Set<string> => {
   return picked;
 };
 
-const log = debug('lobe-server:service:gateway');
+const log = debug('northcx-server:service:gateway');
 
 /**
  * Phase 2 for one host: `desired − actual → connect`. Every host has already

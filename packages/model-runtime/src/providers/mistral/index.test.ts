@@ -1,15 +1,15 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { LobeMistralAI, params } from './index';
+import { NorthCXMistralAI, params } from './index';
 
 // Mock the console.error to avoid polluting test output
 vi.spyOn(console, 'error').mockImplementation(() => {});
 
-let instance: InstanceType<typeof LobeMistralAI>;
+let instance: InstanceType<typeof NorthCXMistralAI>;
 
 beforeEach(() => {
-  instance = new LobeMistralAI({ apiKey: 'test' });
+  instance = new NorthCXMistralAI({ apiKey: 'test' });
 
   vi.spyOn(instance['client'].chat.completions, 'create').mockResolvedValue(
     new ReadableStream() as any,
@@ -20,7 +20,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-describe('LobeMistralAI - custom features', () => {
+describe('NorthCXMistralAI - custom features', () => {
   describe('Debug Configuration', () => {
     it('should disable debug by default', () => {
       delete process.env.DEBUG_MISTRAL_CHAT_COMPLETION;
@@ -355,7 +355,7 @@ describe('LobeMistralAI - custom features', () => {
       const models = await params.models({ client: mockClient as any });
 
       expect(models).toHaveLength(1);
-      // Should have displayName and enabled from LOBE_DEFAULT_MODEL_LIST
+      // Should have displayName and enabled from NORTHCX_DEFAULT_MODEL_LIST
       expect(models[0].displayName).toBeDefined();
     });
 
@@ -407,7 +407,7 @@ describe('LobeMistralAI - custom features', () => {
 
       expect(models).toHaveLength(1);
       expect(models[0].id).toBe('MISTRAL-LARGE-LATEST');
-      // Should match with lowercase in LOBE_DEFAULT_MODEL_LIST
+      // Should match with lowercase in NORTHCX_DEFAULT_MODEL_LIST
       expect(models[0].displayName).toBeDefined();
     });
 
@@ -430,7 +430,7 @@ describe('LobeMistralAI - custom features', () => {
 
       expect(models).toHaveLength(1);
       expect(models[0]).toHaveProperty('reasoning');
-      // reasoning should be false unless specified in LOBE_DEFAULT_MODEL_LIST
+      // reasoning should be false unless specified in NORTHCX_DEFAULT_MODEL_LIST
       expect(models[0].reasoning).toBe(false);
     });
 

@@ -1,5 +1,5 @@
 /**
- * Result of `LobeRuntimeAI.checkCredentials`: the key was accepted.
+ * Result of `NorthCXRuntimeAI.checkCredentials`: the key was accepted.
  * A rejected key throws an `AgentRuntimeError` instead.
  */
 export interface CheckCredentialsResult {

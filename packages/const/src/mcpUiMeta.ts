@@ -115,7 +115,7 @@ export const resolveMcpUiToolMeta = (input: unknown, enabled = true): McpUiToolM
   // Merge declared fields before validation: an invalid override is discarded, never resurrected.
   const extension = {
     ...(meta?.['openai/ui'] as object),
-    ...(meta?.['lobehub/ui'] as object),
+    ...(meta?.['northcx/ui'] as object),
   } as Record<string, unknown>;
   const mode = displayMode(extension.preferredModelDisplayMode);
   if (mode === 'inline' || mode === 'fullscreen') result.preferredModelDisplayMode = mode;
@@ -161,7 +161,7 @@ export const resolveMcpUiResourceMeta = (input: unknown): McpUiResourceMeta => {
   if (typeof border === 'boolean') result.prefersBorder = border;
   const extension = {
     ...(meta?.['openai/ui'] as object),
-    ...(meta?.['lobehub/ui'] as object),
+    ...(meta?.['northcx/ui'] as object),
   } as Record<string, unknown>;
   const mode = displayMode(extension.preferredDisplayMode);
   if (mode) result.preferredDisplayMode = mode;

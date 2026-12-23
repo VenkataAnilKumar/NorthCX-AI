@@ -4,7 +4,7 @@
 
 The main Agent is the goal's own `agentId`: the agent that supervises the goal,
 owns its entry in the agent's goal list, and runs every planning turn. `--agent`
-defaults to `LOBEHUB_AGENT_ID` in the CLI and to `createdByAgentId` for the
+defaults to `NORTHCX_AGENT_ID` in the CLI and to `createdByAgentId` for the
 application tool. `config.manager` carries only the turn policy, never an
 identity. `--task-agent` (`config.taskAgentId`) routes the Tasks the coordinator
 creates to a dedicated executor; without it the goal agent does its own Tasks.
@@ -60,7 +60,7 @@ in before each move are kept in `managerState.previousTopicIds` and still count
 toward its management spend.
 
 The main Agent reads `lh goal show`, `lh task view`, `lh topic view`, and document
-commands. It submits a JSON file through `lh goal plan <goal-id> --token <turn> --file plan.json`. The runtime supplies `LOBEHUB_OPERATION_ID`. Plan actions:
+commands. It submits a JSON file through `lh goal plan <goal-id> --token <turn> --file plan.json`. The runtime supplies `NORTHCX_OPERATION_ID`. Plan actions:
 
 - `tasks`: reason and 1–10 objects with title/description and an optional
   `dependsOn` list — existing task node IDs (earlier rounds) or 0-based indexes of

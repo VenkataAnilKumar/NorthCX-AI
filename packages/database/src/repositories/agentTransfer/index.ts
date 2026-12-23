@@ -1,4 +1,4 @@
-import type { LobeAgentAgencyConfig } from '@northcx/types';
+import type { NorthCXAgentAgencyConfig } from '@northcx/types';
 import { and, asc, count, eq, inArray, isNull, like, notExists, notInArray, or } from 'drizzle-orm';
 
 import { type AgentModelContext, createAgentModelContext } from '../../models/agent/context';
@@ -47,7 +47,7 @@ import {
   topicDocuments,
   topics,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { rehomeAgentConnectorsForScopeTransfer } from '../../utils/agentConnectors';
 import { moveAgentDocumentsForScopeTransfer } from '../../utils/agentDocumentsOwnership';
 import { moveAgentSpacesForScopeTransfer } from '../../utils/agentSpaceOwnership';
@@ -58,7 +58,7 @@ import { buildWorkspaceWhere } from '../../utils/workspace';
  * messages with no `agent_id` (or another agent's) that no moved topic carries.
  */
 const findSessionsHoldingOtherRows = async (
-  db: Pick<LobeChatDatabase, 'selectDistinct'>,
+  db: Pick<NorthCXDatabase, 'selectDistinct'>,
   sessionIds: string[],
   agentIds: string[],
 ): Promise<Set<string>> => {
@@ -217,7 +217,7 @@ const transferAgents = async (
     // reference a device only the previous owner can reach. Moving to a
     // personal scope (`targetWorkspaceId === null`) keeps existing bindings.
     // Device rows for the whole batch are fetched with one query.
-    const resolvedAgencyConfigs = new Map<string, LobeAgentAgencyConfig | null>();
+    const resolvedAgencyConfigs = new Map<string, NorthCXAgentAgencyConfig | null>();
     if (targetWorkspaceId) {
       const cleanedConfigs = await ctx.sanitizeAgencyConfigForWorkspace(
         trx,
@@ -473,7 +473,7 @@ const transferAgents = async (
         // Reallocate seq + identifier in the target scope so moving tasks across
         // scopes does not collide with `tasks_identifier_workspace_id_unique` or
         // `tasks_identifier_idx`.
-        const baseSeq = await nextSeqIn(trx as LobeChatDatabase, targetWorkspaceId, targetUserId);
+        const baseSeq = await nextSeqIn(trx as NorthCXDatabase, targetWorkspaceId, targetUserId);
         const relocations = tasksToMove.map((task, index) => ({
           source: task,
           target: {
@@ -696,7 +696,7 @@ const transferAgents = async (
 export class AgentTransferRepository {
   private readonly ctx: AgentModelContext;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.ctx = createAgentModelContext({ db, userId, workspaceId });
   }
 

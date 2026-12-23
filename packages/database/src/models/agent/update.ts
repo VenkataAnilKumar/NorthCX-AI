@@ -17,7 +17,7 @@ import { merge } from '@/utils/merge';
 
 import type { AgentItem } from '../../schemas';
 import { agents, sessionGroups } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { NorthCXDatabase, Transaction } from '../../type';
 import { sanitizeAgentApiConfig } from '../../utils/sanitizeAgentApiConfig';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import { RESERVED_AGENT_SLUGS } from './constants';
@@ -29,7 +29,7 @@ import { type AgentModelContext } from './context';
  * systemRole, etc. are rendered from i18n / the static systemRoleTemplate at runtime, never
  * from this row.
  *
- * Before PR #16420, `lobe-agent-management`'s self-management prompt could make the builder
+ * Before PR #16420, `northcx-agent-management`'s self-management prompt could make the builder
  * mistake an ambiguous "update this" request for editing itself instead of the target agent.
  * Depending on caller (browser client tool executor vs. gateway server runtime in
  * `apps/server/src/services/toolExecution/serverRuntimes/agentBuilder.ts`), these fields can
@@ -163,7 +163,7 @@ type AgentWrite = PgUpdateSetSource<typeof agents>;
  * row lock, so the caller can report the change once its transaction commits.
  */
 const writeAgent = async (
-  db: LobeChatDatabase | Transaction,
+  db: NorthCXDatabase | Transaction,
   where: SQL | undefined,
   data: AgentWrite,
 ): Promise<{ previous?: AgentProfileFields; result: unknown }> => {
@@ -191,7 +191,7 @@ const writeAgent = async (
  * after the write's transaction, so the follow-up never holds the Agent row or rolls the change back.
  */
 const notifyRename = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   agentId: string,
   previous: AgentProfileFields | undefined,
   data: AgentWrite,
@@ -382,7 +382,7 @@ export const updateConfig = async (
 
   mergedValue.agencyConfig = sanitizeAgentApiConfig(mergedValue.agencyConfig) ?? null;
 
-  // The inbox is LobeHub's built-in default cloud agent; it must never be
+  // The inbox is NorthCX's built-in default cloud agent; it must never be
   // turned into a heterogeneous (external-CLI) agent. Two independent inputs can
   // flip it — a stray `agencyConfig.heterogeneousProvider`, and a legacy hetero
   // `model` id, which AiAgentService still treats as heterogeneous on its own even

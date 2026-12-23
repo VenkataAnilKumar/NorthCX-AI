@@ -210,12 +210,12 @@ describe('normalizeAgentState', () => {
   });
 
   it('lifts the legacy top-level tool mirrors into the operation slot', () => {
-    const manifestMap = { 'lobe-web-browsing': { identifier: 'lobe-web-browsing' } };
+    const manifestMap = { 'northcx-web-browsing': { identifier: 'northcx-web-browsing' } };
     const state = {
       ...baseState(),
-      toolExecutorMap: { 'lobe-web-browsing': 'server' },
+      toolExecutorMap: { 'northcx-web-browsing': 'server' },
       toolManifestMap: manifestMap,
-      toolSourceMap: { 'lobe-web-browsing': 'builtin' },
+      toolSourceMap: { 'northcx-web-browsing': 'builtin' },
       tools: [{ function: { name: 'search' }, type: 'function' }],
     } as unknown as AgentState;
 
@@ -223,9 +223,9 @@ describe('normalizeAgentState', () => {
 
     expect(normalized.operationToolSet).toEqual({
       enabledToolIds: [],
-      executorMap: { 'lobe-web-browsing': 'server' },
+      executorMap: { 'northcx-web-browsing': 'server' },
       manifestMap,
-      sourceMap: { 'lobe-web-browsing': 'builtin' },
+      sourceMap: { 'northcx-web-browsing': 'builtin' },
       tools: [{ function: { name: 'search' }, type: 'function' }],
     });
     // The blob no longer carries the tool set twice.
@@ -241,9 +241,9 @@ describe('normalizeAgentState', () => {
     const state = {
       ...baseState(),
       operationToolSet: {
-        enabledToolIds: ['lobe-web-browsing'],
+        enabledToolIds: ['northcx-web-browsing'],
         executorMap: {},
-        manifestMap: { 'lobe-web-browsing': { identifier: 'lobe-web-browsing' } },
+        manifestMap: { 'northcx-web-browsing': { identifier: 'northcx-web-browsing' } },
         sourceMap: {},
         tools: [],
       },
@@ -253,9 +253,9 @@ describe('normalizeAgentState', () => {
     const normalized = normalizeAgentState(state);
 
     expect(normalized.operationToolSet?.manifestMap).toEqual({
-      'lobe-web-browsing': { identifier: 'lobe-web-browsing' },
+      'northcx-web-browsing': { identifier: 'northcx-web-browsing' },
     });
-    expect(normalized.operationToolSet?.enabledToolIds).toEqual(['lobe-web-browsing']);
+    expect(normalized.operationToolSet?.enabledToolIds).toEqual(['northcx-web-browsing']);
     expect('toolManifestMap' in normalized).toBe(false);
   });
 

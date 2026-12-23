@@ -10,9 +10,9 @@ const { default: modelRuntimeLocale } = await import('@/locales/default/modelRun
 
 describe('resolveTTSModelRef', () => {
   it('takes a leading known provider id as the provider', () => {
-    expect(resolveTTSModelRef('lobehub/speech-2.8-hd')).toEqual({
+    expect(resolveTTSModelRef('northcx/speech-2.8-hd')).toEqual({
       model: 'speech-2.8-hd',
-      provider: 'lobehub',
+      provider: 'northcx',
     });
   });
 
@@ -24,9 +24,9 @@ describe('resolveTTSModelRef', () => {
   });
 
   it('lets an explicit provider win over the model reference', () => {
-    expect(resolveTTSModelRef('speech-2.8-hd', 'lobehub')).toEqual({
+    expect(resolveTTSModelRef('speech-2.8-hd', 'northcx')).toEqual({
       model: 'speech-2.8-hd',
-      provider: 'lobehub',
+      provider: 'northcx',
     });
   });
 
@@ -95,7 +95,7 @@ describe('findTTSModelCard', () => {
   });
 
   it('lets a built-in provider borrow a vendor card for the same model id', () => {
-    expect(findTTSModelCard('lobehub', 's2.1-pro')?.providerId).toBe('fishaudio');
+    expect(findTTSModelCard('northcx', 's2.1-pro')?.providerId).toBe('fishaudio');
   });
 
   it("never lends another vendor's card to a custom provider", () => {

@@ -2,7 +2,7 @@
 import type OpenAI from 'openai';
 import { describe, expect, it, vi } from 'vitest';
 
-import { LobeChatGPTAI } from '../../providers/chatGPT';
+import { NorthCXGPTAI } from '../../providers/chatGPT';
 import { createOpenAICompatibleRuntime } from './index';
 
 vi.mock('@northcx/business-model-bank/model-config', () => ({
@@ -108,7 +108,7 @@ describe('Responses native tool payload', () => {
   });
 
   it('does not prepend an empty tool update to existing Responses Lite tool updates', async () => {
-    const runtime = new LobeChatGPTAI({ apiKey: 'test', chatgptAccountId: 'test' });
+    const runtime = new NorthCXGPTAI({ apiKey: 'test', chatgptAccountId: 'test' });
     const create = vi
       .spyOn(runtime['client'].responses, 'create')
       .mockResolvedValue(closedStream() as never);

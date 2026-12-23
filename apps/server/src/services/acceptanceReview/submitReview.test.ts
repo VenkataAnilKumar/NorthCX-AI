@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { randomUUID } from 'node:crypto';
 
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import {
   acceptanceReviews,
   acceptances,
@@ -29,7 +29,7 @@ import { instantiateVerifyPlanOnStart } from '@/server/services/verify/planInsta
 
 import { sendReviewRoundBack, submitReviewRound } from './submitReview';
 
-let serverDB: LobeChatDatabase;
+let serverDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: () => serverDB }));
 const execAgent = vi.fn();
 vi.mock('@/server/services/aiAgent', () => ({

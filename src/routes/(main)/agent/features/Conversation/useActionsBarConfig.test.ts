@@ -1,4 +1,4 @@
-import type * as LobechatConst from '@northcx/const';
+import type * as NorthCXConst from '@northcx/const';
 import { cleanup, renderHook } from '@testing-library/react';
 import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -9,7 +9,7 @@ import { useActionsBarConfig } from './useActionsBarConfig';
 
 const runtime = vi.hoisted(() => ({ isDesktop: true }));
 vi.mock('@northcx/const', async (importOriginal) => ({
-  ...(await importOriginal<typeof LobechatConst>()),
+  ...(await importOriginal<typeof NorthCXConst>()),
   get isDesktop() {
     return runtime.isDesktop;
   },

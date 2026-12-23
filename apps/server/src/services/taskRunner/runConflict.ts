@@ -10,7 +10,7 @@ import debug from 'debug';
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { TaskTopicModel } from '@/database/models/taskTopic';
 import { TaskRunClaimRepo } from '@/database/repositories/taskRunClaim';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { resolveFailedRunStatus } from '@/server/services/goal/recoveryPolicy';
 import {
   ORPHANED_RUN_GRACE_MS,
@@ -48,7 +48,7 @@ type BlockingRun =
   | { kind: 'unknown' };
 
 interface RunConflictContext {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   userId: string;
   workspaceId?: string;
 }

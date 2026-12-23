@@ -1,6 +1,6 @@
 import type {
-  LobeDefaultAiModelListItem,
   ModelParamsSchema,
+  NorthCXDefaultAiModelListItem,
   Pricing,
   TTSModelParamsSchema,
   VideoModelParamsSchema,
@@ -11,7 +11,7 @@ import type { ModelPricingContext } from '../types';
 interface BusinessModelConfigModule {
   loadModels: (options?: {
     pricingContext?: ModelPricingContext;
-  }) => Promise<LobeDefaultAiModelListItem[]>;
+  }) => Promise<NorthCXDefaultAiModelListItem[]>;
 }
 
 /**
@@ -26,8 +26,8 @@ const findModelCard = async (
   model: string,
   provider: string | undefined,
   pricingContext: ModelPricingContext | undefined,
-  hasProperty: (card: LobeDefaultAiModelListItem) => boolean,
-): Promise<LobeDefaultAiModelListItem | undefined> => {
+  hasProperty: (card: NorthCXDefaultAiModelListItem) => boolean,
+): Promise<NorthCXDefaultAiModelListItem | undefined> => {
   const { loadModels } =
     (await import('@northcx/business-model-bank/model-config')) as BusinessModelConfigModule;
   const models = await loadModels(pricingContext ? { pricingContext } : undefined);
@@ -79,7 +79,7 @@ export async function getModelType(
   model: string,
   provider?: string,
   pricingContext?: ModelPricingContext,
-): Promise<LobeDefaultAiModelListItem['type'] | undefined> {
+): Promise<NorthCXDefaultAiModelListItem['type'] | undefined> {
   const card = await findModelCard(model, provider, pricingContext, (m) => !!m.type);
   return card?.type;
 }

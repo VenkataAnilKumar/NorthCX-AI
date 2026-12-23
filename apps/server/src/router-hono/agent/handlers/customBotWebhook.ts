@@ -7,7 +7,7 @@ import { getBotMessageRouter } from '@/server/services/bot';
 import { WEBHOOK_PLATFORM_ID } from '@/server/services/bot/platforms/webhook/protocol';
 import { after } from '@/server/utils/scheduleAfterResponse';
 
-const log = debug('lobe-server:bot:custom-webhook-route');
+const log = debug('northcx-server:bot:custom-webhook-route');
 
 const UUID_RE = /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i;
 
@@ -28,7 +28,7 @@ const resolveApplicationId = async (botId: string): Promise<string | undefined> 
  * POST /api/agent/webhooks/custom/:botId — inbound messages for a custom webhook bot.
  *
  * Unauthenticated at this layer on purpose: the request is signed with the bot's
- * secret, and the adapter refuses anything whose `X-LobeHub-Signature` does not
+ * secret, and the adapter refuses anything whose `X-NorthCX-Signature` does not
  * verify (see `platforms/webhook/protocol-spec.md`).
  */
 export async function customBotWebhook(c: Context): Promise<Response> {

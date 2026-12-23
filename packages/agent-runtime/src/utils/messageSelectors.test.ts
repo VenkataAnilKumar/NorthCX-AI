@@ -223,10 +223,10 @@ describe('extractActivatedSkillsFromMessages', () => {
     ]);
   });
 
-  it('should extract skills activated under the pre-rename lobe-skills identifier', () => {
+  it('should extract skills activated under the pre-rename northcx-skills identifier', () => {
     const messages = [
       createToolMessage({
-        plugin: { apiName: 'activateSkill', identifier: 'lobe-skills' },
+        plugin: { apiName: 'activateSkill', identifier: 'northcx-skills' },
         pluginState: { id: 'skl_1', name: 'pdf' },
       } as any),
       createToolMessage({
@@ -244,11 +244,11 @@ describe('extractActivatedSkillsFromMessages', () => {
   it('should extract skills from activator activateSkill and activateTools results', () => {
     const messages = [
       createToolMessage({
-        plugin: { apiName: 'activateSkill', identifier: 'lobe-activator' },
+        plugin: { apiName: 'activateSkill', identifier: 'northcx-activator' },
         pluginState: { id: 'skl_1', name: 'pdf' },
       } as any),
       createToolMessage({
-        plugin: { apiName: 'activateTools', identifier: 'lobe-activator' },
+        plugin: { apiName: 'activateTools', identifier: 'northcx-activator' },
         pluginState: {
           activatedSkills: [
             { description: 'sheets', id: 'skl_2', name: 'xlsx' },
@@ -317,7 +317,7 @@ describe('extractActivatedSkillsFromMessages', () => {
         },
       } as any),
       createToolMessage({
-        plugin: { apiName: 'activateTools', identifier: 'lobe-activator' },
+        plugin: { apiName: 'activateTools', identifier: 'northcx-activator' },
         pluginState: { activatedSkills: [{ description: 'builtin', name: 'bar' }] },
       } as any),
     ];
@@ -353,7 +353,7 @@ describe('extractActivatedSkillsFromMessages', () => {
         role: 'assistant',
       } as any),
       createToolMessage({
-        plugin: { apiName: 'activateSkill', identifier: 'lobe-web-browsing' },
+        plugin: { apiName: 'activateSkill', identifier: 'northcx-web-browsing' },
         pluginState: { id: 'skl_2', name: 'web' },
       } as any),
     ];
@@ -421,7 +421,7 @@ describe('extractActivatedSkillsFromMessages', () => {
               {
                 apiName: 'activateTools',
                 id: 'call_1',
-                identifier: 'lobe-activator',
+                identifier: 'northcx-activator',
                 result: {
                   content: 'activated',
                   id: 'msg-tool-1',
@@ -489,7 +489,7 @@ describe('extractActivatedSkillsFromMessages', () => {
               {
                 apiName: 'activateSkill',
                 id: 'call_2',
-                identifier: 'lobe-web-browsing',
+                identifier: 'northcx-web-browsing',
                 result: { content: 'ok', id: 'msg-tool-2', state: { id: 'skl_9', name: 'web' } },
               },
             ],
@@ -507,23 +507,26 @@ describe('extractActivatedToolIdsFromMessages', () => {
   it('should accumulate and deduplicate tools from activator results', () => {
     const messages = [
       createToolMessage({
-        plugin: { apiName: 'activateTools', identifier: 'lobe-activator' },
+        plugin: { apiName: 'activateTools', identifier: 'northcx-activator' },
         tool_call_id: 'first',
         pluginState: {
-          activatedTools: [{ identifier: 'lobe-task' }, { identifier: 'lobe-calendar' }],
+          activatedTools: [{ identifier: 'northcx-task' }, { identifier: 'northcx-calendar' }],
         },
       } as any),
       createToolMessage({
-        plugin: { apiName: 'activateTools', identifier: 'lobe-activator' },
-        pluginState: { activatedTools: [{ identifier: 'lobe-task' }] },
+        plugin: { apiName: 'activateTools', identifier: 'northcx-activator' },
+        pluginState: { activatedTools: [{ identifier: 'northcx-task' }] },
       } as any),
     ];
 
     expect(extractToolActivationsFromMessages(messages)).toEqual([
-      { id: 'lobe-task', afterToolCallId: 'first' },
-      { id: 'lobe-calendar', afterToolCallId: 'first' },
+      { id: 'northcx-task', afterToolCallId: 'first' },
+      { id: 'northcx-calendar', afterToolCallId: 'first' },
     ]);
-    expect(extractActivatedToolIdsFromMessages(messages)).toEqual(['lobe-task', 'lobe-calendar']);
+    expect(extractActivatedToolIdsFromMessages(messages)).toEqual([
+      'northcx-task',
+      'northcx-calendar',
+    ]);
   });
 
   it('should restore tools folded into an assistantGroup', () => {
@@ -537,11 +540,11 @@ describe('extractActivatedToolIdsFromMessages', () => {
               {
                 apiName: 'activateTools',
                 id: 'call-1',
-                identifier: 'lobe-activator',
+                identifier: 'northcx-activator',
                 result: {
                   content: 'activated',
                   id: 'msg-tool-1',
-                  state: { activatedTools: [{ identifier: 'lobe-task' }] },
+                  state: { activatedTools: [{ identifier: 'northcx-task' }] },
                 },
               },
             ],
@@ -552,7 +555,7 @@ describe('extractActivatedToolIdsFromMessages', () => {
     ];
 
     expect(extractToolActivationsFromMessages(messages)).toEqual([
-      { id: 'lobe-task', afterToolCallId: 'call-1' },
+      { id: 'northcx-task', afterToolCallId: 'call-1' },
     ]);
   });
 
@@ -560,11 +563,11 @@ describe('extractActivatedToolIdsFromMessages', () => {
     const messages = [
       createToolMessage({
         plugin: { apiName: 'activateTools', identifier: 'another-tool' },
-        pluginState: { activatedTools: [{ identifier: 'lobe-task' }] },
+        pluginState: { activatedTools: [{ identifier: 'northcx-task' }] },
       } as any),
       createToolMessage({
-        plugin: { apiName: 'activateTools', identifier: 'lobe-activator' },
-        pluginState: { notFound: ['lobe-task'] },
+        plugin: { apiName: 'activateTools', identifier: 'northcx-activator' },
+        pluginState: { notFound: ['northcx-task'] },
       } as any),
     ];
 
@@ -581,8 +584,8 @@ describe('flat tool rows inside compressedGroup compressedMessages', () => {
       createMessage({
         compressedMessages: [
           createToolMessage({
-            plugin: { apiName: 'activateTools', identifier: 'lobe-activator' },
-            pluginState: { activatedTools: [{ identifier: 'lobe-task' }] },
+            plugin: { apiName: 'activateTools', identifier: 'northcx-activator' },
+            pluginState: { activatedTools: [{ identifier: 'northcx-task' }] },
           } as any),
           createToolMessage({
             plugin: { apiName: 'activateSkill', identifier: 'builtin-skills' },
@@ -594,7 +597,7 @@ describe('flat tool rows inside compressedGroup compressedMessages', () => {
       } as any),
     ];
 
-    expect(extractActivatedToolIdsFromMessages(messages)).toEqual(['lobe-task']);
+    expect(extractActivatedToolIdsFromMessages(messages)).toEqual(['northcx-task']);
     expect(extractActivatedSkillsFromMessages(messages)).toEqual([
       { description: undefined, id: 'skl_old', name: 'xlsx' },
     ]);
@@ -607,7 +610,7 @@ describe('hasHistoricalToolInvocation', () => {
     const messages = [
       createMessage({ content: 'hello', role: 'user' }),
       createToolMessage({
-        plugin: { apiName: 'search', identifier: 'lobe-web-browsing' },
+        plugin: { apiName: 'search', identifier: 'northcx-web-browsing' },
       } as any),
     ];
 
@@ -726,7 +729,7 @@ describe('hasHistoricalToolInvocation', () => {
 describe('countTrailingTodoCalls', () => {
   const todoRow = (apiName: string) =>
     createMessage({
-      plugin: { apiName, arguments: '{}', identifier: 'lobe-agent', type: 'builtin' },
+      plugin: { apiName, arguments: '{}', identifier: 'northcx-agent', type: 'builtin' },
       role: 'tool',
     } as Partial<UIChatMessage>);
   const otherRow = () =>
@@ -761,8 +764,8 @@ describe('countTrailingTodoCalls', () => {
         { tools: [{ apiName: 'readFile', identifier: 'local-system', result: { content: '' } }] },
         {
           tools: [
-            { apiName: 'updateTodos', identifier: 'lobe-agent', result: { content: 'ok' } },
-            { apiName: 'updateTodos', identifier: 'lobe-agent', result: { content: 'ok' } },
+            { apiName: 'updateTodos', identifier: 'northcx-agent', result: { content: 'ok' } },
+            { apiName: 'updateTodos', identifier: 'northcx-agent', result: { content: 'ok' } },
           ],
         },
       ],
@@ -783,7 +786,7 @@ describe('countTrailingTodoCalls', () => {
             {
               apiName: 'createTodos',
               id: 'call-old',
-              identifier: 'lobe-agent',
+              identifier: 'northcx-agent',
               result: { content: 'ok' },
             },
           ],
@@ -793,10 +796,10 @@ describe('countTrailingTodoCalls', () => {
             {
               apiName: 'createTodos',
               id: 'call-a',
-              identifier: 'lobe-agent',
+              identifier: 'northcx-agent',
               result: { content: '' },
             },
-            { apiName: 'clearTodos', id: 'call-b', identifier: 'lobe-agent' },
+            { apiName: 'clearTodos', id: 'call-b', identifier: 'northcx-agent' },
           ],
         },
       ],
@@ -806,7 +809,7 @@ describe('countTrailingTodoCalls', () => {
       plugin: {
         apiName: 'createTodos',
         arguments: '{}',
-        identifier: 'lobe-agent',
+        identifier: 'northcx-agent',
         type: 'builtin',
       },
       role: 'tool',

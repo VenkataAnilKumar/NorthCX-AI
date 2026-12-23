@@ -13,7 +13,7 @@ import { and, desc, eq, inArray, isNull, lt, or, type SQL, sql } from 'drizzle-o
 
 import type { ScmChangeRequestItem } from '../../schemas';
 import { acceptances, scmChangeRequests, scmInstallations } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 const ownedByScope = (scope: { userId: string; workspaceId?: string | null }) =>
   scope.workspaceId
@@ -25,7 +25,7 @@ const ownedByScope = (scope: { userId: string; workspaceId?: string | null }) =>
  * installations it connected (see {@link ScmChangeRequestModel.listByScope}).
  */
 const visibleToScope = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: { userId: string; workspaceId?: string | null },
 ) => {
   const connected = db
@@ -139,7 +139,7 @@ export class ScmChangeRequestModel {
    * name-based key is not.
    */
   static findByExternalId = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     provider: ScmProvider,
     externalId: string,
   ): Promise<ScmChangeRequestItem | null> => {
@@ -155,7 +155,7 @@ export class ScmChangeRequestModel {
   };
 
   static findByIdentity = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     provider: ScmProvider,
     repoFullName: string,
     number: number,
@@ -181,7 +181,7 @@ export class ScmChangeRequestModel {
    * canonical casing.
    */
   static findByIdentityIgnoringCase = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     provider: ScmProvider,
     repoFullName: string,
     number: number,
@@ -202,7 +202,7 @@ export class ScmChangeRequestModel {
   };
 
   static findById = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
   ): Promise<ScmChangeRequestItem | null> => {
     const [row] = await db.select().from(scmChangeRequests).where(eq(scmChangeRequests.id, id));
@@ -211,7 +211,7 @@ export class ScmChangeRequestModel {
 
   /** Open change requests whose head is the given commit; `check_run` events name a sha, not a number. */
   static findByHeadSha = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     provider: ScmProvider,
     repoFullName: string,
     headSha: string,
@@ -228,7 +228,7 @@ export class ScmChangeRequestModel {
       );
 
   static listByAcceptance = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     acceptanceId: string,
   ): Promise<ScmChangeRequestItem[]> =>
     db
@@ -248,7 +248,7 @@ export class ScmChangeRequestModel {
    * workspace would stop seeing pull requests on its own repositories.
    */
   static listByScope = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     scope: { userId: string; workspaceId?: string | null },
     options: { limit?: number } = {},
   ): Promise<ScmChangeRequestItem[]> =>
@@ -265,7 +265,7 @@ export class ScmChangeRequestModel {
    * {@link listByScope}; an identity no installation tracks has no row.
    */
   static listByIdentities = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     scope: { userId: string; workspaceId?: string | null },
     identities: { number: number; repoFullName: string }[],
   ): Promise<ScmChangeRequestItem[]> => {
@@ -295,7 +295,7 @@ export class ScmChangeRequestModel {
    * a scope can see them: what a `git push` to those branches updated.
    */
   static listOpenByHeadRefs = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     scope: { userId: string; workspaceId?: string | null },
     repoFullName: string,
     branches: string[],
@@ -324,7 +324,7 @@ export class ScmChangeRequestModel {
    * background run only when one can actually arrive.
    */
   static hasWakeTarget = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     scope: { userId: string; workspaceId?: string | null },
     topicId: string,
     maxWakes: number,
@@ -349,7 +349,7 @@ export class ScmChangeRequestModel {
   };
 
   static listByTopic = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     topicId: string,
   ): Promise<ScmChangeRequestItem[]> =>
     db
@@ -368,7 +368,7 @@ export class ScmChangeRequestModel {
    * (acceptance, topic, task, Work) start over from what this event resolved.
    */
   static upsert = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     params: ScmUpsertChangeRequestParams,
   ): Promise<ScmChangeRequestItem> => {
     const row = await ScmChangeRequestModel.upsertOnce(db, params);
@@ -382,7 +382,7 @@ export class ScmChangeRequestModel {
   };
 
   private static upsertOnce = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     params: ScmUpsertChangeRequestParams,
   ): Promise<ScmChangeRequestItem | null> =>
     // The whole read-modify-write runs under a row lock. Reading the row
@@ -639,7 +639,7 @@ export class ScmChangeRequestModel {
    * when it does not exist or the guard refused it.
    */
   static attachLinks = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
     links: ScmChangeRequestLinks,
     guard?: SQL,
@@ -670,7 +670,7 @@ export class ScmChangeRequestModel {
    * replaced.
    */
   static attachPullRequestWork = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     params: {
       number: number;
       repoFullName: string;
@@ -716,7 +716,7 @@ export class ScmChangeRequestModel {
    * acceptance holds it.
    */
   static claimAcceptance = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
     acceptanceId: string,
   ): Promise<ScmChangeRequestItem | null> => {
@@ -738,7 +738,7 @@ export class ScmChangeRequestModel {
 
   /** Clear the acceptance link, but only while it still points at `acceptanceId`. */
   static detachAcceptance = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
     acceptanceId: string,
   ): Promise<void> => {
@@ -754,7 +754,7 @@ export class ScmChangeRequestModel {
    * agent already pushed again) and are dropped without touching the row.
    */
   static applyChecks = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
     params: ScmApplyChecksParams,
   ): Promise<ScmApplyChecksResult<ScmChangeRequestItem> | null> =>
@@ -823,7 +823,7 @@ export class ScmChangeRequestModel {
    * is what a dismissal means.
    */
   static applyReviewerDecision = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
     params: {
       at?: Date;
@@ -879,7 +879,7 @@ export class ScmChangeRequestModel {
     });
 
   static setReviewDecision = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
     reviewDecision: ScmReviewDecision | null,
   ): Promise<void> => {
@@ -890,7 +890,7 @@ export class ScmChangeRequestModel {
   };
 
   static recordEvent = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
     kind: ScmChangeRequestEventKind,
     at: Date = new Date(),
@@ -909,7 +909,7 @@ export class ScmChangeRequestModel {
    * between — the tracking comment id, the last wake, held checks.
    */
   static markPendingWake = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
     reason: string,
   ): Promise<void> => {
@@ -930,7 +930,7 @@ export class ScmChangeRequestModel {
       );
   };
 
-  static clearPendingWake = async (db: LobeChatDatabase, id: string): Promise<void> => {
+  static clearPendingWake = async (db: NorthCXDatabase, id: string): Promise<void> => {
     await db
       .update(scmChangeRequests)
       .set({
@@ -953,7 +953,7 @@ export class ScmChangeRequestModel {
    * new count, or `null` when the cap is spent or Auto-fix is off.
    */
   static reserveWake = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
     max: number,
     reason?: string,
@@ -998,7 +998,7 @@ export class ScmChangeRequestModel {
    * after `staleAfterMs` so a crashed post does not block the row forever.
    */
   static claimCommentSlot = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
     staleAfterMs = 5 * 60 * 1000,
   ): Promise<boolean> => {
@@ -1018,7 +1018,7 @@ export class ScmChangeRequestModel {
           eq(scmChangeRequests.id, id),
           // Key existence, not `->> … IS NULL`: an IS NULL on an extracted
           // jsonb value takes the planner down on any bm25-indexed table.
-          sql`coalesce(${scmChangeRequests.metadata} ->> 'lobehubCommentId', '') = ''`,
+          sql`coalesce(${scmChangeRequests.metadata} ->> 'northcxCommentId', '') = ''`,
           sql`coalesce(${scmChangeRequests.metadata} ->> 'commentClaimedAt', '') < ${staleBefore}`,
         ),
       )
@@ -1028,7 +1028,7 @@ export class ScmChangeRequestModel {
   };
 
   /** Give the comment slot back when the post never happened. */
-  static releaseCommentSlot = async (db: LobeChatDatabase, id: string): Promise<void> => {
+  static releaseCommentSlot = async (db: NorthCXDatabase, id: string): Promise<void> => {
     await db
       .update(scmChangeRequests)
       .set({
@@ -1047,7 +1047,7 @@ export class ScmChangeRequestModel {
    * agent to keep fixing. Returns `null` when the scope does not own the row.
    */
   static setAutoFix = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     scope: { userId: string; workspaceId?: string | null },
     id: string,
     enabled: boolean,
@@ -1077,7 +1077,7 @@ export class ScmChangeRequestModel {
   };
 
   /** Hand a reserved wake back when the run never started. */
-  static releaseWake = async (db: LobeChatDatabase, id: string): Promise<void> => {
+  static releaseWake = async (db: NorthCXDatabase, id: string): Promise<void> => {
     await db
       .update(scmChangeRequests)
       .set({

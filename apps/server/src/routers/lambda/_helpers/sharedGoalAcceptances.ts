@@ -1,7 +1,7 @@
 import type { GoalNodeAcceptance } from '@northcx/types';
 import pMap from 'p-map';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AcceptanceService, buildAcceptanceCheckUnion } from '@/server/services/verify';
 
 import type { SharedGoalAcceptanceInput } from './sharedGoalView';
@@ -17,7 +17,7 @@ const ACCEPTANCE_READ_CONCURRENCY = 5;
  * by `findByShareIdWithAccessCheck`.
  */
 export const readSharedGoalAcceptances = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   owner: { userId: string; workspaceId?: string },
   nodeAcceptances: Record<string, GoalNodeAcceptance> | undefined,
 ): Promise<{

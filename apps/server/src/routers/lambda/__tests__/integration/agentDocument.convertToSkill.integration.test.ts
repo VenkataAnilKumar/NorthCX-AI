@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { agentSkills, agentSkillVersions, globalFiles } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { eq } from 'drizzle-orm';
@@ -16,7 +16,7 @@ import { skillRegistryStorage } from '@/server/services/skillRegistry/storage';
 import { agentDocumentRouter } from '../../agentDocument';
 import { cleanupTestUser, createTestAgent, createTestContext, createTestUser } from './setup';
 
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
@@ -34,7 +34,7 @@ vi.mock('@/server/services/file', () => ({
 }));
 
 describe('agentDocument convert-to-skill integration', () => {
-  let serverDB: LobeChatDatabase;
+  let serverDB: NorthCXDatabase;
   let agentDocumentModel: AgentDocumentModel;
   let userId: string;
 

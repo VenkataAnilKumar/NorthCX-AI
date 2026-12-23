@@ -14,7 +14,7 @@ import { heteroProvenance } from '../heteroProvenance';
 import { applyToolIntervention } from './intervention';
 import type { HeterogeneousPersistenceHandlerDeps, OperationState } from './types';
 
-const log = debug('lobe-server:hetero-agent:persistence');
+const log = debug('northcx-server:hetero-agent:persistence');
 
 /**
  * Hand a persisted turn's usage to the deployment after the response, so metering it never

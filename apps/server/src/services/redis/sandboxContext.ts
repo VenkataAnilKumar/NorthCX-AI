@@ -2,7 +2,7 @@ import { getJSONFromRedis, RedisKeys } from '@/server/modules/Redis';
 
 import { getRedisServiceClient } from './client';
 
-const getClient = () => getRedisServiceClient('lobechat');
+const getClient = () => getRedisServiceClient('northcx');
 
 /**
  * The snapshot only saves cache while the provider cache is warm (minutes).
@@ -19,7 +19,7 @@ export interface SandboxContextScope {
 }
 
 const keyOf = ({ agentId, threadId, topicId }: SandboxContextScope) =>
-  RedisKeys.lobechat.sandboxContext(topicId, threadId, agentId);
+  RedisKeys.northcx.sandboxContext(topicId, threadId, agentId);
 
 export const sandboxContext = {
   /**

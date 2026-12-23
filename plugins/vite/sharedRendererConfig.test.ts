@@ -39,12 +39,12 @@ describe('sharedRendererPlugins', () => {
   });
 
   it('keeps the icon barrel transform out of the Electron renderer', () => {
-    expect(getPluginNames('desktop')).not.toContain('lobe-icon-named-export-proxy');
-    expect(getPluginNames('web')).toContain('lobe-icon-named-export-proxy');
+    expect(getPluginNames('desktop')).not.toContain('northcx-icon-named-export-proxy');
+    expect(getPluginNames('web')).toContain('northcx-icon-named-export-proxy');
   });
 });
 
-describe('lobe-dev-editor-provider', () => {
+describe('northcx-dev-editor-provider', () => {
   it('sends the provider entry back to the one prebundled editor bundle', async () => {
     const plugin = sharedRendererPlugins({ platform: 'web' })
       .flat(Number.POSITIVE_INFINITY)
@@ -54,7 +54,7 @@ describe('lobe-dev-editor-provider', () => {
         ): item is { name: string; resolveId: (source: string, importer: string) => unknown } =>
           Boolean(item) &&
           typeof item === 'object' &&
-          (item as { name?: string }).name === 'lobe-dev-editor-provider',
+          (item as { name?: string }).name === 'northcx-dev-editor-provider',
       );
 
     const resolve = async (source: string) =>

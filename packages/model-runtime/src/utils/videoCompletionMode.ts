@@ -1,6 +1,6 @@
 import type { VideoGenerationCompletionMode } from '@northcx/types';
 
-import type { LobeRuntimeAI } from '../core/BaseAI';
+import type { NorthCXRuntimeAI } from '../core/BaseAI';
 import type {
   CreateVideoMethodOptions,
   CreateVideoPayload,
@@ -52,7 +52,7 @@ export const prepareVideoPayload = (
 };
 
 export const createVideoWithCompletionMode = async (
-  runtime: LobeRuntimeAI,
+  runtime: NorthCXRuntimeAI,
   payload: CreateVideoPayload,
   options?: CreateVideoMethodOptions,
 ): Promise<CreateVideoResponse> => {

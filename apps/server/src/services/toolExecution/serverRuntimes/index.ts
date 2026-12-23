@@ -45,11 +45,11 @@ import { groupAgentBuilderRuntime } from './groupAgentBuilder';
 import { groupManagementRuntime } from './groupManagement';
 import { imageGenerationRuntime } from './imageGeneration';
 import { knowledgeBaseRuntime } from './knowledgeBase';
-import { lobeAgentRuntime } from './lobeAgent';
 import { localSystemRuntime } from './localSystem';
 import { mcpEventsRuntime } from './mcpEvents';
 import { memoryRuntime } from './memory';
 import { messageRuntime } from './message';
+import { northcxAgentRuntime } from './northcxAgent';
 import { notebookRuntime } from './notebook';
 import { pageAgentRuntime } from './pageAgent';
 import { projectRuntime } from './project';
@@ -125,7 +125,7 @@ registerRuntimes([
   videoGenerationRuntime,
   knowledgeBaseRuntime,
   attachmentsRuntime,
-  lobeAgentRuntime,
+  northcxAgentRuntime,
   selfFeedbackIntentRuntime,
   agentSignalSkillManagementRuntime,
   agentSignalSkillCuratorRuntime,
@@ -139,11 +139,11 @@ registerRuntimes([
 // Builtin tools that ship outside the core set.
 registerRuntimes(businessServerRuntimes);
 
-// Goal calls approved after the rename still name the tool `lobe-goal`.
+// Goal calls approved after the rename still name the tool `northcx-goal`.
 serverRuntimeFactories.set(LegacyGoalIdentifier, goalRuntime.factory);
-// Same for dashboard calls approved after the rename from `lobe-dashboard`.
+// Same for dashboard calls approved after the rename from `northcx-dashboard`.
 serverRuntimeFactories.set(LegacyDashboardIdentifier, dashboardRuntime.factory);
-// Same for skills calls persisted before the rename from `lobe-skills`.
+// Same for skills calls persisted before the rename from `northcx-skills`.
 serverRuntimeFactories.set(LegacySkillsIdentifier, skillsRuntime.factory);
 
 // ==================== Registry API ====================

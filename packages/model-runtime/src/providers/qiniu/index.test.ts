@@ -1,13 +1,13 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { LobeQiniuAI, params } from './index';
+import { NorthCXQiniuAI, params } from './index';
 
-describe('LobeQiniuAI - custom features', () => {
-  let instance: InstanceType<typeof LobeQiniuAI>;
+describe('NorthCXQiniuAI - custom features', () => {
+  let instance: InstanceType<typeof NorthCXQiniuAI>;
 
   beforeEach(() => {
-    instance = new LobeQiniuAI({ apiKey: 'test_api_key' });
+    instance = new NorthCXQiniuAI({ apiKey: 'test_api_key' });
     vi.spyOn(instance['client'].chat.completions, 'create').mockResolvedValue(
       new ReadableStream() as any,
     );

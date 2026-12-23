@@ -11,7 +11,7 @@ describe('initialTopicMetadataSchema', () => {
     const metadata = {
       heteroPermissionMode: 'plan' as const,
       heteroPlanMode: false,
-      repos: ['lobehub/lobehub'],
+      repos: ['northcx/northcx'],
       sandboxInstanceId: 'a2c1d0e4-0000-4000-8000-000000000000',
       sandboxWorkingDirectory: 'reports',
       workingDirectory: 'projects/atlas',

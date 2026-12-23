@@ -48,7 +48,7 @@ const nextTimer = () => new Promise<'timer'>((resolve) => setTimeout(() => resol
 
 describe('parseHtmlToMarkdown', () => {
   it.each([
-    { file: 'terms.html', filterOptions: {}, url: 'https://lobehub.com/terms' },
+    { file: 'terms.html', filterOptions: {}, url: 'https://example.com/terms' },
     {
       file: 'yingchao.html',
       filterOptions: { enableReadability: false, pureText: true },

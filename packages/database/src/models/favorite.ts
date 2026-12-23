@@ -8,7 +8,7 @@ import {
 import { and, asc, eq, inArray, isNull, or, type SQL, sql } from 'drizzle-orm';
 
 import { tasks, userFavorites } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { notTrashed } from '../utils/softDelete';
 import { normalizeWorkspaceId } from '../utils/workspace';
 
@@ -45,11 +45,11 @@ const toFavoriteItem = (
  * members the way `buildWorkspaceWhere` shares content rows.
  */
 export class FavoriteModel {
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private userId: string;
   private workspaceId: string | null;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string | null) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string | null) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = normalizeWorkspaceId(workspaceId);

@@ -8,7 +8,7 @@ import { afterUnscoped } from '@/server/utils/scheduleAfterResponse';
 
 import { NO_STORE } from './managedDeviceToken';
 
-const log = debug('lobe-server:managed-worktree-cleanups');
+const log = debug('northcx-server:managed-worktree-cleanups');
 
 /**
  * POST /api/device/managed/drain-worktree-cleanups — a managed cloud device

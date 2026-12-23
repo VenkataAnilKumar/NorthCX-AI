@@ -26,7 +26,7 @@ const run: AgentWorkRunContext = {
   operationId: 'op-collection',
   threadId,
   toolCallId: 'call-collection-1',
-  toolIdentifier: 'lobe-work',
+  toolIdentifier: 'northcx-work',
   topicId,
   userId,
 };
@@ -76,7 +76,7 @@ describe('WorkModel · agent collections', () => {
     expect(work).toMatchObject({
       resourceType: 'collection',
       title: 'Top ten CD shelf',
-      toolIdentifier: 'lobe-work',
+      toolIdentifier: 'northcx-work',
       type: 'collection',
       url: 'https://app.example.com/f/file-cd-2',
     });
@@ -286,7 +286,7 @@ describe('WorkModel · deleting agent Works', () => {
       rootOperationId: 'op-scan',
       title: 'deck.pptx',
       toolCallId: 'op:op-scan',
-      toolIdentifier: 'lobe-cloud-sandbox',
+      toolIdentifier: 'northcx-cloud-sandbox',
       toolName: 'writeFile',
       topicId,
       userId,
@@ -325,7 +325,7 @@ describe('WorkModel · deleting agent Works', () => {
       rootOperationId: 'op-collection',
       title: 'deck.pptx',
       toolCallId: 'op:op-collection',
-      toolIdentifier: 'lobe-cloud-sandbox',
+      toolIdentifier: 'northcx-cloud-sandbox',
       toolName: 'writeFile',
       topicId,
       userId,

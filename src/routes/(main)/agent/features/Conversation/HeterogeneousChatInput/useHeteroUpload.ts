@@ -19,7 +19,7 @@ import { useChatInputStore } from '@/features/ChatInput/store';
  *
  * Uploads land in the same chat upload list as the agent composer; the hetero
  * send path forwards images as content blocks and other files as download links
- * in the prompt. The gate is the adapter, not a LobeHub model: text-only CLIs
+ * in the prompt. The gate is the adapter, not a NorthCX model: text-only CLIs
  * (e.g. Cursor) fail the whole run on an image block, so images are refused at
  * pick time for them.
  */

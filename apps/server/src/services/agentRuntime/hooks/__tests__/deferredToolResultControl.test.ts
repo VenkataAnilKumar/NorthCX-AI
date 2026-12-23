@@ -17,7 +17,7 @@ const original = { content: secret, success: true, state: { full: secret, totalC
 const plugin: MessagePluginItem = {
   id: 'tool-row',
   toolCallId: 'native-call',
-  identifier: 'lobe-agent',
+  identifier: 'northcx-agent',
   apiName: 'callSubAgent',
   arguments: '{"instruction":"original request"}',
   type: 'builtin',

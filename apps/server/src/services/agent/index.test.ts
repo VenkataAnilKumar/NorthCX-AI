@@ -20,7 +20,7 @@ vi.mock('@/server/services/resourcePermission', () => ({
 }));
 
 vi.mock('@/business/agent-share', () => ({
-  AGENT_SHARE_ALLOWED_PROVIDERS: ['lobehub'],
+  AGENT_SHARE_ALLOWED_PROVIDERS: ['northcx'],
 }));
 
 vi.mock('@/business/server/agentDefaults', () => ({
@@ -876,7 +876,7 @@ describe('AgentService', () => {
   });
 
   describe('share provider restrictions', () => {
-    const storedAgent = { id: 'agent-1', model: 'gpt-4', provider: 'lobehub' };
+    const storedAgent = { id: 'agent-1', model: 'gpt-4', provider: 'northcx' };
     let agent: Omit<typeof storedAgent, 'provider'> & {
       agencyConfig?: { heterogeneousProvider?: { command?: string; type: string } | null };
       provider: string | null;
@@ -893,7 +893,7 @@ describe('AgentService', () => {
         workspaceId: null,
       });
       mockUserModel.getUserSettingsDefaultAgentConfig.mockResolvedValue({});
-      vi.mocked(parseAgentConfig).mockReturnValue({ provider: 'lobehub' });
+      vi.mocked(parseAgentConfig).mockReturnValue({ provider: 'northcx' });
       vi.mocked(AgentModel).mockImplementation(function () {
         return {
           getAgentConfigById: vi.fn(async () => agent),
@@ -938,7 +938,7 @@ describe('AgentService', () => {
       await expect(
         service.updateAgentConfig('agent-1', { provider: 'openai' }),
       ).rejects.toMatchObject({ code: 'BAD_REQUEST' });
-      expect(agent.provider).toBe('lobehub');
+      expect(agent.provider).toBe('northcx');
     });
 
     it('validates the provider after an earlier configuration writer releases the lock', async () => {
@@ -960,7 +960,7 @@ describe('AgentService', () => {
       await expect(
         service.updateAgentConfig('agent-1', { provider: 'supergrok' }),
       ).rejects.toMatchObject({ code: 'BAD_REQUEST' });
-      expect(agent.provider).toBe('lobehub');
+      expect(agent.provider).toBe('northcx');
     });
 
     it('allows changing the model within the supported provider', async () => {
@@ -1008,15 +1008,15 @@ describe('AgentService', () => {
       mockUserModel.getUserSettingsDefaultAgentConfig.mockResolvedValue({
         config: { provider: 'openai' },
       });
-      expect(agent.provider).toBe('lobehub');
+      expect(agent.provider).toBe('northcx');
       await expect(service.assertShareModelAllowed('agent-1')).resolves.toMatchObject({
-        provider: 'lobehub',
+        provider: 'northcx',
       });
     });
 
     it('pins an inherited provider when clearing a shared selection', async () => {
       await service.updateAgentConfig('agent-1', { provider: null });
-      expect(agent.provider).toBe('lobehub');
+      expect(agent.provider).toBe('northcx');
     });
 
     it('allows switching a shared agent to Claude Code, which runs no provider model', async () => {
@@ -1061,7 +1061,7 @@ describe('AgentService', () => {
           provider: 'openclaw',
         } as any),
       ).rejects.toMatchObject({ code: 'BAD_REQUEST' });
-      expect(agent.provider).toBe('lobehub');
+      expect(agent.provider).toBe('northcx');
     });
 
     it('checks a patch that clears the whole agencyConfig of a shared Claude Code agent', async () => {
@@ -1124,7 +1124,7 @@ describe('AgentService', () => {
     it('resolves inherited providers before publishing', async () => {
       agent.provider = null;
       await expect(service.assertShareModelAllowed('agent-1')).resolves.toMatchObject({
-        provider: 'lobehub',
+        provider: 'northcx',
       });
       mockUserModel.getUserSettingsDefaultAgentConfig.mockResolvedValue({
         config: { provider: 'openai' },

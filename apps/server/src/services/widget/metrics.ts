@@ -3,7 +3,7 @@ import { and, eq, sql } from 'drizzle-orm';
 
 import { MetricModel } from '@/database/models/metric';
 import { metrics, widgetRuns, widgetVersions } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 export interface WidgetMetricScope {
   id: string;
@@ -70,7 +70,7 @@ const parseTime = (t: string): Date | undefined => {
  * list / table outputs carry no numbers to trend and write nothing.
  */
 export const recordWidgetMetrics = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   widget: WidgetMetricScope,
   params: RecordWidgetMetricsParams,
 ): Promise<RecordWidgetMetricsResult> => {

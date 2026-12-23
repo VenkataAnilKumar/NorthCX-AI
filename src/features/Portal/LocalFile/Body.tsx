@@ -95,7 +95,7 @@ const frontmatterStyles = stylex.create({
   },
   row: {
     paddingBlock: '8px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderBlockEndWidth: { 'default': '1px', ':last-child': 0 },
     borderBlockEndStyle: { 'default': 'solid', ':last-child': 'none' },
     borderBlockEndColor: { 'default': cssVar.colorBorderSecondary, ':last-child': 'currentColor' },

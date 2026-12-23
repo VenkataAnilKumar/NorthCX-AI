@@ -27,8 +27,8 @@ const main = async () => {
   const { stylexPlugin } = await import(
     pathToFileURL(path.join(tools, 'compiler/stylex.mjs')).href
   );
-  const { lobeUiImports } = await import(
-    pathToFileURL(path.join(tools, 'compiler/lobeUiImports.mjs')).href
+  const { northcxUiImports } = await import(
+    pathToFileURL(path.join(tools, 'compiler/northcxUiImports.mjs')).href
   );
   const modules = new Set<string>();
   const boundaryHits = new Set<string>();
@@ -110,7 +110,7 @@ const main = async () => {
       bindingObserver,
       stylexPlugin({ overlaySrcDirs: [path.join(root, 'src')] }),
       react(),
-      ...lobeUiImports(),
+      ...northcxUiImports(),
     ],
     publicDir: false,
     resolve: {

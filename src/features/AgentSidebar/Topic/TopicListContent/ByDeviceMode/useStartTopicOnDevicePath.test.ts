@@ -108,10 +108,10 @@ describe('useStartTopicOnDevicePath', () => {
   it('moves the agent to the folder device, sets the folder there, then opens a draft', async () => {
     testState.effective.agencyConfig = { executionTarget: 'local' };
 
-    await render()('device-b', '/Users/me/lobehub');
+    await render()('device-b', '/Users/me/northcx');
 
     expect(testState.selectExecutionTarget).toHaveBeenCalledWith('device', 'device-b');
-    expect(testState.commitAgentDefault).toHaveBeenCalledWith('/Users/me/lobehub', {
+    expect(testState.commitAgentDefault).toHaveBeenCalledWith('/Users/me/northcx', {
       deviceId: 'device-b',
       rethrow: true,
       showErrorMessage: false,

@@ -1,10 +1,10 @@
 # @northcx/web-crawler
 
-LobeHub's built-in web crawling module for intelligent extraction of web content and conversion to Markdown format.
+NorthCX's built-in web crawling module for intelligent extraction of web content and conversion to Markdown format.
 
 ## 📝 Introduction
 
-`@northcx/web-crawler` is a core component of LobeHub responsible for intelligent web content crawling and processing. It extracts valuable content from various webpages, filters out distracting elements, and generates structured Markdown text.
+`@northcx/web-crawler` is a core component of NorthCX responsible for intelligent web content crawling and processing. It extracts valuable content from various webpages, filters out distracting elements, and generates structured Markdown text.
 
 ## 🛠️ Core Features
 
@@ -12,14 +12,9 @@ LobeHub's built-in web crawling module for intelligent extraction of web content
 - **Multi-level Crawling Strategy**: Supports multiple crawling implementations including basic crawling, Jina, Search1API, and Browserless rendering
 - **Custom URL Rules**: Handles specific website crawling logic through a flexible rule system
 
-## 🤝 Contribution
+## Site rules
 
-Web structures are diverse and complex. We welcome community contributions for specific website crawling rules. You can participate in improvements through:
-
-### How to Contribute URL Rules
-
-1. Add new rules to the [urlRules.ts](https://github.com/lobehub/lobe-chat/blob/main/packages/web-crawler/src/urlRules.ts) file
-2. Rule example:
+Rules for single sites are in [urlRules.ts](./src/urlRules.ts). For example:
 
 ```typescript
 // Example: handling specific websites
@@ -45,17 +40,3 @@ const url = [
   },
 ];
 ```
-
-### Rule Submission Process
-
-1. Fork the [LobeHub repository](https://github.com/lobehub/lobe-chat)
-2. Add or modify URL rules
-3. Submit a Pull Request describing:
-
-- Target website characteristics
-- Problems solved by the rule
-- Test cases (example URLs)
-
-## 📌 Note
-
-This is an internal module of LobeHub (`"private": true`), designed specifically for LobeHub and not published as a standalone package.

@@ -7,7 +7,7 @@ const POLLING_SAFETY_MARGIN_SECONDS = 3;
 // The version OpenAI is told when someone signs in with ChatGPT. Its Codex service may offer fewer
 // models to a lower one, so it is not this app's own version.
 const CLIENT_VERSION = '2.3.11';
-const USER_AGENT = `LobeHub/${CLIENT_VERSION}`;
+const USER_AGENT = `NorthCX/${CLIENT_VERSION}`;
 
 interface ChatGPTDeviceState {
   deviceAuthId: string;

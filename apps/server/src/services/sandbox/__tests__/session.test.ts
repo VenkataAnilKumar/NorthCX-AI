@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
@@ -63,7 +63,7 @@ vi.mock('../driveFolder', () => ({
 const { resolveSandboxSessionConfig } = await import('../session');
 const { SandboxExecutionBlockedError } = await import('../errors');
 
-const serverDB = {} as LobeChatDatabase;
+const serverDB = {} as NorthCXDatabase;
 const CLAIM = { key: 'ws-user_1', quotaBytes: 2048 };
 const INSTANCE_ID = '3f2504e0-4f89-11d3-9a0c-0305e82c3301';
 

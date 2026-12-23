@@ -21,7 +21,7 @@ const run = (...args) =>
     execFileSync(process.execPath, [cli, 'acceptance', ...args, '--json'], {
       cwd: root,
       encoding: 'utf8',
-      env: { HOME: root, LOBEHUB_ACCEPTANCE_DOWNLOADS: downloads, PATH: process.env.PATH },
+      env: { HOME: root, NORTHCX_ACCEPTANCE_DOWNLOADS: downloads, PATH: process.env.PATH },
     }),
   );
 let browser;

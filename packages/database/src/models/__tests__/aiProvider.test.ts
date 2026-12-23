@@ -7,10 +7,10 @@ import { sleep } from '@/utils/sleep';
 
 import { getTestDB } from '../../core/getTestDB';
 import { aiProviders, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AiProviderModel } from '../aiProvider';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'session-group-model-test-user-id';
 const workspaceId = 'ai-provider-test-workspace-id';

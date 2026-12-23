@@ -139,7 +139,7 @@ describe('steerQueuedFollowUps', () => {
       state: {
         ...toolResultStep.state,
         toolCallRepeatGuard: {
-          apiCalls: { '["lobe-web-browsing","search"]': 7 },
+          apiCalls: { '["northcx-web-browsing","search"]': 7 },
           counts: {},
         },
       },

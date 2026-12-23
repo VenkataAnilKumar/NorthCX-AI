@@ -19,7 +19,7 @@ import {
   type OperationState,
 } from './types';
 
-const log = debug('lobe-render:features:Conversation');
+const log = debug('northcx-render:features:Conversation');
 
 export interface StoreUpdaterProps {
   /**

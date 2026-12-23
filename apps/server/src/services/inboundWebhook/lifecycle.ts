@@ -1,6 +1,6 @@
 import type { InboundWebhookQuery, InboundWebhookView } from '@/database/models/inboundWebhook';
 import { InboundWebhookModel } from '@/database/models/inboundWebhook';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { afterUnscoped } from '@/server/utils/scheduleAfterResponse';
 
@@ -9,7 +9,7 @@ import { maintenanceBackoff } from './maintenance';
 
 /** Hide the endpoint before contacting the upstream; failures remain durable for the sweep. */
 export async function removeInboundWebhook(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   row: InboundWebhookView,
 ): Promise<void> {
   const gateKeeper = await KeyVaultsGateKeeper.initWithEnvKey();
@@ -32,7 +32,7 @@ export async function removeInboundWebhook(
 }
 
 async function removeMatching(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: { userId: string; workspaceId?: string },
   filter: InboundWebhookQuery,
 ) {
@@ -45,17 +45,17 @@ async function removeMatching(
   }
 }
 export const removeByConnector = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: { userId: string; workspaceId?: string },
   connectorId: string,
 ) => removeMatching(db, scope, { connectorId });
 export const removeByAgent = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: { userId: string; workspaceId?: string },
   agentId: string,
 ) => removeMatching(db, scope, { agentId });
 export async function removeByTopics(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: { userId: string; workspaceId?: string },
   topicIds: string[],
 ) {
@@ -68,7 +68,7 @@ export async function removeByTopics(
  * hold the save or the OAuth popup; the new credentials are already stored when this runs.
  */
 export function scheduleRefreshByConnector(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: { userId: string; workspaceId?: string },
   connectorId: string,
 ): void {
@@ -77,7 +77,7 @@ export function scheduleRefreshByConnector(
 
 /** Credentials changed, including no-expiry subscriptions which have no scheduled refresh. */
 export async function refreshByConnector(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: { userId: string; workspaceId?: string },
   connectorId: string,
 ) {

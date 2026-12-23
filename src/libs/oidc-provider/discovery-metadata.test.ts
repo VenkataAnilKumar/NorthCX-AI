@@ -7,7 +7,7 @@ import {
   PROTECTED_RESOURCE_METADATA_PATH,
 } from './discovery-metadata';
 
-const ORIGIN = 'https://app.lobehub.com';
+const ORIGIN = 'https://app.example.com';
 
 describe('API OAuth discovery metadata', () => {
   it('inserts the well-known prefix before the resource and issuer paths (RFC 9728, RFC 8414)', () => {
@@ -17,9 +17,9 @@ describe('API OAuth discovery metadata', () => {
 
   it('describes /api/v1 with the deployment issuer and header bearer tokens', () => {
     expect(buildProtectedResourceMetadata(ORIGIN, true)).toEqual({
-      authorization_servers: ['https://app.lobehub.com/oidc'],
+      authorization_servers: ['https://app.example.com/oidc'],
       bearer_methods_supported: ['header'],
-      resource: 'https://app.lobehub.com/api/v1',
+      resource: 'https://app.example.com/api/v1',
       resource_name: 'NorthCX API',
       scopes_supported: ['openid', 'profile', 'email', 'offline_access'],
     });
@@ -34,7 +34,7 @@ describe('API OAuth discovery metadata', () => {
 
   it('builds the 401 challenge from the metadata URL', () => {
     expect(apiBearerChallenge(ORIGIN)).toBe(
-      'Bearer realm="NorthCX API", resource_metadata="https://app.lobehub.com/.well-known/oauth-protected-resource/api/v1"',
+      'Bearer realm="NorthCX API", resource_metadata="https://app.example.com/.well-known/oauth-protected-resource/api/v1"',
     );
   });
 });

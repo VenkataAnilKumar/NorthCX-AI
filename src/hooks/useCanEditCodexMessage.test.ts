@@ -1,17 +1,17 @@
-import type * as LobechatConst from '@northcx/const';
-import type { LobeAgentAgencyConfig } from '@northcx/types';
+import type * as NorthCXConst from '@northcx/const';
+import type { NorthCXAgentAgencyConfig } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useCanEditCodexMessage } from './useCanEditCodexMessage';
 
 const state = vi.hoisted(() => ({
-  agencyConfig: undefined as LobeAgentAgencyConfig | undefined,
+  agencyConfig: undefined as NorthCXAgentAgencyConfig | undefined,
   isPreferenceLoading: false,
   workspaceScoped: false,
 }));
 
 vi.mock('@northcx/const', async (importOriginal) => ({
-  ...(await importOriginal<typeof LobechatConst>()),
+  ...(await importOriginal<typeof NorthCXConst>()),
   isDesktop: true,
 }));
 vi.mock('@/helpers/gatewayMode', () => ({ useIsGatewayModeEnabled: () => true }));

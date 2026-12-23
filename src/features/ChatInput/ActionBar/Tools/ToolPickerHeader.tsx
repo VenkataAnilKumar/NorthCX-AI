@@ -36,7 +36,7 @@ export const ToolPickerHeader = memo<ToolPickerHeaderProps>(
     );
 
     return (
-      <Flexbox className="lobe-tool-picker-header" gap={6}>
+      <Flexbox className="northcx-tool-picker-header" gap={6}>
         {action ? (
           <Flexbox horizontal align="center" gap={4}>
             {searchInput}

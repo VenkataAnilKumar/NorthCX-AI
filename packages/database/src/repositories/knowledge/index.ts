@@ -44,7 +44,7 @@ import {
   knowledgeBases,
   users,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { buildDocumentCategoryFilter, buildFileCategoryFilter } from '../../utils/fileTypeCategory';
 import { notAgentShareFile, ownChatAttachment } from '../../utils/fileVisibility';
 import { buildWorkspaceWhere } from '../../utils/workspace';
@@ -376,12 +376,12 @@ const toKnowledgeItem = (row: KnowledgeRow): KnowledgeItem => ({
  */
 export class KnowledgeRepo {
   private userId: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private fileModel: FileModel;
   private documentModel: DocumentModel;
   private workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.userId = userId;
     this.db = db;
     this.workspaceId = workspaceId;
@@ -956,7 +956,7 @@ export class KnowledgeRepo {
         : eq(documents.knowledgeBaseId, knowledgeBaseId);
 
       const siblings = await new KnowledgeRepo(
-        trx as unknown as LobeChatDatabase,
+        trx as unknown as NorthCXDatabase,
         this.userId,
         this.workspaceId,
       ).query({

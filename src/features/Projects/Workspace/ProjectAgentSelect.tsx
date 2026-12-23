@@ -49,7 +49,7 @@ const styles = stylex.create({
   },
 });
 
-/** A main agent without a member row (the LobeAI fallback) reads its meta from the agent store. */
+/** A main agent without a member row (the NorthCXAI fallback) reads its meta from the agent store. */
 const useAgentMeta = (agent: ProjectComposerAgent) => {
   const stored = useAgentStore(agentSelectors.getAgentMetaById(agent.id));
   const { t } = useTranslation('common');

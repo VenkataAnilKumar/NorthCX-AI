@@ -2,7 +2,7 @@ import { isAgentOperationInFlight } from '@northcx/types';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { TopicModel } from '@/database/models/topic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AgentRuntimeCoordinator } from '@/server/modules/AgentRuntime/AgentRuntimeCoordinator';
 import { AiAgentService } from '@/server/services/aiAgent';
 
@@ -37,14 +37,14 @@ export const isOrphanedRun = async (
  * metadata, so the device a run is bound to or hosted on is read from here.
  */
 export const readRunTopicMetadata = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   owner: { userId: string; workspaceId?: string },
   topicId: string,
 ) => (await new TopicModel(db, owner.userId, owner.workspaceId).findById(topicId))?.metadata;
 
 /** Whether the runtime still holds the run's state, or a device hosts its process. */
 const hasLiveExecutor = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   owner: { userId: string; workspaceId?: string },
   run: { operationId: string; topicId: string },
 ): Promise<boolean> => {
@@ -81,7 +81,7 @@ const hasLiveExecutor = async (
  *   not a throw. The next tick finds the claimed row and retries the stop.
  */
 export const stopStaleRun = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   owner: { userId: string; workspaceId?: string },
   run: { latestTotalCost?: number; operationId: string; staleBefore: Date; topicId: string },
 ): Promise<'fresh' | 'not_running' | 'stopped' | 'unconfirmed'> => {

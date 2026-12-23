@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type {
   ChannelMessageMetadata,
   InboundWebhookChannelDelivery,
@@ -28,7 +28,7 @@ export const CHANNEL_DELIVERY_INSTRUCTION: string = '';
  * `ChannelDeliveryError` for a target that cannot be used; the default has no usable target.
  */
 export const assertChannelDelivery = async (
-  _db: LobeChatDatabase,
+  _db: NorthCXDatabase,
   _scope: ChannelDeliveryScope,
   _agentId: string,
   _delivery: InboundWebhookChannelDelivery,
@@ -38,7 +38,7 @@ export const assertChannelDelivery = async (
 
 /** Where a run is answering, when it runs for a conversation. The default knows none. */
 export const channelOriginOfRun = async (
-  _db: LobeChatDatabase,
+  _db: NorthCXDatabase,
   _operationId: string,
 ): Promise<{ channelId: string; threadId: string | null } | undefined> => undefined;
 
@@ -47,7 +47,7 @@ export const channelOriginOfRun = async (
  * to post.
  */
 export const postRunAnswerToChannel = async (
-  _db: LobeChatDatabase,
+  _db: NorthCXDatabase,
   _params: {
     agentId?: string;
     delivery: InboundWebhookChannelDelivery;
@@ -66,13 +66,13 @@ export const postRunAnswerToChannel = async (
  * default has nowhere to post.
  */
 export const reportWebhookRunToChannel = async (
-  _db: LobeChatDatabase,
+  _db: NorthCXDatabase,
   _params: { operationId: string; webhookId: string },
 ): Promise<WebhookChannelReportResult> => 'unavailable';
 
 /** The completion hook a webhook-woken run with a delivery carries; none when nothing is posted. */
 export const createWebhookChannelReportHook = (
-  _db: LobeChatDatabase,
+  _db: NorthCXDatabase,
   _webhookId: string,
 ): AgentHook | undefined => undefined;
 
@@ -103,6 +103,6 @@ export interface WebhookRouteDeliveryResult {
  * Thread as the webhook's Agent. The OSS default has nowhere to post.
  */
 export const deliverWebhookRouteToChannel = async (
-  _db: LobeChatDatabase,
+  _db: NorthCXDatabase,
   _params: WebhookRouteDeliveryParams,
 ): Promise<WebhookRouteDeliveryResult> => ({ result: 'unavailable' });

@@ -4,7 +4,7 @@ import { and, eq, inArray } from 'drizzle-orm';
 import { goals } from '../schemas/goal';
 import { goalNodes } from '../schemas/goalGraph';
 import { tasks, taskTopics } from '../schemas/task';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { buildWorkspaceWhere } from '../utils/workspace';
 
 /** The Goal Task node a run works for, found from the run's operation. */
@@ -25,7 +25,7 @@ export interface GoalMarkRunNode {
  */
 export class GoalMarkModel {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}

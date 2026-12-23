@@ -8,7 +8,7 @@ import { RequestTrigger } from '@northcx/types';
 import { z } from 'zod';
 
 import { ExpertiseModel } from '@/database/models/expertise';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AiGenerationService } from '@/server/services/aiGeneration';
 
 import { resolveExpertiseModelConfig } from './modelConfig';
@@ -80,7 +80,7 @@ interface DraftFromBriefInput {
 
 export class ExpertiseDomainService {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}

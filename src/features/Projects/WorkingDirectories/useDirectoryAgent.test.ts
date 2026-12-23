@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { directoryAgentName, useDirectoryAgent } from './useDirectoryAgent';
 
-vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: () => 'Lobe AI' }) }));
+vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: () => 'NorthCX AI' }) }));
 vi.mock('@/store/agent/selectors', () => ({
   builtinAgentSelectors: { inboxAgentId: () => 'inbox-agent' },
 }));
@@ -32,11 +32,11 @@ describe('useDirectoryAgent', () => {
 });
 
 it('labels the built-in agent without a stored title and honors custom display names', () => {
-  expect(directoryAgentName({ title: null }, true, 'Lobe AI')).toBe('Lobe AI');
-  expect(directoryAgentName({ name: 'Designer', title: 'Old title' }, false, 'Lobe AI')).toBe(
+  expect(directoryAgentName({ title: null }, true, 'NorthCX AI')).toBe('NorthCX AI');
+  expect(directoryAgentName({ name: 'Designer', title: 'Old title' }, false, 'NorthCX AI')).toBe(
     'Designer',
   );
   const { result } = renderHook(() => useDirectoryAgent('coordinator'));
   act(() => result.current.setAgentId('inbox-agent'));
-  expect(result.current.agentName).toBe('Lobe AI');
+  expect(result.current.agentName).toBe('NorthCX AI');
 });

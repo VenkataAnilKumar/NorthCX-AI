@@ -16,7 +16,7 @@ export interface HarnessCliDetection {
 }
 
 /**
- * Where the endpoint of a bound LobeHub provider comes from when the provider has no base URL.
+ * Where the endpoint of a bound NorthCX provider comes from when the provider has no base URL.
  *
  * - `responses-default`: only OpenAI Responses falls back to the provider's public endpoint and
  *   fails without one; other protocols let the CLI use its own default.
@@ -28,14 +28,14 @@ export interface HarnessCliDetection {
 export type HarnessProviderEndpointPolicy =
   'first-party-default' | 'required' | 'responses-default';
 
-/** The harness can run on a LobeHub provider the user selects instead of its own login. */
+/** The harness can run on a NorthCX provider the user selects instead of its own login. */
 export interface HarnessProviderBinding {
   endpointPolicy: HarnessProviderEndpointPolicy;
   /** Wire protocols the CLI can speak, in preference order. */
   protocols: readonly HeterogeneousProviderBindingProtocol[];
 }
 
-/** The harness can run on LobeHub's server-default models through the gateway ingress. */
+/** The harness can run on NorthCX's server-default models through the gateway ingress. */
 export interface HarnessServerDefault {
   ingress: 'anthropic-messages' | 'openai-responses';
   tokenHeader: 'bearer' | 'x-api-key';
@@ -47,7 +47,7 @@ export interface HarnessServerDefault {
  */
 export interface HarnessDefinition<T extends string = string> {
   /**
-   * The launch appends LobeHub's system prompt (`buildHeterogeneousSystemPrompt`: the LobeHub
+   * The launch appends NorthCX's system prompt (`buildHeterogeneousSystemPrompt`: the NorthCX
    * identity line, run rules and the agent's core instruction) to the CLI's own, as Claude Code
    * does with `--append-system-prompt-file`. Absent: the CLI runs on its own system prompt
    * alone, and settings hide the core instruction.

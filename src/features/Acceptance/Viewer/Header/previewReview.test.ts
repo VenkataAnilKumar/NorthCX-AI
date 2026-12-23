@@ -11,7 +11,7 @@ describe('previewReviewUrl', () => {
         round(1, { previewUrl: 'https://old.example.com/' }),
         round(2, { previewUrl: 'https://pr-12.example.com/app?tab=1#top' }),
       ]),
-    ).toBe('https://pr-12.example.com/app?tab=1&lh-acceptance=acc-1#top');
+    ).toBe('https://pr-12.example.com/app?tab=1&ncx-acceptance=acc-1#top');
   });
 
   it('offers nothing when the latest round was not deployed', () => {

@@ -38,7 +38,7 @@ import type { McpTool } from '@/libs/mcp/types';
 import { invokeDeviceRead } from './deviceRead';
 import type { DeviceClientGetter } from './types';
 
-const log = debug('lobe-server:device-gateway');
+const log = debug('northcx-server:device-gateway');
 
 const isUnsupportedClaudeQuotaRpcError = (error: string | undefined): boolean => {
   if (!error) return false;

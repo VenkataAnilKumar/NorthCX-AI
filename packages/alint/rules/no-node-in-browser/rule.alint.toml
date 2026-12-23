@@ -1,7 +1,7 @@
 name = "no-node-in-browser"
 builtInAgent = "basic-structured"
 instruction = """
-You are reviewing one TypeScript file from LobeHub's web client: the Vite SPA under `src/` (features, routes, store, services, hooks, components, helpers) or a package module the SPA bundles (React UI, client helpers).
+You are reviewing one TypeScript file from NorthCX's web client: the Vite SPA under `src/` (features, routes, store, services, hooks, components, helpers) or a package module the SPA bundles (React UI, client helpers).
 
 Team rule: code that runs in the browser must not import anything that only exists in Node. The Electron renderer is browser code too — it reaches Node only through IPC.
 

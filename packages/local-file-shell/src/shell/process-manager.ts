@@ -158,7 +158,7 @@ export class ShellProcessManager {
     const date = new Date();
 
     this.outputRunDir = path.join(
-      path.resolve(outputRoot ?? path.join(os.tmpdir(), 'lobehub', 'shell')),
+      path.resolve(outputRoot ?? path.join(os.tmpdir(), 'northcx', 'shell')),
       `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`,
       process.pid.toString(),
     );

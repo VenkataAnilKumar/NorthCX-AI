@@ -16,7 +16,7 @@ import type {
   AgentAccountView,
 } from '@/database/models/agentAccount';
 import { AgentAccountModel, ROUTING_KEY_HELD_STATUSES } from '@/database/models/agentAccount';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { assertAgentUsableBy } from '@/database/utils/agent-access';
 import { unwrapPgError } from '@/server/modules/AgentRuntime/pgError';
 import {
@@ -124,11 +124,11 @@ export interface AgentAccountServiceOptions {
  */
 export class AgentAccountService {
   private readonly model: AgentAccountModel;
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
   private readonly options: AgentAccountServiceOptions;
 
-  constructor(db: LobeChatDatabase, userId: string, options: AgentAccountServiceOptions) {
+  constructor(db: NorthCXDatabase, userId: string, options: AgentAccountServiceOptions) {
     this.db = db;
     this.userId = userId;
     this.options = options;

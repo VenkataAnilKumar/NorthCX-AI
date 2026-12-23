@@ -33,7 +33,7 @@ const styles = stylex.create({
   centered: { textAlign: 'center', textWrap: 'balance' },
   fact: {
     display: 'flex',
-    gap: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
     justifyContent: 'space-between',
     width: '100%',
     fontSize: '13px',
@@ -53,7 +53,7 @@ const styles = stylex.create({
     width: '100%',
     maxWidth: { 'default': '360px', '@media (width <= 768px)': '90%' },
   },
-  title: { fontSize: densityTokens['--lobe-density-page-title-font-size'], fontWeight: 'bold' },
+  title: { fontSize: densityTokens['--northcx-density-page-title-font-size'], fontWeight: 'bold' },
 });
 
 const getBudgetDescriptionKey = (pricingBasis?: PlanLimitPricingBasis) => {

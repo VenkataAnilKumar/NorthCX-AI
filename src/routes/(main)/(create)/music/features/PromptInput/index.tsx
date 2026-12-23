@@ -6,7 +6,7 @@ import { memo, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { loginRequired } from '@/components/Error/loginRequiredNotification';
-import { ModelIcon } from '@/components/LobeIcons';
+import { ModelIcon } from '@/components/NorthCXIcons';
 import ModelSwitchPanel from '@/features/ModelSwitchPanel';
 import { useFetchAiMusicConfig } from '@/hooks/useFetchAiMusicConfig';
 import { useIsDark } from '@/hooks/useIsDark';
@@ -44,7 +44,7 @@ const styles = stylex.create({
   // Same inset as the blocked-prompt notice so the hint does not touch the input border
   promptHint: {
     paddingBlockStart: '8px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
   },
 });
 

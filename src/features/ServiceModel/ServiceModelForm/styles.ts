@@ -22,11 +22,11 @@ export const styles = stylex.create({
   },
   /** A tier's 「高级」 under its picker; the next tier's divider closes it. */
   advanced: {
-    paddingBlockEnd: densityTokens['--lobe-density-card-padding'],
+    paddingBlockEnd: densityTokens['--northcx-density-card-padding'],
   },
   /** Notes under a card's picker, closed by the next card's divider like 「高级」. */
   note: {
-    paddingBlockEnd: densityTokens['--lobe-density-card-padding'],
+    paddingBlockEnd: densityTokens['--northcx-density-card-padding'],
   },
   /** Compact rows: the picker is 32px, so 40 leaves 4px above and below. */
   row: {

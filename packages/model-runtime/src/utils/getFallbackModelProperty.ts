@@ -1,9 +1,9 @@
-import type { AiFullModelCard, AiModelType, LobeDefaultAiModelListItem } from 'model-bank';
+import type { AiFullModelCard, AiModelType, NorthCXDefaultAiModelListItem } from 'model-bank';
 
 import { EMBEDDING_MODEL_KEYWORDS } from './modelTypeKeywords';
 
 interface BusinessModelConfigModule {
-  loadModels: () => Promise<LobeDefaultAiModelListItem[]>;
+  loadModels: () => Promise<NorthCXDefaultAiModelListItem[]>;
 }
 
 const getDefaultModelType = (modelId: string): AiModelType => {
@@ -28,7 +28,7 @@ export const getModelPropertyWithFallback = async <T>(
   modelId: string,
   propertyName: keyof AiFullModelCard,
   providerId?: string,
-  models?: LobeDefaultAiModelListItem[],
+  models?: NorthCXDefaultAiModelListItem[],
 ): Promise<T> => {
   if (!models) {
     const { loadModels } =

@@ -3,7 +3,7 @@ import { eq } from 'drizzle-orm';
 
 import { UserModel } from '@/database/models/user';
 import { users } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { userRouter } from '@/server/routers/lambda/user';
 import { assertCanUpdateWorkspaceSettings } from '@/server/routers/lambda/user/settings';
 
@@ -36,7 +36,7 @@ const toObject = (value: unknown): Record<string, unknown> =>
 export class UserSettingsRestService extends BaseService {
   private readonly ctx: { userId: string; workspaceId?: string };
 
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
     this.ctx = { userId: this.userId, workspaceId };
   }

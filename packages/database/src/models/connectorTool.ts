@@ -12,7 +12,7 @@ import {
   userConnectors,
   userConnectorTools,
 } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import {
   buildWorkspacePayload,
   buildWorkspaceWhere,
@@ -51,13 +51,13 @@ export interface ConnectorToolModelOptions {
 
 export class ConnectorToolModel {
   private userId: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private workspaceId?: string;
   private evaluationDatasetId?: string;
   private readsOwnPersonalTools: boolean;
 
   static forEvaluation(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     datasetId: string,
     workspaceId?: string,
@@ -69,7 +69,7 @@ export class ConnectorToolModel {
   }
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     options: ConnectorToolModelOptions = {},
@@ -231,7 +231,7 @@ export class ConnectorToolModel {
   };
 
   private writeTools = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userConnectorId: string,
     tools: SyncToolInput[],
   ) => {

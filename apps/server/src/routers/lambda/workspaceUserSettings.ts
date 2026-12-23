@@ -9,7 +9,7 @@ import { AgentModel } from '@/database/models/agent';
 import { ChatGroupModel } from '@/database/models/chatGroup';
 import { WorkspaceUserSettingsModel } from '@/database/models/workspaceUserSettings';
 import { HomeRepository } from '@/database/repositories/home';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { markSilentTRPCErrorLog } from '@/libs/trpc/utils/errorLogger';
@@ -72,7 +72,7 @@ const preferencePatchSchema = z.object({}).passthrough().partial();
  */
 const initializeSidebar = async (
   ctx: {
-    serverDB: LobeChatDatabase;
+    serverDB: NorthCXDatabase;
     userId: string;
     workspaceId: string;
     workspaceUserSettingsModel: WorkspaceUserSettingsModel;

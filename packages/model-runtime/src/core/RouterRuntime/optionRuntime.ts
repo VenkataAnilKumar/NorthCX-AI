@@ -1,12 +1,12 @@
 import type { GoogleGenAIOptions } from '@google/genai';
 
-import { LobeOpenAI } from '../../providers/openai';
-import { LobeVertexAI } from '../../providers/vertexai';
+import { NorthCXOpenAI } from '../../providers/openai';
+import { NorthCXVertexAI } from '../../providers/vertexai';
 import type { ModelIdMappingOptions } from '../../utils/modelIdMapping';
 import { safeParseJSON } from '../../utils/safeParseJSON';
 import { setRuntimeSignatureScopeSource } from '../../utils/signatureScope';
 import { getDurationMs } from '../../utils/timing';
-import type { LobeRuntimeAI } from '../BaseAI';
+import type { NorthCXRuntimeAI } from '../BaseAI';
 import type { RouterInstance, RouterOptionItem } from './routerOptions';
 import type { RouterRuntimeDeps } from './routeSelection';
 
@@ -67,7 +67,7 @@ export const createRuntimeFromOption = async (
 
     // Report the router's provider id like the other channels below: getModelPricing picks the
     // card by provider, and `vertexai` would bill the static Vertex card instead of the router's.
-    const runtime = LobeVertexAI.initFromVertexAI({ ...vertexOptions, id: deps.id });
+    const runtime = NorthCXVertexAI.initFromVertexAI({ ...vertexOptions, id: deps.id });
     setRuntimeSignatureScopeSource(runtime, signatureScopeSource);
 
     return {
@@ -81,9 +81,9 @@ export const createRuntimeFromOption = async (
   const { baseRuntimeMap } = await import('./baseRuntimeMap');
   const providerAI =
     resolvedApiType === router.apiType
-      ? (router.runtime ?? baseRuntimeMap[resolvedApiType] ?? LobeOpenAI)
-      : (baseRuntimeMap[resolvedApiType] ?? LobeOpenAI);
-  const runtime: LobeRuntimeAI = new providerAI({ ...finalOptions, id: deps.id });
+      ? (router.runtime ?? baseRuntimeMap[resolvedApiType] ?? NorthCXOpenAI)
+      : (baseRuntimeMap[resolvedApiType] ?? NorthCXOpenAI);
+  const runtime: NorthCXRuntimeAI = new providerAI({ ...finalOptions, id: deps.id });
   setRuntimeSignatureScopeSource(runtime, signatureScopeSource);
 
   deps.trace(

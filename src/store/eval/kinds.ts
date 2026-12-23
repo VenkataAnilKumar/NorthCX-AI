@@ -1,13 +1,13 @@
 /**
- * Lobe Bench and the Evaluation Lab share the eval tables (benchmarks,
- * datasets, experiments, runs). A benchmark or experiment created for Lobe
- * Bench carries `metadata.kind = 'lobe-bench'`; each surface lists only its
+ * NorthCX Bench and the Evaluation Lab share the eval tables (benchmarks,
+ * datasets, experiments, runs). A benchmark or experiment created for NorthCX
+ * Bench carries `metadata.kind = 'northcx-bench'`; each surface lists only its
  * own side, so the shared storage never shows through.
  */
-export const LOBE_BENCH_KIND = 'lobe-bench';
+export const NORTHCX_BENCH_KIND = 'northcx-bench';
 
-export const isLobeBenchKind = (item?: { metadata?: unknown } | null): boolean =>
+export const isNorthCXBenchKind = (item?: { metadata?: unknown } | null): boolean =>
   !!item &&
   typeof item.metadata === 'object' &&
   item.metadata !== null &&
-  (item.metadata as { kind?: unknown }).kind === LOBE_BENCH_KIND;
+  (item.metadata as { kind?: unknown }).kind === NORTHCX_BENCH_KIND;

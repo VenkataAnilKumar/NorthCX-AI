@@ -5,7 +5,7 @@ import { isBetterScore } from '@northcx/utils/goalObjective';
 import { GoalGraphModel } from '@/database/models/goalGraph';
 import { MetricModel } from '@/database/models/metric';
 import { GoalRepository } from '@/database/repositories/goal';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 export const DEFAULT_OBJECTIVE_KEY = 'objective';
 export const DEFAULT_EVALUATION_TIMEOUT_SECONDS = 1800;
@@ -165,7 +165,7 @@ export interface EvaluationRun {
  */
 export class GoalObjectiveService {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}

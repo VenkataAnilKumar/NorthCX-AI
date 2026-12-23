@@ -131,7 +131,7 @@ describe('AgentDocumentsExecutionRuntime', () => {
         documentId: `docs_${i}`,
         filename: `doc-${i}`,
         id: `row-${i}`,
-        title: i % 2 === 0 ? `LobeHub Cloud P95 Report ${i}` : `Tick log ${i}`,
+        title: i % 2 === 0 ? `NorthCX Cloud P95 Report ${i}` : `Tick log ${i}`,
       }));
       const runtime = createRuntime({ listDocuments: vi.fn().mockResolvedValue(many) });
 

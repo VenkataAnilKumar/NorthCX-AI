@@ -12,7 +12,7 @@ import {
   SKILL_VERSION_FILE_TYPE,
   USER_SKILL_SOURCE,
 } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { NorthCXDatabase, Transaction } from '../type';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 import { FileModel } from './file';
 import { nonNull } from './utils/rows';
@@ -143,7 +143,7 @@ const toArchive = (row: typeof files.$inferSelect): UserSkillArchive => ({
 });
 
 export class UserSkillModel {
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private userId: string;
   private workspaceId?: string;
 
@@ -155,7 +155,7 @@ export class UserSkillModel {
   private callerAgentVisibility?: 'private' | 'public' | null;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     callerAgentVisibility?: 'private' | 'public' | null,

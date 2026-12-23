@@ -91,16 +91,16 @@ describe('one-shot relay', () => {
   describe('readLlmRelayRequest', () => {
     it('reads the channel and client id headers', () => {
       const headers = new Headers({
-        'x-lobe-client-id': 'tab-a',
-        'x-lobe-llm-relay-channel': CHANNEL,
+        'x-northcx-client-id': 'tab-a',
+        'x-northcx-llm-relay-channel': CHANNEL,
       });
       expect(readLlmRelayRequest(headers)).toEqual(REQUEST);
     });
 
     it('ignores a request missing either header', () => {
-      expect(readLlmRelayRequest(new Headers({ 'x-lobe-client-id': 'tab-a' }))).toBeUndefined();
+      expect(readLlmRelayRequest(new Headers({ 'x-northcx-client-id': 'tab-a' }))).toBeUndefined();
       expect(
-        readLlmRelayRequest(new Headers({ 'x-lobe-llm-relay-channel': CHANNEL })),
+        readLlmRelayRequest(new Headers({ 'x-northcx-llm-relay-channel': CHANNEL })),
       ).toBeUndefined();
     });
   });
@@ -214,7 +214,7 @@ describe('one-shot relay', () => {
 
   it('keeps a streaming route channel open until its body is read', async () => {
     const req = new Request('http://localhost/webapi/chat/ollama', {
-      headers: { 'x-lobe-client-id': 'tab-a', 'x-lobe-llm-relay-channel': CHANNEL },
+      headers: { 'x-northcx-client-id': 'tab-a', 'x-northcx-llm-relay-channel': CHANNEL },
       method: 'POST',
     });
 

@@ -31,8 +31,8 @@ const styles = stylex.create({
     filter: 'blur(44px)',
   },
   body: {
-    paddingBlock: densityTokens['--lobe-density-content-gap'],
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingBlock: densityTokens['--northcx-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
     borderBlockStartWidth: 1,
     borderBlockStartStyle: 'solid',
     borderBlockStartColor: cssVar.colorBorderSecondary,
@@ -45,14 +45,14 @@ const styles = stylex.create({
   header: {
     position: 'relative',
     marginBlockStart: -24,
-    paddingBlockEnd: densityTokens['--lobe-density-content-gap'],
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingBlockEnd: densityTokens['--northcx-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
   inherit: {
     color: 'inherit',
   },
   name: {
-    fontSize: densityTokens['--lobe-density-page-title-font-size'],
+    fontSize: densityTokens['--northcx-density-page-title-font-size'],
     fontWeight: 600,
     color: cssVar.colorText,
   },

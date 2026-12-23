@@ -5,7 +5,7 @@ import { applyOwnBranchToConfig, parseCreatedBranch } from './ownBranch';
 describe('parseCreatedBranch', () => {
   it.each([
     ["Switched to a new branch 'feat/x'", 'feat/x'],
-    ["Preparing worktree (new branch 'lobehub/feat-y')\nHEAD is now at abc", 'lobehub/feat-y'],
+    ["Preparing worktree (new branch 'northcx/feat-y')\nHEAD is now at abc", 'northcx/feat-y'],
     [
       'Created worktree at /tmp/wt on branch worktree-v1.2. The session is now working in the worktree',
       'worktree-v1.2',

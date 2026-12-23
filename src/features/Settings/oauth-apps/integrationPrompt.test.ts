@@ -11,7 +11,7 @@ describe('integration prompt', () => {
   it.each(['web', 'native'])('fills every placeholder of the %s template', (type) => {
     const template = auth[integrationPromptKey(type)];
     const values = integrationPromptValues(
-      getIntegrationEndpoints('https://app.lobehub.com/oidc', type),
+      getIntegrationEndpoints('https://app.example.com/oidc', type),
       { clientId: 'lca_test', name: 'My App' },
     );
 

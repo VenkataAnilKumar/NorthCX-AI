@@ -209,7 +209,7 @@ describe('WeComClient lifecycle', () => {
   });
 
   it('forwards through INTERNAL_APP_URL when set, as other server-to-server calls do', async () => {
-    appEnv.INTERNAL_APP_URL = 'http://lobe:3210/';
+    appEnv.INTERNAL_APP_URL = 'http://northcx:3210/';
     try {
       await startClient();
       FakeSocket.instances[0].serverSend({
@@ -226,7 +226,7 @@ describe('WeComClient lifecycle', () => {
       });
       await flush();
       expect(fetch).toHaveBeenCalledWith(
-        'http://lobe:3210/api/agent/webhooks/wecom/bot-1',
+        'http://northcx:3210/api/agent/webhooks/wecom/bot-1',
         expect.objectContaining({ method: 'POST' }),
       );
     } finally {

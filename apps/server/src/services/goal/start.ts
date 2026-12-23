@@ -5,7 +5,7 @@ import { TRPCError } from '@trpc/server';
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { GoalGraphModel } from '@/database/models/goalGraph';
 import { GoalRepository } from '@/database/repositories/goal';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { assertGoalNotArchived } from './archiveGuard';
 import { GoalManagerService } from './manager';
@@ -115,14 +115,14 @@ const orderByPrerequisites = <T extends { id: string; title: string }>(
  */
 export class GoalStartService {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}
 
   start = async (goalId: string, input: StartGoalInput = {}): Promise<GoalItem> =>
     this.db.transaction(async (tx) => {
-      const db = tx as unknown as LobeChatDatabase;
+      const db = tx as unknown as NorthCXDatabase;
       const goalModel = new GoalRepository(db, this.userId, this.workspaceId);
       const goal = await goalModel.lockById(goalId);
       if (!goal) return refuse('Goal not found');
@@ -177,7 +177,7 @@ export class GoalStartService {
    * so removing them loses no history.
    */
   private foldSeedsIntoBatch = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     goal: GoalItem,
     writer: GoalGraphModel,
     rollout: StartGoalRolloutInput,

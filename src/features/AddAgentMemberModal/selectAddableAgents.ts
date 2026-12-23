@@ -5,7 +5,7 @@ import { type AvailableAgentItem } from '@/services/agent';
 
 const builtinAgentSlugs = new Set<string>(Object.values(BUILTIN_AGENT_SLUGS));
 
-/** Builtin agents (Lobe AI) can never join a group: `addAgentsToGroup` refuses them. */
+/** Builtin agents (NorthCX AI) can never join a group: `addAgentsToGroup` refuses them. */
 export const isBuiltinAgentSlug = (slug?: string | null): boolean =>
   !!slug && builtinAgentSlugs.has(slug);
 
@@ -37,7 +37,7 @@ export const toPickableAgents = (items: SidebarAgentItem[]): AvailableAgentItem[
 /**
  * Agents the user may pick as new group members.
  *
- * `queryAgents` leaves the inbox (Lobe AI) out unless the caller opts in, and
+ * `queryAgents` leaves the inbox (NorthCX AI) out unless the caller opts in, and
  * this picker does not. The `isInbox` check is a guard for that contract:
  * `ChatGroupModel.addAgentsToGroup` refuses builtins with `BAD_REQUEST`, so an
  * inbox that ever reached this list would turn a selection into a failed add.

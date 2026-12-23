@@ -7,13 +7,13 @@ import { documentService } from '@/services/document';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 import type { StoreSetter } from '@/store/types';
-import { DocumentSourceType, type LobeDocument } from '@/types/document';
+import { DocumentSourceType, type NorthCXDocument } from '@/types/document';
 import { setNamespace } from '@/utils/storeDebug';
 
 import { initialState, type PageState } from './initialState';
 import { currentPageSize, PagePrivateAction } from './privateAction';
 import {
-  documentItemToLobeDocument,
+  documentItemToNorthCXDocument,
   PAGE_LIST_KEY,
   type PageSectionListParams,
   type PageSectionParams,
@@ -46,7 +46,7 @@ export interface PageUpdateParams {
 
 type Setter = StoreSetter<PageState>;
 
-const withEmoji = (metadata: LobeDocument['metadata'], emoji: string | undefined) =>
+const withEmoji = (metadata: NorthCXDocument['metadata'], emoji: string | undefined) =>
   Object.fromEntries(
     Object.entries({ ...metadata, ...(emoji !== undefined ? { emoji } : {}) }).filter(
       ([, v]) => v !== undefined,
@@ -112,10 +112,10 @@ export class PageActionImpl {
   };
 
   upsertDocument = (document: DocumentItem): void => {
-    const lobeDoc = documentItemToLobeDocument(document);
-    this.#private.detail.update(lobeDoc.id, () => lobeDoc);
-    if (this.#get().pageListMap[PAGE_LIST_KEY]?.items.some((doc) => doc.id === lobeDoc.id)) {
-      this.#private.list.updateEntity(lobeDoc.id, () => lobeDoc);
+    const northcxDoc = documentItemToNorthCXDocument(document);
+    this.#private.detail.update(northcxDoc.id, () => northcxDoc);
+    if (this.#get().pageListMap[PAGE_LIST_KEY]?.items.some((doc) => doc.id === northcxDoc.id)) {
+      this.#private.list.updateEntity(northcxDoc.id, () => northcxDoc);
     }
   };
 
@@ -174,7 +174,7 @@ export class PageActionImpl {
     this.#set({ isCreatingNew: true, selectedPageId: tempPageId }, false, n('createNewPage/start'));
 
     try {
-      const realPage = documentItemToLobeDocument(
+      const realPage = documentItemToNorthCXDocument(
         await this.createPage({ content: '', title, visibility }),
       );
 
@@ -278,7 +278,7 @@ export class PageActionImpl {
       title: `${sourcePage.title} (Copy)`,
     });
 
-    this.#private.insertListRow(documentItemToLobeDocument(newPage));
+    this.#private.insertListRow(documentItemToNorthCXDocument(newPage));
     syncDocsHome();
 
     return newPage;
@@ -313,7 +313,7 @@ export class PageActionImpl {
     this.#private.entity.remove(tempId);
   };
 
-  replaceTempPageWithReal = (tempId: string, realPage: LobeDocument): void => {
+  replaceTempPageWithReal = (tempId: string, realPage: NorthCXDocument): void => {
     this.#private.replaceListRow(tempId, realPage);
   };
 
@@ -336,7 +336,7 @@ export class PageActionImpl {
       return;
     }
 
-    const apply = (doc: LobeDocument): LobeDocument => ({
+    const apply = (doc: NorthCXDocument): NorthCXDocument => ({
       ...doc,
       metadata: withEmoji(doc.metadata, updates.emoji),
       title: updates.title ?? doc.title,

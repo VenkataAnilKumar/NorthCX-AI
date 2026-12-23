@@ -12,7 +12,7 @@ describe('getNotificationAgentId', () => {
   });
 
   it('supports absolute notification links', () => {
-    expect(getNotificationAgentId('https://app.lobehub.com/acme/agent/agent-3/topic-3')).toBe(
+    expect(getNotificationAgentId('https://app.example.com/acme/agent/agent-3/topic-3')).toBe(
       'agent-3',
     );
   });

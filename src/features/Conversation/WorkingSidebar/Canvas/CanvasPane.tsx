@@ -43,7 +43,7 @@ const styles = stylex.create({
     insetBlockStart: 52,
     insetInlineStart: '50%',
     paddingBlock: 6,
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     position: 'absolute',
     transform: 'translateX(-50%)',
     zIndex: 1,

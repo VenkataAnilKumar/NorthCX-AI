@@ -36,7 +36,7 @@ const call = {
   db: {} as never,
   expectedBinding: { agentDeviceId: 'member-device', topicDeviceId: null },
   expectedDeviceId: 'member-device',
-  identifier: 'lobe-local-system',
+  identifier: 'northcx-local-system',
   topicId: 'topic-1',
   userId: 'member',
   workspaceId: 'workspace-1',
@@ -107,7 +107,7 @@ it('gives no device verdict when the run carries no binding snapshot', async () 
   agentPolicy.mockResolvedValue({
     agencyConfig: { boundDeviceId: 'shared-device', executionTarget: 'none' },
     chatConfig: {},
-    plugins: [{ identifier: 'lobe-local-system', mode: 'disabled' }],
+    plugins: [{ identifier: 'northcx-local-system', mode: 'disabled' }],
     userId: 'owner',
     visibility: 'public',
     workspaceId: 'workspace-1',
@@ -127,12 +127,12 @@ it('dispatches the tool a builtin agent declares in code, not in its stored plug
     visibility: 'private',
     workspaceId: 'workspace-1',
   });
-  const verify = { ...call, apiName: 'submitVerifyResult', identifier: 'lobe-verify' };
+  const verify = { ...call, apiName: 'submitVerifyResult', identifier: 'northcx-verify' };
   delete (verify as Partial<typeof call>).expectedBinding;
   delete (verify as Partial<typeof call>).expectedDeviceId;
 
   await expect(assertCurrentToolDispatch(verify)).resolves.toBeUndefined();
   await expect(
-    assertCurrentToolDispatch({ ...verify, identifier: 'lobe-web-browsing', apiName: 'search' }),
+    assertCurrentToolDispatch({ ...verify, identifier: 'northcx-web-browsing', apiName: 'search' }),
   ).rejects.toThrow(/custom tool set/);
 });

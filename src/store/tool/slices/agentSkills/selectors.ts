@@ -1,4 +1,4 @@
-import type { LobeToolMeta } from '@northcx/types';
+import type { NorthCXToolMeta } from '@northcx/types';
 
 import type { ToolStoreState } from '../../initialState';
 import {
@@ -39,7 +39,7 @@ const isAgentSkill =
   (s: ToolStoreState): boolean =>
     getAgentSkills(s).some((skill) => skill.identifier === identifier);
 
-const agentSkillMetaList = (s: ToolStoreState): LobeToolMeta[] =>
+const agentSkillMetaList = (s: ToolStoreState): NorthCXToolMeta[] =>
   getAgentSkills(s).map((skill) => {
     const author = skill.manifest?.author;
     const authorName = typeof author === 'string' ? author : author?.name || 'User';

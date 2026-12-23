@@ -5,7 +5,7 @@ import type { AgentOperationModel } from '@/database/models/agentOperation';
 
 import { DurableStatusUnavailableError } from './executionErrors';
 
-const log = debug('lobe-server:agent-runtime-service');
+const log = debug('northcx-server:agent-runtime-service');
 
 export const isTerminalAgentStatus = (status: AgentState['status'] | undefined) =>
   status === 'done' || status === 'error' || status === 'interrupted';

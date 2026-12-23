@@ -114,7 +114,7 @@ const SendMessage = memo<BuiltinRenderProps<SendArgs, SendState, string>>(
             icon={failures.length > 0 ? CircleAlert : CircleCheck}
             size={ICON_SIZE.sm}
           />
-          <span>{t('builtins.lobe-message.send.sent')}</span>
+          <span>{t('builtins.northcx-message.send.sent')}</span>
           {target && (
             <>
               <Dot />
@@ -126,14 +126,14 @@ const SendMessage = memo<BuiltinRenderProps<SendArgs, SendState, string>>(
           {embedCount > 0 && (
             <>
               <Dot />
-              <span>{t('builtins.lobe-message.send.embeds', { count: embedCount })}</span>
+              <span>{t('builtins.northcx-message.send.embeds', { count: embedCount })}</span>
             </>
           )}
           {failures.length > 0 && (
             <>
               <Dot />
               <span {...stylex.props(styles.warning)}>
-                {t('builtins.lobe-message.send.attachmentFailures', { count: failures.length })}
+                {t('builtins.northcx-message.send.attachmentFailures', { count: failures.length })}
               </span>
             </>
           )}
@@ -149,7 +149,7 @@ const SendMessage = memo<BuiltinRenderProps<SendArgs, SendState, string>>(
           <Flexbox gap={8} {...stylex.props(styles.bubble)}>
             {args?.replyTo && (
               <div {...stylex.props(styles.quote)} title={args.replyTo}>
-                {t('builtins.lobe-message.send.replyTo', { id: shortenId(args.replyTo) })}
+                {t('builtins.northcx-message.send.replyTo', { id: shortenId(args.replyTo) })}
               </div>
             )}
             {text && (

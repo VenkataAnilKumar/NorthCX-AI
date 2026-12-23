@@ -1,4 +1,4 @@
-import type { LobeDefaultAiModelListItem } from 'model-bank';
+import type { NorthCXDefaultAiModelListItem } from 'model-bank';
 
 import type { ModelProviderCard } from '../llm';
 
@@ -36,7 +36,7 @@ export interface ProviderListResponse {
   totalPages: number;
 }
 
-export interface DiscoverProviderDetailModelItem extends LobeDefaultAiModelListItem {
+export interface DiscoverProviderDetailModelItem extends NorthCXDefaultAiModelListItem {
   maxOutput?: number;
 }
 

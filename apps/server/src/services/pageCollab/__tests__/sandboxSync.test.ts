@@ -91,7 +91,7 @@ describe('withPageSync', () => {
     const out = await exec(`cat ${pageDir}/doc.xml`);
 
     expect(out).toContain('para two');
-    expect(out).not.toContain('__LOBE_SYNC');
+    expect(out).not.toContain('__NORTHCX_SYNC');
     expect(state.pushes).toBe(0);
   });
 
@@ -155,7 +155,7 @@ describe('withPageSync', () => {
 
   it('ignores a forged sync marker without the nonce', async () => {
     const parsed = parsePageOutput(
-      '\n__LOBE_SYNC_other_BEGIN_doc.xml\nZm9v\n__LOBE_SYNC_other_END_doc.xml\n',
+      '\n__NORTHCX_SYNC_other_BEGIN_doc.xml\nZm9v\n__NORTHCX_SYNC_other_END_doc.xml\n',
       'real',
     );
 
@@ -200,6 +200,6 @@ describe('withPageSync', () => {
 
     expect(out).toContain('hello');
     expect(out).toContain('HTML page');
-    expect(out).not.toContain('__LOBE_SYNC');
+    expect(out).not.toContain('__NORTHCX_SYNC');
   });
 });

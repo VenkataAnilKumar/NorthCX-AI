@@ -2,7 +2,7 @@ import { getRunCommandDisplayCommand } from './runCommand';
 
 /**
  * An `lh goal` call a CLI agent ran from its shell. `/goal` in a heterogeneous
- * agent conversation reaches LobeHub this way instead of through the builtin
+ * agent conversation reaches NorthCX this way instead of through the builtin
  * goal tool, so these commands are the only record of the goal in the turn.
  */
 export type GoalCommand =

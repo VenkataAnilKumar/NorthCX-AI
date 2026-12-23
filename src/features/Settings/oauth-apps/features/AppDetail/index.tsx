@@ -38,7 +38,7 @@ import SectionCard from './SectionCard';
 
 const styles = stylex.create({
   dangerCard: {
-    padding: densityTokens['--lobe-density-card-padding'],
+    padding: densityTokens['--northcx-density-card-padding'],
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: cssVar.colorErrorBorder,
@@ -49,14 +49,14 @@ const styles = stylex.create({
   dangerDesc: { fontSize: '12px', color: cssVar.colorTextSecondary },
   dangerRow: {
     display: 'flex',
-    gap: densityTokens['--lobe-density-section-gap'],
+    gap: densityTokens['--northcx-density-section-gap'],
     alignItems: 'center',
     justifyContent: 'space-between',
   },
   // The stats slot is a business stub that renders nothing in the open-source
   // build; an empty bordered card must not be left behind.
   statsCard: {
-    padding: densityTokens['--lobe-density-card-padding'],
+    padding: densityTokens['--northcx-density-card-padding'],
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: cssVar.colorBorderSecondary,

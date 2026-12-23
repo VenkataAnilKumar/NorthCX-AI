@@ -3,7 +3,7 @@ import { ModelProvider } from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { testProvider } from '../../providerTestUtils';
-import { LobeQwenAI, params } from './index';
+import { NorthCXQwenAI, params } from './index';
 
 // Avoid pulling the real business model-config module (it may resolve to a
 // server-only implementation under pnpm overrides)
@@ -15,7 +15,7 @@ const provider = ModelProvider.Qwen;
 const defaultBaseURL = 'https://dashscope.aliyuncs.com/compatible-mode/v1';
 
 testProvider({
-  Runtime: LobeQwenAI,
+  Runtime: NorthCXQwenAI,
   provider,
   defaultBaseURL,
   chatDebugEnv: 'DEBUG_QWEN_CHAT_COMPLETION',
@@ -25,17 +25,17 @@ testProvider({
   },
 });
 
-let instance: InstanceType<typeof LobeQwenAI>;
+let instance: InstanceType<typeof NorthCXQwenAI>;
 
 beforeEach(() => {
-  instance = new LobeQwenAI({ apiKey: 'test' });
+  instance = new NorthCXQwenAI({ apiKey: 'test' });
 
   vi.spyOn(instance['client'].chat.completions, 'create').mockResolvedValue(
     new ReadableStream() as any,
   );
 });
 
-describe('LobeQwenAI - custom features', () => {
+describe('NorthCXQwenAI - custom features', () => {
   describe('prompt_cache_key', () => {
     it('should not inject Moonshot prompt_cache_key for Kimi model ids', async () => {
       await instance.chat(

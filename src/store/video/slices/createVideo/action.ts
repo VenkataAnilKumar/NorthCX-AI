@@ -2,7 +2,7 @@ import { toast } from '@lobehub/ui';
 import { t } from 'i18next';
 import { type RuntimeVideoGenParams, type RuntimeVideoGenParamsKeys } from 'model-bank';
 
-import { handleLobeHubModelDeprecatedError } from '@/business/client/handleLobeHubModelDeprecatedError';
+import { handleNorthCXModelDeprecatedError } from '@/business/client/handleNorthCXModelDeprecatedError';
 import { isGenerationPromptModerationError } from '@/business/client/isGenerationPromptModerationError';
 import { videoService } from '@/services/video';
 import { type StoreSetter } from '@/store/types';
@@ -177,7 +177,7 @@ export class CreateVideoActionImpl {
       if (isGenerationPromptModerationError(error)) {
         this.#set({ blockedPrompt: parameters.prompt }, false, 'createVideo/promptBlocked');
       }
-      handleLobeHubModelDeprecatedError(error);
+      handleNorthCXModelDeprecatedError(error);
       throw error;
     } finally {
       // 7. Reset all creating states
@@ -230,7 +230,7 @@ export class CreateVideoActionImpl {
       if (isGenerationPromptModerationError(error)) {
         toast.error(t('generation.promptModeration.blocked', { ns: 'common' }));
       }
-      handleLobeHubModelDeprecatedError(error);
+      handleNorthCXModelDeprecatedError(error);
       throw error;
     } finally {
       this.#set({ isCreating: false }, false, 'recreateVideo/end');

@@ -98,7 +98,7 @@ export const RowMoreMenu = memo<RowMoreMenuProps>(({ items = [], label, onOpenDe
   return (
     // The row itself opens the detail: keep menu clicks (React bubbles them out
     // of the portalled popup too) from reaching it.
-    // lobe-design-ignore LOBE-DIV-CLICK: not a control; only stops propagation to the row
+    // northcx-design-ignore NORTHCX-DIV-CLICK: not a control; only stops propagation to the row
     <span style={{ display: 'inline-flex' }} onClick={(event) => event.stopPropagation()}>
       <DropdownMenu items={menuItems} placement={'bottomRight'}>
         <ActionIcon aria-label={manageLabel} icon={MoreHorizontalIcon} title={manageLabel} />

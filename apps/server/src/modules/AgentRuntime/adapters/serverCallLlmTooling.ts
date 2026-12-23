@@ -3,7 +3,7 @@ import {
   selectOperationToolSet,
   selectUserInterventionConfig,
 } from '@northcx/agent-runtime';
-import { LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
+import { NorthCXActivatorIdentifier } from '@northcx/builtin-tool-activator';
 import { builtinTools } from '@northcx/builtin-tools';
 import { ChannelIdentifier } from '@northcx/const';
 import {
@@ -30,7 +30,7 @@ export interface ServerCallLlmTooling {
    * `buildStepToolDelta` uses below). Exposed so callers building prompt
    * template variables can tell whether `runCommand`/`execScript` will
    * execute on a device instead of falling back to the cloud sandbox —
-   * `resolved.enabledToolIds.includes('lobe-cloud-sandbox')` alone doesn't
+   * `resolved.enabledToolIds.includes('northcx-cloud-sandbox')` alone doesn't
    * cover it, since Skills' sandbox fallback applies whenever no device is
    * routed, independent of whether the dedicated Cloud Sandbox tool is
    * offered.
@@ -42,7 +42,7 @@ export interface ServerCallLlmTooling {
    * alongside `activeDeviceId` because `'auto'` is the one target where a
    * device can be routed (`activeDeviceId` set) while the cloud sandbox is
    * *also* reachable — see `AgentToolsEngine`'s `agentModeRules` gate for
-   * `lobe-cloud-sandbox`, which allows it for `'auto'` regardless of routing.
+   * `northcx-cloud-sandbox`, which allows it for `'auto'` regardless of routing.
    */
   executionTarget?: ExecutionPlan['target'];
   resolved: ResolvedToolSet;
@@ -76,7 +76,7 @@ const collectAlwaysInterventionToolNames = (resolved: ResolvedToolSet): Set<stri
 
 /**
  * Swap in a tool's own instructions for what an unattended run kept of it, where the tool provides
- * them (`resolveRestrictedManifest` with `unattended`): `lobe-creds` sends the model to the
+ * them (`resolveRestrictedManifest` with `unattended`): `northcx-creds` sends the model to the
  * Channel's credential card instead of the secure form, or, with no Channel, to say what is
  * missing. Tools without such instructions keep ToolResolver's: the full text plus the APIs this
  * run does not offer.
@@ -130,7 +130,7 @@ export const resolveServerCallLlmTooling = (
     enabledToolIds: operationToolSet.enabledToolIds,
     forceFinish: state.forceFinish,
     // Device activation cannot widen the operation's allowed tool pool.
-    localSystemManifest: operationToolSet.manifestMap['lobe-local-system'],
+    localSystemManifest: operationToolSet.manifestMap['northcx-local-system'],
     operationManifestMap: operationToolSet.manifestMap,
   });
 
@@ -164,7 +164,7 @@ export const resolveServerCallLlmTooling = (
   // forceFinish). Dropping newly activated tools mid-operation mutates the
   // before-first-user context message and invalidates the prompt-cache prefix;
   // the next operation starts with them already in `operationToolSet.enabledToolIds`.
-  const toolDiscoveryConfig = resolved.enabledToolIds.includes(LobeActivatorIdentifier)
+  const toolDiscoveryConfig = resolved.enabledToolIds.includes(NorthCXActivatorIdentifier)
     ? buildToolDiscoveryConfig(operationToolSet, operationToolSet.enabledToolIds)
     : undefined;
 

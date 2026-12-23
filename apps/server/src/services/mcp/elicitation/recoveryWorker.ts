@@ -1,7 +1,7 @@
 import pMap from 'p-map';
 
 import { McpInvocationModel } from '@/database/models/mcpInvocation';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { AgentRuntimeService } from '@/server/services/agentRuntime';
 
 import { expireClientMcpStep } from './clientStep';
@@ -13,14 +13,14 @@ import { recoverMcpElicitationResume } from './queue';
  * starts this worker, so importing it back would close an import cycle.
  */
 export type McpRecoveryRuntimeFactory = (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   options: { workspaceId?: string },
 ) => Pick<AgentRuntimeService, 'createMcpElicitationService' | 'getMcpElicitationRuntime'>;
 
 /** Persisted rows own recovery; this timer carries neither responses nor invocation promises. */
 export async function recoverPersistedMcpWork(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   createRuntime: McpRecoveryRuntimeFactory,
 ) {
   const work = await McpInvocationModel.recoveryWork(db);
@@ -60,7 +60,7 @@ export async function recoverPersistedMcpWork(
 
 let started = false;
 export function startMcpRecoveryWorker(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   createRuntime: McpRecoveryRuntimeFactory,
 ) {
   if (started) return;

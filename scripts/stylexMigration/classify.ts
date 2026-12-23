@@ -29,7 +29,7 @@ export interface StyleFileReport {
 export const LEGACY_STYLE_IMPORTS: readonly string[] = legacyImports;
 
 const THIRD_PARTY =
-  /\.ant(?:-|icon)|\.lobe-|:global|\.cm-|ProseMirror|\.markdown|\.katex|\.shiki|\[class|\.(?:rc|monaco|xterm|react-flow|tiptap)/;
+  /\.ant(?:-|icon)|\.northcx-|:global|\.cm-|ProseMirror|\.markdown|\.katex|\.shiki|\[class|\.(?:rc|monaco|xterm|react-flow|tiptap)/;
 const TAG =
   /(?:^|[\s(+,>~])(?:a|blockquote|button|canvas|code|div|em|h[1-6]|hr|iframe|img|input|label|li|ol|p|path|pre|span|strong|svg|table|tbody|td|textarea|th|thead|tr|ul|video)(?=$|[\s#),.:>[+~])/;
 const SELF = /^&(?::{1,2}[\w-]+(?:\([^)]*\))?|\[[^\]]+\])*$/;

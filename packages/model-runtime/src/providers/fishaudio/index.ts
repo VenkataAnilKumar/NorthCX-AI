@@ -1,13 +1,13 @@
 import { AgentRuntimeErrorType } from '@northcx/types';
 import { ModelProvider } from 'model-bank';
 
-import type { LobeRuntimeAI } from '../../core/BaseAI';
+import type { NorthCXRuntimeAI } from '../../core/BaseAI';
 import type { TextToSpeechOptions, TextToSpeechPayload } from '../../types/tts';
 import { AgentRuntimeError } from '../../utils/createError';
 import type { ModelIdMappingOptions } from '../../utils/modelIdMapping';
 import { createFishAudioSpeech, normalizeFishAudioBaseURL } from './createSpeech';
 
-export interface LobeFishAudioAIParams extends ModelIdMappingOptions {
+export interface NorthCXFishAudioAIParams extends ModelIdMappingOptions {
   apiKey?: string;
   baseURL?: string | null;
   /** Provider id for pricing and error payloads; custom providers pass their own id. */
@@ -18,13 +18,13 @@ export interface LobeFishAudioAIParams extends ModelIdMappingOptions {
  * Fish Audio is text-to-speech only, so the runtime implements `textToSpeech` alone; chat,
  * image and other calls resolve to `undefined` through `ModelRuntime`.
  */
-export class LobeFishAudioAI implements LobeRuntimeAI {
+export class NorthCXFishAudioAI implements NorthCXRuntimeAI {
   baseURL: string;
   private apiKey: string;
   private id: string;
   private modelIdMapping?: ModelIdMappingOptions['modelIdMapping'];
 
-  constructor({ apiKey, baseURL, id, modelIdMapping }: LobeFishAudioAIParams = {}) {
+  constructor({ apiKey, baseURL, id, modelIdMapping }: NorthCXFishAudioAIParams = {}) {
     if (!apiKey?.trim())
       throw AgentRuntimeError.createError(AgentRuntimeErrorType.InvalidProviderAPIKey);
 
@@ -45,4 +45,4 @@ export class LobeFishAudioAI implements LobeRuntimeAI {
   }
 }
 
-export default LobeFishAudioAI;
+export default NorthCXFishAudioAI;

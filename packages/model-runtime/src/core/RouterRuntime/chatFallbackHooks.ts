@@ -3,7 +3,7 @@ import debug from 'debug';
 import type { RouteAttemptFinished } from './routeAttempt';
 import type { CreateRouterRuntimeOptions } from './routerOptions';
 
-const log = debug('lobe-model-runtime:router-runtime');
+const log = debug('northcx-model-runtime:router-runtime');
 
 /**
  * Image-output models hold their reasoning until the final image so a failure before it can

@@ -13,11 +13,11 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import type { CreateProjectInput } from '../project';
 import { ProjectModel } from '../project';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'project-topic-visibility-user';
 const otherUserId = 'project-topic-visibility-other-user';
 let projectIdentifierSequence = 0;

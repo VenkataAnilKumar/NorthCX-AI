@@ -5,7 +5,7 @@ import debug from 'debug';
 
 import type { IStreamEventManager } from '@/server/modules/AgentRuntime/types';
 
-const log = debug('lobe-server:ai-agent-service:sub-agent-llm-relay');
+const log = debug('northcx-server:ai-agent-service:sub-agent-llm-relay');
 
 /**
  * A sub-agent a tab dispatches itself (`execSubAgentTask`, e.g. a direct

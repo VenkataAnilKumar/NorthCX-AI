@@ -1,6 +1,6 @@
 import debug from 'debug';
 
-import type { ILobeAgentRuntimeErrorType } from '../../types/error';
+import type { INorthCXAgentRuntimeErrorType } from '../../types/error';
 import { AgentRuntimeErrorType } from '../../types/error';
 import type {
   CreateMusicOptions,
@@ -15,7 +15,7 @@ import { parseFalVideoInferenceId, toFalVideoInferenceId } from './createVideo';
 import type { FalJsonSchema } from './schema';
 import { coerceFalInput } from './schema';
 
-const log = debug('lobe-music:fal');
+const log = debug('northcx-music:fal');
 
 /** fal's queue API: submit with `POST /<endpoint>`, then poll `/<app>/requests/<id>[/status]` */
 export const FAL_QUEUE_BASE_URL = 'https://queue.fal.run';
@@ -164,7 +164,10 @@ const hasContentPolicyViolation = (body: unknown) => {
  * - 403: the account is locked, which fal does when the balance is exhausted ("Exhausted balance")
  * - 422 with `content_policy_violation`: the prompt or lyrics were rejected
  */
-export const toFalMusicErrorType = (status: number, body: unknown): ILobeAgentRuntimeErrorType => {
+export const toFalMusicErrorType = (
+  status: number,
+  body: unknown,
+): INorthCXAgentRuntimeErrorType => {
   if (status === 401) return AgentRuntimeErrorType.InvalidProviderAPIKey;
   if (status === 403) {
     const message = getFalMusicErrorMessage(body, '');

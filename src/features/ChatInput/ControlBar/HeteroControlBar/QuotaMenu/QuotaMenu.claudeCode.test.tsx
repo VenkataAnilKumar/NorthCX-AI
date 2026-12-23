@@ -1,7 +1,7 @@
 /**
  * @vitest-environment happy-dom
  */
-import type * as LobechatConstModule from '@northcx/const';
+import type * as NorthCXConstModule from '@northcx/const';
 import type * as ElectronClientIpcModule from '@northcx/electron-client-ipc';
 import type { DeviceListItem } from '@northcx/types';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
@@ -35,7 +35,7 @@ const mockService = vi.hoisted(() => ({
 }));
 
 vi.mock('@northcx/const', async (importOriginal) => ({
-  ...(await importOriginal<typeof LobechatConstModule>()),
+  ...(await importOriginal<typeof NorthCXConstModule>()),
   isDesktop: true,
 }));
 

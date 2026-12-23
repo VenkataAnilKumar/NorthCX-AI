@@ -6,10 +6,10 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { aiModels, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AiModelModel } from '../aiModel';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'ai-model-generated-models-test-user-id';
 const aiProviderModel = new AiModelModel(serverDB, userId);
@@ -43,7 +43,7 @@ describe('AiModelModel.batchUpdateAiModels with generated models', () => {
         type: 'image',
       },
       {
-        displayName: 'LobeHub Image Model',
+        displayName: 'NorthCX Image Model',
         id: generatedImageModelId,
         parameters: CHAT_MODEL_IMAGE_GENERATION_PARAMS,
         type: 'image',
@@ -54,7 +54,7 @@ describe('AiModelModel.batchUpdateAiModels with generated models', () => {
 
     expect(result).toHaveLength(2);
     expect(await aiProviderModel.findById(generatedImageModelId)).toMatchObject({
-      displayName: 'LobeHub Image Model',
+      displayName: 'NorthCX Image Model',
       parameters: CHAT_MODEL_IMAGE_GENERATION_PARAMS,
     });
   });

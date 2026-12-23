@@ -3,7 +3,7 @@ import type * as BusinessConst from '@northcx/business-const';
 import { OFFICIAL_PROVIDER_DISABLE_ERROR } from '@northcx/business-const';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { ProviderService } from './provider.service';
 
@@ -46,9 +46,9 @@ vi.mock('@northcx/business-const', async () => {
 
   return {
     ...actual,
-    BRANDING_PROVIDER: 'lobehub',
+    BRANDING_PROVIDER: 'northcx',
     ENABLE_BUSINESS_FEATURES: true,
-    isOfficialProvider: (id: string) => id === 'lobehub',
+    isOfficialProvider: (id: string) => id === 'northcx',
   };
 });
 
@@ -62,7 +62,7 @@ describe('ProviderService', () => {
     vi.restoreAllMocks();
   });
 
-  const createService = () => new ProviderService({} as LobeChatDatabase, 'test-user-id');
+  const createService = () => new ProviderService({} as NorthCXDatabase, 'test-user-id');
 
   describe('official provider guard', () => {
     it('should reject creating the official provider as disabled', async () => {
@@ -71,7 +71,7 @@ describe('ProviderService', () => {
       await expect(
         service.createProvider({
           enabled: false,
-          id: 'lobehub',
+          id: 'northcx',
         }),
       ).rejects.toMatchObject({
         message: OFFICIAL_PROVIDER_DISABLE_ERROR,
@@ -85,7 +85,7 @@ describe('ProviderService', () => {
       await expect(
         service.updateProvider({
           enabled: false,
-          id: 'lobehub',
+          id: 'northcx',
         }),
       ).rejects.toMatchObject({
         message: OFFICIAL_PROVIDER_DISABLE_ERROR,

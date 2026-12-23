@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { resolveAgentSender } from '@/server/services/aiAgent/agentSenderResolver';
 import {
   AgentRelayHopLimitError,
@@ -19,14 +19,14 @@ import { cancelHeteroDelivery } from './heteroCancelSteer';
 import type { QueuedFollowUp, QueuedFollowUpRequest } from './index';
 import { findOwnLiveRuns, isRunAlive } from './liveRuns';
 
-const log = debug('lobe-server:steer-queue');
+const log = debug('northcx-server:steer-queue');
 
 /**
  * Who is queueing. Callers authorize the agent and the conversation before
  * calling in; these helpers only run the queue protocol.
  */
 export interface FollowUpQueueContext {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   userId: string;
   workspaceId?: string | null;
 }

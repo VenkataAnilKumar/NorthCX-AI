@@ -13,8 +13,8 @@ import { useScrollSignal } from './ScrollSignalContext';
 
 const styles = stylex.create({
   groupLabel: {
-    paddingBlockStart: densityTokens['--lobe-density-space-md'],
-    paddingBlockEnd: densityTokens['--lobe-density-space2xs'],
+    paddingBlockStart: densityTokens['--northcx-density-space-md'],
+    paddingBlockEnd: densityTokens['--northcx-density-space2xs'],
     paddingInline: '10px',
   },
   item: {

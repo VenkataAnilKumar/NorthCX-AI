@@ -41,7 +41,7 @@ export const resetInterventionSnapshotSupport = () => {
   snapshotUnsupported = false;
 };
 
-const log = debug('lobe-store:message-transcript');
+const log = debug('northcx-store:message-transcript');
 
 /** Fetch flags of a transcript sync. The rows live in `dbMessagesMap`. */
 export interface MessageSyncResult {

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { agentSkills, files, globalFiles, users, workspaces } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { and, eq } from 'drizzle-orm';
@@ -139,7 +139,7 @@ const emptyZipResponse = () => ({
 });
 
 describe('SkillImporter', () => {
-  let db: LobeChatDatabase;
+  let db: NorthCXDatabase;
   let userId: string;
   let importer: SkillImporter;
 
@@ -368,7 +368,7 @@ describe('SkillImporter', () => {
     it('should import skill from GitHub repository', async () => {
       mockGitHubInstance.parseRepoUrl.mockReturnValue({
         branch: 'main',
-        owner: 'lobehub',
+        owner: 'northcx',
         repo: 'skill-demo',
       });
       mockGitHubInstance.downloadCommitZip.mockResolvedValue(Buffer.from('mock-zip'));
@@ -380,13 +380,13 @@ describe('SkillImporter', () => {
       });
 
       const result = await importer.importFromGitHub({
-        gitUrl: 'https://github.com/lobehub/skill-demo',
+        gitUrl: 'https://github.com/northcx/skill-demo',
       });
 
       expect(result).toBeDefined();
       expect(result.status).toBe('created');
       expect(result.skill.name).toBe('GitHub Skill');
-      expect(result.skill.identifier).toMatch(/^lobehub-skill-demo-[a-f0-9]{20}$/);
+      expect(result.skill.identifier).toMatch(/^northcx-skill-demo-[a-f0-9]{20}$/);
       expect(result.skill.source).toBe('market');
 
       // Verify manifest contains repository info
@@ -394,8 +394,8 @@ describe('SkillImporter', () => {
         where: eq(agentSkills.id, result.skill.id),
       });
       expect(dbSkill?.manifest).toMatchObject({
-        repository: 'https://github.com/lobehub/skill-demo',
-        sourceUrl: 'https://github.com/lobehub/skill-demo',
+        repository: 'https://github.com/northcx/skill-demo',
+        sourceUrl: 'https://github.com/northcx/skill-demo',
       });
     });
 
@@ -432,7 +432,7 @@ describe('SkillImporter', () => {
     it('should update existing skill when re-importing from same repo', async () => {
       mockGitHubInstance.parseRepoUrl.mockReturnValue({
         branch: 'main',
-        owner: 'lobehub',
+        owner: 'northcx',
         repo: 'skill-update',
       });
       mockGitHubInstance.downloadCommitZip.mockResolvedValue(Buffer.from('mock-zip'));
@@ -446,7 +446,7 @@ describe('SkillImporter', () => {
       });
 
       const first = await importer.importFromGitHub({
-        gitUrl: 'https://github.com/lobehub/skill-update',
+        gitUrl: 'https://github.com/northcx/skill-update',
       });
 
       expect(first.status).toBe('created');
@@ -462,7 +462,7 @@ describe('SkillImporter', () => {
       });
 
       const second = await importer.importFromGitHub({
-        gitUrl: 'https://github.com/lobehub/skill-update',
+        gitUrl: 'https://github.com/northcx/skill-update',
       });
 
       expect(second.status).toBe('updated');
@@ -501,7 +501,7 @@ describe('SkillImporter', () => {
       const { GitHubNotFoundError } = await import('@/server/modules/GitHub');
       mockGitHubInstance.parseRepoUrl.mockReturnValue({
         branch: 'main',
-        owner: 'lobehub',
+        owner: 'northcx',
         repo: 'non-existent',
       });
       mockGitHubInstance.resolveCommit.mockRejectedValueOnce(
@@ -509,14 +509,14 @@ describe('SkillImporter', () => {
       );
 
       await expect(
-        importer.importFromGitHub({ gitUrl: 'https://github.com/lobehub/non-existent' }),
+        importer.importFromGitHub({ gitUrl: 'https://github.com/northcx/non-existent' }),
       ).rejects.toMatchObject({ code: 'NOT_FOUND', name: 'SkillImportError' });
     });
 
     it('should use custom branch when provided', async () => {
       mockGitHubInstance.parseRepoUrl.mockReturnValue({
         branch: 'develop',
-        owner: 'lobehub',
+        owner: 'northcx',
         repo: 'skill-branch',
       });
       mockGitHubInstance.downloadCommitZip.mockResolvedValue(Buffer.from('mock-zip'));
@@ -529,11 +529,11 @@ describe('SkillImporter', () => {
 
       await importer.importFromGitHub({
         branch: 'develop',
-        gitUrl: 'https://github.com/lobehub/skill-branch',
+        gitUrl: 'https://github.com/northcx/skill-branch',
       });
 
       expect(mockGitHubInstance.parseRepoUrl).toHaveBeenCalledWith(
-        'https://github.com/lobehub/skill-branch',
+        'https://github.com/northcx/skill-branch',
         'develop',
       );
     });
@@ -543,7 +543,7 @@ describe('SkillImporter', () => {
 
       mockGitHubInstance.parseRepoUrl.mockReturnValue({
         branch: 'main',
-        owner: 'lobehub',
+        owner: 'northcx',
         repo: 'skill-global-only',
       });
       mockGitHubInstance.downloadCommitZip.mockResolvedValue(Buffer.from('mock-zip'));
@@ -555,7 +555,7 @@ describe('SkillImporter', () => {
       });
 
       const result = await importer.importFromGitHub({
-        gitUrl: 'https://github.com/lobehub/skill-global-only',
+        gitUrl: 'https://github.com/northcx/skill-global-only',
       });
 
       expect(result).toBeDefined();
@@ -588,7 +588,7 @@ describe('SkillImporter', () => {
 
       mockGitHubInstance.parseRepoUrl.mockReturnValue({
         branch: 'main',
-        owner: 'lobehub',
+        owner: 'northcx',
         repo: 'skill-path-test',
       });
       mockGitHubInstance.downloadCommitZip.mockResolvedValue(Buffer.from('mock-zip'));
@@ -600,7 +600,7 @@ describe('SkillImporter', () => {
       });
 
       await freshImporter.importFromGitHub({
-        gitUrl: 'https://github.com/lobehub/skill-path-test',
+        gitUrl: 'https://github.com/northcx/skill-path-test',
       });
 
       expect(mockUploadBuffer).toHaveBeenCalledWith(
@@ -614,7 +614,7 @@ describe('SkillImporter', () => {
     it('should call parseZipPackage with repackSkillZip: true', async () => {
       mockGitHubInstance.parseRepoUrl.mockReturnValue({
         branch: 'main',
-        owner: 'lobehub',
+        owner: 'northcx',
         repo: 'repack-test',
       });
       mockGitHubInstance.downloadCommitZip.mockResolvedValue(Buffer.from('large-repo-zip'));
@@ -627,7 +627,7 @@ describe('SkillImporter', () => {
       });
 
       await importer.importFromGitHub({
-        gitUrl: 'https://github.com/lobehub/repack-test',
+        gitUrl: 'https://github.com/northcx/repack-test',
       });
 
       // Verify parseZipPackage was called with repackSkillZip: true
@@ -648,7 +648,7 @@ describe('SkillImporter', () => {
 
       mockGitHubInstance.parseRepoUrl.mockReturnValue({
         branch: 'main',
-        owner: 'lobehub',
+        owner: 'northcx',
         repo: 'large-repo',
       });
       mockGitHubInstance.downloadCommitZip.mockResolvedValue(largeRepoZip);
@@ -661,7 +661,7 @@ describe('SkillImporter', () => {
       });
 
       await freshImporter.importFromGitHub({
-        gitUrl: 'https://github.com/lobehub/large-repo',
+        gitUrl: 'https://github.com/northcx/large-repo',
       });
 
       expect(mockUploadBuffer).toHaveBeenCalledWith(
@@ -677,7 +677,7 @@ describe('SkillImporter', () => {
 
       mockGitHubInstance.parseRepoUrl.mockReturnValue({
         branch: 'main',
-        owner: 'lobehub',
+        owner: 'northcx',
         repo: 'skill-dedup',
       });
       mockGitHubInstance.downloadCommitZip.mockResolvedValue(Buffer.from('mock-zip'));
@@ -693,7 +693,7 @@ describe('SkillImporter', () => {
 
       // First import
       const first = await importer.importFromGitHub({
-        gitUrl: 'https://github.com/lobehub/skill-dedup',
+        gitUrl: 'https://github.com/northcx/skill-dedup',
       });
 
       expect(first).toBeDefined();
@@ -705,7 +705,7 @@ describe('SkillImporter', () => {
 
       // Second import with same zipHash should skip
       const second = await importer.importFromGitHub({
-        gitUrl: 'https://github.com/lobehub/skill-dedup',
+        gitUrl: 'https://github.com/northcx/skill-dedup',
       });
 
       // Should return the existing skill with 'unchanged' status
@@ -736,7 +736,7 @@ describe('SkillImporter', () => {
 
       mockGitHubInstance.parseRepoUrl.mockReturnValue({
         branch: 'main',
-        owner: 'lobehub',
+        owner: 'northcx',
         repo: 'skill-update-content',
       });
       mockGitHubInstance.downloadCommitZip.mockResolvedValue(Buffer.from('mock-zip'));
@@ -750,7 +750,7 @@ describe('SkillImporter', () => {
       });
 
       const first = await freshImporter.importFromGitHub({
-        gitUrl: 'https://github.com/lobehub/skill-update-content',
+        gitUrl: 'https://github.com/northcx/skill-update-content',
       });
 
       expect(first.status).toBe('created');
@@ -767,7 +767,7 @@ describe('SkillImporter', () => {
       });
 
       const second = await freshImporter.importFromGitHub({
-        gitUrl: 'https://github.com/lobehub/skill-update-content',
+        gitUrl: 'https://github.com/northcx/skill-update-content',
       });
 
       // Should update the existing skill
@@ -920,7 +920,7 @@ description: A nested skill
     // download URL derived a different identifier, missed that row, and failed
     // the insert on the per-user name index with a raw "Failed query" error.
     it('recognizes a skill already installed from the same URL under another identifier', async () => {
-      const url = 'https://market.lobehub.com/api/v1/skills/openclaw-skills-memory-setup/download';
+      const url = 'https://market.example.com/api/v1/skills/openclaw-skills-memory-setup/download';
       mockSsrfSafeFetch.mockResolvedValue(emptyZipResponse());
       mockParserInstance.parseZipPackage.mockResolvedValue({
         content: '# Memory Setup Skill',
@@ -940,7 +940,7 @@ description: A nested skill
     });
 
     it('updates a skill imported under the URL identifier even after its name changed', async () => {
-      const url = 'https://market.lobehub.com/api/v1/skills/openclaw-skills-memory-setup/download';
+      const url = 'https://market.example.com/api/v1/skills/openclaw-skills-memory-setup/download';
       mockSsrfSafeFetch.mockResolvedValue(emptyZipResponse());
       mockParserInstance.parseZipPackage.mockResolvedValueOnce({
         content: '# Memory Setup Skill',
@@ -965,11 +965,11 @@ description: A nested skill
     });
 
     it('does not overwrite a user skill that happens to carry the URL identifier', async () => {
-      const url = 'https://market.lobehub.com/api/v1/skills/openclaw-skills-memory-setup/download';
+      const url = 'https://market.example.com/api/v1/skills/openclaw-skills-memory-setup/download';
       const userSkill = await importer.createUserSkill({
         content: '# My own notes',
         description: 'Personal skill',
-        identifier: 'url.market.lobehub.com.api.v1.skills.openclaw-skills-memory-setup.download',
+        identifier: 'url.market.example.com.api.v1.skills.openclaw-skills-memory-setup.download',
         name: 'my-notes',
       });
       mockSsrfSafeFetch.mockResolvedValue(emptyZipResponse());
@@ -994,7 +994,7 @@ description: A nested skill
     });
 
     it('rejects a market import whose identifier is taken by a user skill instead of overwriting it', async () => {
-      const url = 'https://market.lobehub.com/api/v1/skills/openclaw-skills-memory-setup/download';
+      const url = 'https://market.example.com/api/v1/skills/openclaw-skills-memory-setup/download';
       const userSkill = await importer.createUserSkill({
         content: '# My own notes',
         description: 'Personal skill',
@@ -1030,7 +1030,7 @@ description: A nested skill
       });
       await importer.importFromUrl(
         {
-          url: 'https://market.lobehub.com/api/v1/skills/zhayujie-cowagent-image-generation/download',
+          url: 'https://market.example.com/api/v1/skills/zhayujie-cowagent-image-generation/download',
         },
         { identifier: 'zhayujie-cowagent-image-generation', source: 'market' },
       );
@@ -1038,7 +1038,7 @@ description: A nested skill
       const error = await importer
         .importFromUrl(
           {
-            url: 'https://market.lobehub.com/api/v1/skills/onyx-dot-app-onyx-image-generation/download',
+            url: 'https://market.example.com/api/v1/skills/onyx-dot-app-onyx-image-generation/download',
           },
           { identifier: 'onyx-dot-app-onyx-image-generation', source: 'market' },
         )
@@ -1146,7 +1146,7 @@ description: A nested skill
       const identifier = 'brainbytes-dev-everything-claude-finance-aml-kyc';
       // Same call shape as agentSkillsRouter.importFromMarket
       const result = await importer.importFromUrl(
-        { url: `https://market.lobehub.com/api/v1/skills/${identifier}/download` },
+        { url: `https://market.example.com/api/v1/skills/${identifier}/download` },
         { identifier, source: 'market' },
       );
 

@@ -6,7 +6,7 @@ import {
   getActivePluginIds,
   getDisabledPluginIds,
   getOptedInPluginIds,
-  type LobeAgentChatConfig,
+  type NorthCXAgentChatConfig,
   resolveToolMode,
 } from '@northcx/types';
 
@@ -50,7 +50,7 @@ export interface ShareAgentToolSource {
    */
   activatableExtensionIds?: string[];
   chatConfig?: Pick<
-    LobeAgentChatConfig,
+    NorthCXAgentChatConfig,
     'enableAgentMode' | 'memory' | 'searchMode' | 'skillActivateMode' | 'toolMode'
   > | null;
   plugins?: AgentPluginEntry[];

@@ -1,6 +1,6 @@
 import type { ChatSemanticSearchChunk, FileSearchResult } from '@northcx/types';
 
-export const KnowledgeBaseIdentifier = 'lobe-knowledge-base';
+export const KnowledgeBaseIdentifier = 'northcx-knowledge-base';
 
 export const KnowledgeBaseApiName = {
   addFiles: 'addFiles',

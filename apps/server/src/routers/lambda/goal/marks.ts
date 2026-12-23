@@ -2,7 +2,7 @@ import { GOAL_MARK_KINDS } from '@northcx/const/goal';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { router } from '@/libs/trpc/lambda';
 import {
   GoalMarkError,
@@ -27,7 +27,7 @@ const mapMarkError = (error: unknown, operation: string): never => {
 };
 
 const markServiceFor = (ctx: {
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: string | null;
 }) => new GoalMarkService(ctx.serverDB, ctx.userId, ctx.workspaceId ?? undefined);

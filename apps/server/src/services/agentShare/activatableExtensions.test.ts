@@ -29,15 +29,15 @@ describe('listShareActivatableExtensionIds', () => {
     ]);
     mocks.queryPlugins.mockResolvedValue([
       { identifier: 'plugin-installed' },
-      { identifier: 'lobe-calculator' },
+      { identifier: 'northcx-calculator' },
     ]);
   });
 
-  it("lists the Agent's connected connectors, installed plugins and LobeHub connections", async () => {
+  it("lists the Agent's connected connectors, installed plugins and NorthCX connections", async () => {
     const ids = await listShareActivatableExtensionIds({
       agentId: 'agent-1',
       db: {} as any,
-      listLobehubSkillProviderIds: async () => ['linear'],
+      listNorthCXSkillProviderIds: async () => ['linear'],
       userId: 'owner',
     });
 
@@ -122,7 +122,7 @@ describe('listShareActivatableExtensionIds', () => {
     const ids = await listShareActivatableExtensionIds({
       agentId: 'agent-1',
       db: {} as any,
-      listLobehubSkillProviderIds: async () => {
+      listNorthCXSkillProviderIds: async () => {
         throw new Error('market down');
       },
       userId: 'owner',

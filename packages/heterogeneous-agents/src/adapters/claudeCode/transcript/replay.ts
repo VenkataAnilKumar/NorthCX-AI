@@ -7,7 +7,7 @@ import { parseJsonlRecords } from '../../../transcript/utils';
  *
  * Why: when the desktop app restarts (or its renderer reloads) mid-run, the
  * CLI process dies or keeps running headless, and everything it produced after
- * the last flushed chunk never reached LobeHub. The transcript on disk still
+ * the last flushed chunk never reached NorthCX. The transcript on disk still
  * has it. Feeding these synthesized lines through the same
  * `AgentStreamPipeline` a live process uses persists that work exactly as if
  * the app had been watching — same adapter, same reducer, same rows.
@@ -117,7 +117,7 @@ const toUserLine = (record: any, sessionId: string): string =>
 const normalizePrompt = (value: string): string => value.replaceAll(/\s+/g, ' ').trim();
 
 /**
- * Whether a replayable turn really is the one LobeHub was running.
+ * Whether a replayable turn really is the one NorthCX was running.
  *
  * A resumed session keeps one transcript across turns, so a restart that lands
  * before the CLI appended the new prompt leaves the PREVIOUS completed turn as

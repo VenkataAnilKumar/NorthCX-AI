@@ -79,7 +79,7 @@
   "cmdk.askAIHeadingEmpty": "اختر ميزة ذكاء اصطناعي",
   "cmdk.askAgentHeading": "اسأل الوكيل",
   "cmdk.askAgentPlaceholder": "اسأل {{agent}} عن شيء ما...",
-  "cmdk.askLobeAI": "اسأل NorthCX AI",
+  "cmdk.askNorthCXAI": "اسأل NorthCX AI",
   "cmdk.communitySupport": "دعم المجتمع",
   "cmdk.contactUs": "اتصل بنا",
   "cmdk.context.agent": "وكيل",

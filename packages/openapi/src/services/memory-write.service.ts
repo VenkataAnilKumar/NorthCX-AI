@@ -13,7 +13,7 @@ import {
   UserMemoryIdentityModel,
   UserMemoryPreferenceModel,
 } from '@/database/models/userMemory';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { userMemoriesRouter } from '@/server/routers/lambda/userMemories';
 import { userMemoryRouter } from '@/server/routers/lambda/userMemory';
 
@@ -79,7 +79,7 @@ export class MemoryWriteRestService extends BaseService {
   private readonly identityModel: UserMemoryIdentityModel;
   private readonly preferenceModel: UserMemoryPreferenceModel;
 
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
     this.ctx = { userId: this.userId, workspaceId };
     this.activityModel = new UserMemoryActivityModel(db, this.userId);

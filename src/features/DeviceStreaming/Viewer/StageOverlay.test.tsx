@@ -54,7 +54,7 @@ describe('StageOverlay', () => {
     expect(close).not.toHaveBeenCalled();
   });
 
-  it('offers to restart LobeHub or open Local Network settings when this Mac is blocked', async () => {
+  it('offers to restart NorthCX or open Local Network settings when this Mac is blocked', async () => {
     const openSettings = vi
       .spyOn(electronStreamingService, 'openLocalNetworkSettings')
       .mockResolvedValue(undefined);
@@ -79,7 +79,7 @@ describe('StageOverlay', () => {
     expect(restart).toHaveBeenCalledTimes(1);
   });
 
-  it('restarts LobeHub on the streamed Mac when that Mac is blocked', async () => {
+  it('restarts NorthCX on the streamed Mac when that Mac is blocked', async () => {
     const restartPeer = vi
       .spyOn(deviceService, 'restartApp')
       .mockResolvedValue({ status: 'ok' } as never);

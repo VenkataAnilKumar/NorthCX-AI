@@ -1,6 +1,6 @@
 import { A2uiManifest } from '@northcx/builtin-tool-a2ui';
 import { AcceptanceEvidenceManifest } from '@northcx/builtin-tool-acceptance-evidence';
-import { LobeActivatorManifest } from '@northcx/builtin-tool-activator';
+import { NorthCXActivatorManifest } from '@northcx/builtin-tool-activator';
 import { AgentBuilderManifest } from '@northcx/builtin-tool-agent-builder';
 import {
   AgentDocumentsManifest,
@@ -37,11 +37,14 @@ import { GroupAgentBuilderManifest } from '@northcx/builtin-tool-group-agent-bui
 import { GroupManagementManifest } from '@northcx/builtin-tool-group-management';
 import { ImageGenerationManifest } from '@northcx/builtin-tool-image-generation';
 import { KnowledgeBaseManifest } from '@northcx/builtin-tool-knowledge-base';
-import { LobeAgentManifest, resolveLobeAgentManifest } from '@northcx/builtin-tool-lobe-agent';
 import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
 import { McpEventsManifest } from '@northcx/builtin-tool-mcp-events';
 import { MemoryManifest, resolveMemoryRestrictedManifest } from '@northcx/builtin-tool-memory';
 import { MessageManifest, resolveMessageManifest } from '@northcx/builtin-tool-message';
+import {
+  NorthCXAgentManifest,
+  resolveNorthCXAgentManifest,
+} from '@northcx/builtin-tool-northcx-agent';
 import { PageAgentManifest } from '@northcx/builtin-tool-page-agent';
 import { ProjectManifest } from '@northcx/builtin-tool-project';
 import { RemoteDeviceManifest } from '@northcx/builtin-tool-remote-device';
@@ -65,8 +68,8 @@ import { isDesktop, RECOMMENDED_SKILLS, RecommendedSkillType } from '@northcx/co
 import {
   type AgentPluginEntry,
   getDisabledPluginIds,
-  type LobeAgentChatConfig,
-  type LobeBuiltinTool,
+  type NorthCXAgentChatConfig,
+  type NorthCXBuiltinTool,
   resolveToolMode,
 } from '@northcx/types';
 
@@ -77,7 +80,7 @@ import { resolveCloudSandboxInPageScope } from './pageScope';
  * Shared between frontend (createAgentToolsEngine) and server (createServerAgentToolsEngine).
  */
 export const defaultToolIds = [
-  LobeActivatorManifest.identifier,
+  NorthCXActivatorManifest.identifier,
   SkillsManifest.identifier,
   WebBrowsingManifest.identifier,
   KnowledgeBaseManifest.identifier,
@@ -89,7 +92,7 @@ export const defaultToolIds = [
   AgentDocumentsManifest.identifier,
   TaskManifest.identifier,
   // A runtime media fallback can enable this candidate even without a user pin.
-  LobeAgentManifest.identifier,
+  NorthCXAgentManifest.identifier,
   CanvasManifest.identifier,
 ];
 
@@ -100,13 +103,13 @@ export const defaultToolIds = [
  * only that shell and the authoring APIs until a skill arrives
  * (`planSkillsToolDeferral` in `@northcx/mecha`).
  */
-export const alwaysOnToolIds = [LobeActivatorManifest.identifier, SkillsManifest.identifier];
+export const alwaysOnToolIds = [NorthCXActivatorManifest.identifier, SkillsManifest.identifier];
 
 /** Ignore stale picker preferences for fixed infrastructure in ordinary Agent mode.
  * Only use for saved user choices, never for a share allowlist or runtime exclusion. */
 export const getUserDisabledToolIds = (
   plugins: AgentPluginEntry[] | undefined,
-  chatConfig?: Pick<LobeAgentChatConfig, 'toolMode' | 'enableAgentMode'> | null,
+  chatConfig?: Pick<NorthCXAgentChatConfig, 'toolMode' | 'enableAgentMode'> | null,
 ) => {
   const disabled = getDisabledPluginIds(plugins);
   return resolveToolMode(chatConfig) === 'agent'
@@ -149,10 +152,10 @@ export const chatModeAllowedToolIds = [
  * them. Without it the supervisor has no way to dispatch members and degrades
  * to a single-agent monologue.
  *
- * NOTE: `lobe-group-agent-builder` (member CRUD: searchAgent / inviteAgent /
+ * NOTE: `northcx-group-agent-builder` (member CRUD: searchAgent / inviteAgent /
  * createAgent) is deliberately excluded — it has no server runtime registered
  * (`apps/server/.../serverRuntimes`), so advertising it on a server-side
- * supervisor run would throw `Builtin tool "lobe-group-agent-builder" is not
+ * supervisor run would throw `Builtin tool "northcx-group-agent-builder" is not
  * implemented` the moment the model called it. Add it back here once a server
  * runtime exists.
  */
@@ -224,11 +227,11 @@ export const runtimeManagedToolIds = [
  * Every entry was verified against its actual server runtime
  * (`apps/server/src/services/toolExecution/serverRuntimes/*`), not just its
  * manifest. For the rationale behind every DENIED identifier
- * (`lobe-agent-management`, `lobe-task`, `lobe-creds`, `lobe-message`,
- * `lobe-skill-store`, `lobe-agent-builder`,
- * `lobe-group-agent-builder`, `lobe-group-management`, `agent-signal-review`,
- * `lobe-user-interaction`,
- * `lobe-local-system`, `lobe-browser`, `lobe-remote-device`, and the hidden system-only self-iteration tools),
+ * (`northcx-agent-management`, `northcx-task`, `northcx-creds`, `northcx-message`,
+ * `northcx-skill-store`, `northcx-agent-builder`,
+ * `northcx-group-agent-builder`, `northcx-group-management`, `agent-signal-review`,
+ * `northcx-user-interaction`,
+ * `northcx-local-system`, `northcx-browser`, `northcx-remote-device`, and the hidden system-only self-iteration tools),
  * see the denied-builtins section of
  * `apps/server/src/services/aiAgent/shareGate/README.md`.
  */
@@ -241,12 +244,12 @@ export const AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS = new Set<string>([
   VideoGenerationManifest.identifier,
   VerifyToolManifest.identifier,
   AcceptanceEvidenceManifest.identifier,
-  LobeAgentManifest.identifier,
-  // `lobe-cloud-sandbox`: allowed because a share-visitor run gets its own
+  NorthCXAgentManifest.identifier,
+  // `northcx-cloud-sandbox`: allowed because a share-visitor run gets its own
   // fresh per-topic sandbox session, not the creator's. The `lh` CLI JWT
   // shim that would otherwise mint a creator-scoped token inside the shell
   // is skipped for visitor runs (see `cloudSandbox.ts` /
-  // `preprocessLhCommand.ts`), and `lobe-creds` stays denied so
+  // `preprocessLhCommand.ts`), and `northcx-creds` stays denied so
   // `~/.creds/env` is never written into that session either. See the
   // allowed-builtins section of `shareGate/README.md` for the full rationale.
   CloudSandboxManifest.identifier,
@@ -258,13 +261,13 @@ export const AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS = new Set<string>([
   KnowledgeBaseManifest.identifier,
   MemoryManifest.identifier,
   AgentDocumentsManifest.identifier,
-  // `lobe-activator`: never picked in the owner's tool picker — it is implied
+  // `northcx-activator`: never picked in the owner's tool picker — it is implied
   // (scoped to `activateTools`) by any tool grant and kept only while the
   // gated set still holds a granted tool to activate. It can only surface
   // manifests from that already-gated set, and its skill fallback re-checks
   // `shareConfig.skillGrants`. See the allowed-builtins section of
   // `shareGate/README.md`.
-  LobeActivatorManifest.identifier,
+  NorthCXActivatorManifest.identifier,
   // `builtin-skills`: a skill-driven agent is broken the moment it is shared
   // without this, since skills are loaded on demand through this tool. It is
   // allowed only in the narrow shape `DATA_TOOL_ACCESS_RULES` gives it —
@@ -274,7 +277,7 @@ export const AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS = new Set<string>([
   // API of the tool is blocked, the skill authoring APIs included. See the allowed-builtins section of
   // `shareGate/README.md`.
   SkillsManifest.identifier,
-  // `lobe-work`: on in every visitor run without a creator grant (see
+  // `northcx-work`: on in every visitor run without a creator grant (see
   // {@link AGENT_SHARE_IMPLIED_BUILTIN_IDENTIFIERS}). Its runtime takes the run
   // (operation, topic, tool call) from the execution context only, writes under
   // the share scope pinned to the visitor topic (`resolveRunWorkAccessScope`),
@@ -318,7 +321,7 @@ export const AGENT_SHARE_NO_DATA_GRANT_BUILTIN_IDENTIFIERS = new Set<string>([
   KnowledgeBaseManifest.identifier,
 ]);
 
-const builtinToolRegistry: LobeBuiltinTool[] = [
+const builtinToolRegistry: NorthCXBuiltinTool[] = [
   {
     discoverable: false,
     hidden: true,
@@ -336,8 +339,8 @@ const builtinToolRegistry: LobeBuiltinTool[] = [
   {
     discoverable: false,
     hidden: true,
-    identifier: LobeActivatorManifest.identifier,
-    manifest: LobeActivatorManifest,
+    identifier: NorthCXActivatorManifest.identifier,
+    manifest: NorthCXActivatorManifest,
     type: 'builtin',
   },
   {
@@ -663,10 +666,10 @@ const builtinToolRegistry: LobeBuiltinTool[] = [
     type: 'builtin',
   },
   {
-    identifier: LobeAgentManifest.identifier,
-    manifest: LobeAgentManifest,
+    identifier: NorthCXAgentManifest.identifier,
+    manifest: NorthCXAgentManifest,
     // Context-aware: hides the `callSubAgent` API inside group / sub-agent runs.
-    resolveManifest: resolveLobeAgentManifest,
+    resolveManifest: resolveNorthCXAgentManifest,
     type: 'builtin',
   },
 ];
@@ -682,7 +685,7 @@ const builtinToolRegistry: LobeBuiltinTool[] = [
  * mock individual builtin-tool packages (a stubbed manifest may lack `meta`). In
  * production every builtin manifest has a `meta`, so the hoisted fields are real.
  */
-export const builtinTools: LobeBuiltinTool[] = builtinToolRegistry.map((tool) => ({
+export const builtinTools: NorthCXBuiltinTool[] = builtinToolRegistry.map((tool) => ({
   ...tool,
   avatar: tool.manifest?.meta?.avatar,
   description: tool.manifest?.meta?.description,
@@ -711,7 +714,7 @@ export const getLegacyDisabledBuiltinToolIds = (
 /** Agent mode discovers installed builtins by default. Other modes keep their configured toolset. */
 export const getUnavailableBuiltinToolIds = (
   available: Iterable<string>,
-  chatConfig?: Pick<LobeAgentChatConfig, 'toolMode' | 'enableAgentMode'> | null,
+  chatConfig?: Pick<NorthCXAgentChatConfig, 'toolMode' | 'enableAgentMode'> | null,
   uninstalled: readonly string[] = [],
   overrides: readonly string[] = [],
 ) => {

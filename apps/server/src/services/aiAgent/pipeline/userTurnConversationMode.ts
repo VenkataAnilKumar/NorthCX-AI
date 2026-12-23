@@ -1,17 +1,17 @@
-import type { ConversationMode, LobeAgentChatConfig } from '@northcx/types';
+import type { ConversationMode, NorthCXAgentChatConfig } from '@northcx/types';
 
 import type { TopicModel } from '@/database/models/topic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 export const preferredConversationMode = (_params?: {
   canManage?: boolean;
-  chatConfig?: LobeAgentChatConfig | null;
+  chatConfig?: NorthCXAgentChatConfig | null;
   memberMode?: boolean;
 }): ConversationMode => 'agent';
 
 export const userTurnConversationMode = async (input: {
-  chatConfig?: LobeAgentChatConfig;
-  db: LobeChatDatabase;
+  chatConfig?: NorthCXAgentChatConfig;
+  db: NorthCXDatabase;
   threadId?: string | null;
   topicId: string;
   topicModel: Pick<TopicModel, 'findById' | 'resolveConversationMode'>;

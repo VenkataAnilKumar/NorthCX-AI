@@ -1,6 +1,6 @@
 import { highlightMessageWhenScrollSettles } from '@/features/Portal/TopicComments/messageLocator';
 
-export const REPLY_SOURCE_HIGHLIGHT = 'lobe-reply-source';
+export const REPLY_SOURCE_HIGHLIGHT = 'northcx-reply-source';
 
 const HIGHLIGHT_DURATION_MS = 1500;
 const MAX_WAIT_FRAMES = 240;

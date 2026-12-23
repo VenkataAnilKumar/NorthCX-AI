@@ -26,7 +26,7 @@ import {
   upsertUserPersonaInTransaction,
 } from '../../models/userMemory/persona';
 import { messages, threads, topics } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { NorthCXDatabase, Transaction } from '../../type';
 import { notTrashed } from '../../utils/softDelete';
 import { getUnderstandingSourceFingerprint } from './fingerprint';
 
@@ -306,7 +306,7 @@ const mutateTopicSession = async <Result>(
 
 export class OnboardingUnderstandingRepository {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
   ) {}
 

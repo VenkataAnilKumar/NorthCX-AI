@@ -3,9 +3,9 @@ import { codexCollaborationModeOf } from '@northcx/types';
 import debug from 'debug';
 
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
-const log = debug('lobe-server:hetero-dispatch:codex-collaboration');
+const log = debug('northcx-server:hetero-dispatch:codex-collaboration');
 
 /**
  * The collaboration mode a dispatched Codex run sends (the Plan switch), before
@@ -16,7 +16,7 @@ const log = debug('lobe-server:hetero-dispatch:codex-collaboration');
  * A failed preference read sends no mode rather than guessing.
  */
 export const resolveDispatchCollaborationMode = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   params: { heteroType: string; topicMetadata: ChatTopicMetadata | null | undefined },
 ): Promise<CodexCollaborationMode | undefined> => {

@@ -17,7 +17,7 @@ import {
 
 /**
  * Push-token routes — the REST twin of the mobile `pushToken` tRPC router, so a
- * client that talks to LobeHub only through the SDK can receive the completion
+ * client that talks to NorthCX only through the SDK can receive the completion
  * push of its conversations. One row per (user, device); re-registering a
  * device rotates its token.
  */

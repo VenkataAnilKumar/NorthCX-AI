@@ -218,7 +218,7 @@ const Intervention = memo<InterventionProps>(
         if (
           usesDurableServerClaim &&
           apiName === 'askUserQuestion' &&
-          ['lobe-agent', 'lobe-user-interaction'].includes(identifier) &&
+          ['northcx-agent', 'northcx-user-interaction'].includes(identifier) &&
           (action.type === 'submit' || action.type === 'skip')
         ) {
           return runQuestionSubmission(id, context, () => executeInteractionAction(action));

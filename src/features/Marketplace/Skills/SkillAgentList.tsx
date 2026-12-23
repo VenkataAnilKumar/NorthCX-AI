@@ -18,8 +18,8 @@ const styles = stylex.create({
     alignItems: 'center',
     gap: 12,
     minWidth: 0,
-    paddingBlock: densityTokens['--lobe-density-space-base'],
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingBlock: densityTokens['--northcx-density-space-base'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
     borderBlockStartWidth: {
       'default': 1,
       ':first-child': 0,

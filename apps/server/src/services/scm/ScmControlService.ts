@@ -8,7 +8,7 @@ import { TopicModel } from '@/database/models/topic';
 import { UserModel } from '@/database/models/user';
 import type { ScmChangeRequestItem } from '@/database/schemas';
 import { acceptances, works, workspaces } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { appEnv } from '@/envs/app';
 import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import { AiAgentService } from '@/server/services/aiAgent';
@@ -27,7 +27,7 @@ import { buildTrackingComment } from './trackingComment';
 import type { ScmInboundEvent } from './types';
 import { buildCiFailurePrompt, buildReviewPrompt, type ScmWakeReason } from './wakePrompt';
 
-const log = debug('lobe-server:scm:control');
+const log = debug('northcx-server:scm:control');
 
 export { SCM_MAX_WAKES };
 
@@ -74,7 +74,7 @@ export type ScmControlOutcome =
  *   Auto-fix was turned off (`metadata.autoFix === false`).
  */
 export class ScmControlService {
-  constructor(private db: LobeChatDatabase) {}
+  constructor(private db: NorthCXDatabase) {}
 
   handle = async (params: ScmControlEvent): Promise<ScmControlOutcome> => {
     // An author-routed row points into whatever scope the author's records
@@ -258,8 +258,8 @@ export class ScmControlService {
     if (!row.acceptanceId && !row.topicId)
       return { detail: 'no links to share', outcome: 'skipped' };
     if (!row.installationId) return { detail: 'no installation', outcome: 'skipped' };
-    if (row.metadata.lobehubCommentId)
-      return this.updateComment(row, row.metadata.lobehubCommentId);
+    if (row.metadata.northcxCommentId)
+      return this.updateComment(row, row.metadata.northcxCommentId);
 
     const isPrivate = row.metadata.repoPrivate;
     if (isPrivate === undefined)
@@ -276,8 +276,8 @@ export class ScmControlService {
     // deployment would otherwise leave an orphan comment nothing updates.
     if (!(await ScmChangeRequestModel.claimCommentSlot(this.db, row.id))) {
       const fresh = await ScmChangeRequestModel.findById(this.db, row.id);
-      if (fresh?.metadata.lobehubCommentId)
-        return this.updateComment(fresh, fresh.metadata.lobehubCommentId);
+      if (fresh?.metadata.northcxCommentId)
+        return this.updateComment(fresh, fresh.metadata.northcxCommentId);
       return { detail: 'comment already in flight', outcome: 'skipped' };
     }
     const fresh = await ScmChangeRequestModel.findById(this.db, row.id);
@@ -300,7 +300,7 @@ export class ScmControlService {
     }
 
     await ScmChangeRequestModel.upsert(this.db, {
-      metadata: { lobehubCommentId: commentId },
+      metadata: { northcxCommentId: commentId },
       number: row.number,
       provider: row.provider,
       repoFullName: row.repoFullName,
@@ -335,8 +335,8 @@ export class ScmControlService {
   /** After a merge or a wake: re-read the row and rewrite the comment, if there is one. */
   private refreshComment = async (rowId: string) => {
     const fresh = await ScmChangeRequestModel.findById(this.db, rowId);
-    if (!fresh?.metadata.lobehubCommentId) return;
-    await this.updateComment(fresh, fresh.metadata.lobehubCommentId);
+    if (!fresh?.metadata.northcxCommentId) return;
+    await this.updateComment(fresh, fresh.metadata.northcxCommentId);
   };
 
   private buildCommentBody = async (row: ScmChangeRequestItem): Promise<string> => {

@@ -18,7 +18,7 @@ import type { AgentShareModel } from '@/database/models/agentShare';
 import { AgentShareProfileModel } from '@/database/models/agentShareProfile';
 import { AiModelModel } from '@/database/models/aiModel';
 import { TopicModel } from '@/database/models/topic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { resolveModelMediaCapabilities } from '@/server/modules/AgentRuntime/resolveModelMediaCapabilities';
 import { AgentService } from '@/server/services/agent';
 import { listShareActivatableExtensionIds } from '@/server/services/agentShare/activatableExtensions';
@@ -26,7 +26,7 @@ import { getCachedDeliveryStats } from '@/server/services/agentShare/deliverySta
 import { listShareGrantableSkills } from '@/server/services/agentShare/grantableSkills';
 import { applyShareAutoAgentGrants } from '@/server/services/aiAgent/shareGate/autoGrants';
 
-const log = debug('lobe-server:agent-share:shared-agent-data');
+const log = debug('northcx-server:agent-share:shared-agent-data');
 
 export type ResolvedAgentShare = NonNullable<
   Awaited<ReturnType<typeof AgentShareModel.findByShareId>>
@@ -51,7 +51,7 @@ export type ResolvedAgentShare = NonNullable<
  * this gate.
  */
 const resolveVisitorUploadAbility = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   share: {
     agentModel: string | null;
     agentProvider: string | null;
@@ -103,7 +103,7 @@ const resolveVisitorUploadAbility = async (
  * counting.
  */
 export const buildSharedAgentData = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   share: ResolvedAgentShare,
   { isOwner }: { isOwner: boolean },
 ): Promise<SharedAgentData> => {
@@ -146,7 +146,7 @@ export const buildSharedAgentData = async (
   // turns on; count those the way a visitor run resolves them.
   const { toolGrants } = share.shareConfig.autoGrantAgentTools
     ? applyShareAutoAgentGrants(share.shareConfig, {
-        // LobeHub connections live in the creator's Market account, which a
+        // NorthCX connections live in the creator's Market account, which a
         // visitor request cannot read; only the advertised count leaves them out.
         activatableExtensionIds: await listShareActivatableExtensionIds({
           agentCreatedAt: share.agentCreatedAt,
@@ -211,7 +211,7 @@ export const buildSharedAgentData = async (
     },
     // Identifiers only. The granted API list is owner-facing configuration
     // and must not reach a visitor. A Claude Code / Codex Agent runs none of
-    // LobeHub's tools, so grants stored before it switched harness are not
+    // NorthCX's tools, so grants stored before it switched harness are not
     // advertised (the settings page hides them too).
     toolGrants: share.agentAgencyConfig?.heterogeneousProvider
       ? []

@@ -15743,7 +15743,7 @@ components:
                 type: string
                 enum:
                   - composio
-                  - lobehub
+                  - northcx
             required:
               - identifier
               - required
@@ -16650,7 +16650,7 @@ components:
             - type: "null"
         coordinatorAgentId:
           type: string
-          description: The project's main agent; LobeAI when the project has none of its
+          description: The project's main agent; NorthCXAI when the project has none of its
             own.
         createdAt:
           type: string
@@ -18987,7 +18987,7 @@ components:
       additionalProperties: false
   securitySchemes:
     bearerAuth:
-      bearerFormat: API Key (sk-lh-...) or OIDC JWT
+      bearerFormat: API Key (sk-ncx-...) or OIDC JWT
       scheme: bearer
       type: http
 info:
@@ -21699,7 +21699,7 @@ paths:
                         temperature: 0.3
                       personal: false
                       plugins:
-                        - identifier: lobe-web-browsing
+                        - identifier: northcx-web-browsing
                           mode: auto
                       provider: openai
                       slug: code-reviewer
@@ -21889,7 +21889,7 @@ paths:
                     temperature: 0.3
                   personal: false
                   plugins:
-                    - identifier: lobe-web-browsing
+                    - identifier: northcx-web-browsing
                       mode: auto
                   provider: openai
                   slug: code-reviewer
@@ -27426,9 +27426,9 @@ paths:
       description: >-
         OpenAI-compatible text-to-speech. Point an OpenAI SDK at `/api/v1` and
         call `audio.speech.create`. `model` takes `provider/model` (for example
-        `lobehub/speech-2.8-hd`) or a bare model id; the optional `provider` and
+        `northcx/speech-2.8-hd`) or a bare model id; the optional `provider` and
         `params` (emotion, pitch, volume, sampleRate) are NorthCX extensions.
-        Returns the audio bytes; usage is reported in `X-LobeHub-*` headers. API
+        Returns the audio bytes; usage is reported in `X-NorthCX-*` headers. API
         keys need the `generation:write` scope (keys issued with `model:invoke`
         are also accepted). Synthesis errors use OpenAI's `{ error: { message,
         type, code, param } }` body; authentication and permission errors use
@@ -39646,9 +39646,9 @@ paths:
                 additionalProperties: false
               example:
                 data:
-                  downloadUrl: https://files.lobehub.com/exports/…?X-Amz-Signature=…
+                  downloadUrl: https://files.example.com/exports/…?X-Amz-Signature=…
                   expiresAt: 2026-01-15T09:30:00.000Z
-                  filename: 2026-01-15-09-20_LobeHub-data.json
+                  filename: 2026-01-15-09-20_NorthCX-data.json
                   format: json
                   id: 3f2c8b1e-7d4a-4c1f-9b2e-5a6d7c8e9f01
                   size: 48213
@@ -39902,9 +39902,9 @@ paths:
                 additionalProperties: false
               example:
                 data:
-                  downloadUrl: https://files.lobehub.com/exports/…?X-Amz-Signature=…
+                  downloadUrl: https://files.example.com/exports/…?X-Amz-Signature=…
                   expiresAt: 2026-01-15T09:30:00.000Z
-                  filename: 2026-01-15-09-20_LobeHub-data.json
+                  filename: 2026-01-15-09-20_NorthCX-data.json
                   format: json
                   id: 3f2c8b1e-7d4a-4c1f-9b2e-5a6d7c8e9f01
                   size: 48213
@@ -47502,7 +47502,7 @@ paths:
       description: >-
         Imports data into your account (or, with `X-Workspace-Id`, the workspace
         — owner only). Send a `json` export inline with `source: "export"`
-        (spread its `data` and `schemaHash`), a legacy LobeChat config with
+        (spread its `data` and `schemaHash`), a legacy NorthCX config with
         `source: "legacy"`, or point at one of your uploaded files with `source:
         "file"`. Rows that already exist are skipped and rows that cannot be
         written are counted under `errors`; when the import cannot run at all
@@ -63637,7 +63637,7 @@ paths:
                               type:
                                 type: string
                                 format: starts_with
-                                pattern: ^lobe-.*
+                                pattern: ^northcx-.*
                             required:
                               - type
                     - type: "null"
@@ -80112,8 +80112,8 @@ paths:
                         coverUrl: null
                         duration: null
                         height: 1024
-                        thumbnailUrl: https://files.lobehub.com/generations/thumb_2xN8kq.webp
-                        url: https://files.lobehub.com/generations/2xN8kq.png
+                        thumbnailUrl: https://files.example.com/generations/thumb_2xN8kq.webp
+                        url: https://files.example.com/generations/2xN8kq.png
                         width: 1024
                       batchId: gb_q7PzJ2mXc4Ld
                       createdAt: 2026-01-15T08:30:00.000Z
@@ -80288,8 +80288,8 @@ paths:
                     coverUrl: null
                     duration: null
                     height: 1024
-                    thumbnailUrl: https://files.lobehub.com/generations/thumb_2xN8kq.webp
-                    url: https://files.lobehub.com/generations/2xN8kq.png
+                    thumbnailUrl: https://files.example.com/generations/thumb_2xN8kq.webp
+                    url: https://files.example.com/generations/2xN8kq.png
                     width: 1024
                   batchId: gb_q7PzJ2mXc4Ld
                   createdAt: 2026-01-15T08:30:00.000Z
@@ -80634,8 +80634,8 @@ paths:
                         coverUrl: null
                         duration: null
                         height: 1024
-                        thumbnailUrl: https://files.lobehub.com/generations/thumb_2xN8kq.webp
-                        url: https://files.lobehub.com/generations/2xN8kq.png
+                        thumbnailUrl: https://files.example.com/generations/thumb_2xN8kq.webp
+                        url: https://files.example.com/generations/2xN8kq.png
                         width: 1024
                       batchId: gb_q7PzJ2mXc4Ld
                       createdAt: 2026-01-15T08:30:00.000Z
@@ -81254,7 +81254,7 @@ paths:
                 data:
                   finishReason: stop
                   model: deepseek-flash
-                  provider: lobehub
+                  provider: northcx
                   reasoning: null
                   text: Hanging hand tools, organising cables and storing small parts bins.
                   usage:
@@ -81501,7 +81501,7 @@ paths:
                   type: string
                   minLength: 1
                 provider:
-                  description: Provider id (for example `lobehub`, `openai`). Omit with `model`
+                  description: Provider id (for example `northcx`, `openai`). Omit with `model`
                     for the default.
                   type: string
                   minLength: 1
@@ -81527,7 +81527,7 @@ paths:
             example:
               model: deepseek-flash
               prompt: Name three uses for a pegboard in a home workshop.
-              provider: lobehub
+              provider: northcx
               system: Answer in one short sentence.
       parameters:
         - $ref: "#/components/parameters/WorkspaceId"
@@ -81640,7 +81640,7 @@ paths:
                       - Sketch the side profile
                       - Extrude 40 mm
                       - Fillet
-                  provider: lobehub
+                  provider: northcx
                   usage:
                     cachedInputTokens: 0
                     inputTokens: 96
@@ -81880,7 +81880,7 @@ paths:
                   type: string
                   minLength: 1
                 provider:
-                  description: Provider id (for example `lobehub`, `openai`). Omit with `model`
+                  description: Provider id (for example `northcx`, `openai`). Omit with `model`
                     for the default.
                   type: string
                   minLength: 1
@@ -81968,7 +81968,7 @@ paths:
             example:
               model: deepseek-flash
               prompt: A pegboard headphone hanger, 3D printed in PETG.
-              provider: lobehub
+              provider: northcx
               schema:
                 additionalProperties: false
                 properties:
@@ -87912,7 +87912,7 @@ paths:
                   resourceId: tpc_abc123
                   resourceType: topic
                   shareId: b3c1f6e2-7f1d-4a59-9d0b-1f6c2a8e4d11
-                  url: https://app.lobehub.com/share/t/b3c1f6e2-7f1d-4a59-9d0b-1f6c2a8e4d11
+                  url: https://app.example.com/share/t/b3c1f6e2-7f1d-4a59-9d0b-1f6c2a8e4d11
                   viewCount: null
                 success: true
                 timestamp: 2026-01-01T00:00:00.000Z
@@ -88135,7 +88135,7 @@ paths:
                   resourceId: tpc_abc123
                   resourceType: topic
                   shareId: b3c1f6e2-7f1d-4a59-9d0b-1f6c2a8e4d11
-                  url: https://app.lobehub.com/share/t/b3c1f6e2-7f1d-4a59-9d0b-1f6c2a8e4d11
+                  url: https://app.example.com/share/t/b3c1f6e2-7f1d-4a59-9d0b-1f6c2a8e4d11
                   viewCount: null
                 success: true
                 timestamp: 2026-01-01T00:00:00.000Z
@@ -89682,7 +89682,7 @@ paths:
                   type: string
                 identifier:
                   description: Task prefix, 3–6 letters or digits starting with a letter (e.g.
-                    `LOBE`).
+                    `NORTHCX`).
                   type: string
                 name:
                   type: string
@@ -101911,7 +101911,7 @@ paths:
               agentId: agt_xxxxxxxx
               applicationId: my-support-bot
               credentials:
-                callbackUrl: https://example.com/lobehub/callback
+                callbackUrl: https://example.com/northcx/callback
                 signingSecret: whsec_replace_with_at_least_32_random_chars
               platform: webhook
       parameters:

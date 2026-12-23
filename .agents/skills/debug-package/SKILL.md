@@ -1,6 +1,6 @@
 ---
 name: debug-package
-description: 'Use for debug() logging, lobe-* namespaces, DEBUG/localStorage.debug configuration and log formatting.'
+description: 'Use for debug() logging, northcx-* namespaces, DEBUG/localStorage.debug configuration and log formatting.'
 user-invocable: false
 ---
 
@@ -11,8 +11,8 @@ user-invocable: false
 ```typescript
 import debug from 'debug';
 
-// Format: lobe-[module]:[submodule]
-const log = debug('lobe-server:market');
+// Format: northcx-[module]:[submodule]
+const log = debug('northcx-server:market');
 
 log('Simple message');
 log('With variable: %O', object);
@@ -21,10 +21,10 @@ log('Formatted number: %d', number);
 
 ## Namespace Conventions
 
-- Desktop: `lobe-desktop:[module]`
-- Server: `lobe-server:[module]`
-- Client: `lobe-client:[module]`
-- Router: `lobe-[type]-router:[module]`
+- Desktop: `northcx-desktop:[module]`
+- Server: `northcx-server:[module]`
+- Client: `northcx-client:[module]`
+- Router: `northcx-[type]-router:[module]`
 
 ## Format Specifiers
 
@@ -38,20 +38,20 @@ log('Formatted number: %d', number);
 ### Browser
 
 ```javascript
-localStorage.debug = 'lobe-*';
+localStorage.debug = 'northcx-*';
 ```
 
 ### Node.js
 
 ```bash
-DEBUG=lobe-* bun run dev
-DEBUG=lobe-* pnpm dev
+DEBUG=northcx-* bun run dev
+DEBUG=northcx-* pnpm dev
 ```
 
 ### Electron
 
 ```typescript
-process.env.DEBUG = 'lobe-*';
+process.env.DEBUG = 'northcx-*';
 ```
 
 ## Example
@@ -60,7 +60,7 @@ process.env.DEBUG = 'lobe-*';
 // apps/server/src/routers/lambda/agentEval.ts
 import debug from 'debug';
 
-const log = debug('lobe-lambda-router:agent-eval');
+const log = debug('northcx-lambda-router:agent-eval');
 
 log('getAgent input: %O', input);
 ```

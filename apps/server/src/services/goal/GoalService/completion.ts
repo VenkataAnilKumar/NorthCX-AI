@@ -24,7 +24,7 @@ import { TaskRecoveryCoordinator } from '../taskRecoveryCoordinator';
 import { readVerificationStall, REPEATED_FAILURE_LIMIT } from '../verificationStall';
 import type { GoalServiceContext } from './types';
 
-const log = debug('lobe-server:goal-completion');
+const log = debug('northcx-server:goal-completion');
 
 /**
  * Version events read per task run when harvesting deliverables. Generous

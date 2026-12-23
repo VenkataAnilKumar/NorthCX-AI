@@ -42,7 +42,7 @@ describe('planDriverSwitchPromptNote', () => {
 });
 
 describe('planDriverSwitch', () => {
-  it('moves a LobeHub agent onto a heterogeneous driver in one write', () => {
+  it('moves a NorthCX agent onto a heterogeneous driver in one write', () => {
     const plan = planDriverSwitch({
       currentlyHeterogeneous: false,
       defaults,
@@ -150,7 +150,7 @@ describe('runDriverSwitch', () => {
         const index = call++;
         if (!rejectAt.has(index)) return;
         if (options?.showErrorMessage !== false) storeToasts.push('saveAgentConfigFail');
-        if (options?.rethrow) throw new Error('Shared agents only support models from: lobehub.');
+        if (options?.rethrow) throw new Error('Shared agents only support models from: northcx.');
       },
     );
     return { storeToasts, write };
@@ -216,10 +216,10 @@ describe('runDriverSwitch', () => {
 });
 
 describe('resolveHarnessModel', () => {
-  const fallback = { model: 'lobe-flash', provider: 'lobehub' };
+  const fallback = { model: 'northcx-flash', provider: 'northcx' };
   const enabledChatModels = [
     { children: [{ id: 'gpt-5.5' }], id: 'openai' },
-    { children: [{ id: 'lobe-pro' }, { id: 'lobe-flash' }], id: 'lobehub' },
+    { children: [{ id: 'northcx-pro' }, { id: 'northcx-flash' }], id: 'northcx' },
   ];
 
   it('keeps the account default when sharing restricts nothing', () => {
@@ -227,38 +227,38 @@ describe('resolveHarnessModel', () => {
   });
 
   it('keeps an account default that sharing allows', () => {
-    const lobeDefault = { model: 'lobe-pro', provider: 'lobehub' };
+    const northcxDefault = { model: 'northcx-pro', provider: 'northcx' };
     expect(
       resolveHarnessModel({
-        allowedProviders: ['lobehub'],
-        defaults: lobeDefault,
+        allowedProviders: ['northcx'],
+        defaults: northcxDefault,
         enabledChatModels,
         fallback,
       }),
-    ).toEqual(lobeDefault);
+    ).toEqual(northcxDefault);
   });
 
   it('moves a shared agent onto the deployment default instead of a third-party default', () => {
     expect(
-      resolveHarnessModel({ allowedProviders: ['lobehub'], defaults, enabledChatModels, fallback }),
+      resolveHarnessModel({ allowedProviders: ['northcx'], defaults, enabledChatModels, fallback }),
     ).toEqual(fallback);
   });
 
   it('falls back to the first allowed model when the deployment default is not enabled', () => {
     expect(
       resolveHarnessModel({
-        allowedProviders: ['lobehub'],
+        allowedProviders: ['northcx'],
         defaults,
-        enabledChatModels: [{ children: [{ id: 'lobe-pro' }], id: 'lobehub' }],
+        enabledChatModels: [{ children: [{ id: 'northcx-pro' }], id: 'northcx' }],
         fallback,
       }),
-    ).toEqual({ model: 'lobe-pro', provider: 'lobehub' });
+    ).toEqual({ model: 'northcx-pro', provider: 'northcx' });
   });
 
   it('keeps the account default when no allowed model is enabled, so the server reports it', () => {
     expect(
       resolveHarnessModel({
-        allowedProviders: ['lobehub'],
+        allowedProviders: ['northcx'],
         defaults,
         enabledChatModels: [{ children: [{ id: 'gpt-5.5' }], id: 'openai' }],
         fallback,

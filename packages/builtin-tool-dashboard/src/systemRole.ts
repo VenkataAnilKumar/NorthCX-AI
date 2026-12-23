@@ -27,7 +27,7 @@ The script must print exactly ONE JSON document to stdout — nothing else (send
 - stat:   {"type":"stat","value":1234,"label":"Open issues","unit":"issues","delta":-12,"trend":"down","description":"vs last week"}
 - list:   {"type":"list","items":[{"title":"Fix login","url":"https://…","status":"open","time":"2026-01-02T03:04:05Z","value":3,"description":"…"}]}
 - series: {"type":"series","unit":"ms","series":[{"name":"p95","points":[{"t":"2026-01-01","v":120},{"t":"2026-01-02","v":98}]}]}
-- table:  {"type":"table","columns":[{"key":"repo","title":"Repo"},{"key":"stars","type":"number"}],"rows":[{"repo":"lobehub","stars":100}]}
+- table:  {"type":"table","columns":[{"key":"repo","title":"Repo"},{"key":"stars","type":"number"}],"rows":[{"repo":"northcx","stars":100}]}
 - data:   {"type":"data","data":{"city":"Hangzhou","temp":18,"cond":"rain","hourly":[{"t":"2026-01-02T14:00","temp":18}]}} — any JSON object; the card is drawn by view.layout (see <card_layout>)
 
 Only "type" plus value / items / series / columns+rows are required. Column types: string | number | date | link. Timestamps are ISO-8601 strings.
@@ -80,7 +80,7 @@ Skeleton: <style>…</style><svg id="scene" viewBox="0 0 320 200" width="100%" h
 </card_html>
 
 <metric_definition>
-The description (口径) is shown on the card and must let the user trust the number: the data source, filters, time window, and unit — e.g. "Open issues labelled bug in lobehub/lobehub, excluding pull requests; counted at run time." Update it whenever the script's logic changes.
+The description (口径) is shown on the card and must let the user trust the number: the data source, filters, time window, and unit — e.g. "Open issues labelled bug in northcx/northcx, excluding pull requests; counted at run time." Update it whenever the script's logic changes.
 </metric_definition>
 
 <dashboard_description>

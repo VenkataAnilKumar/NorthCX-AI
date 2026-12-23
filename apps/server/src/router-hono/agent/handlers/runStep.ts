@@ -34,7 +34,7 @@ import {
 import { STEP_INVOCATION_MAX_DURATION_MS } from '../invocationBudget';
 import { resumeAbandonedParent } from './resumeAbandonedParent';
 
-const log = debug('lobe-server:agent:run-step');
+const log = debug('northcx-server:agent:run-step');
 
 /**
  * Latest point in an invocation at which a new step may START, in ms.
@@ -298,7 +298,7 @@ async function executeRunStep(c: Context): Promise<Response> {
 
     const serverDB = await getServerDB();
     // Step through AiAgentService so the runtime keeps its `execSubAgent`
-    // fork callback (needed by `lobe-agent.callSubAgent`). In QStash mode every
+    // fork callback (needed by `northcx-agent.callSubAgent`). In QStash mode every
     // step is a fresh HTTP request, and a bare AgentRuntimeService would lose the
     // in-process callback → SUB_AGENT_UNAVAILABLE.
     //

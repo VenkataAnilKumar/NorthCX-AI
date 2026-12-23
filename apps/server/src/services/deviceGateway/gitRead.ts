@@ -21,7 +21,7 @@ import debug from 'debug';
 import { invokeDeviceRead } from './deviceRead';
 import type { DeviceClientGetter } from './types';
 
-const log = debug('lobe-server:device-gateway');
+const log = debug('northcx-server:device-gateway');
 
 /** Branch name + detached flag for a directory on a remote device. */
 export function gitBranch(

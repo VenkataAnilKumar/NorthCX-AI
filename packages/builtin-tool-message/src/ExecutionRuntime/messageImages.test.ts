@@ -24,7 +24,7 @@ const screenshot = {
 const page = [
   message('1564834667952087122', '2026-10-28T02:54:18.062Z', { content: '这个能修一下吗，桌面端' }),
   message('1564834596426747917', '2026-10-28T02:54:01.009Z', {
-    content: '这个挂着的页面好像过一会就变lobeai了',
+    content: '这个挂着的页面好像过一会就变northcxai了',
   }),
   message('1564834535558881420', '2026-10-28T02:53:46.497Z', { attachments: [screenshot] }),
 ];
@@ -96,7 +96,7 @@ describe('readMessages image attachments', () => {
     const output = await runtime.searchMessages({
       channelId: 'c1',
       platform: 'discord',
-      query: 'lobeai',
+      query: 'northcxai',
     });
 
     expect(output.state.images).toHaveLength(1);

@@ -2,7 +2,7 @@
 import { TRPCError } from '@trpc/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 const mocks = vi.hoisted(() => ({
   assertAgentSignalTriggerRateLimit: vi.fn(),
@@ -28,7 +28,7 @@ vi.mock('@/server/services/agentSignal/services/receiptService', () => ({
 const { AgentSignalRestService } = await import('../agent-signal.service');
 
 describe('AgentSignalRestService.triggerSourceEvent', () => {
-  const service = new AgentSignalRestService({} as LobeChatDatabase, 'user-1');
+  const service = new AgentSignalRestService({} as NorthCXDatabase, 'user-1');
 
   beforeEach(() => {
     vi.clearAllMocks();

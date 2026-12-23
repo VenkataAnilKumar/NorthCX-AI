@@ -34,7 +34,7 @@ const styles = stylex.create({
     fontSize: 13,
     lineHeight: 1.6,
     paddingBlock: 20,
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
     textAlign: 'center',
   },
   glyph: {
@@ -55,7 +55,7 @@ const styles = stylex.create({
     borderRadius: 8,
     borderStyle: 'solid',
     borderWidth: 1,
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
   },
   row: {
     borderBlockEndColor: {
@@ -65,7 +65,7 @@ const styles = stylex.create({
     borderBlockEndStyle: 'solid',
     borderBlockEndWidth: 1,
     minHeight: 52,
-    paddingBlock: densityTokens['--lobe-density-content-gap'],
+    paddingBlock: densityTokens['--northcx-density-content-gap'],
   },
 });
 

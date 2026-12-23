@@ -38,7 +38,7 @@ const movedFileInput = () => ({
 
 /** The files the caller's own uploads settled into; `findLatest` points at one by default. */
 const settledUploadFiles = new Map([['own-upload-file', { fileHash: 'test-hash' }]]);
-const buildMockFileAccessUrl = ({ id }: { id: string }) => `https://lobehub.com/f/${id}`;
+const buildMockFileAccessUrl = ({ id }: { id: string }) => `https://example.com/f/${id}`;
 
 const routerMocks = vi.hoisted(() => {
   const transactionClient = {};
@@ -166,7 +166,7 @@ vi.mock('@/config/db', () => ({
 
 vi.mock('@/envs/app', () => ({
   appEnv: {
-    APP_URL: 'https://lobehub.com',
+    APP_URL: 'https://example.com',
   },
 }));
 
@@ -369,7 +369,7 @@ describe('fileRouter rehostImage', () => {
     });
     mockUploadFromBuffer.mockImplementation(async (_buffer, _mime, _path, beforeRecord) => {
       await beforeRecord(routerMocks.transactionClient);
-      return { fileId: 'image-id', key: 'stored-key', url: 'https://lobehub.com/f/image-id' };
+      return { fileId: 'image-id', key: 'stored-key', url: 'https://example.com/f/image-id' };
     });
   });
 
@@ -377,7 +377,7 @@ describe('fileRouter rehostImage', () => {
     const { caller } = createCallerWithCtx();
     await expect(
       caller.rehostImage({ url: 'https://cdn.discordapp.com/image.png' }),
-    ).resolves.toEqual({ fileId: 'image-id', url: 'https://lobehub.com/f/image-id' });
+    ).resolves.toEqual({ fileId: 'image-id', url: 'https://example.com/f/image-id' });
     expect(mockUploadFromBuffer.mock.calls[0][4]).toEqual({
       source: FileSource.PageEditor,
       visibility: 'private',
@@ -546,7 +546,7 @@ describe('fileRouter', () => {
 
       expect(result).toEqual({
         id: 'new-file-id',
-        url: 'https://lobehub.com/f/new-file-id',
+        url: 'https://example.com/f/new-file-id',
       });
     });
 
@@ -801,7 +801,7 @@ describe('fileRouter', () => {
 
       await expect(caller.createFile(plainTextUploadInput())).resolves.toEqual({
         id: 'settled-file-id',
-        url: 'https://lobehub.com/f/settled-file-id',
+        url: 'https://example.com/f/settled-file-id',
       });
 
       expect(mockFileModelCreate).not.toHaveBeenCalled();
@@ -942,7 +942,7 @@ describe('fileRouter', () => {
 
       expect(result).toEqual({
         id: 'new-file-id',
-        url: 'https://lobehub.com/f/new-file-id',
+        url: 'https://example.com/f/new-file-id',
       });
 
       // Verify create was called with input size as fallback
@@ -1023,7 +1023,7 @@ describe('fileRouter', () => {
 
       const result = await caller.findById({ id: 'test-id' });
 
-      expect(result.url).toBe('https://lobehub.com/f/test-id');
+      expect(result.url).toBe('https://example.com/f/test-id');
     });
 
     it('should expose the libraries the file belongs to', async () => {
@@ -1066,7 +1066,7 @@ describe('fileRouter', () => {
       mockFileModelFindById.mockResolvedValue({ ...mockFile, parentId: 'docs_folder' });
       const result = await caller.getFileItemById({ id: 'test-id' });
 
-      expect(result?.url).toBe('https://lobehub.com/f/test-id');
+      expect(result?.url).toBe('https://example.com/f/test-id');
       expect(result?.parentId).toBe('docs_folder');
     });
   });
@@ -1092,8 +1092,8 @@ describe('fileRouter', () => {
       const result = await caller.getFiles({});
 
       expect(result).toHaveLength(2);
-      expect(result[0].url).toBe('https://lobehub.com/f/file-1');
-      expect(result[1].url).toBe('https://lobehub.com/f/file-2');
+      expect(result[0].url).toBe('https://example.com/f/file-1');
+      expect(result[1].url).toBe('https://example.com/f/file-2');
     });
   });
 
@@ -1151,7 +1151,7 @@ describe('fileRouter', () => {
         finishEmbedding: true,
         id: 'file-1',
         sourceType: 'file',
-        url: 'https://lobehub.com/f/file-1',
+        url: 'https://example.com/f/file-1',
       });
       expect(result.items[0].editorData).toBeNull();
       expect(result.items[1]).toMatchObject({

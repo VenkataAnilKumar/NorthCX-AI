@@ -3,7 +3,7 @@ import debug from 'debug';
 import { onTaskSettled } from '@/business/server/task/onTaskSettled';
 import type { TaskModel } from '@/database/models/task';
 
-const log = debug('lobe-server:task-lifecycle');
+const log = debug('northcx-server:task-lifecycle');
 
 type OwnRunRequest = 'cancellation' | 'completion' | 'skip';
 

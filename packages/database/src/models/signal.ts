@@ -2,7 +2,7 @@ import { and, eq, sql } from 'drizzle-orm';
 
 import type { NewSignal, SignalItem } from '../schemas';
 import { signals } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { buildWorkspacePayload } from '../utils/workspace';
 
 export type RecordSignalInput = Omit<NewSignal, 'id' | 'userId' | 'workspaceId'>;
@@ -34,10 +34,10 @@ export interface RecordSignalResult {
  */
 export class SignalModel {
   private userId: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;
@@ -94,7 +94,7 @@ export class SignalModel {
    * caller can tell a retry of a failed signal from a first delivery.
    */
   static record = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     params: RecordSignalParams,
     scope: { userId: string; workspaceId?: string },
   ): Promise<RecordSignalResult> => {
@@ -125,23 +125,23 @@ export class SignalModel {
   };
 
   /** Processing produced what the signal was for (a mail, an inbox item, a wake). */
-  static markProcessed = async (db: LobeChatDatabase, id: string): Promise<void> => {
+  static markProcessed = async (db: NorthCXDatabase, id: string): Promise<void> => {
     await SignalModel.settle(db, id, { error: null, status: 'processed' });
   };
 
   /** Authentic, but deliberately produced nothing; `reason` says why. */
-  static markIgnored = async (db: LobeChatDatabase, id: string, reason: string): Promise<void> => {
+  static markIgnored = async (db: NorthCXDatabase, id: string, reason: string): Promise<void> => {
     await SignalModel.settle(db, id, { error: reason, status: 'ignored' });
   };
 
   /** Processing failed; the signal stays for a retry or a look. */
-  static markFailed = async (db: LobeChatDatabase, id: string, error: string): Promise<void> => {
+  static markFailed = async (db: NorthCXDatabase, id: string, error: string): Promise<void> => {
     await SignalModel.settle(db, id, { error, status: 'failed' });
   };
 
   /** End one processing attempt: record its outcome and count it. */
   private static settle = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     id: string,
     outcome: { error: string | null; status: SignalItem['status'] },
   ): Promise<void> => {

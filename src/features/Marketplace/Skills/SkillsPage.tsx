@@ -447,7 +447,7 @@ const SkillImportMenu = ({ onOpenGithub }: { onOpenGithub: () => void }) => {
 };
 
 /**
- * The Skills page: my skills (from the Market, from GitHub, then custom), then the LobeHub
+ * The Skills page: my skills (from the Market, from GitHub, then custom), then the NorthCX
  * Market's skills by category, each a short preview whose arrow opens the whole
  * group. Searching lists every match, then public GitHub repositories; a pasted
  * GitHub address offers that repository instead. The import menu opens the

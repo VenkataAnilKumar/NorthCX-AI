@@ -6,7 +6,7 @@ import * as Y from 'yjs';
 import { writePageBodyThroughRoom } from '../bodyWriter';
 import { openPageFork, projectPageState } from '../fork';
 
-// Sentry LOBEHUB-CLOUD-1MT: a page whose last block is a code block, table or
+// Sentry NORTHCX-CLOUD-1MT: a page whose last block is a code block, table or
 // image. The editor gives such a page an empty paragraph after that block, in
 // an update @lexical/yjs never syncs, so the fork's editor holds a block the
 // room does not; the next write that touches it threw Lexical #94

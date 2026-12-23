@@ -2,7 +2,7 @@
 import { TRPCError } from '@trpc/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { DeletedResourceSchema } from '../types/common.type';
 import { TaskRestService } from './task.service';
@@ -107,13 +107,13 @@ describe('TaskRestService delete scope', () => {
     resolveMock.mockResolvedValue({ createdByUserId: CALLER, id: 'task-1' });
     deleteTaskMock.mockResolvedValue({ id: 'task-1' });
 
-    const result = await new TaskRestService({} as LobeChatDatabase, CALLER).deleteTask('T-1');
+    const result = await new TaskRestService({} as NorthCXDatabase, CALLER).deleteTask('T-1');
 
     expect(DeletedResourceSchema.parse(result)).toEqual({ deleted: true, id: 'task-1' });
   });
 
   const service = (workspaceId?: string) =>
-    new TaskRestService({} as LobeChatDatabase, CALLER, workspaceId);
+    new TaskRestService({} as NorthCXDatabase, CALLER, workspaceId);
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -151,7 +151,7 @@ describe('TaskRestService delete scope', () => {
 });
 
 describe('TaskRestService patch runs the shared invariants', () => {
-  const service = () => new TaskRestService({} as LobeChatDatabase, CALLER, WORKSPACE);
+  const service = () => new TaskRestService({} as NorthCXDatabase, CALLER, WORKSPACE);
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -279,7 +279,7 @@ describe('TaskRestService patch runs the shared invariants', () => {
  * the whole gate.
  */
 describe('TaskRestService write-time schedule validation', () => {
-  const service = () => new TaskRestService({} as LobeChatDatabase, CALLER, WORKSPACE);
+  const service = () => new TaskRestService({} as NorthCXDatabase, CALLER, WORKSPACE);
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -322,7 +322,7 @@ describe('TaskRestService write-time schedule validation', () => {
  * silent unless the assignee actually changed.
  */
 describe('TaskRestService assignment notification', () => {
-  const service = () => new TaskRestService({} as LobeChatDatabase, CALLER, WORKSPACE);
+  const service = () => new TaskRestService({} as NorthCXDatabase, CALLER, WORKSPACE);
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -390,7 +390,7 @@ describe('TaskRestService assignment notification', () => {
 });
 
 describe('TaskRestService runs', () => {
-  const service = () => new TaskRestService({} as LobeChatDatabase, CALLER, WORKSPACE);
+  const service = () => new TaskRestService({} as NorthCXDatabase, CALLER, WORKSPACE);
 
   beforeEach(() => {
     vi.clearAllMocks();

@@ -5,11 +5,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ModelRuntime } from '../../core/ModelRuntime';
 import { providerRuntimeMap } from '../../runtimeMap';
 import { getModelPricing } from '../../utils/getModelPricing';
-import { LobeFishAudioAI } from './index';
+import { NorthCXFishAudioAI } from './index';
 
 vi.mock('../../utils/getModelPricing', () => ({ getModelPricing: vi.fn() }));
 
-describe('LobeFishAudioAI', () => {
+describe('NorthCXFishAudioAI', () => {
   let fetchMock: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
@@ -30,27 +30,27 @@ describe('LobeFishAudioAI', () => {
 
   describe('constructor', () => {
     it.each([undefined, '', '   '])('throws InvalidProviderAPIKey when the key is %j', (apiKey) => {
-      expect(() => new LobeFishAudioAI({ apiKey })).toThrow(
+      expect(() => new NorthCXFishAudioAI({ apiKey })).toThrow(
         expect.objectContaining({ errorType: AgentRuntimeErrorType.InvalidProviderAPIKey }),
       );
     });
 
     it('throws InvalidProviderAPIKey when constructed with no options', () => {
-      expect(() => new LobeFishAudioAI()).toThrow(
+      expect(() => new NorthCXFishAudioAI()).toThrow(
         expect.objectContaining({ errorType: AgentRuntimeErrorType.InvalidProviderAPIKey }),
       );
     });
 
     it('defaults to the Fish Audio API host and accepts an override', () => {
-      expect(new LobeFishAudioAI({ apiKey: 'k' }).baseURL).toBe('https://api.fish.audio');
+      expect(new NorthCXFishAudioAI({ apiKey: 'k' }).baseURL).toBe('https://api.fish.audio');
       expect(
-        new LobeFishAudioAI({ apiKey: 'k', baseURL: 'https://proxy.example.com/' }).baseURL,
+        new NorthCXFishAudioAI({ apiKey: 'k', baseURL: 'https://proxy.example.com/' }).baseURL,
       ).toBe('https://proxy.example.com');
     });
   });
 
   it('synthesizes through the configured host with the trimmed key', async () => {
-    const runtime = new LobeFishAudioAI({
+    const runtime = new NorthCXFishAudioAI({
       apiKey: '  fish-key  ',
       baseURL: 'https://proxy.example.com',
     });
@@ -69,7 +69,7 @@ describe('LobeFishAudioAI', () => {
   });
 
   it('uses its provider id for pricing, overridable for custom providers', async () => {
-    await new LobeFishAudioAI({ apiKey: 'k', id: 'my-fish' }).textToSpeech({
+    await new NorthCXFishAudioAI({ apiKey: 'k', id: 'my-fish' }).textToSpeech({
       input: 'Hi',
       model: 's2.1-pro',
       voice: 'default',
@@ -80,13 +80,13 @@ describe('LobeFishAudioAI', () => {
 
   describe('via ModelRuntime', () => {
     it("is registered in the runtime map under 'fishaudio'", () => {
-      expect(providerRuntimeMap.fishaudio).toBe(LobeFishAudioAI);
+      expect(providerRuntimeMap.fishaudio).toBe(NorthCXFishAudioAI);
     });
 
     it("initializes from the provider id 'fishaudio' instead of falling back to OpenAI", () => {
       const runtime = ModelRuntime.initializeWithProvider('fishaudio', { apiKey: 'fish-key' });
 
-      expect(runtime['_runtime']).toBeInstanceOf(LobeFishAudioAI);
+      expect(runtime['_runtime']).toBeInstanceOf(NorthCXFishAudioAI);
     });
 
     it('rejects initialization without an API key', () => {

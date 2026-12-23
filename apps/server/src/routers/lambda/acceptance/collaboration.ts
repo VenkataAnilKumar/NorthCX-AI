@@ -9,7 +9,7 @@ import { MessageModel } from '@/database/models/message';
 import { TopicModel } from '@/database/models/topic';
 import { users } from '@/database/schemas';
 import { acceptances } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { isUuid } from '@/database/utils/uuid';
 import { router } from '@/libs/trpc/lambda';
 import { FileService } from '@/server/services/file';
@@ -34,7 +34,7 @@ const COLLABORATOR_MESSAGE_MAX_LENGTH = 4000;
  * own chat, so this path is for grantees only.
  */
 const resolveCollaboration = async (
-  ctx: { serverDB: LobeChatDatabase; userId: string },
+  ctx: { serverDB: NorthCXDatabase; userId: string },
   id: string,
 ) => {
   const acceptance = isUuid(id)
@@ -78,7 +78,7 @@ const resolveCollaboration = async (
 };
 
 const isAgentRunning = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   owner: { userId: string; workspaceId?: string },
   topicId: string,
 ) =>

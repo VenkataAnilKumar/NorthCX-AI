@@ -3,7 +3,7 @@ import debug from 'debug';
 
 import type { EphemeralSandboxActivity } from '@/server/services/redis/ephemeralSandbox';
 
-const log = debug('lobe-server:sandbox:ephemeral-files');
+const log = debug('northcx-server:sandbox:ephemeral-files');
 
 /**
  * How long a temporary sandbox survives without a call: the execution plane's
@@ -54,7 +54,7 @@ const PRUNED_DIRECTORIES = [
   'venv',
 ];
 
-const ROOT_MARKER = '__LOBE_SANDBOX_ROOT__';
+const ROOT_MARKER = '__NORTHCX_SANDBOX_ROOT__';
 /** Stands in for a newline inside a listed name; see {@link buildEphemeralListingCommand}. */
 const NAME_NEWLINE = '\u0001';
 

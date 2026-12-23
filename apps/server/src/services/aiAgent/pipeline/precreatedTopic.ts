@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { ExecGroupAgentParams } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
@@ -19,7 +19,7 @@ import { resolveNewTopicSnapshot } from './turnSetup';
  * the configuration they were created under.
  */
 export interface PrecreatedTopicDeps {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   resolveAgentConfigOrThrow: (identifier: string) => Promise<AgentConfigWithId>;
   userId: string;
   workspaceId?: string;
@@ -105,7 +105,7 @@ export const createGroupAgentTopic = async (
  * cannot see resolves to the same uniform NOT_FOUND.
  */
 export const createAgentConfigResolver =
-  (db: LobeChatDatabase, userId: string, workspaceId?: string) =>
+  (db: NorthCXDatabase, userId: string, workspaceId?: string) =>
   async (identifier: string): Promise<AgentConfigWithId> => {
     const agentConfig = await new AgentService(db, userId, workspaceId).getAgentConfig(identifier);
 

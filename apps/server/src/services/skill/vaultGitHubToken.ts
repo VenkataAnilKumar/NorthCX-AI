@@ -1,7 +1,7 @@
 import type { CredWithPlaintext, UserCredSummary } from '@northcx/types';
 import debug from 'debug';
 
-const log = debug('lobe-chat:service:skill-vault-github-token');
+const log = debug('northcx:service:skill-vault-github-token');
 
 /** Value names read as a GitHub token, in order of preference. */
 export const GITHUB_TOKEN_NAMES = ['GITHUB_TOKEN', 'GH_TOKEN', 'GITHUB_PAT', 'GITHUB_ACCESS_TOKEN'];

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { getTestDB } from '@northcx/database/test-utils';
 import { and, eq } from 'drizzle-orm';
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -32,7 +32,7 @@ import { cleanupTestUser, createTestContext, createTestUser } from './setup';
 vi.hoisted(() => vi.stubEnv('FTS_SEARCH_PROVIDER', 'pg_like'));
 afterAll(() => vi.unstubAllEnvs());
 
-let db: LobeChatDatabase;
+let db: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn(() => db) }));
 vi.mock('@/server/utils/scheduleAfterResponse', () => ({
   after: vi.fn(),

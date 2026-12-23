@@ -5,15 +5,15 @@ import { useTranslation } from 'react-i18next';
 
 import { useFeishuCliConnection } from '@/features/Connectors/FeishuCliConnect';
 import { RowMoreMenu } from '@/features/Settings/skill/features/RowActions';
-import { useLobehubSkillScope } from '@/features/Settings/skill/features/useLobehubSkillScope';
-import { useSkillConnect } from '@/features/SkillStore/SkillList/LobeHub/useSkillConnect';
+import { useNorthCXSkillScope } from '@/features/Settings/skill/features/useNorthCXSkillScope';
+import { useSkillConnect } from '@/features/SkillStore/SkillList/NorthCX/useSkillConnect';
 import { usePermission } from '@/hooks/usePermission';
 import { useToolStore } from '@/store/tool';
-import { lobehubSkillStoreSelectors } from '@/store/tool/slices/lobehubSkillStore/selectors';
+import { northcxSkillStoreSelectors } from '@/store/tool/slices/northcxSkillStore/selectors';
 
 import type { MarketplaceApp } from './catalog';
 
-/** Disconnect for an app connected as a LobeHub or Composio tool, behind a confirmation. */
+/** Disconnect for an app connected as a NorthCX or Composio tool, behind a confirmation. */
 const ToolMenu = memo<{
   app: MarketplaceApp & { tool: NonNullable<MarketplaceApp['tool']> };
   label: string;
@@ -21,13 +21,13 @@ const ToolMenu = memo<{
 }>(({ app, label, onOpenDetail }) => {
   const { t } = useTranslation('setting');
   const { allowed: canEditContent } = usePermission('edit_own_content');
-  // Only workspace admins change a workspace's LobeHub Skill connection.
-  const lobehubServer = useToolStore(lobehubSkillStoreSelectors.getServerByIdentifier(app.id));
-  const scope = useLobehubSkillScope(
-    app.tool.type === 'lobehub' ? lobehubServer : undefined,
+  // Only workspace admins change a workspace's NorthCX Skill connection.
+  const northcxServer = useToolStore(northcxSkillStoreSelectors.getServerByIdentifier(app.id));
+  const scope = useNorthCXSkillScope(
+    app.tool.type === 'northcx' ? northcxServer : undefined,
     app.name,
   );
-  const canEdit = canEditContent && (app.tool.type !== 'lobehub' || scope.canManage);
+  const canEdit = canEditContent && (app.tool.type !== 'northcx' || scope.canManage);
   const { handleDisconnect } = useSkillConnect({
     identifier: app.id,
     serverName: app.name,
@@ -43,20 +43,20 @@ const ToolMenu = memo<{
           disabled: !canEdit,
           icon: <Icon icon={Unplug} />,
           key: 'disconnect',
-          label: t('tools.lobehubSkill.disconnect'),
+          label: t('tools.northcxSkill.disconnect'),
           onClick: () =>
             confirmModal({
               cancelText: t('cancel', { ns: 'common' }),
               content: [
                 scope.disconnectNote,
-                t('tools.lobehubSkill.disconnectConfirm.desc', { name: app.name }),
+                t('tools.northcxSkill.disconnectConfirm.desc', { name: app.name }),
               ]
                 .filter(Boolean)
                 .join(' '),
               okButtonProps: { danger: true },
-              okText: t('tools.lobehubSkill.disconnect'),
+              okText: t('tools.northcxSkill.disconnect'),
               onOk: () => handleDisconnect(),
-              title: t('tools.lobehubSkill.disconnectConfirm.title', { name: app.name }),
+              title: t('tools.northcxSkill.disconnectConfirm.title', { name: app.name }),
             }),
         },
       ]}
@@ -83,13 +83,13 @@ const CliConnectorMenu = memo<{ app: MarketplaceApp; label: string; onOpenDetail
             disabled: !canEdit,
             icon: <Icon icon={Unplug} />,
             key: 'disconnect',
-            label: t('tools.lobehubSkill.disconnect'),
+            label: t('tools.northcxSkill.disconnect'),
             onClick: () =>
               confirmModal({
                 cancelText: t('cancel', { ns: 'common' }),
                 content: t('connector.feishuCli.disconnectDesc', { ns: 'tool' }),
                 okButtonProps: { danger: true },
-                okText: t('tools.lobehubSkill.disconnect'),
+                okText: t('tools.northcxSkill.disconnect'),
                 onOk: async () => {
                   try {
                     await disconnect();
@@ -102,7 +102,7 @@ const CliConnectorMenu = memo<{ app: MarketplaceApp; label: string; onOpenDetail
                     );
                   }
                 },
-                title: t('tools.lobehubSkill.disconnectConfirm.title', { name: app.name }),
+                title: t('tools.northcxSkill.disconnectConfirm.title', { name: app.name }),
               }),
           },
         ]}

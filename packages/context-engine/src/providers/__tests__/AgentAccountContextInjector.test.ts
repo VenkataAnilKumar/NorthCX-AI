@@ -19,7 +19,7 @@ const context: AgentAccountContext = {
     {
       capabilities: { receive: true, send: true },
       displayName: 'Toby mailbox',
-      identifier: 'toby-agent@lobe.id',
+      identifier: 'toby-agent@mail.example.com',
       kind: 'mail',
       provider: 'agent-mail',
       status: 'active',
@@ -47,7 +47,7 @@ describe('AgentAccountContextInjector', () => {
     expect(content).toContain('You are toby.');
     expect(content).toContain('<agent_identity>');
     expect(content).toContain(
-      'mail toby-agent@lobe.id (Toby mailbox) — agent-mail, can receive/send',
+      'mail toby-agent@mail.example.com (Toby mailbox) — agent-mail, can receive/send',
     );
     expect(content).toContain('service toby-agent@github — user, can receive');
     expect(content).toContain('<inbox unread="1" />');

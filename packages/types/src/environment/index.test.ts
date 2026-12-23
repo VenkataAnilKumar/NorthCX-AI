@@ -41,19 +41,19 @@ describe('layoutRepositorySources', () => {
   });
 
   it('keeps one repository at the top of the working directory', () => {
-    const sources = [git('https://github.com/lobehub/lobehub')];
+    const sources = [git('https://github.com/northcx/northcx')];
     expect(layoutRepositorySources(sources)).toBe(sources);
   });
 
   it('lays several out side by side, each in a folder named after it', () => {
     expect(
       layoutRepositorySources([
-        git('https://github.com/lobehub/lobehub'),
-        git('https://github.com/lobehub/lobe-ui.git'),
+        git('https://github.com/northcx/northcx'),
+        git('https://github.com/northcx/northcx-ui.git'),
       ]),
     ).toEqual([
-      git('https://github.com/lobehub/lobehub', 'lobehub'),
-      git('https://github.com/lobehub/lobe-ui.git', 'lobe-ui'),
+      git('https://github.com/northcx/northcx', 'northcx'),
+      git('https://github.com/northcx/northcx-ui.git', 'northcx-ui'),
     ]);
   });
 

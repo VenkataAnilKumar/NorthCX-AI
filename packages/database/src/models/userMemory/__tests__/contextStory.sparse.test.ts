@@ -3,12 +3,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { userMemories, userMemoriesContexts, userMemoriesDossiers, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { UserMemoryContextStoryModel } from '../contextStory';
 
 const userId = 'context-story-edges-user';
 const otherUserId = 'context-story-edges-other';
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 let model: UserMemoryContextStoryModel;
 
@@ -137,10 +137,10 @@ describe('UserMemoryContextStoryModel on sparse stories', () => {
     const select = vi.spyOn(serverDB, 'select');
     select.mockReturnValueOnce({
       from: () => ({ innerJoin: () => ({ where: () => ({ limit: async () => [context] }) }) }),
-    } as unknown as ReturnType<LobeChatDatabase['select']>);
+    } as unknown as ReturnType<NorthCXDatabase['select']>);
     select.mockReturnValueOnce({
       from: () => ({ where: () => ({ orderBy: async () => [dossier] }) }),
-    } as unknown as ReturnType<LobeChatDatabase['select']>);
+    } as unknown as ReturnType<NorthCXDatabase['select']>);
     select.mockReturnValueOnce({
       from: () => ({
         innerJoin: () => ({
@@ -151,7 +151,7 @@ describe('UserMemoryContextStoryModel on sparse stories', () => {
           }),
         }),
       }),
-    } as unknown as ReturnType<LobeChatDatabase['select']>);
+    } as unknown as ReturnType<NorthCXDatabase['select']>);
 
     const story = await model.getStory('ctx_stubbed');
 
@@ -167,10 +167,10 @@ describe('UserMemoryContextStoryModel on sparse stories', () => {
       from: () => ({
         innerJoin: () => ({ where: () => ({ limit: () => ({ as: () => 'capped' }) }) }),
       }),
-    } as unknown as ReturnType<LobeChatDatabase['select']>);
+    } as unknown as ReturnType<NorthCXDatabase['select']>);
     select.mockReturnValueOnce({
       from: async () => [],
-    } as unknown as ReturnType<LobeChatDatabase['select']>);
+    } as unknown as ReturnType<NorthCXDatabase['select']>);
 
     expect(await model.countLegacy()).toBe(0);
     select.mockRestore();

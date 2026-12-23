@@ -4,7 +4,7 @@ import type { Mock } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { testProvider } from '../../providerTestUtils';
-import { LobeBaichuanAI, params } from './index';
+import { NorthCXBaichuanAI, params } from './index';
 
 const createTurboModel = () => ({
   function_call: true,
@@ -15,7 +15,7 @@ const createTurboModel = () => ({
 });
 
 testProvider({
-  Runtime: LobeBaichuanAI,
+  Runtime: NorthCXBaichuanAI,
   provider: ModelProvider.Baichuan,
   defaultBaseURL: 'https://api.baichuan-ai.com/v1',
   chatDebugEnv: 'DEBUG_BAICHUAN_CHAT_COMPLETION',
@@ -31,10 +31,10 @@ testProvider({
 // Mock the console.error to avoid polluting test output
 vi.spyOn(console, 'error').mockImplementation(() => {});
 
-let instance: InstanceType<typeof LobeBaichuanAI>;
+let instance: InstanceType<typeof NorthCXBaichuanAI>;
 
 beforeEach(() => {
-  instance = new LobeBaichuanAI({ apiKey: 'test' });
+  instance = new NorthCXBaichuanAI({ apiKey: 'test' });
 
   // 使用 vi.spyOn 来模拟 chat.completions.create 方法
   vi.spyOn(instance['client'].chat.completions, 'create').mockResolvedValue(
@@ -46,7 +46,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-describe('LobeBaichuanAI - custom features', () => {
+describe('NorthCXBaichuanAI - custom features', () => {
   describe('Debug Configuration', () => {
     it('should disable debug by default', () => {
       delete process.env.DEBUG_BAICHUAN_CHAT_COMPLETION;

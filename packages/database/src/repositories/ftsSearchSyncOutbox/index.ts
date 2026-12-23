@@ -1,6 +1,6 @@
 import { sql } from 'drizzle-orm';
 
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import type { FtsSearchDocumentEntity } from '../ftsSearchDocument';
 import { FTS_SEARCH_DOCUMENT_ENTITIES } from '../ftsSearchDocument';
 import captureHistory from './captureHistory.json';
@@ -51,8 +51,8 @@ const ACKNOWLEDGEMENT_DEADLOCK_MAX_ATTEMPTS = 3;
 const ACKNOWLEDGEMENT_DEADLOCK_RETRY_BASE_DELAY_MS = 10;
 const POSTGRES_DEADLOCK_DETECTED = '40P01';
 
-type FtsSearchSyncExecutor = Pick<LobeChatDatabase, 'execute'>;
-type FtsSearchSyncDatabase = Pick<LobeChatDatabase, 'execute' | 'transaction'>;
+type FtsSearchSyncExecutor = Pick<NorthCXDatabase, 'execute'>;
+type FtsSearchSyncDatabase = Pick<NorthCXDatabase, 'execute' | 'transaction'>;
 
 interface FtsSearchSyncRow {
   document_id: string;
@@ -334,7 +334,7 @@ export class FtsSearchSyncOutboxRepository {
       await transaction.execute(sql`SET LOCAL lock_timeout = '60s'`);
       /** Serialize installers before inspecting state so two deployments cannot both create DDL. */
       await transaction.execute(
-        sql`SELECT pg_advisory_xact_lock(hashtext('lobehub.fts_search_sync_capture'))`,
+        sql`SELECT pg_advisory_xact_lock(hashtext('northcx.fts_search_sync_capture'))`,
       );
       await assertCaptureGinIndex(transaction);
 

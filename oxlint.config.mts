@@ -107,7 +107,7 @@ const runtimeRestrictedImportPatterns = [
 // are erased and stay allowed. Server-side trees under src/ (Next.js shells,
 // src/libs, instrumentation, proxy) opt out with `serverSide: true`.
 // Whether a third-party package needs Node is a judgement call; the alint
-// rule `lobehub/no-node-in-browser` covers that part.
+// rule `northcx/no-node-in-browser` covers that part.
 const NODE_BUILTINS = [
   'child_process',
   'cluster',
@@ -262,7 +262,7 @@ const legacyRawRedisClientConsumers = [
   'apps/server/src/services/scm/ScmControlService.ts',
   'apps/server/src/services/scm/oauth/stateStore.ts',
   'apps/server/src/services/taskResultBridge/redisStore.ts',
-  'apps/server/src/services/toolExecution/serverRuntimes/lobeAgent.ts',
+  'apps/server/src/services/toolExecution/serverRuntimes/northcxAgent.ts',
   'apps/server/src/services/toolExecution/serverRuntimes/message/index.ts',
   'apps/server/src/services/understanding/sourceStore.ts',
 ];
@@ -860,12 +860,12 @@ export default defineConfig(
           ...baseRestrictedImportOptions.patterns,
           {
             message:
-              'style-equivalence is project-agnostic; pass lobe-chat specifics through its config.',
+              'style-equivalence is project-agnostic; pass northcx specifics through its config.',
             regex: '^@/',
           },
           {
             message:
-              'style-equivalence is project-agnostic; pass lobe-chat specifics through its config.',
+              'style-equivalence is project-agnostic; pass northcx specifics through its config.',
             regex:
               '^(?:\\.\\./)+(?:apps|scripts|src/(?:app|business|components|config|const|envs|features|helpers|hooks|layout|libs|locales|routes|server|services|spa|store|styles|types|utils))/',
           },

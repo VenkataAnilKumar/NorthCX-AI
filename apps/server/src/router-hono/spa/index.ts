@@ -4,7 +4,7 @@ import path from 'node:path';
 import { Hono } from 'hono';
 
 import { auth } from '@/auth';
-import { LOBE_LOCALE_COOKIE } from '@/const/locale';
+import { NORTHCX_LOCALE_COOKIE } from '@/const/locale';
 import {
   hasMicroAppShell,
   renderAuthShell,
@@ -45,7 +45,7 @@ export const isPublicPage = (pathname: string) =>
   );
 
 const publicDir = () =>
-  path.resolve(process.env.LOBE_PUBLIC_DIR || path.join(process.cwd(), 'public'));
+  path.resolve(process.env.NORTHCX_PUBLIC_DIR || path.join(process.cwd(), 'public'));
 
 const resolvePublicFile = async (pathname: string): Promise<PublicFile | undefined> => {
   let decoded: string;
@@ -156,7 +156,7 @@ app.on(['GET', 'HEAD'], '*', async (c) => {
   if (route.persistLocale) {
     response.headers.append(
       'set-cookie',
-      `${LOBE_LOCALE_COOKIE}=${route.persistLocale}; Path=/; Max-Age=${60 * 60 * 24 * 90}; SameSite=Lax${process.env.NODE_ENV === 'production' ? '; Secure' : ''}`,
+      `${NORTHCX_LOCALE_COOKIE}=${route.persistLocale}; Path=/; Max-Age=${60 * 60 * 24 * 90}; SameSite=Lax${process.env.NODE_ENV === 'production' ? '; Secure' : ''}`,
     );
   }
 

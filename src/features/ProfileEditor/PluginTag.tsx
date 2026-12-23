@@ -13,7 +13,7 @@ import {
   Tooltip,
 } from '@lobehub/ui';
 import { McpIcon, SkillsIcon } from '@lobehub/ui/icons';
-import type { ComposioAppType, LobehubSkillProviderType } from '@northcx/const';
+import type { ComposioAppType, NorthCXSkillProviderType } from '@northcx/const';
 import { getCliConnectorById, resolveConnectorCatalogItem } from '@northcx/const';
 import isEqual from 'fast-deep-equal';
 import { AlertCircle, Loader2, Square, SquareCheckBig, SquareMinus, X } from 'lucide-react';
@@ -32,10 +32,10 @@ import {
   agentSkillsSelectors,
   builtinToolSelectors,
   composioStoreSelectors,
-  lobehubSkillStoreSelectors,
+  northcxSkillStoreSelectors,
   pluginSelectors,
 } from '@/store/tool/selectors';
-import { type LobeToolMetaWithAvailability } from '@/store/tool/slices/builtin/selectors';
+import { type NorthCXToolMetaWithAvailability } from '@/store/tool/slices/builtin/selectors';
 import { connectorSelectors } from '@/store/tool/slices/connector/selectors';
 
 import { type ItemConnection, type ItemDetail } from './ItemDetailPanel';
@@ -53,9 +53,9 @@ const ComposioIcon = memo<Pick<ComposioAppType, 'icon' | 'label'>>(({ icon, labe
 });
 
 /**
- * LobeHub Skill Provider icon component
+ * NorthCX Skill Provider icon component
  */
-const LobehubSkillIcon = memo<Pick<LobehubSkillProviderType, 'icon' | 'label'>>(
+const NorthCXSkillIcon = memo<Pick<NorthCXSkillProviderType, 'icon' | 'label'>>(
   ({ icon, label }) => {
     if (typeof icon === 'string') {
       return <img alt={label} height={16} src={icon} style={{ flexShrink: 0 }} width={16} />;
@@ -249,9 +249,9 @@ const PluginTag = memo<PluginTagProps>(
     const allComposioServers = useToolStore(composioStoreSelectors.getServers, isEqual);
     const isComposioEnabledInEnv = useServerConfigStore(serverConfigSelectors.enableComposio);
 
-    // LobeHub Skill-related state
-    const allLobehubSkillServers = useToolStore(lobehubSkillStoreSelectors.getServers, isEqual);
-    const isLobehubSkillEnabled = useServerConfigStore(serverConfigSelectors.enableLobehubSkill);
+    // NorthCX Skill-related state
+    const allNorthCXSkillServers = useToolStore(northcxSkillStoreSelectors.getServers, isEqual);
+    const isNorthCXSkillEnabled = useServerConfigStore(serverConfigSelectors.enableNorthCXSkill);
 
     // Custom connector state
     const customConnectors = useToolStore(connectorSelectors.customConnectors, isEqual);
@@ -264,11 +264,11 @@ const PluginTag = memo<PluginTagProps>(
     // Check if plugin is installed
     const isInstalled = useToolStore(pluginSelectors.isPluginInstalled(identifier));
 
-    // Try to find in local lists first (including Composio and LobehubSkill)
+    // Try to find in local lists first (including Composio and NorthCXSkill)
     const localMeta = useMemo(() => {
       // Agent-owned/mounted connector: resolve as installed even though it isn't
       // in the user-scoped stores. The icon still comes from the normal
-      // resolution below (composio/lobehub/builtin/plugin), with an MCP fallback
+      // resolution below (composio/northcx/builtin/plugin), with an MCP fallback
       // at the end for an agent-only connector absent from every user list.
       const agentConn = agentId
         ? agentConnectors.find((c) => c.identifier === identifier)
@@ -277,17 +277,17 @@ const PluginTag = memo<PluginTagProps>(
 
       const connector = resolveConnectorCatalogItem(identifier, {
         composio: isComposioEnabledInEnv,
-        lobehub: isLobehubSkillEnabled,
+        northcx: isNorthCXSkillEnabled,
       });
-      if (connector?.type === 'lobehub') {
-        const connectedServer = allLobehubSkillServers.find((s) => s.identifier === identifier);
+      if (connector?.type === 'northcx') {
+        const connectedServer = allNorthCXSkillServers.find((s) => s.identifier === identifier);
         return {
           availableInWeb: true,
           icon: connector.provider.icon,
           isInstalled: !!connectedServer || agentInstalled,
           label: connector.provider.label,
           title: connector.provider.label,
-          type: 'lobehub-skill' as const,
+          type: 'northcx-skill' as const,
         };
       }
       if (connector?.type === 'composio') {
@@ -337,7 +337,7 @@ const PluginTag = memo<PluginTagProps>(
         // availableInWeb is only present when using allMetaList
         const availableInWeb =
           useAllMetaList && 'availableInWeb' in builtinMeta
-            ? (builtinMeta as LobeToolMetaWithAvailability).availableInWeb
+            ? (builtinMeta as NorthCXToolMetaWithAvailability).availableInWeb
             : true;
         return {
           availableInWeb,
@@ -406,8 +406,8 @@ const PluginTag = memo<PluginTagProps>(
       installedPluginList,
       isComposioEnabledInEnv,
       allComposioServers,
-      isLobehubSkillEnabled,
-      allLobehubSkillServers,
+      isNorthCXSkillEnabled,
+      allNorthCXSkillServers,
       customConnectors,
       marketplaceConnectors,
       t,
@@ -464,9 +464,9 @@ const PluginTag = memo<PluginTagProps>(
         return <ComposioIcon icon={meta.icon} label={meta.label} />;
       }
 
-      // LobeHub Skill type has icon property
-      if (meta.type === 'lobehub-skill' && 'icon' in meta && 'label' in meta) {
-        return <LobehubSkillIcon icon={meta.icon} label={meta.label} />;
+      // NorthCX Skill type has icon property
+      if (meta.type === 'northcx-skill' && 'icon' in meta && 'label' in meta) {
+        return <NorthCXSkillIcon icon={meta.icon} label={meta.label} />;
       }
 
       // Custom connector type

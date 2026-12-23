@@ -23,10 +23,10 @@ import {
   works,
   workVersions,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { type OrphanCategory, OrphanedStorageRepository, type OrphanScanOptions } from '../index';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'orphan-cleanup-user';
 const otherUserId = 'orphan-cleanup-other';
 const repo = new OrphanedStorageRepository(serverDB);
@@ -245,7 +245,7 @@ describe('OrphanedStorageRepository', () => {
         id: 'work-collection',
         resourceType: 'collection',
         title: 'Moodboard',
-        toolIdentifier: 'lobehub-cli',
+        toolIdentifier: 'northcx-cli',
         toolName: 'work',
         type: 'collection',
         userId,
@@ -254,7 +254,7 @@ describe('OrphanedStorageRepository', () => {
       await serverDB.insert(workVersions).values({
         changeType: 'created',
         metadata: { collection: { items: [{ fileId: 'tool-in-work', url: 'u' }] } },
-        toolIdentifier: 'lobehub-cli',
+        toolIdentifier: 'northcx-cli',
         toolName: 'work',
         version: 1,
         workId: 'work-collection',

@@ -64,7 +64,9 @@ describe('parseEphemeralListing', () => {
   it('reads the root and every entry relative to it', () => {
     expect(
       parseEphemeralListing(
-        ['__LOBE_SANDBOX_ROOT__\t/workspace', 'd\tout', 'f\tout/report.md', 'l\tlink'].join('\n'),
+        ['__NORTHCX_SANDBOX_ROOT__\t/workspace', 'd\tout', 'f\tout/report.md', 'l\tlink'].join(
+          '\n',
+        ),
       ),
     ).toEqual({
       entries: [
@@ -80,16 +82,19 @@ describe('parseEphemeralListing', () => {
   it('drops lines that would point outside the root', () => {
     expect(
       parseEphemeralListing(
-        ['__LOBE_SANDBOX_ROOT__\t/workspace', 'f\t../etc/passwd', 'f\t/etc/passwd', 'noise'].join(
-          '\n',
-        ),
+        [
+          '__NORTHCX_SANDBOX_ROOT__\t/workspace',
+          'f\t../etc/passwd',
+          'f\t/etc/passwd',
+          'noise',
+        ].join('\n'),
       )?.entries,
     ).toEqual([]);
   });
 
   it('says when the listing stopped at the cap', () => {
     const lines = Array.from({ length: EPHEMERAL_SANDBOX_MAX_ENTRIES + 1 }, (_, i) => `f\tf${i}`);
-    const listing = parseEphemeralListing(['__LOBE_SANDBOX_ROOT__\t/w', ...lines].join('\n'));
+    const listing = parseEphemeralListing(['__NORTHCX_SANDBOX_ROOT__\t/w', ...lines].join('\n'));
 
     expect(listing?.entries).toHaveLength(EPHEMERAL_SANDBOX_MAX_ENTRIES);
     expect(listing?.truncated).toBe(true);
@@ -156,7 +161,7 @@ describe('buildEphemeralListingCommand', () => {
 
 describe('listEphemeralSandboxFiles', () => {
   const ready = {
-    result: { stdout: '__LOBE_SANDBOX_ROOT__\t/workspace\nf\tnotes.md\n' },
+    result: { stdout: '__NORTHCX_SANDBOX_ROOT__\t/workspace\nf\tnotes.md\n' },
     success: true,
   };
 

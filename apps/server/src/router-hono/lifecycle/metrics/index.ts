@@ -4,10 +4,10 @@
  *
  * - @prometheus-io/client's default process metrics: CPU, memory, heap, GC (`nodejs_gc_duration_seconds`),
  *   handles and `nodejs_eventloop_lag_*`.
- * - `lobehub_eventloop_*`: event loop stalls, see `eventLoopStalls.ts`.
- * - `lobehub_http_*`: requests and streams in flight and request duration, see `httpRequests.ts`.
- * - `lobehub_after_tasks_*`: after-response work waiting for its response, running, and failed.
- * - `lobehub_agent_*`: agent loop steps (phase durations, I/O per phase, TTFT), queue deliveries and
+ * - `northcx_eventloop_*`: event loop stalls, see `eventLoopStalls.ts`.
+ * - `northcx_http_*`: requests and streams in flight and request duration, see `httpRequests.ts`.
+ * - `northcx_after_tasks_*`: after-response work waiting for its response, running, and failed.
+ * - `northcx_agent_*`: agent loop steps (phase durations, I/O per phase, TTFT), queue deliveries and
  *   step-lock heartbeats, fed by the agent loop observation, see `agentLoop.ts`.
  * - whatever `extend` registers, such as the hosted build's database pool metrics.
  *
@@ -59,7 +59,7 @@ export const createServerMetrics = ({
     buckets: HTTP_DURATION_BUCKETS,
     help: 'Application HTTP request duration until the response body is flushed or the connection closes.',
     labelNames: ['method', 'route', 'status_class'] as const,
-    name: 'lobehub_http_request_duration_seconds',
+    name: 'northcx_http_request_duration_seconds',
     registers,
   });
   const http = createHttpRequestMetrics({
@@ -101,7 +101,7 @@ export const createServerMetrics = ({
       this.set(http.inFlight);
     },
     help: 'Application HTTP requests with an open response.',
-    name: 'lobehub_http_requests_in_flight',
+    name: 'northcx_http_requests_in_flight',
     registers,
   });
   new Gauge({
@@ -109,7 +109,7 @@ export const createServerMetrics = ({
       this.set(http.streamsInFlight);
     },
     help: 'Application HTTP responses streaming Server-Sent Events or NDJSON that have not finished.',
-    name: 'lobehub_http_streams_in_flight',
+    name: 'northcx_http_streams_in_flight',
     registers,
   });
 
@@ -118,7 +118,7 @@ export const createServerMetrics = ({
       this.set(stalls.snapshot().recentMaxSeconds);
     },
     help: `Event loop lag max over the last complete window and the current one (${stalls.windowMs / 1000}-${(2 * stalls.windowMs) / 1000} s).`,
-    name: 'lobehub_eventloop_lag_recent_max_seconds',
+    name: 'northcx_eventloop_lag_recent_max_seconds',
     registers,
   });
   new Counter({
@@ -126,8 +126,8 @@ export const createServerMetrics = ({
       this.reset();
       this.inc(stalls.snapshot().stalls);
     },
-    help: 'Event loop lag samples at or above lobehub_eventloop_stall_threshold_seconds.',
-    name: 'lobehub_eventloop_stalls_total',
+    help: 'Event loop lag samples at or above northcx_eventloop_stall_threshold_seconds.',
+    name: 'northcx_eventloop_stalls_total',
     registers,
   });
   new Counter({
@@ -135,8 +135,8 @@ export const createServerMetrics = ({
       this.reset();
       this.inc(stalls.snapshot().stallSeconds);
     },
-    help: 'Total lag of the samples counted in lobehub_eventloop_stalls_total.',
-    name: 'lobehub_eventloop_stall_seconds_total',
+    help: 'Total lag of the samples counted in northcx_eventloop_stalls_total.',
+    name: 'northcx_eventloop_stall_seconds_total',
     registers,
   });
   new Gauge({
@@ -144,7 +144,7 @@ export const createServerMetrics = ({
       this.set(stalls.snapshot().stallThresholdSeconds);
     },
     help: 'Lag at which a sample counts as a stall and is logged at warn.',
-    name: 'lobehub_eventloop_stall_threshold_seconds',
+    name: 'northcx_eventloop_stall_threshold_seconds',
     registers,
   });
 
@@ -153,7 +153,7 @@ export const createServerMetrics = ({
       this.set(afterTaskStats().queued);
     },
     help: 'after() tasks waiting for the response that scheduled them to finish.',
-    name: 'lobehub_after_tasks_queued',
+    name: 'northcx_after_tasks_queued',
     registers,
   });
   new Gauge({
@@ -161,7 +161,7 @@ export const createServerMetrics = ({
       this.set(afterTaskStats().running);
     },
     help: 'after() tasks running; shutdown waits for them before the process exits.',
-    name: 'lobehub_after_tasks_in_flight',
+    name: 'northcx_after_tasks_in_flight',
     registers,
   });
   new Counter({
@@ -170,7 +170,7 @@ export const createServerMetrics = ({
       this.inc(afterTaskStats().failed);
     },
     help: 'after() tasks that threw or rejected; each is logged at error with where it was scheduled.',
-    name: 'lobehub_after_tasks_failed_total',
+    name: 'northcx_after_tasks_failed_total',
     registers,
   });
 

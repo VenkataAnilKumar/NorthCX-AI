@@ -256,7 +256,7 @@ const PortSwitcher = memo<PortSwitcherProps>(({ active, deviceId, topicId, worki
         spin={busySlug === link.slug}
       />
       {/* The link itself, so the row says where the port is reachable; copy sits
-          right beside it. A link starts with its port (`5199--slug.lobe.sh`),
+          right beside it. A link starts with its port (`5199--slug.tunnel.example.com`),
           so the port is drawn as the link's own prefix instead of repeated
           before it — that leaves room for the whole domain. */}
       <span {...stylex.props(styles.host)} title={link.hostname}>

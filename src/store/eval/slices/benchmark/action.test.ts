@@ -168,7 +168,7 @@ describe('BenchmarkAction replica wiring', () => {
         success: false,
       } as any);
       useEvalStore.setState({
-        benchmarkDetailMap: { b1: { id: 'b1', name: 'Lobe Bench' } as any },
+        benchmarkDetailMap: { b1: { id: 'b1', name: 'NorthCX Bench' } as any },
       });
 
       await expect(useEvalStore.getState().deleteBenchmark('b1')).rejects.toThrow(
@@ -176,7 +176,7 @@ describe('BenchmarkAction replica wiring', () => {
       );
       expect(useEvalStore.getState().benchmarkDetailMap.b1).toEqual({
         id: 'b1',
-        name: 'Lobe Bench',
+        name: 'NorthCX Bench',
       });
     });
   });

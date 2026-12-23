@@ -8,7 +8,7 @@ import {
   ChatErrorType,
   type ChatMessageError,
   type ErrorType,
-  type ILobeAgentRuntimeErrorType,
+  type INorthCXAgentRuntimeErrorType,
   type IToolErrorType,
 } from '@northcx/types';
 import { isRecord } from '@northcx/utils/object';
@@ -182,7 +182,7 @@ const LEGACY_LOCALIZED_ERROR_TYPES = new Set<string>(
  * `error:response.<X>` entries (ChatErrorType members and HTTP status codes).
  */
 const hasLocalizedErrorMessage = (
-  errorType?: IToolErrorType | ILobeAgentRuntimeErrorType | ErrorType,
+  errorType?: IToolErrorType | INorthCXAgentRuntimeErrorType | ErrorType,
 ): boolean => {
   if (errorType === undefined || errorType === null) return false;
   if (typeof errorType === 'number') return true;
@@ -231,7 +231,7 @@ const shouldShowTraceIdError = (
 
 // Config for the errorMessage display
 const getErrorAlertConfig = (
-  errorType?: IToolErrorType | ILobeAgentRuntimeErrorType | ErrorType,
+  errorType?: IToolErrorType | INorthCXAgentRuntimeErrorType | ErrorType,
 ): AlertProps | undefined => {
   // OpenAIBizError / ZhipuBizError / GoogleBizError / ...
   if (typeof errorType === 'string' && (errorType.includes('Biz') || errorType.includes('Invalid')))
@@ -626,7 +626,7 @@ const ErrorMessageExtra = memo<ErrorExtraProps>(
           );
         }
 
-        case ChatErrorType.LobeHubModelDeprecated: {
+        case ChatErrorType.NorthCXModelDeprecated: {
           if (!enableBusinessFeatures) return;
           return <DeprecatedModelError requestedModel={error?.body?.requestedModel} />;
         }

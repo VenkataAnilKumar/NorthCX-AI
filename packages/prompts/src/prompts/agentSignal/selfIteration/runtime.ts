@@ -10,7 +10,7 @@ export interface AgentSignalSelfIterationPromptInput {
   /** Runtime mode that controls review-specific policy text. */
   mode: 'feedback' | 'reflection' | 'review';
   /**
-   * Locale the owning user reads LobeHub in (e.g. `zh-CN`). User-visible
+   * Locale the owning user reads NorthCX in (e.g. `zh-CN`). User-visible
    * output — proposals, skills, ideas — must be written in it; omitted when
    * the language could not be resolved.
    */

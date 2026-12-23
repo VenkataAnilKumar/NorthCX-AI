@@ -50,7 +50,7 @@ const styles = stylex.create({
   },
   chooseFolderItem: {
     cursor: 'pointer',
-    paddingBlock: densityTokens['--lobe-density-space-sm'],
+    paddingBlock: densityTokens['--northcx-density-space-sm'],
     paddingInline: '8px',
     borderRadius: cssVar.borderRadius,
     fontSize: '13px',
@@ -61,7 +61,7 @@ const styles = stylex.create({
   },
   clearText: {
     cursor: 'pointer',
-    paddingBlockStart: densityTokens['--lobe-density-space-xs'],
+    paddingBlockStart: densityTokens['--northcx-density-space-xs'],
     paddingBlockEnd: '2px',
     paddingInline: '8px',
     fontSize: '11px',
@@ -71,7 +71,7 @@ const styles = stylex.create({
   },
   dirItem: {
     cursor: 'pointer',
-    paddingBlock: densityTokens['--lobe-density-space-xs'],
+    paddingBlock: densityTokens['--northcx-density-space-xs'],
     paddingInline: '8px',
     borderRadius: cssVar.borderRadius,
     transition: 'background-color 0.2s',
@@ -111,7 +111,7 @@ const styles = stylex.create({
     borderBlockEndColor: cssVar.colorSplit,
   },
   sectionTitle: {
-    paddingBlockStart: densityTokens['--lobe-density-space-xs'],
+    paddingBlockStart: densityTokens['--northcx-density-space-xs'],
     paddingBlockEnd: '2px',
     paddingInline: '8px',
     fontSize: '11px',

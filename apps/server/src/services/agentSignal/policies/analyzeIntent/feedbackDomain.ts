@@ -1,7 +1,7 @@
 import type { RuntimeProcessorResult } from '@northcx/agent-signal';
 import debug from 'debug';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { classifyDomain, transitionToSignals } from '../../processors';
 import { defineSignalHandler } from '../../runtime/middleware';
@@ -50,18 +50,18 @@ export interface CreateFeedbackDomainJudgeSignalHandlerOptions {
  */
 export interface CreateFeedbackDomainJudgePolicyOptions {
   feedbackDomainJudge?: Partial<FeedbackDomainJudgeAgentModelConfig> & {
-    db: LobeChatDatabase;
+    db: NorthCXDatabase;
     userId: string;
     workspaceId?: string;
   };
   skillIntentClassifier?: Partial<FeedbackDomainJudgeAgentModelConfig> & {
-    db: LobeChatDatabase;
+    db: NorthCXDatabase;
     userId: string;
     workspaceId?: string;
   };
 }
 
-const log = debug('lobe-server:agent-signal:feedback-domain');
+const log = debug('northcx-server:agent-signal:feedback-domain');
 
 /** Today's date as the reference document stamps an entry, `YYYY-MM-DD`. */
 const localDate = () => new Date().toISOString().slice(0, 10);

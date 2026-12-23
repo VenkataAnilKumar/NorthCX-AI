@@ -1,4 +1,4 @@
-import { ActivatorApiName, LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
+import { ActivatorApiName, NorthCXActivatorIdentifier } from '@northcx/builtin-tool-activator';
 import { AgentDocumentsIdentifier } from '@northcx/builtin-tool-agent-documents';
 import { CloudSandboxManifest } from '@northcx/builtin-tool-cloud-sandbox';
 import { SkillsIdentifier } from '@northcx/builtin-tool-skills';
@@ -19,7 +19,7 @@ import type { AgentShareGate, ShareDataToolPermissions } from './types';
  * The whitelist defaults to empty, so an unconfigured share exposes no tools.
  *
  * Identifier-level only: an entry granting just one API
- * (`{ identifier: 'lobe-agent', apis: ['analyzeMedia'] }`) still counts as
+ * (`{ identifier: 'northcx-agent', apis: ['analyzeMedia'] }`) still counts as
  * "this identifier is a
  * candidate" here — narrowing the offer down to that specific API happens
  * later, in {@link applyShareGateToToolSet}, once the real manifest is known.
@@ -61,7 +61,7 @@ export const filterSkillsByShareGate = (skillIds: string[], gate: AgentShareGate
  * lets the picker act as that opt-in for visitor runs while keeping the
  * default-closed behavior. The final tool-set gate still narrows its APIs.
  *
- * The implied builtins (`lobe-work`) are on in every visitor run with no
+ * The implied builtins (`northcx-work`) are on in every visitor run with no
  * grant at all: a visitor's Works stay in their own topic (see
  * {@link resolveEffectiveShareToolGrants}).
  */
@@ -75,7 +75,7 @@ export const getShareGrantActivatedPluginIds = (gate: AgentShareGate): string[] 
 };
 
 /**
- * The non-builtin identifiers (MCP servers, Composio and LobeHub Skills
+ * The non-builtin identifiers (MCP servers, Composio and NorthCX Skills
  * connections, installed plugins) a share grants, at any API scope.
  *
  * Tool discovery reads these sources for the creator's whole account, and
@@ -91,7 +91,7 @@ export const getShareGrantedExtensionIds = (gate: AgentShareGate): Set<string> =
   );
 
 /**
- * Whether the share grants `lobe-cloud-sandbox` (at any API scope). Drives
+ * Whether the share grants `northcx-cloud-sandbox` (at any API scope). Drives
  * `resolveExecutionPlan`'s `sandboxFallback`: a visitor can never reach the
  * creator's device, so this grant is only meaningful if the plan resolves to
  * the sandbox instead of collapsing to `none`.
@@ -144,16 +144,16 @@ export const hasShareSkillAuthorization = (permissions: ShareDataToolPermissions
  *   (`'all'`) on purpose: narrowing the Skills tool down to its two
  *   visitor-safe APIs is {@link DATA_TOOL_ACCESS_RULES}' job, and expressing it
  *   twice would let the two lists drift.
- * - `lobe-activator`, implied by ANY tool grant or by the device grant
+ * - `northcx-activator`, implied by ANY tool grant or by the device grant
  *   (`canUseDevice`): Computer Use is discoverable, not enabled by default,
  *   so a device-only share needs it to turn that tool on. It is a runtime capability,
  *   not a tool the owner picks, and it can only surface manifests the gated
  *   tool set already holds. Whether a run actually keeps it (only while a
  *   granted tool is left to activate) is decided at assembly in
  *   `applyShareGateToToolSet`. Always written as `activateTools` only, so a
- *   stored or hand-edited `lobe-activator` entry can never widen it to the
+ *   stored or hand-edited `northcx-activator` entry can never widen it to the
  *   runtime's unlisted `activateSkill` method.
- * - `lobe-work` (every {@link AGENT_SHARE_IMPLIED_BUILTIN_IDENTIFIERS} entry),
+ * - `northcx-work` (every {@link AGENT_SHARE_IMPLIED_BUILTIN_IDENTIFIERS} entry),
  *   on in every visitor run: it registers what the visitor run produced as
  *   Works fenced to the visitor topic, never the creator's lists. Added
  *   after the activator check, so it alone never implies the activator: it is
@@ -167,9 +167,9 @@ export const resolveEffectiveShareToolGrants = (
 ): Map<string, ShareToolGrant> => {
   const grants = resolveShareToolGrants(permissions.toolGrants);
 
-  grants.delete(LobeActivatorIdentifier);
+  grants.delete(NorthCXActivatorIdentifier);
   if (grants.size > 0 || permissions.canUseDevice) {
-    grants.set(LobeActivatorIdentifier, new Set([ActivatorApiName.activateTools]));
+    grants.set(NorthCXActivatorIdentifier, new Set([ActivatorApiName.activateTools]));
   }
 
   if (hasShareSkillAuthorization(permissions)) grants.set(SkillsIdentifier, 'all');

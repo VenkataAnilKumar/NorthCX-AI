@@ -14,7 +14,7 @@ const TEMPLATES = [
   '/spa/[variants]/[[...path]]',
   '/trpc/lambda/[trpc]',
   '/webapi/chat/[provider]',
-  '/webapi/chat/lobehub',
+  '/webapi/chat/northcx',
   '/webapi/models/[provider]',
   '/webapi/models/[provider]/pull',
   '/webapi/user/avatar/[id]/[image]',
@@ -34,7 +34,7 @@ const classify = createRouteClassifier(TEMPLATES, { trpcRouters: TRPC_ROUTERS })
 describe('createRouteClassifier', () => {
   it.each([
     ['POST', '/webapi/chat/openai', '/webapi/chat/[provider]'],
-    ['POST', '/webapi/chat/lobehub', '/webapi/chat/lobehub'],
+    ['POST', '/webapi/chat/northcx', '/webapi/chat/northcx'],
     ['GET', '/webapi/models/openai/pull?x=1', '/webapi/models/[provider]/pull'],
     ['GET', '/webapi/user/avatar/u_1/a.png', '/webapi/user/avatar/[id]/[image]'],
     ['GET', '/f/share/abc', '/f/share/[shareId]'],

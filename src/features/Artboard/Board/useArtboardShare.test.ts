@@ -40,7 +40,7 @@ const keysOf = (value: ReturnType<typeof trigger>) =>
 
 beforeEach(() => {
   vi.clearAllMocks();
-  mocks.publish.mockResolvedValue({ url: 'https://onboarding.lobe.page' });
+  mocks.publish.mockResolvedValue({ url: 'https://onboarding.pages.example.com' });
   mocks.unpublish.mockResolvedValue(undefined);
 });
 
@@ -61,7 +61,7 @@ describe('useArtboardShareTrigger', () => {
     await act(async () => onOk());
 
     expect(mocks.publish).toHaveBeenCalledWith('art_1');
-    expect(mocks.copyToClipboard).toHaveBeenCalledWith('https://onboarding.lobe.page');
+    expect(mocks.copyToClipboard).toHaveBeenCalledWith('https://onboarding.pages.example.com');
     expect(refresh).toHaveBeenCalled();
   });
 

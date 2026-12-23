@@ -79,7 +79,7 @@
   "cmdk.askAIHeadingEmpty": "Wybierz funkcję AI",
   "cmdk.askAgentHeading": "Zapytaj agenta",
   "cmdk.askAgentPlaceholder": "Zadaj pytanie {{agent}}...",
-  "cmdk.askLobeAI": "Zapytaj NorthCX AI",
+  "cmdk.askNorthCXAI": "Zapytaj NorthCX AI",
   "cmdk.communitySupport": "Wsparcie społeczności",
   "cmdk.contactUs": "Skontaktuj się z nami",
   "cmdk.context.agent": "Agent",

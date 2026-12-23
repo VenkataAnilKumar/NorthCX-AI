@@ -14,7 +14,7 @@ const bashRow = (id: string, command: string, content: string): ShellWorkScanRec
 });
 
 const PUSH_OUTPUT = [
-  'To github.com:lobehub/lobehub.git',
+  'To github.com:northcx/northcx.git',
   '   031bf96..f6b1c2a  feat/x -> feat/x',
 ].join('\n');
 
@@ -29,12 +29,12 @@ const createLinking = (overrides: Partial<ShellPullRequestLinking> = {}) => ({
     {
       headRef: 'feat/x',
       number: 12,
-      repoFullName: 'lobehub/lobehub',
+      repoFullName: 'northcx/northcx',
       title: 'Feat X',
-      url: 'https://github.com/lobehub/lobehub/pull/12',
+      url: 'https://github.com/northcx/northcx/pull/12',
     },
   ]),
-  listTopicPullRequestIds: vi.fn(async () => ['lobehub/lobehub#12']),
+  listTopicPullRequestIds: vi.fn(async () => ['northcx/northcx#12']),
   ...overrides,
 });
 
@@ -76,14 +76,14 @@ describe('registerShellWorks · pull request linking', () => {
 
     const outcome = await scan([bashRow('m1', 'git push', PUSH_OUTPUT)], workModel, linking);
 
-    expect(linking.findOpenPullRequestsByHead).toHaveBeenCalledWith('lobehub/lobehub', ['feat/x']);
+    expect(linking.findOpenPullRequestsByHead).toHaveBeenCalledWith('northcx/northcx', ['feat/x']);
     expect(workModel.registerExternal).toHaveBeenCalledWith(
       expect.objectContaining({
         changeType: 'updated',
         messageId: 'm1',
         metadata: { headBranch: 'feat/x', pullRequestLink: 'push' },
         patchFields: ['identifier', 'title', 'url'],
-        resourceId: 'lobehub/lobehub#12',
+        resourceId: 'northcx/northcx#12',
         resourceType: 'github_pull_request',
         rootOperationId: 'op-1',
         toolCallId: 'call-m1',
@@ -103,7 +103,7 @@ describe('registerShellWorks · pull request linking', () => {
           apiName: 'runCommand',
           arguments: JSON.stringify({ command: 'git push' }),
           id: 'm1',
-          identifier: 'lobe-local-system',
+          identifier: 'northcx-local-system',
           state: { exitCode: 0, stderr: PUSH_OUTPUT, stdout: 'done' },
           toolCallId: 'call-m1',
         },
@@ -112,7 +112,7 @@ describe('registerShellWorks · pull request linking', () => {
       linking,
     );
 
-    expect(linking.findOpenPullRequestsByHead).toHaveBeenCalledWith('lobehub/lobehub', ['feat/x']);
+    expect(linking.findOpenPullRequestsByHead).toHaveBeenCalledWith('northcx/northcx', ['feat/x']);
   });
 
   it('links nothing when no tracked pull request heads the pushed branch', async () => {
@@ -148,7 +148,7 @@ describe('registerShellWorks · pull request linking', () => {
       expect.objectContaining({
         data: expect.objectContaining({ command: 'gh pr merge 12 --squash' }),
       }),
-      { pullRequestLifecycle: true, topicPullRequests: ['lobehub/lobehub#12'] },
+      { pullRequestLifecycle: true, topicPullRequests: ['northcx/northcx#12'] },
     );
     expect(workModel.registerShellGithubResult.mock.calls[0][0]).not.toHaveProperty('transcript');
   });

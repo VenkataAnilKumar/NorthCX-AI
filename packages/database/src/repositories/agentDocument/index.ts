@@ -42,7 +42,7 @@ import type {
   DocumentLoadRules,
   PolicyLoad,
 } from '../../models/agentDocuments/types';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { NorthCXDatabase, Transaction } from '../../type';
 import { AgentSpaceRepository } from '../agentSpace';
 
 export interface AgentDocumentUpsertParams {
@@ -82,7 +82,7 @@ export class AgentDocumentRepository {
   private readonly ctx: AgentDocumentContext;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     documentAccessScope: DocumentAccessScope = ordinaryDocumentAccessScope,

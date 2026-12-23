@@ -5,7 +5,7 @@ import { SquareArrowOutUpRight } from 'lucide-react';
 import { memo, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useSkillConnect } from '@/features/SkillStore/SkillList/LobeHub/useSkillConnect';
+import { useSkillConnect } from '@/features/SkillStore/SkillList/NorthCX/useSkillConnect';
 import { usePermission } from '@/hooks/usePermission';
 
 import { useDetailContext } from './DetailContext';
@@ -22,7 +22,7 @@ const isEmojiOrText = (str: string): boolean => {
 };
 
 interface HeaderProps {
-  type: 'builtin' | 'composio' | 'lobehub';
+  type: 'builtin' | 'composio' | 'northcx';
 }
 
 const Header = memo<HeaderProps>(({ type }) => {
@@ -44,7 +44,7 @@ const Header = memo<HeaderProps>(({ type }) => {
   } = useSkillConnect({
     identifier,
     serverName,
-    type: isBuiltin ? 'lobehub' : type, // Use lobehub as fallback for builtin
+    type: isBuiltin ? 'northcx' : type, // Use northcx as fallback for builtin
   });
 
   const hasTriggeredConnectRef = useRef(false);

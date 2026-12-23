@@ -1,4 +1,4 @@
-import type { ILobeAgentRuntimeErrorType, ToolIntervention } from '@northcx/types';
+import type { INorthCXAgentRuntimeErrorType, ToolIntervention } from '@northcx/types';
 
 /**
  * A card still `pending` under a turn the platform abandoned (watchdog, dead
@@ -7,7 +7,7 @@ import type { ILobeAgentRuntimeErrorType, ToolIntervention } from '@northcx/type
  * new message. Fold it as withdrawn, the state Stop would have left. The server
  * withdraws such cards itself now; this covers rows written before it did.
  */
-const ABANDONED_RUN_ERROR: ILobeAgentRuntimeErrorType = 'OperationInactivityTimeout';
+const ABANDONED_RUN_ERROR: INorthCXAgentRuntimeErrorType = 'OperationInactivityTimeout';
 
 export const withdrawIfRunEnded = (
   intervention: ToolIntervention | undefined,

@@ -25,7 +25,7 @@ import { filterProjectsByName } from './projectSelectorModel';
 const styles = stylex.create({
   searchInput: {
     'width': '100%',
-    'paddingBlock': densityTokens['--lobe-density-space-xs'],
+    'paddingBlock': densityTokens['--northcx-density-space-xs'],
     'paddingInline': 10,
     'borderWidth': 0,
     'borderBlockEndWidth': 1,

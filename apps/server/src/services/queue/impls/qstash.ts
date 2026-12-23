@@ -6,7 +6,7 @@ import { toQStashDeduplicationId } from '@/libs/qstash/deduplicationId';
 import { type HealthCheckResult, type QueueMessage, type QueueStats } from '../types';
 import { type QueueServiceImpl } from './type';
 
-const log = debug('lobe-server:service:queue:qstash');
+const log = debug('northcx-server:service:queue:qstash');
 
 /**
  * QStash's `delay` option is second-granularity — the `Duration` string form

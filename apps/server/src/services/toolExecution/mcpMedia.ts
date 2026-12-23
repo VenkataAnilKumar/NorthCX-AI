@@ -10,7 +10,7 @@ import {
 import { resolveContentWorkspaceId } from './serverRuntimes/resolveWorkspaceScope';
 import type { ToolExecutionContext } from './types';
 
-const log = debug('lobe-server:tool-execution:mcp-media');
+const log = debug('northcx-server:tool-execution:mcp-media');
 
 const hasMedia = (blocks: ToolCallContent[]) =>
   blocks.some(

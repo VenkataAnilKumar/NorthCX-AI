@@ -140,7 +140,7 @@ export const EditTaskInspector = memo<BuiltinInspectorProps<EditTaskParams, Edit
       segments.push({
         content: (
           <>
-            <span {...stylex.props(styles.label)}>{t('builtins.lobe-task.edit.rename')}</span>
+            <span {...stylex.props(styles.label)}>{t('builtins.northcx-task.edit.rename')}</span>
             <span {...stylex.props(styles.chip)}>{params.name}</span>
           </>
         ),
@@ -152,7 +152,7 @@ export const EditTaskInspector = memo<BuiltinInspectorProps<EditTaskParams, Edit
       segments.push({
         content: (
           <>
-            <span {...stylex.props(styles.label)}>{t('builtins.lobe-task.edit.priority')}</span>
+            <span {...stylex.props(styles.label)}>{t('builtins.northcx-task.edit.priority')}</span>
             <span {...stylex.props(styles.chip)}>{priorityLabel(params.priority)}</span>
           </>
         ),
@@ -163,7 +163,7 @@ export const EditTaskInspector = memo<BuiltinInspectorProps<EditTaskParams, Edit
     if (params.instruction !== undefined) {
       segments.push({
         content: (
-          <span {...stylex.props(styles.chip)}>{t('builtins.lobe-task.edit.instruction')}</span>
+          <span {...stylex.props(styles.chip)}>{t('builtins.northcx-task.edit.instruction')}</span>
         ),
         key: 'instruction',
       });
@@ -172,7 +172,7 @@ export const EditTaskInspector = memo<BuiltinInspectorProps<EditTaskParams, Edit
     if (params.description !== undefined) {
       segments.push({
         content: (
-          <span {...stylex.props(styles.chip)}>{t('builtins.lobe-task.edit.description')}</span>
+          <span {...stylex.props(styles.chip)}>{t('builtins.northcx-task.edit.description')}</span>
         ),
         key: 'description',
       });
@@ -182,10 +182,12 @@ export const EditTaskInspector = memo<BuiltinInspectorProps<EditTaskParams, Edit
       segments.push({
         content:
           params.parentIdentifier === null ? (
-            <span {...stylex.props(styles.chip)}>{t('builtins.lobe-task.edit.parentClear')}</span>
+            <span {...stylex.props(styles.chip)}>
+              {t('builtins.northcx-task.edit.parentClear')}
+            </span>
           ) : (
             <>
-              <span {...stylex.props(styles.label)}>{t('builtins.lobe-task.edit.parent')}</span>
+              <span {...stylex.props(styles.label)}>{t('builtins.northcx-task.edit.parent')}</span>
               <span {...stylex.props(styles.chip)}>{params.parentIdentifier}</span>
             </>
           ),
@@ -201,12 +203,12 @@ export const EditTaskInspector = memo<BuiltinInspectorProps<EditTaskParams, Edit
       segments.push({
         content: hasAnyAssignee ? (
           <>
-            <span {...stylex.props(styles.label)}>{t('builtins.lobe-task.edit.assign')}</span>
+            <span {...stylex.props(styles.label)}>{t('builtins.northcx-task.edit.assign')}</span>
             {params.assigneeAgentId && <AssigneeChip agentId={params.assigneeAgentId} />}
             {params.assigneeUserId && <MemberChip userId={params.assigneeUserId} />}
           </>
         ) : (
-          <span {...stylex.props(styles.chip)}>{t('builtins.lobe-task.edit.unassign')}</span>
+          <span {...stylex.props(styles.chip)}>{t('builtins.northcx-task.edit.unassign')}</span>
         ),
         key: 'assignee',
       });
@@ -216,7 +218,7 @@ export const EditTaskInspector = memo<BuiltinInspectorProps<EditTaskParams, Edit
       segments.push({
         content: (
           <>
-            <span {...stylex.props(styles.label)}>{t('builtins.lobe-task.edit.blocksOn')}</span>
+            <span {...stylex.props(styles.label)}>{t('builtins.northcx-task.edit.blocksOn')}</span>
             {params.addDependencies.map((dep) => (
               <span {...stylex.props(styles.addChip)} key={`add-${dep}`}>
                 {dep}
@@ -232,7 +234,7 @@ export const EditTaskInspector = memo<BuiltinInspectorProps<EditTaskParams, Edit
       segments.push({
         content: (
           <>
-            <span {...stylex.props(styles.label)}>{t('builtins.lobe-task.edit.unblocks')}</span>
+            <span {...stylex.props(styles.label)}>{t('builtins.northcx-task.edit.unblocks')}</span>
             {params.removeDependencies.map((dep) => (
               <span {...stylex.props(styles.removeChip)} key={`remove-${dep}`}>
                 {dep}
@@ -247,7 +249,7 @@ export const EditTaskInspector = memo<BuiltinInspectorProps<EditTaskParams, Edit
     return (
       <div className={inspectorTextStyles.root} style={{ flexWrap: 'wrap', gap: 6 }}>
         <span className={cx((isArgumentsStreaming || isLoading) && shinyTextStyles.shinyText)}>
-          {t('builtins.lobe-task.apiName.editTask')}
+          {t('builtins.northcx-task.apiName.editTask')}
         </span>
         {identifier && <span {...stylex.props(styles.identifierChip)}>{identifier}</span>}
         {segments.map((segment, index) => (

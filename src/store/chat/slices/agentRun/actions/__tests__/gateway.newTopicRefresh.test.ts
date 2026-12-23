@@ -262,7 +262,7 @@ describe('GatewayActionImpl new topic refresh', () => {
   // The server creates the topic on this path; without the model it pins the agent's.
   it('sends the carried model only when the run creates the topic', async () => {
     const { action } = createExecuteTestAction();
-    const newTopicModel = { model: 'gemini-4-argon', provider: 'lobehub' };
+    const newTopicModel = { model: 'gemini-4-argon', provider: 'northcx' };
     vi.mocked(aiAgentService.execAgentTask).mockResolvedValue({
       agentId: 'agent-1',
       assistantMessageId: 'ast-1',

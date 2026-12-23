@@ -58,7 +58,7 @@ describe('resolveVerifyModelConfig', () => {
   it('uses a pinned verifier agent model before the verify service model', async () => {
     getAgentModelConfigMock.mockResolvedValueOnce({
       model: 'deepseek-v4-pro',
-      provider: 'lobehub',
+      provider: 'northcx',
     });
     getUserSettingsMock.mockResolvedValue({
       systemAgent: { verify: { model: 'gpt-user', provider: 'openai' } },
@@ -75,7 +75,7 @@ describe('resolveVerifyModelConfig', () => {
         },
         'ws',
       ),
-    ).resolves.toEqual({ model: 'deepseek-v4-pro', provider: 'lobehub' });
+    ).resolves.toEqual({ model: 'deepseek-v4-pro', provider: 'northcx' });
 
     expect(getAgentModelConfigMock).toHaveBeenCalledWith('agt-verifier');
     expect(getUserSettingsMock).not.toHaveBeenCalled();
@@ -179,9 +179,9 @@ describe('VERIFY_FALLBACK_MODEL_CONFIG', () => {
    * in production. The pinned model must be able to actually see the frames.
    */
   it('pins a model that model-bank says can read images', async () => {
-    const { LOBE_DEFAULT_MODEL_LIST } = await import('model-bank');
+    const { NORTHCX_DEFAULT_MODEL_LIST } = await import('model-bank');
 
-    const card = LOBE_DEFAULT_MODEL_LIST.find(
+    const card = NORTHCX_DEFAULT_MODEL_LIST.find(
       (model) =>
         model.id === VERIFY_FALLBACK_MODEL_CONFIG.model &&
         model.providerId === VERIFY_FALLBACK_MODEL_CONFIG.provider &&
@@ -203,9 +203,9 @@ describe('REVIEW_PREDICT_MODEL_CONFIG', () => {
    * surfaced. The pinned model must be able to actually see the frames.
    */
   it('pins a model that model-bank says can read images', async () => {
-    const { LOBE_DEFAULT_MODEL_LIST } = await import('model-bank');
+    const { NORTHCX_DEFAULT_MODEL_LIST } = await import('model-bank');
 
-    const card = LOBE_DEFAULT_MODEL_LIST.find(
+    const card = NORTHCX_DEFAULT_MODEL_LIST.find(
       (model) =>
         model.id === REVIEW_PREDICT_MODEL_CONFIG.model &&
         model.providerId === REVIEW_PREDICT_MODEL_CONFIG.provider &&

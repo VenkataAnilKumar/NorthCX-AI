@@ -11,7 +11,7 @@ import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis'
 
 import type { MessengerPlatformWebhookGate } from '../types';
 
-const log = debug('lobe-server:messenger:linq:webhook-gate');
+const log = debug('northcx-server:messenger:linq:webhook-gate');
 
 const memoryStore = createInMemoryLinqWebhookDedupeStore();
 

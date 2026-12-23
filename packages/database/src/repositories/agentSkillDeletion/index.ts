@@ -1,6 +1,6 @@
 import { AgentModel } from '../../models/agent';
 import { AgentSkillModel } from '../../models/agentSkill';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 /**
  * Deleting a skill and clearing the agents' settings for it are one unit of work. Once no skill
@@ -11,7 +11,7 @@ import type { LobeChatDatabase } from '../../type';
  */
 export class AgentSkillDeletionRepository {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}

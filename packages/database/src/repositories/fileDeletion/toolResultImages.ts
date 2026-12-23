@@ -11,7 +11,7 @@ import {
   works,
   workVersions,
 } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { NorthCXDatabase, Transaction } from '../../type';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 
 /**
@@ -35,7 +35,7 @@ export interface ToolResultImageScope {
  * Trashed messages match too: they are exactly what a purge is about to delete.
  */
 export const findToolResultImageFileIds = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   owner: { userId: string; workspaceId?: string },
   scope: ToolResultImageScope,
 ): Promise<string[]> => {

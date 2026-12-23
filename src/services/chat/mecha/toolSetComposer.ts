@@ -1,12 +1,12 @@
 import { PageAgentIdentifier } from '@northcx/builtin-tool-page-agent';
-import type { LobeToolManifest, ToolsGenerationResult } from '@northcx/context-engine';
+import type { NorthCXToolManifest, ToolsGenerationResult } from '@northcx/context-engine';
 import { generateToolsFromManifest } from '@northcx/context-engine';
 import debug from 'debug';
 
 type UniformToolArray = NonNullable<ToolsGenerationResult['tools']>;
 type UniformTool = UniformToolArray[number];
 
-const log = debug('lobe-mecha:tool-set-composer');
+const log = debug('northcx-mecha:tool-set-composer');
 
 export interface ToolSetComposerContext {
   scope?: string;
@@ -14,19 +14,19 @@ export interface ToolSetComposerContext {
 
 export interface ToolSetComposerInput {
   context: ToolSetComposerContext;
-  injectedManifests?: LobeToolManifest[];
+  injectedManifests?: NorthCXToolManifest[];
   toolsDetailed: ToolsGenerationResult;
 }
 
 export interface ComposedToolSet {
-  enabledManifests: LobeToolManifest[];
+  enabledManifests: NorthCXToolManifest[];
   enabledToolIds: string[];
   tools?: UniformTool[];
 }
 
 const mergeInjectedManifests = (
   base: ComposedToolSet,
-  injectedManifests: LobeToolManifest[] | undefined,
+  injectedManifests: NorthCXToolManifest[] | undefined,
 ): ComposedToolSet => {
   if (!injectedManifests?.length) return base;
 

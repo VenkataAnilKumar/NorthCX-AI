@@ -548,7 +548,7 @@ class FeishuWSClientImpl implements PlatformClient {
 
       const chatConfig: any = {
         adapters: { [this.config.platform]: adapter },
-        userName: `lobehub-gateway-${this.applicationId}`,
+        userName: `northcx-gateway-${this.applicationId}`,
       };
 
       if (this.context.redisClient) {

@@ -7,7 +7,7 @@ import { MAX_ONBOARDING_STEPS, RequestTrigger } from '@northcx/types';
 import { AgentModel } from '@/database/models/agent';
 import { TopicModel } from '@/database/models/topic';
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { AgentService } from '@/server/services/agent';
 import { UnderstandingSourceStore } from '@/server/services/understanding/sourceStore';
@@ -24,7 +24,7 @@ export class OnboardingService {
   private readonly userModel: UserModel;
 
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     userId: string,
   ) {
     this.userId = userId;

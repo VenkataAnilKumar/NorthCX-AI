@@ -46,11 +46,11 @@ vi.mock('@northcx/database/schemas', () => ({
 }));
 
 vi.mock('@/libs/oidc-provider/provider', () => ({
-  API_AUDIENCE: 'urn:lobehub:chat',
+  API_AUDIENCE: 'urn:northcx:chat',
 }));
 
 vi.mock('@/libs/oidc-provider/config', () => ({
-  defaultClients: [{ client_id: 'lobehub-desktop' }],
+  defaultClients: [{ client_id: 'northcx-desktop' }],
 }));
 
 const createMockProvider = () => {
@@ -163,7 +163,7 @@ describe('OIDCService', () => {
         details: {
           missingOIDCClaims: ['email'],
           missingOIDCScope: ['openid', 'profile'],
-          missingResourceScopes: { 'urn:lobehub:chat': ['read', 'write'] },
+          missingResourceScopes: { 'urn:northcx:chat': ['read', 'write'] },
         },
         name: 'consent',
       },
@@ -172,7 +172,7 @@ describe('OIDCService', () => {
     expect(provider.Grant).toHaveBeenCalledWith({ accountId: 'account-1', clientId: 'client-1' });
     expect(grant.addOIDCScope).toHaveBeenCalledWith('openid profile');
     expect(grant.addOIDCClaims).toHaveBeenCalledWith(['email']);
-    expect(grant.addResourceScope).toHaveBeenCalledWith('urn:lobehub:chat', 'read write');
+    expect(grant.addResourceScope).toHaveBeenCalledWith('urn:northcx:chat', 'read write');
     expect(grantId).toBe('grant-saved');
   });
 
@@ -296,16 +296,16 @@ describe('OIDCService', () => {
     const provider = createMockProvider();
     provider.Client.find.mockResolvedValue({
       metadata: () => ({
-        client_name: 'LobeHub Desktop',
+        client_name: 'NorthCX Desktop',
         logo_uri: 'https://example.com/logo.png',
       }),
     });
 
     const service = new OIDCService(provider as any);
-    const metadata = await service.getConsentClientMetadata('lobehub-desktop');
+    const metadata = await service.getConsentClientMetadata('northcx-desktop');
 
     expect(metadata).toEqual({
-      clientName: 'LobeHub Desktop',
+      clientName: 'NorthCX Desktop',
       isFirstParty: true,
       logo: 'https://example.com/logo.png',
       policyUri: undefined,
@@ -387,16 +387,16 @@ describe('OIDCService', () => {
 
     it('mints an already-approved CLI device code for the account', async () => {
       const { provider, grants, deviceCodes } = createPairingProvider();
-      const client = { clientId: 'lobehub-cli' };
+      const client = { clientId: 'northcx-cli' };
       provider.Client.find.mockResolvedValue(client);
 
       const service = new OIDCService(provider as any);
       const result = await service.createCliPairingCode('user-1');
 
       expect(result).toEqual({ code: 'pair-code-1', expiresIn: 600 });
-      expect(provider.Client.find).toHaveBeenCalledWith('lobehub-cli');
+      expect(provider.Client.find).toHaveBeenCalledWith('northcx-cli');
 
-      expect(grants[0]).toMatchObject({ accountId: 'user-1', clientId: 'lobehub-cli' });
+      expect(grants[0]).toMatchObject({ accountId: 'user-1', clientId: 'northcx-cli' });
       expect(grants[0].addOIDCScope).toHaveBeenCalledWith('openid profile email offline_access');
       expect(grants[0].addResourceScope).not.toHaveBeenCalled();
 
@@ -404,7 +404,7 @@ describe('OIDCService', () => {
         accountId: 'user-1',
         client,
         grantId: 'grant-1',
-        resource: 'urn:lobehub:chat',
+        resource: 'urn:northcx:chat',
         scope: 'openid profile email offline_access',
       });
       expect(deviceCodes[0].authTime).toEqual(expect.any(Number));
@@ -416,7 +416,7 @@ describe('OIDCService', () => {
 
       const service = new OIDCService(provider as any);
 
-      await expect(service.createCliPairingCode('user-1')).rejects.toThrow('lobehub-cli');
+      await expect(service.createCliPairingCode('user-1')).rejects.toThrow('northcx-cli');
       expect(grants).toHaveLength(0);
     });
   });

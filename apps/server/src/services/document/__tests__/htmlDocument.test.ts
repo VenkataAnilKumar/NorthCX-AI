@@ -1,5 +1,5 @@
 import { HTML_DOCUMENT_FILE_TYPE } from '@northcx/const';
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DocumentModel } from '@/database/models/document';
@@ -25,10 +25,10 @@ describe('DocumentService.updateDocument on an HTML document', () => {
 
   beforeEach(() => {
     const db = {
-      transaction: vi.fn(async (callback: (tx: LobeChatDatabase) => Promise<unknown>) =>
+      transaction: vi.fn(async (callback: (tx: NorthCXDatabase) => Promise<unknown>) =>
         callback(db),
       ),
-    } as unknown as LobeChatDatabase;
+    } as unknown as NorthCXDatabase;
 
     documentModel = {
       findById: vi.fn().mockResolvedValue({

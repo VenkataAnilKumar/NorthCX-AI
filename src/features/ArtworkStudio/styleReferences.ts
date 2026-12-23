@@ -1,9 +1,9 @@
 import { imageUrl } from '@northcx/const';
 import { AGENT_ARTWORK_STYLES, type AgentArtworkStyle } from '@northcx/prompts';
 
-/** Styles a person can pick. `lobe` is left out: it draws LobeHub's own mascot. */
+/** Styles a person can pick. `northcx` is left out: it draws NorthCX's own mascot. */
 export const ARTWORK_STYLE_OPTIONS: AgentArtworkStyle[] = AGENT_ARTWORK_STYLES.filter(
-  (style) => style !== 'lobe',
+  (style) => style !== 'northcx',
 );
 
 export const DEFAULT_ARTWORK_STYLE_OPTION: AgentArtworkStyle = 'lineArt';

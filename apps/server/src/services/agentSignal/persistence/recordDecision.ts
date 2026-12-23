@@ -8,11 +8,11 @@ import debug from 'debug';
 
 import { SignalModel } from '@/database/models/signal';
 import { SignalDecisionModel } from '@/database/models/signalDecision';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { resolveSignalPersistence, shouldPersistSignal } from './policy';
 
-const log = debug('lobe-server:agent-signal:persistence');
+const log = debug('northcx-server:agent-signal:persistence');
 
 export interface RecordSignalDecisionParams {
   /** The agent that made the decision; part of the idempotency key, so it is required. */
@@ -64,7 +64,7 @@ export interface RecordSignalDecisionParams {
  * Throws on database errors; callers on a hot path wrap it so recording never changes behavior.
  */
 export const recordSignalDecision = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   params: RecordSignalDecisionParams,
 ): Promise<{ decisionId: string; persisted: true; signalId: string } | { persisted: false }> => {
   const policy = resolveSignalPersistence(params.signal.sourceType);

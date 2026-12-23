@@ -46,7 +46,7 @@ export type { AppCategory };
 
 /**
  * Who makes the app itself, shown as its developer. The catalog's own author is
- * whoever built the integration (LobeHub, Composio), which would read as the
+ * whoever built the integration (NorthCX, Composio), which would read as the
  * app's maker on a detail page, so it moves to the "Integrated by" row.
  */
 const VENDOR_BY_ID: Record<string, { name: string; url: string }> = {
@@ -98,7 +98,7 @@ export const getAppFacts = (
   const integrator =
     app.tool?.type === 'composio'
       ? 'Composio'
-      : app.tool?.type === 'lobehub' || app.cliConnector
+      : app.tool?.type === 'northcx' || app.cliConnector
         ? BRANDING_NAME
         : undefined;
   const vendor = VENDOR_BY_ID[app.id];
@@ -114,9 +114,9 @@ export const hasAppConnection = (app: MarketplaceApp) =>
   app.channelLinked || app.toolConnected || app.integrationConnected;
 
 // A channel needs its own setup screen, even when the same app also provides tools.
-export const getInlineConnectTool = (app: MarketplaceApp, lobehubEnabled: boolean) => {
+export const getInlineConnectTool = (app: MarketplaceApp, northcxEnabled: boolean) => {
   if (app.channel || hasAppConnection(app)) return;
-  if (app.tool?.type === 'lobehub' && !lobehubEnabled) return;
+  if (app.tool?.type === 'northcx' && !northcxEnabled) return;
   return app.tool;
 };
 
@@ -150,8 +150,8 @@ export const buildMarketplaceApps = ({
 }): MarketplaceApp[] => {
   const apps = new Map<string, MarketplaceApp>();
   for (const tool of tools) {
-    const id = tool.type === 'lobehub' ? tool.provider.id : tool.serverType.identifier;
-    const name = tool.type === 'lobehub' ? tool.provider.label : tool.serverType.label;
+    const id = tool.type === 'northcx' ? tool.provider.id : tool.serverType.identifier;
+    const name = tool.type === 'northcx' ? tool.provider.label : tool.serverType.label;
     apps.set(id, {
       category: getConnectorCategory(id),
       channelLinked: false,
@@ -164,7 +164,7 @@ export const buildMarketplaceApps = ({
     });
   }
 
-  // Official servers never replace a LobeHub or Composio entry of the same app
+  // Official servers never replace a NorthCX or Composio entry of the same app
   for (const server of officialMcpServers) {
     if (apps.has(server.identifier)) continue;
     apps.set(server.identifier, {

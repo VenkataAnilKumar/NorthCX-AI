@@ -12,7 +12,7 @@ export type {
   RunCommandState,
 } from '@northcx/tool-runtime';
 
-export const LocalSystemIdentifier = 'lobe-local-system';
+export const LocalSystemIdentifier = 'northcx-local-system';
 
 export const LocalSystemApiName = {
   editFile: 'editFile',

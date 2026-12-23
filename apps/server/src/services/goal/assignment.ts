@@ -8,7 +8,7 @@ import { GoalGraphModel } from '@/database/models/goalGraph';
 import { TaskModel } from '@/database/models/task';
 import { GoalRepository } from '@/database/repositories/goal';
 import { agents, tasks } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { assertAgentUsableBy } from '@/database/utils/agent-access';
 
 import { isResourceAuthorOrAdmin } from '../resourcePermission';
@@ -73,7 +73,7 @@ export class GoalAssignmentService {
   private taskModel: TaskModel;
 
   constructor(
-    private db: LobeChatDatabase,
+    private db: NorthCXDatabase,
     private userId: string,
     private workspaceId?: string,
   ) {

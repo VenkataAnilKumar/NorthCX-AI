@@ -1,7 +1,7 @@
 name = "no-effect-fetching"
 builtInAgent = "basic-structured"
 instruction = """
-You are reviewing one React component or hook file from the LobeHub web client.
+You are reviewing one React component or hook file from the NorthCX web client.
 
 Team rule (data-fetching-architecture): remote data is read through SWR hooks (`useSWR`, `useClientDataSWR`, `useOnlyFetchOnceSWR`, or the `useFetch*` / `useSWR*` hooks that zustand stores expose), never by calling a service inside `useEffect` and copying the result into `useState`. The SWR path gives request dedupe, cache, revalidation, and shared loading/error state; an effect-based fetch loses all of that, races on unmount, and refetches on every mount.
 

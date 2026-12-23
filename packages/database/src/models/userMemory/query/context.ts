@@ -1,5 +1,5 @@
 import type { FtsSearchCandidateSource } from '../../../repositories/ftsSearch';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import type { buildUserMemoryWhere } from '../where';
 import type { buildCandidateFilters, fetchFtsSearchCandidates } from './ftsCandidates';
 import type {
@@ -65,7 +65,7 @@ export interface UserMemoryQueryContext {
   buildExactTagFilterCondition: OmitContext<typeof buildExactTagFilterCondition>;
   buildTimeRangeCondition: typeof buildTimeRangeCondition;
   collectCandidateMemoryIds: typeof collectCandidateMemoryIds;
-  readonly db: LobeChatDatabase;
+  readonly db: NorthCXDatabase;
   fetchFtsSearchCandidates: OmitContext<typeof fetchFtsSearchCandidates>;
   readonly ftsSearchCandidateSource?: FtsSearchCandidateSource;
   getSearchLimit: typeof getSearchLimit;

@@ -69,7 +69,7 @@ describe('evaluation connection hook', () => {
 
   it('leaves unrelated tools to the ordinary executor', async () => {
     const hook = createEvalConnectorHook(deps, snapshots, {});
-    const call = { ...event(), identifier: 'lobe-agent' };
+    const call = { ...event(), identifier: 'northcx-agent' };
     await hook.handler!(call as never);
     expect(call.mock).not.toHaveBeenCalled();
   });

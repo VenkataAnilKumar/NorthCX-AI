@@ -98,7 +98,7 @@ export interface ExecuteGatewayAgentParams {
    */
   resumeApprovals?: ResumeApprovalParam[];
   /**
-   * Resume a paused op waiting on a human-intervention tool (e.g. lobe-agent
+   * Resume a paused op waiting on a human-intervention tool (e.g. northcx-agent
    * `askUserQuestion`). Forwarded to `aiAgentService.execAgentTask` so the new
    * server-side op writes the human answer as the tool result and resumes from
    * `phase: 'tool_result'` WITHOUT re-executing the tool.

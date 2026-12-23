@@ -21,7 +21,7 @@ const ICON_SIZE = 80;
 const styles = stylex.create({
   actionTitle: {
     marginBlockStart: '12px',
-    fontSize: densityTokens['--lobe-density-page-title-font-size'],
+    fontSize: densityTokens['--northcx-density-page-title-font-size'],
     color: cssVar.colorTextSecondary,
   },
   card: {
@@ -108,7 +108,7 @@ const PageExplorerPlaceholder = memo<PageExplorerPlaceholderProps>(
           title,
         });
 
-        // Convert to LobeDocument format
+        // Convert to NorthCXDocument format
         const realPage = {
           content: newDoc.content || '',
           createdAt: newDoc.createdAt ? new Date(newDoc.createdAt) : new Date(),
@@ -178,7 +178,7 @@ const PageExplorerPlaceholder = memo<PageExplorerPlaceholderProps>(
               id: uploadResult.id,
             });
 
-            // Convert to LobeDocument format
+            // Convert to NorthCXDocument format
             const realPage = {
               content: parsedDocument.content || '',
               createdAt: parsedDocument.createdAt ? new Date(parsedDocument.createdAt) : new Date(),

@@ -1,10 +1,10 @@
 /**
  * Linq deep links — how a person *starts* the conversation.
  *
- * LobeHub never opens a chat with a number that has not messaged it first:
+ * NorthCX never opens a chat with a number that has not messaged it first:
  * cold outreach on iMessage is the fastest way to get a carrier number flagged
  * and blocked. The phone link is therefore user-initiated — the product hands
- * the person a `sms:` / `imessage:` link pointing at one of LobeHub's shared
+ * the person a `sms:` / `imessage:` link pointing at one of NorthCX's shared
  * pool numbers, the person sends it from their own phone, and that first
  * inbound message is what the signed webhook (and the messenger behind it)
  * reacts to.
@@ -12,7 +12,7 @@
  * Pool numbers are interchangeable: inbound routes by the *sender's* handle,
  * never by which pool number received it. Carrying a one-time **link code** in
  * the first message is what makes that sender attributable: a cold `"hello"`
- * from an unknown handle cannot be matched to a LobeHub account, but
+ * from an unknown handle cannot be matched to a NorthCX account, but
  * `"LH-7Q2M4XKP"` can. This module owns the three primitives that
  * flow — the code codec, the E.164 normalization the URI needs, and the URI
  * builders themselves — so every client (web, desktop, mobile, CLI) produces

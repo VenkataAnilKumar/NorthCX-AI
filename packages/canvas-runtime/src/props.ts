@@ -22,7 +22,7 @@ export const parseAttributeValue = (
       try {
         return JSON.parse(raw);
       } catch {
-        console.warn(`[lobe-canvas] ${name} is not valid JSON`);
+        console.warn(`[northcx-canvas] ${name} is not valid JSON`);
         return undefined;
       }
     }
@@ -48,7 +48,7 @@ export const readJsonChildren = (host: Element) => {
     try {
       data[prop] = JSON.parse(script.textContent ?? '');
     } catch {
-      console.warn(`[lobe-canvas] data-prop="${prop}" script is not valid JSON`);
+      console.warn(`[northcx-canvas] data-prop="${prop}" script is not valid JSON`);
     }
   }
   return data;
@@ -56,7 +56,7 @@ export const readJsonChildren = (host: Element) => {
 
 export const readChildItems = (host: Element): CanvasChildItem[] =>
   [...host.children]
-    .filter((child) => child.tagName.toLowerCase().startsWith('lobe-'))
+    .filter((child) => child.tagName.toLowerCase().startsWith('northcx-'))
     .map((child) => ({
       attrs: Object.fromEntries([...child.attributes].map((attr) => [attr.name, attr.value])),
       label: child.textContent?.trim() ?? '',

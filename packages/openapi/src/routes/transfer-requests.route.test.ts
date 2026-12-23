@@ -50,13 +50,13 @@ const WORKSPACE = 'r9-xfer-ws';
 const OTHER_WORKSPACE = 'r9-xfer-other-ws';
 const AGENT = 'agt_r9xfer';
 
-/** `sk-lh-` + 16 lowercase alphanumerics, bound to the workspace they address. */
+/** `sk-ncx-` + 16 lowercase alphanumerics, bound to the workspace they address. */
 const KEYS = {
-  bystander: 'sk-lh-r9xferbystander1',
-  owner: 'sk-lh-r9xferownerfull1',
-  ownerRead: 'sk-lh-r9xferownerread1',
-  recipient: 'sk-lh-r9xferrecipient1',
-  stranger: 'sk-lh-r9xferstranger01',
+  bystander: 'sk-ncx-r9xferbystander1',
+  owner: 'sk-ncx-r9xferownerfull1',
+  ownerRead: 'sk-ncx-r9xferownerread1',
+  recipient: 'sk-ncx-r9xferrecipient1',
+  stranger: 'sk-ncx-r9xferstranger01',
 } as const;
 
 const call = (

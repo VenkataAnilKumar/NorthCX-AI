@@ -28,12 +28,12 @@ const mount = async (html: string) => {
 };
 
 describe('content views', () => {
-  it.each(['lobe-empty', 'lobe-callout'])(
-    '%s fires lobe-change "action" from its button',
+  it.each(['northcx-empty', 'northcx-callout'])(
+    '%s fires northcx-change "action" from its button',
     async (tag) => {
       const main = await mount(`<${tag} title="Nothing yet" action-label="Refresh"></${tag}>`);
       const values: unknown[] = [];
-      main.addEventListener('lobe-change', (event) =>
+      main.addEventListener('northcx-change', (event) =>
         values.push((event as CustomEvent).detail.value),
       );
 
@@ -50,7 +50,7 @@ describe('content views', () => {
 
   it('quotes its text with the attribution', async () => {
     const main = await mount(
-      '<lobe-quote author="Ana" role="CFO">Costs are predictable.</lobe-quote>',
+      '<northcx-quote author="Ana" role="CFO">Costs are predictable.</northcx-quote>',
     );
 
     expect(main.querySelector('blockquote')?.textContent).toBe('Costs are predictable.');
@@ -58,18 +58,18 @@ describe('content views', () => {
   });
 
   it('draws one key cap per key', async () => {
-    const main = await mount(`<lobe-kbd keys='["Cmd","K"]' label="Search"></lobe-kbd>`);
+    const main = await mount(`<northcx-kbd keys='["Cmd","K"]' label="Search"></northcx-kbd>`);
 
     expect([...main.querySelectorAll('kbd')].map((node) => node.textContent)).toEqual(['Cmd', 'K']);
   });
 
   it('shows the link host when no domain is given and drops unsafe links', async () => {
     const main = await mount(
-      '<lobe-link-card href="https://www.lobehub.com/docs" title="Docs"></lobe-link-card><lobe-link-card href="javascript:alert(1)" title="Bad"></lobe-link-card>',
+      '<northcx-link-card href="https://www.example.com/docs" title="Docs"></northcx-link-card><northcx-link-card href="javascript:alert(1)" title="Bad"></northcx-link-card>',
     );
-    const links = main.querySelectorAll('a[data-lobe-canvas-link-card]');
+    const links = main.querySelectorAll('a[data-northcx-canvas-link-card]');
 
     expect(links).toHaveLength(1);
-    expect(links[0].textContent).toContain('lobehub.com');
+    expect(links[0].textContent).toContain('example.com');
   });
 });

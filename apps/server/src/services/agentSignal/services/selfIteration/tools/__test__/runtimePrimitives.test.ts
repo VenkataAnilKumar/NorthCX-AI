@@ -1,7 +1,7 @@
 import { LayersEnum } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import type { SkillManagementService } from '@/server/services/skillManagement';
 import { SkillRegistryError } from '@/server/services/skillRegistry';
 
@@ -99,7 +99,7 @@ describe('createResourceRuntimePrimitives', () => {
     });
     const service = createResourceRuntimePrimitives({
       agentId: 'agent_1',
-      db: {} as LobeChatDatabase,
+      db: {} as NorthCXDatabase,
       memoryReason: (count) => `reason ${count}`,
       operationId: 'op_1',
       sourceId: 'source_1',
@@ -133,7 +133,7 @@ describe('createResourceRuntimePrimitives', () => {
   it('does not create rollback metadata for skill creation', async () => {
     const service = createResourceRuntimePrimitives({
       agentId: 'agent_1',
-      db: {} as LobeChatDatabase,
+      db: {} as NorthCXDatabase,
       memoryReason: (count) => `reason ${count}`,
       operationId: 'op_1',
       sourceId: 'source_1',
@@ -164,7 +164,7 @@ describe('createResourceRuntimePrimitives', () => {
     });
     const service = createResourceRuntimePrimitives({
       agentId: 'agent_1',
-      db: {} as LobeChatDatabase,
+      db: {} as NorthCXDatabase,
       memoryReason: (count) => `reason ${count}`,
       operationId: 'op_1',
       sourceId: 'source_1',
@@ -195,7 +195,7 @@ describe('createResourceRuntimePrimitives', () => {
     const skillDocumentService = createSkillDocumentService();
     const service = createResourceRuntimePrimitives({
       agentId: 'agent_1',
-      db: {} as LobeChatDatabase,
+      db: {} as NorthCXDatabase,
       memoryReason: (count) => `reason ${count}`,
       operationId: 'op_1',
       skillDocumentService,
@@ -226,7 +226,7 @@ describe('createResourceRuntimePrimitives', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const service = createResourceRuntimePrimitives({
       agentId: 'agent_1',
-      db: {} as LobeChatDatabase,
+      db: {} as NorthCXDatabase,
       memoryReason: (count) => `reason ${count}`,
       skillDocumentService: createSkillDocumentService({
         createSkill: vi.fn().mockRejectedValue(forbidden),
@@ -267,7 +267,7 @@ describe('createResourceRuntimePrimitives', () => {
   it('still fails on other skill write errors', async () => {
     const service = createResourceRuntimePrimitives({
       agentId: 'agent_1',
-      db: {} as LobeChatDatabase,
+      db: {} as NorthCXDatabase,
       memoryReason: (count) => `reason ${count}`,
       skillDocumentService: createSkillDocumentService({
         createSkill: vi.fn().mockRejectedValue(new Error('boom')),
@@ -288,7 +288,7 @@ describe('createResourceRuntimePrimitives', () => {
   it('returns the registry version a refine published, for undo', async () => {
     const service = createResourceRuntimePrimitives({
       agentId: 'agent_1',
-      db: {} as LobeChatDatabase,
+      db: {} as NorthCXDatabase,
       memoryReason: (count) => `reason ${count}`,
       skillDocumentService: createSkillDocumentService({
         readSkillTargetSnapshot: vi.fn().mockResolvedValue({

@@ -15,7 +15,7 @@ import {
   userPersonaDocuments,
   users,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { UserMemoryModel } from '../model';
 import type { LayerBaseMemorySignals } from '../query';
 import { UserMemoryQueryModel } from '../query';
@@ -24,7 +24,7 @@ import { buildUserMemoryWhere } from '../where';
 const userId = 'memory-query-layers-user';
 const otherUserId = 'memory-query-layers-other-user';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 type Rows = Array<{ id: string } & Record<string, unknown>>;
 type LexicalSearch = (query: string | undefined, limit: number, params: object) => Promise<Rows>;
@@ -206,7 +206,7 @@ describe('UserMemoryQueryModel layer retrieval', () => {
           return { rows: [] };
         },
         { schema },
-      ) as unknown as LobeChatDatabase;
+      ) as unknown as NorthCXDatabase;
       const ctx = contextOf(new UserMemoryQueryModel(captureDB, userId));
 
       const searches: Array<[LexicalSearch, string]> = [

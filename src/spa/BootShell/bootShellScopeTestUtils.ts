@@ -45,7 +45,7 @@ export const runBootShellScope = (
     },
     localStorage: {
       getItem: (key: string) =>
-        key === 'LOBE_SYSTEM_STATUS' && status ? JSON.stringify(status) : null,
+        key === 'NORTHCX_SYSTEM_STATUS' && status ? JSON.stringify(status) : null,
     },
     location: { pathname },
   };

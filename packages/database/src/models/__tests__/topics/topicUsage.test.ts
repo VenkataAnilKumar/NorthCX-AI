@@ -4,10 +4,10 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { agentOperations, messages, topics, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { recomputeTopicUsage } from '../../topicUsage';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'topic-usage-user';
 const otherUserId = 'topic-usage-other-user';
@@ -634,13 +634,13 @@ describe('recomputeTopicUsage', () => {
       await insertAssistantMessage({
         cost: 0.04,
         model: 'deepseek-flash',
-        provider: 'lobehub',
+        provider: 'northcx',
         usage: { totalInputTokens: 100, totalOutputTokens: 10, totalTokens: 110 },
       });
       await insertOperation({
         cost: { total: 0.04 },
         model: 'deepseek-flash',
-        provider: 'lobehub',
+        provider: 'northcx',
       });
 
       await recompute();

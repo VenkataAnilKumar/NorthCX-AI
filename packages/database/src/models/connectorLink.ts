@@ -10,7 +10,7 @@ import { and, eq, inArray, sql } from 'drizzle-orm';
 import pMap from 'p-map';
 
 import { ConnectorStatus, userConnectors, users } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { idGenerator } from '../utils/idGenerator';
 import { connectorAccessScope } from './connectorScope';
 
@@ -173,13 +173,13 @@ const toStoredCredentials = (credentials: OAuthCredentials): ConnectorLinkRecord
  */
 export class ConnectorLinkModel {
   constructor(
-    private db: LobeChatDatabase,
+    private db: NorthCXDatabase,
     private userId: string,
     private workspaceId?: string,
     private gateKeeper?: GateKeeper,
   ) {}
 
-  private scope = (db: LobeChatDatabase = this.db) =>
+  private scope = (db: NorthCXDatabase = this.db) =>
     connectorAccessScope(db, { userId: this.userId, workspaceId: this.workspaceId });
 
   /**

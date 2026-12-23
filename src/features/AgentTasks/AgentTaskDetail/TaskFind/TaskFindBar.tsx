@@ -1,6 +1,6 @@
 'use client';
 
-import { ActionIcon, cssVar as lobeCssVar, Flexbox, Icon, Input } from '@lobehub/ui';
+import { ActionIcon, cssVar as northcxCssVar, Flexbox, Icon, Input } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { ChevronDownIcon, ChevronUpIcon, SearchIcon, XIcon } from 'lucide-react';
@@ -17,8 +17,8 @@ import { TASK_FIND_HIGHLIGHT } from './useTaskFind';
 // rule. React hoists and dedupes this sheet by its `href`. It sets the text
 // color with the fill so matches stay readable whatever color the text has.
 const HIGHLIGHT_SHEET = `
-::highlight(${TASK_FIND_HIGHLIGHT.all}) { background-color: ${lobeCssVar.colorWarningBgHover}; color: ${lobeCssVar.colorText}; }
-::highlight(${TASK_FIND_HIGHLIGHT.active}) { background-color: ${lobeCssVar.colorWarningBorder}; color: ${lobeCssVar.colorText}; }
+::highlight(${TASK_FIND_HIGHLIGHT.all}) { background-color: ${northcxCssVar.colorWarningBgHover}; color: ${northcxCssVar.colorText}; }
+::highlight(${TASK_FIND_HIGHLIGHT.active}) { background-color: ${northcxCssVar.colorWarningBorder}; color: ${northcxCssVar.colorText}; }
 `;
 
 const styles = stylex.create({
@@ -84,7 +84,7 @@ const TaskFindBar = memo<TaskFindBarProps>(
 
     return (
       <div {...stylex.props(styles.bar)} data-testid={'task-find-bar'} role={'search'}>
-        <style href={'lobe-task-find-highlight'} precedence={'default'}>
+        <style href={'northcx-task-find-highlight'} precedence={'default'}>
           {HIGHLIGHT_SHEET}
         </style>
         <Input

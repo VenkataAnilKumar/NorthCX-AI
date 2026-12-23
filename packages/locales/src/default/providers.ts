@@ -1,10 +1,10 @@
-import { getDefaultModelProviderList, LobeHubProviderCard } from 'model-bank/modelProviders';
+import { getDefaultModelProviderList, NorthCXProviderCard } from 'model-bank/modelProviders';
 
 const locales: Record<`${string}.description`, string> = {};
 
 // Both mode-specific providers are listed explicitly: the default list holds only one of
 // them, and the desktop renderer switches modes after this module loads.
-const providers = [LobeHubProviderCard, ...getDefaultModelProviderList()];
+const providers = [NorthCXProviderCard, ...getDefaultModelProviderList()];
 
 providers.forEach((provider) => {
   if (!provider.description) return;

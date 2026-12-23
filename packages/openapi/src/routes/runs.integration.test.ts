@@ -128,7 +128,7 @@ const searchTurn = () => {
   const call = {
     arguments: JSON.stringify({ query: 'Hangzhou weather' }),
     call_id: 'call_search_1',
-    name: 'lobe-web-browsing____search',
+    name: 'northcx-web-browsing____search',
     type: 'function_call',
   };
   const text = 'Let me look that up.';
@@ -289,7 +289,7 @@ describe('runs: start → events → approval → completion', () => {
       expect(requested).toEqual([
         expect.objectContaining({
           id: 'call_search_1',
-          tool: expect.objectContaining({ apiName: 'search', identifier: 'lobe-web-browsing' }),
+          tool: expect.objectContaining({ apiName: 'search', identifier: 'northcx-web-browsing' }),
           type: 'approval',
         }),
       ]);
@@ -324,7 +324,7 @@ describe('runs: start → events → approval → completion', () => {
       expect(finished.status).toBe('completed');
       expect(finished.result.content).toBe(FINAL_ANSWER);
       expect(executeTool).toHaveBeenCalledWith(
-        expect.objectContaining({ apiName: 'search', identifier: 'lobe-web-browsing' }),
+        expect.objectContaining({ apiName: 'search', identifier: 'northcx-web-browsing' }),
         expect.anything(),
       );
 
@@ -363,7 +363,7 @@ const screenshotTurn = () => {
   const call = {
     arguments: '{}',
     call_id: 'call_shot_1',
-    name: 'lobe-client-fn____take_screenshot',
+    name: 'northcx-client-fn____take_screenshot',
     type: 'function_call',
   };
   return responsesStream([
@@ -639,7 +639,7 @@ describe('runs: runtimePrompt none', () => {
       expect(modelCall).toHaveBeenCalledTimes(2);
       for (const [body] of modelCall.mock.calls as any[]) {
         expect(body.tools.map((tool: any) => tool.name)).toEqual([
-          'lobe-client-fn____take_screenshot',
+          'northcx-client-fn____take_screenshot',
         ]);
         expect(body.input[0]).toMatchObject({
           content: 'You answer weather questions.',
@@ -766,8 +766,8 @@ describe('runs: toolChoice', () => {
     'sends a named function tool choice on every model call, under the name the model sees',
     async () => {
       expect(await runWith({ name: 'take_screenshot', type: 'function' })).toEqual([
-        { name: 'lobe-client-fn____take_screenshot', type: 'function' },
-        { name: 'lobe-client-fn____take_screenshot', type: 'function' },
+        { name: 'northcx-client-fn____take_screenshot', type: 'function' },
+        { name: 'northcx-client-fn____take_screenshot', type: 'function' },
       ]);
     },
     TIMEOUT * 2,

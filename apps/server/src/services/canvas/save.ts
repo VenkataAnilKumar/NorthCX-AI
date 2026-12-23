@@ -83,7 +83,7 @@ export const saveCanvas = async (
       metadata: saved.metadata,
       title: input.title,
       toolCallId,
-      toolIdentifier: 'lobe-canvas',
+      toolIdentifier: 'northcx-canvas',
       toolName: 'saveCanvas',
     });
   } catch (error) {

@@ -854,14 +854,14 @@ export const buildTaskRunPrompt = (input: TaskRunPromptInput, now?: Date): strin
       '  Run the Acceptance inside this Task, not after it: drive the real product surface, capture each artifact as soon as the criterion it proves is provable, and publish before you finish.',
     );
     taskLines.push(
-      '  Criterion ids are minted when this run starts, so they are not listed above. Read them at runtime with `listCriteria`, or `lh acceptance plan state "$LOBEHUB_OPERATION_ID" --json` if you have a shell.',
+      '  Criterion ids are minted when this run starts, so they are not listed above. Read them at runtime with `listCriteria`, or `lh acceptance plan state "$NORTHCX_OPERATION_ID" --json` if you have a shell.',
     );
     // Two builder shapes, two toolchains. The portable `acceptance` skill is
     // pulled to disk by CLI builders and absent from `builtinSkills`, so only a
     // shell builder is pointed at it — and given no inline commands, which let
     // builders skip the skill's capture (chapters) and publishing rules.
     taskLines.push(
-      "  With a shell: load the `acceptance` skill (`lh acceptance install` if it is not available) and follow its plan path for operation `$LOBEHUB_OPERATION_ID`. It owns reading the criteria, capturing evidence — chapters on every recording included — writing the round report, and publishing it into this run's round.",
+      "  With a shell: load the `acceptance` skill (`lh acceptance install` if it is not available) and follow its plan path for operation `$NORTHCX_OPERATION_ID`. It owns reading the criteria, capturing evidence — chapters on every recording included — writing the round report, and publishing it into this run's round.",
     );
     taskLines.push(
       '  Without a shell: drive the product with your own tools and cite artifacts by id through `submitEvidence`.',
@@ -879,7 +879,7 @@ export const buildTaskRunPrompt = (input: TaskRunPromptInput, now?: Date): strin
       '  Do not judge the Acceptance — submit evidence only; an independent verifier decides whether this Task is complete.',
     );
     taskLines.push(
-      '  If a criterion is itself wrong — outside the requirement, contradicting it or another criterion, or impossible for any delivery — dispute it instead of bending the work to it: `disputeCriterion` with kind `invalid_criterion`, or `lh acceptance plan dispute "$LOBEHUB_OPERATION_ID" --item <checkItemId> --kind invalid_criterion --reason <why>` with a shell. Three review models rule on it at once and the majority decides; an upheld criterion is waived, an overruled one stands and cannot be disputed again. "Too hard" or "no time" is overruled.',
+      '  If a criterion is itself wrong — outside the requirement, contradicting it or another criterion, or impossible for any delivery — dispute it instead of bending the work to it: `disputeCriterion` with kind `invalid_criterion`, or `lh acceptance plan dispute "$NORTHCX_OPERATION_ID" --item <checkItemId> --kind invalid_criterion --reason <why>` with a shell. Three review models rule on it at once and the majority decides; an upheld criterion is waived, an overruled one stands and cannot be disputed again. "Too hard" or "no time" is overruled.',
     );
   }
 

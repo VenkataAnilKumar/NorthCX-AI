@@ -3,7 +3,7 @@ import { ModelProvider } from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AgentRuntimeErrorType } from '../../types/error';
-import { LobeHuggingFaceAI, params } from './index';
+import { NorthCXHuggingFaceAI, params } from './index';
 
 const loadModelsMock = vi.hoisted(() => vi.fn().mockResolvedValue([]));
 
@@ -19,11 +19,11 @@ const createStreamClient = () => ({
   }),
 });
 
-describe('LobeHuggingFaceAI', () => {
+describe('NorthCXHuggingFaceAI', () => {
   let instance: any;
 
   beforeEach(() => {
-    instance = new LobeHuggingFaceAI({ apiKey: 'test' });
+    instance = new NorthCXHuggingFaceAI({ apiKey: 'test' });
 
     const mockAsyncIterable = {
       async *[Symbol.asyncIterator]() {
@@ -379,7 +379,7 @@ describe('LobeHuggingFaceAI', () => {
       expect(visionModels.length).toBeGreaterThan(0);
     });
 
-    it('should merge with LOBE_DEFAULT_MODEL_LIST when model is known', async () => {
+    it('should merge with NORTHCX_DEFAULT_MODEL_LIST when model is known', async () => {
       const mockResponse = {
         object: 'list',
         data: [
@@ -413,7 +413,7 @@ describe('LobeHuggingFaceAI', () => {
 
       const model = models.find((m) => m.id === 'meta-llama/llama-3.3-70b-instruct');
       expect(model).toBeDefined();
-      // Should have properties from LOBE_DEFAULT_MODEL_LIST if the model exists there
+      // Should have properties from NORTHCX_DEFAULT_MODEL_LIST if the model exists there
       if (model) {
         expect(model.enabled).toBeDefined();
         expect(typeof model.enabled).toBe('boolean');
@@ -637,7 +637,7 @@ describe('LobeHuggingFaceAI', () => {
       const model = models.find((m) => m.id === 'meta-llama/llama-3.3-70b-instruct');
 
       if (model) {
-        // displayName should be preserved from LOBE_DEFAULT_MODEL_LIST if available
+        // displayName should be preserved from NORTHCX_DEFAULT_MODEL_LIST if available
         expect(model.displayName).toBeDefined();
       }
     });

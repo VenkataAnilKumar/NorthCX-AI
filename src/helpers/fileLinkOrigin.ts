@@ -12,7 +12,7 @@ const getAppOrigins = (): string[] => {
   return remoteServerUrl ? [remoteServerUrl] : [];
 };
 
-/** The host the server builds `/f/:id` links on (`EDGE_URL` or `LOBEHUB_URL`), if any. */
+/** The host the server builds `/f/:id` links on (`EDGE_URL` or `NORTHCX_URL`), if any. */
 const getConfiguredOrigin = () => getServerConfigStoreState()?.serverConfig?.fileLinkOrigin;
 
 /**
@@ -21,7 +21,7 @@ const getConfiguredOrigin = () => getServerConfigStoreState()?.serverConfig?.fil
  * pointing at the remote server, so that's what has to match (see useAppOrigin,
  * this helper's hook equivalent).
  *
- * A deployment that sets `EDGE_URL` or `LOBEHUB_URL` builds file links on that
+ * A deployment that sets `EDGE_URL` or `NORTHCX_URL` builds file links on that
  * host, which can differ from the one the client runs on, so its origin counts too.
  */
 export const getFileLinkOrigins = (): string[] => {

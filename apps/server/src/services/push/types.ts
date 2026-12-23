@@ -18,7 +18,7 @@ export interface PushDeliveryContext {
    * HTTPS URL; legacy in-app routes may remain relative.
    */
   actionUrl?: string;
-  /** App whose devices receive the push. Defaults to `lobehub`. */
+  /** App whose devices receive the push. Defaults to `northcx`. */
   app?: PushApp;
   /** Notification body text */
   content: string;

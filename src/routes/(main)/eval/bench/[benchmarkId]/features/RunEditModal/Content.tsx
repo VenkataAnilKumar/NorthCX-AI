@@ -89,7 +89,7 @@ const RunEditContent: FC<RunEditContentProps> = ({ formId, onLoadingChange, run 
     setLoadingAgents(true);
     agentService
       // The inbox is added locally as `inboxAgent` just below; asking the query
-      // for it as well would offer Lobe AI twice under two different ids.
+      // for it as well would offer NorthCX AI twice under two different ids.
       .queryAgents({ includeInbox: false })
       .then((list) => setAgents(list as AgentOption[]))
       .finally(() => setLoadingAgents(false));

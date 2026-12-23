@@ -1,7 +1,7 @@
 import debug from 'debug';
 
 import { BaseProcessor } from '../base/BaseProcessor';
-import type { LobeToolManifest } from '../engine/tools/types';
+import type { NorthCXToolManifest } from '../engine/tools/types';
 import type { SkillMeta } from '../providers/SkillContextProvider';
 import type { Message, PipelineContext, ProcessorOptions } from '../types';
 
@@ -18,17 +18,17 @@ const log = debug('context-engine:processor:ActivationResultTrimProcessor');
 
 /**
  * Wire-format tool identifiers of the activation tools. Literal copies of
- * `LobeActivatorIdentifier` (@northcx/builtin-tool-activator) and
+ * `NorthCXActivatorIdentifier` (@northcx/builtin-tool-activator) and
  * `SkillsIdentifier` / `LegacySkillsIdentifier` (@northcx/builtin-tool-skills)
  * — persisted in DB message rows, and not importable here without adding
  * tool-package deps to context-engine (same rationale as agent-runtime's
  * messageSelectors). Rows written before the skills tool's rename carry
- * `lobe-skills`.
+ * `northcx-skills`.
  */
-const ACTIVATOR_IDENTIFIER = 'lobe-activator';
+const ACTIVATOR_IDENTIFIER = 'northcx-activator';
 const SKILLS_IDENTIFIERS: ReadonlySet<string | undefined> = new Set([
   'builtin-skills',
-  'lobe-skills',
+  'northcx-skills',
 ]);
 
 /**
@@ -63,7 +63,7 @@ export interface ActivationResultTrimConfig {
    * (manifests present + function calling supported); pass an empty array when
    * the provider is disabled so nothing gets trimmed.
    */
-  injectedManifests?: LobeToolManifest[];
+  injectedManifests?: NorthCXToolManifest[];
   /**
    * Activated skills whose full content the SkillContextProvider injects into
    * the system prompt for this request. Must be computed with
@@ -106,7 +106,7 @@ export interface ActivationResultTrimConfig {
 export class ActivationResultTrimProcessor extends BaseProcessor {
   readonly name = 'ActivationResultTrimProcessor';
 
-  private injectedManifestsById: Map<string, LobeToolManifest>;
+  private injectedManifestsById: Map<string, NorthCXToolManifest>;
   private injectedSkillsByIdentifier: Map<string, SkillMeta>;
   private injectedSkillsByName: Map<string, SkillMeta>;
 

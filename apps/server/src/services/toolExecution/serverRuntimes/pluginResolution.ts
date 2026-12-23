@@ -41,8 +41,8 @@ export interface PluginResolverDeps {
 }
 
 const catalogIdentifiers = (): string[] =>
-  getConnectorCatalog({ composio: true, lobehub: true }).map((item) =>
-    item.type === 'lobehub' ? item.provider.id : item.serverType.identifier,
+  getConnectorCatalog({ composio: true, northcx: true }).map((item) =>
+    item.type === 'northcx' ? item.provider.id : item.serverType.identifier,
   );
 
 /** Mirrors the tool pool's validity check, which drops manifests without an `api` array. */

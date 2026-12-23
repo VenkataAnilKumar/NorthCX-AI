@@ -55,16 +55,23 @@ describe('resolveOperationInitSlots — granted tools', () => {
   it('records the enabled tools the agent did not configure itself', async () => {
     const slots = await resolveOperationInitSlots({
       discovery: discovery({
-        configuredPluginIds: ['lobe-web-browsing'],
+        configuredPluginIds: ['northcx-web-browsing'],
         toolsResult: {
-          enabledToolIds: ['lobe-web-browsing', 'lobe-verify', 'lobe-self-feedback-intent'],
+          enabledToolIds: [
+            'northcx-web-browsing',
+            'northcx-verify',
+            'northcx-self-feedback-intent',
+          ],
         },
       }),
       initialContext: undefined as any,
       prep,
     });
 
-    expect(slots.toolSet.grantedToolIds).toEqual(['lobe-verify', 'lobe-self-feedback-intent']);
+    expect(slots.toolSet.grantedToolIds).toEqual([
+      'northcx-verify',
+      'northcx-self-feedback-intent',
+    ]);
   });
 });
 
@@ -88,12 +95,12 @@ describe('resolveOperationInitSlots — configured connector rows', () => {
         toolManifestMap: {
           'github-3f9a1c2e': { connector: { identifier: 'github' }, identifier: 'github-3f9a1c2e' },
         },
-        toolsResult: { enabledToolIds: ['github-3f9a1c2e', 'lobe-verify'] },
+        toolsResult: { enabledToolIds: ['github-3f9a1c2e', 'northcx-verify'] },
       }),
       initialContext: undefined as any,
       prep,
     });
 
-    expect(slots.toolSet.grantedToolIds).toEqual(['lobe-verify']);
+    expect(slots.toolSet.grantedToolIds).toEqual(['northcx-verify']);
   });
 });

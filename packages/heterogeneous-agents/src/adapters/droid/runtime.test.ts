@@ -16,7 +16,7 @@ describe('DroidRuntime', () => {
         'keep',
       ],
       endpoint: 'https://example.test',
-      env: { FACTORY_API_KEY: 'native-identity', LOBEHUB_DROID_API_KEY: 'stale-token' },
+      env: { FACTORY_API_KEY: 'native-identity', NORTHCX_DROID_API_KEY: 'stale-token' },
       model: 'vendor/model',
       modelDescriptor: {
         abilities: { reasoning: true, vision: true },
@@ -27,17 +27,17 @@ describe('DroidRuntime', () => {
       profileDir: '/managed/droid',
     });
     expect(plan.args).toEqual(['--settings', '/managed/droid/settings.json', '--tag', 'keep']);
-    expect(plan.model).toBe('custom:LobeHub-Server-Default-0');
-    expect(plan.operationTokenEnvKey).toBe('LOBEHUB_DROID_API_KEY');
+    expect(plan.model).toBe('custom:NorthCX-Server-Default-0');
+    expect(plan.operationTokenEnvKey).toBe('NORTHCX_DROID_API_KEY');
     expect(plan.env).toEqual({ FACTORY_API_KEY: 'native-identity' });
     expect(JSON.parse(plan.profileFiles![0].content)).toEqual({
       customModels: [
         {
-          apiKey: '${LOBEHUB_DROID_API_KEY}',
+          apiKey: '${NORTHCX_DROID_API_KEY}',
           baseUrl: 'https://example.test/api/v1/anthropic',
-          displayName: 'LobeHub Server Default',
+          displayName: 'NorthCX Server Default',
           maxOutputTokens: 8192,
-          model: 'lobehub/vendor/model',
+          model: 'northcx/vendor/model',
           noImageSupport: false,
           provider: 'anthropic',
         },

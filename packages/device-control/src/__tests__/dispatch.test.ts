@@ -387,7 +387,7 @@ describe('executeDeviceRpc', () => {
         '---',
         'name: agent-testing',
         'description: >',
-        '  Agentic end-to-end testing for LobeHub: backend verification via the CLI,',
+        '  Agentic end-to-end testing for NorthCX: backend verification via the CLI,',
         '  frontend verification via agent-browser (Electron).',
         '---',
         'body',
@@ -399,7 +399,7 @@ describe('executeDeviceRpc', () => {
     };
 
     expect(result.skills.find((skill) => skill.name === 'agent-testing')?.description).toBe(
-      'Agentic end-to-end testing for LobeHub: backend verification via the CLI, frontend verification via agent-browser (Electron).',
+      'Agentic end-to-end testing for NorthCX: backend verification via the CLI, frontend verification via agent-browser (Electron).',
     );
   });
 
@@ -900,7 +900,7 @@ describe('executeDeviceRpc', () => {
 
   it('never lets a request widen the owned-worktree guard root', async () => {
     // `rootDir` is a test-only knob of the shell function; arriving over RPC it
-    // is dropped, so a folder outside `~/.lobehub/worktrees` stays refused.
+    // is dropped, so a folder outside `~/.northcx/worktrees` stays refused.
     const target = path.join(root, 'wt');
     const cleanup = (await executeDeviceRpc(
       'cleanupOwnedWorktree',
@@ -911,7 +911,7 @@ describe('executeDeviceRpc', () => {
 
     const restore = (await executeDeviceRpc(
       'restoreOwnedWorktree',
-      { branch: 'lobehub/x', rootDir: root, sourcePath: root, worktreePath: target },
+      { branch: 'northcx/x', rootDir: root, sourcePath: root, worktreePath: target },
       makeDeps(),
     )) as { outcome: string };
     expect(restore.outcome).toBe('refused');

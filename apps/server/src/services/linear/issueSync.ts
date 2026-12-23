@@ -21,7 +21,7 @@ import {
   type TaskExternalLinkWithTask,
 } from '@/database/models/taskExternalLink';
 import { TaskLabelModel } from '@/database/models/taskLabel';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { TaskService } from '../task';
 import { findTasksInOpenGoals } from '../task/archiveGuard';
@@ -40,7 +40,7 @@ import {
   listLinearIssues,
 } from './issues';
 
-const log = debug('lobe-server:linear:issue-sync');
+const log = debug('northcx-server:linear:issue-sync');
 
 /** Safety bound on the issues one filtered sync reads (200 pages). */
 export const MAX_ISSUES_PER_SYNC = 10_000;
@@ -81,7 +81,7 @@ interface SyncOptions {
   deferred?: Set<string>;
   /** Update and close linked tasks, but create none (a run past its task cap). */
   noCreate?: boolean;
-  /** LobeHub project new tasks land in. */
+  /** NorthCX project new tasks land in. */
   targetProjectId?: string | null;
 }
 
@@ -165,7 +165,7 @@ const parentsFirst = (issues: LinearIssue[]): LinearIssue[] => {
  * `task_external_links`, so syncing again updates that task:
  *
  * - name, instruction and priority follow Linear unless the task was edited
- *   in LobeHub since the last sync, in which case the edit is kept;
+ *   in NorthCX since the last sync, in which case the edit is kept;
  * - a task whose issue Linear completed or canceled is closed the same way,
  *   except a running task, which is never interrupted;
  * - a task whose issue Linear archived is archived once, unless it is still
@@ -173,14 +173,14 @@ const parentsFirst = (issues: LinearIssue[]): LinearIssue[] => {
  * - a task is never reopened, restored, deleted or recreated by a sync.
  */
 export class LinearIssueSyncService {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly linkModel: TaskExternalLinkModel;
   private readonly taskModel: TaskModel;
   private readonly taskService: TaskService;
   private readonly userId: string;
   private readonly workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;
@@ -610,7 +610,7 @@ export class LinearIssueSyncService {
       counted = true;
     }
 
-    // Applied at most once per Linear archive, so a task restored in LobeHub
+    // Applied at most once per Linear archive, so a task restored in NorthCX
     // stays restored. Nothing here ever restores a task.
     let appliedArchivedAt =
       link.metadata?.appliedArchivedAt === issue.archivedAt
@@ -655,7 +655,7 @@ export class LinearIssueSyncService {
   /**
    * Write Linear's fields only if the task still holds what the last sync
    * wrote, recording the new hash in the same transaction. Rechecking under
-   * the row lock keeps a LobeHub edit made during the run; writing both rows
+   * the row lock keeps a NorthCX edit made during the run; writing both rows
    * together means a failure never leaves our own write looking like an edit.
    */
   private async applyLinearFields(
@@ -701,7 +701,7 @@ export class LinearIssueSyncService {
    * restored since another run applied this archive.
    *
    * - `archived`: done by this call;
-   * - `applied`: nothing to do: already applied, or archived in LobeHub first,
+   * - `applied`: nothing to do: already applied, or archived in NorthCX first,
    *   which stays as it is and is recorded;
    * - `running` / `live`: left for a later run, since it is running, has a schedule
    *   or heartbeat that can fire, or is unfinished in an open Goal.
@@ -823,7 +823,7 @@ export class LinearIssueSyncService {
       const known = new Set(current.metadata?.syncedCommentIds ?? []);
       const fresh = comments.filter((comment) => !known.has(comment.id));
       // Straight to the model: a bulk copy of history notifies no one, unlike
-      // a comment posted in LobeHub.
+      // a comment posted in NorthCX.
       await tasks.addComments(
         link.taskId,
         fresh.map((comment) => {

@@ -4,7 +4,7 @@ import { agentShareRouter } from '@/business/server/lambda-routers/agentShare';
 import { marketDeploymentsRouter } from '@/business/server/lambda-routers/marketDeployments';
 import { pageShareRouter } from '@/business/server/lambda-routers/pageShare';
 import { TopicModel } from '@/database/models/topic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { appEnv } from '@/envs/app';
 import { topicRouter } from '@/server/routers/lambda/topic';
 
@@ -56,7 +56,7 @@ const publicUrl = (path: string) =>
  */
 export class ShareLinkRestService extends BaseService {
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string | null,
     workspaceId?: string,
     private readonly businessFeatures: boolean = ENABLE_BUSINESS_FEATURES,

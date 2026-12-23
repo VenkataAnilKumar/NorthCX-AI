@@ -6,8 +6,8 @@
  * ownership note, turn-scoped builtins, device routing and the fixed-device
  * failure, group-supervisor authorization, and the credential snapshot.
  */
-import { LobeAgentManifest } from '@northcx/builtin-tool-lobe-agent';
 import { MessageToolIdentifier } from '@northcx/builtin-tool-message';
+import { NorthCXAgentManifest } from '@northcx/builtin-tool-northcx-agent';
 import { RemoteDeviceManifest } from '@northcx/builtin-tool-remote-device';
 import { TaskIdentifier } from '@northcx/builtin-tool-task';
 import { TRPCError } from '@trpc/server';
@@ -58,7 +58,7 @@ vi.mock('@/database/models/chatGroup', () => ({
 const { projectState } = vi.hoisted(() => ({
   projectState: {
     coordinatorAgentId: 'coordinator-1' as string | null,
-    inboxAgentId: 'lobe-ai',
+    inboxAgentId: 'northcx-ai',
     knowledgeBaseIds: [] as string[],
   },
 }));
@@ -69,7 +69,7 @@ vi.mock('@/database/models/project', () => ({
       id,
     }));
     getEnabledKnowledgeBaseIds = vi.fn(async () => projectState.knowledgeBaseIds);
-    // A cleared main agent reads back as LobeAI.
+    // A cleared main agent reads back as NorthCXAI.
     resolveCoordinatorAgents = vi.fn(async (items: Array<{ coordinatorAgentId: string | null }>) =>
       items.map((item) => ({
         ...item,
@@ -148,7 +148,7 @@ interface RunOptions {
   credsList?: () => Promise<unknown>;
   input?: Record<string, unknown>;
   installedPlugins?: unknown[];
-  lobehubSkillManifests?: unknown[];
+  northcxSkillManifests?: unknown[];
   shareGate?: unknown;
   workspaceId?: string;
 }
@@ -175,7 +175,7 @@ const run = (options: RunOptions = {}) => {
       },
       db: {} as never,
       getMarketService: vi.fn().mockResolvedValue({
-        getLobehubSkillManifests: vi.fn().mockResolvedValue(options.lobehubSkillManifests ?? []),
+        getNorthCXSkillManifests: vi.fn().mockResolvedValue(options.northcxSkillManifests ?? []),
         market: {
           creds: { list: credsList },
           organizations: { creds: () => ({ list: credsList }) },
@@ -223,7 +223,7 @@ beforeEach(() => {
   deviceGatewayState.isConfigured = false;
   chatGroupState.roster = [];
   projectState.coordinatorAgentId = 'coordinator-1';
-  projectState.inboxAgentId = 'lobe-ai';
+  projectState.inboxAgentId = 'northcx-ai';
   projectState.knowledgeBaseIds = [];
   vi.mocked(getScopedOnlineDevices).mockReset().mockResolvedValue([]);
   vi.mocked(collectBorrowedConnectors).mockReset().mockReturnValue([]);
@@ -241,15 +241,15 @@ describe('discoverTools — disabled tools and client function tools', () => {
 
     expect(result.toolsEngine).toBeUndefined();
     expect(result.tools).toHaveLength(1);
-    expect(result.tools?.[0].function.name).toBe('lobe-client-fn____getWeather');
+    expect(result.tools?.[0].function.name).toBe('northcx-client-fn____getWeather');
     expect(createServerAgentToolsEngine).not.toHaveBeenCalled();
-    expect(result.toolsResult.enabledToolIds).toEqual(['lobe-client-fn']);
-    expect(result.toolSourceMap['lobe-client-fn']).toBe('client');
-    expect(result.toolManifestMap['lobe-client-fn']).toEqual({
+    expect(result.toolsResult.enabledToolIds).toEqual(['northcx-client-fn']);
+    expect(result.toolSourceMap['northcx-client-fn']).toBe('client');
+    expect(result.toolManifestMap['northcx-client-fn']).toEqual({
       api: [
         { description: 'Look up the weather', name: 'getWeather', parameters: { type: 'object' } },
       ],
-      identifier: 'lobe-client-fn',
+      identifier: 'northcx-client-fn',
       meta: { title: 'Client Functions' },
       type: 'default',
     });
@@ -262,25 +262,25 @@ describe('discoverTools — disabled tools and client function tools', () => {
     expect(result.tools?.at(-1)).toEqual({
       function: {
         description: 'Look up the weather',
-        name: 'lobe-client-fn____getWeather',
+        name: 'northcx-client-fn____getWeather',
         parameters: { type: 'object' },
       },
       type: 'function',
     });
-    expect(result.toolsResult.enabledToolIds.at(-1)).toBe('lobe-client-fn');
+    expect(result.toolsResult.enabledToolIds.at(-1)).toBe('northcx-client-fn');
   });
 
   it('keeps an exclusive function-only surface despite media and self-feedback injection', async () => {
     const result = await run({
-      agentConfig: { plugins: ['lobe-agent'] },
+      agentConfig: { plugins: ['northcx-agent'] },
       input: { exclusivePluginIds: [], externalFileTypes: ['image/png'], functionTools },
     }).promise;
 
     expect(result.agentPlugins).toEqual([]);
-    expect(result.toolsResult.enabledToolIds).toEqual(['lobe-client-fn']);
-    expect(Object.keys(result.toolManifestMap)).toEqual(['lobe-client-fn']);
+    expect(result.toolsResult.enabledToolIds).toEqual(['northcx-client-fn']);
+    expect(Object.keys(result.toolManifestMap)).toEqual(['northcx-client-fn']);
     expect(result.tools?.map((tool) => tool.function.name)).toEqual([
-      'lobe-client-fn____getWeather',
+      'northcx-client-fn____getWeather',
     ]);
   });
 });
@@ -293,21 +293,21 @@ describe('discoverTools — connector permissions and ownership', () => {
       manifest: skillManifest('community-mcp'),
     };
     const result = await run({
-      autoSkillIds: ['lobehub-notion', 'composio-gmail', 'community-mcp'],
+      autoSkillIds: ['northcx-notion', 'composio-gmail', 'community-mcp'],
       composioManifests: [skillManifest('composio-gmail')],
       connectorResolve: (ids) =>
         ids.map((identifier, index) => ({ id: `conn-${index}`, identifier })),
       connectorTools: [{ permission: 'needs_approval', toolName: 'doThing' }],
       installedPlugins: [plugin],
-      lobehubSkillManifests: [skillManifest('lobehub-notion')],
+      northcxSkillManifests: [skillManifest('northcx-notion')],
     }).promise;
 
-    expect(result.lobehubSkillManifests[0].api[0]).toMatchObject({
+    expect(result.northcxSkillManifests[0].api[0]).toMatchObject({
       humanIntervention: 'required',
     });
     expect(result.composioManifests[0].api[0]).toMatchObject({ humanIntervention: 'required' });
     expect(lastEngineOptions().additionalManifests.map((m: any) => m.identifier)).toEqual([
-      'lobehub-notion',
+      'northcx-notion',
       'composio-gmail',
     ]);
     // The patched plugin is what the engine is built from.
@@ -342,7 +342,7 @@ describe('discoverTools — connector discovery', () => {
   const sources = {
     composioManifests: [skillManifest('composio-gmail')],
     installedPlugins: [plugin('community-mcp')],
-    lobehubSkillManifests: [skillManifest('lobehub-notion')],
+    northcxSkillManifests: [skillManifest('northcx-notion')],
   };
   const engineManifestIds = () =>
     lastEngineOptions().additionalManifests.map((m: any) => m.identifier);
@@ -353,7 +353,7 @@ describe('discoverTools — connector discovery', () => {
 
   it('offers connected services and installed plugins to an ordinary agent by default', async () => {
     const result = await run(sources).promise;
-    for (const id of ['lobehub-notion', 'composio-gmail', 'community-mcp']) {
+    for (const id of ['northcx-notion', 'composio-gmail', 'community-mcp']) {
       expect(result.toolManifestMap).toHaveProperty(id);
       expect(result.toolsResult.enabledToolIds).not.toContain(id);
     }
@@ -362,12 +362,12 @@ describe('discoverTools — connector discovery', () => {
   it('lets a connector that is on be discovered without invoking it up front', async () => {
     const result = await run({
       ...sources,
-      autoSkillIds: ['lobehub-notion', 'composio-gmail', 'community-mcp'],
+      autoSkillIds: ['northcx-notion', 'composio-gmail', 'community-mcp'],
     }).promise;
 
-    expect(engineManifestIds()).toEqual(['lobehub-notion', 'composio-gmail']);
+    expect(engineManifestIds()).toEqual(['northcx-notion', 'composio-gmail']);
     expect(engineInstalledIds()).toEqual(['community-mcp']);
-    expect(result.agentPlugins).not.toContain('lobehub-notion');
+    expect(result.agentPlugins).not.toContain('northcx-notion');
     expect(result.agentPlugins).not.toContain('composio-gmail');
     expect(result.agentPlugins).not.toContain('community-mcp');
   });
@@ -375,13 +375,13 @@ describe('discoverTools — connector discovery', () => {
   it('reads a connector pinned before the two-state switch as on, not invoked up front', async () => {
     const result = await run({
       ...sources,
-      agentConfig: { plugins: ['lobehub-notion', 'community-mcp', 'lobe-image-generation'] },
+      agentConfig: { plugins: ['northcx-notion', 'community-mcp', 'northcx-image-generation'] },
     }).promise;
 
-    expect(engineManifestIds()).toEqual(['lobehub-notion', 'composio-gmail']);
+    expect(engineManifestIds()).toEqual(['northcx-notion', 'composio-gmail']);
     expect(engineInstalledIds()).toEqual(['community-mcp']);
     // A pinned builtin tool keeps its pin; only connectors lost that state.
-    expect(result.agentPlugins).toEqual(['lobe-image-generation']);
+    expect(result.agentPlugins).toEqual(['northcx-image-generation']);
   });
 
   it('limits connector discovery to the custom toolset', async () => {
@@ -389,35 +389,35 @@ describe('discoverTools — connector discovery', () => {
 
     await run({
       ...sources,
-      agentConfig: { chatConfig: { toolMode: 'custom' }, plugins: ['lobe-activator'] },
+      agentConfig: { chatConfig: { toolMode: 'custom' }, plugins: ['northcx-activator'] },
       autoSkillIds: ['custom-mcp'],
       connectorResolve: resolveByIdentifiers,
     }).promise;
 
-    expect(resolveByIdentifiers).toHaveBeenCalledWith(['lobe-activator', 'custom-mcp']);
+    expect(resolveByIdentifiers).toHaveBeenCalledWith(['northcx-activator', 'custom-mcp']);
   });
 
   it('keeps opted-in connectors discoverable despite a legacy manual preference', async () => {
     const result = await run({
       ...sources,
-      agentConfig: { chatConfig: { skillActivateMode: 'manual' }, plugins: ['lobehub-notion'] },
+      agentConfig: { chatConfig: { skillActivateMode: 'manual' }, plugins: ['northcx-notion'] },
       autoSkillIds: ['community-mcp'],
     }).promise;
 
     expect(result.agentPlugins).toEqual([]);
     expect(engineInstalledIds()).toEqual(['community-mcp']);
-    expect(engineManifestIds()).toEqual(['lobehub-notion', 'composio-gmail']);
+    expect(engineManifestIds()).toEqual(['northcx-notion', 'composio-gmail']);
   });
 
   it('invokes a connector that is on directly in custom mode, which has no activator either', async () => {
     const result = await run({
       ...sources,
-      agentConfig: { chatConfig: { toolMode: 'custom' }, plugins: ['lobehub-notion'] },
+      agentConfig: { chatConfig: { toolMode: 'custom' }, plugins: ['northcx-notion'] },
       autoSkillIds: ['community-mcp'],
     }).promise;
 
     expect(result.agentPlugins).toEqual(
-      expect.arrayContaining(['lobehub-notion', 'community-mcp']),
+      expect.arrayContaining(['northcx-notion', 'community-mcp']),
     );
     expect(result.agentPlugins).not.toContain('composio-gmail');
   });
@@ -439,7 +439,7 @@ describe('discoverTools — connector discovery', () => {
         loadHistoryMessages: vi.fn().mockResolvedValue([
           {
             content: '<mention name="Writer" id="agt_writer" /> Hello',
-            metadata: { selectedToolIds: ['community-mcp', 'lobe-agent-management'] },
+            metadata: { selectedToolIds: ['community-mcp', 'northcx-agent-management'] },
             role: 'user',
           },
           { content: 'How can I help?', role: 'assistant' },
@@ -449,7 +449,7 @@ describe('discoverTools — connector discovery', () => {
 
     expect(engineInstalledIds()).toEqual(['community-mcp']);
     expect(result.agentPlugins).toEqual(
-      expect.arrayContaining(['community-mcp', 'lobe-agent-management']),
+      expect.arrayContaining(['community-mcp', 'northcx-agent-management']),
     );
   });
 
@@ -502,7 +502,7 @@ describe('discoverTools — turn-scoped builtins', () => {
   it('adds multimodal understanding when the model cannot see an attached image', async () => {
     const result = await run({ input: { externalFileTypes: ['image/png'] } }).promise;
 
-    expect(result.agentPlugins).toContain(LobeAgentManifest.identifier);
+    expect(result.agentPlugins).toContain(NorthCXAgentManifest.identifier);
   });
 
   it('gives a project coordinator the task tool and the project knowledge', async () => {
@@ -515,8 +515,8 @@ describe('discoverTools — turn-scoped builtins', () => {
     expect(lastEngineOptions().hasEnabledKnowledgeBases).toBe(true);
   });
 
-  it('gives LobeAI the task tool in a project whose main agent was cleared', async () => {
-    // The run agent is LobeAI: a cleared main agent resolves to it.
+  it('gives NorthCXAI the task tool in a project whose main agent was cleared', async () => {
+    // The run agent is NorthCXAI: a cleared main agent resolves to it.
     projectState.coordinatorAgentId = null;
     projectState.inboxAgentId = 'agent-1';
 
@@ -538,7 +538,7 @@ describe('discoverTools — turn-scoped builtins', () => {
     const result = await run().promise;
 
     expect(result.agentPlugins).not.toContain(MessageToolIdentifier);
-    expect(result.agentPlugins).not.toContain(LobeAgentManifest.identifier);
+    expect(result.agentPlugins).not.toContain(NorthCXAgentManifest.identifier);
     expect(result.agentPlugins).not.toContain(TaskIdentifier);
     expect(lastEngineOptions().hasEnabledKnowledgeBases).toBe(false);
     expect(result.operationAgentGroup).toBeUndefined();
@@ -765,12 +765,12 @@ describe('discoverTools — credential snapshot', () => {
       ],
     });
     const result = await run({
-      agentConfig: { plugins: ['lobe-creds'] },
+      agentConfig: { plugins: ['northcx-creds'] },
       credsList,
       workspaceId: 'ws-1',
     }).promise;
 
-    expect(result.toolsResult.enabledToolIds).toContain('lobe-creds');
+    expect(result.toolsResult.enabledToolIds).toContain('northcx-creds');
     await expect(result.credentialFactsPromise).resolves.toEqual({
       credentials: [
         {
@@ -788,7 +788,7 @@ describe('discoverTools — credential snapshot', () => {
 
   it('resolves to undefined when the credential read fails', async () => {
     const result = await run({
-      agentConfig: { plugins: ['lobe-creds'] },
+      agentConfig: { plugins: ['northcx-creds'] },
       credsList: vi.fn().mockRejectedValue(new Error('market down')),
     }).promise;
 
@@ -802,19 +802,19 @@ describe('discoverTools — credential snapshot', () => {
       credsList,
     }).promise;
 
-    expect(result.toolsResult.enabledToolIds).not.toContain('lobe-creds');
-    expect(result.toolManifestMap['lobe-creds']).toBeDefined();
+    expect(result.toolsResult.enabledToolIds).not.toContain('northcx-creds');
+    expect(result.toolManifestMap['northcx-creds']).toBeDefined();
     await expect(result.credentialFactsPromise).resolves.toMatchObject({ credentials: [] });
     expect(credsList).toHaveBeenCalledExactlyOnceWith({
-      headers: { 'x-lobe-credential-view': 'metadata' },
+      headers: { 'x-northcx-credential-view': 'metadata' },
       signal: expect.any(AbortSignal),
     });
   });
 
   it.each([
-    { input: { disabledPluginIds: ['lobe-creds'] } },
+    { input: { disabledPluginIds: ['northcx-creds'] } },
     { shareGate: { shareConfig: {} } },
-    { input: { exclusivePluginIds: ['lobe-activator'] } },
+    { input: { exclusivePluginIds: ['northcx-activator'] } },
   ])('skips credential reads outside the permitted discovery pool %o', async (restriction) => {
     const credsList = vi.fn();
     const result = await run({
@@ -860,7 +860,7 @@ it.each(['http', 'stdio'] as const)(
   },
 );
 describe('discoverTools — exact eval mock bindings', () => {
-  it.each(['notion', 'lobe-web-browsing', 'lobe-creds'])(
+  it.each(['notion', 'northcx-web-browsing', 'northcx-creds'])(
     'replaces ordinary manifests for bound alias %s and skips identifier resolution',
     async (alias) => {
       const snapshots = {

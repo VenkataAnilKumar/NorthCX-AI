@@ -14,7 +14,7 @@ import { ArtboardFileModel } from '@/database/models/artboardFile';
 import { TaskModel } from '@/database/models/task';
 import { TopicModel } from '@/database/models/topic';
 import { WorkModel } from '@/database/models/work';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { FileService } from '@/server/services/file';
 import { TaskService } from '@/server/services/task';
 
@@ -128,7 +128,7 @@ export class ArtboardService {
   private agentId: string | null;
 
   constructor(
-    private db: LobeChatDatabase,
+    private db: NorthCXDatabase,
     private userId: string,
     private workspaceId?: string,
     options: ArtboardServiceOptions = {},
@@ -463,7 +463,7 @@ export class ArtboardService {
 
     const next = await guardArtboard(() =>
       this.db.transaction(async (tx) => {
-        const txDb = tx as unknown as LobeChatDatabase;
+        const txDb = tx as unknown as NorthCXDatabase;
         const acceptance = await new AcceptanceModel(
           txDb,
           this.userId,

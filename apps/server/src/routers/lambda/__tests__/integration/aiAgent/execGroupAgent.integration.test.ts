@@ -6,7 +6,7 @@
  * Note: AgentStateManager and StreamEventManager will automatically use
  * InMemory implementations when Redis is not available (test environment).
  */
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { agents, chatGroups, messages, topics } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { and, eq } from 'drizzle-orm';
@@ -24,7 +24,7 @@ import { createMockResponsesAPIStream } from './helpers';
 process.env.OPENAI_API_KEY = 'sk-test-fake-api-key-for-testing';
 
 // Local testDB variable for mock closure
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 
 // Setup mocks at module level (vi.mock is hoisted)
 vi.mock('@/database/core/db-adaptor', () => ({
@@ -48,12 +48,12 @@ vi.mock('@/server/services/file', () => ({
 vi.mock('@/server/services/market', () => ({
   MarketService: vi.fn().mockImplementation(function () {
     return {
-      getLobehubSkillManifests: vi.fn().mockResolvedValue([]),
+      getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
     };
   }),
 }));
 
-let serverDB: LobeChatDatabase;
+let serverDB: NorthCXDatabase;
 let userId: string;
 let testAgentId: string;
 let testGroupId: string;

@@ -18,7 +18,7 @@ export const MAX_MSG_PARAM_TEXT_BYTES = 12_000;
 /** Refresh the cached token this long before DingTalk's stated expiry. */
 const TOKEN_REFRESH_MARGIN_MS = 5 * 60 * 1000;
 const REQUEST_TIMEOUT_MS = 30_000;
-const STREAM_UA = 'lobehub-chat-adapter-dingtalk/0.1.0';
+const STREAM_UA = 'northcx-chat-adapter-dingtalk/0.1.0';
 
 export type DingTalkErrorKind =
   | 'auth'

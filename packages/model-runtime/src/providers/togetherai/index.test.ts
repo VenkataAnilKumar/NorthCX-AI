@@ -9,7 +9,7 @@ const provider = ModelProvider.TogetherAI;
 const defaultBaseURL = 'https://api.together.xyz/v1';
 
 // Custom feature tests
-describe('LobeTogetherAI - custom features', () => {
+describe('NorthCXTogetherAI - custom features', () => {
   describe('params export', () => {
     it('should export params object', () => {
       expect(params).toBeDefined();
@@ -19,8 +19,8 @@ describe('LobeTogetherAI - custom features', () => {
 
     it('should have custom defaultHeaders', () => {
       expect(params.constructorOptions?.defaultHeaders).toEqual({
-        'HTTP-Referer': 'https://chat-preview.lobehub.com',
-        'X-Title': 'Lobe Chat',
+        'HTTP-Referer': 'https://github.com/VenkataAnilKumar/NorthCX',
+        'X-Title': 'NorthCX',
       });
     });
 
@@ -222,7 +222,7 @@ describe('LobeTogetherAI - custom features', () => {
       expect(result[1].vision).toBe(true); // 'qvq' keyword
     });
 
-    it('should handle models not in LOBE_DEFAULT_MODEL_LIST', async () => {
+    it('should handle models not in NORTHCX_DEFAULT_MODEL_LIST', async () => {
       const mockModels: Partial<TogetherAIModel>[] = [
         {
           context_length: 4096,

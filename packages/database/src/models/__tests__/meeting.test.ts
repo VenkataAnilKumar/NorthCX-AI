@@ -13,11 +13,11 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { FileModel } from '../file';
 import { MeetingModel, MeetingStateError } from '../meeting';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'meeting-model-user';
 const otherUserId = 'meeting-model-other';

@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { buildTaskDetailPrompt, buildTaskManagerDefaultsPrompt } from '@northcx/prompts';
 import debug from 'debug';
 
@@ -8,10 +8,10 @@ import { resolveTaskOrThrow } from '@/server/services/task/utils';
 
 import type { InternalExecAgentParams } from '../types';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 export interface ViewedTaskContextDeps {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   userId: string;
   workspaceId?: string;
 }

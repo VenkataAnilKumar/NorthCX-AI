@@ -85,7 +85,7 @@ export const collectLinearUnderstanding = async ({
 
 /** Linear as an Understanding provider, reading public teams only. */
 export const linearUnderstandingProvider: UnderstandingProvider = {
-  connectionSource: 'lobehub',
+  connectionSource: 'northcx',
   id: 'linear',
   collect: ({ connectorData }) => collectLinearUnderstanding({ connectorData }),
 };

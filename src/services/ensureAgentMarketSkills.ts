@@ -66,8 +66,8 @@ const getResolvedIdentifiers = (): Set<string> => {
     resolved.add(connector.identifier);
   }
   // Catalog membership does not depend on which providers this deployment enables.
-  for (const item of getConnectorCatalog({ composio: true, lobehub: true })) {
-    resolved.add(item.type === 'lobehub' ? item.provider.id : item.serverType.identifier);
+  for (const item of getConnectorCatalog({ composio: true, northcx: true })) {
+    resolved.add(item.type === 'northcx' ? item.provider.id : item.serverType.identifier);
   }
   if (agentSkillsSelectors.isAgentSkillListSynced(state)) {
     for (const skill of agentSkillsSelectors.getMarketAgentSkills(state)) {

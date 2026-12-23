@@ -19,8 +19,8 @@ import {
 import { resolveContentWorkspaceId } from './resolveWorkspaceScope';
 import { type ServerRuntimeRegistration } from './types';
 
-// Enable with DEBUG=lobe-server:remote-device (works in prod via the env var).
-const log = debug('lobe-server:remote-device');
+// Enable with DEBUG=northcx-server:remote-device (works in prod via the env var).
+const log = debug('northcx-server:remote-device');
 
 /**
  * Registers remote-device discovery for a server-side agent tool execution.

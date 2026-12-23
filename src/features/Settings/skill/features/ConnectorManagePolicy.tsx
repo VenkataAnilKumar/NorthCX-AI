@@ -29,7 +29,7 @@ const styles = stylex.create({
     borderBlockEndWidth: 1,
     flexShrink: 0,
     paddingBlock: 10,
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
 });
 

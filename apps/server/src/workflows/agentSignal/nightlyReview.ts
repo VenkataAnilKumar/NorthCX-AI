@@ -6,7 +6,7 @@ import { injectActiveTraceHeaders } from '@/libs/observability/traceparent';
 import { qstashClient, workflowClient } from '@/libs/qstash';
 import type { NightlyJob } from '@/server/services/agentSignal/services';
 
-const log = debug('lobe-server:workflows:agent-signal:nightly-review');
+const log = debug('northcx-server:workflows:agent-signal:nightly-review');
 
 /**
  * Hard ceiling for every outbound publish in the nightly review chain.

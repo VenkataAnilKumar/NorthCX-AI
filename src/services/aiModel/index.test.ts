@@ -1,7 +1,7 @@
 import { DEFAULT_PROVIDER } from '@northcx/business-const';
 import { DEFAULT_SETTINGS } from '@northcx/config';
 import { DEFAULT_MINI_MODEL, DEFAULT_MODEL } from '@northcx/const';
-import { LOBE_DEFAULT_MODEL_LIST } from 'model-bank';
+import { NORTHCX_DEFAULT_MODEL_LIST } from 'model-bank';
 import { getDefaultModelProviderList } from 'model-bank/modelProviders';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -46,7 +46,7 @@ describe('AiModelService', () => {
           type: 'chat',
         },
         {
-          displayName: 'LobeHub Onboarding',
+          displayName: 'NorthCX Onboarding',
           enabled: true,
           id: 'hidden-chat-model',
           type: 'chat',
@@ -54,10 +54,10 @@ describe('AiModelService', () => {
         },
       ]);
 
-      const result = await aiModelService.getAiProviderModelList('lobehub');
+      const result = await aiModelService.getAiProviderModelList('northcx');
 
       expect(mockLambdaClient.aiModel.getAiProviderModelList.query).toHaveBeenCalledWith({
-        id: 'lobehub',
+        id: 'northcx',
       });
       expect(result.map((model) => model.id)).toEqual(['deepseek-v4-pro']);
     });
@@ -85,13 +85,13 @@ describe('Default model configuration', () => {
     expect(match!.enabled, `DEFAULT_PROVIDER "${DEFAULT_PROVIDER}" is not enabled`).toBe(true);
   });
 
-  it('DEFAULT_MODEL should be enabled in LOBE_DEFAULT_MODEL_LIST', () => {
-    const match = LOBE_DEFAULT_MODEL_LIST.find(
+  it('DEFAULT_MODEL should be enabled in NORTHCX_DEFAULT_MODEL_LIST', () => {
+    const match = NORTHCX_DEFAULT_MODEL_LIST.find(
       (m) => m.id === DEFAULT_MODEL && m.providerId === DEFAULT_PROVIDER,
     );
     expect(
       match,
-      `DEFAULT_MODEL "${DEFAULT_PROVIDER}/${DEFAULT_MODEL}" not found in LOBE_DEFAULT_MODEL_LIST`,
+      `DEFAULT_MODEL "${DEFAULT_PROVIDER}/${DEFAULT_MODEL}" not found in NORTHCX_DEFAULT_MODEL_LIST`,
     ).toBeDefined();
     expect(
       match!.enabled,
@@ -99,11 +99,11 @@ describe('Default model configuration', () => {
     ).toBe(true);
   });
 
-  it('DEFAULT_MINI_MODEL should be enabled in LOBE_DEFAULT_MODEL_LIST', () => {
-    const match = LOBE_DEFAULT_MODEL_LIST.find((m) => m.id === DEFAULT_MINI_MODEL);
+  it('DEFAULT_MINI_MODEL should be enabled in NORTHCX_DEFAULT_MODEL_LIST', () => {
+    const match = NORTHCX_DEFAULT_MODEL_LIST.find((m) => m.id === DEFAULT_MINI_MODEL);
     expect(
       match,
-      `DEFAULT_MINI_MODEL "${DEFAULT_MINI_MODEL}" not found in LOBE_DEFAULT_MODEL_LIST`,
+      `DEFAULT_MINI_MODEL "${DEFAULT_MINI_MODEL}" not found in NORTHCX_DEFAULT_MODEL_LIST`,
     ).toBeDefined();
     expect(match!.enabled, `DEFAULT_MINI_MODEL "${DEFAULT_MINI_MODEL}" is not enabled`).toBe(true);
   });

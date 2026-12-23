@@ -8,7 +8,7 @@ import { TopicShareModel } from '@/database/models/topicShare';
 import { TopicRepository } from '@/database/repositories/topic';
 import { type ImportTopicParams, TopicImporterRepo } from '@/database/repositories/topicImporter';
 import { agents, messagePlugins, messages, topics } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { notShareVisitorMessage } from '@/database/utils/shareVisitor';
 import { appEnv } from '@/envs/app';
 import {
@@ -69,7 +69,7 @@ const compact = <T extends Record<string, unknown>>(value: T) =>
  * visitor's topic.
  */
 export class TopicBranchService extends BaseService {
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
   }
 

@@ -272,7 +272,7 @@ describe('matchLLMRubric', () => {
       actual: 'Saved your workout habits.',
       context: {
         ...context,
-        judgeEvidence: 'Tool calls:\n1. lobe-user-memory.addPreferenceMemory',
+        judgeEvidence: 'Tool calls:\n1. northcx-user-memory.addPreferenceMemory',
       },
       rubric: rubric({ criteria: 'Must call the memory tool to save the habits' }),
     });
@@ -280,7 +280,7 @@ describe('matchLLMRubric', () => {
     const payload = mockGenerateObject.mock.calls[0][0];
     const userMsg = payload.messages.find((m) => m.role === 'user')!;
     expect(userMsg.content).toContain('[Evidence]');
-    expect(userMsg.content).toContain('lobe-user-memory.addPreferenceMemory');
+    expect(userMsg.content).toContain('northcx-user-memory.addPreferenceMemory');
   });
 
   it('should omit the evidence section when there is none', async () => {

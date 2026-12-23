@@ -1,12 +1,12 @@
 import type { DeviceAttachment } from '@northcx/builtin-tool-remote-device';
 import type {
   AgentGroupConfig,
-  LobeToolManifest,
+  NorthCXToolManifest,
   ToolExecutor,
   ToolsEngine,
   ToolSource,
 } from '@northcx/context-engine';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type {
   ChatTopicBotContext,
   EvalConnectorSnapshots,
@@ -35,7 +35,7 @@ export interface ToolDiscoveryDeps {
   composioService: ComposioService;
   connectorModel: ConnectorModel;
   connectorToolModel: ConnectorToolModel;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   getMarketService: () => Promise<MarketService>;
   messageModel: MessageModel;
   pluginModel: PluginModel;
@@ -83,7 +83,7 @@ export interface ToolDiscoveryResult {
   activeDeviceScope?: 'personal' | 'workspace';
   agentPlugins: string[];
   builtinModels: Awaited<ReturnType<typeof loadModels>>;
-  composioManifests: LobeToolManifest[];
+  composioManifests: NorthCXToolManifest[];
   /** The agent's own plugin choice for this run's tool mode, before any run-level additions. */
   configuredPluginIds: string[];
   connectorManifests: ReturnType<typeof buildConnectorManifests>;
@@ -108,10 +108,10 @@ export interface ToolDiscoveryResult {
   hasAgentDocuments: boolean;
   hasEnabledKnowledgeBases: boolean;
   implicitBuiltinSkillIds?: readonly string[];
-  lobehubSkillManifests: LobeToolManifest[];
   /** Model facts read once for the whole operation; see {@link FrozenModelFacts}. */
   modelFacts: FrozenModelFacts;
   modelMediaCapabilities: Pick<ModelAbilities, 'audio' | 'video' | 'vision'>;
+  northcxSkillManifests: NorthCXToolManifest[];
   onlineDevices: DeviceAttachment[];
   operationAgentGroup?: AgentGroupConfig;
   searchDecision: ReturnType<typeof resolveServerSearchDecision>;

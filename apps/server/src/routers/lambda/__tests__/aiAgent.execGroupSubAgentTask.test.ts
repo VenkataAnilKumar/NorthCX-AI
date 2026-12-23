@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { agents, chatGroups, sessions, topics } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { TRPCError } from '@trpc/server';
@@ -24,7 +24,7 @@ const subAgentLaunchResponse = () => ({
 });
 
 // Mock getServerDB to return our test database instance
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
@@ -56,7 +56,7 @@ vi.mock('@/server/services/aiChat', () => ({
 }));
 
 describe('aiAgentRouter.execSubAgentTask', () => {
-  let serverDB: LobeChatDatabase;
+  let serverDB: NorthCXDatabase;
   let userId: string;
   let testAgentId: string;
   let testGroupId: string;

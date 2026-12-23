@@ -13,7 +13,7 @@ import {
   convertTextToSpeechUsage,
   countTextToSpeechCharacters,
 } from '../../core/usageConverters/tts';
-import type { ILobeAgentRuntimeErrorType } from '../../types/error';
+import type { INorthCXAgentRuntimeErrorType } from '../../types/error';
 import type {
   TextToSpeechOptions,
   TextToSpeechPayload,
@@ -26,7 +26,7 @@ import { getModelPricing } from '../../utils/getModelPricing';
 import type { ModelIdMappingOptions } from '../../utils/modelIdMapping';
 import { resolveMappedModelId } from '../../utils/modelIdMapping';
 
-const log = createDebug('lobe-tts:doubaospeech');
+const log = createDebug('northcx-tts:doubaospeech');
 
 export const DEFAULT_DOUBAO_SPEECH_BASE_URL = 'https://openspeech.bytedance.com';
 
@@ -67,7 +67,7 @@ export interface DoubaoSpeechOptions
 class DoubaoSpeechError extends Error {
   constructor(
     message: string,
-    readonly errorType: ILobeAgentRuntimeErrorType,
+    readonly errorType: INorthCXAgentRuntimeErrorType,
     readonly detail?: Record<string, unknown>,
   ) {
     super(message);
@@ -206,7 +206,7 @@ interface DoubaoSpeechFrame {
 const classifyDoubaoSpeechError = (
   httpStatus: number,
   message: string,
-): ILobeAgentRuntimeErrorType => {
+): INorthCXAgentRuntimeErrorType => {
   if (/quota exceeded for types:\s*concurrency|too many requests|rate limit/i.test(message))
     return AgentRuntimeErrorType.RateLimitExceeded;
   if (/quota exceeded|insufficient|balance|arrear|欠费|余额/i.test(message))
@@ -227,7 +227,7 @@ const classifyDoubaoSpeechError = (
 };
 
 /** Extra guidance for errors whose upstream wording is not actionable on its own. */
-const errorHint = (errorType: ILobeAgentRuntimeErrorType, message: string) => {
+const errorHint = (errorType: INorthCXAgentRuntimeErrorType, message: string) => {
   if (/mismatched with speaker/i.test(message))
     return 'The voice does not belong to this model version, or the Doubao Speech 2.0 service is not enabled for the account.';
   if (errorType === AgentRuntimeErrorType.PermissionDenied)
@@ -359,9 +359,9 @@ export const readDoubaoSpeechFrames = (
   return { audio: audio.buffer, textWords };
 };
 
-/** Opaque per-user id for `user.uid`, so the raw LobeHub user id never leaves the server. */
+/** Opaque per-user id for `user.uid`, so the raw NorthCX user id never leaves the server. */
 const hashUid = async (user?: string) => {
-  if (!user) return 'lobehub';
+  if (!user) return 'northcx';
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(user));
   return Array.from(new Uint8Array(digest).slice(0, 16), (byte) =>
     byte.toString(16).padStart(2, '0'),

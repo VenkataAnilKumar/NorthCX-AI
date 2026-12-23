@@ -5,7 +5,7 @@ import type {
 } from '@northcx/types';
 import debug from 'debug';
 
-const log = debug('lobe-hetero:uncommitted-changes');
+const log = debug('northcx-hetero:uncommitted-changes');
 
 /** How long a send waits for the working tree to be read; a slower answer gets no hint. */
 export const UNCOMMITTED_PROBE_TIMEOUT_MS = 3000;
@@ -84,7 +84,7 @@ export const readUncommittedChanges = async (
  * What the agent is told about {@link UncommittedChanges}: work in a worktree
  * of its own, and leave the existing changes alone. Rides the turn's system
  * context — the text every CLI, Claude Code included, receives before the
- * prompt; the LobeHub plugin skill is a fixed file read on demand, so it cannot
+ * prompt; the NorthCX plugin skill is a fixed file read on demand, so it cannot
  * carry a per-turn warning.
  */
 export const formatUncommittedChangesContext = ({ count, path: rawPath }: UncommittedChanges) => {

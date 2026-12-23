@@ -186,7 +186,7 @@ describe('GatewayHttpClient', () => {
 
       const result = await client.executeToolCall(
         { userId: 'user-1' },
-        { apiName: 'navigate', arguments: '{}', identifier: 'lobe-browser' },
+        { apiName: 'navigate', arguments: '{}', identifier: 'northcx-browser' },
       );
 
       expect(result).toEqual({
@@ -808,7 +808,7 @@ describe('GatewayHttpClient', () => {
         homePath: '/home/test',
         musicPath: '/home/test/Music',
         picturesPath: '/home/test/Pictures',
-        userDataPath: '/home/test/.lobehub',
+        userDataPath: '/home/test/.northcx',
         videosPath: '/home/test/Videos',
         workingDirectory: '/home/test',
       };
@@ -929,7 +929,7 @@ describe('GatewayHttpClient', () => {
     it('creates a tunnel and folds the hostname into the registration', async () => {
       mockFetch({
         json: vi.fn().mockResolvedValue({
-          hostname: '3000--abcdefgh.lobe.sh',
+          hostname: '3000--abcdefgh.tunnel.example.com',
           registration: {
             createdAt: 1,
             createdBy: 'user-1',
@@ -949,7 +949,10 @@ describe('GatewayHttpClient', () => {
         principal: 'user:user-1',
       });
 
-      expect(result).toMatchObject({ hostname: '3000--abcdefgh.lobe.sh', slug: 'abcdefgh' });
+      expect(result).toMatchObject({
+        hostname: '3000--abcdefgh.tunnel.example.com',
+        slug: 'abcdefgh',
+      });
       expect(fetch).toHaveBeenCalledWith(
         'https://gateway.test.com/api/admin/tunnels',
         expect.objectContaining({ method: 'POST' }),

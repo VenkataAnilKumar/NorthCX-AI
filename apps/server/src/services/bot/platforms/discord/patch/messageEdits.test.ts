@@ -51,7 +51,7 @@ const makeBot = (deps: { claim?: boolean; initiated?: boolean } = {}) => {
 const message = (overrides: Record<string, unknown> = {}) => ({
   author: { id: 'user-1' },
   channel_id: 'chan-1',
-  content: '现在lobehub没有动态和works这两个feature吧 <@app-1>',
+  content: '现在northcx没有动态和works这两个feature吧 <@app-1>',
   edited_timestamp: '2026-10-28T02:21:00.000Z',
   guild_id: 'guild-1',
   id: 'msg-1',

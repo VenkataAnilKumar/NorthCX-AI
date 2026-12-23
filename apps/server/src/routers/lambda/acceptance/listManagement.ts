@@ -8,7 +8,7 @@ import { ProjectModel } from '@/database/models/project';
 import { VerifyRunModel } from '@/database/models/verifyRun';
 import type { AcceptanceItem } from '@/database/schemas/verify';
 import { acceptances } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { isUuid } from '@/database/utils/uuid';
 import { router } from '@/libs/trpc/lambda';
 import { FileService } from '@/server/services/file';
@@ -51,7 +51,7 @@ const acceptanceListFiltersSchema = z.object({
 const withManageFlag = async <
   T extends Pick<AcceptanceItem, 'id' | 'userId' | 'visibility' | 'workspaceId'>,
 >(
-  ctx: { serverDB: LobeChatDatabase; userId: string },
+  ctx: { serverDB: NorthCXDatabase; userId: string },
   rows: T[],
 ): Promise<Array<T & { canManage: boolean }>> => {
   const manageable = new Set((await filterManageableAcceptances(ctx, rows)).map((row) => row.id));

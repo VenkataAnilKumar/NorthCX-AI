@@ -4,7 +4,7 @@ const FILE_PROXY_PATH = /^\/f\/[\w-]+$/;
  * Point a `/f/:id` file-proxy URL at the current origin before fetching it.
  *
  * The server builds proxy URLs from `APP_URL`, which can differ from the host the
- * SPA runs on (e.g. `app.lobehub.com` vs `lobehub.com`). The proxy answers with a
+ * SPA runs on (e.g. `app.example.com` vs `example.com`). The proxy answers with a
  * 302 to signed storage and sends no CORS headers, so a cross-origin `fetch` of it
  * fails. Same-origin, the redirect keeps the page Origin, which bucket CORS allows.
  */

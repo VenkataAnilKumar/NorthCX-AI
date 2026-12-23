@@ -14,7 +14,7 @@ import { addGitWorktree, listGitWorktrees } from '../worktrees';
 const git = (cwd: string, ...args: string[]): string =>
   execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
 
-const initRepo = async (parent: string, name = 'lobehub'): Promise<string> => {
+const initRepo = async (parent: string, name = 'northcx'): Promise<string> => {
   const dir = path.join(parent, name);
   await mkdir(dir, { recursive: true });
   execFileSync('git', ['-c', 'init.defaultBranch=main', 'init'], { cwd: dir });
@@ -28,11 +28,11 @@ const initRepo = async (parent: string, name = 'lobehub'): Promise<string> => {
 };
 
 /**
- * The `~/.lobehub/worktrees/<repoKey>/<branchFolder>` shape `deriveWorktreePath`
+ * The `~/.northcx/worktrees/<repoKey>/<branchFolder>` shape `deriveWorktreePath`
  * (`@northcx/types`, which owns the repo-key hash) hands the device.
  */
 const deriveWorktreePath = (sourcePath: string, branch: string, hash = '0000beef'): string =>
-  `${home}/.lobehub/worktrees/${path.basename(sourcePath)}-${hash}/${branch.replaceAll('/', '-') || 'worktree'}`;
+  `${home}/.northcx/worktrees/${path.basename(sourcePath)}-${hash}/${branch.replaceAll('/', '-') || 'worktree'}`;
 
 let home: string;
 let code: string;
@@ -50,13 +50,13 @@ afterEach(async () => {
 });
 
 describe('addGitWorktree', () => {
-  it('creates the worktree and its missing parent folders under ~/.lobehub/worktrees', async () => {
+  it('creates the worktree and its missing parent folders under ~/.northcx/worktrees', async () => {
     const worktreePath = deriveWorktreePath(repo, 'feat/x');
     const result = await addGitWorktree({ branch: 'feat/x', path: repo, worktreePath });
 
     expect(result.success).toBe(true);
     expect(
-      result.worktreePath?.startsWith(path.join(home, '.lobehub', 'worktrees') + path.sep),
+      result.worktreePath?.startsWith(path.join(home, '.northcx', 'worktrees') + path.sep),
     ).toBe(true);
     expect(path.basename(result.worktreePath!)).toBe('feat-x');
     expect(await getGitBranch(result.worktreePath!)).toEqual({ branch: 'feat/x' });
@@ -81,7 +81,7 @@ describe('addGitWorktree', () => {
   });
 
   it('still lists an existing sibling worktree next to new central ones', async () => {
-    const sibling = path.join(code, 'lobehub-legacy');
+    const sibling = path.join(code, 'northcx-legacy');
     git(repo, 'worktree', 'add', '-b', 'legacy', sibling);
 
     const result = await addGitWorktree({
@@ -129,15 +129,15 @@ describe('addGitWorktree', () => {
   });
 
   it('reports an unwritable worktree root', async () => {
-    // A file where the `.lobehub` folder should be makes the mkdir fail even
+    // A file where the `.northcx` folder should be makes the mkdir fail even
     // when the tests run as root (where permission bits are ignored).
-    await writeFile(path.join(home, '.lobehub'), '');
+    await writeFile(path.join(home, '.northcx'), '');
     const worktreePath = deriveWorktreePath(repo, 'feat/x');
 
     const result = await addGitWorktree({ branch: 'feat/x', path: repo, worktreePath });
 
     expect(result.success).toBe(false);
-    expect(result.error).toMatch(/^Cannot create worktree folder .*\.lobehub.*: E[A-Z]+$/);
+    expect(result.error).toMatch(/^Cannot create worktree folder .*\.northcx.*: E[A-Z]+$/);
     expect(git(repo, 'branch', '--list', 'feat/x')).toBe('');
   });
 
@@ -158,7 +158,7 @@ describe('addGitWorktree', () => {
  */
 describe('addGitWorktree retrying an app-created worktree', () => {
   const ownerToken = 'first-send-owner-token';
-  const branch = 'lobehub/202612121416-silky-acorn';
+  const branch = 'northcx/202612121416-silky-acorn';
 
   const request = () => ({
     branch,
@@ -219,15 +219,15 @@ describe('addGitWorktree retrying an app-created worktree', () => {
     // git refuses the start point before creating any branch: nothing is left to resume.
     const other = {
       ...request(),
-      branch: 'lobehub/other',
-      worktreePath: deriveWorktreePath(repo, 'lobehub/other'),
+      branch: 'northcx/other',
+      worktreePath: deriveWorktreePath(repo, 'northcx/other'),
     };
     await expect(addGitWorktree({ ...other, startPoint: 'no-such-branch' })).resolves.toMatchObject(
       {
         success: false,
       },
     );
-    expect(await readPendingBranchReceipt(repo, 'lobehub/other')).toBeUndefined();
+    expect(await readPendingBranchReceipt(repo, 'northcx/other')).toBeUndefined();
   });
 
   it('moves a leftover branch up to a start point that advanced since', async () => {

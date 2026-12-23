@@ -10,7 +10,7 @@ import { buildAnthropicInitialUsage } from '../../usageConverters/anthropic';
 import { withUsageCost } from '../../usageConverters/utils/withUsageCost';
 import { buildAnthropicMessages, buildAnthropicTools } from './messages';
 
-const log = debug('lobe-model-runtime:anthropic:generate-object');
+const log = debug('northcx-model-runtime:anthropic:generate-object');
 
 export interface AnthropicGenerateObjectConfig {
   /**

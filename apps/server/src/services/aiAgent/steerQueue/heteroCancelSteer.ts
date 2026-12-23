@@ -8,7 +8,7 @@ import type { HeteroSteerDelivery } from './hetero';
 import { sendHeteroControl } from './heteroControl';
 import { findOwnLiveRuns } from './liveRuns';
 
-const log = debug('lobe-server:steer-queue:hetero-cancel');
+const log = debug('northcx-server:steer-queue:hetero-cancel');
 
 export const HETERO_CANCEL_STEER_COMMAND = 'cancel_steer';
 

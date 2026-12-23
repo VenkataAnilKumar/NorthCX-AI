@@ -16,7 +16,7 @@ import { useTranslation } from 'react-i18next';
 
 import { AGENT_SHARE_ALLOWED_PROVIDERS } from '@/business/agent-share';
 import { useAgentShareSupported } from '@/business/client/useAgentShareSupported';
-import { ModelIcon } from '@/components/LobeIcons';
+import { ModelIcon } from '@/components/NorthCXIcons';
 import { ICON_SIZE } from '@/const/iconSize';
 import { FORM_STYLE } from '@/const/layoutTokens';
 import AgentDriverSelect from '@/features/AgentDriver';
@@ -90,7 +90,7 @@ const EngineEditor = memo(() => {
   const [savingLaunchSource, setSavingLaunchSource] = useState(false);
   const showLaunchSource = heterogeneousProvider?.type === 'claude-code';
 
-  // Whether Claude Code reports LobeHub as its launcher is a trait of the engine, not of the
+  // Whether Claude Code reports NorthCX as its launcher is a trait of the engine, not of the
   // machine it runs on, so it sits with the engine's other rows.
   const updateLaunchSource = async (enabled: boolean) => {
     if (!canEdit || savingLaunchSource || heterogeneousProvider?.type !== 'claude-code') return;

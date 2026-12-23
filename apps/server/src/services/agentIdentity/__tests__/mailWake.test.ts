@@ -15,7 +15,7 @@ import {
   signalDecisions,
   users,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import type * as AgentIdentityProviders from '../providers';
 
@@ -32,7 +32,7 @@ import type * as AgentIdentityProviders from '../providers';
  *  - the QStash signature check on the flush route.
  */
 
-const holder = vi.hoisted(() => ({ db: undefined as unknown as LobeChatDatabase }));
+const holder = vi.hoisted(() => ({ db: undefined as unknown as NorthCXDatabase }));
 vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: async () => holder.db }));
 
 const runs = vi.hoisted(() => [] as Array<{ params: any; userId: string }>);
@@ -102,12 +102,12 @@ const { default: agentApp } = await import('@/server/router-hono/agent');
 const { MAIL_WAKE_PIPELINE_VERSION } = await import('../wake/policies');
 const { INBOUND_WAKE_LIMITS } = await import('../inbound');
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 holder.db = serverDB;
 
 const userId = 'mail-wake-user';
 const agentId = 'mail-wake-agent';
-const ADDRESS = 'arvin-agent@lobe.id';
+const ADDRESS = 'arvin-agent@mail.example.com';
 const WEBHOOK_SECRET = 'whsec_mail_wake';
 
 interface MailFixture {
@@ -281,7 +281,7 @@ describe('mail wake — the default rules', () => {
     const stranger = await deliver('m_stranger', {
       from: 'pitch@growth-mate.org',
       messageId: '<pitch@growth-mate.org>',
-      subject: 'LobeHub x Coupler?',
+      subject: 'NorthCX x Coupler?',
     });
     const robot = await deliver('m_robot', {
       from: 'no-reply@github.com',
@@ -309,7 +309,7 @@ describe('mail wake — the default rules', () => {
 
 describe('mail wake — with listed senders', () => {
   beforeEach(async () => {
-    await setWake({ digestMinutes: 30, mode: 'on', wakeSenders: ['@lobehub.com'] });
+    await setWake({ digestMinutes: 30, mode: 'on', wakeSenders: ['@example.com'] });
   });
 
   it('holds a stranger for the digest and books one flush per window', async () => {
@@ -321,7 +321,7 @@ describe('mail wake — with listed senders', () => {
     await deliver('m_pitch_2', {
       from: 'katherine@llmapi.ai',
       messageId: '<p2@llmapi.ai>',
-      subject: 'LLM API costs at LobeHub',
+      subject: 'LLM API costs at NorthCX',
     });
 
     expect(first.status).toBe(200);
@@ -343,8 +343,8 @@ describe('mail wake — with listed senders', () => {
 
   it('wakes at once for a listed sender', async () => {
     const result = await deliver('m_team', {
-      from: 'Jianwen.Liao@lobehub.com',
-      messageId: '<aws@lobehub.com>',
+      from: 'Jianwen.Liao@example.com',
+      messageId: '<aws@example.com>',
       subject: 'AWS migration plan',
     });
 
@@ -432,8 +432,8 @@ describe('mail wake — past the wake budget', () => {
     for (let i = 0; i <= INBOUND_WAKE_LIMITS.perSender; i++) {
       results.push(
         await deliver(`m_flood_${i}`, {
-          from: 'ceo@lobehub.com',
-          messageId: `<flood-${i}@lobehub.com>`,
+          from: 'ceo@example.com',
+          messageId: `<flood-${i}@example.com>`,
           subject: `Update ${i}`,
         }),
       );
@@ -442,7 +442,7 @@ describe('mail wake — past the wake budget', () => {
   };
 
   it('holds the overflow for the digest', async () => {
-    await setWake({ mode: 'on', wakeSenders: ['@lobehub.com'] });
+    await setWake({ mode: 'on', wakeSenders: ['@example.com'] });
 
     const results = await flood();
 
@@ -456,7 +456,7 @@ describe('mail wake — past the wake budget', () => {
 
   it('drops the overflow when the deployment has no digest', async () => {
     queue.local = true;
-    await setWake({ mode: 'on', wakeSenders: ['@lobehub.com'] });
+    await setWake({ mode: 'on', wakeSenders: ['@example.com'] });
 
     const results = await flood();
 
@@ -474,8 +474,8 @@ describe('mail wake — off', () => {
     await setWake({ mode: 'off' });
 
     const result = await deliver('m_off', {
-      from: 'ceo@lobehub.com',
-      messageId: '<off@lobehub.com>',
+      from: 'ceo@example.com',
+      messageId: '<off@example.com>',
       subject: 'Anything',
     });
 
@@ -498,7 +498,7 @@ describe('mail digest flush', () => {
     await deliver('m_d2', {
       from: 'hidde@tryboxd.com',
       messageId: '<d2@tryboxd.com>',
-      subject: 'lobehub + boxd',
+      subject: 'northcx + boxd',
     });
   });
 
@@ -522,7 +522,7 @@ describe('mail digest flush', () => {
     expect(own).toContain('2 messages arrived');
     expect(own).not.toContain('launchdriftcloud');
     expect(fenced.startsWith('<untrusted_inbox>')).toBe(true);
-    expect(fenced.indexOf('Agent workloads')).toBeLessThan(fenced.indexOf('lobehub + boxd'));
+    expect(fenced.indexOf('Agent workloads')).toBeLessThan(fenced.indexOf('northcx + boxd'));
 
     const rows = await inboxRows();
     expect(rows.every((row) => row.readAt !== null && row.topicId === 'tpc_mail_wake_1')).toBe(

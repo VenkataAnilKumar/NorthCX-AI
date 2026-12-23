@@ -2,7 +2,7 @@ import {
   DEFAULT_SEARCH_USER_MEMORY_TOP_K,
   DEFAULT_USER_MEMORY_EMBEDDING_MODEL_ITEM,
 } from '@northcx/const';
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import type { SearchMemoryResult } from '@northcx/types';
 import { searchMemorySchema } from '@northcx/types';
 import { z } from 'zod';
@@ -51,7 +51,7 @@ const EMPTY_SEARCH_RESULT: SearchMemoryResult = {
 type MemorySearchContext = {
   memoryModel: UserMemoryModel;
   memoryEffort: MemoryEffort;
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
 };
 

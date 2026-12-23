@@ -152,7 +152,7 @@ describe('computeChatPricing', () => {
     });
   });
 
-  describe('LobeHub-hosted DeepSeek', () => {
+  describe('NorthCX-hosted DeepSeek', () => {
     interface HostedPricingCase {
       expectedCredits: Record<string, number>;
       expectedUnits: Pricing['units'];
@@ -243,7 +243,7 @@ describe('computeChatPricing', () => {
     ] satisfies HostedPricingCase[];
 
     it.each(hostedPricingCases)(
-      'applies LobeHub-hosted official pricing for $modelId',
+      'applies NorthCX-hosted official pricing for $modelId',
       ({ expectedCredits, expectedUnits }) => {
         const pricing: Pricing = { units: expectedUnits };
 

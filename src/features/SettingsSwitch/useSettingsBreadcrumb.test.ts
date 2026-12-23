@@ -24,7 +24,7 @@ const groups: ScopedSettingsGroup[] = [
   { items: [{ key: 'general' }, { key: 'members' }], scope: 'space' },
 ];
 
-const workspace = { kind: 'workspace', name: 'LobeHub' } as const;
+const workspace = { kind: 'workspace', name: 'NorthCX' } as const;
 const tabUrl = (tab: string) => `/acme/settings/${tab}`;
 
 afterEach(() => {
@@ -45,7 +45,7 @@ describe('useSettingsBreadcrumb', () => {
       }),
     );
 
-    expect(result.current).toEqual([{ href: '/acme/settings/general', title: 'LobeHub Settings' }]);
+    expect(result.current).toEqual([{ href: '/acme/settings/general', title: 'NorthCX Settings' }]);
   });
 
   it('puts account settings under the space, whose root leads back to the tab left', () => {
@@ -65,7 +65,7 @@ describe('useSettingsBreadcrumb', () => {
     );
 
     expect(result.current).toEqual([
-      { href: '/acme/settings/members', title: 'LobeHub Settings' },
+      { href: '/acme/settings/members', title: 'NorthCX Settings' },
       { href: '/acme/settings/appearance', title: 'Account Settings' },
     ]);
   });

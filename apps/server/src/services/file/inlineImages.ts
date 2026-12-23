@@ -1,5 +1,5 @@
 import { isModelImageFileType } from '@/database/models/message/attachments';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { extractFinalReplyImageUrls } from '@/server/services/agentRuntime/finalReplyImages';
 
 import { resolveFileIdsFromUrls } from './extractFileIdsFromEditorData';
@@ -31,7 +31,7 @@ export interface InlineImage {
  * already delivered as attachments.
  */
 export const resolveInlineImages = async (
-  ctx: { db: LobeChatDatabase; userId: string; workspaceId?: string | null },
+  ctx: { db: NorthCXDatabase; userId: string; workspaceId?: string | null },
   markdown: string | null | undefined,
   excludeIds: Iterable<string> = [],
 ): Promise<InlineImage[]> => {

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { randomUUID } from 'node:crypto';
 
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import {
   agents,
   tasks,
@@ -21,10 +21,10 @@ import { taskRunMetadata } from '@/server/services/taskRunner/runProvenance';
 
 import { ATTACHED_CREDENTIALS_FIELD, coveredByApprovalPolicy } from '../policy';
 
-const TOOL_KEY = 'lobe-creds/authorizeDeviceCredential';
+const TOOL_KEY = 'northcx-creds/authorizeDeviceCredential';
 const headless = { approvalMode: 'headless' } as const;
 
-let db: LobeChatDatabase;
+let db: NorthCXDatabase;
 const userId = randomUUID();
 const otherUserId = randomUUID();
 const agentId = randomUUID();

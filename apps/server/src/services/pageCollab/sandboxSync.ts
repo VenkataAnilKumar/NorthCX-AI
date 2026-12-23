@@ -45,8 +45,8 @@ export const wrapPageCommand = (
   nonce: string,
   pageDir = PAGE_DIR,
 ) => {
-  const tag = `__LOBE_PAGE_${nonce}`;
-  const marker = `__LOBE_SYNC_${nonce}`;
+  const tag = `__NORTHCX_PAGE_${nonce}`;
+  const marker = `__NORTHCX_SYNC_${nonce}`;
   return [
     `__P=${pageDir}; mkdir -p "$__P/.orig" "$__P/.meta"`,
     heredoc('$__P/doc.xml', files.xml, tag),
@@ -54,14 +54,14 @@ export const wrapPageCommand = (
     heredoc('$__P/.meta/outline', files.outline, tag),
     'cp "$__P/doc.xml" "$__P/title" "$__P/.orig/"',
     `(\n${command}\n)`,
-    '__lobe_rc=$?',
+    '__northcx_rc=$?',
     `for __f in ${SYNCED_FILES.join(' ')}; do`,
     `  if [ ! -f "$__P/$__f" ]; then printf '\\n%s\\n' "${marker}_DELETED_$__f";`,
     `  elif [ "$(cksum < "$__P/$__f")" != "$(cksum < "$__P/.orig/$__f")" ]; then`,
     `    printf '\\n%s\\n' "${marker}_BEGIN_$__f"; base64 < "$__P/$__f"; printf '%s\\n' "${marker}_END_$__f";`,
     '  fi',
     'done',
-    'exit $__lobe_rc',
+    'exit $__northcx_rc',
   ].join('\n');
 };
 
@@ -72,7 +72,7 @@ export interface ParsedPageOutput {
 }
 
 export const parsePageOutput = (output: string, nonce: string): ParsedPageOutput => {
-  const marker = `__LOBE_SYNC_${nonce}`;
+  const marker = `__NORTHCX_SYNC_${nonce}`;
   const changed: ParsedPageOutput['changed'] = {};
   const deleted: SyncedFile[] = [];
   let rest = output;

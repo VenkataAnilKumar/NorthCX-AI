@@ -7,7 +7,7 @@ import {
   falInputSchemaToVideoParameters,
 } from './schema';
 
-const log = debug('lobe-image:fal:catalog');
+const log = debug('northcx-image:fal:catalog');
 
 // https://fal.ai/docs/platform-apis/v1/models
 const FAL_MODELS_API = 'https://api.fal.ai/v1/models';

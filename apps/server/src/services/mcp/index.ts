@@ -19,7 +19,7 @@ import {
   type CheckMcpInstallResult,
   ConnectorErrorCode,
   type CustomPluginMetadata,
-  type LobeChatPluginApi,
+  type NorthCXPluginApi,
   type ToolManifest,
   type ToolManifestSettings,
 } from '@northcx/types';
@@ -56,7 +56,7 @@ import {
 } from './contentProcessor';
 import { mcpSystemDepsCheckService } from './deps';
 
-const log = debug('lobe-mcp:service');
+const log = debug('northcx-mcp:service');
 
 interface MCPConnectionLogMetadata {
   origin?: string;
@@ -96,7 +96,7 @@ const toMCPConnectionTRPCError = (error: unknown, message: string) => {
     cause: error,
     code:
       // These credentials belong to the upstream MCP, not the signed-in
-      // LobeHub user. A 401 here would trigger the client's global logout.
+      // NorthCX user. A 401 here would trigger the client's global logout.
       type === 'AUTHORIZATION_ERROR'
         ? 'FORBIDDEN'
         : // The configured URL is refused by policy. Not a 403: clients read a
@@ -111,7 +111,7 @@ const toMCPConnectionTRPCError = (error: unknown, message: string) => {
 };
 
 /**
- * The LobeHub account a cached MCP session belongs to. A session carries
+ * The NorthCX account a cached MCP session belongs to. A session carries
  * server-side state (`Mcp-Session-Id`), so it is only reused for the same
  * user and workspace, even when the connection params are identical.
  */
@@ -249,14 +249,14 @@ export class MCPService {
   // --- MCP Interaction ---
 
   // listTools now accepts MCPClientParams
-  async listTools(params: MCPClientParams, owner: McpSessionOwner): Promise<LobeChatPluginApi[]> {
+  async listTools(params: MCPClientParams, owner: McpSessionOwner): Promise<NorthCXPluginApi[]> {
     return this.withSessionRetry(
       params,
       'listing tools',
       async (client) => {
         const result = await client.listTools();
         log(`Tools listed successfully, result count: %d`, result.length);
-        return this.transformMCPToolToLobeAPI(result);
+        return this.transformMCPToolToNorthCXAPI(result);
       },
       { owner },
     );
@@ -666,7 +666,7 @@ export class MCPService {
     metadata?: CustomPluginMetadata,
     { mcpApps = false }: { mcpApps?: boolean } = {},
   ): ToolManifest {
-    const tools = this.transformMCPToolToLobeAPI(rawTools, mcpApps);
+    const tools = this.transformMCPToolToNorthCXAPI(rawTools, mcpApps);
 
     return {
       api: tools,
@@ -705,7 +705,7 @@ export class MCPService {
     const manifest = await client.listManifests();
 
     const identifier = params.name;
-    const api = manifest.tools ? this.transformMCPToolToLobeAPI(manifest.tools, mcpApps) : [];
+    const api = manifest.tools ? this.transformMCPToolToNorthCXAPI(manifest.tools, mcpApps) : [];
 
     return {
       api,
@@ -793,8 +793,8 @@ export class MCPService {
    * leaves out "model" exist only for their view, which calls them through the
    * MCP session, so they never enter the manifest.
    */
-  private transformMCPToolToLobeAPI = (data: McpTool[], enabled = false) =>
-    this.toLobeApi(data.filter((tool) => isToolVisibleToModel(tool, enabled)));
+  private transformMCPToolToNorthCXAPI = (data: McpTool[], enabled = false) =>
+    this.toNorthCXApi(data.filter((tool) => isToolVisibleToModel(tool, enabled)));
 
   /**
    * MCP Apps: what a plugin's views may call beyond its model-facing `api`,
@@ -809,13 +809,13 @@ export class MCPService {
 
     return {
       ...(enabled && { mcpAppEntrypoints: getMcpAppEntrypoints(data, true) }),
-      ...(appOnlyTools.length > 0 && { mcpAppOnlyApi: this.toLobeApi(appOnlyTools) }),
+      ...(appOnlyTools.length > 0 && { mcpAppOnlyApi: this.toNorthCXApi(appOnlyTools) }),
       ...(modelOnlyToolNames.length > 0 && { mcpModelOnlyTools: modelOnlyToolNames }),
     };
   };
 
-  private toLobeApi = (data: McpTool[]) =>
-    data.map<LobeChatPluginApi>((item) => ({
+  private toNorthCXApi = (data: McpTool[]) =>
+    data.map<NorthCXPluginApi>((item) => ({
       // Assuming identifier is the unique name/id
       description: item.description,
       name: item.name,

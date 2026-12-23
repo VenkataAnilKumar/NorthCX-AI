@@ -44,9 +44,9 @@ describe('agentDocumentRouter.getSkill', () => {
   it('reads the managed skill with its SKILL.md for this agent', async () => {
     const skill = {
       bundle: { agentDocumentId: 'agd-bundle', documentId: 'docs_bundle' },
-      content: '---\nname: lobe-marker-cleanup\n---\nBody',
+      content: '---\nname: northcx-marker-cleanup\n---\nBody',
       index: { agentDocumentId: 'agd-index', documentId: 'docs_index' },
-      name: 'lobe-marker-cleanup',
+      name: 'northcx-marker-cleanup',
     };
     mocks.getSkill.mockResolvedValue(skill);
 

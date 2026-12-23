@@ -21,8 +21,8 @@ const styles = stylex.create({
   meta: { flex: 'none', fontSize: cssVar.fontSizeSM, color: cssVar.colorTextTertiary },
   row: {
     cursor: 'pointer',
-    paddingBlock: densityTokens['--lobe-density-content-gap'],
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingBlock: densityTokens['--northcx-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderRadius: cssVar.borderRadius,
     transition: 'background 0.15s ease',
     backgroundColor: { 'default': null, ':hover': cssVar.colorFillTertiary },

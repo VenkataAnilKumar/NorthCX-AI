@@ -43,7 +43,7 @@ describe('GET /oidc/extension-sign-in/[uid]', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.authEnv.ENABLE_OIDC = true;
-    mocks.getInteractionDetails.mockResolvedValue(loginFor('lobehub-acceptance-extension'));
+    mocks.getInteractionDetails.mockResolvedValue(loginFor('northcx-acceptance-extension'));
     mocks.getUserAuth.mockResolvedValue({ userId: 'user_1' });
     mocks.getInteractionResult.mockResolvedValue('http://internal-host/oidc/auth/uid-1?x=1');
   });
@@ -76,11 +76,11 @@ describe('GET /oidc/extension-sign-in/[uid]', () => {
   });
 
   it('never signs in for another client or another prompt', async () => {
-    mocks.getInteractionDetails.mockResolvedValue(loginFor('lobehub-desktop'));
+    mocks.getInteractionDetails.mockResolvedValue(loginFor('northcx-desktop'));
     expect((await visit('uid-1')).headers.get('location')).toBe('/oauth/consent/uid-1');
 
     mocks.getInteractionDetails.mockResolvedValue({
-      params: { client_id: 'lobehub-acceptance-extension' },
+      params: { client_id: 'northcx-acceptance-extension' },
       prompt: { name: 'consent' },
     });
     expect((await visit('uid-1')).headers.get('location')).toBe('/oauth/consent/uid-1');

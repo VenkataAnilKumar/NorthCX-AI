@@ -7,7 +7,7 @@ import type { CanvasView } from '../element';
 
 const SERIES = ['blue', 'gold', 'green', 'red', 'purple', 'cyan', 'orange', 'magenta'];
 
-// Same mapping lobe-ui's Mermaid uses for its default theme, so diagrams follow the app theme.
+// Same mapping @lobehub/ui's Mermaid uses for its default theme, so diagrams follow the app theme.
 const PELE_THEME = {
   '--pele-accent': 'var(--lobe-color-primary)',
   '--pele-bg': 'var(--lobe-color-bg-container)',
@@ -29,12 +29,14 @@ const PELE_THEME = {
 
 const reportDiagramError = (message: string) =>
   window.dispatchEvent(
-    new CustomEvent('lobe-canvas-component-error', { detail: { message, tag: 'lobe-mermaid' } }),
+    new CustomEvent('northcx-canvas-component-error', {
+      detail: { message, tag: 'northcx-mermaid' },
+    }),
   );
 
 const MermaidDiagram = memo<{ source: string }>(({ source }) => {
   const reactId = useId();
-  const idPrefix = `lobe-mermaid-${reactId.replaceAll(':', '')}-`;
+  const idPrefix = `northcx-mermaid-${reactId.replaceAll(':', '')}-`;
   const container = useRef<HTMLDivElement>(null);
   const [error, setError] = useState<string>();
 
@@ -65,16 +67,16 @@ const MermaidDiagram = memo<{ source: string }>(({ source }) => {
 
   if (error)
     return (
-      <pre data-lobe-canvas-mermaid-fallback="">
+      <pre data-northcx-canvas-mermaid-fallback="">
         <code>{source}</code>
       </pre>
     );
 
-  return <div data-lobe-canvas-mermaid="" ref={container} style={PELE_THEME} />;
+  return <div data-northcx-canvas-mermaid="" ref={container} style={PELE_THEME} />;
 });
 
 MermaidDiagram.displayName = 'CanvasMermaidDiagram';
 
 export const mermaidViews: Record<string, CanvasView> = {
-  'lobe-mermaid': ({ text }) => <MermaidDiagram source={normalizeCodeText(text)} />,
+  'northcx-mermaid': ({ text }) => <MermaidDiagram source={normalizeCodeText(text)} />,
 };

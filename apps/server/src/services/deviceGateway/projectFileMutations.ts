@@ -20,7 +20,7 @@ import { assertNotWorkspaceRoot, assertPathsWithinWorkspace, joinDevicePath } fr
 import type { DeviceClientGetter } from './types';
 import { type DeviceWorktree, invokeWorkspaceFileRpc } from './workspaceFileRpc';
 
-const log = debug('lobe-server:device-gateway');
+const log = debug('northcx-server:device-gateway');
 
 /**
  * Move one or more files/folders within a directory on a remote device, via

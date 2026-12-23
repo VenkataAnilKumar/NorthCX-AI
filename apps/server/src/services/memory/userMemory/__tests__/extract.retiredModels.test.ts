@@ -4,10 +4,10 @@ const mocks = vi.hoisted(() => ({ isAvailable: vi.fn() }));
 
 vi.mock('@northcx/business-const', async (importOriginal) => ({
   ...(await importOriginal<object>()),
-  BRANDING_PROVIDER: 'lobehub',
+  BRANDING_PROVIDER: 'northcx',
 }));
 vi.mock('@northcx/business-model-bank/model-config', () => ({
-  isLobeHubModelAvailable: mocks.isAvailable,
+  isNorthCXModelAvailable: mocks.isAvailable,
 }));
 vi.mock('@northcx/business-model-runtime', async (importOriginal) => ({
   ...(await importOriginal<object>()),
@@ -16,21 +16,21 @@ vi.mock('@northcx/business-model-runtime', async (importOriginal) => ({
   }),
 }));
 
-const { withoutRetiredLobeHubMemoryModels } = await import('../extract/runtime');
+const { withoutRetiredNorthCXMemoryModels } = await import('../extract/runtime');
 
-describe('withoutRetiredLobeHubMemoryModels', () => {
-  it('drops a memory model choice that names a retired LobeHub model', async () => {
+describe('withoutRetiredNorthCXMemoryModels', () => {
+  it('drops a memory model choice that names a retired NorthCX model', async () => {
     mocks.isAvailable.mockImplementation(async (model: string) => model !== 'retired-model');
 
-    const result = await withoutRetiredLobeHubMemoryModels(
+    const result = await withoutRetiredNorthCXMemoryModels(
       {
-        memoryAnalysisAgentConfig: { model: 'retired-model', provider: 'lobehub' },
-        userMemoryEmbedding: { model: 'embed-model', provider: 'lobehub' },
+        memoryAnalysisAgentConfig: { model: 'retired-model', provider: 'northcx' },
+        userMemoryEmbedding: { model: 'embed-model', provider: 'northcx' },
       } as never,
       'user@example.com',
     );
 
-    expect(result).toEqual({ userMemoryEmbedding: { model: 'embed-model', provider: 'lobehub' } });
+    expect(result).toEqual({ userMemoryEmbedding: { model: 'embed-model', provider: 'northcx' } });
     expect(mocks.isAvailable).toHaveBeenCalledWith('retired-model', 'chat', {
       userEmail: 'user@example.com',
     });
@@ -42,7 +42,7 @@ describe('withoutRetiredLobeHubMemoryModels', () => {
       memoryAnalysisAgentConfig: { model: 'gone-from-openrouter', provider: 'openrouter' },
     };
 
-    expect(await withoutRetiredLobeHubMemoryModels(systemAgent as never)).toBe(systemAgent);
+    expect(await withoutRetiredNorthCXMemoryModels(systemAgent as never)).toBe(systemAgent);
     expect(mocks.isAvailable).not.toHaveBeenCalled();
   });
 });

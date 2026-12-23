@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AgentDocumentModel } from '@/database/models/agentDocuments';
@@ -42,7 +42,7 @@ const pageDocument = (name: string) => ({
 });
 
 describe('AgentDocumentsService document projection', () => {
-  const db = {} as LobeChatDatabase;
+  const db = {} as NorthCXDatabase;
   let findByAgent: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {

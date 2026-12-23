@@ -118,7 +118,7 @@ describe('createGatewayEventHandler — run lifecycle characterization', () => {
           budget,
           error: { message: 'Budget exceeded' },
           errorType: 'FreePlanLimit',
-          provider: 'lobehub',
+          provider: 'northcx',
         }),
       );
       await flush();
@@ -129,7 +129,7 @@ describe('createGatewayEventHandler — run lifecycle characterization', () => {
           body: expect.objectContaining({
             budget,
             message: 'Budget exceeded',
-            provider: 'lobehub',
+            provider: 'northcx',
           }),
           message: 'Budget exceeded',
           type: 'FreePlanLimit',
@@ -146,7 +146,7 @@ describe('createGatewayEventHandler — run lifecycle characterization', () => {
         makeEvent('error', {
           _responseBody: {
             error: { message: 'Payment required' },
-            provider: 'lobehub',
+            provider: 'northcx',
           },
           error: { status: 402 },
           errorType: 'ProviderBizError',
@@ -160,7 +160,7 @@ describe('createGatewayEventHandler — run lifecycle characterization', () => {
           body: expect.objectContaining({
             error: { message: 'Payment required', status: 402 },
             message: 'Payment required',
-            provider: 'lobehub',
+            provider: 'northcx',
           }),
           message: 'Payment required',
           type: 'InsufficientQuota',

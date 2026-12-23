@@ -14,7 +14,7 @@ import { GoalGraphModel } from '@/database/models/goalGraph';
 import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
 import { goals, tasks, taskTopics, topics } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { deviceGateway } from '../../../deviceGateway';
 import { TaskRunnerService } from '../../../taskRunner';
@@ -29,7 +29,7 @@ import { LocalGoalScheduler } from '../../scheduler/impls';
 import { registerGoalServiceTestCleanup } from '../../testUtils';
 import { GoalService } from '../index';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'goal-service-test-user';
 
 registerGoalServiceTestCleanup(serverDB, userId);
@@ -703,7 +703,7 @@ describe('GoalService machine failures', () => {
 
   it('opens a machine gate that names the missing working directory', async () => {
     const { created, graph, runSpy, service } = await setup('Missing working directory');
-    const error = 'Working directory does not exist: /Users/user/CodeProjects/LobeHub/lobehub';
+    const error = 'Working directory does not exist: /Users/user/CodeProjects/NorthCX/northcx';
     await failRun(created.taskId!, 'failed', error, new Date());
 
     const gated = await service.tick(graph.goal.id);
@@ -715,7 +715,7 @@ describe('GoalService machine failures', () => {
     expect(gate.title).toBe(GOAL_MACHINE_GATE_TITLE);
     const [decision] = after.decisions;
     expect(decision.question).toBe(
-      'Setup problem: Working directory does not exist: /Users/user/CodeProjects/LobeHub/lobehub. Create /Users/user/CodeProjects/LobeHub/lobehub on the device the agent runs on, or point the agent at a working directory that exists there. Fix it, then retry or retire this task node?',
+      'Setup problem: Working directory does not exist: /Users/user/CodeProjects/NorthCX/northcx. Create /Users/user/CodeProjects/NorthCX/northcx on the device the agent runs on, or point the agent at a working directory that exists there. Fix it, then retry or retire this task node?',
     );
     expect(decision.options).toEqual([
       { id: 'retry', label: 'I fixed it — retry' },

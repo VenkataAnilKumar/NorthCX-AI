@@ -2,7 +2,7 @@
 
 import { Avatar, cssVar, Icon, Tag } from '@lobehub/ui';
 import { McpIcon } from '@lobehub/ui/icons';
-import { getComposioAppByIdentifier, getLobehubSkillProviderById } from '@northcx/const';
+import { getComposioAppByIdentifier, getNorthCXSkillProviderById } from '@northcx/const';
 import { memo } from 'react';
 
 import type { AgentBoundConnector } from '@/store/tool/slices/connector/types';
@@ -14,7 +14,7 @@ import SkillListRow, { useSkillListVariant } from './SkillListRow';
  * A row in the unified settings' "Agent Connectors" section.
  *
  * Rendered identically to the base connector rows (same NavItem + the same brand
- * icon a base Composio/LobeHub connector of this identifier would show), so the
+ * icon a base Composio/NorthCX connector of this identifier would show), so the
  * only visual difference is a tag naming the owning agent. Selectable — clicking
  * routes to the shared ConnectorDetail on the right, keyed by connector id to
  * avoid the identifier collision an agent connector can have with a base one.
@@ -30,7 +30,7 @@ const AgentConnectorItem = memo<{
   const iconSize = isPage ? 20 : 18;
   const brand =
     getComposioAppByIdentifier(connector.identifier) ??
-    getLobehubSkillProviderById(connector.identifier);
+    getNorthCXSkillProviderById(connector.identifier);
 
   const renderIcon = () => {
     if (brand) {

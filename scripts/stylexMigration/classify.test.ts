@@ -23,7 +23,7 @@ describe('classifySelector', () => {
     ['.parent:hover &', 'ancestor'],
     ['& .child', 'descendant'],
     ['&:hover .X-action', 'descendant'],
-    ['#lobe-mobile-scroll-container', 'descendant'],
+    ['#northcx-mobile-scroll-container', 'descendant'],
     ['::-webkit-scrollbar', 'descendant'],
     ['li[aria-current="page"]', 'third-party'],
     ['& svg', 'third-party'],
@@ -64,7 +64,7 @@ describe('classifySource', () => {
   });
 
   it('ignores selector-looking text outside css blocks', () => {
-    const source = `${file('color: red;')}\nconst key = 'builtins.lobe-task.count';`;
+    const source = `${file('color: red;')}\nconst key = 'builtins.northcx-task.count';`;
     expect(classifySource(source).tier).toBe('A');
   });
 });

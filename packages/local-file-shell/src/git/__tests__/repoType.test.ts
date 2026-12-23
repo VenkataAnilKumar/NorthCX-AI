@@ -15,12 +15,12 @@ afterEach(async () => {
   await rm(root, { recursive: true, force: true });
 });
 it.each([
-  'git@github.com:lobehub/lobehub.git',
-  'https://secret-token@github.com/lobehub/lobehub.git',
-  'ssh://git@github.com/lobehub/lobehub.git',
+  'git@github.com:northcx/northcx.git',
+  'https://secret-token@github.com/northcx/northcx.git',
+  'ssh://git@github.com/northcx/northcx.git',
 ])('returns only repository identity for %s', async (remote) => {
   await writeFile(path.join(root, '.git/config'), `[remote "origin"]\n url = ${remote}\n`);
-  expect(await detectGitHubRepository(root)).toBe('https://github.com/lobehub/lobehub');
+  expect(await detectGitHubRepository(root)).toBe('https://github.com/northcx/northcx');
 });
 it('does not use another remote or a look-alike host', async () => {
   await writeFile(

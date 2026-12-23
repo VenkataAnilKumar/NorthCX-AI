@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { DeletedResourceSchema, DeletedResourcesSchema } from '../types/common.type';
 import { UserRoleSchema, UserSchema } from '../types/user.type';
@@ -71,7 +71,7 @@ describe('UserService response payloads', () => {
     };
   });
 
-  const service = () => new UserService(db as LobeChatDatabase, 'user-1');
+  const service = () => new UserService(db as NorthCXDatabase, 'user-1');
 
   it('returns a user as the public projection with roles', async () => {
     const user = await service().getUserById('user-1');

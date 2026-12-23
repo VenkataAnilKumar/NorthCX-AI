@@ -73,7 +73,7 @@ const AgentListContent = memo<AgentListContentProps>(({ hideInbox, onMoreClick }
     };
   }, [pinnedList?.length, customList?.length]);
 
-  // Signed-in lists carry Lobe AI (the inbox) as an ordinary item from the
+  // Signed-in lists carry NorthCX AI (the inbox) as an ordinary item from the
   // server, so it can be pinned, hidden and found again like any Agent. The
   // standalone entry covers the moments no list row exists: a signed-out
   // visitor, the first load, and a list cached or fetched before the inbox row.
@@ -89,7 +89,7 @@ const AgentListContent = memo<AgentListContentProps>(({ hideInbox, onMoreClick }
     );
 
   // Always render the default SessionList so the "+ Create Agent" entry is visible
-  // even when the user has only the built-in Lobe AI inbox.
+  // even when the user has only the built-in NorthCX AI inbox.
   return (
     <>
       {showStandaloneInbox && <InboxItem />}

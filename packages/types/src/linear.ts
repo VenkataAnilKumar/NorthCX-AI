@@ -1,5 +1,5 @@
 /**
- * Linear integration domain: a LobeHub user's OAuth connection to a Linear
+ * Linear integration domain: a NorthCX user's OAuth connection to a Linear
  * organization.
  */
 
@@ -32,7 +32,7 @@ export interface LinearConnectionView {
   workspaceId: string | null;
 }
 
-// ── Issue sync (Linear → LobeHub Task, one way) ──────────
+// ── Issue sync (Linear → NorthCX Task, one way) ──────────
 
 /** Linear's workflow state categories; every team's custom states map onto one. */
 export const LINEAR_ISSUE_STATE_TYPES = [
@@ -79,7 +79,7 @@ export type TaskExternalProvider = 'linear';
 export interface LinearIssueLinkMetadata {
   /**
    * The Linear archive the task already took up. Each archive applies once, so
-   * a task restored in LobeHub stays restored while the issue stays archived.
+   * a task restored in NorthCX stays restored while the issue stays archived.
    * Gone once Linear restores the issue, so archiving it again applies again.
    */
   appliedArchivedAt?: string;
@@ -102,7 +102,7 @@ export interface LinearIssueLinkMetadata {
   /**
    * The issue's Linear labels (lowercased names) when they were last applied to
    * the task. A sync applies only what changed in Linear since, so a label removed
-   * from the task in LobeHub stays removed. One added there stays too, unless a
+   * from the task in NorthCX stays removed. One added there stays too, unless a
    * grouped label Linear adds replaces it as its sibling. Sync bookkeeping, not
    * display: a display refresh keeps it.
    */
@@ -177,7 +177,7 @@ export interface LinearSyncResult {
   /** Linear comments copied onto tasks as task comments. Absent in older results. */
   commentsImported?: number;
   created: number;
-  /** Tasks edited in LobeHub, so their name, instruction and priority were kept. */
+  /** Tasks edited in NorthCX, so their name, instruction and priority were kept. */
   keptLocalEdits: number;
   /** Tasks whose labels changed to follow Linear. Absent in older results. */
   labelsSynced?: number;
@@ -202,7 +202,7 @@ export interface LinearSyncRuleView {
   lastRunAt: Date | null;
   linearProjectId: string | null;
   linearProjectName: string | null;
-  /** LobeHub project the rule syncs into. */
+  /** NorthCX project the rule syncs into. */
   projectId: string;
   stateTypes: LinearIssueStateType[];
   teamId: string;

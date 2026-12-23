@@ -2,7 +2,7 @@ import { isWorkspaceReadableVisibility } from '@northcx/const/verify';
 
 import { WorkspaceMemberModel } from '@/database/models/workspaceMember';
 import type { AcceptanceItem } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import {
   findProjectReviewScope,
   resolveProjectReviewRole,
@@ -11,7 +11,7 @@ import {
 import { resolveAcceptanceCommentAccess } from './acceptanceCommentAccess';
 
 export const canReadAcceptance = async (
-  ctx: { serverDB: LobeChatDatabase; userId?: string | null },
+  ctx: { serverDB: NorthCXDatabase; userId?: string | null },
   acceptance: AcceptanceItem,
 ) => {
   if (acceptance.subjectType === 'site') {

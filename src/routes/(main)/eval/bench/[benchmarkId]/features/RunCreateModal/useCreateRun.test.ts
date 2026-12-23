@@ -5,13 +5,13 @@ import { useCreateRun } from './useCreateRun';
 
 const navigate = vi.fn();
 const createRunCreateModal = vi.fn();
-let lobeBench = false;
+let northcxBench = false;
 
 vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({
   useWorkspaceAwareNavigate: () => navigate,
 }));
-vi.mock('@/features/LobeBench/useIsLobeBenchBenchmark', () => ({
-  useIsLobeBenchBenchmark: () => lobeBench,
+vi.mock('@/features/NorthCXBench/useIsNorthCXBenchBenchmark', () => ({
+  useIsNorthCXBenchBenchmark: () => northcxBench,
 }));
 vi.mock('./index', () => ({
   createRunCreateModal: (props: unknown) => createRunCreateModal(props),
@@ -37,7 +37,7 @@ describe('useCreateRun', () => {
   });
 
   it('opens the Lab run modal for a Lab benchmark', () => {
-    lobeBench = false;
+    northcxBench = false;
     const { result } = renderHook(() => useCreateRun('bm_1'));
 
     act(() => result.current.createRun({ id: 'ds_second', name: 'Second' }));
@@ -50,25 +50,25 @@ describe('useCreateRun', () => {
     expect(navigate).not.toHaveBeenCalled();
   });
 
-  // Lobe Bench runs open on the Lab pages; their "new run" buttons used to open
+  // NorthCX Bench runs open on the Lab pages; their "new run" buttons used to open
   // the Lab's single-agent modal, a second, different way to start an experiment.
-  it('sends a Lobe Bench benchmark to the new experiment page on the dataset', () => {
-    lobeBench = true;
+  it('sends a NorthCX Bench benchmark to the new experiment page on the dataset', () => {
+    northcxBench = true;
     const { result } = renderHook(() => useCreateRun('bm_1'));
 
     act(() => result.current.createRun({ id: 'ds_second', name: 'Second' }));
 
-    expect(navigate).toHaveBeenCalledWith('/eval/lobe-bench/experiments/new?dataset=ds_second');
+    expect(navigate).toHaveBeenCalledWith('/eval/northcx-bench/experiments/new?dataset=ds_second');
     expect(createRunCreateModal).not.toHaveBeenCalled();
-    expect(result.current.lobeBench).toBe(true);
+    expect(result.current.northcxBench).toBe(true);
   });
 
   it('uses the benchmark first dataset when the button names none', () => {
-    lobeBench = true;
+    northcxBench = true;
     const { result } = renderHook(() => useCreateRun('bm_1'));
 
     act(() => result.current.createRun());
 
-    expect(navigate).toHaveBeenCalledWith('/eval/lobe-bench/experiments/new?dataset=ds_first');
+    expect(navigate).toHaveBeenCalledWith('/eval/northcx-bench/experiments/new?dataset=ds_first');
   });
 });

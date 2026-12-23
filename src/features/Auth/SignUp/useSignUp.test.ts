@@ -27,8 +27,8 @@ vi.mock('@/libs/better-auth/auth-client', () => ({
 
 vi.mock('@northcx/business-const', async (importOriginal) => ({
   ...(await importOriginal<object>()),
-  BRANDING_NAME: 'LobeHub',
-  ORG_NAME: 'LobeHub',
+  BRANDING_NAME: 'NorthCX',
+  ORG_NAME: 'NorthCX',
 }));
 
 vi.mock('@/business/client/hooks/useBusinessSignup', () => ({
@@ -174,7 +174,7 @@ describe('useSignUp', () => {
 
     it('should keep a website deep link and its query through onboarding', async () => {
       // The proxy hands sign-in an absolute callbackUrl carrying the original query.
-      const deepLink = '/marketplace/mcp/github?install=1&utm_source=lobehub.com';
+      const deepLink = '/marketplace/mcp/github?install=1&utm_source=example.com';
       mockSearchParamsGet.mockImplementation((key: string) =>
         key === 'callbackUrl' ? `${originalLocation.origin}${deepLink}` : null,
       );

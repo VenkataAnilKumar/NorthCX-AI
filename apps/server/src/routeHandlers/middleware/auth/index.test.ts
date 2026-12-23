@@ -75,7 +75,7 @@ vi.mock('@/libs/oidc-provider/access-control', () => ({
 }));
 
 vi.mock('@/envs/auth', () => ({
-  LOBE_CHAT_OIDC_AUTH_HEADER: 'Oidc-Auth',
+  NORTHCX_OIDC_AUTH_HEADER: 'Oidc-Auth',
 }));
 
 describe('checkAuth', () => {
@@ -93,7 +93,7 @@ describe('checkAuth', () => {
   });
 
   it('should authenticate an active OIDC JWT and run the handler', async () => {
-    const oidcRequest = new Request('https://example.com/webapi/chat/lobehub', {
+    const oidcRequest = new Request('https://example.com/webapi/chat/northcx', {
       headers: { 'Oidc-Auth': 'valid-token' },
     });
     vi.mocked(validateOIDCJWT).mockResolvedValueOnce({
@@ -118,7 +118,7 @@ describe('checkAuth', () => {
   });
 
   it('should reject an inactive OIDC user without running the handler', async () => {
-    const oidcRequest = new Request('https://example.com/webapi/chat/lobehub', {
+    const oidcRequest = new Request('https://example.com/webapi/chat/northcx', {
       headers: { 'Oidc-Auth': 'valid-token' },
     });
     const inactiveError = Object.assign(new Error('OIDC user is no longer active'), {
@@ -197,10 +197,10 @@ describe('checkAuth', () => {
 
   it('should log decoded OIDC client info when auth fails with OIDC header', async () => {
     const payload = Buffer.from(
-      JSON.stringify({ client_id: 'lobehub-desktop', sub: 'user-123' }),
+      JSON.stringify({ client_id: 'northcx-desktop', sub: 'user-123' }),
       'utf8',
     ).toString('base64url');
-    const oidcRequest = new Request('https://example.com/webapi/chat/lobehub', {
+    const oidcRequest = new Request('https://example.com/webapi/chat/northcx', {
       headers: {
         'Oidc-Auth': `header.${payload}.signature`,
         'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)',
@@ -215,9 +215,9 @@ describe('checkAuth', () => {
     await checkAuth(mockHandler)(oidcRequest, mockOptions);
 
     expect(consoleInfoSpy).toHaveBeenCalledWith('[auth] OIDC authentication failed', {
-      clientId: 'lobehub-desktop',
+      clientId: 'northcx-desktop',
       code: 'UNAUTHORIZED',
-      path: '/webapi/chat/lobehub',
+      path: '/webapi/chat/northcx',
       provider: 'mock',
       userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)',
       xClientType: 'desktop',
@@ -268,7 +268,7 @@ describe('checkAuth', () => {
       vi.stubEnv('MOCK_DEV_USER_ID', 'mock-user-456');
 
       const debugRequest = new Request('https://example.com', {
-        headers: { 'lobe-auth-dev-backend-api': '1' },
+        headers: { 'northcx-auth-dev-backend-api': '1' },
       });
 
       await checkAuth(mockHandler)(debugRequest, mockOptions);
@@ -295,11 +295,11 @@ describe('checkAuth', () => {
 
   describe('device run caller token', () => {
     const callerPayload = (capabilities = ['caller:act', 'hetero:ingest', 'hetero:finish']) => ({
-      aud: 'urn:lobehub:hetero-operation',
+      aud: 'urn:northcx:hetero-operation',
       capabilities,
       exp: 2,
       iat: 1,
-      iss: 'urn:lobehub:internal',
+      iss: 'urn:northcx:internal',
       jti: 'jti-1',
       operation_id: 'op-1',
       purpose: 'hetero-operation',

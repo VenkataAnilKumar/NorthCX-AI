@@ -23,18 +23,18 @@ describe('API key hashing during secret rotation', () => {
   });
 
   it('returns only the active hash when no fallback is configured', () => {
-    expect(getApiKeyHashes('lobe-test')).toEqual([hashApiKey('lobe-test')]);
+    expect(getApiKeyHashes('northcx-test')).toEqual([hashApiKey('northcx-test')]);
   });
 
   it('returns active then fallback hashes without duplicates', () => {
     process.env.KEY_VAULTS_FALLBACK_SECRET = fallbackSecret;
 
-    expect(getApiKeyHashes('lobe-test')).toEqual([
-      hashApiKeyWithSecret('lobe-test', activeSecret),
-      hashApiKeyWithSecret('lobe-test', fallbackSecret),
+    expect(getApiKeyHashes('northcx-test')).toEqual([
+      hashApiKeyWithSecret('northcx-test', activeSecret),
+      hashApiKeyWithSecret('northcx-test', fallbackSecret),
     ]);
 
     process.env.KEY_VAULTS_FALLBACK_SECRET = activeSecret;
-    expect(getApiKeyHashes('lobe-test')).toHaveLength(1);
+    expect(getApiKeyHashes('northcx-test')).toHaveLength(1);
   });
 });

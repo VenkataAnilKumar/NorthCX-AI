@@ -1,4 +1,4 @@
-import type { AgentTopicShareSubject, LobeAgentAgencyConfig } from '@northcx/types';
+import type { AgentTopicShareSubject, NorthCXAgentAgencyConfig } from '@northcx/types';
 import { getHeterogeneousTaskModelProvider } from '@northcx/types';
 import { and, eq, or, sql } from 'drizzle-orm';
 
@@ -125,7 +125,7 @@ export const getSlugAndModelById = async (
 export const getAgentAgencyConfig = async (
   ctx: AgentModelContext,
   idOrSlug: string,
-): Promise<LobeAgentAgencyConfig | null> => {
+): Promise<NorthCXAgentAgencyConfig | null> => {
   const rows = await ctx.db
     .select({ agencyConfig: agents.agencyConfig })
     .from(agents)

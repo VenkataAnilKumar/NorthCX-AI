@@ -701,7 +701,7 @@ export class ClaudeAgentSdkSession {
 
   private get inactivityTimeoutMs(): number {
     return readTimeoutMs(
-      'LOBE_CLAUDE_CODE_SDK_INACTIVITY_TIMEOUT_MS',
+      'NORTHCX_CLAUDE_CODE_SDK_INACTIVITY_TIMEOUT_MS',
       DEFAULT_INACTIVITY_TIMEOUT_MS,
     );
   }

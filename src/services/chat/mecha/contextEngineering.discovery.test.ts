@@ -1,5 +1,5 @@
-import { LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
-import type { LobeToolManifest } from '@northcx/context-engine';
+import { NorthCXActivatorIdentifier } from '@northcx/builtin-tool-activator';
+import type { NorthCXToolManifest } from '@northcx/context-engine';
 import type { UIChatMessage } from '@northcx/types';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -14,22 +14,22 @@ vi.mock('@/helpers/parserPlaceholder', () => ({
 }));
 
 describe('contextEngineering tool discovery stability', () => {
-  const discoveryManifests: Record<string, LobeToolManifest> = {
-    [LobeActivatorIdentifier]: {
+  const discoveryManifests: Record<string, NorthCXToolManifest> = {
+    [NorthCXActivatorIdentifier]: {
       api: [{ description: 'Activate tools', name: 'activateTools', parameters: {} }],
-      identifier: LobeActivatorIdentifier,
+      identifier: NorthCXActivatorIdentifier,
       meta: { description: 'Activate tools', title: 'Activator' },
       type: 'builtin',
     },
-    'lobe-web-browsing': {
+    'northcx-web-browsing': {
       api: [{ description: 'Crawl a page', name: 'crawlSinglePage', parameters: {} }],
-      identifier: 'lobe-web-browsing',
+      identifier: 'northcx-web-browsing',
       meta: { description: 'Search and crawl web pages', title: 'Web Browsing' },
       type: 'builtin',
     },
-    'lobe-notebook': {
+    'northcx-notebook': {
       api: [{ description: 'Create note', name: 'createDocument', parameters: {} }],
-      identifier: 'lobe-notebook',
+      identifier: 'northcx-notebook',
       meta: { description: 'Manage notes', title: 'Notebook' },
       type: 'builtin',
     },
@@ -61,9 +61,9 @@ describe('contextEngineering tool discovery stability', () => {
       const params = {
         discoveryManifests: {
           ...discoveryManifests,
-          'lobe-creds': {
+          'northcx-creds': {
             api: [],
-            identifier: 'lobe-creds',
+            identifier: 'northcx-creds',
             meta: { description: 'Manage credentials', title: 'Credentials' },
             type: 'builtin' as const,
           },
@@ -71,14 +71,14 @@ describe('contextEngineering tool discovery stability', () => {
         messages: baseMessages,
         model: 'gpt-4o',
         provider: 'openai',
-        tools: [LobeActivatorIdentifier],
+        tools: [NorthCXActivatorIdentifier],
       };
       const first = JSON.stringify(await contextEngineering(params));
       expect(first).toContain('infra CLI');
       expect(first).toContain('Check staging deployments');
       expect(first).not.toMatch(/private-key|<available_credentials>/);
       const disabled = JSON.stringify(
-        await contextEngineering({ ...params, disabledPluginIds: ['lobe-creds'] }),
+        await contextEngineering({ ...params, disabledPluginIds: ['northcx-creds'] }),
       );
       expect(disabled).not.toContain('infra CLI');
       expect(listCredentials).toHaveBeenCalledTimes(1);
@@ -89,21 +89,21 @@ describe('contextEngineering tool discovery stability', () => {
 
   it('keeps <available_tools> unchanged mid-operation when discoveryExcludedToolIds stays anchored', async () => {
     const before = await contextEngineering({
-      discoveryExcludedToolIds: [LobeActivatorIdentifier],
+      discoveryExcludedToolIds: [NorthCXActivatorIdentifier],
       discoveryManifests,
       messages: baseMessages,
       model: 'gpt-4o',
       provider: 'openai',
-      tools: [LobeActivatorIdentifier],
+      tools: [NorthCXActivatorIdentifier],
     });
 
     const after = await contextEngineering({
-      discoveryExcludedToolIds: [LobeActivatorIdentifier],
+      discoveryExcludedToolIds: [NorthCXActivatorIdentifier],
       discoveryManifests,
       messages: baseMessages,
       model: 'gpt-4o',
       provider: 'openai',
-      tools: [LobeActivatorIdentifier, 'lobe-web-browsing'],
+      tools: [NorthCXActivatorIdentifier, 'northcx-web-browsing'],
     });
 
     const beforeInjected = before.find(
@@ -119,7 +119,7 @@ describe('contextEngineering tool discovery stability', () => {
         m.content.includes('<available_tools'),
     );
 
-    expect(beforeInjected?.content).toContain('lobe-web-browsing');
+    expect(beforeInjected?.content).toContain('northcx-web-browsing');
     expect(afterInjected?.content).toBe(beforeInjected?.content);
   });
 });

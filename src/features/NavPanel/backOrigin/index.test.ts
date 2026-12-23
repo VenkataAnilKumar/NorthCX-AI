@@ -27,16 +27,16 @@ describe('resolveBackScope', () => {
   });
 
   it('strips a workspace slug prefix', () => {
-    expect(resolveBackScope('/lobehub/agent/agt_1')).toBe('agent:agt_1');
-    expect(resolveBackScope('/lobehub/group/grp_1')).toBe('group:grp_1');
+    expect(resolveBackScope('/northcx/agent/agt_1')).toBe('agent:agt_1');
+    expect(resolveBackScope('/northcx/group/grp_1')).toBe('group:grp_1');
   });
 
   it('leaves every other page unscoped', () => {
     expect(resolveBackScope('/')).toBeNull();
     expect(resolveBackScope('/agents')).toBeNull();
     expect(resolveBackScope('/agent')).toBeNull();
-    expect(resolveBackScope('/lobehub/tasks')).toBeNull();
-    expect(resolveBackScope('/lobehub')).toBeNull();
+    expect(resolveBackScope('/northcx/tasks')).toBeNull();
+    expect(resolveBackScope('/northcx')).toBeNull();
   });
 });
 
@@ -52,8 +52,8 @@ describe('recordBackLocation', () => {
   });
 
   it('keeps the query string of the origin', () => {
-    walk('/resource?mode=list', '/lobehub/group/grp_1');
-    expect(getBackOrigin('main', '/lobehub/group/grp_1')).toBe('/resource?mode=list');
+    walk('/resource?mode=list', '/northcx/group/grp_1');
+    expect(getBackOrigin('main', '/northcx/group/grp_1')).toBe('/resource?mode=list');
   });
 
   it('steps back one level at a time through nested entries', () => {

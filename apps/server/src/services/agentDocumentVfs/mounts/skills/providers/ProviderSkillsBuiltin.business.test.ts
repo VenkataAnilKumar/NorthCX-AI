@@ -25,7 +25,7 @@ describe('ProviderSkillsBuiltin — business connector skills', () => {
 
     const root = await provider.list({
       agentId: 'agent-1',
-      path: './lobe/skills/builtin/skills',
+      path: './northcx/skills/builtin/skills',
       resolvedPath: { namespace: 'builtin', relativePath: '' },
     });
     expect(root.some((node) => node.name === 'example-cli' && node.type === 'directory')).toBe(
@@ -34,7 +34,7 @@ describe('ProviderSkillsBuiltin — business connector skills', () => {
 
     const skillMd = await provider.get({
       agentId: 'agent-1',
-      path: './lobe/skills/builtin/skills/example-cli/SKILL.md',
+      path: './northcx/skills/builtin/skills/example-cli/SKILL.md',
       resolvedPath: {
         filePath: 'SKILL.md',
         namespace: 'builtin',
@@ -50,7 +50,7 @@ describe('ProviderSkillsBuiltin — business connector skills', () => {
 
     const root = await new ProviderSkillsBuiltin().list({
       agentId: 'agent-1',
-      path: './lobe/skills/builtin/skills',
+      path: './northcx/skills/builtin/skills',
       resolvedPath: { namespace: 'builtin', relativePath: '' },
     });
     expect(root.length).toBeGreaterThan(0);

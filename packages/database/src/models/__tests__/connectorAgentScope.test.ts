@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { agents, userConnectors, userConnectorTools, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import {
   countAgentConnectorsAffected,
   rehomeAgentConnectorsForScopeTransfer,
@@ -12,7 +12,7 @@ import { ConnectorModel } from '../connector';
 import { connectorAgentConfigScope } from '../connectorScope';
 import { ConnectorToolModel } from '../connectorTool';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'agentscope-user';
 const otherUserId = 'agentscope-other-user';

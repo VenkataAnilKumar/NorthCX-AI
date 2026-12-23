@@ -39,8 +39,8 @@ afterEach(async () => {
 
 describe('toClaudeCodeProjectKey', () => {
   it('replaces every non-alphanumeric character with a dash', () => {
-    expect(toClaudeCodeProjectKey('/home/ubuntu/develop/amazing/lobehub')).toBe(
-      '-home-ubuntu-develop-amazing-lobehub',
+    expect(toClaudeCodeProjectKey('/home/ubuntu/develop/amazing/northcx')).toBe(
+      '-home-ubuntu-develop-amazing-northcx',
     );
     expect(toClaudeCodeProjectKey('C:\\Users\\me\\my_app.v2')).toBe('C--Users-me-my-app-v2');
   });

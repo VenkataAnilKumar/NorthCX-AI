@@ -55,11 +55,11 @@ export type ChannelDeviceExecRequestCard = ChannelDeviceExecRequest & {
 };
 
 /**
- * Where a connector an Agent asks for comes from. Catalog sources (`lobehub`, `composio`,
+ * Where a connector an Agent asks for comes from. Catalog sources (`northcx`, `composio`,
  * `official`) connect through the flow the catalog owns; `custom` is an MCP server outside the
  * catalogs, connected by its URL.
  */
-export type ChannelConnectorSource = 'composio' | 'custom' | 'lobehub' | 'official';
+export type ChannelConnectorSource = 'composio' | 'custom' | 'northcx' | 'official';
 
 /**
  * `metadata.connector` of the card an Agent posts in its own conversation to ask the person to
@@ -82,7 +82,7 @@ export interface ChannelConnectorRequest {
 }
 
 /**
- * A connector the running Agent asks its requester to connect (`lobe-channel.requestConnector`,
+ * A connector the running Agent asks its requester to connect (`northcx-channel.requestConnector`,
  * `lh connector request`). A catalog identifier is enough; a server outside the catalogs also
  * needs its `url`.
  */
@@ -99,7 +99,7 @@ export interface ChannelRequestConnectorParams {
 }
 
 /**
- * A saved credential the running Agent asks its requester for (`lobe-channel.requestCredential`,
+ * A saved credential the running Agent asks its requester for (`northcx-channel.requestCredential`,
  * `lh vault request`). The person saves or allows it on the card; the Agent only names it.
  */
 export interface ChannelRequestCredentialParams {

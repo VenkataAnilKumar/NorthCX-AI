@@ -82,7 +82,7 @@ export const useAgentModelSelection = (agentId: string): UseAgentModelSelectionR
   const sharedProvider = useAgentStore(agentByIdSelectors.getAgentModelProviderById(agentId));
   const updateAgentConfigById = useAgentStore((s) => s.updateAgentConfigById);
   const { canManageAgent, isAccessLoading } = useAgentManagementAccess(agentId);
-  // Collaborative builtins (the builders, Lobe AI, the Page Copilot) are one
+  // Collaborative builtins (the builders, NorthCX AI, the Page Copilot) are one
   // shared row per Workspace with no config page of their own, so managing the
   // row must not mean picking the model for everyone else — see
   // `AgentModelConfig.personalModelSelection`.
@@ -92,7 +92,7 @@ export const useAgentModelSelection = (agentId: string): UseAgentModelSelectionR
     isPublicWorkspaceAgent && (personalModelSelection || !canManageAgent);
   // The manager-vs-member answer only picks the model and write target of a
   // public Agent with a shared default. A collaborative builtin (the Workspace
-  // Lobe AI on Home) reads every caller's own choice whatever their role, so it
+  // NorthCX AI on Home) reads every caller's own choice whatever their role, so it
   // must not wait for this session's re-check of the manager grant: that wait
   // hid the Home model trigger on the first visit of each session.
   const isAgentLoading = !!agentId && !agent;

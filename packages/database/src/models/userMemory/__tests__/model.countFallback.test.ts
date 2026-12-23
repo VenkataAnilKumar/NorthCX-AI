@@ -9,13 +9,13 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { getTestDB } from '../../../core/getTestDB';
 import * as schema from '../../../schemas';
 import { users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { UserMemoryIdentityModel } from '../identity';
 import { UserMemoryModel } from '../model';
 
 const userId = 'memory-count-fallback-test-user';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const client = (serverDB as unknown as { $client: PGlite | Pool }).$client;
 
 /** Runs a statement on the real test client: PGlite (client-db suite) or node-postgres. */
@@ -42,7 +42,7 @@ const countlessDB = proxyDrizzle(
     return { rows: result.rows };
   },
   { schema },
-) as unknown as LobeChatDatabase;
+) as unknown as NorthCXDatabase;
 
 beforeAll(async () => {
   await serverDB.delete(users).where(eq(users.id, userId));

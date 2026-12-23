@@ -3,7 +3,7 @@ import type OpenAI from 'openai';
 import type { Stream } from 'openai/streaming';
 
 import type { ChatStreamCallbacks } from '../../../types';
-import type { ILobeAgentRuntimeErrorType } from '../../../types/error';
+import type { INorthCXAgentRuntimeErrorType } from '../../../types/error';
 import { AgentRuntimeErrorType } from '../../../types/error';
 import { isErrorCausedByContentFilter } from '../../../utils/isErrorCausedByContentFilter';
 import { serializeScopedSignature } from '../../../utils/signatureScope';
@@ -134,7 +134,7 @@ const transformOpenAIStream = (
 
     if (baseResp.status_code !== 0) {
       // Map MiniMax error codes to corresponding error types
-      let errorType: ILobeAgentRuntimeErrorType = AgentRuntimeErrorType.ProviderBizError;
+      let errorType: INorthCXAgentRuntimeErrorType = AgentRuntimeErrorType.ProviderBizError;
 
       switch (baseResp.status_code) {
         // 1004 - Unauthorized / Token mismatch / 2049 - Invalid API Key
@@ -244,10 +244,10 @@ const transformOpenAIStream = (
                 generateToolCallId(mapIndex, value.function?.name),
 
               // mistral's tool calling don't have index and function field, it's data like:
-              // [{"id":"xbhnmTtY7","function":{"name":"lobe-image-designer____text2image____builtin","arguments":"{\"prompts\": [\"A photo of a small, fluffy dog with a playful expression and wagging tail.\", \"A watercolor painting of a small, energetic dog with a glossy coat and bright eyes.\", \"A vector illustration of a small, adorable dog with a short snout and perky ears.\", \"A drawing of a small, scruffy dog with a mischievous grin and a wagging tail.\"], \"quality\": \"standard\", \"seeds\": [123456, 654321, 111222, 333444], \"size\": \"1024x1024\", \"style\": \"vivid\"}"}}]
+              // [{"id":"xbhnmTtY7","function":{"name":"northcx-image-designer____text2image____builtin","arguments":"{\"prompts\": [\"A photo of a small, fluffy dog with a playful expression and wagging tail.\", \"A watercolor painting of a small, energetic dog with a glossy coat and bright eyes.\", \"A vector illustration of a small, adorable dog with a short snout and perky ears.\", \"A drawing of a small, scruffy dog with a mischievous grin and a wagging tail.\"], \"quality\": \"standard\", \"seeds\": [123456, 654321, 111222, 333444], \"size\": \"1024x1024\", \"style\": \"vivid\"}"}}]
 
               // minimax's tool calling don't have index field, it's data like:
-              // [{"id":"call_function_4752059746","type":"function","function":{"name":"lobe-image-designer____text2image____builtin","arguments":"{\"prompts\": [\"一个流浪的地球，背景是浩瀚"}}]
+              // [{"id":"call_function_4752059746","type":"function","function":{"name":"northcx-image-designer____text2image____builtin","arguments":"{\"prompts\": [\"一个流浪的地球，背景是浩瀚"}}]
 
               // so we need to add these default values
               index: toolIndex,
@@ -714,7 +714,7 @@ export interface OpenAIStreamOptions {
   bizErrorTypeTransformer?: (error: {
     message: string;
     name: string;
-  }) => ILobeAgentRuntimeErrorType | undefined;
+  }) => INorthCXAgentRuntimeErrorType | undefined;
   callbacks?: ChatStreamCallbacks;
   enableStreaming?: boolean; // Choose TPS calculation method (pass false for non-streaming)
   inputStartAt?: number;

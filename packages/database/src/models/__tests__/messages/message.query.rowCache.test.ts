@@ -6,10 +6,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { messagePlugins, messages, messageTranslates, topics, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { MessageModel, MessageRowCache } from '../../message';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'row-cache-test';
 const topicId = 'row-cache-topic';
@@ -148,7 +148,7 @@ describe('MessageModel.query with a MessageRowCache', () => {
   it('sees two updates of one row made in a single transaction', async () => {
     const cache = new MessageRowCache();
     await serverDB.transaction(async (trx) => {
-      const inner = new MessageModel(trx as unknown as LobeChatDatabase, userId);
+      const inner = new MessageModel(trx as unknown as NorthCXDatabase, userId);
       for (const content of ['first', 'second']) {
         await trx.update(messages).set({ content }).where(eq(messages.id, 'm-user'));
         const [row] = await inner.query({ topicId }, { allowShareVisitor: true, rowCache: cache });

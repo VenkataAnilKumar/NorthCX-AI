@@ -1,8 +1,8 @@
-import { ActivatorApiName, LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
+import { ActivatorApiName, NorthCXActivatorIdentifier } from '@northcx/builtin-tool-activator';
 import { AgentDocumentsIdentifier } from '@northcx/builtin-tool-agent-documents';
 import { AuvIdentifier } from '@northcx/builtin-tool-auv';
 import { CloudSandboxManifest } from '@northcx/builtin-tool-cloud-sandbox';
-import { LobeAgentApiName, LobeAgentIdentifier } from '@northcx/builtin-tool-lobe-agent';
+import { NorthCXAgentApiName, NorthCXAgentIdentifier } from '@northcx/builtin-tool-northcx-agent';
 import { WorkIdentifier } from '@northcx/builtin-tool-work';
 import { describe, expect, it } from 'vitest';
 
@@ -53,11 +53,13 @@ describe('filterPluginsByShareGate', () => {
     // `applyShareGateToToolSet`, once the real manifest is known — this pass
     // only decides whether the identifier is a candidate at all.
     const gate = buildGate({
-      toolGrants: [{ apis: [LobeAgentApiName.analyzeMedia], identifier: LobeAgentIdentifier }],
+      toolGrants: [
+        { apis: [NorthCXAgentApiName.analyzeMedia], identifier: NorthCXAgentIdentifier },
+      ],
     });
 
-    expect(filterPluginsByShareGate([LobeAgentIdentifier, 'mcp-github'], gate)).toEqual([
-      LobeAgentIdentifier,
+    expect(filterPluginsByShareGate([NorthCXAgentIdentifier, 'mcp-github'], gate)).toEqual([
+      NorthCXAgentIdentifier,
     ]);
   });
 });
@@ -122,7 +124,7 @@ describe('applyShareGateToAgentConfig', () => {
 });
 
 describe('shareGateGrantsCloudSandbox', () => {
-  it('is false when the share does not grant lobe-cloud-sandbox', () => {
+  it('is false when the share does not grant northcx-cloud-sandbox', () => {
     expect(shareGateGrantsCloudSandbox(buildGate())).toBe(false);
     expect(
       shareGateGrantsCloudSandbox(buildGate({ toolGrants: [{ identifier: 'web-search' }] })),
@@ -150,43 +152,49 @@ describe('shareGateGrantsCloudSandbox', () => {
   });
 });
 
-describe('resolveEffectiveShareToolGrants — lobe-activator', () => {
+describe('resolveEffectiveShareToolGrants — northcx-activator', () => {
   it('implies the activator, scoped to activateTools, from any tool grant', () => {
     const grants = resolveEffectiveShareToolGrants({ toolGrants: [{ identifier: 'mcp-github' }] });
 
-    expect(grants.get(LobeActivatorIdentifier)).toEqual(new Set([ActivatorApiName.activateTools]));
+    expect(grants.get(NorthCXActivatorIdentifier)).toEqual(
+      new Set([ActivatorApiName.activateTools]),
+    );
   });
 
   it('does not imply the activator when the share grants no tool', () => {
     // The implied Works grant is enabled directly; it never needs the activator.
-    expect(resolveEffectiveShareToolGrants({}).has(LobeActivatorIdentifier)).toBe(false);
+    expect(resolveEffectiveShareToolGrants({}).has(NorthCXActivatorIdentifier)).toBe(false);
     // A skill-only share already has builtin-skills to load what it granted.
     expect(
-      resolveEffectiveShareToolGrants({ skillGrants: ['pdf-report'] }).has(LobeActivatorIdentifier),
+      resolveEffectiveShareToolGrants({ skillGrants: ['pdf-report'] }).has(
+        NorthCXActivatorIdentifier,
+      ),
     ).toBe(false);
   });
 
   it('implies the activator from the device grant alone', () => {
     expect(
-      resolveEffectiveShareToolGrants({ canUseDevice: true }).get(LobeActivatorIdentifier),
+      resolveEffectiveShareToolGrants({ canUseDevice: true }).get(NorthCXActivatorIdentifier),
     ).toEqual(new Set([ActivatorApiName.activateTools]));
   });
 
   it('never lets a stored activator entry widen the implied scope or stand alone', () => {
     const widened = resolveEffectiveShareToolGrants({
-      toolGrants: [{ identifier: LobeActivatorIdentifier }, { identifier: 'mcp-github' }],
+      toolGrants: [{ identifier: NorthCXActivatorIdentifier }, { identifier: 'mcp-github' }],
     });
-    expect(widened.get(LobeActivatorIdentifier)).toEqual(new Set([ActivatorApiName.activateTools]));
+    expect(widened.get(NorthCXActivatorIdentifier)).toEqual(
+      new Set([ActivatorApiName.activateTools]),
+    );
 
     // An activator entry is not itself a grant of anything to activate.
     const alone = resolveEffectiveShareToolGrants({
-      toolGrants: [{ identifier: LobeActivatorIdentifier }],
+      toolGrants: [{ identifier: NorthCXActivatorIdentifier }],
     });
-    expect(alone.has(LobeActivatorIdentifier)).toBe(false);
+    expect(alone.has(NorthCXActivatorIdentifier)).toBe(false);
   });
 });
 
-describe('resolveEffectiveShareToolGrants — lobe-work', () => {
+describe('resolveEffectiveShareToolGrants — northcx-work', () => {
   it('grants the Works tool to every share, whatever the owner picked', () => {
     expect(resolveEffectiveShareToolGrants({}).get(WorkIdentifier)).toBe('all');
     expect(

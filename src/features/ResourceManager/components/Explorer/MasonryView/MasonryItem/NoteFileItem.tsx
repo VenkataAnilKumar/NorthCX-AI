@@ -122,7 +122,7 @@ const NoteFileItem = memo<NoteFileItemProps>(
               <div className={styles.notePreview}>{contentPreview}</div>
             ) : (
               <div className={styles.notePreview}>
-                <span style={{ color: 'var(--lobe-text-tertiary)', fontStyle: 'italic' }}>
+                <span style={{ color: 'var(--northcx-text-tertiary)', fontStyle: 'italic' }}>
                   {t('common:noContent')}
                 </span>
               </div>

@@ -47,7 +47,7 @@ const getBetterAuthSSOProviders = () => {
  * Which Agent Gateway wire protocol the client may dial.
  *
  * The multiplexed `/v2/ws` socket only exists on the gateway that ships with
- * business builds. A self-hosted deployment runs `lobehub/lobehub-gateway`,
+ * business builds. A self-hosted deployment runs `northcx/northcx-gateway`,
  * which serves `GET /ws` and nothing else — a client that picks v2 there only
  * reaches a working socket after burning its dial budget on 404s, so the
  * default has to be the one that works everywhere. `AGENT_GATEWAY_PROTOCOL`
@@ -66,7 +66,7 @@ const resolveAgentGatewayProtocol = (): 1 | 2 => {
  * alone would make it build and match links the host does not serve.
  */
 const getFileLinkOrigin = () => {
-  const fileLinkBase = appEnv.EDGE_URL || appEnv.LOBEHUB_URL;
+  const fileLinkBase = appEnv.EDGE_URL || appEnv.NORTHCX_URL;
   if (!fileLinkBase) return undefined;
 
   const { origin, pathname } = new URL(fileLinkBase);
@@ -137,7 +137,7 @@ const getAiProviderSpecificConfig = () => {
     for (const provider of Object.values(ModelProvider)) {
       aiProviderSpecificConfig[provider] = {
         ...aiProviderSpecificConfig[provider],
-        enabled: provider === ModelProvider.LobeHub,
+        enabled: provider === ModelProvider.NorthCX,
       };
     }
   }
@@ -207,7 +207,7 @@ export const getServerGlobalConfig = async () => {
     enableEmailVerification: authEnv.AUTH_EMAIL_VERIFICATION,
     enableComposio: !!composioEnv.COMPOSIO_API_KEY,
     enableGatewayMode,
-    enableLobehubSkill: !!(appEnv.MARKET_TRUSTED_CLIENT_SECRET && appEnv.MARKET_TRUSTED_CLIENT_ID),
+    enableNorthCXSkill: !!(appEnv.MARKET_TRUSTED_CLIENT_SECRET && appEnv.MARKET_TRUSTED_CLIENT_ID),
     enableMagicLink: authEnv.AUTH_ENABLE_MAGIC_LINK,
     enableMarketTrustedClient: !!(
       appEnv.MARKET_TRUSTED_CLIENT_SECRET && appEnv.MARKET_TRUSTED_CLIENT_ID

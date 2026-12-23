@@ -2,9 +2,9 @@ import debug from 'debug';
 
 import { notifyTaskRunFailed } from '@/business/server/task/notifyTaskRunFailed';
 import { TaskModel } from '@/database/models/task';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
-const log = debug('lobe-server:task:fail-stuck-tasks');
+const log = debug('northcx-server:task:fail-stuck-tasks');
 
 /**
  * Heartbeat net of the task watchdog: marks every Task silent past its
@@ -21,7 +21,7 @@ const log = debug('lobe-server:task:fail-stuck-tasks');
  * - How many Tasks were checked and the identifiers that were failed
  */
 export const failStuckTasks = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope?: { userId: string; workspaceId?: string },
 ): Promise<{
   checked: number;

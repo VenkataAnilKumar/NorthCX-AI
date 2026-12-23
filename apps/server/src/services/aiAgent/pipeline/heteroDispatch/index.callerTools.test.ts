@@ -1,4 +1,4 @@
-import { computerUsePrompt, lobeHubIdentityPrompt } from '@northcx/heterogeneous-agents';
+import { computerUsePrompt, northcxHubIdentityPrompt } from '@northcx/heterogeneous-agents';
 import { HETERO_CALLER_TOOLS_RUNTIME } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -228,17 +228,17 @@ describe('dispatchHeteroAgent — caller tools', () => {
     );
     expect(sent.systemContext).toContain('<canvas>\nboards: 2\n</canvas>');
     expect(sent.systemContext).not.toContain('<forge_system>');
-    expect(sent.systemPrompt).not.toContain(lobeHubIdentityPrompt);
+    expect(sent.systemPrompt).not.toContain(northcxHubIdentityPrompt);
   });
 
-  it('keeps LobeHub’s identity but promises no built-in tool when caller tools turn them off', async () => {
+  it('keeps NorthCX’s identity but promises no built-in tool when caller tools turn them off', async () => {
     await dispatchHeteroAgent(createDeps(), createCtx(deviceConfig), {
       ...input,
       runtimePrompt: undefined,
     });
 
     const sent = mocks.dispatchAgentRun.mock.calls[0]![0];
-    expect(sent.systemPrompt).toContain(lobeHubIdentityPrompt);
+    expect(sent.systemPrompt).toContain(northcxHubIdentityPrompt);
     expect(sent.systemPrompt).not.toContain(computerUsePrompt);
   });
 
@@ -442,7 +442,7 @@ describe('dispatchHeteroAgent — caller tools', () => {
     );
   });
 
-  it('refuses caller tools named like the lobe_cc tools mounted next to them', async () => {
+  it('refuses caller tools named like the northcx_cc tools mounted next to them', async () => {
     await dispatchHeteroAgent(createDeps(), createCtx(deviceConfig), {
       ...input,
       builtinTools: 'default',

@@ -5,7 +5,7 @@ import { DOCUMENT_FOLDER_TYPE } from '@/database/schemas';
 import { getAgentDocumentContentType } from '../agentDocuments/contentFormat';
 import { getUnifiedSkillNamespaceRootPath } from './mounts/skills/path';
 import type { SkillMountNode } from './mounts/skills/types';
-import { LOBE_PATH, LOBE_SKILLS_PATH } from './paths';
+import { NORTHCX_PATH, NORTHCX_SKILLS_PATH } from './paths';
 import {
   buildSkillMountInfo,
   getSkillNamespaceCollectionParent,
@@ -86,9 +86,9 @@ export function createSyntheticDirectoryNode(path: string, name: string): AgentD
 
 export function getSyntheticNode(path: string): AgentDocumentStats | undefined {
   if (path === './') return { ...createSyntheticDirectoryNode('./', '') };
-  if (path === LOBE_PATH) return { ...createSyntheticDirectoryNode(LOBE_PATH, 'lobe') };
-  if (path === LOBE_SKILLS_PATH) {
-    return { ...createSyntheticDirectoryNode(LOBE_SKILLS_PATH, 'skills') };
+  if (path === NORTHCX_PATH) return { ...createSyntheticDirectoryNode(NORTHCX_PATH, 'northcx') };
+  if (path === NORTHCX_SKILLS_PATH) {
+    return { ...createSyntheticDirectoryNode(NORTHCX_SKILLS_PATH, 'skills') };
   }
 
   const namespace = getSkillNamespaceDirectory(path);
@@ -105,22 +105,22 @@ export function getSyntheticNode(path: string): AgentDocumentStats | undefined {
 }
 
 export function listSyntheticChildren(path: string): AgentDocumentNode[] | undefined {
-  if (path === LOBE_PATH) {
-    return [createSyntheticDirectoryNode(LOBE_SKILLS_PATH, 'skills')];
+  if (path === NORTHCX_PATH) {
+    return [createSyntheticDirectoryNode(NORTHCX_SKILLS_PATH, 'skills')];
   }
 
-  if (path === LOBE_SKILLS_PATH) {
+  if (path === NORTHCX_SKILLS_PATH) {
     return [
-      createSyntheticDirectoryNode('./lobe/skills/builtin', 'builtin'),
-      createSyntheticDirectoryNode('./lobe/skills/installed', 'installed'),
-      createSyntheticDirectoryNode('./lobe/skills/agent', 'agent'),
+      createSyntheticDirectoryNode('./northcx/skills/builtin', 'builtin'),
+      createSyntheticDirectoryNode('./northcx/skills/installed', 'installed'),
+      createSyntheticDirectoryNode('./northcx/skills/agent', 'agent'),
     ];
   }
 
-  if (path === './lobe/skills/installed') {
+  if (path === './northcx/skills/installed') {
     return [
-      createSyntheticDirectoryNode('./lobe/skills/installed/all', 'all'),
-      createSyntheticDirectoryNode('./lobe/skills/installed/active', 'active'),
+      createSyntheticDirectoryNode('./northcx/skills/installed/all', 'all'),
+      createSyntheticDirectoryNode('./northcx/skills/installed/active', 'active'),
     ];
   }
 

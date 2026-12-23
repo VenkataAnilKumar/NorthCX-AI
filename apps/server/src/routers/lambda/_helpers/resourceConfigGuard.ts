@@ -1,5 +1,5 @@
 import type { PermissionResourceType } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import {
   canPerformResourceAction,
   getResourceMeta,
@@ -10,7 +10,7 @@ import {
 import { getWorkspaceAgentParentGroupIds } from './workspaceAgentGuard';
 
 interface ResourceConfigGuardCtx {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   grantedPermissions?: readonly string[];
   userId: string;
   workspaceId?: string | null;
@@ -90,7 +90,7 @@ export const getResourceConfigAccess = async (
   );
   if (resourceType !== 'agent' || ownAccess === 'none') return ownAccess;
 
-  // Collaborative builtins (Lobe AI, the builders, the page agent) are workspace
+  // Collaborative builtins (NorthCX AI, the builders, the page agent) are workspace
   // infrastructure that happens to be `virtual: true`, so linking one into a group
   // would otherwise cap its config access at that group's level — reinstating the
   // lockout this whole change removes. They are not group-owned

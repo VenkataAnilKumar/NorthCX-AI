@@ -1,4 +1,4 @@
-import type * as LobechatConstModule from '@northcx/const';
+import type * as NorthCXConstModule from '@northcx/const';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { snapshotTopicWorkingDirGit } from '../snapshotWorkingDirGit';
@@ -6,7 +6,7 @@ import { snapshotTopicWorkingDirGit } from '../snapshotWorkingDirGit';
 const mockConstEnv = vi.hoisted(() => ({ isDesktop: true }));
 
 vi.mock('@northcx/const', async (importOriginal) => {
-  const actual = await importOriginal<typeof LobechatConstModule>();
+  const actual = await importOriginal<typeof NorthCXConstModule>();
   return {
     ...actual,
     get isDesktop() {
@@ -80,7 +80,7 @@ const PR = {
   number: 123,
   state: 'OPEN',
   title: 'Improve worktree handling',
-  url: 'https://github.com/lobehub/lobehub/pull/123',
+  url: 'https://github.com/northcx/northcx/pull/123',
 };
 
 const githubTopic = {

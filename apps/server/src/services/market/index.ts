@@ -6,7 +6,7 @@ import {
   type PublishPluginParams,
   type RunBuildInToolsContext,
 } from '@lobehub/market-sdk';
-import { type LobeToolManifest } from '@northcx/context-engine';
+import { type NorthCXToolManifest } from '@northcx/context-engine';
 import { CacheRevalidate, CacheTag } from '@northcx/types';
 import { GITHUB_PUBLISHER_PROVIDER_ID } from '@northcx/types/discover/mcpPublish';
 import debug from 'debug';
@@ -29,23 +29,23 @@ import {
 } from './listSkillToolsWithLiveFallback';
 import { createMarketSDK, resolveMarketSDKBaseUrl } from './sdk';
 
-const log = debug('lobe-server:market-service');
+const log = debug('northcx-server:market-service');
 
 /** Public origin, kept for the Market OIDC userinfo request, which belongs to sign-in. */
 const MARKET_BASE_URL = getMarketPublicBaseUrl();
 /** Applies to `listConnections` and to each provider's tool-list request. */
-export const LOBEHUB_SKILL_DISCOVERY_TIMEOUT_MS = 3_000;
+export const NORTHCX_SKILL_DISCOVERY_TIMEOUT_MS = 3_000;
 /** Max providers whose tool lists are fetched at once during discovery. */
-export const LOBEHUB_SKILL_DISCOVERY_CONCURRENCY = 5;
-export const LOBEHUB_SKILL_EXECUTION_TIMEOUT_MS = 120_000;
+export const NORTHCX_SKILL_DISCOVERY_CONCURRENCY = 5;
+export const NORTHCX_SKILL_EXECUTION_TIMEOUT_MS = 120_000;
 
 /**
  * Provider display names for skill manifests. `connection.providerName` is the
  * *user's* display name on that provider (e.g. "LiJian" instead of "Linear"),
- * not the provider's own name. Static map — importing LOBEHUB_SKILL_PROVIDERS
- * pulls in react-icons (client-side only). Keep in sync with lobehubSkill.ts.
+ * not the provider's own name. Static map — importing NORTHCX_SKILL_PROVIDERS
+ * pulls in react-icons (client-side only). Keep in sync with northcxSkill.ts.
  */
-const LOBEHUB_SKILL_PROVIDER_LABELS: Record<string, string> = {
+const NORTHCX_SKILL_PROVIDER_LABELS: Record<string, string> = {
   github: 'GitHub',
   linear: 'Linear',
   microsoft: 'Outlook Calendar',
@@ -68,7 +68,7 @@ export function extractAccessToken(req: RouteRequest): string | undefined {
   return undefined;
 }
 
-export interface LobehubSkillExecuteParams {
+export interface NorthCXSkillExecuteParams {
   args: Record<string, any>;
   context?: {
     topicId?: string;
@@ -78,7 +78,7 @@ export interface LobehubSkillExecuteParams {
   toolName: string;
 }
 
-export interface LobehubSkillExecuteResult {
+export interface NorthCXSkillExecuteResult {
   content: string;
   error?: { code: string; message?: string };
   success: boolean;
@@ -280,12 +280,12 @@ export class MarketService {
     // provider's `content-encoding` header after its upstream body has already been decompressed.
     // This makes Node surface `terminated` and Bun surface `ZlibError` while reading valid 200s.
     // Source/context: local GitHub proxy verification on 2026-08-30 against
-    // `https://market.lobehub.com/api/v1/proxy/github/*`.
+    // `https://market.example.com/api/v1/proxy/github/*`.
     // Remove once Market strips stale upstream encoding headers or streams the encoded body intact.
     forwardedHeaders['Accept-Encoding'] = 'identity';
 
     // Market owns and injects the provider token. This request carries only the
-    // authenticated LobeHub caller identity plus the provider request payload.
+    // authenticated NorthCX caller identity plus the provider request payload.
     if (
       body !== undefined &&
       !Object.keys(forwardedHeaders).some((key) => key.toLowerCase() === 'content-type')
@@ -425,7 +425,7 @@ export class MarketService {
     providerId: string,
   ) {
     const read = () =>
-      this.listSkillTools(providerId, { timeoutMs: LOBEHUB_SKILL_DISCOVERY_TIMEOUT_MS });
+      this.listSkillTools(providerId, { timeoutMs: NORTHCX_SKILL_DISCOVERY_TIMEOUT_MS });
     if (!this.skillCacheScope) return read();
 
     return redisService.skillTools.remember(
@@ -728,7 +728,7 @@ export class MarketService {
   // ============================== Skills Methods (using SDK) ==============================
 
   /**
-   * Search for skills in the LobeHub Market
+   * Search for skills in the NorthCX Market
    */
   async searchSkill(params: {
     category?: string;
@@ -833,17 +833,17 @@ export class MarketService {
   }
 
   /**
-   * Execute a LobeHub Skill tool
+   * Execute a NorthCX Skill tool
    * @param params - The skill execution parameters (provider, toolName, args)
    * @returns Execution result with content and success status
    */
-  async executeLobehubSkill(params: LobehubSkillExecuteParams): Promise<LobehubSkillExecuteResult> {
+  async executeNorthCXSkill(params: NorthCXSkillExecuteParams): Promise<NorthCXSkillExecuteResult> {
     const { provider, toolName, args, context } = params;
-    const timeoutMs = params.timeoutMs ?? LOBEHUB_SKILL_EXECUTION_TIMEOUT_MS;
+    const timeoutMs = params.timeoutMs ?? NORTHCX_SKILL_EXECUTION_TIMEOUT_MS;
     const abortController = new AbortController();
     let timeout: ReturnType<typeof setTimeout> | undefined;
 
-    log('executeLobehubSkill: %s/%s with args: %O, context: %O', provider, toolName, args, context);
+    log('executeNorthCXSkill: %s/%s with args: %O, context: %O', provider, toolName, args, context);
 
     try {
       const timeoutPromise = new Promise<never>((_, reject) => {
@@ -868,7 +868,7 @@ export class MarketService {
         timeoutPromise,
       ]);
 
-      log('executeLobehubSkill: response: %O', response);
+      log('executeNorthCXSkill: response: %O', response);
 
       if (!response.success) {
         const responseError = (response as any).error;
@@ -888,7 +888,7 @@ export class MarketService {
         return {
           content: message,
           error: {
-            code: responseError?.code || 'LOBEHUB_SKILL_ERROR',
+            code: responseError?.code || 'NORTHCX_SKILL_ERROR',
             message,
           },
           success: false,
@@ -901,12 +901,12 @@ export class MarketService {
       };
     } catch (error) {
       const err = error as Error;
-      console.error('MarketService.executeLobehubSkill error %s/%s: %O', provider, toolName, err);
+      console.error('MarketService.executeNorthCXSkill error %s/%s: %O', provider, toolName, err);
 
       if (err.name === 'TimeoutError') {
         return {
           content: err.message,
-          error: { code: 'LOBEHUB_SKILL_TIMEOUT', message: err.message },
+          error: { code: 'NORTHCX_SKILL_TIMEOUT', message: err.message },
           success: false,
         };
       }
@@ -942,7 +942,7 @@ export class MarketService {
       return {
         content,
         error: {
-          code: skillError?.code || 'LOBEHUB_SKILL_ERROR',
+          code: skillError?.code || 'NORTHCX_SKILL_ERROR',
           message: skillError?.message || err.message,
         },
         success: false,
@@ -952,10 +952,10 @@ export class MarketService {
     }
   }
 
-  /** The provider ids of the user's LobeHub Skills connections, without listing their tools. */
-  async listLobehubSkillProviderIds(): Promise<string[]> {
+  /** The provider ids of the user's NorthCX Skills connections, without listing their tools. */
+  async listNorthCXSkillProviderIds(): Promise<string[]> {
     const { connections } = await this.market.connect.listConnections({
-      signal: AbortSignal.timeout(LOBEHUB_SKILL_DISCOVERY_TIMEOUT_MS),
+      signal: AbortSignal.timeout(NORTHCX_SKILL_DISCOVERY_TIMEOUT_MS),
     });
     return (connections ?? [])
       .map((connection) => (connection as { providerId?: string }).providerId)
@@ -963,7 +963,7 @@ export class MarketService {
   }
 
   /**
-   * Fetch LobeHub Skills manifests from Market API
+   * Fetch NorthCX Skills manifests from Market API
    * Gets user's connected skills and builds tool manifests for agent execution
    *
    * @param options.onError - Called for each failure the method absorbs: a
@@ -974,41 +974,41 @@ export class MarketService {
    * tool list of any other connection is never requested.
    * @returns Array of tool manifests for connected skills
    */
-  async getLobehubSkillManifests(options?: {
+  async getNorthCXSkillManifests(options?: {
     onError?: (error: unknown, providerId?: string) => void;
     providerIds?: string[];
-  }): Promise<LobeToolManifest[]> {
+  }): Promise<NorthCXToolManifest[]> {
     try {
       // 1. Get user's connected skills
       const { connections: allConnections } = await this.market.connect.listConnections({
-        signal: AbortSignal.timeout(LOBEHUB_SKILL_DISCOVERY_TIMEOUT_MS),
+        signal: AbortSignal.timeout(NORTHCX_SKILL_DISCOVERY_TIMEOUT_MS),
       });
       const providerIds = options?.providerIds && new Set(options.providerIds);
       const connections = providerIds
         ? allConnections?.filter((connection) => providerIds.has((connection as any).providerId))
         : allConnections;
       if (!connections || connections.length === 0) {
-        log('getLobehubSkillManifests: no connected skills found');
+        log('getNorthCXSkillManifests: no connected skills found');
         return [];
       }
 
-      log('getLobehubSkillManifests: found %d connected skills', connections.length);
+      log('getNorthCXSkillManifests: found %d connected skills', connections.length);
 
       // 2. Fetch tools for connections concurrently (bounded). This runs on the
       // execAgent send path, so one slow provider must not serialize the rest;
       // pMap keeps the manifests in connection order.
       const manifests = await pMap(
         connections,
-        async (connection): Promise<LobeToolManifest | undefined> => {
+        async (connection): Promise<NorthCXToolManifest | undefined> => {
           // Connection returns providerId (e.g., 'twitter', 'linear'), not numeric id
           const providerId = (connection as any).providerId;
           try {
             if (!providerId) {
-              log('getLobehubSkillManifests: connection missing providerId: %O', connection);
+              log('getNorthCXSkillManifests: connection missing providerId: %O', connection);
               return;
             }
             const icon = (connection as any).icon;
-            const providerLabel = LOBEHUB_SKILL_PROVIDER_LABELS[providerId] || providerId;
+            const providerLabel = NORTHCX_SKILL_PROVIDER_LABELS[providerId] || providerId;
 
             const { tools, instruction } = await this.listSkillToolsForConnection(
               connection,
@@ -1016,7 +1016,7 @@ export class MarketService {
             );
             if (!tools || tools.length === 0) return;
 
-            const manifest: LobeToolManifest = {
+            const manifest: NorthCXToolManifest = {
               api: tools.map((tool: any) => ({
                 description: tool.description || '',
                 name: tool.name,
@@ -1026,7 +1026,7 @@ export class MarketService {
               meta: {
                 avatar: icon || '🔗',
                 description: `NorthCX Skill: ${providerLabel}`,
-                tags: ['lobehub-skill', providerId],
+                tags: ['northcx-skill', providerId],
                 title: providerLabel,
               },
               systemRole: instruction || undefined,
@@ -1034,22 +1034,22 @@ export class MarketService {
             };
 
             log(
-              'getLobehubSkillManifests: built manifest for %s with %d tools',
+              'getNorthCXSkillManifests: built manifest for %s with %d tools',
               providerId,
               tools.length,
             );
             return manifest;
           } catch (error) {
-            log('getLobehubSkillManifests: failed to fetch tools for connection: %O', error);
+            log('getNorthCXSkillManifests: failed to fetch tools for connection: %O', error);
             options?.onError?.(error, providerId);
           }
         },
-        { concurrency: LOBEHUB_SKILL_DISCOVERY_CONCURRENCY },
+        { concurrency: NORTHCX_SKILL_DISCOVERY_CONCURRENCY },
       );
 
-      return manifests.filter((manifest): manifest is LobeToolManifest => !!manifest);
+      return manifests.filter((manifest): manifest is NorthCXToolManifest => !!manifest);
     } catch (error) {
-      log('getLobehubSkillManifests: error fetching skills: %O', error);
+      log('getNorthCXSkillManifests: error fetching skills: %O', error);
       options?.onError?.(error);
       return [];
     }

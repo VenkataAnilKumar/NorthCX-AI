@@ -37,26 +37,26 @@ const toolProjectors: Record<string, Record<string, ToolProjector>> = {
   'codex': {
     command_execution: runCommandProjector,
   },
-  'lobe-agent-documents': {
+  'northcx-agent-documents': {
     listDocuments: listDocumentsProjector,
     readDocument: readDocumentProjector,
   },
   // `grepContent` is the same tool on both hosts, down to the shared inspector.
-  'lobe-cloud-sandbox': {
+  'northcx-cloud-sandbox': {
     grepContent: grepContentProjector,
   },
-  'lobe-knowledge-base': {
+  'northcx-knowledge-base': {
     searchKnowledgeBase: searchKnowledgeBaseProjector,
   },
-  'lobe-local-system': {
+  'northcx-local-system': {
     grepContent: grepContentProjector,
     readFile: readFileProjector,
     runCommand: runCommandProjector,
   },
-  'lobe-user-memory': {
+  'northcx-user-memory': {
     searchUserMemory: searchUserMemoryProjector,
   },
-  'lobe-web-browsing': {
+  'northcx-web-browsing': {
     crawlMultiPages: crawlProjector,
     crawlSinglePage: crawlProjector,
     search: webSearchProjector,
@@ -77,7 +77,7 @@ const toolProjectors: Record<string, Record<string, ToolProjector>> = {
  * renderer-side `onAfterCall` hooks parse the body for side effects the user
  * never sees them do — every heterogeneous CLI's shell tool and its worktree
  * enter/exit feed `recordGitCommandEffects` / `recordWorktreeEnter`, and
- * `lobe-local-system/runCommand` does the same for native runs, which is how a
+ * `northcx-local-system/runCommand` does the same for native runs, which is how a
  * topic learns the branch it switched to and the PR it opened. Dropping the
  * body there would lose that binding with nothing on screen to show for it.
  *
@@ -85,22 +85,22 @@ const toolProjectors: Record<string, Record<string, ToolProjector>> = {
  * absent keeps shipping its body, exactly as before.
  */
 const eventBodyUnused: ReadonlySet<string> = new Set([
-  // `lobe-agent-documents`' hook only fires for list-mutating APIs and reads
+  // `northcx-agent-documents`' hook only fires for list-mutating APIs and reads
   // `result.success`; a read is neither.
-  'lobe-agent-documents/listDocuments',
-  'lobe-agent-documents/readDocument',
-  // `lobe-cloud-sandbox` registers no hook, and `lobe-local-system`'s is scoped
+  'northcx-agent-documents/listDocuments',
+  'northcx-agent-documents/readDocument',
+  // `northcx-cloud-sandbox` registers no hook, and `northcx-local-system`'s is scoped
   // to `runCommand`.
-  'lobe-cloud-sandbox/grepContent',
-  'lobe-local-system/grepContent',
-  'lobe-local-system/readFile',
-  // `lobe-knowledge-base`, `lobe-user-memory` and `lobe-web-browsing` register
+  'northcx-cloud-sandbox/grepContent',
+  'northcx-local-system/grepContent',
+  'northcx-local-system/readFile',
+  // `northcx-knowledge-base`, `northcx-user-memory` and `northcx-web-browsing` register
   // no hook at all.
-  'lobe-knowledge-base/searchKnowledgeBase',
-  'lobe-user-memory/searchUserMemory',
-  'lobe-web-browsing/crawlMultiPages',
-  'lobe-web-browsing/crawlSinglePage',
-  'lobe-web-browsing/search',
+  'northcx-knowledge-base/searchKnowledgeBase',
+  'northcx-user-memory/searchUserMemory',
+  'northcx-web-browsing/crawlMultiPages',
+  'northcx-web-browsing/crawlSinglePage',
+  'northcx-web-browsing/search',
 ]);
 
 /** Whether a `tool_end` for this tool can travel without its result body. */

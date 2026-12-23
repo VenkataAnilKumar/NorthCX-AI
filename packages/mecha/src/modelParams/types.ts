@@ -1,9 +1,9 @@
 import type { ModelExtendParams } from '@northcx/model-runtime/utils/modelExtendParams';
 import type {
   FrozenModelFacts,
-  LobeAgentChatConfig,
   ModelCardFacts,
   ModelMediaCapabilities,
+  NorthCXAgentChatConfig,
   UserModelRowFacts,
 } from '@northcx/types';
 import type {
@@ -30,12 +30,12 @@ export type MediaCapabilities = ModelMediaCapabilities;
 /** Everything the model-parameter rules read about the run. */
 export interface ModelParamsRequest {
   agent: {
-    chatConfig?: LobeAgentChatConfig | null;
+    chatConfig?: NorthCXAgentChatConfig | null;
     id?: string;
     /** The run's own choice over the user's model setting; `null` sends none. */
     preserveThinkingOverride?: boolean | null;
     /** Raw sub-agent chatConfig patch; explicit reasoning fields here win. */
-    subAgentChatConfigOverride?: Partial<LobeAgentChatConfig> | null;
+    subAgentChatConfigOverride?: Partial<NorthCXAgentChatConfig> | null;
   };
   /**
    * Media capabilities frozen when the operation was created, for exactly

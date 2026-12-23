@@ -2,7 +2,7 @@ import type {
   BuiltinToolResult,
   DeleteDocumentWorkParams,
   DeleteTaskWorkParams,
-  LobeBuiltinTool,
+  NorthCXBuiltinTool,
   PluginApiWorkAction,
   PluginApiWorkConfig,
   PluginApiWorkResourceType,
@@ -79,7 +79,7 @@ type WorkRegistrationAdapterRegistry = {
  * tool/API declares no Work.
  */
 export const getApiWorkConfig = (
-  tools: LobeBuiltinTool[],
+  tools: NorthCXBuiltinTool[],
   identifier: string,
   apiName: string,
 ): PluginApiWorkConfig | undefined =>
@@ -259,7 +259,7 @@ const resolveDocumentWorkIntent = ({
  * handed to the runtime.
  */
 export const resolveWorkRegistration = (
-  tools: LobeBuiltinTool[],
+  tools: NorthCXBuiltinTool[],
   identifier: string,
   apiName: string,
   payload: { args: unknown; result: Pick<BuiltinToolResult, 'state' | 'success'> },

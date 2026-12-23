@@ -51,8 +51,8 @@ vi.mock('@/database/models/apiKey', () => ({
 }));
 
 vi.mock('@/envs/auth', () => ({
-  LOBE_CHAT_AUTH_HEADER: 'X-lobe-chat-auth',
-  LOBE_CHAT_OIDC_AUTH_HEADER: 'Oidc-Auth',
+  NORTHCX_AUTH_HEADER: 'X-northcx-auth',
+  NORTHCX_OIDC_AUTH_HEADER: 'Oidc-Auth',
   authEnv: {
     ENABLE_OIDC: true,
   },
@@ -229,7 +229,7 @@ describe('createLambdaContext', () => {
     const request = createRouteRequest('https://example.com/trpc/lambda', {
       headers: {
         'user-agent': 'Mozilla/5.0 Chrome/140.0.0.0',
-        'x-lobe-client-version': '2.2.10',
+        'x-northcx-client-version': '2.2.10',
       },
     });
 
@@ -243,7 +243,7 @@ describe('createLambdaContext', () => {
 
   it('reads the Work types the client renders', async () => {
     const request = createRouteRequest('https://example.com/trpc/lambda', {
-      headers: { 'x-lobe-work-types': 'artboard,file' },
+      headers: { 'x-northcx-work-types': 'artboard,file' },
     });
 
     const context = await createLambdaContext(request);
@@ -262,7 +262,7 @@ describe('createLambdaContext', () => {
   it('should carry the one-shot relay headers of the requesting tab', async () => {
     const channel = 'llmcall:user-1:0b7c1d2e-aaaa';
     const request = createRouteRequest('https://example.com/trpc/lambda', {
-      headers: { 'x-lobe-client-id': 'tab-a', 'x-lobe-llm-relay-channel': channel },
+      headers: { 'x-northcx-client-id': 'tab-a', 'x-northcx-llm-relay-channel': channel },
     });
 
     const context = await createLambdaContext(request);
@@ -277,7 +277,7 @@ describe('createLambdaContext', () => {
     const channel = 'llmcall:user-1:0b7c1d2e-aaaa';
     const request = createRouteRequest(
       'https://example.com/trpc/lambda/task.analyzeIntent,verify.generateGoalPlan?batch=1',
-      { headers: { 'x-lobe-client-id': 'tab-a', 'x-lobe-llm-relay-channel': channel } },
+      { headers: { 'x-northcx-client-id': 'tab-a', 'x-northcx-llm-relay-channel': channel } },
     );
 
     const context = await createLambdaContext(request);

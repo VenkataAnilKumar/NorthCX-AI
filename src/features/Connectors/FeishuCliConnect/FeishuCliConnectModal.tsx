@@ -48,7 +48,7 @@ interface FlowProps {
 }
 
 /**
- * The two scans in one place: create the LobeHub app in the user's Feishu,
+ * The two scans in one place: create the NorthCX app in the user's Feishu,
  * then authorize it. Each step polls while its code is shown; an expired,
  * declined or failed code offers a new one, and authorizing can start over
  * with a new app when the old one is gone.

@@ -119,12 +119,12 @@ describe('parseSystemAgent', () => {
 
   it('should parse memory service model assignments explicitly', () => {
     const envValue =
-      'memoryAnalysisAgentConfig=lobehub/gpt-5.4-mini,userMemoryEmbedding=openai/text-embedding-3-large';
+      'memoryAnalysisAgentConfig=northcx/gpt-5.4-mini,userMemoryEmbedding=openai/text-embedding-3-large';
 
     const result = parseSystemAgent(envValue);
 
     expect(result.memoryAnalysisAgentConfig).toEqual({
-      provider: 'lobehub',
+      provider: 'northcx',
       model: 'gpt-5.4-mini',
     });
     expect(result.userMemoryEmbedding).toEqual({
@@ -136,13 +136,13 @@ describe('parseSystemAgent', () => {
   /** @example Onboarding generation tasks can select different providers and models. */
   it('should parse onboarding task model assignments independently', () => {
     const envValue =
-      'onboardingUnderstanding=lobehub/gpt-5.4-mini,onboardingTaskRecommender=anthropic/claude-sonnet-4-5';
+      'onboardingUnderstanding=northcx/gpt-5.4-mini,onboardingTaskRecommender=anthropic/claude-sonnet-4-5';
 
     const result = parseSystemAgent(envValue);
 
     expect(result.onboardingUnderstanding).toEqual({
       model: 'gpt-5.4-mini',
-      provider: 'lobehub',
+      provider: 'northcx',
     });
     expect(result.onboardingTaskRecommender).toEqual({
       model: 'claude-sonnet-4-5',
@@ -179,10 +179,10 @@ describe('parseSystemAgent', () => {
 
   it('parses an explicit speech-to-text model', () => {
     const result = parseSystemAgent(
-      'default=ollama/deepseek-v3,asr=lobehub/gpt-4o-mini-transcribe',
+      'default=ollama/deepseek-v3,asr=northcx/gpt-4o-mini-transcribe',
     );
 
-    expect(result.asr).toEqual({ provider: 'lobehub', model: 'gpt-4o-mini-transcribe' });
+    expect(result.asr).toEqual({ provider: 'northcx', model: 'gpt-4o-mini-transcribe' });
   });
 
   it('leaves the file embedding slot to DEFAULT_FILES_CONFIG', () => {

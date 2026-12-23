@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { getTestDB } from '@northcx/database/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -8,7 +8,7 @@ import { TaskModel } from '@/database/models/task';
 import { taskRouter } from '../../task';
 import { cleanupTestUser, createTestAgent, createTestContext, createTestUser } from './setup';
 
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
@@ -24,7 +24,7 @@ vi.mock('@/server/modules/ModelRuntime', () => ({
  * delivery is refused as a bad request and stores nothing; clearing it still works.
  */
 describe('Task Router Channel delivery without channels', () => {
-  let serverDB: LobeChatDatabase;
+  let serverDB: NorthCXDatabase;
   let userId: string;
   let agentId: string;
   let caller: ReturnType<typeof taskRouter.createCaller>;

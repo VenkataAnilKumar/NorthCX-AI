@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { files, generationBatches, generations, generationTopics, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { GenerationModel } from '../generation';
 
 // `GenerationModel` builds a `FileService`, whose S3 client refuses to construct without a
@@ -20,7 +20,7 @@ vi.mock('@/server/services/file', () => ({
   }),
 }));
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'generation-layer-edges-cov-a';
 
@@ -38,7 +38,7 @@ const seedGeneration = async (suffix: string, asset: ImageGenerationAsset | null
     id: `cov-a-batch-${suffix}`,
     model: 'gemini-nano-banana-3:image',
     prompt: 'split it',
-    provider: 'lobehub',
+    provider: 'northcx',
     userId,
   });
   await serverDB.insert(files).values({

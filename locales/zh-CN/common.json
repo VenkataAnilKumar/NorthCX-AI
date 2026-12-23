@@ -79,7 +79,7 @@
   "cmdk.askAIHeadingEmpty": "选择一个 AI 功能",
   "cmdk.askAgentHeading": "选择助理",
   "cmdk.askAgentPlaceholder": "向 {{agent}} 提问…",
-  "cmdk.askLobeAI": "问 NorthCX AI",
+  "cmdk.askNorthCXAI": "问 NorthCX AI",
   "cmdk.communitySupport": "社区支持",
   "cmdk.contactUs": "联系我们",
   "cmdk.context.agent": "助理",

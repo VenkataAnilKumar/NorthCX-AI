@@ -9,10 +9,10 @@ import type { FileService } from '@/server/services/file';
 import { getTestDB } from '../../core/getTestDB';
 import type { GenerationWithAsyncTask } from '../../schemas';
 import { files, generationBatches, generations, generationTopics, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { GenerationModel } from '../generation';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 vi.mock('@/server/services/file', () => ({
   FileService: vi.fn(function () {
@@ -65,7 +65,7 @@ const seed = async (ownerId: string, suffix: string, asset: ImageGenerationAsset
     id: `batch-${suffix}`,
     model: 'gemini-nano-banana-3:image',
     prompt: 'split it',
-    provider: 'lobehub',
+    provider: 'northcx',
     userId: ownerId,
   });
   await serverDB.insert(files).values({

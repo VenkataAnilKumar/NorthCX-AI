@@ -25,7 +25,7 @@ import type {
   ReplaceTextRuntimeResult,
 } from './types';
 
-const log = debug('lobe:editor-runtime');
+const log = debug('northcx:editor-runtime');
 
 /** Lexical commits an update on the next microtask; wait for it before reading back. */
 const nextMicrotask = () => new Promise<void>((resolve) => queueMicrotask(resolve));
@@ -443,7 +443,7 @@ export class EditorRuntime {
 
     // A selection over a node makes the LiteXML diff commands reject edits to
     // it ("did not change the page"), e.g. the paragraph a user selected for
-    // "Ask Lobe AI". The agent edits by node id, so drop the selection first.
+    // "Ask NorthCX AI". The agent edits by node id, so drop the selection first.
     (editor as InspectableEditor)
       .getLexicalEditor?.()
       ?.update(() => $setSelection(null), { discrete: true });

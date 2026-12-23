@@ -50,7 +50,7 @@ const TaskTemplateConnectorSchema = z
     identifier: z.string(),
     /** Whether the connector must be authorized before the task can be created. */
     required: z.boolean(),
-    source: z.enum(['composio', 'lobehub']),
+    source: z.enum(['composio', 'northcx']),
   } satisfies Record<keyof TaskTemplateConnector, z.ZodType>)
   .strict();
 

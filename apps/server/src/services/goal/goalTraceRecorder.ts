@@ -11,13 +11,13 @@ import debug from 'debug';
 import { sql } from 'drizzle-orm';
 
 import { GoalTraceModel } from '@/database/models/goalTrace';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { buildGoalTraceKey, buildGoalTracePartialKey } from '@/server/modules/GoalTracing';
 
 import type { GoalTickObservation } from './traceObservation';
 import { createDefaultGoalTraceStore } from './traceStore';
 
-const log = debug('lobe-server:goal-trace');
+const log = debug('northcx-server:goal-trace');
 
 /**
  * Advisory-lock namespace, so a goal's trace lock cannot collide with another
@@ -40,7 +40,7 @@ export class GoalAdvanceRecorder {
   private readonly operationIds = new Set<string>();
 
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly goalId: string,
     private readonly trigger: GoalAdvanceTrigger,
     private readonly store: IGoalTraceStore | null = createDefaultGoalTraceStore(),
@@ -99,7 +99,7 @@ export class GoalAdvanceRecorder {
    * transaction open for one storage round trip, which is the cost of the
    * trajectory being complete.
    */
-  private async serializedPerGoal<T>(run: (tx: LobeChatDatabase) => Promise<T>): Promise<T> {
+  private async serializedPerGoal<T>(run: (tx: NorthCXDatabase) => Promise<T>): Promise<T> {
     return this.db.transaction(async (tx) => {
       // Bounded: a trajectory write is best-effort, and an advance queued behind
       // a stuck holder must give up rather than wait out the function timeout.
@@ -109,7 +109,7 @@ export class GoalAdvanceRecorder {
       await tx.execute(
         sql`SELECT pg_advisory_xact_lock(${GOAL_TRACE_LOCK_NAMESPACE}, hashtext(${this.goalId}))`,
       );
-      return run(tx as unknown as LobeChatDatabase);
+      return run(tx as unknown as NorthCXDatabase);
     });
   }
 
@@ -123,7 +123,7 @@ export class GoalAdvanceRecorder {
    */
   private async writeObservationRow(
     trajectory: GoalTrajectory,
-    tx: LobeChatDatabase = this.db,
+    tx: NorthCXDatabase = this.db,
   ): Promise<void> {
     const rollup = buildGoalTraceRollup(trajectory);
 

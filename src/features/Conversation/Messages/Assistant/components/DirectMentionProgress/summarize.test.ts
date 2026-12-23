@@ -84,7 +84,7 @@ describe('summarizeThreadProgress', () => {
     expect(
       summarizeThreadProgress(
         [
-          { content: '之前 Lobe AI 的回答', id: 'm1', role: 'assistant' },
+          { content: '之前 NorthCX AI 的回答', id: 'm1', role: 'assistant' },
           {
             content: '',
             id: 'a1',

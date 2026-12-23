@@ -73,7 +73,7 @@ describe('browserWebviewRegistry', () => {
     document.body.append(viewport);
 
     const attaching = browserWebviewRegistry.attach('topic-1', viewport);
-    const retainedHost = document.querySelector('#lobe-browser-retained-webviews');
+    const retainedHost = document.querySelector('#northcx-browser-retained-webviews');
     const webview = retainedHost?.querySelector<HTMLElement>('webview');
     webview?.dispatchEvent(new Event('dom-ready'));
     await attaching;

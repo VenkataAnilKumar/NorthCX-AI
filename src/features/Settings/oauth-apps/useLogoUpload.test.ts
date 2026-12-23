@@ -22,7 +22,7 @@ describe('useLogoUpload', () => {
   });
 
   it('returns the uploaded https URL, never an inline data URI', async () => {
-    mocks.uploadWithProgress.mockResolvedValue({ url: 'https://files.lobehub.com/logo.png' });
+    mocks.uploadWithProgress.mockResolvedValue({ url: 'https://files.example.com/logo.png' });
     const { result } = renderHook(() => useLogoUpload());
 
     let url: string | undefined;
@@ -30,7 +30,7 @@ describe('useLogoUpload', () => {
       url = await result.current.upload(file());
     });
 
-    expect(url).toBe('https://files.lobehub.com/logo.png');
+    expect(url).toBe('https://files.example.com/logo.png');
   });
 
   it('turns a storage path into an absolute URL the provider accepts', async () => {
@@ -74,7 +74,7 @@ describe('useLogoUpload', () => {
   });
 
   it('clears the error when the next upload starts', async () => {
-    mocks.uploadWithProgress.mockResolvedValue({ url: 'https://files.lobehub.com/logo.png' });
+    mocks.uploadWithProgress.mockResolvedValue({ url: 'https://files.example.com/logo.png' });
     const { result } = renderHook(() => useLogoUpload());
 
     await act(async () => {

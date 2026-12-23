@@ -470,7 +470,7 @@ describe('MCPService', () => {
       mockPluginSelectors.getInstalledPluginById.mockReturnValue(() => ({
         customParams: {
           mcp: {
-            headers: { 'X-Client': 'lobehub' },
+            headers: { 'X-Client': 'northcx' },
             type: 'http',
             url: 'https://quotes.example.com/mcp?apikey={{API_KEY}}',
           },
@@ -492,7 +492,7 @@ describe('MCPService', () => {
       );
 
       expect(vi.mocked(toolsClient.mcp.callTool.mutate).mock.calls[0][0].params).toEqual({
-        headers: { 'X-Client': 'lobehub', 'X_REGION': 'eu' },
+        headers: { 'X-Client': 'northcx', 'X_REGION': 'eu' },
         name: 'quote-mcp',
         type: 'http',
         url: 'https://quotes.example.com/mcp?apikey=rotated%20key',

@@ -1,5 +1,5 @@
 import type { PermissionResourceType } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { resourcePermissionRouter } from '@/server/routers/lambda/resourcePermission';
 
 import { BaseService } from '../common/base.service';
@@ -57,7 +57,7 @@ const toGeneralAccess = (state: {
  */
 export class CollaboratorRestService extends BaseService {
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string | null,
     workspaceId: string | undefined,
     private readonly resourceType: PermissionResourceType,

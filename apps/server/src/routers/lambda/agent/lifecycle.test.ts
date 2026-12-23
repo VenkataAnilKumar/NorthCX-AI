@@ -99,7 +99,7 @@ describe('lifecycleRouter.removeAgent', () => {
       .createCaller({ userId, workspaceId, workspaceRole } as any)
       .removeAgent({ acknowledgeForeignContent, acknowledgeOtherCreator, agentId });
 
-  it('refuses to delete a builtin agent (Lobe AI) in either scope', async () => {
+  it('refuses to delete a builtin agent (NorthCX AI) in either scope', async () => {
     vi.mocked(getResourceMeta).mockResolvedValue({ userId, visibility: 'public', workspaceId });
     getAgentVisibilityMeta.mockResolvedValue({ slug: 'inbox' });
 

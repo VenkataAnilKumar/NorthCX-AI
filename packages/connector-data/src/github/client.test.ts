@@ -637,7 +637,7 @@ describe('createGitHubConnectorClient', () => {
       getAuthenticatedUser: async () => ({ id: 98_765, login: 'octocat' }),
       listAccessibleRepositories: async () => [],
       listRepositoryBranches: async ({ owner, repository }) =>
-        owner === 'lobehub' && repository === 'lobehub'
+        owner === 'northcx' && repository === 'northcx'
           ? [{ name: 'canary' }, { name: null }, { name: 'main' }]
           : [],
       listRepositoryContributors: async () => [],
@@ -646,7 +646,7 @@ describe('createGitHubConnectorClient', () => {
     };
     const client = createGitHubConnectorClient({ transport });
 
-    await expect(client.listRepositoryBranches('lobehub', 'lobehub')).resolves.toEqual([
+    await expect(client.listRepositoryBranches('northcx', 'northcx')).resolves.toEqual([
       'canary',
       'main',
     ]);

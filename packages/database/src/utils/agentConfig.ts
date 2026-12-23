@@ -1,5 +1,5 @@
 import { DEFAULT_AGENT_CONFIG } from '@northcx/const';
-import { type AgentPluginEntry, type LobeAgentConfig, resolveToolMode } from '@northcx/types';
+import { type AgentPluginEntry, type NorthCXAgentConfig, resolveToolMode } from '@northcx/types';
 import { cleanObject, merge } from '@northcx/utils';
 import { isRecord } from '@northcx/utils/object';
 import type { PartialDeep } from 'type-fest';
@@ -24,10 +24,10 @@ export const getNewAgentPlugins = (
     return config.plugins;
 
   return [
-    { identifier: 'lobe-image-generation', mode: 'auto' },
-    { identifier: 'lobe-video-generation', mode: 'auto' },
-    { identifier: 'lobe-agent-documents', mode: 'auto' },
-    { identifier: 'lobe-agent', mode: 'auto' },
+    { identifier: 'northcx-image-generation', mode: 'auto' },
+    { identifier: 'northcx-video-generation', mode: 'auto' },
+    { identifier: 'northcx-agent-documents', mode: 'auto' },
+    { identifier: 'northcx-agent', mode: 'auto' },
   ];
 };
 
@@ -36,17 +36,17 @@ export const mergeAgentDefaultConfig = (
   agent: Record<string, unknown>,
   options: {
     /** Account-level defaults (personal scope only), applied below the user's own defaults. */
-    accountDefault?: PartialDeep<LobeAgentConfig>;
-    serverDefault?: PartialDeep<LobeAgentConfig>;
+    accountDefault?: PartialDeep<NorthCXAgentConfig>;
+    serverDefault?: PartialDeep<NorthCXAgentConfig>;
     userDefault?: unknown;
     workspaceId?: string | null;
   },
-): LobeAgentConfig => {
+): NorthCXAgentConfig => {
   const base = merge(DEFAULT_AGENT_CONFIG, options.serverDefault ?? {});
   // Shared Agents must never inherit the requesting member's personal or account defaults.
   if (options.workspaceId) return merge(base, cleanObject(agent));
 
   const userConfig =
-    (options.userDefault as { config?: PartialDeep<LobeAgentConfig> } | undefined)?.config ?? {};
+    (options.userDefault as { config?: PartialDeep<NorthCXAgentConfig> } | undefined)?.config ?? {};
   return merge(merge(merge(base, options.accountDefault ?? {}), userConfig), cleanObject(agent));
 };

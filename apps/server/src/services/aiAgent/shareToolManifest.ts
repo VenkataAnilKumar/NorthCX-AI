@@ -1,5 +1,5 @@
 import { builtinTools } from '@northcx/builtin-tools';
-import type { LobeToolManifest } from '@northcx/context-engine';
+import type { NorthCXToolManifest } from '@northcx/context-engine';
 
 interface ResolveShareToolManifestOptions {
   allowedApiNames: readonly string[];
@@ -7,7 +7,7 @@ interface ResolveShareToolManifestOptions {
 }
 
 const hasExactApiSet = (
-  manifest: LobeToolManifest,
+  manifest: NorthCXToolManifest,
   allowedApiNames: readonly string[],
 ): boolean => {
   const allowed = new Set(allowedApiNames);
@@ -28,7 +28,7 @@ const hasExactApiSet = (
 export const resolveShareToolManifest = ({
   allowedApiNames,
   identifier,
-}: ResolveShareToolManifestOptions): LobeToolManifest | undefined => {
+}: ResolveShareToolManifestOptions): NorthCXToolManifest | undefined => {
   const resolver = builtinTools.find(
     (tool) => tool.identifier === identifier,
   )?.resolveRestrictedManifest;

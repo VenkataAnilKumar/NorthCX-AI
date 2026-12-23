@@ -1,7 +1,7 @@
 import {
   ActivatorApiName,
   getSystemPromptForShareVisitor as getActivatorSystemPromptForShareVisitor,
-  LobeActivatorIdentifier,
+  NorthCXActivatorIdentifier,
   systemPrompt as activatorSystemPrompt,
 } from '@northcx/builtin-tool-activator';
 import {
@@ -13,17 +13,17 @@ import {
 import { AgentManagementIdentifier } from '@northcx/builtin-tool-agent-management';
 import { AuvIdentifier } from '@northcx/builtin-tool-auv';
 import { CalculatorIdentifier } from '@northcx/builtin-tool-calculator';
-import {
-  LobeAgentApiName,
-  LobeAgentIdentifier,
-  systemPromptForShareVisitor,
-} from '@northcx/builtin-tool-lobe-agent';
 import { LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
 import {
   MemoryApiName,
   MemoryIdentifier,
   memoryReadOnlySystemPrompt,
 } from '@northcx/builtin-tool-memory';
+import {
+  NorthCXAgentApiName,
+  NorthCXAgentIdentifier,
+  systemPromptForShareVisitor,
+} from '@northcx/builtin-tool-northcx-agent';
 import { RemoteDeviceIdentifier } from '@northcx/builtin-tool-remote-device';
 import {
   agentShareSystemPrompt as skillsAgentShareSystemPrompt,
@@ -173,33 +173,38 @@ describe('applyShareGateToToolSet', () => {
   it('narrows a per-API grant down to just the named API', () => {
     const toolSet = buildToolSet([
       {
-        apis: [{ name: LobeAgentApiName.analyzeMedia }, { name: LobeAgentApiName.updatePlan }],
-        identifier: LobeAgentIdentifier,
+        apis: [
+          { name: NorthCXAgentApiName.analyzeMedia },
+          { name: NorthCXAgentApiName.updatePlan },
+        ],
+        identifier: NorthCXAgentIdentifier,
       },
     ]);
 
     applyShareGateToToolSet(
       toolSet,
       buildGate({
-        toolGrants: [{ apis: [LobeAgentApiName.analyzeMedia], identifier: LobeAgentIdentifier }],
+        toolGrants: [
+          { apis: [NorthCXAgentApiName.analyzeMedia], identifier: NorthCXAgentIdentifier },
+        ],
       }),
     );
 
     // The identifier itself stays enabled (it has a surviving API)...
-    expect(toolSet.enabledToolIds).toEqual([LobeAgentIdentifier]);
+    expect(toolSet.enabledToolIds).toEqual([NorthCXAgentIdentifier]);
     // ...but only the granted API remains on the manifest and the
     // function-calling schema.
-    expect(toolSet.manifestMap[LobeAgentIdentifier].api.map((api) => api.name)).toEqual([
-      LobeAgentApiName.analyzeMedia,
+    expect(toolSet.manifestMap[NorthCXAgentIdentifier].api.map((api) => api.name)).toEqual([
+      NorthCXAgentApiName.analyzeMedia,
     ]);
     expect(toolSet.tools!.map((tool: any) => tool.function.name)).toEqual([
-      toolName(LobeAgentIdentifier, LobeAgentApiName.analyzeMedia),
+      toolName(NorthCXAgentIdentifier, NorthCXAgentApiName.analyzeMedia),
     ]);
   });
 
   it('drops the whole tool when a per-API grant names no surviving API', () => {
     const toolSet = buildToolSet([
-      { apis: [{ name: LobeAgentApiName.analyzeMedia }], identifier: LobeAgentIdentifier },
+      { apis: [{ name: NorthCXAgentApiName.analyzeMedia }], identifier: NorthCXAgentIdentifier },
     ]);
 
     // Granted API name does not exist on this manifest at all (e.g. stale
@@ -207,7 +212,7 @@ describe('applyShareGateToToolSet', () => {
     // dropped entirely rather than left offering nothing.
     applyShareGateToToolSet(
       toolSet,
-      buildGate({ toolGrants: [{ apis: ['noSuchApi'], identifier: LobeAgentIdentifier }] }),
+      buildGate({ toolGrants: [{ apis: ['noSuchApi'], identifier: NorthCXAgentIdentifier }] }),
     );
 
     expect(toolSet.enabledToolIds).toEqual([]);
@@ -218,8 +223,11 @@ describe('applyShareGateToToolSet', () => {
   it('lets a toolset-level entry grant every surviving API, overriding a redundant per-API entry', () => {
     const toolSet = buildToolSet([
       {
-        apis: [{ name: LobeAgentApiName.analyzeMedia }, { name: LobeAgentApiName.updatePlan }],
-        identifier: LobeAgentIdentifier,
+        apis: [
+          { name: NorthCXAgentApiName.analyzeMedia },
+          { name: NorthCXAgentApiName.updatePlan },
+        ],
+        identifier: NorthCXAgentIdentifier,
       },
     ]);
 
@@ -227,14 +235,14 @@ describe('applyShareGateToToolSet', () => {
       toolSet,
       buildGate({
         toolGrants: [
-          { identifier: LobeAgentIdentifier },
-          { apis: [LobeAgentApiName.analyzeMedia], identifier: LobeAgentIdentifier },
+          { identifier: NorthCXAgentIdentifier },
+          { apis: [NorthCXAgentApiName.analyzeMedia], identifier: NorthCXAgentIdentifier },
         ],
       }),
     );
 
-    expect(toolSet.manifestMap[LobeAgentIdentifier].api.map((api) => api.name).sort()).toEqual(
-      [LobeAgentApiName.analyzeMedia, LobeAgentApiName.updatePlan].sort(),
+    expect(toolSet.manifestMap[NorthCXAgentIdentifier].api.map((api) => api.name).sort()).toEqual(
+      [NorthCXAgentApiName.analyzeMedia, NorthCXAgentApiName.updatePlan].sort(),
     );
   });
 
@@ -242,26 +250,26 @@ describe('applyShareGateToToolSet', () => {
     const toolSet = buildToolSet([
       {
         apis: [
-          { name: LobeAgentApiName.callSubAgent },
-          { name: LobeAgentApiName.cancelSubAgent },
-          { name: LobeAgentApiName.analyzeMedia },
+          { name: NorthCXAgentApiName.callSubAgent },
+          { name: NorthCXAgentApiName.cancelSubAgent },
+          { name: NorthCXAgentApiName.analyzeMedia },
         ],
-        identifier: LobeAgentIdentifier,
+        identifier: NorthCXAgentIdentifier,
       },
     ]);
 
     applyShareGateToToolSet(
       toolSet,
-      buildGate({ toolGrants: [{ identifier: LobeAgentIdentifier }] }),
+      buildGate({ toolGrants: [{ identifier: NorthCXAgentIdentifier }] }),
     );
 
-    const manifest = toolSet.manifestMap[LobeAgentIdentifier];
-    expect(manifest.api.map((api) => api.name)).toEqual([LobeAgentApiName.analyzeMedia]);
+    const manifest = toolSet.manifestMap[NorthCXAgentIdentifier];
+    expect(manifest.api.map((api) => api.name)).toEqual([NorthCXAgentApiName.analyzeMedia]);
     expect(manifest.systemRole).toBe(systemPromptForShareVisitor);
-    // Visitors are never granted lobe-task, so the prompt must not point at it.
-    expect(manifest.systemRole).not.toContain('lobe-task');
+    // Visitors are never granted northcx-task, so the prompt must not point at it.
+    expect(manifest.systemRole).not.toContain('northcx-task');
     expect(toolSet.tools!.map((tool: any) => tool.function.name)).toEqual([
-      toolName(LobeAgentIdentifier, LobeAgentApiName.analyzeMedia),
+      toolName(NorthCXAgentIdentifier, NorthCXAgentApiName.analyzeMedia),
     ]);
   });
 
@@ -690,7 +698,7 @@ describe('applyShareGateToToolSet', () => {
   });
 });
 
-describe('applyShareGateToToolSet — lobe-activator', () => {
+describe('applyShareGateToToolSet — northcx-activator', () => {
   /**
    * An agent-mode run as discovery leaves it: the activator and one granted
    * tool are enabled, the rest only sit in `manifestMap` waiting to be
@@ -698,7 +706,7 @@ describe('applyShareGateToToolSet — lobe-activator', () => {
    */
   const buildActivatorToolSet = () => {
     const toolSet = buildToolSet([
-      { apis: [{ name: ActivatorApiName.activateTools }], identifier: LobeActivatorIdentifier },
+      { apis: [{ name: ActivatorApiName.activateTools }], identifier: NorthCXActivatorIdentifier },
       { apis: [{ name: 'createIssue' }], identifier: 'mcp-github', type: 'mcp' },
       { apis: [{ name: 'calculate' }], identifier: CalculatorIdentifier },
       { apis: [{ name: 'searchAgent' }], identifier: AgentManagementIdentifier },
@@ -707,7 +715,7 @@ describe('applyShareGateToToolSet — lobe-activator', () => {
     toolSet.enabledToolIds.splice(
       0,
       toolSet.enabledToolIds.length,
-      LobeActivatorIdentifier,
+      NorthCXActivatorIdentifier,
       'mcp-github',
     );
     toolSet.activatableToolIds.splice(0, toolSet.activatableToolIds.length);
@@ -724,9 +732,9 @@ describe('applyShareGateToToolSet — lobe-activator', () => {
       }),
     );
 
-    expect(toolSet.enabledToolIds).toEqual([LobeActivatorIdentifier, 'mcp-github']);
+    expect(toolSet.enabledToolIds).toEqual([NorthCXActivatorIdentifier, 'mcp-github']);
     expect(Object.keys(toolSet.manifestMap).sort()).toEqual(
-      [CalculatorIdentifier, LobeActivatorIdentifier, 'mcp-github'].sort(),
+      [CalculatorIdentifier, NorthCXActivatorIdentifier, 'mcp-github'].sort(),
     );
     // `<available_tools>` is rendered from this exact difference: the
     // creator's other tools contribute neither a name nor a description.
@@ -742,21 +750,24 @@ describe('applyShareGateToToolSet — lobe-activator', () => {
     applyShareGateToToolSet(
       toolSet,
       buildGate({
-        toolGrants: [{ identifier: LobeActivatorIdentifier }, { identifier: CalculatorIdentifier }],
+        toolGrants: [
+          { identifier: NorthCXActivatorIdentifier },
+          { identifier: CalculatorIdentifier },
+        ],
       }),
     );
 
-    expect(toolSet.manifestMap[LobeActivatorIdentifier].api.map((api) => api.name)).toEqual([
+    expect(toolSet.manifestMap[NorthCXActivatorIdentifier].api.map((api) => api.name)).toEqual([
       ActivatorApiName.activateTools,
     ]);
     expect(toolSet.tools!.map((tool: any) => tool.function.name)).toContain(
-      toolName(LobeActivatorIdentifier, ActivatorApiName.activateTools),
+      toolName(NorthCXActivatorIdentifier, ActivatorApiName.activateTools),
     );
   });
 
   it('pins the share-visitor system prompt on a kept activator', () => {
     const toolSet = buildActivatorToolSet();
-    toolSet.manifestMap[LobeActivatorIdentifier].systemRole = activatorSystemPrompt;
+    toolSet.manifestMap[NorthCXActivatorIdentifier].systemRole = activatorSystemPrompt;
 
     applyShareGateToToolSet(
       toolSet,
@@ -765,25 +776,25 @@ describe('applyShareGateToToolSet — lobe-activator', () => {
       }),
     );
 
-    const { systemRole } = toolSet.manifestMap[LobeActivatorIdentifier];
+    const { systemRole } = toolSet.manifestMap[NorthCXActivatorIdentifier];
     expect(systemRole).toBe(getActivatorSystemPromptForShareVisitor({ withSkills: false }));
     // Both are denied to visitors, so the prompt must not send the model there.
-    expect(systemRole).not.toContain('lobe-skill-store');
-    expect(systemRole).not.toContain('lobe-creds');
+    expect(systemRole).not.toContain('northcx-skill-store');
+    expect(systemRole).not.toContain('northcx-creds');
     // A tool-only share has no `builtin-skills`, so no `activateSkill` either.
     expect(systemRole).not.toContain('activateSkill');
   });
 
   it('keeps the activateSkill guidance when the share grants skills', () => {
     const toolSet = buildToolSet([
-      { apis: [{ name: ActivatorApiName.activateTools }], identifier: LobeActivatorIdentifier },
+      { apis: [{ name: ActivatorApiName.activateTools }], identifier: NorthCXActivatorIdentifier },
       { apis: [{ name: 'activateSkill' }], identifier: SkillsIdentifier },
       { apis: [{ name: 'calculate' }], identifier: CalculatorIdentifier },
     ]);
     toolSet.enabledToolIds.splice(
       0,
       toolSet.enabledToolIds.length,
-      LobeActivatorIdentifier,
+      NorthCXActivatorIdentifier,
       SkillsIdentifier,
     );
     toolSet.activatableToolIds.splice(0, toolSet.activatableToolIds.length);
@@ -797,7 +808,7 @@ describe('applyShareGateToToolSet — lobe-activator', () => {
     );
 
     expect(toolSet.manifestMap[SkillsIdentifier]).toBeDefined();
-    expect(toolSet.manifestMap[LobeActivatorIdentifier].systemRole).toBe(
+    expect(toolSet.manifestMap[NorthCXActivatorIdentifier].systemRole).toBe(
       getActivatorSystemPromptForShareVisitor({ withSkills: true }),
     );
   });
@@ -815,7 +826,7 @@ describe('applyShareGateToToolSet — lobe-activator', () => {
       }),
     );
 
-    expect(toolSet.manifestMap[LobeActivatorIdentifier]).toBeUndefined();
+    expect(toolSet.manifestMap[NorthCXActivatorIdentifier]).toBeUndefined();
     expect(toolSet.enabledToolIds).toEqual(['mcp-github']);
     expect(toolSet.activatableToolIds).toEqual([CalculatorIdentifier]);
   });
@@ -825,7 +836,7 @@ describe('applyShareGateToToolSet — lobe-activator', () => {
 
     applyShareGateToToolSet(toolSet, buildGate({ toolGrants: [{ identifier: 'mcp-github' }] }));
 
-    expect(toolSet.manifestMap[LobeActivatorIdentifier]).toBeUndefined();
+    expect(toolSet.manifestMap[NorthCXActivatorIdentifier]).toBeUndefined();
     expect(toolSet.enabledToolIds).toEqual(['mcp-github']);
     expect(toolSet.tools!.map((tool: any) => tool.function.name)).toEqual([
       toolName('mcp-github', 'createIssue', 'mcp'),
@@ -842,7 +853,7 @@ describe('applyShareGateToToolSet — lobe-activator', () => {
       }),
     );
 
-    expect(toolSet.manifestMap[LobeActivatorIdentifier]).toBeUndefined();
+    expect(toolSet.manifestMap[NorthCXActivatorIdentifier]).toBeUndefined();
     expect(toolSet.manifestMap[AgentManagementIdentifier]).toBeUndefined();
   });
 
@@ -854,9 +865,9 @@ describe('applyShareGateToToolSet — lobe-activator', () => {
 
     applyShareGateToToolSet(toolSet, { ...buildGate(), canUseDevice: true });
 
-    expect(toolSet.enabledToolIds).toEqual([LobeActivatorIdentifier]);
+    expect(toolSet.enabledToolIds).toEqual([NorthCXActivatorIdentifier]);
     expect(Object.keys(toolSet.manifestMap).sort()).toEqual(
-      [AuvIdentifier, LobeActivatorIdentifier].sort(),
+      [AuvIdentifier, NorthCXActivatorIdentifier].sort(),
     );
   });
 
@@ -865,7 +876,7 @@ describe('applyShareGateToToolSet — lobe-activator', () => {
 
     applyShareGateToToolSet(toolSet, buildGate({ skillGrants: ['pdf-report'] }));
 
-    expect(toolSet.manifestMap[LobeActivatorIdentifier]).toBeUndefined();
+    expect(toolSet.manifestMap[NorthCXActivatorIdentifier]).toBeUndefined();
     expect(toolSet.enabledToolIds).toEqual([]);
   });
 

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { randomUUID } from 'node:crypto';
 
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import {
   acceptanceComments,
   acceptances,
@@ -29,7 +29,7 @@ import { acceptanceRouter } from '../acceptance';
 import { taskRouter } from '../task';
 import { cleanupTestUser, createTestContext, createTestUser } from './integration/setup';
 
-let serverDB: LobeChatDatabase;
+let serverDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: () => serverDB }));
 const execAgent = vi.fn();
 const faults = vi.hoisted(() => ({
@@ -246,8 +246,8 @@ describe('acceptance repair handoff', () => {
     await new AcceptanceService(serverDB, userId).acceptFromScmMerge(deliveryId, {
       number: 7,
       provider: 'github',
-      repoFullName: 'lobehub/site',
-      url: 'https://github.com/lobehub/site/pull/7',
+      repoFullName: 'northcx/site',
+      url: 'https://github.com/northcx/site/pull/7',
     });
     expect((await rootState())?.resolvedAt).not.toBeNull();
   });

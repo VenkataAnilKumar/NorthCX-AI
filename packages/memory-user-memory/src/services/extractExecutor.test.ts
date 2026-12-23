@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { GenerateObjectPayload, ModelRuntime } from '@northcx/model-runtime';
 import { LayersEnum, MemorySourceType } from '@northcx/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -43,7 +43,7 @@ describe('MemoryExtractionService topic metadata', () => {
         [LayersEnum.Preference]: 'layer-model',
       },
     },
-    db: {} as LobeChatDatabase,
+    db: {} as NorthCXDatabase,
     runtimes: { gatekeeper: runtime, layerExtractor: runtime },
   });
 

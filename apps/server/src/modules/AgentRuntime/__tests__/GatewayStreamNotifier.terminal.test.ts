@@ -23,7 +23,7 @@ const end = (notifier: GatewayStreamNotifier) =>
     stepIndex: 1,
   });
 
-// lobehub#24202: the run's `agent_runtime_end` is the one push nothing else
+// northcx#24202: the run's `agent_runtime_end` is the one push nothing else
 // covers for. When it is lost, a client whose socket stays open never learns
 // the run ended and keeps showing "Task is running on the server".
 describe('GatewayStreamNotifier terminal push', () => {

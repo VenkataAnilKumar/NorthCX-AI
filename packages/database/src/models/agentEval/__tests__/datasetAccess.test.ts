@@ -24,7 +24,7 @@ const workspaceId = 'data-integrity-workspace';
 const otherWorkspaceId = 'data-integrity-other-workspace';
 const datasets = new AgentEvalDatasetModel(db, userId);
 const cases = new AgentEvalTestCaseModel(db, userId);
-const fixedMetadata = { custom: true, kind: 'lobe-bench', release: 'release-v1' };
+const fixedMetadata = { custom: true, kind: 'northcx-bench', release: 'release-v1' };
 
 beforeEach(async () => {
   await db.insert(users).values([{ id: userId }, { id: otherUserId }]);
@@ -176,7 +176,7 @@ describe('case parent authorization', () => {
   });
 });
 
-describe('fixed Lobe Bench datasets', () => {
+describe('fixed NorthCX Bench datasets', () => {
   it('supports the legacy first batch, then rejects additions, edits and individual deletions', async () => {
     const dataset = await newDataset('fixed', fixedMetadata);
     const [first] = await cases.batchCreate([

@@ -2,7 +2,7 @@
 import { randomBytes } from 'node:crypto';
 
 import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { agentOperations, topics, workspaceMembers, workspaces } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { LOCAL_HETEROGENEOUS_AGENT_TYPES } from '@northcx/types';
@@ -15,7 +15,7 @@ import { aiAgentRouter } from '../aiAgent';
 import { cleanupTestUser, createTestUser } from './integration/setup';
 
 // Mock getServerDB to return our test database instance
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
@@ -67,7 +67,7 @@ const buildEvent = (
 });
 
 describe('aiAgentRouter.heteroIngest / heteroFinish', () => {
-  let serverDB: LobeChatDatabase;
+  let serverDB: NorthCXDatabase;
   let userId: string;
 
   beforeEach(async () => {
@@ -343,11 +343,11 @@ describe('aiAgentRouter.heteroIngest / heteroFinish', () => {
       aiAgentRouter.createCaller({
         jwtPayload: { userId },
         oidcAuth: {
-          aud: 'urn:lobehub:hetero-operation',
+          aud: 'urn:northcx:hetero-operation',
           capabilities,
           exp: 2_000_000_000,
           iat: 1_700_000_000,
-          iss: 'urn:lobehub:internal',
+          iss: 'urn:northcx:internal',
           jti: 'jti-terminal',
           operation_id: terminalOperationId,
           purpose: 'hetero-operation',

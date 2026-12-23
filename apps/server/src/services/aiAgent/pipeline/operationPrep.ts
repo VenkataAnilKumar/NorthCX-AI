@@ -7,15 +7,15 @@ import { getShellSyntaxGuidance } from '@northcx/builtin-tool-local-system';
 import { TaskIdentifier } from '@northcx/builtin-tool-task';
 import { ChannelIdentifier } from '@northcx/const';
 import type {
-  LobeToolManifest,
+  NorthCXToolManifest,
   OperationSkillSet,
   ProjectInstructionFile,
 } from '@northcx/context-engine';
 import { buildExpertiseContextSnapshot } from '@northcx/context-engine';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type {
   EvalMemoryReference,
-  LobeAgentAgencyConfig,
+  NorthCXAgentAgencyConfig,
   UIChatMessage,
   WorkspaceInitResult,
 } from '@northcx/types';
@@ -63,7 +63,7 @@ import type { ToolDiscoveryResult } from './toolDiscovery';
 import { buildViewedGoalOverview } from './viewedGoalContext';
 import { buildViewedTaskContextPrompt } from './viewedTaskContext';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 export interface HistoryLoaderInput {
   appContext?: InternalExecAgentParams['appContext'];
@@ -83,7 +83,7 @@ export interface HistoryLoaderInput {
  */
 export const createHistoryMessagesLoader = (
   deps: {
-    db: LobeChatDatabase;
+    db: NorthCXDatabase;
     isShareVisitorRun: boolean;
     messageModel: MessageModel;
     userId: string;
@@ -202,7 +202,7 @@ export interface OperationPrepDeps {
   agentDocumentsService: AgentDocumentsService;
   agentModel: AgentModel;
   bindTopicWorkingDirectory: (params: BindTopicWorkingDirectoryParams) => Promise<void>;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   messageModel: MessageModel;
   topicModel: TopicModel;
   userId: string;
@@ -240,7 +240,7 @@ export interface OperationPrepResult {
   activatableToolIds: string[];
   allMessages: any[];
   /** Full manifests of tools this run starts narrowed (`OperationToolSet.deferredManifestMap`). */
-  deferredManifestMap?: Record<string, LobeToolManifest>;
+  deferredManifestMap?: Record<string, NorthCXToolManifest>;
   deviceSystemInfo: Record<string, string>;
   expertise?: Awaited<ReturnType<typeof buildExpertiseContextSnapshot>>;
   initialContext: AgentRuntimeContext;
@@ -269,7 +269,7 @@ const resolveWorkspaceInit = async (
   deps: OperationPrepDeps,
   params: {
     activeDeviceId: string | undefined;
-    agencyConfig?: LobeAgentAgencyConfig;
+    agencyConfig?: NorthCXAgentAgencyConfig;
     desktopConnection?: { channel?: string; connectedAt: string };
     /**
      * The device is not online yet (a managed cloud device that is waking).
@@ -810,13 +810,13 @@ export const prepareOperation = async (
       : [];
 
   // Final share-gate allowlist enforcement — run once here, after every
-  // manifest/default/dynamic-activation source (installed plugins, LobeHub
+  // manifest/default/dynamic-activation source (installed plugins, NorthCX
   // Skills, Composio, real-MCP connectors, always-on builtin defaults) has
   // been merged into `toolManifestMap` / `toolsResult.enabledToolIds` /
   // `tools` / `activatableToolIds` by `toolDiscovery` and the historical
   // re-activation pass above. `filterPluginsByShareGate` in `toolDiscovery`
   // only trimmed the initial candidate id list — it does not stop
-  // `lobe-activator` from dynamically activating (and `ToolExecutionService`
+  // `northcx-activator` from dynamically activating (and `ToolExecutionService`
   // from executing, with the CREATOR's credentials) a creator-connected tool
   // that was never in `shareConfig.toolGrants`. Mutates the discovery maps
   // in place, so the `toolSet` handed to `createOperation` is the pruned one.
@@ -837,7 +837,7 @@ export const prepareOperation = async (
   // Eval attempts stay inside the case's environment the same way: whatever
   // discovery merged in (always-on builtins, every plugin the account holds
   // for other cases) is pruned to the attempt's allowlist here, so neither the
-  // first step nor a later `lobe-activator` call can reach past it.
+  // first step nor a later `northcx-activator` call can reach past it.
   if (input.evalAllowedTools) {
     applyEvalGateToToolSet(
       {

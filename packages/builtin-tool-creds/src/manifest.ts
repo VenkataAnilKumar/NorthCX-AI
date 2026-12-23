@@ -2,9 +2,9 @@ import type { BuiltinToolManifest } from '@northcx/types';
 import type { JSONSchema7 } from 'json-schema';
 
 import { systemPrompt } from './systemRole';
-import { CredsApiName, LOBEHUB_OAUTH_PROVIDER_IDS, LOBEHUB_OAUTH_PROVIDER_LIST } from './types';
+import { CredsApiName, NORTHCX_OAUTH_PROVIDER_IDS, NORTHCX_OAUTH_PROVIDER_LIST } from './types';
 
-export const CredsIdentifier = 'lobe-creds';
+export const CredsIdentifier = 'northcx-creds';
 
 export const CredsManifest: BuiltinToolManifest = {
   api: [
@@ -63,8 +63,8 @@ export const CredsManifest: BuiltinToolManifest = {
         additionalProperties: false,
         properties: {
           provider: {
-            description: `The OAuth provider ID. Available providers: ${LOBEHUB_OAUTH_PROVIDER_LIST}`,
-            enum: [...LOBEHUB_OAUTH_PROVIDER_IDS],
+            description: `The OAuth provider ID. Available providers: ${NORTHCX_OAUTH_PROVIDER_LIST}`,
+            enum: [...NORTHCX_OAUTH_PROVIDER_IDS],
             type: 'string',
           },
         },

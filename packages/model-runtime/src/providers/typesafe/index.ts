@@ -1,4 +1,4 @@
-import type { LobeRuntimeAI } from '../../core/BaseAI';
+import type { NorthCXRuntimeAI } from '../../core/BaseAI';
 import type { OpenAICompatibleFactoryOptions } from '../../core/openaiCompatible';
 import { createOpenAICompatibleRuntime } from '../../core/openaiCompatible';
 
@@ -14,9 +14,9 @@ const TypeSafeCompatibleAI = createOpenAICompatibleRuntime(params);
 type TypeSafeClientOptions = ConstructorParameters<typeof TypeSafeCompatibleAI>[0];
 
 /** TypeSafe exposes System One decisions, not the broader OpenAI-compatible capability set. */
-export class LobeTypeSafeAI implements LobeRuntimeAI {
+export class NorthCXTypeSafeAI implements NorthCXRuntimeAI {
   baseURL: string;
-  decide: NonNullable<LobeRuntimeAI['decide']>;
+  decide: NonNullable<NorthCXRuntimeAI['decide']>;
   private runtime: InstanceType<typeof TypeSafeCompatibleAI>;
 
   constructor(options?: TypeSafeClientOptions) {

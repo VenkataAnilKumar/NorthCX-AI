@@ -3,7 +3,7 @@ import { and, asc, eq, getTableColumns, inArray, isNull, or, sql } from 'drizzle
 
 import type { EnvironmentInstanceItem, NewEnvironmentInstance } from '../schemas';
 import { environmentInstances, environments } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { environmentOwnership, environmentVisibility } from './environment';
 
 /** The binding that says which machine, account or volume an instance lives in. */
@@ -64,14 +64,14 @@ export class InstanceDirectoryOverlapError extends Error {
 }
 
 export class EnvironmentInstanceModel {
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private userId: string;
   private workspaceId?: string;
   /** See {@link environmentVisibility}: a public agent reads published environments only. */
   private callerAgentVisibility?: 'private' | 'public' | null;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     callerAgentVisibility?: 'private' | 'public' | null,

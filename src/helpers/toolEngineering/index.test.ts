@@ -83,7 +83,7 @@ vi.mock('@/store/tool', () => ({
         type: 'builtin' as const,
       },
       {
-        identifier: 'lobe-web-browsing',
+        identifier: 'northcx-web-browsing',
         manifest: {
           api: [
             {
@@ -99,7 +99,7 @@ vi.mock('@/store/tool', () => ({
               },
             },
           ],
-          identifier: 'lobe-web-browsing',
+          identifier: 'northcx-web-browsing',
           meta: {
             title: 'Web Browsing',
             avatar: '🌐',
@@ -109,7 +109,7 @@ vi.mock('@/store/tool', () => ({
         type: 'builtin' as const,
       },
       {
-        identifier: 'lobe-agent',
+        identifier: 'northcx-agent',
         manifest: {
           api: [
             {
@@ -132,9 +132,9 @@ vi.mock('@/store/tool', () => ({
               },
             },
           ],
-          identifier: 'lobe-agent',
+          identifier: 'northcx-agent',
           meta: {
-            title: 'Lobe Agent',
+            title: 'NorthCX Agent',
             avatar: 'V',
           },
           type: 'builtin',
@@ -142,7 +142,7 @@ vi.mock('@/store/tool', () => ({
         type: 'builtin' as const,
       },
       {
-        identifier: 'lobe-image-generation',
+        identifier: 'northcx-image-generation',
         manifest: {
           api: [
             {
@@ -157,7 +157,7 @@ vi.mock('@/store/tool', () => ({
               },
             },
           ],
-          identifier: 'lobe-image-generation',
+          identifier: 'northcx-image-generation',
           meta: {
             title: 'Image Generation',
             avatar: 'I',
@@ -167,7 +167,7 @@ vi.mock('@/store/tool', () => ({
         type: 'builtin' as const,
       },
       {
-        identifier: 'lobe-video-generation',
+        identifier: 'northcx-video-generation',
         manifest: {
           api: [
             {
@@ -182,7 +182,7 @@ vi.mock('@/store/tool', () => ({
               },
             },
           ],
-          identifier: 'lobe-video-generation',
+          identifier: 'northcx-video-generation',
           meta: {
             avatar: 'V',
             title: 'Video Generation',
@@ -204,10 +204,10 @@ vi.mock('@/store/tool/selectors', () => ({
     installedPluginManifestList: () => mockInstalledPluginManifestList(),
   },
   composioStoreSelectors: {
-    composioAsLobeTools: () => [],
+    composioAsNorthCXTools: () => [],
   },
-  lobehubSkillStoreSelectors: {
-    lobehubSkillAsLobeTools: () => [],
+  northcxSkillStoreSelectors: {
+    northcxSkillAsNorthCXTools: () => [],
   },
 }));
 
@@ -473,12 +473,12 @@ describe('toolEngineering', () => {
         provider: 'anthropic',
       });
 
-      expect(result.enabledToolIds).not.toContain('lobe-image-generation');
+      expect(result.enabledToolIds).not.toContain('northcx-image-generation');
     });
 
     it('defers pinned image generation to the activator when legacy enableAgentMode=false normalizes to agent mode', () => {
       mockCurrentChatConfig = { enableAgentMode: false };
-      mockCurrentAgentPlugins = ['lobe-image-generation'];
+      mockCurrentAgentPlugins = ['northcx-image-generation'];
       mockImageOutputSupport = false;
 
       const toolsEngine = createAgentToolsEngine({
@@ -492,12 +492,12 @@ describe('toolEngineering', () => {
         provider: 'anthropic',
       });
 
-      expect(result.enabledToolIds).not.toContain('lobe-image-generation');
+      expect(result.enabledToolIds).not.toContain('northcx-image-generation');
     });
 
     it('should not enable image generation in chat mode when model has native image output', () => {
       mockCurrentChatConfig = { enableAgentMode: false };
-      mockCurrentAgentPlugins = ['lobe-image-generation'];
+      mockCurrentAgentPlugins = ['northcx-image-generation'];
       mockImageOutputSupport = true;
 
       const toolsEngine = createAgentToolsEngine({
@@ -506,17 +506,17 @@ describe('toolEngineering', () => {
       });
 
       const result = toolsEngine.generateToolsDetailed({
-        toolIds: ['lobe-image-generation'],
+        toolIds: ['northcx-image-generation'],
         model: 'gpt-image-chat',
         provider: 'openai',
       });
 
-      expect(result.enabledToolIds).not.toContain('lobe-image-generation');
+      expect(result.enabledToolIds).not.toContain('northcx-image-generation');
     });
 
     it('should not enable image generation in chat mode when model cannot call tools', () => {
       mockCurrentChatConfig = { enableAgentMode: false };
-      mockCurrentAgentPlugins = ['lobe-image-generation'];
+      mockCurrentAgentPlugins = ['northcx-image-generation'];
       mockIsCanUseFC = false;
 
       const toolsEngine = createAgentToolsEngine({
@@ -525,17 +525,17 @@ describe('toolEngineering', () => {
       });
 
       const result = toolsEngine.generateToolsDetailed({
-        toolIds: ['lobe-image-generation'],
+        toolIds: ['northcx-image-generation'],
         model: 'plain-text-model',
         provider: 'test',
       });
 
-      expect(result.enabledToolIds).not.toContain('lobe-image-generation');
+      expect(result.enabledToolIds).not.toContain('northcx-image-generation');
     });
 
     it('defers pinned video generation to the activator when legacy enableAgentMode=false normalizes to agent mode', () => {
       mockCurrentChatConfig = { enableAgentMode: false };
-      mockCurrentAgentPlugins = ['lobe-video-generation'];
+      mockCurrentAgentPlugins = ['northcx-video-generation'];
 
       const toolsEngine = createAgentToolsEngine({
         model: 'claude-sonnet',
@@ -548,7 +548,7 @@ describe('toolEngineering', () => {
         provider: 'anthropic',
       });
 
-      expect(result.enabledToolIds).not.toContain('lobe-video-generation');
+      expect(result.enabledToolIds).not.toContain('northcx-video-generation');
     });
 
     it('should not enable video generation in chat mode when model cannot call tools', () => {
@@ -566,7 +566,7 @@ describe('toolEngineering', () => {
         provider: 'test',
       });
 
-      expect(result.enabledToolIds).not.toContain('lobe-video-generation');
+      expect(result.enabledToolIds).not.toContain('northcx-video-generation');
     });
 
     it('should include web browsing tool as default when no tools are provided', () => {
@@ -581,7 +581,7 @@ describe('toolEngineering', () => {
         provider: 'openai',
       });
 
-      expect(result.enabledToolIds).toContain('lobe-web-browsing');
+      expect(result.enabledToolIds).toContain('northcx-web-browsing');
     });
 
     it('should include web browsing tool alongside user-provided tools', () => {
@@ -598,12 +598,12 @@ describe('toolEngineering', () => {
         provider: 'openai',
       });
 
-      expect(result.enabledToolIds).toEqual(['search', 'lobe-web-browsing']);
+      expect(result.enabledToolIds).toEqual(['search', 'northcx-web-browsing']);
     });
 
-    it('should enable lobe-agent when it is injected into runtime plugin ids', () => {
+    it('should enable northcx-agent when it is injected into runtime plugin ids', () => {
       const toolsEngine = createAgentToolsEngine({ model: 'deepseek-chat', provider: 'deepseek' }, [
-        'lobe-agent',
+        'northcx-agent',
       ]);
 
       const result = toolsEngine.generateToolsDetailed({
@@ -612,10 +612,10 @@ describe('toolEngineering', () => {
         toolIds: [],
       });
 
-      expect(result.enabledToolIds).toContain('lobe-agent');
+      expect(result.enabledToolIds).toContain('northcx-agent');
     });
 
-    it.each([true, false])('enables lobe-attachments only with oversized files (%s)', (flag) => {
+    it.each([true, false])('enables northcx-attachments only with oversized files (%s)', (flag) => {
       const toolsEngine = createAgentToolsEngine(
         { model: 'deepseek-chat', provider: 'deepseek' },
         undefined,
@@ -629,25 +629,25 @@ describe('toolEngineering', () => {
         toolIds: [],
       });
 
-      expect(result.enabledToolIds.includes('lobe-attachments')).toBe(flag);
+      expect(result.enabledToolIds.includes('northcx-attachments')).toBe(flag);
     });
 
-    it('makes Lobe Agent callable after discovery and honors an explicit disable', () => {
+    it('makes NorthCX Agent callable after discovery and honors an explicit disable', () => {
       const model = { model: 'deepseek-chat', provider: 'deepseek' };
       const activation = {
         ...model,
         context: { isExplicitActivation: true },
         skipDefaultTools: true,
-        toolIds: ['lobe-agent'],
+        toolIds: ['northcx-agent'],
       };
       const engine = createAgentToolsEngine(model);
 
       expect(engine.generateToolsDetailed({ ...model, toolIds: [] }).enabledToolIds).not.toContain(
-        'lobe-agent',
+        'northcx-agent',
       );
-      expect(engine.generateToolsDetailed(activation).enabledToolIds).toEqual(['lobe-agent']);
+      expect(engine.generateToolsDetailed(activation).enabledToolIds).toEqual(['northcx-agent']);
 
-      mockCurrentAgentDisabledPlugins = ['lobe-agent'];
+      mockCurrentAgentDisabledPlugins = ['northcx-agent'];
       expect(
         createAgentToolsEngine(model).generateToolsDetailed(activation).enabledToolIds,
       ).toEqual([]);
@@ -658,12 +658,12 @@ describe('toolEngineering', () => {
 
       const toolsEngine = createAgentToolsEngine({
         model: 'gemini-3.1-flash-lite-image',
-        provider: 'lobehub',
+        provider: 'northcx',
       });
 
       const result = toolsEngine.generateToolsDetailed({
         model: 'gemini-3.1-flash-lite-image',
-        provider: 'lobehub',
+        provider: 'northcx',
         toolIds: [],
       });
 
@@ -672,11 +672,11 @@ describe('toolEngineering', () => {
       // per tool instead.
       expect(result.enabledToolIds).toEqual([]);
       expect(result.filteredTools).toContainEqual({
-        id: 'lobe-agent',
+        id: 'northcx-agent',
         reason: 'incompatible',
       });
       expect(result.filteredTools).toContainEqual({
-        id: 'lobe-web-browsing',
+        id: 'northcx-web-browsing',
         reason: 'incompatible',
       });
     });
@@ -693,11 +693,11 @@ describe('toolEngineering', () => {
         toolIds: [],
       });
 
-      expect(result.enabledToolIds).not.toContain('lobe-image-generation');
+      expect(result.enabledToolIds).not.toContain('northcx-image-generation');
     });
 
     it('should allow opted-in image generation explicit activation in agent mode', () => {
-      mockCurrentAgentAutoPlugins = ['lobe-image-generation'];
+      mockCurrentAgentAutoPlugins = ['northcx-image-generation'];
       const toolsEngine = createAgentToolsEngine({
         model: 'gpt-4',
         provider: 'openai',
@@ -708,10 +708,10 @@ describe('toolEngineering', () => {
         model: 'gpt-4',
         provider: 'openai',
         skipDefaultTools: true,
-        toolIds: ['lobe-image-generation'],
+        toolIds: ['northcx-image-generation'],
       });
 
-      expect(result.enabledToolIds).toContain('lobe-image-generation');
+      expect(result.enabledToolIds).toContain('northcx-image-generation');
     });
   });
 
@@ -721,15 +721,15 @@ describe('toolEngineering', () => {
 
       const toolsEngine = createAgentToolsEngine({ model: 'gpt-4', provider: 'openai' });
       const result = toolsEngine.generateToolsDetailed({
-        toolIds: ['lobe-web-browsing'],
+        toolIds: ['northcx-web-browsing'],
         model: 'gpt-4',
         provider: 'openai',
         skipDefaultTools: true,
       });
 
-      expect(result.enabledToolIds).not.toContain('lobe-web-browsing');
+      expect(result.enabledToolIds).not.toContain('northcx-web-browsing');
       expect(result.filteredTools).toContainEqual({
-        id: 'lobe-web-browsing',
+        id: 'northcx-web-browsing',
         reason: 'not_found',
       });
     });
@@ -740,13 +740,13 @@ describe('toolEngineering', () => {
       const toolsEngine = createAgentToolsEngine({ model: 'gpt-4', provider: 'openai' });
       const result = toolsEngine.generateToolsDetailed({
         context: { isExplicitActivation: true },
-        toolIds: ['lobe-web-browsing'],
+        toolIds: ['northcx-web-browsing'],
         model: 'gpt-4',
         provider: 'openai',
         skipDefaultTools: true,
       });
 
-      expect(result.enabledToolIds).not.toContain('lobe-web-browsing');
+      expect(result.enabledToolIds).not.toContain('northcx-web-browsing');
       expect(result.tools).toBeUndefined();
     });
 
@@ -775,7 +775,7 @@ describe('toolEngineering', () => {
       const toolsEngine = createAgentToolsEngine({ model: 'gpt-4', provider: 'openai' });
       const result = toolsEngine.generateToolsDetailed({
         context: { isExplicitActivation: true },
-        toolIds: ['stdio-mcp-plugin', 'lobe-web-browsing'],
+        toolIds: ['stdio-mcp-plugin', 'northcx-web-browsing'],
         model: 'gpt-4',
         provider: 'openai',
         skipDefaultTools: true,
@@ -1143,7 +1143,7 @@ describe('toolEngineering', () => {
   });
 });
 
-// https://github.com/lobehub/lobehub/pull/19051
+// https://github.com/northcx/northcx/pull/19051
 describe('Computer Use activation', () => {
   it('loads the native API only after activation in standalone Electron', () => {
     desktopEnv.enabled = true;

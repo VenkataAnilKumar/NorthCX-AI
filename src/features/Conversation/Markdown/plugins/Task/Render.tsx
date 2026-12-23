@@ -21,7 +21,7 @@ const styles = stylex.create({
   },
   fallback: {
     overflow: 'auto',
-    paddingBlock: densityTokens['--lobe-density-content-gap'],
+    paddingBlock: densityTokens['--northcx-density-content-gap'],
     paddingInline: '14px',
     borderWidth: '1px',
     borderStyle: 'dashed',

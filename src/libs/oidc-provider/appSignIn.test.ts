@@ -41,7 +41,7 @@ const cookieFor = (authorization: string) => {
     ?.slice(APP_SIGN_IN_STARTED_COOKIE.length + 1);
 };
 
-const APP_AUTH = 'https://lobehub.com/oidc/auth?client_id=example-desktop&state=s-1';
+const APP_AUTH = 'https://example.com/oidc/auth?client_id=example-desktop&state=s-1';
 
 describe('markAppSignInStarted', () => {
   it('marks a app authorization with its state, over HTTPS only when served over HTTPS', () => {
@@ -53,19 +53,19 @@ describe('markAppSignInStarted', () => {
 
   it('scopes the mark to a shared cookie domain when asked', () => {
     const response = markAppSignInStarted(new Response(null), new URL(APP_AUTH), {
-      cookieDomain: '.lobehub.com',
+      cookieDomain: '.example.com',
     });
-    expect(response.headers.get('set-cookie')).toContain('Domain=.lobehub.com');
+    expect(response.headers.get('set-cookie')).toContain('Domain=.example.com');
   });
 
   it('leaves other clients, other paths and a missing state unmarked', () => {
-    expect(cookieFor('https://lobehub.com/oidc/auth?client_id=lobehub-desktop&state=s')).toBe(
+    expect(cookieFor('https://example.com/oidc/auth?client_id=northcx-desktop&state=s')).toBe(
       undefined,
     );
-    expect(cookieFor('https://lobehub.com/settings?client_id=example-desktop&state=s')).toBe(
+    expect(cookieFor('https://example.com/settings?client_id=example-desktop&state=s')).toBe(
       undefined,
     );
-    expect(cookieFor('https://lobehub.com/oidc/auth?client_id=example-mobile')).toBe(undefined);
+    expect(cookieFor('https://example.com/oidc/auth?client_id=example-mobile')).toBe(undefined);
   });
 });
 
@@ -200,6 +200,6 @@ describe('interactionPathFor', () => {
   it('routes both prompts of an app with its own sign-in pages to the app sign-in route', () => {
     expect(interactionPathFor('example-desktop', 'login', 'u1')).toBe('/oidc/app-sign-in/u1');
     expect(interactionPathFor('example-mobile', 'consent', 'u1')).toBe('/oidc/app-sign-in/u1');
-    expect(interactionPathFor('lobehub-desktop', 'login', 'u1')).toBe('/oauth/consent/u1');
+    expect(interactionPathFor('northcx-desktop', 'login', 'u1')).toBe('/oauth/consent/u1');
   });
 });

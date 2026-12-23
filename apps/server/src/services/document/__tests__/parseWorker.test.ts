@@ -1,6 +1,6 @@
 import { inspect } from 'node:util';
 
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { FileParseBudgetError } from '@northcx/file-loaders';
 import { TRPCError } from '@trpc/server';
 import { DrizzleQueryError } from 'drizzle-orm';
@@ -61,7 +61,7 @@ describe('DocumentService parsing through the worker boundary', () => {
     });
 
     const db = {
-      transaction: vi.fn(async (callback: (tx: LobeChatDatabase) => Promise<unknown>) =>
+      transaction: vi.fn(async (callback: (tx: NorthCXDatabase) => Promise<unknown>) =>
         callback({ execute: vi.fn() } as never),
       ),
     } as never;

@@ -110,7 +110,7 @@ vi.mock('@/business/client/hooks/useActiveWorkspaceSlug', () => ({
 }));
 
 vi.mock('@/hooks/useAppOrigin', () => ({
-  useAppOrigin: () => 'https://app.lobehub.com',
+  useAppOrigin: () => 'https://app.example.com',
 }));
 
 /** Title the document's replica entry holds after the most recent optimistic write/rollback. */
@@ -318,7 +318,7 @@ describe('usePortalDocumentHeaderActions', () => {
   it('links the agent-document route when the binding proves ownership', () => {
     const { result } = renderHook(() => usePortalDocumentHeaderActions());
 
-    expect(result.current.url).toBe('https://app.lobehub.com/agent/agent-1/docs/document-1');
+    expect(result.current.url).toBe('https://app.example.com/agent/agent-1/docs/document-1');
   });
 
   it('links an unbound document (e.g. a goal deliverable) to the page editor', () => {
@@ -329,7 +329,7 @@ describe('usePortalDocumentHeaderActions', () => {
     // The agent docs route redirects unowned ids to its index, so the link
     // must not point there.
     expect(result.current.path).toBe('/resource/page/document-1');
-    expect(result.current.url).toBe('https://app.lobehub.com/resource/page/document-1');
+    expect(result.current.url).toBe('https://app.example.com/resource/page/document-1');
   });
 
   it('refresh revalidates the document caches', async () => {

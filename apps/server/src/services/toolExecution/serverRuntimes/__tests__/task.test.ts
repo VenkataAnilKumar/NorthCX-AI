@@ -57,7 +57,7 @@ vi.mock('@/server/routers/lambda/task', () => ({
 // reading `appEnv.APP_URL` would throw. Stub it — createTask embeds it as the
 // base URL for absolute task deep-links (so IM / mobile links are clickable).
 vi.mock('@/envs/app', () => ({
-  appEnv: { APP_URL: 'https://app.lobehub.com' },
+  appEnv: { APP_URL: 'https://app.example.com' },
 }));
 
 // TaskService's transitive deps (taskReview → ModelRuntime) call getLLMConfig
@@ -305,7 +305,7 @@ describe('createTaskRuntime', () => {
       expect(result.success).toBe(true);
       // The identifier is an absolute markdown link so it stays clickable when
       // the tool result is delivered to an IM channel / mobile.
-      expect(result.content).toContain('[T-1](https://app.lobehub.com/task/T-1)');
+      expect(result.content).toContain('[T-1](https://app.example.com/task/T-1)');
       expect(deps.taskService.createTask).toHaveBeenCalledWith(
         expect.objectContaining({
           assigneeAgentId: 'agt-xyz',
@@ -338,7 +338,7 @@ describe('createTaskRuntime', () => {
       const runtime = createTaskRuntime({
         agentModel: deps.agentModel as any,
         // The factory supplies this; for a workspace task it prefixes `/{slug}`.
-        resolveLinkBaseUrl: async () => 'https://app.lobehub.com/acme',
+        resolveLinkBaseUrl: async () => 'https://app.example.com/acme',
         taskCaller: deps.taskCaller,
         taskModel: deps.taskModel as any,
         taskService: deps.taskService as any,
@@ -347,7 +347,7 @@ describe('createTaskRuntime', () => {
       const result = await runtime.createTask({ instruction: 'Do something', name: 'Test' });
 
       expect(result.success).toBe(true);
-      expect(result.content).toContain('[T-1](https://app.lobehub.com/acme/task/T-1)');
+      expect(result.content).toContain('[T-1](https://app.example.com/acme/task/T-1)');
     });
 
     it('surfaces the created task identity in state (the dispatch-layer registration source)', async () => {
@@ -756,8 +756,8 @@ describe('createTaskRuntime', () => {
       expect(result.content).toContain('Created 2 tasks');
       // Identifiers are rendered as absolute markdown links so they stay
       // clickable when the message is delivered to IM / mobile.
-      expect(result.content).toContain('[T-A](https://app.lobehub.com/task/T-A)');
-      expect(result.content).toContain('[T-B](https://app.lobehub.com/task/T-B)');
+      expect(result.content).toContain('[T-A](https://app.example.com/task/T-A)');
+      expect(result.content).toContain('[T-B](https://app.example.com/task/T-B)');
       // State parity with the client executor: the dispatch-layer registration
       // reads per-item identity + success from `state.results`.
       expect(result.state).toEqual({
@@ -1254,7 +1254,7 @@ describe('createTaskRuntime — human assignee (assigneeUserId)', () => {
         total: 1,
       });
       memberMocks.getDisplayInfoByIds.mockResolvedValue([alice]);
-      memberMocks.getEmailsByIds.mockResolvedValue([{ email: 'alice@lobehub.com', id: 'usr_2' }]);
+      memberMocks.getEmailsByIds.mockResolvedValue([{ email: 'alice@example.com', id: 'usr_2' }]);
       memberMocks.findLinksByUserIds.mockResolvedValue([
         {
           platform: 'discord',
@@ -1269,12 +1269,12 @@ describe('createTaskRuntime — human assignee (assigneeUserId)', () => {
       const result = await runtime.listWorkspaceMembers();
 
       expect(result.content).toContain(
-        '- Alice  @alice  alice@lobehub.com  role=member  im=discord:@Neko(4521),slack:U123  id=usr_2',
+        '- Alice  @alice  alice@example.com  role=member  im=discord:@Neko(4521),slack:U123  id=usr_2',
       );
     });
 
     it('passes the folded query and the cap to the directory lookup and announces the cut', async () => {
-      memberMocks.getEmailsByIds.mockResolvedValue([{ email: 'alice@lobehub.com', id: 'usr_2' }]);
+      memberMocks.getEmailsByIds.mockResolvedValue([{ email: 'alice@example.com', id: 'usr_2' }]);
       memberMocks.findLinksByUserIds.mockResolvedValue([
         { platform: 'discord', platformUserId: '4521', platformUsername: 'Neko', userId: 'usr_2' },
       ]);

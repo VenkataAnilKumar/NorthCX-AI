@@ -3,11 +3,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { agents, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { SignalModel } from '../signal';
 import { SignalDecisionModel } from '../signalDecision';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'signal-decision-edges-user';
 const agentId = 'signal-decision-edges-agent';
@@ -108,7 +108,7 @@ describe('SignalDecisionModel scope read edges', () => {
     const where = vi.fn().mockResolvedValue([]);
     vi.spyOn(serverDB, 'select').mockReturnValueOnce({
       from: () => ({ where }),
-    } as unknown as ReturnType<LobeChatDatabase['select']>);
+    } as unknown as ReturnType<NorthCXDatabase['select']>);
 
     const summary = await new SignalDecisionModel(serverDB, userId).summaryByScope({
       followupReasons: ['watch-keyword'],
@@ -153,7 +153,7 @@ describe('SignalDecisionModel scope read edges', () => {
       from: () => ({
         leftJoin: () => ({ where: () => ({ orderBy: () => ({ limit }) }) }),
       }),
-    } as unknown as ReturnType<LobeChatDatabase['select']>);
+    } as unknown as ReturnType<NorthCXDatabase['select']>);
 
     const { items } = await new SignalDecisionModel(serverDB, userId).listByScope({ scopeKey });
 

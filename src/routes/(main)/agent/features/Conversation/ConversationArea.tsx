@@ -124,7 +124,7 @@ const Conversation = memo(() => {
   const actionsBarConfig = useActionsBarConfig();
 
   // Heterogeneous agents (Claude Code, etc.) use a simplified input — their
-  // toolchain/memory/model are managed by the external runtime, so LobeHub's
+  // toolchain/memory/model are managed by the external runtime, so NorthCX's
   // model/tools/memory/KB/MCP/runtime-mode pickers don't apply.
   const isHeterogeneousAgent = useAgentStore(
     agentByIdSelectors.isAgentHeterogeneousById(context.agentId),
@@ -142,8 +142,8 @@ const Conversation = memo(() => {
   );
   useGatewayReconnect(context.topicId, runningOperation, context.agentId);
 
-  // The "Save as skill" entry belongs to a finished main-line run of a LobeHub agent (a CLI
-  // agent's tools are not LobeHub skills); it is re-checked each time a reply finishes.
+  // The "Save as skill" entry belongs to a finished main-line run of a NorthCX agent (a CLI
+  // agent's tools are not NorthCX skills); it is re-checked each time a reply finishes.
   const isGenerating = useChatStore(operationSelectors.isAgentRuntimeRunningByContext(context));
   const skillCapture = useSkillCaptureSuggestion({
     agentId: context.agentId,

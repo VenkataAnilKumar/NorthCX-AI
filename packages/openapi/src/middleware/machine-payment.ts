@@ -8,7 +8,7 @@ import type {
   MachinePaymentRecordParams,
 } from '@/business/server/machine-payments/types';
 
-const log = debug('lobe-hono:machine-payment');
+const log = debug('northcx-hono:machine-payment');
 
 const RECEIPT_HEADER = 'Payment-Receipt';
 

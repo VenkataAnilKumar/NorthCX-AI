@@ -52,7 +52,7 @@ describe('didToolMutateWorkView', () => {
     expect(
       didToolMutateWorkView({
         apiName: 'updateTaskStatus',
-        identifier: 'lobe-task',
+        identifier: 'northcx-task',
         succeeded: true,
         workRegistration: false,
       }),
@@ -63,7 +63,7 @@ describe('didToolMutateWorkView', () => {
     expect(
       didToolMutateWorkView({
         apiName: 'runTasks',
-        identifier: 'lobe-task',
+        identifier: 'northcx-task',
         result: { state: { succeeded: 1 } },
         succeeded: false,
         workRegistration: false,
@@ -73,7 +73,7 @@ describe('didToolMutateWorkView', () => {
     expect(
       didToolMutateWorkView({
         apiName: 'runTasks',
-        identifier: 'lobe-task',
+        identifier: 'northcx-task',
         succeeded: false,
         workRegistration: false,
       }),
@@ -84,7 +84,7 @@ describe('didToolMutateWorkView', () => {
     expect(
       didToolMutateWorkView({
         apiName: 'listTasks',
-        identifier: 'lobe-task',
+        identifier: 'northcx-task',
         succeeded: true,
         workRegistration: false,
       }),
@@ -92,7 +92,7 @@ describe('didToolMutateWorkView', () => {
     expect(
       didToolMutateWorkView({
         apiName: 'updateTaskStatus',
-        identifier: 'lobe-task',
+        identifier: 'northcx-task',
         succeeded: false,
         workRegistration: false,
       }),

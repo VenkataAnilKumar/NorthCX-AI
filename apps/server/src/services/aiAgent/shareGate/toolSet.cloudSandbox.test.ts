@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { applyShareGateToToolSet } from '.';
 import { buildGate, buildToolSet } from './testUtils';
 
-describe('applyShareGateToToolSet — lobe-cloud-sandbox', () => {
+describe('applyShareGateToToolSet — northcx-cloud-sandbox', () => {
   const buildSandboxToolSet = (systemRole?: string) => {
     const toolSet = buildToolSet([
       { apis: [{ name: 'runCommand' }], identifier: CloudSandboxIdentifier },

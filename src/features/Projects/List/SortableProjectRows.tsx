@@ -44,7 +44,7 @@ const styles = stylex.create({
     boxShadow: cssVar.boxShadowSecondary,
     cursor: 'grabbing',
     paddingBlock: 8,
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
   },
 });
 

@@ -7,10 +7,10 @@ import { TOOL_CALL_ID_TOO_LONG_ERROR_NAME } from '@/utils/toolCallIdIssue';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { messagePlugins, messages, sessions, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { MessageModel } from '../../message';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'message-tool-call-id-too-long-test';
 const messageModel = new MessageModel(serverDB, userId);

@@ -4,13 +4,13 @@ import type { CanvasView } from '../element';
 import { Slot } from './shared';
 
 export const textViews: Record<string, CanvasView> = {
-  'lobe-alert': ({ props, slot }) => (
+  'northcx-alert': ({ props, slot }) => (
     <Alert description={<Slot slot={slot} />} title={props.title} type={props.type ?? 'info'} />
   ),
-  'lobe-badge': ({ props }) => (
+  'northcx-badge': ({ props }) => (
     <Badge count={props.count} status={props.status} text={props.text} />
   ),
-  'lobe-tag': ({ props, slot }) => (
+  'northcx-tag': ({ props, slot }) => (
     <Tag color={props.color} shape={'round'}>
       <Slot slot={slot} />
     </Tag>

@@ -10,7 +10,7 @@ vi.mock('@lobehub/ui', () => ({ toast: { error: mocks.toastError } }));
 const setup = (onConfirm = vi.fn().mockResolvedValue(undefined)) => {
   const close = vi.fn();
   const hook = renderHook(() =>
-    useDeleteProjectConfirm({ close, onConfirm, projectName: 'LobeHub Cloud' }),
+    useDeleteProjectConfirm({ close, onConfirm, projectName: 'NorthCX Cloud' }),
   );
   return { close, hook, onConfirm };
 };
@@ -24,22 +24,22 @@ describe('useDeleteProjectConfirm', () => {
     const { hook, onConfirm } = setup();
     expect(hook.result.current.canContinue).toBe(false);
 
-    act(() => hook.result.current.setNameInput('LobeHub'));
+    act(() => hook.result.current.setNameInput('NorthCX'));
     expect(hook.result.current.canContinue).toBe(false);
-    act(() => hook.result.current.setNameInput('lobehub cloud'));
+    act(() => hook.result.current.setNameInput('northcx cloud'));
     expect(hook.result.current.canContinue).toBe(false);
 
     await act(() => hook.result.current.submit());
     expect(onConfirm).not.toHaveBeenCalled();
 
-    act(() => hook.result.current.setNameInput('  LobeHub Cloud '));
+    act(() => hook.result.current.setNameInput('  NorthCX Cloud '));
     expect(hook.result.current.canContinue).toBe(true);
   });
 
   it('deletes and closes once the name matches', async () => {
     const { close, hook, onConfirm } = setup();
 
-    act(() => hook.result.current.setNameInput('LobeHub Cloud'));
+    act(() => hook.result.current.setNameInput('NorthCX Cloud'));
     await act(() => hook.result.current.submit());
 
     expect(onConfirm).toHaveBeenCalledTimes(1);
@@ -51,7 +51,7 @@ describe('useDeleteProjectConfirm', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     const { close, hook } = setup(vi.fn().mockRejectedValue(new Error('boom')));
 
-    act(() => hook.result.current.setNameInput('LobeHub Cloud'));
+    act(() => hook.result.current.setNameInput('NorthCX Cloud'));
     await act(() => hook.result.current.submit());
 
     expect(mocks.toastError).toHaveBeenCalledWith('list.deleteError');

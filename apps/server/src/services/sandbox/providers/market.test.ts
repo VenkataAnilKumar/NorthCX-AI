@@ -193,13 +193,13 @@ describe('MarketSandboxProvider', () => {
     it('redacts auth env assignments from command logs without changing other params', () => {
       const params = {
         command:
-          'LOBEHUB_JWT=mock-jwt LOBEHUB_SERVER=https://app.lobehub.com npx -y @lobehub/cli topic list && GITHUB_TOKEN="ghp_token" gh repo view',
+          'NORTHCX_JWT=mock-jwt NORTHCX_SERVER=https://app.example.com npx -y @example/cli topic list && GITHUB_TOKEN="ghp_token" gh repo view',
         timeout: 1000,
       };
 
       expect(redactSandboxParams(params)).toEqual({
         command:
-          'LOBEHUB_JWT=[redacted] LOBEHUB_SERVER=https://app.lobehub.com npx -y @lobehub/cli topic list && GITHUB_TOKEN=[redacted] gh repo view',
+          'NORTHCX_JWT=[redacted] NORTHCX_SERVER=https://app.example.com npx -y @example/cli topic list && GITHUB_TOKEN=[redacted] gh repo view',
         timeout: 1000,
       });
     });
@@ -220,11 +220,11 @@ describe('MarketSandboxProvider', () => {
         path: 'project',
         uploadUrl: 'https://bucket.example.com/key?X-Amz-Signature=secret',
       });
-      const payload = /LOBE_DRIVE_DOWNLOAD='([^']+)'/.exec(command)![1];
+      const payload = /NORTHCX_DRIVE_DOWNLOAD='([^']+)'/.exec(command)![1];
 
       const redacted = redactSandboxParams({ command }).command as string;
       expect(redacted).not.toContain(payload);
-      expect(redacted).toContain('LOBE_DRIVE_DOWNLOAD=[redacted] python3 -');
+      expect(redacted).toContain('NORTHCX_DRIVE_DOWNLOAD=[redacted] python3 -');
     });
 
     it('fully redacts a command that writes into ~/.creds/env, regardless of the credential names it carries', () => {

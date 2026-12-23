@@ -116,7 +116,7 @@ export const getCreateProjectInput = (draft: CreateProjectDraft) => {
 export type MainAgentMode = 'dedicated' | 'existing';
 
 /**
- * A new project is led by an agent the workspace already has, LobeAI unless
+ * A new project is led by an agent the workspace already has, NorthCXAI unless
  * another one is picked. Creating an agent for it is an explicit choice in the
  * modal and is not carried over to the next project.
  */

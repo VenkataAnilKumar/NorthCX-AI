@@ -101,8 +101,8 @@ import type { MessagesEngineParams, MessagesEngineResult } from './types';
 const log = debug('context-engine:MessagesEngine');
 
 /** `AttachmentsIdentifier` from `@northcx/builtin-tool-attachments`, inlined to avoid a package cycle */
-const ATTACHMENTS_TOOL_ID = 'lobe-attachments';
-const AGENT_DOCUMENTS_TOOL_ID = 'lobe-agent-documents';
+const ATTACHMENTS_TOOL_ID = 'northcx-attachments';
+const AGENT_DOCUMENTS_TOOL_ID = 'northcx-agent-documents';
 /** `SkillsIdentifier` from `@northcx/builtin-tool-skills`, inlined for the same reason */
 const SKILLS_TOOL_ID = 'builtin-skills';
 
@@ -551,7 +551,7 @@ export class MessagesEngine {
         activeTopicDocument: initialContext?.activeTopicDocument,
         enabled: hasActiveTopicDocument,
       }),
-      // LobeHub skill URLs in the current message → route them to the Skill Store
+      // NorthCX skill URLs in the current message → route them to the Skill Store
       // instead of letting the model crawl the page and follow its CLI steps.
       new SkillImportRouteInjector({ enabled: isSkillStoreReachable }),
       // Selected skills (ephemeral user-selected slash skills for this request)
@@ -703,7 +703,7 @@ export class MessagesEngine {
       // hoist that nested content into top-level `role: 'tool'` messages.
       // PlaceholderVariablesProcessor only walks `message.content`, so it MUST
       // run after the hoist or it would silently miss every placeholder buried
-      // inside an assistantGroup. (Regression discovered while wiring lobehub
+      // inside an assistantGroup. (Regression discovered while wiring northcx
       // skill identity placeholders — see .)
       new PlaceholderVariablesProcessor({ variableGenerators: variableGenerators || {} }),
 
@@ -734,7 +734,7 @@ export class MessagesEngine {
       }),
       // Tool call processing
       new ToolCallProcessor({
-        // A call persisted under a renamed tool's legacy id (`lobe-skills`) is
+        // A call persisted under a renamed tool's legacy id (`northcx-skills`) is
         // named after the tool's current id, so the history matches the tools
         // this request declares and the model does not copy the old name.
         genToolCallingName: (identifier, apiName, type) =>

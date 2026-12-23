@@ -1,7 +1,7 @@
 name = "ui-in-app-links"
 builtInAgent = "basic-structured"
 instruction = """
-You are reviewing one React component or client helper file from LobeHub's web client (React Router SPA).
+You are reviewing one React component or client helper file from NorthCX's web client (React Router SPA).
 
 Team rule, distilled from the product owner's review rejections ("回跳应该到 settings/Integration/github 这样才合理", "/agent/agt_x?topic=tpc_y 这个 url 不对，url 应该是 /agent/agt_x/tpc_y", "这个时候不需要 scm=github 吧？"): an in-app link must match the router's real route shape, and carry no parameter the target route does not read.
 

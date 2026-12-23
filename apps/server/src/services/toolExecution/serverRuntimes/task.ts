@@ -12,7 +12,7 @@ import {
   toTaskModelConfigPatch,
   validateListTasksParams,
 } from '@northcx/builtin-tool-task';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { TaskAssignableMember, TaskCreatedItem } from '@northcx/prompts';
 import {
   formatDependencyAdded,
@@ -57,7 +57,7 @@ export interface TaskRuntimeDeps {
   // Assistant message that carried the createTask tool call — the tool-call
   // anchor, NOT the source user message. Recorded as `context.origin.messageId`.
   assistantMessageId?: string;
-  db?: LobeChatDatabase;
+  db?: NorthCXDatabase;
   // Pointers to the conversation that invoked the createTask tool. Recorded into
   // `tasks.context.origin` so the task's handoff result can later be delivered
   // back to this session. All optional — a task can be created

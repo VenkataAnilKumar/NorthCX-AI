@@ -138,7 +138,7 @@ describe('withListingUiMeta', () => {
         'ui://app',
         [
           {
-            _meta: { 'lobehub/ui': { preferredDisplayMode: 'inline' }, 'ui': { csp } },
+            _meta: { 'northcx/ui': { preferredDisplayMode: 'inline' }, 'ui': { csp } },
             uri: 'ui://app',
           },
         ],
@@ -146,7 +146,7 @@ describe('withListingUiMeta', () => {
       ).contents,
     ).toEqual([
       {
-        _meta: { 'lobehub/ui': { preferredDisplayMode: 'inline' }, 'openai/widgetCSP': widgetCSP },
+        _meta: { 'northcx/ui': { preferredDisplayMode: 'inline' }, 'openai/widgetCSP': widgetCSP },
         text: '',
         uri: 'ui://app',
       },

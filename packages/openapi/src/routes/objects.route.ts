@@ -38,7 +38,7 @@ ObjectRoutes.post(
     requestExample: example(ObjectGenerationRequestSchema, {
       model: 'deepseek-flash',
       prompt: 'A pegboard headphone hanger, 3D printed in PETG.',
-      provider: 'lobehub',
+      provider: 'northcx',
       schema: {
         additionalProperties: false,
         properties: {
@@ -55,7 +55,7 @@ ObjectRoutes.post(
     responseExample: {
       model: 'deepseek-flash',
       object: { name: 'Peg hook', steps: ['Sketch the side profile', 'Extrude 40 mm', 'Fillet'] },
-      provider: 'lobehub',
+      provider: 'northcx',
       usage: {
         cachedInputTokens: 0,
         inputTokens: 96,

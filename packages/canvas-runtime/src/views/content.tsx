@@ -25,7 +25,7 @@ const hostOf = (url: string) => {
 };
 
 export const contentViews: Record<string, CanvasView> = {
-  'lobe-callout': (context) => {
+  'northcx-callout': (context) => {
     const Icon = canvasIcon(context.props.icon);
     return (
       <Alert
@@ -38,7 +38,7 @@ export const contentViews: Record<string, CanvasView> = {
       />
     );
   },
-  'lobe-empty': (context) => (
+  'northcx-empty': (context) => (
     <Empty
       action={actionOf(context)}
       description={context.props.description}
@@ -46,48 +46,48 @@ export const contentViews: Record<string, CanvasView> = {
       title={context.props.title}
     />
   ),
-  'lobe-kbd': ({ props }) => (
-    <span data-lobe-canvas-kbd="">
-      <span data-lobe-canvas-kbd-keys="">
+  'northcx-kbd': ({ props }) => (
+    <span data-northcx-canvas-kbd="">
+      <span data-northcx-canvas-kbd-keys="">
         {asArray(props.keys).map((key, index) => (
           <kbd key={index}>{String(key)}</kbd>
         ))}
       </span>
-      {props.label && <span data-lobe-canvas-muted="">{props.label}</span>}
+      {props.label && <span data-northcx-canvas-muted="">{props.label}</span>}
     </span>
   ),
-  'lobe-link-card': ({ props }) => {
+  'northcx-link-card': ({ props }) => {
     const href = safeHref(props.href);
     if (!href) return null;
     return (
-      <a data-lobe-canvas-link-card="" href={href} rel={'noopener noreferrer'} target={'_blank'}>
-        <span data-lobe-canvas-link-card-text="">
-          <span data-lobe-canvas-link-card-domain="">
+      <a data-northcx-canvas-link-card="" href={href} rel={'noopener noreferrer'} target={'_blank'}>
+        <span data-northcx-canvas-link-card-text="">
+          <span data-northcx-canvas-link-card-domain="">
             <Globe aria-hidden size="1em" />
             {props.domain ?? hostOf(href)}
           </span>
-          <span data-lobe-canvas-link-card-title="">{props.title}</span>
+          <span data-northcx-canvas-link-card-title="">{props.title}</span>
           {props.description && (
-            <span data-lobe-canvas-link-card-description="">{props.description}</span>
+            <span data-northcx-canvas-link-card-description="">{props.description}</span>
           )}
         </span>
         {props['image-src'] && <img alt="" src={props['image-src']} />}
       </a>
     );
   },
-  'lobe-quote': ({ props, text }) => (
-    <figure data-lobe-canvas-quote="">
-      <Quote aria-hidden data-lobe-canvas-quote-mark="" />
+  'northcx-quote': ({ props, text }) => (
+    <figure data-northcx-canvas-quote="">
+      <Quote aria-hidden data-northcx-canvas-quote-mark="" />
       <blockquote>{text.trim()}</blockquote>
       {props.author && (
-        <figcaption data-lobe-canvas-muted="">
-          <span data-lobe-canvas-quote-author="">{props.author}</span>
+        <figcaption data-northcx-canvas-muted="">
+          <span data-northcx-canvas-quote-author="">{props.author}</span>
           {props.role && <span>, {props.role}</span>}
         </figcaption>
       )}
     </figure>
   ),
-  'lobe-section': (context) => {
+  'northcx-section': (context) => {
     const Icon = canvasIcon(context.props.icon);
     return (
       <Section

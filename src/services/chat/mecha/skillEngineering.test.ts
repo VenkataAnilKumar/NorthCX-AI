@@ -166,17 +166,17 @@ describe('resolveClientSkills', () => {
       builtinSkills: [
         {
           content: '<lh_guide />',
-          description: 'LobeHub CLI',
-          identifier: 'lobehub',
-          name: 'lobehub',
+          description: 'NorthCX CLI',
+          identifier: 'northcx',
+          name: 'northcx',
         },
       ],
     });
 
-    const result = await resolveClientSkills([], [], 'manual', ['lobehub']);
+    const result = await resolveClientSkills([], [], 'manual', ['northcx']);
 
     expect(result.enabledPluginIds).toEqual([]);
-    expect(findSkill(result.skills, 'lobehub')).toMatchObject({ name: 'lobehub' });
+    expect(findSkill(result.skills, 'northcx')).toMatchObject({ name: 'northcx' });
   });
 
   describe('agent skill list loading', () => {

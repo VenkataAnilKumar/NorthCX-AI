@@ -47,7 +47,7 @@ const styles = stylex.create({
   agentLink: {
     display: 'flex',
     flex: '1',
-    gap: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
     alignItems: 'center',
     minWidth: 0,
     color: 'inherit',
@@ -116,14 +116,14 @@ export function ProjectMemberSettings({ detail }: { detail: ProjectDetail }) {
       }),
     });
 
-  /** `coordinator` is absent when the project fell back to LobeAI, which has no member row. */
+  /** `coordinator` is absent when the project fell back to NorthCXAI, which has no member row. */
   const replaceCoordinator = (coordinator: ProjectMember | undefined, agentId: string) => {
     const defaultName = t('defaultAgent', { ns: 'common' });
     const previous = coordinator && agentDisplayName(coordinator.agent, defaultName);
     const agent =
       members.find((member) => member.agent.id === agentId)?.agent ??
       homeAgentListSelectors.getAgentById(agentId)(useHomeStore.getState());
-    // LobeAI is offered by the picker but not listed on the home sidebar.
+    // NorthCXAI is offered by the picker but not listed on the home sidebar.
     const isInbox = agentId === builtinAgentSelectors.inboxAgentId(useAgentStore.getState());
     const name =
       directoryAgentName(agent, isInbox, t('inbox.title', { ns: 'chat' })) ?? defaultName;

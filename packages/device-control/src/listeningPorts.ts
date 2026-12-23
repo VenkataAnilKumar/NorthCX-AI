@@ -52,7 +52,7 @@ export interface ListListeningPortsResult {
 
 const MAX_PORTS = 50;
 const COMMAND_TIMEOUT_MS = 5000;
-const TOPIC_ENV = 'LOBEHUB_TOPIC_ID';
+const TOPIC_ENV = 'NORTHCX_TOPIC_ID';
 
 // `lh hetero exec` carries its own topic id and serves the run's builtin MCP on
 // loopback; that port is the runner's plumbing, not something the topic built.

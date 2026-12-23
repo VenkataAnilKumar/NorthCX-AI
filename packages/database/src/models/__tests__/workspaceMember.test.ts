@@ -16,11 +16,11 @@ import {
   workspaceTeamMembers,
   workspaceTeams,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { WorkspaceAuditLogModel } from '../workspaceAuditLog';
 import { WorkspaceMemberModel } from '../workspaceMember';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const inviterId = 'wm-inviter';
 const memberId = 'wm-member';
@@ -203,7 +203,7 @@ describe('WorkspaceMemberModel', () => {
       await serverDB.insert(users).values({ id: viewerId });
       await serverDB
         .update(users)
-        .set({ email: 'alice@lobehub.com', fullName: 'Alice Chen', username: 'alice' })
+        .set({ email: 'alice@example.com', fullName: 'Alice Chen', username: 'alice' })
         .where(eq(users.id, memberId));
       await serverDB
         .update(users)
@@ -257,7 +257,7 @@ describe('WorkspaceMemberModel', () => {
 
       expect(await ids('chen')).toEqual([memberId]);
       expect(await ids('bob')).toEqual([otherUserId]);
-      expect(await ids('alice@lobehub.com')).toEqual([memberId]);
+      expect(await ids('alice@example.com')).toEqual([memberId]);
       expect(await ids(memberId)).toEqual([memberId]);
       expect(await ids('neko')).toEqual([memberId]);
       expect(await ids('4521')).toEqual([memberId]);
@@ -863,7 +863,7 @@ describe('WorkspaceMemberModel', () => {
       // the per-workspace cap check.
       const spy = vi.spyOn(serverDB, 'select').mockReturnValueOnce({
         from: () => ({ where: async () => [] }),
-      } as unknown as ReturnType<LobeChatDatabase['select']>);
+      } as unknown as ReturnType<NorthCXDatabase['select']>);
 
       expect(
         await new WorkspaceMemberModel(serverDB, inviterId).countLinkInvitations(workspaceId),

@@ -5,7 +5,7 @@ import { KATEX_FONTS } from './katexFonts';
 import { katexStyleSheet } from './katexStyle';
 import { registerCanvasAddon } from './registry';
 
-const STYLE_ID = 'lobe-canvas-katex';
+const STYLE_ID = 'northcx-canvas-katex';
 
 const injectStyle = () => {
   if (document.getElementById(STYLE_ID)) return;

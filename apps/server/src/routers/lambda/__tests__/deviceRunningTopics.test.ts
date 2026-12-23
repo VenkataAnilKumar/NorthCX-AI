@@ -26,11 +26,11 @@ describe('device.countRunningTopicsInDirectory', () => {
     const caller = deviceRouter.createCaller({ userId: 'user' } as never);
 
     await expect(
-      caller.countRunningTopicsInDirectory({ deviceId: 'dev-1', path: '/code/lobehub' }),
+      caller.countRunningTopicsInDirectory({ deviceId: 'dev-1', path: '/code/northcx' }),
     ).resolves.toBe(2);
     expect(mocks.countInFlightInDirectory).toHaveBeenCalledWith({
       deviceId: 'dev-1',
-      path: '/code/lobehub',
+      path: '/code/northcx',
     });
     // Personal mode: scoped to the caller, no workspace.
     expect(mocks.topicModelArgs).toHaveBeenCalledWith(expect.anything(), 'user', undefined);

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
-export const TEMPORARY_SANDBOX_PREFERENCE_KEY = 'lobechat-sandbox-temporary-agents';
+export const TEMPORARY_SANDBOX_PREFERENCE_KEY = 'northcx-sandbox-temporary-agents';
 
 /**
  * Which agents the person moved to the temporary cloud sandbox from the

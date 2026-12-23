@@ -1,8 +1,8 @@
 /** bun examples/quickstart.ts — who am I, and which agents do I have? */
 /* eslint-disable no-console -- examples print their results */
-import { lobehub } from './client';
+import { northcx } from './client';
 
-const client = lobehub();
+const client = northcx();
 
 const { data: me, error } = await client.users.me();
 if (error) throw error;

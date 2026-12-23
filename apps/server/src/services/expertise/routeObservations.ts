@@ -1,16 +1,16 @@
 import debug from 'debug';
 import pMap from 'p-map';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { ReferenceKnowledgeService } from '@/server/services/agentSignal/services/referenceKnowledge';
 import { SelfEvolutionRouteService } from '@/server/services/agentSignal/services/selfEvolutionRoute';
 
 import type { PersistableObservation } from './ingestion';
 
-const log = debug('lobe-server:expertise-route');
+const log = debug('northcx-server:expertise-route');
 
 interface RouteScope {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   userId: string;
   workspaceId?: string;
 }

@@ -2,7 +2,7 @@ import { USD_TO_CNY } from '@northcx/const';
 import type { Pricing } from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { ServerCompressionTransport } from './ServerCompressionTransport';
 
@@ -13,7 +13,7 @@ vi.mock('@northcx/model-runtime', () => ({
 }));
 
 const createTransport = () =>
-  new ServerCompressionTransport({} as LobeChatDatabase, 'user-1', 'ws-1');
+  new ServerCompressionTransport({} as NorthCXDatabase, 'user-1', 'ws-1');
 
 describe('ServerCompressionTransport.resolveInputRate', () => {
   beforeEach(() => {
@@ -29,7 +29,7 @@ describe('ServerCompressionTransport.resolveInputRate', () => {
     } as Pricing;
 
     await expect(
-      createTransport().resolveInputRate({ model: 'claude-sonnet', provider: 'lobehub' }),
+      createTransport().resolveInputRate({ model: 'claude-sonnet', provider: 'northcx' }),
     ).resolves.toBe(3);
   });
 

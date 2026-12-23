@@ -17,7 +17,7 @@ describe('preferenceListLoader', () => {
       .mockResolvedValue(true);
 
     await expect(
-      preferenceListLoader(argsOf('https://app.lobehub.com/memory/preferences?q=foo')),
+      preferenceListLoader(argsOf('https://app.example.com/memory/preferences?q=foo')),
     ).resolves.toBeNull();
 
     expect(preHydrate).toHaveBeenCalledWith({ q: 'foo' });
@@ -28,7 +28,7 @@ describe('preferenceListLoader', () => {
       .spyOn(useUserMemoryStore.getState(), 'preHydratePreferences')
       .mockResolvedValue(true);
 
-    await preferenceListLoader(argsOf('https://app.lobehub.com/memory/preferences'));
+    await preferenceListLoader(argsOf('https://app.example.com/memory/preferences'));
 
     expect(preHydrate).toHaveBeenCalledWith({ q: undefined });
   });

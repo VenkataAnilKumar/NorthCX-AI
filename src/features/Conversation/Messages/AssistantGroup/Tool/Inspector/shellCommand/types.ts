@@ -54,7 +54,7 @@ export type ShellCommandAction =
   | 'vercel.logs'
   | 'vercel.promote'
   | 'vercel.redeploy'
-  // LobeHub CLI
+  // NorthCX CLI
   | 'acceptance.feedback'
   | 'acceptance.ingest'
   | 'acceptance.linkPr'

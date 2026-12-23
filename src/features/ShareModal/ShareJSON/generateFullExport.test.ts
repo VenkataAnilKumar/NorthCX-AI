@@ -147,7 +147,7 @@ describe('generateFullExport', () => {
 
     expect(result.messages.some((m) => m.content === LOADING_FLAT)).toBeFalsy();
   });
-  // https://github.com/lobehub/lobehub/issues/23327
+  // https://github.com/northcx/northcx/issues/23327
   it('keeps a user message whose text is exactly LOADING_FLAT, so the reply parentId resolves', () => {
     const result = generateFullExport({
       messages: [

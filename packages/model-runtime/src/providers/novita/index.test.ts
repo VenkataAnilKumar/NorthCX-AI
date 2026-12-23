@@ -5,13 +5,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { testProvider } from '../../providerTestUtils';
 import models from './fixtures/models.json';
-import { LobeNovitaAI } from './index';
+import { NorthCXNovitaAI } from './index';
 
 const provider = ModelProvider.Novita;
 const defaultBaseURL = 'https://api.novita.ai/v3/openai';
 
 testProvider({
-  Runtime: LobeNovitaAI,
+  Runtime: NorthCXNovitaAI,
   provider,
   defaultBaseURL,
   chatDebugEnv: 'DEBUG_NOVITA_CHAT_COMPLETION',
@@ -21,10 +21,10 @@ testProvider({
 // Mock the console.error to avoid polluting test output
 vi.spyOn(console, 'error').mockImplementation(() => {});
 
-let instance: InstanceType<typeof LobeNovitaAI>;
+let instance: InstanceType<typeof NorthCXNovitaAI>;
 
 beforeEach(() => {
-  instance = new LobeNovitaAI({ apiKey: 'test' });
+  instance = new NorthCXNovitaAI({ apiKey: 'test' });
 
   // 使用 vi.spyOn 来模拟 chat.completions.create 方法
   vi.spyOn(instance['client'].chat.completions, 'create').mockResolvedValue(

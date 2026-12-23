@@ -18,7 +18,7 @@ import { goals } from '../schemas/goal';
 import { goalEdges, goalNodeDecisions, goalNodes } from '../schemas/goalGraph';
 import { tasks, taskTopics } from '../schemas/task';
 import { topics } from '../schemas/topic';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 import { GoalArchivedError, goalSignedOffSql } from './goalArchive';
 
@@ -52,11 +52,11 @@ const sweepBackoffNumber = (key: 'misses' | 'until') =>
  * cost, acceptance) is derived from those tasks at read time.
  */
 export class GoalModel {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
   private readonly workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;
@@ -669,7 +669,7 @@ export class GoalModel {
    * carries each goal's own `userId` / `workspaceId` into its advance.
    */
   static async listStalled(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     options: { limit?: number; now?: Date; staleBefore: Date },
   ): Promise<GoalItem[]> {
     const { limit = 200, now = new Date(), staleBefore } = options;

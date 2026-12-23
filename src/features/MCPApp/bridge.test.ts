@@ -345,18 +345,18 @@ describe('feature-enabled MCP App lifecycle', () => {
     connection.bridge.setHostContext(buildHostContext(false, undefined, { id: 2, url }));
     const links = sent()
       .filter((m) => m.method === 'ui/notifications/host-context-changed')
-      .flatMap((m) => m.params['lobehub/link'] ?? []);
+      .flatMap((m) => m.params['northcx/link'] ?? []);
     expect(links).toEqual([
       { id: 1, url },
       { id: 2, url },
     ]);
-    expect(buildHostContext(false)).not.toHaveProperty('lobehub/link');
+    expect(buildHostContext(false)).not.toHaveProperty('northcx/link');
   });
   it('names the conversation an app is open in, so it can show what belongs there', () => {
     expect(buildHostContext(false, undefined, undefined, 'tpc_1')).toMatchObject({
-      'lobehub/conversation': { id: 'tpc_1' },
+      'northcx/conversation': { id: 'tpc_1' },
     });
-    expect(buildHostContext(false)).not.toHaveProperty('lobehub/conversation');
+    expect(buildHostContext(false)).not.toHaveProperty('northcx/conversation');
   });
   it('uses fixed panel dimensions and inline maximum height', () => {
     expect(

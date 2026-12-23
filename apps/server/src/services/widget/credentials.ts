@@ -3,7 +3,7 @@ import { needsConnectorReauthorization, type WidgetEnvRequirement } from '@north
 import { ConnectorModel, type DecryptedConnector } from '@/database/models/connector';
 import type { DecryptedConnectorLink } from '@/database/models/connectorLink';
 import type { ConnectorCredentials } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import {
   loadConnectorLinksMap,
@@ -238,7 +238,7 @@ const pickInjectableAccount = async (
  * connector may be injected is decided by the script's author (see
  * {@link mayInject}), not by who triggers the run.
  *
- * LobeHub Market OAuth connectors keep their token in Market; the local row
+ * NorthCX Market OAuth connectors keep their token in Market; the local row
  * only proves the connection (and passes the same scope and author checks).
  * For those the variable holds a per-run placeholder and an `inject` entry
  * asks the sandbox's egress proxy to set the real token as a header on the
@@ -250,7 +250,7 @@ const pickInjectableAccount = async (
  * required variable it could not fill; optional ones are left out.
  */
 export const resolveWidgetEnv = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: WidgetCredentialScope,
   requirements: WidgetEnvRequirement[] | undefined,
   options: ResolveWidgetEnvOptions = {},

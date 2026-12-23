@@ -47,7 +47,7 @@ describe('gitService device echo checks', () => {
   it('accepts a checkout whose start point the device echoed', async () => {
     mocks.checkoutRpc.mockResolvedValue({ startPoint: 'feat', success: true });
     const result = await gitService.checkoutGitBranch({
-      branch: 'lobehub/x',
+      branch: 'northcx/x',
       create: true,
       deviceId: 'd',
       path: '/repo',
@@ -56,7 +56,7 @@ describe('gitService device echo checks', () => {
 
     expect(result).toEqual({ startPoint: 'feat', success: true });
     expect(mocks.checkoutRpc).toHaveBeenCalledWith({
-      branch: 'lobehub/x',
+      branch: 'northcx/x',
       create: true,
       deviceId: 'd',
       path: '/repo',
@@ -67,7 +67,7 @@ describe('gitService device echo checks', () => {
   it('rejects a checkout from a device that ignored the start point', async () => {
     mocks.checkoutIpc.mockResolvedValue({ success: true });
     const result = await gitService.checkoutGitBranch({
-      branch: 'lobehub/x',
+      branch: 'northcx/x',
       create: true,
       path: '/repo',
       startPoint: 'feat',
@@ -108,7 +108,7 @@ describe('gitService device echo checks', () => {
       worktreePath: '/w',
     });
     const result = await gitService.addGitWorktree({
-      branch: 'lobehub/x',
+      branch: 'northcx/x',
       deviceId: 'd',
       path: '/repo',
       startPoint: 'feat',
@@ -129,7 +129,7 @@ describe('gitService device echo checks', () => {
       worktreePath: '/w',
     });
     const result = await gitService.addGitWorktree({
-      branch: 'lobehub/x',
+      branch: 'northcx/x',
       path: '/repo',
       startPoint: 'feat',
       worktreePath: '/w',
@@ -137,7 +137,7 @@ describe('gitService device echo checks', () => {
 
     expect(result).toMatchObject({ success: true, worktreePath: '/w' });
     expect(mocks.addWorktreeIpc).toHaveBeenCalledWith({
-      branch: 'lobehub/x',
+      branch: 'northcx/x',
       path: '/repo',
       startPoint: 'feat',
       worktreePath: '/w',

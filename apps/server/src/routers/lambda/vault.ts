@@ -28,7 +28,7 @@ const toTRPCError = (error: unknown): never => {
 };
 
 /**
- * Only a person answers a credential card: their browser session, or one of the LobeHub apps they
+ * Only a person answers a credential card: their browser session, or one of the NorthCX apps they
  * signed in to. Never an API key, a run's operation token (`caller:act` included), or the `lh`
  * login an agent's shell can reach, so the agent that asked can never allow its own request.
  */
@@ -66,7 +66,7 @@ export const vaultRouter = router({
         key: z.string().min(1).max(100),
         /** Credentials the task needs together, all on one card. */
         keys: z.array(z.string().min(1).max(100)).min(1).max(MAX_TOPIC_CREDENTIAL_KEYS).optional(),
-        /** The run's reply the card goes under (`LOBEHUB_ASSISTANT_MESSAGE_ID`). */
+        /** The run's reply the card goes under (`NORTHCX_ASSISTANT_MESSAGE_ID`). */
         messageId: z.string().min(1).max(256).optional(),
         /** Must be the token's own run when sent. */
         operationId: z.string().min(1).max(256).optional(),

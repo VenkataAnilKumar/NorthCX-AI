@@ -20,8 +20,8 @@ vi.mock('@lobehub/ui', async (importOriginal) => {
 vi.mock('@/business/client/isGenerationPromptModerationError', () => ({
   isGenerationPromptModerationError: isGenerationPromptModerationErrorMock,
 }));
-vi.mock('@/business/client/handleLobeHubModelDeprecatedError', () => ({
-  handleLobeHubModelDeprecatedError: vi.fn(),
+vi.mock('@/business/client/handleNorthCXModelDeprecatedError', () => ({
+  handleNorthCXModelDeprecatedError: vi.fn(),
 }));
 vi.mock('@/services/music', () => ({
   musicService: { createMusic: vi.fn() },

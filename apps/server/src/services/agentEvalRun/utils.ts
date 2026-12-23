@@ -103,4 +103,4 @@ export const getEvalContextParams = (
 
 export const getCaseId = (metadata?: EvalTestCaseMetadata | null) => metadata?.caseId;
 
-export const log = debug('lobe-server:eval-run-service');
+export const log = debug('northcx-server:eval-run-service');

@@ -6,7 +6,7 @@ import { memo, type ReactNode } from 'react';
 import { densityTokens } from '@/styles/density.stylex';
 
 const styles = stylex.create({
-  container: { width: '320px', padding: densityTokens['--lobe-density-content-gap'] },
+  container: { width: '320px', padding: densityTokens['--northcx-density-content-gap'] },
   description: {
     overflow: 'hidden',
     display: '-webkit-box',
@@ -25,7 +25,7 @@ const styles = stylex.create({
     whiteSpace: 'nowrap',
   },
   title: {
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     fontWeight: 600,
     color: cssVar.colorText,
   },

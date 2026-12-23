@@ -10,12 +10,12 @@ export const DEFAULT_DESKTOP_HOTKEY_CONFIG: DesktopHotkeyConfig =
     return acc;
   }, {} as DesktopHotkeyConfig);
 
-/** OIDC client the LobeHub desktop app signs in with. */
-export const LOBEHUB_DESKTOP_CLIENT_ID = 'lobehub-desktop';
+/** OIDC client the NorthCX desktop app signs in with. */
+export const NORTHCX_DESKTOP_CLIENT_ID = 'northcx-desktop';
 
 /**
  * OIDC client Lobot signs in with. Lobot is a separate desktop app, so it gets
- * its own client instead of borrowing LobeHub Desktop's: its grants, sessions
+ * its own client instead of borrowing NorthCX Desktop's: its grants, sessions
  * and token usage stay apart and either app can be revoked on its own.
  */
 export const LOBOT_DESKTOP_CLIENT_ID = 'lobot-desktop';
@@ -25,7 +25,7 @@ export const LOBOT_MOBILE_CLIENT_ID = 'lobot-mobile';
 
 /** Desktop apps that sign in through the `/oidc/callback/desktop` handoff. */
 export const DESKTOP_OIDC_CLIENT_IDS: readonly string[] = [
-  LOBEHUB_DESKTOP_CLIENT_ID,
+  NORTHCX_DESKTOP_CLIENT_ID,
   LOBOT_DESKTOP_CLIENT_ID,
 ];
 

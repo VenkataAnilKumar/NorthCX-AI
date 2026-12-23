@@ -13,7 +13,7 @@ const styles = stylex.create({
   container: { overflow: 'hidden', minWidth: '64px' },
   number: {
     margin: '0',
-    fontSize: densityTokens['--lobe-density-page-title-font-size'],
+    fontSize: densityTokens['--northcx-density-page-title-font-size'],
     fontWeight: 500,
     lineHeight: 1.4,
     textAlign: 'center',

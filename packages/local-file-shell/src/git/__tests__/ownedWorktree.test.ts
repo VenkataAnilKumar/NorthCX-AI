@@ -38,7 +38,7 @@ const initRepo = async (dir: string) => {
 let repo: string;
 let root: string;
 let worktree: string;
-const BRANCH = 'lobehub/quiet-hill';
+const BRANCH = 'northcx/quiet-hill';
 /** The creation receipt the app wrote when it made the worktree. */
 const TOKEN = 'owner-token-0123456789abcdef';
 
@@ -48,7 +48,7 @@ const addWorktree = (target: string, branch = BRANCH) =>
 beforeEach(async () => {
   repo = await tempDir('owt-repo-');
   await initRepo(repo);
-  root = path.join(await tempDir('owt-home-'), '.lobehub', 'worktrees');
+  root = path.join(await tempDir('owt-home-'), '.northcx', 'worktrees');
   worktree = path.join(root, 'repo-1a2b3c4d', 'quiet-hill');
   await mkdir(path.dirname(worktree), { recursive: true });
   addWorktree(worktree);
@@ -211,14 +211,14 @@ describe('cleanupOwnedWorktree — path guard', () => {
 
   it('refuses a worktree outside the root even when git lists it', async () => {
     const outside = path.join(await tempDir('owt-outside-'), 'wt');
-    addWorktree(outside, 'lobehub/outside');
+    addWorktree(outside, 'northcx/outside');
     await expect(run({ worktreePath: outside })).resolves.toMatchObject({ outcome: 'refused' });
     expect(existsSync(outside)).toBe(true);
   });
 
   it('refuses a symlink inside the root that escapes it', async () => {
     const outside = path.join(await tempDir('owt-outside-'), 'wt');
-    addWorktree(outside, 'lobehub/outside');
+    addWorktree(outside, 'northcx/outside');
     const link = path.join(root, 'repo-1a2b3c4d', 'escape');
     await symlink(outside, link);
 
@@ -240,7 +240,7 @@ describe('cleanupOwnedWorktree — path guard', () => {
     await initRepo(other);
     const foreign = path.join(root, 'other-00000000', 'x');
     await mkdir(path.dirname(foreign), { recursive: true });
-    git(other, 'worktree', 'add', '-b', 'lobehub/x', foreign);
+    git(other, 'worktree', 'add', '-b', 'northcx/x', foreign);
 
     await expect(run({ worktreePath: foreign })).resolves.toMatchObject({ outcome: 'refused' });
     expect(existsSync(foreign)).toBe(true);
@@ -276,7 +276,7 @@ describe('cleanupOwnedWorktree — creation receipt', () => {
 
   it('cleans up a worktree from before receipts only automatically, never by discard', async () => {
     const legacy = path.join(root, 'repo-1a2b3c4d', 'legacy');
-    addWorktree(legacy, 'lobehub/legacy');
+    addWorktree(legacy, 'northcx/legacy');
     await writeFile(path.join(legacy, 'scratch.txt'), 'x');
 
     await expect(
@@ -296,7 +296,7 @@ describe('cleanupOwnedWorktree — creation receipt', () => {
     const created = path.join(root, 'repo-1a2b3c4d', 'created');
     await expect(
       addGitWorktree({
-        branch: 'lobehub/created',
+        branch: 'northcx/created',
         ownerToken: TOKEN,
         path: repo,
         worktreePath: created,
@@ -316,7 +316,7 @@ describe('cleanupOwnedWorktree — creation receipt', () => {
     const head = git(worktree, 'rev-parse', 'HEAD');
 
     const result = await run();
-    expect(result).toEqual({ branch: `lobehub/detached-${head.slice(0, 12)}`, outcome: 'removed' });
+    expect(result).toEqual({ branch: `northcx/detached-${head.slice(0, 12)}`, outcome: 'removed' });
     expect(git(repo, 'rev-parse', result.branch!)).toBe(head);
   });
 });

@@ -114,7 +114,7 @@ vi.mock('@/server/services/agent', () => ({
   }),
 }));
 
-// Keep the real per-agent opt-in rule so these tests exercise the same Lobe AI
+// Keep the real per-agent opt-in rule so these tests exercise the same NorthCX AI
 // default-on / opt-out logic production uses; only the user rollout is mocked.
 vi.mock('@/server/services/agentSignal/featureGate', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
@@ -227,7 +227,7 @@ vi.mock('@/server/services/agentRuntime', () => ({
 vi.mock('@/server/services/market', () => ({
   MarketService: vi.fn().mockImplementation(function () {
     return {
-      getLobehubSkillManifests: vi.fn().mockResolvedValue([]),
+      getNorthCXSkillManifests: vi.fn().mockResolvedValue([]),
     };
   }),
 }));
@@ -271,7 +271,7 @@ vi.mock('model-bank', async (importOriginal) => {
   const actual = await importOriginal<typeof ModelBankModule>();
   return {
     ...actual,
-    LOBE_DEFAULT_MODEL_LIST: [
+    NORTHCX_DEFAULT_MODEL_LIST: [
       {
         abilities: { audio: false, functionCall: true, video: false, vision: true },
         id: 'gpt-4',
@@ -463,7 +463,7 @@ describe('AiAgentService.execAgent - builtin agent runtime config', () => {
     expect(mockCreateOperation).toHaveBeenCalledTimes(1);
     const callArgs = mockCreateOperation.mock.calls[0][0];
     // Derived, not a literal: the assistant's name comes from the branding slot,
-    // so a hardcoded 'Lobe' here only passes on the upstream default.
+    // so a hardcoded 'NorthCX' here only passes on the upstream default.
     expect(callArgs.agentConfig.systemRole).toContain(`You are ${DEFAULT_INBOX_TITLE}`);
     // Model identity and date are injected by context providers rather than
     // template placeholders; compare against the inbox runtime config directly.
@@ -567,7 +567,7 @@ describe('AiAgentService.execAgent - builtin agent runtime config', () => {
     );
   });
 
-  it('should inject self-feedback intent tool for Lobe AI when user gate is enabled', async () => {
+  it('should inject self-feedback intent tool for NorthCX AI when user gate is enabled', async () => {
     mockGetAgentConfig.mockResolvedValue(runtimeAgentConfig({}, 'agent-inbox', 'inbox'));
 
     await service.execAgent(inboxRunInput());
@@ -629,9 +629,9 @@ describe('AiAgentService.execAgent - builtin agent runtime config', () => {
     expect(callArgs.toolSet.manifestMap[SELF_FEEDBACK_INTENT_IDENTIFIER]).toBeUndefined();
   });
 
-  // `getAgentConfig` merges DEFAULT_AGENT_CHAT_CONFIG, so a real Lobe AI run sees
+  // `getAgentConfig` merges DEFAULT_AGENT_CHAT_CONFIG, so a real NorthCX AI run sees
   // `selfIteration.enabled: false` even though the user never chose it.
-  it('should inject self-feedback intent tool for Lobe AI when the merged config reports enabled: false', async () => {
+  it('should inject self-feedback intent tool for NorthCX AI when the merged config reports enabled: false', async () => {
     mockGetAgentConfig.mockResolvedValue({
       chatConfig: { selfIteration: { enabled: false } },
       id: 'agent-inbox',
@@ -649,7 +649,7 @@ describe('AiAgentService.execAgent - builtin agent runtime config', () => {
     expect(callArgs.toolSet.manifestMap[SELF_FEEDBACK_INTENT_IDENTIFIER]).toBeDefined();
   });
 
-  it('should ignore a legacy per-agent opt-out on Lobe AI', async () => {
+  it('should ignore a legacy per-agent opt-out on NorthCX AI', async () => {
     mockGetAgentConfig.mockResolvedValue({
       chatConfig: { selfIteration: { enabled: false, optedOut: true } },
       id: 'agent-inbox',
@@ -725,7 +725,7 @@ describe('AiAgentService.execAgent - builtin agent runtime config', () => {
       expect(calls).toHaveLength(1);
     });
 
-    it('feeds the signal channel for Lobe AI', async () => {
+    it('feeds the signal channel for NorthCX AI', async () => {
       const calls = await runWithAgent({ chatConfig: {}, slug: 'inbox' });
 
       expect(calls).toHaveLength(1);
@@ -804,7 +804,7 @@ describe('AiAgentService.execAgent - builtin agent runtime config', () => {
       expect(calls[0][0].payload).not.toHaveProperty('isConversationRoot');
     });
 
-    it('feeds the signal channel for Lobe AI when the merged config reports enabled: false', async () => {
+    it('feeds the signal channel for NorthCX AI when the merged config reports enabled: false', async () => {
       const calls = await runWithAgent({
         chatConfig: { selfIteration: { enabled: false } },
         slug: 'inbox',
@@ -813,7 +813,7 @@ describe('AiAgentService.execAgent - builtin agent runtime config', () => {
       expect(calls).toHaveLength(1);
     });
 
-    it('ignores a legacy per-agent opt-out on Lobe AI', async () => {
+    it('ignores a legacy per-agent opt-out on NorthCX AI', async () => {
       const calls = await runWithAgent({
         chatConfig: { selfIteration: { enabled: false, optedOut: true } },
         slug: 'inbox',
@@ -829,7 +829,7 @@ describe('AiAgentService.execAgent - builtin agent runtime config', () => {
       chatConfig: {},
       id: 'agent-custom',
       model: 'gpt-4',
-      plugins: ['lobe-agent-documents'],
+      plugins: ['northcx-agent-documents'],
       provider: 'openai',
       systemRole: 'Custom role.',
     });
@@ -850,7 +850,7 @@ describe('AiAgentService.execAgent - builtin agent runtime config', () => {
       chatConfig: { enableHistoryCount: true },
       id: 'agent-custom',
       model: 'gpt-4',
-      plugins: ['lobe-agent-documents'],
+      plugins: ['northcx-agent-documents'],
       provider: 'openai',
       systemRole: 'Custom role.',
     });
@@ -888,7 +888,7 @@ describe('AiAgentService.execAgent - builtin agent runtime config', () => {
     );
     // …and stays discoverable rather than cut as an unselected builtin.
     const engineArgs = vi.mocked(createServerAgentToolsEngine).mock.calls[0][1];
-    expect(engineArgs.disabledPluginIds).not.toContain('lobe-agent-documents');
+    expect(engineArgs.disabledPluginIds).not.toContain('northcx-agent-documents');
   });
 
   it('should normalize task identifier from appContext before creating runtime operation', async () => {
@@ -946,7 +946,7 @@ describe('AiAgentService.execAgent - builtin agent runtime config', () => {
     };
 
     it('gives the coordinator its delegation rules when the task tool is in its tool set', async () => {
-      mockToolState.enabledToolIds = ['lobe-task'];
+      mockToolState.enabledToolIds = ['northcx-task'];
 
       const prompt = await runCoordinator();
 
@@ -964,7 +964,7 @@ describe('AiAgentService.execAgent - builtin agent runtime config', () => {
     });
   });
 
-  it('should inject lobe-agent when history has audio and model lacks native audio support', async () => {
+  it('should inject northcx-agent when history has audio and model lacks native audio support', async () => {
     mockGetAgentConfig.mockResolvedValue({
       chatConfig: {},
       id: 'agent-custom',
@@ -991,19 +991,19 @@ describe('AiAgentService.execAgent - builtin agent runtime config', () => {
       expect.anything(),
       expect.objectContaining({
         agentConfig: expect.objectContaining({
-          plugins: expect.arrayContaining(['lobe-agent']),
+          plugins: expect.arrayContaining(['northcx-agent']),
         }),
       }),
     );
   });
 
-  it('should not inject lobe-agent when the LobeHub routed model supports audio natively', async () => {
+  it('should not inject northcx-agent when the NorthCX routed model supports audio natively', async () => {
     mockGetAgentConfig.mockResolvedValue({
       chatConfig: {},
       id: 'agent-custom',
       model: 'gemini-3.1-flash-lite-preview',
       plugins: [],
-      provider: 'lobehub',
+      provider: 'northcx',
       systemRole: '',
     });
     mockMessageQuery.mockResolvedValue([
@@ -1021,10 +1021,10 @@ describe('AiAgentService.execAgent - builtin agent runtime config', () => {
     });
 
     const callArgs = vi.mocked(createServerAgentToolsEngine).mock.calls[0][1];
-    expect(callArgs.agentConfig.plugins).not.toContain('lobe-agent');
+    expect(callArgs.agentConfig.plugins).not.toContain('northcx-agent');
   });
 
-  it('should not inject lobe-agent when user model abilities support images natively', async () => {
+  it('should not inject northcx-agent when user model abilities support images natively', async () => {
     mockGetAgentConfig.mockResolvedValue({
       chatConfig: {},
       id: 'agent-custom',
@@ -1049,10 +1049,10 @@ describe('AiAgentService.execAgent - builtin agent runtime config', () => {
     });
 
     const callArgs = vi.mocked(createServerAgentToolsEngine).mock.calls[0][1];
-    expect(callArgs.agentConfig.plugins).not.toContain('lobe-agent');
+    expect(callArgs.agentConfig.plugins).not.toContain('northcx-agent');
   });
 
-  it('should inject lobe-agent when user model abilities disable builtin image support', async () => {
+  it('should inject northcx-agent when user model abilities disable builtin image support', async () => {
     mockGetAgentConfig.mockResolvedValue({
       chatConfig: {},
       id: 'agent-custom',
@@ -1080,7 +1080,7 @@ describe('AiAgentService.execAgent - builtin agent runtime config', () => {
       expect.anything(),
       expect.objectContaining({
         agentConfig: expect.objectContaining({
-          plugins: expect.arrayContaining(['lobe-agent']),
+          plugins: expect.arrayContaining(['northcx-agent']),
         }),
       }),
     );

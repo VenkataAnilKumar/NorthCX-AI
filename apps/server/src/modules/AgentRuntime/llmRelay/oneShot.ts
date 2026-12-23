@@ -10,7 +10,7 @@ import type {
 } from '@northcx/model-runtime';
 import debug from 'debug';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 
 import { createStreamEventManager } from '../factory';
@@ -23,7 +23,7 @@ import type { LlmRelayRequestScope } from './requestScope';
 import { getLlmRelayRequestScope } from './requestScope';
 import { resolveProviderRelay } from './resolveLlmExecutionSite';
 
-const log = debug('lobe-server:agent-runtime:llm-relay:one-shot');
+const log = debug('northcx-server:agent-runtime:llm-relay:one-shot');
 
 /**
  * One-shot relay (T-667): an LLM call made outside any agent run — a topic
@@ -136,7 +136,7 @@ export interface InitModelRuntimeForRequestOptions {
  * tab to run on (`no_executor`, e.g. a bot or a workflow).
  */
 export const initModelRuntimeForRequest = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   provider: string,
   { deadlines, workspaceId }: InitModelRuntimeForRequestOptions = {},

@@ -32,7 +32,7 @@ describe('CompletionLifecycle.recordStart diagnostics', () => {
 
   beforeEach(() => {
     debugNamespaces = debug.disable();
-    debug.enable('lobe-server:completion-lifecycle');
+    debug.enable('northcx-server:completion-lifecycle');
   });
 
   afterEach(() => {
@@ -159,10 +159,10 @@ describe('CompletionLifecycle.extractErrorMessage', () => {
   it('never returns [object Object] for nested error objects', () => {
     const lifecycle = buildLifecycle();
     const error = {
-      _responseBody: { provider: 'lobehub' },
+      _responseBody: { provider: 'northcx' },
       error: { message: 'Budget exceeded' },
       errorType: 'InsufficientBudgetForModel',
-      provider: 'lobehub',
+      provider: 'northcx',
     };
 
     const result = lifecycle.extractErrorMessage(error);

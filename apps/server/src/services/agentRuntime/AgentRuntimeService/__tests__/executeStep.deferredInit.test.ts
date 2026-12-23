@@ -10,9 +10,7 @@ import { DurableStatusUnavailableError } from '../executionErrors';
 import { stubRunningDurableOperation } from './testUtils';
 
 vi.mock('@northcx/model-runtime', (...args) =>
-  import('./testUtils').then((m) =>
-    (m.lobechatModelRuntimeModule as (...a: any[]) => any)(...args),
-  ),
+  import('./testUtils').then((m) => (m.northcxModelRuntimeModule as (...a: any[]) => any)(...args)),
 );
 
 const { ssrfSafeFetch: mockSsrfSafeFetch } = vi.hoisted(() => ({ ssrfSafeFetch: vi.fn() }));
@@ -84,9 +82,7 @@ vi.mock('@/server/modules/AgentRuntime', (...args) =>
 // Keeps the real status predicates + package-hosted executors (e.g. `finish`),
 // so this mock survives future executor migrations without edits.
 vi.mock('@northcx/agent-runtime', (...args) =>
-  import('./testUtils').then((m) =>
-    (m.lobechatAgentRuntimeModule as (...a: any[]) => any)(...args),
-  ),
+  import('./testUtils').then((m) => (m.northcxAgentRuntimeModule as (...a: any[]) => any)(...args)),
 );
 
 vi.mock('@/server/services/queue', (...args) =>
@@ -167,7 +163,7 @@ describe('AgentRuntimeService executeStep', () => {
       messages: [],
       origin: { agentId: 'agent-1', topicId: 'topic-1' },
       // The turn's ask still on the state = the init has not run yet.
-      request: { approvedToolEntries: [], selectedToolIds: ['lobe-web-browsing'] },
+      request: { approvedToolEntries: [], selectedToolIds: ['northcx-web-browsing'] },
       stepCount: 0,
     });
 
@@ -199,7 +195,7 @@ describe('AgentRuntimeService executeStep', () => {
       const runDeferredInit = vi.fn().mockResolvedValue({
         context: initContext,
         state: {
-          operationToolSet: { enabledToolIds: ['lobe-web-browsing'] },
+          operationToolSet: { enabledToolIds: ['northcx-web-browsing'] },
           world: { agent: { systemRole: 'ready' } },
         },
       });
@@ -211,17 +207,17 @@ describe('AgentRuntimeService executeStep', () => {
       expect(runDeferredInit).toHaveBeenCalledTimes(1);
       expect(runDeferredInit.mock.calls[0][0]).toMatchObject({
         operationId: 'test-operation-1',
-        request: { selectedToolIds: ['lobe-web-browsing'] },
+        request: { selectedToolIds: ['northcx-web-browsing'] },
       });
       // Durable before the step runs, and the marker is gone so a retry of
       // this delivery cannot pay for discovery twice.
       const saved = coordinator.saveAgentState.mock.calls[0][1];
-      expect(saved.operationToolSet).toEqual({ enabledToolIds: ['lobe-web-browsing'] });
+      expect(saved.operationToolSet).toEqual({ enabledToolIds: ['northcx-web-browsing'] });
       expect(saved.request).toBeUndefined();
       expect(saved.initialContext).toEqual(initContext);
       // The exit: the step sees the initialized state, not the thin one.
       expect(step.mock.calls[0][0].operationToolSet).toEqual({
-        enabledToolIds: ['lobe-web-browsing'],
+        enabledToolIds: ['northcx-web-browsing'],
       });
       // ...and the context the init assembled, not the placeholder queued
       // before the init existed.
@@ -309,7 +305,7 @@ describe('AgentRuntimeService executeStep', () => {
     it('discards the init result when Stop lands while the init runs', async () => {
       const runDeferredInit = vi.fn().mockResolvedValue({
         context: { phase: 'user_input', payload: {} },
-        state: { operationToolSet: { enabledToolIds: ['lobe-web-browsing'] } },
+        state: { operationToolSet: { enabledToolIds: ['northcx-web-browsing'] } },
       });
       const svc = buildService(runDeferredInit);
       const { coordinator, step } = wireStep(svc);
@@ -341,7 +337,7 @@ describe('AgentRuntimeService executeStep', () => {
     it('restores a stop that landed while the init result was being saved', async () => {
       const runDeferredInit = vi.fn().mockResolvedValue({
         context: { phase: 'user_input', payload: {} },
-        state: { operationToolSet: { enabledToolIds: ['lobe-web-browsing'] } },
+        state: { operationToolSet: { enabledToolIds: ['northcx-web-browsing'] } },
       });
       const svc = buildService(runDeferredInit);
       const { coordinator, step } = wireStep(svc);
@@ -382,7 +378,7 @@ describe('AgentRuntimeService executeStep', () => {
       ) => {
         const runDeferredInit = vi.fn().mockResolvedValue({
           context: { phase: 'user_input', payload: {} },
-          state: { operationToolSet: { enabledToolIds: ['lobe-web-browsing'] } },
+          state: { operationToolSet: { enabledToolIds: ['northcx-web-browsing'] } },
         });
         const svc = buildService(runDeferredInit);
         const { coordinator, step } = wireStep(svc);
@@ -423,7 +419,7 @@ describe('AgentRuntimeService executeStep', () => {
     it('leaves the run for a queue retry when the durable row cannot be read after init', async () => {
       const runDeferredInit = vi.fn().mockResolvedValue({
         context: { phase: 'user_input', payload: {} },
-        state: { operationToolSet: { enabledToolIds: ['lobe-web-browsing'] } },
+        state: { operationToolSet: { enabledToolIds: ['northcx-web-browsing'] } },
       });
       const svc = buildService(runDeferredInit);
       const { coordinator, step } = wireStep(svc);

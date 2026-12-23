@@ -2,7 +2,7 @@ import { and, asc, eq, isNull, lt, or, sql } from 'drizzle-orm';
 
 import type { NewProjectMember, NewProjectSite, ProjectMemberItem } from '../schemas';
 import { projectMembers, projects, projectSites, workspaceMembers } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { WorkspaceMemberModel } from './workspaceMember';
 
 export type CreateProjectSiteInput = Pick<
@@ -11,7 +11,7 @@ export type CreateProjectSiteInput = Pick<
 >;
 
 export class ProjectSiteModel {
-  constructor(private db: LobeChatDatabase) {}
+  constructor(private db: NorthCXDatabase) {}
 
   async create(input: CreateProjectSiteInput) {
     const [site] = await this.db.insert(projectSites).values(input).returning();
@@ -84,7 +84,7 @@ export class ProjectSiteModel {
 }
 
 export class ProjectMemberModel {
-  constructor(private db: LobeChatDatabase) {}
+  constructor(private db: NorthCXDatabase) {}
 
   async add(input: Pick<NewProjectMember, 'addedByUserId' | 'projectId' | 'role' | 'userId'>) {
     return this.db.transaction(async (tx) => {

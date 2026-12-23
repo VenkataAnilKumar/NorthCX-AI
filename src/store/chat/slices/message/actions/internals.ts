@@ -14,7 +14,7 @@ import { messagesReducer } from '../reducer';
 import { getMessageTranscript } from '../transcript';
 import { reconcileAssistantToolLinks } from '../utils/reconcileTools';
 
-const log = debug('lobe-store:message-internals');
+const log = debug('northcx-store:message-internals');
 
 /**
  * Internal core methods that serve as building blocks for other actions

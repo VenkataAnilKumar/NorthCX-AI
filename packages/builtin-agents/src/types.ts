@@ -1,4 +1,8 @@
-import type { LobeAgentAgencyConfig, LobeAgentChatConfig, LobeAgentConfig } from '@northcx/types';
+import type {
+  NorthCXAgentAgencyConfig,
+  NorthCXAgentChatConfig,
+  NorthCXAgentConfig,
+} from '@northcx/types';
 
 import type { GroupSupervisorContext } from './agents/group-supervisor/type';
 
@@ -30,7 +34,7 @@ export type BuiltinAgentSlug = (typeof BUILTIN_AGENT_SLUGS)[keyof typeof BUILTIN
  */
 export interface BuiltinAgentPersistConfig {
   /** Default chat configuration */
-  chatConfig?: Partial<LobeAgentChatConfig>;
+  chatConfig?: Partial<NorthCXAgentChatConfig>;
   /** Default model */
   model?: string;
   /** Default provider */
@@ -42,10 +46,10 @@ export interface BuiltinAgentPersistConfig {
  */
 export interface BuiltinAgentRuntimeResult {
   /** Runtime agency configuration overrides */
-  agencyConfig?: Partial<LobeAgentAgencyConfig>;
+  agencyConfig?: Partial<NorthCXAgentAgencyConfig>;
 
   /** Runtime chat configuration overrides */
-  chatConfig?: Partial<LobeAgentChatConfig>;
+  chatConfig?: Partial<NorthCXAgentChatConfig>;
 
   /** Plugins to enable for the agent */
   plugins?: string[];
@@ -93,7 +97,7 @@ export interface RuntimeContext {
   storedSystemRole?: string;
 
   /** Target agent config for AgentBuilder */
-  targetAgentConfig?: LobeAgentConfig;
+  targetAgentConfig?: NorthCXAgentConfig;
 
   /** User's locale */
   userLocale?: string;

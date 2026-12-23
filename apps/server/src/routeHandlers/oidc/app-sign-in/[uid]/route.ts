@@ -13,7 +13,7 @@ import { withNoStore } from '@/server/routeHandlers/middleware/cacheControl';
 import { OIDCService } from '@/server/services/oidc';
 import type { RouteRequest } from '@/server/utils/routeRequest';
 
-const log = debug('lobe-oidc:app-sign-in');
+const log = debug('northcx-oidc:app-sign-in');
 
 const seeOther = (location: string) => new Response(null, { headers: { location }, status: 303 });
 

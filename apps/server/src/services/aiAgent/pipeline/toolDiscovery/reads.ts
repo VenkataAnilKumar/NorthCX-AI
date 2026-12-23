@@ -4,7 +4,7 @@ import {
   isMarketplaceInstallRunnable,
   isOptInMcpConnector,
 } from '@northcx/const';
-import type { LobeToolManifest } from '@northcx/context-engine';
+import type { NorthCXToolManifest } from '@northcx/context-engine';
 import { FILE_PREVIEW_CHARS, isOversizedFileContent } from '@northcx/prompts';
 import type { FrozenCredentialFacts } from '@northcx/types';
 import { agentShareFileAccessScope, ordinaryFileAccessScope } from '@northcx/types';
@@ -44,7 +44,7 @@ import { hasSupportedEventConnector } from './eventConnectors';
 import { readProjectToolScope } from './projectScope';
 import type { ToolDiscoveryDeps } from './types';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 /**
  * Start a read now and keep its rejection for the caller's `await`.
@@ -89,7 +89,7 @@ export interface ToolReadsContext {
   shareGate: ExecRunContext['shareGate'];
   /**
    * The extension identifiers a share run may discover (connectors, Composio,
-   * LobeHub Skills); only these are resolved, so an ungranted one never has
+   * NorthCX Skills); only these are resolved, so an ungranted one never has
    * its credentials decrypted or its provider called. `undefined` = no gate.
    */
   shareGrantedExtensionIds?: Set<string>;
@@ -272,7 +272,7 @@ const readConnectors = async (
     const connectors = filterInstalledMarketplaceConnectors(resolved, installedIds);
 
     // Only connectors WITH a real MCP endpoint (mcpServerUrl, stdio or cloud) can replace plugins in the
-    // manifest. Connectors WITHOUT an endpoint (e.g. Lobehub/Composio OAuth skills synced via
+    // manifest. Connectors WITHOUT an endpoint (e.g. NorthCX/Composio OAuth skills synced via
     // syncToolsFromClient) must continue using their original plugin executor path — otherwise
     // after humanIntervention approval the runtime tries to call mcpServerUrl='' and returns empty.
     const connectorsMcp = await refreshConnectorTokens(
@@ -332,7 +332,7 @@ const readDiscoverableConnectors = async (
   connectorRows: Promise<ConnectorRows>,
 ): Promise<{
   connectorsMcp: RunConnector[];
-  manifests: LobeToolManifest[];
+  manifests: NorthCXToolManifest[];
   tools: UserConnectorToolItem[];
 }> => {
   const none = { connectorsMcp: [], manifests: [], tools: [] };
@@ -382,7 +382,7 @@ const readDiscoverableConnectors = async (
         refreshed,
         tools,
         await isMcpAppsEnabled(deps.userId),
-      ) as LobeToolManifest[],
+      ) as NorthCXToolManifest[],
       tools,
     };
   } catch (error) {
@@ -391,33 +391,33 @@ const readDiscoverableConnectors = async (
   }
 };
 
-const readLobehubSkillManifests = async (
+const readNorthCXSkillManifests = async (
   deps: ToolDiscoveryDeps,
   ctx: ToolReadsContext,
-): Promise<LobeToolManifest[]> => {
+): Promise<NorthCXToolManifest[]> => {
   // A share run lists tools only for granted providers; with none granted
   // the Market is not asked about the creator's connections at all.
   const providerIds = ctx.shareGrantedExtensionIds ? [...ctx.shareGrantedExtensionIds] : undefined;
   if (providerIds?.length === 0) return [];
   try {
     const marketService = await deps.getMarketService();
-    return await traceDiscoveryStage('lobehub_skills', async (span) => {
+    return await traceDiscoveryStage('northcx_skills', async (span) => {
       // The service degrades to fewer (or zero) manifests instead of
       // throwing, so count what it absorbed — otherwise a Market timeout
       // looks exactly like a user with no connected skills.
       let failureCount = 0;
-      const manifests = await marketService.getLobehubSkillManifests({
+      const manifests = await marketService.getNorthCXSkillManifests({
         onError: () => {
           failureCount += 1;
         },
         providerIds,
       });
-      span.setAttribute('lobehub.tool_discovery.manifest_count', manifests.length);
+      span.setAttribute('northcx.tool_discovery.manifest_count', manifests.length);
       markDegradedStage(span, failureCount, 'skill discovery requests');
       return manifests;
     });
   } catch (error) {
-    log('execAgent: failed to fetch lobehub skill manifests: %O', error);
+    log('execAgent: failed to fetch northcx skill manifests: %O', error);
     return [];
   }
 };
@@ -671,7 +671,7 @@ export const startToolReads = (deps: ToolDiscoveryDeps, ctx: ToolReadsContext) =
     // read when nothing is granted.
     composioManifests: started(
       (ctx.shareGrantedExtensionIds?.size === 0
-        ? Promise.resolve<LobeToolManifest[]>([])
+        ? Promise.resolve<NorthCXToolManifest[]>([])
         : traceDiscoveryStage('composio', () =>
             deps.composioService.getComposioManifests(
               { agentId: ctx.resolvedAgentId, topicId: ctx.topicId },
@@ -696,7 +696,7 @@ export const startToolReads = (deps: ToolDiscoveryDeps, ctx: ToolReadsContext) =
           )
       ).catch((error) => {
         log('execAgent: failed to fetch composio manifests: %O', error);
-        return [] as LobeToolManifest[];
+        return [] as NorthCXToolManifest[];
       }),
     ),
     connectors: started(
@@ -704,7 +704,7 @@ export const startToolReads = (deps: ToolDiscoveryDeps, ctx: ToolReadsContext) =
     ),
     devicePool: started(readDevicePool(deps, ctx)),
     installedPlugins,
-    lobehubSkillManifests: started(readLobehubSkillManifests(deps, ctx)),
+    northcxSkillManifests: started(readNorthCXSkillManifests(deps, ctx)),
     projectScope: started(readProjectToolScope(deps, ctx)), // degrades to no project
   };
 };

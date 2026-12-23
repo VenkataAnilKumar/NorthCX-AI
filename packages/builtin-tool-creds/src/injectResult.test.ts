@@ -21,23 +21,23 @@ describe('buildInjectCredsResult', () => {
   });
 
   it('maps several keys using the server-resolved mapping', () => {
-    const result = buildInjectCredsResult(['lobehub-database', 'deepseek'], {
+    const result = buildInjectCredsResult(['northcx-database', 'deepseek'], {
       credentials: {
         env: {
           CLOUD_DATABASE_URL: 'po******db',
           DEEPSEEK_API_KEY: 'sk******ab',
-          LOBEHUB_DATABASE_URL: 'po******db',
+          NORTHCX_DATABASE_URL: 'po******db',
           MARKET_DATABASE_URL: 'po******db',
         },
       },
       envVarsByKey: {
         'deepseek': ['DEEPSEEK_API_KEY'],
-        'lobehub-database': ['LOBEHUB_DATABASE_URL', 'CLOUD_DATABASE_URL', 'MARKET_DATABASE_URL'],
+        'northcx-database': ['NORTHCX_DATABASE_URL', 'CLOUD_DATABASE_URL', 'MARKET_DATABASE_URL'],
       },
     });
 
     expect(result.content).toContain(
-      '- lobehub-database → LOBEHUB_DATABASE_URL, CLOUD_DATABASE_URL, MARKET_DATABASE_URL',
+      '- northcx-database → NORTHCX_DATABASE_URL, CLOUD_DATABASE_URL, MARKET_DATABASE_URL',
     );
     expect(result.content).toContain('- deepseek → DEEPSEEK_API_KEY');
     expect(result.unattributedEnvVars).toEqual([]);

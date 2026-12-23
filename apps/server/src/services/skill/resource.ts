@@ -1,4 +1,4 @@
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import {
   type SkillResourceContent,
   type SkillResourceMeta,
@@ -13,7 +13,7 @@ import { FileService } from '@/server/services/file';
 
 import { SkillResourceError } from './errors';
 
-const log = debug('lobe-chat:service:skill-resource');
+const log = debug('northcx:service:skill-resource');
 
 const STORE_RESOURCES_CONCURRENCY = 16;
 
@@ -34,7 +34,7 @@ function isTextMimeType(mimeType: string): boolean {
 export class SkillResourceService {
   private fileService: FileService;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.fileService = new FileService(db, userId, workspaceId);
   }
 

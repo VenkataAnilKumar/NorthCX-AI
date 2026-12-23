@@ -101,7 +101,7 @@ describe('credsRuntime', () => {
     );
   });
 
-  // `lobe-creds` is already absent from `AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS`,
+  // `northcx-creds` is already absent from `AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS`,
   // so this runtime should never even be constructed for a share visitor —
   // this is the belt-and-braces backstop in case that allowlist gate is ever
   // bypassed: the sandbox write path must refuse on its own too, since
@@ -219,7 +219,7 @@ describe('credsRuntime', () => {
 });
 
 describe('ServerCredsService keeps Mac unlock passwords from agents', () => {
-  const unlockKey = 'lobehub-device-unlock-mac-1';
+  const unlockKey = 'northcx-device-unlock-mac-1';
   const buildMarketService = () => {
     const creds = {
       get: vi.fn(async () => ({ values: { MAC_LOGIN_PASSWORD: 'secret' } })),
@@ -302,9 +302,9 @@ describe('ServerCredsService.injectCreds', () => {
     const inject = vi.fn().mockImplementation(async ({ keys }: { keys: string[] }) => {
       const byKey: Record<string, Record<string, string>> = {
         'deepseek': { DEEPSEEK_API_KEY: 'sk******ab' },
-        'lobehub-database': {
+        'northcx-database': {
           CLOUD_DATABASE_URL: 'po******db',
-          LOBEHUB_DATABASE_URL: 'po******db',
+          NORTHCX_DATABASE_URL: 'po******db',
           MARKET_DATABASE_URL: 'po******db',
         },
       };
@@ -320,7 +320,7 @@ describe('ServerCredsService.injectCreds', () => {
     });
 
     const result = await service.injectCreds({
-      keys: ['lobehub-database', 'deepseek'],
+      keys: ['northcx-database', 'deepseek'],
       sandbox: true,
       topicId: 'topic-1',
       userId: 'user-1',
@@ -328,12 +328,12 @@ describe('ServerCredsService.injectCreds', () => {
 
     expect(result.envVarsByKey).toEqual({
       'deepseek': ['DEEPSEEK_API_KEY'],
-      'lobehub-database': ['CLOUD_DATABASE_URL', 'LOBEHUB_DATABASE_URL', 'MARKET_DATABASE_URL'],
+      'northcx-database': ['CLOUD_DATABASE_URL', 'NORTHCX_DATABASE_URL', 'MARKET_DATABASE_URL'],
     });
     // Only the first call writes into the sandbox; the per-key lookups don't.
     expect(inject.mock.calls.map(([req]) => [req.keys, req.sandbox])).toEqual([
-      [['lobehub-database', 'deepseek'], true],
-      [['lobehub-database'], false],
+      [['northcx-database', 'deepseek'], true],
+      [['northcx-database'], false],
       [['deepseek'], false],
     ]);
     expect(callTool).toHaveBeenCalledTimes(1);

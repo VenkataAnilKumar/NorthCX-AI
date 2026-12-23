@@ -100,7 +100,7 @@ describe('DiscoverService delegation and market proxies', () => {
       });
       expect(market.registerClient).toHaveBeenCalledWith(
         expect.objectContaining({
-          clientName: 'LobeHub Web',
+          clientName: 'NorthCX Web',
           clientType: 'web',
           deviceId: 'unknown-device',
           platform: 'test-agent',

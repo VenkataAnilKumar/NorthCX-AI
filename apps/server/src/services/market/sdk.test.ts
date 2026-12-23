@@ -68,7 +68,7 @@ describe('createMarketSDK', () => {
       expect(
         sdk.getAssetImageUrl('6f1c2b1e-4c7a-4d0e-9a51-2f3b8c9d0e1f').startsWith(`${PUBLIC}/`),
       ).toBe(true);
-      expect(sdk.getAssetInitialUrl('Lobe').startsWith(`${PUBLIC}/`)).toBe(true);
+      expect(sdk.getAssetInitialUrl('NorthCX').startsWith(`${PUBLIC}/`)).toBe(true);
     });
 
     it('keeps the user auth headers on the public parts', async () => {

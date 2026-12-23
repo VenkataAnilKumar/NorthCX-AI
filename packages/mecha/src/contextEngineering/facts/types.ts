@@ -11,7 +11,7 @@ import type {
 import type {
   AgentAccountContext,
   AgentShareVisitorContext,
-  LobeAgentChatConfig,
+  NorthCXAgentChatConfig,
   RuntimeMentionedAgent,
   UIChatMessage,
 } from '@northcx/types';
@@ -25,7 +25,7 @@ export type CredentialSummary = CredSummary;
 export interface AgentDefinitionFacts {
   avatar?: string | null;
   backgroundColor?: string | null;
-  chatConfig?: LobeAgentChatConfig | null;
+  chatConfig?: NorthCXAgentChatConfig | null;
   description?: string | null;
   model?: string | null;
   name?: string | null;
@@ -82,7 +82,7 @@ export interface ContextFactRequest {
   /** Device routed for this step, after the single-track device gate. */
   activeDeviceId?: string;
   agent: {
-    chatConfig?: LobeAgentChatConfig | null;
+    chatConfig?: NorthCXAgentChatConfig | null;
     description?: string | null;
     /** Personal name the agent is addressed by; wins over `title` as its label. */
     name?: string | null;
@@ -102,7 +102,7 @@ export interface ContextFactRequest {
   /** Effective execution target off the plan, when resolved. */
   executionTarget?: string;
   /** Which connector families this deployment offers. */
-  features: { composio: boolean; lobehubSkill: boolean };
+  features: { composio: boolean; northcxSkill: boolean };
   /** Disable unsolicited workspace-agent inventory, not explicit discovery or delegation tools. */
   includeRecentAgents?: boolean;
   /**
@@ -182,7 +182,7 @@ export interface ContextFactProviders {
   ) => Promise<AgentDocumentChangesByMessage | undefined>;
   /** Context documents attached to an agent. */
   listAgentDocuments?: (agentId: string) => Promise<AgentContextDocument[] | undefined>;
-  /** Connector identifiers (Composio services, LobeHub skill providers) connected for the agent. */
+  /** Connector identifiers (Composio services, NorthCX skill providers) connected for the agent. */
   listConnectedConnectorIds?: (agentId?: string) => Promise<Iterable<string> | undefined>;
   /** Credentials visible in the given scope (workspace-shared inside a workspace). */
   listCredentials?: (scope: { workspaceId?: string }) => Promise<CredentialSummary[] | undefined>;

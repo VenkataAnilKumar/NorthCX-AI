@@ -12,7 +12,7 @@ import {
 import { createProjectMainAgent } from '../../models/projectMainAgent';
 import type { FileItem } from '../../schemas';
 import { projectAgents, projectCompletionReviews } from '../../schemas/project';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import type { AgentStorageReleaseOptions } from '../agentStorageRelease';
 import { ProjectEnvironmentRepository } from '../projectEnvironment';
 
@@ -25,13 +25,13 @@ import { ProjectEnvironmentRepository } from '../projectEnvironment';
  */
 export class ProjectRepository {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
     private readonly options: ProjectModelOptions = {},
   ) {}
 
-  private model(db: LobeChatDatabase) {
+  private model(db: NorthCXDatabase) {
     return new ProjectModel(db, this.userId, this.workspaceId, this.options);
   }
 
@@ -44,7 +44,7 @@ export class ProjectRepository {
     const identifier = normalizeProjectIdentifier(input.identifier);
 
     return this.db.transaction(async (tx) => {
-      const db = tx as LobeChatDatabase;
+      const db = tx as NorthCXDatabase;
       const projectModel = new ProjectModel(db, this.userId, this.workspaceId);
 
       // Fail before the main agent is written when the identifier is taken. The
@@ -110,7 +110,7 @@ export class ProjectRepository {
   /**
    * Deletes a project and retires a coordinator provisioned for it: a virtual,
    * non-builtin agent no other project still uses. Reusable agents (user agents,
-   * LobeAI) stay with their sessions intact. Its Channels stay as standalone
+   * NorthCXAI) stay with their sessions intact. Its Channels stay as standalone
    * ones (`channels.project_id` is `set null`).
    *
    * Returns the deleted project and the files only the retired coordinator
@@ -118,7 +118,7 @@ export class ProjectRepository {
    */
   async delete(id: string, options?: Pick<AgentStorageReleaseOptions, 'removeGlobalFile'>) {
     return this.db.transaction(async (tx) => {
-      const db = tx as LobeChatDatabase;
+      const db = tx as NorthCXDatabase;
       const projectModel = this.model(db);
       const project = await projectModel.findManageableById(id);
       if (!project) return null;
@@ -146,7 +146,7 @@ export class ProjectRepository {
    */
   async reviewCompletion(id: string, decision: 'accepted' | 'rejected', comment?: string) {
     return this.db.transaction(async (tx) => {
-      const db = tx as LobeChatDatabase;
+      const db = tx as NorthCXDatabase;
       const projectModel = this.model(db);
       const project = await projectModel.findManageableById(id, { lock: true });
       if (!project) return null;
@@ -177,7 +177,7 @@ export class ProjectRepository {
    * aggregate but points at a row another aggregate owns, so it is written here
    * alongside the project insert rather than inside the model.
    */
-  private async linkCoordinator(db: LobeChatDatabase, projectId: string, agentId: string) {
+  private async linkCoordinator(db: NorthCXDatabase, projectId: string, agentId: string) {
     await db.insert(projectAgents).values({
       addedByUserId: this.userId,
       agentId,

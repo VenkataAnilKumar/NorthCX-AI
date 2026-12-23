@@ -95,10 +95,10 @@ const DefaultMode = memo(() => {
   return (
     <>
       <FeatureNav />
-      {/* Signed in, Lobe AI arrives as an ordinary list item from the server;
+      {/* Signed in, NorthCX AI arrives as an ordinary list item from the server;
           the standalone entry stands in until that list holds it. */}
       {!hasInboxAgent && <Inbox />}
-      {/* Lobe AI's own row leads the list wherever it is pinned or filed. */}
+      {/* NorthCX AI's own row leads the list wherever it is pinned or filed. */}
       <CollapseGroup
         activeKey={sessionGroupKeys}
         items={items}

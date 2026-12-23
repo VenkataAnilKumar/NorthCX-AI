@@ -1,11 +1,11 @@
-import { type LobeToolCustomPlugin } from '@northcx/types';
+import { type NorthCXToolCustomPlugin } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { pruneHiddenFields } from './pruneHiddenFields';
 
-type Mcp = NonNullable<NonNullable<LobeToolCustomPlugin['customParams']>['mcp']>;
+type Mcp = NonNullable<NonNullable<NorthCXToolCustomPlugin['customParams']>['mcp']>;
 
-const plugin = (mcp: Mcp): LobeToolCustomPlugin => ({
+const plugin = (mcp: Mcp): NorthCXToolCustomPlugin => ({
   customParams: { avatar: 'a.png', description: 'desc', mcp },
   identifier: 'demo',
   type: 'customPlugin',
@@ -87,7 +87,7 @@ describe('pruneHiddenFields', () => {
 
   it('leaves cloud and non-mcp plugins untouched', () => {
     const cloud = plugin({ ...stale, type: 'cloud' });
-    const legacy: LobeToolCustomPlugin = { identifier: 'x', type: 'customPlugin' };
+    const legacy: NorthCXToolCustomPlugin = { identifier: 'x', type: 'customPlugin' };
 
     expect(pruneHiddenFields(cloud)).toBe(cloud);
     expect(pruneHiddenFields(legacy)).toBe(legacy);

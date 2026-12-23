@@ -8,7 +8,7 @@ import { FileUploadErrorActions } from '@/business/client/features/FileUploadErr
 
 import { MIN_IMAGE_SIZE } from './style';
 
-// `image` used `!important` to beat lobe-ui's Image wrapper; that CSS is layered, so the
+// `image` used `!important` to beat @lobehub/ui's Image wrapper; that CSS is layered, so the
 // unlayered StyleX rules win without it.
 const styles = stylex.create({
   deleteButton: {

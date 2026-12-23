@@ -14,7 +14,7 @@ Fragment-level readability and convention adherence. Look at each changed hunk i
 - Missing `return await` inside try/catch (the rejection escapes the catch) — <https://typescript-eslint.io/rules/return-await/>
 - Hardcoded user-facing strings — must go through i18n keys (`packages/locales/src/default/<namespace>.ts`, named `{feature}.{context}.{action|status}`)
 - Direct `antd` / `antd-style` imports where `@lobehub/ui/base-ui` or `@lobehub/ui` provides the component
-- Hardcoded colors or new Emotion imports in SPA code — use StyleX and lobe-ui tokens. Apply the [react styling rules](../../../react/SKILL.md#styling) for migration exceptions and leave unchanged legacy styles alone.
+- Hardcoded colors or new Emotion imports in SPA code — use StyleX and @lobehub/ui tokens. Apply the [react styling rules](../../../react/SKILL.md#styling) for migration exceptions and leave unchanged legacy styles alone.
 - Dead code, commented-out blocks, unused exports introduced by this diff
 - Comments: missing on hacky/non-obvious logic; stale after a signature change; or merely restating the code
 - Nesting ≥ 3 levels that early returns / lookup tables would flatten

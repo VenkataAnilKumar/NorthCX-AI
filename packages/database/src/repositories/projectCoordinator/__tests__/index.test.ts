@@ -281,7 +281,7 @@ describe('ProjectCoordinatorRepository.replaceCoordinator', () => {
     ]);
   });
 
-  it('gives a project that fell back to LobeAI a main agent of its own', async () => {
+  it('gives a project that fell back to NorthCXAI a main agent of its own', async () => {
     const project = await createProject({ name: 'Orphaned' });
     expect(project.coordinatorAgentId).toBeTruthy();
     await new AgentModel(serverDB, userId).delete(project.coordinatorAgentId!);

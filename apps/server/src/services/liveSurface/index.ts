@@ -19,7 +19,7 @@ import {
   type LiveSurfaceResolveRunDataResult,
 } from '@/database/models/liveSurface';
 import { WorkModel } from '@/database/models/work';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { idGenerator } from '@/database/utils/idGenerator';
 
 import {
@@ -89,7 +89,7 @@ export class LiveSurfaceService {
   private readonly workspaceId?: string;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     options?: {

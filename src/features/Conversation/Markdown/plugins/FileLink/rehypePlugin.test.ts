@@ -1,9 +1,9 @@
-import type * as LobechatConstModule from '@northcx/const';
+import type * as NorthCXConstModule from '@northcx/const';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useElectronStore } from '@/store/electron';
 
-import { LOBE_FILE_LINK_TAG } from './parse';
+import { NORTHCX_FILE_LINK_TAG } from './parse';
 import { rehypeFileLink } from './rehypePlugin';
 
 const mockConstEnv = vi.hoisted(() => ({ isDesktop: false }));
@@ -14,7 +14,7 @@ vi.mock('@/store/serverConfig', () => ({
 }));
 
 vi.mock('@northcx/const', async (importOriginal) => {
-  const actual = await importOriginal<typeof LobechatConstModule>();
+  const actual = await importOriginal<typeof NorthCXConstModule>();
   return {
     ...actual,
     get isDesktop() {
@@ -51,7 +51,7 @@ describe('rehypeFileLink', () => {
     run(tree);
 
     const node = (tree as any).children[0];
-    expect(node.tagName).toBe(LOBE_FILE_LINK_TAG);
+    expect(node.tagName).toBe(NORTHCX_FILE_LINK_TAG);
     expect(node.properties).toEqual({
       fileId: 'file_abc123',
       linkHref: href,
@@ -78,7 +78,7 @@ describe('rehypeFileLink', () => {
     run(tree);
 
     const node = (tree as any).children[0];
-    expect(node.tagName).toBe(LOBE_FILE_LINK_TAG);
+    expect(node.tagName).toBe(NORTHCX_FILE_LINK_TAG);
     expect(node.properties.fileId).toBe('file_xyz');
   });
 
@@ -113,7 +113,7 @@ describe('rehypeFileLink', () => {
     expect((tree as any).children[0].tagName).toBe('a');
   });
 
-  it('retags a link on the configured file-link host (LOBEHUB_URL)', () => {
+  it('retags a link on the configured file-link host (NORTHCX_URL)', () => {
     mockServerConfig.fileLinkOrigin = 'https://files.example.com';
     const href = 'https://files.example.com/f/file_abc123';
     const tree = {
@@ -131,7 +131,7 @@ describe('rehypeFileLink', () => {
     run(tree);
 
     const node = (tree as any).children[0];
-    expect(node.tagName).toBe(LOBE_FILE_LINK_TAG);
+    expect(node.tagName).toBe(NORTHCX_FILE_LINK_TAG);
     expect(node.properties.fileId).toBe('file_abc123');
     expect(node.properties.proxyHref).toBe('/f/file_abc123');
   });
@@ -170,66 +170,6 @@ describe('rehypeFileLink', () => {
       mockConstEnv.isDesktop = true;
     });
 
-    it('classifies against the official cloud origin, not the renderer origin', () => {
-      useElectronStore.setState({ dataSyncConfig: { storageMode: 'cloud' } });
-
-      const tree = {
-        type: 'root',
-        children: [
-          {
-            type: 'element',
-            tagName: 'a',
-            properties: { href: 'https://app.lobehub.com/f/file_abc123' },
-            children: [{ type: 'text', value: 'bubble_sort.py' }],
-          },
-        ],
-      };
-
-      run(tree);
-
-      expect((tree as any).children[0].tagName).toBe(LOBE_FILE_LINK_TAG);
-    });
-
-    it('also classifies links on the official cloud gateway apex', () => {
-      useElectronStore.setState({ dataSyncConfig: { storageMode: 'cloud' } });
-
-      const tree = {
-        type: 'root',
-        children: [
-          {
-            type: 'element',
-            tagName: 'a',
-            properties: { href: 'https://lobehub.com/f/file_abc123' },
-            children: [{ type: 'text', value: 'bubble_sort.py' }],
-          },
-        ],
-      };
-
-      run(tree);
-
-      expect((tree as any).children[0].tagName).toBe(LOBE_FILE_LINK_TAG);
-    });
-
-    it('rejects other official subdomains in cloud mode', () => {
-      useElectronStore.setState({ dataSyncConfig: { storageMode: 'cloud' } });
-
-      const tree = {
-        type: 'root',
-        children: [
-          {
-            type: 'element',
-            tagName: 'a',
-            properties: { href: 'https://docs.lobehub.com/f/file_abc123' },
-            children: [{ type: 'text', value: 'not-ours' }],
-          },
-        ],
-      };
-
-      run(tree);
-
-      expect((tree as any).children[0].tagName).toBe('a');
-    });
-
     it('classifies against the configured self-hosted remote server origin', () => {
       useElectronStore.setState({
         dataSyncConfig: {
@@ -252,7 +192,7 @@ describe('rehypeFileLink', () => {
 
       run(tree);
 
-      expect((tree as any).children[0].tagName).toBe(LOBE_FILE_LINK_TAG);
+      expect((tree as any).children[0].tagName).toBe(NORTHCX_FILE_LINK_TAG);
     });
 
     it('still rejects a link to a different origin than the configured remote server', () => {

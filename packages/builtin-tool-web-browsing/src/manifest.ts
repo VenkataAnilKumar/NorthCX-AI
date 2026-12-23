@@ -77,7 +77,7 @@ export const WebBrowsingManifest: BuiltinToolManifest = {
       },
     },
   ],
-  identifier: 'lobe-web-browsing',
+  identifier: 'northcx-web-browsing',
   meta: {
     avatar: '🌐',
     description:

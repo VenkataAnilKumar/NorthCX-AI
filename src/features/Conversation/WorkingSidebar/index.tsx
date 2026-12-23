@@ -125,7 +125,7 @@ const styles = stylex.create({
   header: { flexShrink: 0, minWidth: '0' },
   pane: { overflowY: 'auto', flex: '1', minHeight: '0' },
   paneHidden: { display: 'none' },
-  paramsLoading: { width: '100%', padding: densityTokens['--lobe-density-card-padding'] },
+  paramsLoading: { width: '100%', padding: densityTokens['--northcx-density-card-padding'] },
   add: { flexShrink: 0 },
   overviewBody: { overflowY: 'auto', minHeight: '0' },
   overviewPanel: {
@@ -167,9 +167,9 @@ const styles = stylex.create({
   tabsArea: { display: 'flex', flex: '1', gap: '4px', alignItems: 'center', minWidth: '0' },
 });
 
-const REVIEW_TREE_STORAGE_KEY = 'lobechat-review-tree';
-const OPEN_TABS_STORAGE_KEY = 'lobechat-working-sidebar-open-tabs-v1';
-const PINNED_TABS_STORAGE_KEY = 'lobechat-working-sidebar-pinned-tabs-v1';
+const REVIEW_TREE_STORAGE_KEY = 'northcx-review-tree';
+const OPEN_TABS_STORAGE_KEY = 'northcx-working-sidebar-open-tabs-v1';
+const PINNED_TABS_STORAGE_KEY = 'northcx-working-sidebar-pinned-tabs-v1';
 const OVERVIEW_TRANSITION = { duration: 0.25, ease: [0.32, 0.72, 0, 1] } as const;
 // Two-pane Review (diff list + file-tree rail) is cramped below this.
 const TWO_PANE_MIN_WIDTH = 560;

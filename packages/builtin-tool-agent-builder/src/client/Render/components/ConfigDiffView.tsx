@@ -30,7 +30,7 @@ const ConfigDiffView = memo<ConfigDiffViewProps>(({ updatedFields, previousValue
 
   return (
     <Flexbox gap={8} style={{ fontSize: 13 }}>
-      <Flexbox horizontal align={'center'} gap={6} style={{ color: 'var(--lobe-success-6)' }}>
+      <Flexbox horizontal align={'center'} gap={6} style={{ color: 'var(--northcx-success-6)' }}>
         <CheckCircle size="1em" />
         <span style={{ fontWeight: 500 }}>Updated {updatedFields.length} field(s)</span>
       </Flexbox>
@@ -42,11 +42,13 @@ const ConfigDiffView = memo<ConfigDiffViewProps>(({ updatedFields, previousValue
 
           return (
             <Flexbox gap={4} key={field}>
-              <span style={{ color: 'var(--lobe-text-secondary)', fontWeight: 500 }}>{field}:</span>
+              <span style={{ color: 'var(--northcx-text-secondary)', fontWeight: 500 }}>
+                {field}:
+              </span>
               <Flexbox horizontal align={'center'} gap={8} style={{ marginLeft: 12 }}>
                 <span
                   style={{
-                    color: 'var(--lobe-text-tertiary)',
+                    color: 'var(--northcx-text-tertiary)',
                     opacity: 0.7,
                     textDecoration: 'line-through',
                   }}
@@ -55,9 +57,9 @@ const ConfigDiffView = memo<ConfigDiffViewProps>(({ updatedFields, previousValue
                 </span>
                 <ChevronRight
                   size="1em"
-                  style={{ color: 'var(--lobe-text-tertiary)', opacity: 0.5 }}
+                  style={{ color: 'var(--northcx-text-tertiary)', opacity: 0.5 }}
                 />
-                <span style={{ color: 'var(--lobe-success-6)', fontWeight: 500 }}>
+                <span style={{ color: 'var(--northcx-success-6)', fontWeight: 500 }}>
                   {formatValue(newValue)}
                 </span>
               </Flexbox>

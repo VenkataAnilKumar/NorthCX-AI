@@ -8,7 +8,7 @@ import type { TopicModel } from '@/database/models/topic';
 
 import type { InternalExecAgentParams } from './types';
 
-const log = debug('lobe-server:ai-agent:background-sub-agent');
+const log = debug('northcx-server:ai-agent:background-sub-agent');
 
 /**
  * Background sub-agents (`callSubAgent` / `callAgent` with `runInBackground`)

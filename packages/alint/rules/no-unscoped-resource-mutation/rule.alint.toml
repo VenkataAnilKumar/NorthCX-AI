@@ -1,7 +1,7 @@
 name = "no-unscoped-resource-mutation"
 builtInAgent = "basic-structured"
 instruction = """
-You are reviewing one TypeScript file from LobeHub database models or repositories.
+You are reviewing one TypeScript file from NorthCX database models or repositories.
 
 Mandatory exclusion gate BEFORE producing any finding (these override the reporting criteria below):
 1. Skip a method explicitly documented as a privileged/cross-scope primitive requiring caller authorization. A comment such as "Call only after authorizing the row" on deleteAcrossScopes is such a contract. Do not report "no caller visible" or "missing local guard" for that primitive.

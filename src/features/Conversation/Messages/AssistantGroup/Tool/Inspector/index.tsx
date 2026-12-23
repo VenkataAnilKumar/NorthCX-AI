@@ -1,6 +1,6 @@
 import { Flexbox } from '@lobehub/ui';
 import type { ActivateToolsState } from '@northcx/builtin-tool-activator';
-import { ActivatorApiName, LobeActivatorIdentifier } from '@northcx/builtin-tool-activator';
+import { ActivatorApiName, NorthCXActivatorIdentifier } from '@northcx/builtin-tool-activator';
 import { AuvApiName, AuvIdentifier } from '@northcx/builtin-tool-auv';
 import { LocalSystemApiName, LocalSystemIdentifier } from '@northcx/builtin-tool-local-system';
 import { getBuiltinInspector } from '@northcx/builtin-tools/inspectors';
@@ -73,7 +73,7 @@ const Inspectors = memo<InspectorProps>(
     const activateToolsState = result?.state as ActivateToolsState | undefined;
     let statusSuccessVariant: 'warning' | undefined;
     if (
-      identifier === LobeActivatorIdentifier &&
+      identifier === NorthCXActivatorIdentifier &&
       apiName === ActivatorApiName.activateTools &&
       !isTitleLoading &&
       !result?.error
@@ -104,7 +104,7 @@ const Inspectors = memo<InspectorProps>(
     // carries the action/purpose even in the compact row. Image reads likewise
     // need their viewing label instead of the generic read-file title.
     const isComputerUse =
-      (identifier === AuvIdentifier || identifier === 'lobe-auv') &&
+      (identifier === AuvIdentifier || identifier === 'northcx-auv') &&
       apiName === AuvApiName.runCommand;
     const readPath =
       args?.path ||

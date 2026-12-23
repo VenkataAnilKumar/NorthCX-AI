@@ -1,6 +1,10 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { claudeCodeAgentEnvPicksLogin } from '@northcx/heterogeneous-agents/quota';
-import type { AgentAvailability, LobeAgentAgencyConfig, ManagedDevicePhase } from '@northcx/types';
+import type {
+  AgentAvailability,
+  ManagedDevicePhase,
+  NorthCXAgentAgencyConfig,
+} from '@northcx/types';
 import debug from 'debug';
 import { and, count, eq, inArray } from 'drizzle-orm';
 import pMap from 'p-map';
@@ -22,14 +26,14 @@ import type {
 
 import { resolveAgentAvailability } from './resolve';
 
-const log = debug('lobe-server:agent-availability');
+const log = debug('northcx-server:agent-availability');
 
 /**
  * Whether a device run of this agent is routed through its bound accounts, as device dispatch
  * decides it (`resolveClaudeAccountRouting`): only Claude Code is, and not when the agent's env
  * picks its own login (an API key, a config dir). Any other agent is never judged by quota.
  */
-const routesThroughQuota = (agencyConfig?: LobeAgentAgencyConfig | null) => {
+const routesThroughQuota = (agencyConfig?: NorthCXAgentAgencyConfig | null) => {
   const provider = agencyConfig?.heterogeneousProvider;
   return provider?.type === 'claude-code' && !claudeCodeAgentEnvPicksLogin(provider.env);
 };
@@ -63,11 +67,11 @@ const withTimeout = async <T>(work: Promise<T>, ms: number, fallback: T): Promis
  * remembers it. Queued work is read from the database every time: it moves with each dispatch.
  */
 export class AgentAvailabilityService {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
   private readonly workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

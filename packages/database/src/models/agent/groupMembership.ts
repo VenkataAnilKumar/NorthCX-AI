@@ -1,7 +1,7 @@
 import { and, eq, inArray, sql } from 'drizzle-orm';
 
 import { agents, chatGroups, chatGroupsAgents } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { NorthCXDatabase, Transaction } from '../../type';
 import { resolveGroupMembershipType } from '../../utils/groupMembership';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import { type AgentModelContext } from './context';
@@ -19,7 +19,7 @@ import { type AgentGroupMembershipRef } from './types';
  */
 export const queryGroupMemberships = async (
   ctx: AgentModelContext,
-  executor: Transaction | LobeChatDatabase,
+  executor: Transaction | NorthCXDatabase,
   agentIds: string[],
 ): Promise<{ blocked: AgentGroupMembershipRef[]; leaving: AgentGroupMembershipRef[] }> => {
   if (agentIds.length === 0) return { blocked: [], leaving: [] };
@@ -75,7 +75,7 @@ export const queryGroupMemberships = async (
 
 export const findOwnedGroupMemberships = async (
   ctx: AgentModelContext,
-  executor: Transaction | LobeChatDatabase,
+  executor: Transaction | NorthCXDatabase,
   agentIds: string[],
 ): Promise<AgentGroupMembershipRef[]> =>
   (await queryGroupMemberships(ctx, executor, agentIds)).blocked;

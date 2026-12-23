@@ -4,10 +4,10 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { devices, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { DeviceModel } from '../device';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'devlock-cov-user';
 const workspaceId = 'devlock-cov-ws';
@@ -39,7 +39,7 @@ describe('DeviceModel.lockWorkspaceDeviceRows', () => {
     ).registerWorkspaceDevice({ deviceId, identitySource: 'machine-id', workspaceId });
 
     const locked = await serverDB.transaction(async (tx) => {
-      const txDb = tx as unknown as LobeChatDatabase;
+      const txDb = tx as unknown as NorthCXDatabase;
       return {
         personal: await new DeviceModel(txDb, userId).lockWorkspaceDeviceRows(deviceId),
         workspace: await new DeviceModel(txDb, userId, workspaceId).lockWorkspaceDeviceRows(

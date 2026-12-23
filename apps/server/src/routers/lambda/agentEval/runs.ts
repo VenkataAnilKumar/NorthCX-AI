@@ -24,7 +24,7 @@ import { assertRunFollowsBenchmark } from './benchmarkStandard';
 import { RUN_ENRICHMENT_CONCURRENCY } from './constants';
 import { agentEvalProcedure, agentEvalProcedureWrite } from './procedures';
 
-const log = debug('lobe-lambda-router:agent-eval');
+const log = debug('northcx-lambda-router:agent-eval');
 
 /** Max trajectories resumed at once by `batchResumeRunCases`. */
 const BATCH_RESUME_CONCURRENCY = 5;

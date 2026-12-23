@@ -15,7 +15,7 @@ const InstallPlugin = memo<BuiltinRenderProps<InstallPluginParams, InstallPlugin
       installed,
       awaitingApproval,
       isComposio,
-      isLobehubSkill,
+      isNorthCXSkill,
       serverStatus,
       error,
     } = pluginState || {};
@@ -26,14 +26,14 @@ const InstallPlugin = memo<BuiltinRenderProps<InstallPluginParams, InstallPlugin
     if (error) {
       return (
         <Flexbox horizontal align={'center'} gap={8} style={{ fontSize: 13 }}>
-          <XCircle size="1em" style={{ color: 'var(--lobe-error-6)' }} />
+          <XCircle size="1em" style={{ color: 'var(--northcx-error-6)' }} />
           <span style={{ fontWeight: 500 }}>
             Failed to install plugin:{' '}
             <code
               style={{
-                background: 'var(--lobe-fill-tertiary)',
+                background: 'var(--northcx-fill-tertiary)',
                 borderRadius: 4,
-                color: 'var(--lobe-text)',
+                color: 'var(--northcx-text)',
                 fontSize: 12,
                 padding: '2px 6px',
               }}
@@ -49,16 +49,16 @@ const InstallPlugin = memo<BuiltinRenderProps<InstallPluginParams, InstallPlugin
     if (awaitingApproval) {
       return (
         <Flexbox horizontal align={'center'} gap={8} style={{ fontSize: 13 }}>
-          <Clock size="1em" style={{ color: 'var(--lobe-warning-6)' }} />
+          <Clock size="1em" style={{ color: 'var(--northcx-warning-6)' }} />
           <span style={{ fontWeight: 500 }}>
-            {isComposio || isLobehubSkill ? (
+            {isComposio || isNorthCXSkill ? (
               <>
                 Waiting for authorization:{' '}
                 <code
                   style={{
-                    background: 'var(--lobe-fill-tertiary)',
+                    background: 'var(--northcx-fill-tertiary)',
                     borderRadius: 4,
-                    color: 'var(--lobe-text)',
+                    color: 'var(--northcx-text)',
                     fontSize: 12,
                     padding: '2px 6px',
                   }}
@@ -66,7 +66,7 @@ const InstallPlugin = memo<BuiltinRenderProps<InstallPluginParams, InstallPlugin
                   {pluginName || pluginId}
                 </code>
                 {serverStatus === 'pending_auth' && (
-                  <span style={{ color: 'var(--lobe-text-tertiary)', marginLeft: 8 }}>
+                  <span style={{ color: 'var(--northcx-text-tertiary)', marginLeft: 8 }}>
                     (OAuth required)
                   </span>
                 )}
@@ -76,9 +76,9 @@ const InstallPlugin = memo<BuiltinRenderProps<InstallPluginParams, InstallPlugin
                 Waiting for installation approval:{' '}
                 <code
                   style={{
-                    background: 'var(--lobe-fill-tertiary)',
+                    background: 'var(--northcx-fill-tertiary)',
                     borderRadius: 4,
-                    color: 'var(--lobe-text)',
+                    color: 'var(--northcx-text)',
                     fontSize: 12,
                     padding: '2px 6px',
                   }}
@@ -96,14 +96,14 @@ const InstallPlugin = memo<BuiltinRenderProps<InstallPluginParams, InstallPlugin
     if (installed) {
       return (
         <Flexbox horizontal align={'center'} gap={8} style={{ fontSize: 13 }}>
-          <CheckCircle size="1em" style={{ color: 'var(--lobe-success-6)' }} />
+          <CheckCircle size="1em" style={{ color: 'var(--northcx-success-6)' }} />
           <span style={{ fontWeight: 500 }}>
-            {isComposio || isLobehubSkill ? 'Connected and enabled' : 'Installed and enabled'}:{' '}
+            {isComposio || isNorthCXSkill ? 'Connected and enabled' : 'Installed and enabled'}:{' '}
             <code
               style={{
-                background: 'var(--lobe-fill-tertiary)',
+                background: 'var(--northcx-fill-tertiary)',
                 borderRadius: 4,
-                color: 'var(--lobe-text)',
+                color: 'var(--northcx-text)',
                 fontSize: 12,
                 padding: '2px 6px',
               }}

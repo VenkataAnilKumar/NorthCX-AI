@@ -19,9 +19,9 @@ import {
 import { TopicTrigger } from '@/const/topic';
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { TaskModel } from '@/database/models/task';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
-const log = debug('lobe-server:task:channel-delivery');
+const log = debug('northcx-server:task:channel-delivery');
 
 interface Scope {
   userId: string;
@@ -35,7 +35,7 @@ interface Scope {
  * The same checks run again on every post, so a Channel that later refuses only skips that post.
  */
 export const normalizeTaskDeliveryConfig = async <T extends Record<string, unknown> | undefined>(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: Scope,
   agentId: string | null | undefined,
   config: T,
@@ -72,7 +72,7 @@ export const checkTaskDeliveryConfig: typeof normalizeTaskDeliveryConfig = async
  * answering now, its Thread included.
  */
 export const resolveTaskDeliveryInput = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   operationId: string | undefined,
   input: TaskChannelDeliveryInput | null,
 ): Promise<TaskChannelDelivery | null> => {
@@ -83,7 +83,7 @@ export const resolveTaskDeliveryInput = async (
   const origin = operationId ? await channelOriginOfRun(db, operationId) : undefined;
   if (!origin)
     throw new ChannelDeliveryError(
-      'This conversation is not in a Channel: give the channelId to post to (find it with lobe-channel listChannels).',
+      'This conversation is not in a Channel: give the channelId to post to (find it with northcx-channel listChannels).',
     );
   return { channelId: origin.channelId, threadId: threadId ?? origin.threadId ?? null };
 };
@@ -95,7 +95,7 @@ export const resolveTaskDeliveryInput = async (
  * caller's own.
  */
 export const checkTaskDeliveryInput = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   scope: Scope,
   agentId: string | null | undefined,
   operationId: string | undefined,
@@ -146,7 +146,7 @@ export const taskChannelDeliveryRun = (config: unknown) =>
  * can see why results stopped arriving; the next post that lands clears it.
  */
 export const postTaskRunToChannel = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   params: {
     operationId: string;
     scope: Scope;
@@ -183,14 +183,14 @@ export const postTaskRunToChannel = async (
 };
 
 /**
- * Queues the write `lobe-task.setTaskSchedule` makes for its `channelDelivery`: resolved (`{}` is
+ * Queues the write `northcx-task.setTaskSchedule` makes for its `channelDelivery`: resolved (`{}` is
  * where the asking run answers), checked against the task's Agent, then merged into
  * `config.delivery` through `updateConfig`. Returns why it was refused, if it was; nothing is
  * queued then.
  */
 export const queueTaskDelivery = async (
   deps: {
-    db?: LobeChatDatabase;
+    db?: NorthCXDatabase;
     operationId?: string;
     taskCaller: {
       updateConfig: (input: { config: Record<string, unknown>; id: string }) => Promise<unknown>;

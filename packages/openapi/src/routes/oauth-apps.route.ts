@@ -19,7 +19,7 @@ import {
 } from '../types/oauth-app.type';
 
 /**
- * OAuth applications — clients that sign users in with LobeHub (device flow
+ * OAuth applications — clients that sign users in with NorthCX (device flow
  * for CLIs, authorization code for web apps). Without `X-Workspace-Id` these
  * are the caller's personal apps; with it, the workspace's apps, which every
  * member may read and only owners and admins may change (the same rule as the

@@ -5,7 +5,7 @@ import isEqual from 'fast-deep-equal';
 
 import type { NewAgentSkill } from '../schemas';
 import { agentSkills, agentSkillVersions } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { NorthCXDatabase, Transaction } from '../type';
 import {
   buildWorkspacePayload,
   buildWorkspaceWhere,
@@ -77,9 +77,9 @@ export class AgentSkillModel {
   private userId: string;
   private workspaceId?: string;
   private agentId?: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string, agentId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string, agentId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

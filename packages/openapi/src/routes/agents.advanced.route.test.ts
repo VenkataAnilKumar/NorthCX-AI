@@ -55,12 +55,12 @@ const KB = 'kb_r8_owner';
 const STRANGER_KB = 'kb_r8_stranger';
 
 const KEYS = {
-  chatOnly: 'sk-lh-r8agentchatonly1',
-  ownerFull: 'sk-lh-r8agentownerfull',
-  ownerRead: 'sk-lh-r8agentownerread',
-  ownerTransfer: 'sk-lh-r8agentownertran',
-  ownerWrite: 'sk-lh-r8agentownerwrit',
-  stranger: 'sk-lh-r8agentstranger1',
+  chatOnly: 'sk-ncx-r8agentchatonly1',
+  ownerFull: 'sk-ncx-r8agentownerfull',
+  ownerRead: 'sk-ncx-r8agentownerread',
+  ownerTransfer: 'sk-ncx-r8agentownertran',
+  ownerWrite: 'sk-ncx-r8agentownerwrit',
+  stranger: 'sk-ncx-r8agentstranger1',
 } as const;
 
 beforeEach(async () => {
@@ -107,7 +107,7 @@ describe('authentication, API-key scopes and workspace header', () => {
       (
         await call(`/agents/${AGENT}/pin`, {
           body: {},
-          key: 'sk-lh-not-a-key-0001',
+          key: 'sk-ncx-not-a-key-0001',
           method: 'POST',
         })
       ).status,
@@ -465,8 +465,8 @@ describe('workspace-bound API keys', () => {
   const WS = 'ws_r8_team';
   const OTHER_WS = 'ws_r8_other';
   const WS_KEYS = {
-    member: 'sk-lh-r8wsmemberkey001',
-    owner: 'sk-lh-r8wsownerkey0001',
+    member: 'sk-ncx-r8wsmemberkey001',
+    owner: 'sk-ncx-r8wsownerkey0001',
   } as const;
 
   beforeEach(async () => {

@@ -42,14 +42,14 @@ const SubscriptionSummary = memo<SubscriptionSummaryProps>(({ detailed, subscrip
   const args = summarizeArguments(subscription.arguments, 3);
   const filter = args
     ? args.more > 0
-      ? t('builtins.lobe-mcp-events.render.moreArgs', { count: args.more, text: args.text })
+      ? t('builtins.northcx-mcp-events.render.moreArgs', { count: args.more, text: args.text })
       : args.text
-    : t('builtins.lobe-mcp-events.render.noFilter', { event: subscription.eventName });
+    : t('builtins.northcx-mcp-events.render.noFilter', { event: subscription.eventName });
   const lifetime = subscription.expiresAt
-    ? t('builtins.lobe-mcp-events.render.expiresAt', {
+    ? t('builtins.northcx-mcp-events.render.expiresAt', {
         time: dayjs(subscription.expiresAt).format('YYYY-MM-DD HH:mm'),
       })
-    : t('builtins.lobe-mcp-events.render.expiresNever');
+    : t('builtins.northcx-mcp-events.render.expiresNever');
 
   // A name the user gave it; one that only repeats the event adds nothing.
   const title =
@@ -77,16 +77,16 @@ const SubscriptionSummary = memo<SubscriptionSummaryProps>(({ detailed, subscrip
           filter,
           lifetime,
           subscription.topic &&
-            t('builtins.lobe-mcp-events.render.inTopic', {
+            t('builtins.northcx-mcp-events.render.inTopic', {
               topic:
                 subscription.topic.title?.trim() ||
-                t('builtins.lobe-mcp-events.render.untitledTopic'),
+                t('builtins.northcx-mcp-events.render.untitledTopic'),
             }),
           subscription.deliversTo &&
             t(
               subscription.deliversTo === 'thread'
-                ? 'builtins.lobe-mcp-events.render.deliversToThread'
-                : 'builtins.lobe-mcp-events.render.deliversToChannel',
+                ? 'builtins.northcx-mcp-events.render.deliversToThread'
+                : 'builtins.northcx-mcp-events.render.deliversToChannel',
             ),
         ]
           .filter(Boolean)

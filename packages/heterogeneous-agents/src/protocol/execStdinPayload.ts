@@ -83,11 +83,11 @@ export const buildHeteroExecStdinPayload = (params: {
     systemContext,
     systemPrompt,
   } = params;
-  const lobeHubCli = builtinTools !== 'none' && runtimePrompt !== 'none';
+  const northcxHubCli = builtinTools !== 'none' && runtimePrompt !== 'none';
   const blocks = buildHeterogeneousPrompt({
     imageList,
     isNewSession,
-    lobeHubCli,
+    northcxHubCli,
     prompt,
     systemContext,
   });
@@ -115,7 +115,7 @@ export const buildHeteroExecStdinPayload = (params: {
           : buildHeterogeneousPrompt({
               imageList,
               isNewSession: true,
-              lobeHubCli,
+              northcxHubCli,
               prompt,
               systemContext: resumeFallbackSystemContext,
             }),

@@ -1,7 +1,7 @@
 import { and, asc, desc, eq, or, type SQL, sql } from 'drizzle-orm';
 
 import { tasks } from '../../schemas/task';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { escapeLike, ilikeContains } from '../../utils/like';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import type { FtsSearchTaskResult } from '../ftsSearch/types';
@@ -64,7 +64,7 @@ const buildSnippet = (instruction: string, needle: string): string | null => {
  */
 export class TaskSearchRepo {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}

@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { isManagedCloudDevice } from '@northcx/types';
 
 import { managedDeviceProvider } from '@/business/server/managedDevice';
@@ -28,7 +28,7 @@ export type ManagedCredentialOperationResult =
   | { reason: ManagedCredentialUnavailableReason };
 
 export const resolveManagedCredentialOperation = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   {
     deviceId,
     operationId,
@@ -66,7 +66,7 @@ export const resolveManagedCredentialOperation = async (
 };
 
 export const findManagedCredentialOperation = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   input: Parameters<typeof resolveManagedCredentialOperation>[1],
 ) => {
   const result = await resolveManagedCredentialOperation(db, input);

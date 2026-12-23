@@ -1,4 +1,4 @@
-import type * as LobeUI from '@lobehub/ui';
+import type * as NorthCXUI from '@lobehub/ui';
 import { toast } from '@lobehub/ui';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { StrictMode } from 'react';
@@ -16,7 +16,7 @@ vi.mock('@/business/client/hooks/useActiveWorkspaceId', () => ({
   useActiveWorkspaceId: () => workspace.id,
 }));
 vi.mock('@lobehub/ui', async (importOriginal) => {
-  const actual = await importOriginal<typeof LobeUI>();
+  const actual = await importOriginal<typeof NorthCXUI>();
   return {
     ...actual,
     // Real base-ui ActionIcon only surfaces its title via a hover Tooltip, so

@@ -53,7 +53,7 @@ export const AgentPluginEntrySchema: z.ZodType<AgentPluginEntry> = z.union([
  * renames keep their own handling.
  */
 const RENAMED_BUILTIN_TOOL_IDENTIFIERS = new Map<string, string>([
-  ['lobe-skills', 'builtin-skills'],
+  ['northcx-skills', 'builtin-skills'],
 ]);
 
 /**
@@ -110,7 +110,7 @@ export const getLibrarySkillMode = (
 };
 
 /**
- * Connectors — Composio and LobeHub connections, marketplace installs and
+ * Connectors — Composio and NorthCX connections, marketplace installs and
  * installed plugins — are discoverable by default in agent mode. Custom
  * toolsets only include their explicitly configured connectors, and so does a
  * user-defined MCP in every mode ({@link OPT_IN_CONNECTOR_IMPLICIT_MODE}).

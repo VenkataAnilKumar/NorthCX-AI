@@ -17,7 +17,7 @@ describe('heteroOperationCapabilities', () => {
     expect(
       heteroOperationCapabilities('send tj a message', { taskId: 'task_1', userTurn: true }),
     ).not.toContain('channel:message');
-    expect(heteroOperationCapabilities('tell the LobeHub agent')).not.toContain('channel:message');
+    expect(heteroOperationCapabilities('tell the NorthCX agent')).not.toContain('channel:message');
   });
 
   it('keeps Topic posting off by default without affecting credential requests', () => {
@@ -104,7 +104,7 @@ describe('heteroOperationCapabilities', () => {
     ['a Task run', { taskId: 'task_1' }],
     ['a Channel dispatch', { channel: true }],
     ['a user turn', { userTurn: true }],
-  ])('lets %s run its agent’s LobeHub tools', (_, options) => {
+  ])('lets %s run its agent’s NorthCX tools', (_, options) => {
     expect(heteroOperationCapabilities('look up the issue', options)).toContain('tools:exec');
   });
 

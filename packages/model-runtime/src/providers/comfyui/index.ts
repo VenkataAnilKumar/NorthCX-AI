@@ -1,7 +1,7 @@
 import type { ComfyUIKeyVault } from '@northcx/types';
 import debug from 'debug';
 
-import type { LobeRuntimeAI } from '../../core/BaseAI';
+import type { NorthCXRuntimeAI } from '../../core/BaseAI';
 import type {
   AuthenticatedImageRuntime,
   CreateImagePayload,
@@ -11,13 +11,13 @@ import { createBasicAuthCredentials } from '../../utils/base64';
 import { parseComfyUIErrorMessage } from '../../utils/comfyuiErrorParser';
 import { AgentRuntimeError } from '../../utils/createError';
 
-const log = debug('lobe-image:comfyui');
+const log = debug('northcx-image:comfyui');
 
 /**
  * ComfyUI Runtime implementation
  * Supports text-to-image and image editing
  */
-export class LobeComfyUI implements LobeRuntimeAI, AuthenticatedImageRuntime {
+export class NorthCXComfyUI implements NorthCXRuntimeAI, AuthenticatedImageRuntime {
   private options: ComfyUIKeyVault;
   baseURL: string;
 
@@ -85,7 +85,7 @@ export class LobeComfyUI implements LobeRuntimeAI, AuthenticatedImageRuntime {
 
       // In development mode, use debug header to bypass auth
       if (process.env.NODE_ENV === 'development') {
-        headers['lobe-auth-dev-backend-api'] = '1';
+        headers['northcx-auth-dev-backend-api'] = '1';
       }
 
       // If KEY_VAULTS_SECRET is available (server-side), use it for internal service auth

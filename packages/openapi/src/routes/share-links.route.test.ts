@@ -115,15 +115,15 @@ const TOPIC = 'tpc_r9share';
 const WS_TOPIC = 'tpc_r9sharews';
 const AGENT = 'agt_r9share';
 
-/** `sk-lh-` + 16 lowercase alphanumerics — the format the auth middleware checks. */
+/** `sk-ncx-` + 16 lowercase alphanumerics — the format the auth middleware checks. */
 const KEYS = {
-  chatOnly: 'sk-lh-r9sharechatonly1',
-  ownerFull: 'sk-lh-r9shareownerfull',
-  strangerFull: 'sk-lh-r9sharestrangful',
-  ownerRead: 'sk-lh-r9shareownerread',
-  ownerWrite: 'sk-lh-r9shareownerwrit',
-  stranger: 'sk-lh-r9sharestranger1',
-  strangerWs: 'sk-lh-r9sharestrangws1',
+  chatOnly: 'sk-ncx-r9sharechatonly1',
+  ownerFull: 'sk-ncx-r9shareownerfull',
+  strangerFull: 'sk-ncx-r9sharestrangful',
+  ownerRead: 'sk-ncx-r9shareownerread',
+  ownerWrite: 'sk-ncx-r9shareownerwrit',
+  stranger: 'sk-ncx-r9sharestranger1',
+  strangerWs: 'sk-ncx-r9sharestrangws1',
 } as const;
 
 const call = (

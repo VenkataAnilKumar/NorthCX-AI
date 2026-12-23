@@ -15,7 +15,7 @@ export function decryptLarkEvent(encrypted: string, encryptKey: string): string 
   return decrypted;
 }
 
-const FORWARD_TOKEN_CONTEXT = 'lobehub:feishu-webhook';
+const FORWARD_TOKEN_CONTEXT = 'northcx:feishu-webhook';
 
 /**
  * Token stamped into `header.token` of events that a long-connection
@@ -24,7 +24,7 @@ const FORWARD_TOKEN_CONTEXT = 'lobehub:feishu-webhook';
  * holding the app credentials can produce it.
  *
  * Message relays outside this repository compute the same value:
- * hex(HMAC-SHA256(key = appSecret, data = "lobehub:feishu-webhook")).
+ * hex(HMAC-SHA256(key = appSecret, data = "northcx:feishu-webhook")).
  */
 export function deriveLarkForwardToken(appSecret: string): string {
   return createHmac('sha256', appSecret).update(FORWARD_TOKEN_CONTEXT).digest('hex');

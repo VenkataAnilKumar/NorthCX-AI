@@ -1,4 +1,4 @@
-import type { DeviceExecutionTarget, LobeAgentChatConfig, RuntimeEnvMode } from '@northcx/types';
+import type { DeviceExecutionTarget, NorthCXAgentChatConfig, RuntimeEnvMode } from '@northcx/types';
 
 /**
  * What the run knows about its device through a device gateway. Present only
@@ -24,7 +24,7 @@ export interface ToolRuleDeviceAccess {
 /** Everything the tool rules read about the run. Assembled by the host. */
 export interface ToolRuleRequest {
   agent: {
-    chatConfig?: Pick<LobeAgentChatConfig, 'enableAgentMode' | 'searchMode' | 'toolMode'> | null;
+    chatConfig?: Pick<NorthCXAgentChatConfig, 'enableAgentMode' | 'searchMode' | 'toolMode'> | null;
     /** Pinned plugin identifiers (tri-state entries already collapsed). */
     plugins?: readonly string[] | null;
   };

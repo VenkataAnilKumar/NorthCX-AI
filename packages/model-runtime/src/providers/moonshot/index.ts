@@ -460,7 +460,7 @@ export const anthropicParams = createAnthropicCompatibleParams({
   provider: ModelProvider.Moonshot,
 });
 
-export const LobeMoonshotAnthropicAI = createAnthropicCompatibleRuntime(anthropicParams);
+export const NorthCXMoonshotAnthropicAI = createAnthropicCompatibleRuntime(anthropicParams);
 
 /**
  * Kimi's OpenAI-compatible endpoint rejects `tool_choice: 'required'` (or a named tool) while
@@ -495,7 +495,7 @@ export const relaxMoonshotGenerateObjectToolChoice = (
 /**
  * Moonshot OpenAI format runtime
  */
-export const LobeMoonshotOpenAI = createOpenAICompatibleRuntime({
+export const NorthCXMoonshotOpenAI = createOpenAICompatibleRuntime({
   baseURL: DEFAULT_MOONSHOT_BASE_URL,
   chatCompletion: {
     forceImageBase64: true,
@@ -512,10 +512,10 @@ export const LobeMoonshotOpenAI = createOpenAICompatibleRuntime({
   provider: ModelProvider.Moonshot,
 });
 
-type MoonshotOpenAIRuntimeOptions = ConstructorParameters<typeof LobeMoonshotOpenAI>[0];
+type MoonshotOpenAIRuntimeOptions = ConstructorParameters<typeof NorthCXMoonshotOpenAI>[0];
 
 const fetchMoonshotModelsWithOpenAI = ({ options }: { options?: MoonshotOpenAIRuntimeOptions }) => {
-  const runtime = new LobeMoonshotOpenAI({
+  const runtime = new NorthCXMoonshotOpenAI({
     ...options,
     baseURL: normalizeMoonshotOpenAIModelBaseURL(options?.baseURL),
   });
@@ -539,13 +539,13 @@ const createAnthropicRouter = ({
   apiType: 'anthropic' as const,
   ...(baseURLPattern ? { baseURLPattern } : {}),
   options: baseURL ? { baseURL } : {},
-  runtime: LobeMoonshotAnthropicAI,
+  runtime: NorthCXMoonshotAnthropicAI,
 });
 
 const createOpenAIRouter = () => ({
   apiType: 'openai' as const,
   options: {},
-  runtime: LobeMoonshotOpenAI,
+  runtime: NorthCXMoonshotOpenAI,
 });
 
 export const params: CreateRouterRuntimeOptions = {
@@ -573,4 +573,4 @@ export const params: CreateRouterRuntimeOptions = {
   },
 };
 
-export const LobeMoonshotAI = createRouterRuntime(params);
+export const NorthCXMoonshotAI = createRouterRuntime(params);

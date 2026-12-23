@@ -22,7 +22,7 @@ const mocks = vi.hoisted(() => ({
   saveTitle: vi.fn(),
   toastError: vi.fn(),
   toastSuccess: vi.fn(),
-  url: 'https://app.lobehub.com/agent/agt_1/docs/doc_1' as string | undefined,
+  url: 'https://app.example.com/agent/agt_1/docs/doc_1' as string | undefined,
 }));
 
 vi.mock('@lobehub/ui', async (importOriginal) => ({
@@ -87,7 +87,7 @@ describe('useDocumentMoreMenu', () => {
     mocks.path = '/agent/agt_1/docs/doc_1';
     mocks.isLoading = false;
     mocks.metaLocked = false;
-    mocks.url = 'https://app.lobehub.com/agent/agt_1/docs/doc_1';
+    mocks.url = 'https://app.example.com/agent/agt_1/docs/doc_1';
   });
 
   it('declares every capability an agent-bound document offers', () => {
@@ -95,7 +95,7 @@ describe('useDocumentMoreMenu', () => {
 
     expect(result.current).toMatchObject({
       copyId: 'doc_1',
-      copyLink: 'https://app.lobehub.com/agent/agt_1/docs/doc_1',
+      copyLink: 'https://app.example.com/agent/agt_1/docs/doc_1',
     });
     expect(result.current?.rename).toBeTypeOf('function');
     expect(result.current?.refresh).toBeTypeOf('function');

@@ -10,7 +10,7 @@ import { HAS_LEGAL_PAGES, PRIVACY_URL, TERMS_URL } from '@/const/url';
  * Remembers that the user already accepted the terms & privacy policy on this
  * browser, so returning users are not asked to confirm again on every sign-in.
  */
-const AGREEMENT_ACCEPTED_KEY = 'lobehub:auth:agreement-accepted:v1';
+const AGREEMENT_ACCEPTED_KEY = 'northcx:auth:agreement-accepted:v1';
 
 const readStoredAgreement = () => {
   try {

@@ -12,10 +12,10 @@ describe('getContextMemoryViewModel', () => {
         details: 'Long form notes',
         summary: 'Team is building an agent harness',
         tags: ['agent-harness'],
-        title: 'LobeHub Agent Harness exploration',
+        title: 'NorthCX Agent Harness exploration',
         withContext: {
           associatedObjects: [
-            { extra: '{"repo":"lobehub"}', name: 'LobeHub', type: 'application' },
+            { extra: '{"repo":"northcx"}', name: 'NorthCX', type: 'application' },
           ],
           associatedSubjects: [{ extra: null, name: 'Arvin Xu', type: 'person' }],
           currentStatus: 'ongoing',
@@ -41,7 +41,7 @@ describe('getContextMemoryViewModel', () => {
     // subjects come first, then objects
     expect(vm.entities).toEqual([
       { extra: undefined, name: 'Arvin Xu', type: 'person' },
-      { extra: '{"repo":"lobehub"}', name: 'LobeHub', type: 'application' },
+      { extra: '{"repo":"northcx"}', name: 'NorthCX', type: 'application' },
     ]);
   });
 
@@ -73,7 +73,7 @@ describe('getContextMemoryViewModel', () => {
             null,
             'Arvin Xu',
             { name: '', type: 'person' },
-            { extra: { repo: 'lobehub' }, name: 'Arvin Xu', type: 'person' },
+            { extra: { repo: 'northcx' }, name: 'Arvin Xu', type: 'person' },
           ],
         },
       }),

@@ -118,7 +118,7 @@ describe('createVerifierAgentRunner', () => {
     const runner = createVerifierAgentRunner(baseParams)!;
     await runner(runnerArgs);
 
-    // Without a trigger, LobeHub-routed model calls throw RouteAttemptMissingContext
+    // Without a trigger, NorthCX-routed model calls throw RouteAttemptMissingContext
     // in development and record trigger=null in production spend logs.
     expect(execParams().trigger).toBe(RequestTrigger.Verify);
   });

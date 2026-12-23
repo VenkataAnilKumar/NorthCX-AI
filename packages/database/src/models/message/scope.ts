@@ -11,7 +11,7 @@ import {
   messageTTS,
   topics,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { idGenerator } from '../../utils/idGenerator';
 import { notShareVisitorMessage } from '../../utils/shareVisitor';
 import { buildWorkspaceWhere } from '../../utils/workspace';
@@ -27,7 +27,7 @@ export type MessageScopeArgs = ConstructorParameters<typeof MessageScope>;
 export class MessageScope {
   protected userId: string;
 
-  protected db: LobeChatDatabase;
+  protected db: NorthCXDatabase;
 
   protected ftsSearchCandidateSource?: FtsSearchCandidateSource;
 
@@ -44,7 +44,7 @@ export class MessageScope {
   protected includeShareVisitor: boolean;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     ftsSearchCandidateSource?: FtsSearchCandidateSource,

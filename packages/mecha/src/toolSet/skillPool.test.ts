@@ -130,18 +130,18 @@ describe('assembleSkillPool', () => {
 
   it('keeps a turn skill selectable in manual mode without pinning it', () => {
     const pool = assembleSkillPool(
-      { builtin: [skill('lobehub'), skill('artifacts')], db: [skill('picked')] },
-      { enabledPluginIds: ['picked'], skillActivateMode: 'manual', turnSkillIds: ['lobehub'] },
+      { builtin: [skill('northcx'), skill('artifacts')], db: [skill('picked')] },
+      { enabledPluginIds: ['picked'], skillActivateMode: 'manual', turnSkillIds: ['northcx'] },
     );
 
-    expect(pool.skills.map((s) => s.identifier)).toEqual(['picked', 'lobehub']);
+    expect(pool.skills.map((s) => s.identifier)).toEqual(['picked', 'northcx']);
     expect(pool.enabledPluginIds).toEqual(['picked']);
   });
 
   it('still lets a share configuration withhold a turn skill', () => {
     const pool = assembleSkillPool(
-      { builtin: [skill('lobehub')] },
-      { shareAllowedIds: [], skillActivateMode: 'manual', turnSkillIds: ['lobehub'] },
+      { builtin: [skill('northcx')] },
+      { shareAllowedIds: [], skillActivateMode: 'manual', turnSkillIds: ['northcx'] },
     );
 
     expect(pool.skills).toEqual([]);

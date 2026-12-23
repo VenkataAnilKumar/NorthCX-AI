@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { ChatTopicMetadata } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 
@@ -19,7 +19,7 @@ export const hasPendingTopicMove = (metadata: ChatTopicMetadata | null | undefin
   !!(metadata?.pendingProjectWorkingDirectoryId || metadata?.pendingPersonalDeviceMove);
 
 export interface TurnProjectDeps {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   userId: string;
   workspaceId?: string;
 }
@@ -39,7 +39,7 @@ export interface TurnProjectInput {
  * The project a turn runs in, in order of authority: the directory or topic
  * binding, the project the request opened (new topics only — an existing topic
  * is never re-homed by a request), and the task the run executes. The agent
- * alone never implies a project: a main agent (LobeAI by default) is reusable
+ * alone never implies a project: a main agent (NorthCXAI by default) is reusable
  * and may coordinate several projects. Share visitors never run inside the
  * creator's projects.
  */

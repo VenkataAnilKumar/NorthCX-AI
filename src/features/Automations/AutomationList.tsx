@@ -23,13 +23,13 @@ const styles = stylex.create({
   // Same surface as the API key list: one frame, the table flush inside it.
   container: {
     overflow: 'hidden',
-    paddingBlock: densityTokens['--lobe-density-card-padding'],
+    paddingBlock: densityTokens['--northcx-density-card-padding'],
     borderRadius: cssVar.borderRadius,
     backgroundColor: cssVar.colorBgContainer,
     backgroundImage: 'none',
   },
   header: {
-    paddingBlockEnd: densityTokens['--lobe-density-card-padding'],
+    paddingBlockEnd: densityTokens['--northcx-density-card-padding'],
     paddingInline: '24px',
   },
 });

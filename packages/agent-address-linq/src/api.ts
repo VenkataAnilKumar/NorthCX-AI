@@ -73,7 +73,7 @@ export class LinqApiClient {
     return { chats: payload?.chats ?? payload?.data ?? [], next_cursor: payload?.next_cursor };
   }
 
-  /** Most recent chat with `handle`, or undefined when LobeHub has never talked to it. */
+  /** Most recent chat with `handle`, or undefined when NorthCX has never talked to it. */
   async findChat(handle: string): Promise<LinqChat | undefined> {
     const payload = await this.listChats({ limit: 1, to: handle });
     return payload.chats?.[0];
@@ -81,7 +81,7 @@ export class LinqApiClient {
 
   /**
    * `POST /chats` — opens a chat AND sends the first message. To message a
-   * handle LobeHub has not talked to yet, the parts belong here: Linq has no
+   * handle NorthCX has not talked to yet, the parts belong here: Linq has no
    * "create an empty chat" shape.
    */
   async createChat(params: {

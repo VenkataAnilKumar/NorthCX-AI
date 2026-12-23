@@ -5,15 +5,15 @@ import { and, count, desc, eq, inArray } from 'drizzle-orm';
 
 import type { NewEvalEvaluationItem } from '../../schemas';
 import { evalDatasets, evalEvaluation, evaluationRecords } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 
 export class EvalEvaluationModel {
   private userId: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

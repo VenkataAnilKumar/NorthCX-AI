@@ -21,7 +21,7 @@ import {
 import { canWriteScmScope, sanitizeReturnTo } from '@/server/services/scm/scope';
 import { redirectToPath } from '@/server/utils/redirectToPath';
 
-const log = debug('lobe-server:scm:github-setup');
+const log = debug('northcx-server:scm:github-setup');
 
 /**
  * Where the user lands after connecting; the page reads `installed=…`,
@@ -121,7 +121,7 @@ const redirectToPendingClaim = async (
   // proof that this user came back from GitHub holding this installation.
   const claim = await issueScmInstallClaim({
     installationId,
-    lobeUserId: userId,
+    northcxUserId: userId,
     provider: 'github',
   });
   if (!claim) return redirectToSettings({ error: 'claim_unavailable' }, returnTo);
@@ -149,7 +149,7 @@ const redirectToPendingClaim = async (
  * authorization first. Refreshing a row the scope already holds needs no
  * proof, since nothing moves.
  *
- * - **With our `state`** (the flow started from "Connect" in LobeHub): the
+ * - **With our `state`** (the flow started from "Connect" in NorthCX): the
  *   state names the scope; the code is exchanged for the user's identity,
  *   access is checked, and the installation is bound.
  * - **Without `state`** (the flow started on github.com, or the state
@@ -187,8 +187,8 @@ export const githubSetup = async (c: Context): Promise<Response> => {
   // A state belongs to the browser that started the flow. Finishing someone
   // else's link would bind their GitHub account and installation to the
   // person who issued it.
-  if (statePayload && statePayload.lobeUserId !== userId) {
-    log('state issued to user=%s was completed by user=%s', statePayload.lobeUserId, userId);
+  if (statePayload && statePayload.northcxUserId !== userId) {
+    log('state issued to user=%s was completed by user=%s', statePayload.northcxUserId, userId);
     return redirectToSettings({ error: 'session_mismatch' });
   }
 
@@ -229,7 +229,7 @@ export const githubSetup = async (c: Context): Promise<Response> => {
     if (!code) {
       const redirect = await redirectToAuthorize({
         installationId,
-        lobeUserId: userId,
+        northcxUserId: userId,
         pendingConfirmation: true,
       });
       return redirect ?? redirectToSettings({ error: 'authorization_required' });
@@ -308,7 +308,7 @@ export const githubSetup = async (c: Context): Promise<Response> => {
     if (scmEnv.ENABLED_GITHUB_APP_OAUTH && !statePayload.installationId) {
       const redirect = await redirectToAuthorize({
         installationId,
-        lobeUserId: userId,
+        northcxUserId: userId,
         pendingConfirmation: statePayload.pendingConfirmation,
         returnTo,
         workspaceId,

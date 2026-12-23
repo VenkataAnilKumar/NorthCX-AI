@@ -5,11 +5,11 @@ import { getTestDB } from '../../core/getTestDB';
 import { deleteTestUsers } from '../../core/testCleanup';
 import { ProjectRepository } from '../../repositories/project';
 import { tasks, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AcceptanceReviewModel } from '../acceptanceReview';
 import { ProjectSiteModel } from '../projectReview';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const owner = 'acceptance-review-owner';
 const reviewer = 'acceptance-review-reviewer';

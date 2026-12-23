@@ -52,7 +52,7 @@ export const normalizeOptionalFilterValues = <T>(values?: T[]) =>
  *
  * The task list API rejects empty and whitespace-only parents with a raw zod
  * `too_small` issue, which models misread and retry with the same blank value
- * (lobehub/lobehub#23977 saw 49 identical calls in one topic). The value stays
+ * (northcx/northcx#23977 saw 49 identical calls in one topic). The value stays
  * an error rather than being treated as "no filter": the caller must learn to
  * omit the field, so the message names that exact correction.
  *

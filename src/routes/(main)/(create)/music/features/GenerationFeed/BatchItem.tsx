@@ -10,7 +10,7 @@ import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import { ModelIcon } from '@/components/LobeIcons';
+import { ModelIcon } from '@/components/NorthCXIcons';
 import { aiProviderSelectors, useAiInfraStore } from '@/store/aiInfra';
 import { useMusicStore } from '@/store/music';
 import type { GenerationBatch } from '@/types/generation';

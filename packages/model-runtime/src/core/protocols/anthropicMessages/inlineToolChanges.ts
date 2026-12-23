@@ -8,7 +8,7 @@ import type { ChatMethodOptions, ChatStreamPayload } from '../../../types';
 import type { AnthropicCompatibleRuntimeContext } from '../../anthropicCompatible/context';
 
 const inlineToolsBeta = 'inline-tools-2026-09-15';
-const log = debug('lobe-model-runtime:anthropic:tools');
+const log = debug('northcx-model-runtime:anthropic:tools');
 
 function betaHeader(headers?: object | null) {
   const entry = Object.entries(headers ?? {}).find(

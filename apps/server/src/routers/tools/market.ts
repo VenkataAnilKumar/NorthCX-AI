@@ -52,7 +52,7 @@ import {
   MARKET_CONNECTIONS_REQUEST_TIMEOUT_MS,
 } from './_helpers/marketConnections';
 
-const log = debug('lobe-server:tools:market');
+const log = debug('northcx-server:tools:market');
 
 const throwSandboxAuthError = () => {
   throw new TRPCError({
@@ -95,42 +95,42 @@ const marketToolProcedure = wsCompatProcedure
 // personal mode passes through unrestricted.
 const marketToolWriteProcedure = marketToolProcedure.use(requireWorkspaceRoleWhenScoped('member'));
 
-// ============================== LobeHub Skill Procedures ==============================
+// ============================== NorthCX Skill Procedures ==============================
 /**
- * LobeHub Skill procedure with SDK and optional auth
+ * NorthCX Skill procedure with SDK and optional auth
  * Used for routes that may work without auth (like listing providers)
  *
  * In a workspace context the Market token acts as the workspace's organization
  * (`marketUserInfo` signs `ctx.workspaceId` into it), so the workspace has to
  * be one the caller belongs to, as for the sandbox procedures above.
  */
-const lobehubSkillBaseProcedure = wsCompatProcedure
+const northcxSkillBaseProcedure = wsCompatProcedure
   .use(serverDatabase)
   .use(telemetry)
   .use(marketUserInfo)
   .use(marketSDK);
 
 /**
- * LobeHub Skill procedure with required auth
+ * NorthCX Skill procedure with required auth
  * Used for routes that require user authentication
  */
-const lobehubSkillAuthProcedure = lobehubSkillBaseProcedure.use(requireMarketAuth);
+const northcxSkillAuthProcedure = northcxSkillBaseProcedure.use(requireMarketAuth);
 
 /**
  * Calling a skill tool or renewing a connection's token acts on the linked
  * third-party account — workspace viewers (read-only) are gated out, personal
  * mode passes.
  */
-const lobehubSkillWriteProcedure = lobehubSkillAuthProcedure.use(
+const northcxSkillWriteProcedure = northcxSkillAuthProcedure.use(
   requireWorkspaceRoleWhenScoped('member'),
 );
 
 /**
  * A workspace's connection serves every member, so authorizing (or replacing)
  * and revoking it is the admins' call, as in the settings UI
- * (`useLobehubSkillScope`). Personal mode passes.
+ * (`useNorthCXSkillScope`). Personal mode passes.
  */
-const lobehubSkillManageProcedure = lobehubSkillAuthProcedure.use(
+const northcxSkillManageProcedure = northcxSkillAuthProcedure.use(
   requireWorkspaceRoleWhenScoped('admin'),
 );
 
@@ -325,7 +325,7 @@ const execInSandboxHandler = async ({
   try {
     let enhancedParams = params;
 
-    // Preprocess lh commands: rewrite to npx @lobehub/cli + inject auth env vars
+    // Preprocess lh commands: rewrite to npx @example/cli + inject auth env vars
     //
     // The minted credential is always scoped to `ctx.userId`, i.e. the caller
     // themselves. This route is an `authedProcedure` invoked directly by a
@@ -550,11 +550,11 @@ export const marketRouter = router({
       ),
     ),
 
-  // ============================== LobeHub Skill ==============================
+  // ============================== NorthCX Skill ==============================
   /**
-   * Call a LobeHub Skill tool
+   * Call a NorthCX Skill tool
    */
-  connectCallTool: lobehubSkillWriteProcedure
+  connectCallTool: northcxSkillWriteProcedure
     .input(
       z.object({
         /** The agent the call runs for, so its own connector rows are the ones checked */
@@ -617,7 +617,7 @@ export const marketRouter = router({
         log('connectCallTool error: %s', errorMessage);
 
         // The SDK carries the machine code in `error.code`; the message is human text.
-        // Not UNAUTHORIZED: that code opens the LobeHub / Market re-login flows (see
+        // Not UNAUTHORIZED: that code opens the NorthCX / Market re-login flows (see
         // createResponseMeta), and a provider connection is neither. The client tells
         // these apart by `errorData.code`.
         const connectionCode =
@@ -645,7 +645,7 @@ export const marketRouter = router({
   /**
    * Get all connections health status
    */
-  connectGetAllHealth: lobehubSkillAuthProcedure.query(async ({ ctx }) => {
+  connectGetAllHealth: northcxSkillAuthProcedure.query(async ({ ctx }) => {
     log('connectGetAllHealth');
 
     try {
@@ -667,7 +667,7 @@ export const marketRouter = router({
    * Get authorize URL for a provider
    * This calls the SDK's authorize method which generates a secure authorization URL
    */
-  connectGetAuthorizeUrl: lobehubSkillManageProcedure
+  connectGetAuthorizeUrl: northcxSkillManageProcedure
     .input(
       z.object({
         provider: z.string(),
@@ -723,7 +723,7 @@ export const marketRouter = router({
   /**
    * Get connection status for a provider
    */
-  connectGetStatus: lobehubSkillAuthProcedure
+  connectGetStatus: northcxSkillAuthProcedure
     .input(z.object({ provider: z.string() }))
     .query(async ({ input, ctx }) => {
       log('connectGetStatus: provider=%s', input.provider);
@@ -748,7 +748,7 @@ export const marketRouter = router({
   /**
    * List all user connections
    */
-  connectListConnections: lobehubSkillBaseProcedure.query(async ({ ctx }) => {
+  connectListConnections: northcxSkillBaseProcedure.query(async ({ ctx }) => {
     log('connectListConnections');
 
     try {
@@ -780,7 +780,7 @@ export const marketRouter = router({
   /**
    * List available providers (public, no auth required)
    */
-  connectListProviders: lobehubSkillBaseProcedure.query(async ({ ctx }) => {
+  connectListProviders: northcxSkillBaseProcedure.query(async ({ ctx }) => {
     log('connectListProviders');
 
     try {
@@ -800,7 +800,7 @@ export const marketRouter = router({
   /**
    * List tools for a provider
    */
-  connectListTools: lobehubSkillBaseProcedure
+  connectListTools: northcxSkillBaseProcedure
     .input(z.object({ provider: z.string() }))
     .query(async ({ input, ctx }) => {
       log('connectListTools: provider=%s', input.provider);
@@ -833,7 +833,7 @@ export const marketRouter = router({
   /**
    * Refresh token for a provider
    */
-  connectRefresh: lobehubSkillWriteProcedure
+  connectRefresh: northcxSkillWriteProcedure
     .input(z.object({ provider: z.string() }))
     .mutation(async ({ input, ctx }) => {
       log('connectRefresh: provider=%s', input.provider);
@@ -856,7 +856,7 @@ export const marketRouter = router({
   /**
    * Revoke connection for a provider
    */
-  connectRevoke: lobehubSkillManageProcedure
+  connectRevoke: northcxSkillManageProcedure
     .input(z.object({ provider: z.string() }))
     .mutation(async ({ input, ctx }) => {
       log('connectRevoke: provider=%s', input.provider);

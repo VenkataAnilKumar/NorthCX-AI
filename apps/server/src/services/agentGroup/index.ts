@@ -1,6 +1,6 @@
 import { DEFAULT_AGENT_CONFIG, DEFAULT_CHAT_GROUP_CHAT_CONFIG } from '@northcx/const';
-import { type LobeChatDatabase } from '@northcx/database';
-import { type LobeAgentConfig } from '@northcx/types';
+import { type NorthCXDatabase } from '@northcx/database';
+import { type NorthCXAgentConfig } from '@northcx/types';
 import { cleanObject, merge } from '@northcx/utils';
 import { type PartialDeep } from 'type-fest';
 
@@ -28,7 +28,7 @@ export class AgentGroupService {
   private readonly agentGroupRepo: AgentGroupRepository;
 
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {
@@ -137,7 +137,7 @@ export class AgentGroupService {
     agents: T[],
   ) {
     const userDefaultAgentConfig =
-      (defaultAgentConfig as { config?: PartialDeep<LobeAgentConfig> })?.config || {};
+      (defaultAgentConfig as { config?: PartialDeep<NorthCXAgentConfig> })?.config || {};
 
     const serverDefaultAgentConfig = getServerDefaultAgentConfig();
     const baseConfig = merge(DEFAULT_AGENT_CONFIG, serverDefaultAgentConfig);

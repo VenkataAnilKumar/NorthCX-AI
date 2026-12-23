@@ -47,10 +47,10 @@ describe('EnvironmentModel', () => {
   it('creates, lists and updates environments in the owner scope', async () => {
     const env = await model.save({
       name: 'Shared GitHub',
-      repositoryUrl: 'git@github.com:lobehub/lobehub.git',
+      repositoryUrl: 'git@github.com:northcx/northcx.git',
     });
     expect(env.configuration).toEqual({
-      sources: [{ kind: 'git', url: 'https://github.com/lobehub/lobehub' }],
+      sources: [{ kind: 'git', url: 'https://github.com/northcx/northcx' }],
     });
     expect(await model.list()).toEqual([expect.objectContaining({ id: env.id })]);
     expect(await other.list()).toEqual([]);
@@ -58,7 +58,7 @@ describe('EnvironmentModel', () => {
     await model.save({
       id: env.id,
       name: 'Updated resource',
-      repositoryUrl: 'https://github.com/lobehub/new-repo',
+      repositoryUrl: 'https://github.com/northcx/new-repo',
     });
     expect((await model.list())[0].name).toBe('Updated resource');
     await expect(other.save({ id: env.id, name: 'Denied' })).rejects.toThrow('access denied');
@@ -67,24 +67,24 @@ describe('EnvironmentModel', () => {
   describe('ensureForRepository', () => {
     it('reuses the caller’s environment for the same repository', async () => {
       const created = await model.ensureForRepository({
-        name: 'lobehub/lobehub',
-        repositoryUrl: 'https://github.com/lobehub/lobehub',
+        name: 'northcx/northcx',
+        repositoryUrl: 'https://github.com/northcx/northcx',
       });
       expect(created.configuration).toMatchObject({
         kind: 'code',
-        sources: [{ kind: 'git', url: 'https://github.com/lobehub/lobehub' }],
+        sources: [{ kind: 'git', url: 'https://github.com/northcx/northcx' }],
       });
 
       const reused = await model.ensureForRepository({
         name: 'anything',
-        repositoryUrl: 'git@github.com:lobehub/lobehub.git',
+        repositoryUrl: 'git@github.com:northcx/northcx.git',
       });
       expect(reused.id).toBe(created.id);
 
       // Another member's environment is never borrowed.
       const theirs = await other.ensureForRepository({
-        name: 'lobehub/lobehub',
-        repositoryUrl: 'https://github.com/lobehub/lobehub',
+        name: 'northcx/northcx',
+        repositoryUrl: 'https://github.com/northcx/northcx',
       });
       expect(theirs.id).not.toBe(created.id);
     });
@@ -100,7 +100,7 @@ describe('EnvironmentModel', () => {
         slug: workspaceId,
       });
       const scoped = new EnvironmentModel(db, userId, workspaceId);
-      const repo = { name: 'lobehub/lobehub', repositoryUrl: 'https://github.com/lobehub/lobehub' };
+      const repo = { name: 'northcx/northcx', repositoryUrl: 'https://github.com/northcx/northcx' };
 
       const privateEnv = await scoped.ensureForRepository(repo);
       const published = await scoped.ensureForRepository({ ...repo, visibility: 'public' });
@@ -117,14 +117,14 @@ describe('EnvironmentModel', () => {
     });
 
     it('suffixes the name when another environment already holds it', async () => {
-      await model.save({ name: 'lobehub/lobehub' });
-      await model.save({ name: 'lobehub/lobehub (2)' });
+      await model.save({ name: 'northcx/northcx' });
+      await model.save({ name: 'northcx/northcx (2)' });
 
       const env = await model.ensureForRepository({
-        name: 'lobehub/lobehub',
-        repositoryUrl: 'https://github.com/lobehub/lobehub',
+        name: 'northcx/northcx',
+        repositoryUrl: 'https://github.com/northcx/northcx',
       });
-      expect(env.name).toBe('lobehub/lobehub (3)');
+      expect(env.name).toBe('northcx/northcx (3)');
     });
   });
 });

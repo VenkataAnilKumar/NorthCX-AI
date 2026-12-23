@@ -5,7 +5,7 @@ import { matchTaskRefs, parseTaskRef } from '@/database/models/task/refs';
 
 import { createTaskRuntime } from './task';
 
-vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'https://app.lobehub.com' } }));
+vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'https://app.example.com' } }));
 vi.mock('@/server/routers/lambda/task', () => ({ taskRouter: { createCaller: vi.fn() } }));
 vi.mock('@/server/services/task', () => ({ TaskService: vi.fn() }));
 

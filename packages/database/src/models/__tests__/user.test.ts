@@ -16,7 +16,7 @@ import {
   users,
   userSettings,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AGENT_TRANSFER_PENDING_OWNER_DELETE, AgentTransferJobModel } from '../agentTransferJob';
 import type { ListUsersForMemoryExtractorCursor } from '../user';
 import { UserModel, UserNotFoundError } from '../user';
@@ -24,7 +24,7 @@ import { UserModel, UserNotFoundError } from '../user';
 const userId = 'user-model-test';
 const otherUserId = 'other-user-test';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userModel = new UserModel(serverDB, userId);
 
 // Mock decryptor function

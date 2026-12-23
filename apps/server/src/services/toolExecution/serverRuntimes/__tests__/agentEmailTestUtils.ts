@@ -3,7 +3,7 @@ import type { AgentMailAddress, AgentMailAttachment } from '@northcx/types';
 import { afterEach, beforeAll, beforeEach, vi } from 'vitest';
 
 import { agentAccounts, agentInboxMessages, agents, users } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { AgentAccountService } from '@/server/services/agentIdentity';
 import { AgentInboxService } from '@/server/services/agentIdentity/inbox';
 import { AgentAccountProviderRegistry } from '@/server/services/agentIdentity/registry';
@@ -13,7 +13,7 @@ import { getServerRuntime } from '../index';
 
 export const userId = 'agent-account-tool-user';
 export const agentId = 'agent-account-tool-agent';
-export const AGENT_ADDRESS = 'toby-agent@lobe.id';
+export const AGENT_ADDRESS = 'toby-agent@mail.example.com';
 
 /** The flat shape these tests describe one inbound delivery with. */
 export interface InboundDelivery {
@@ -38,7 +38,7 @@ export interface InboundDelivery {
  * database — one user, one agent and one receive-and-send mail account — and
  * returns the helpers the tests drive it with.
  */
-export const useAgentEmailRuntime = (serverDB: LobeChatDatabase) => {
+export const useAgentEmailRuntime = (serverDB: NorthCXDatabase) => {
   const state = { accountId: '' };
 
   beforeAll(() => {

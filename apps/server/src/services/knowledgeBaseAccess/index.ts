@@ -13,7 +13,7 @@ import {
   tasks,
   workspaceMembers,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import {
   assertCanPerformResourceAction,
   type ResourceMeta,
@@ -21,7 +21,7 @@ import {
 import { getWorkspaceScopedPermissionMatches } from '@/server/services/workspacePermission';
 
 interface KnowledgeBaseAccessCtx {
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: string | null;
 }
@@ -59,7 +59,7 @@ export const assertKnowledgeBaseBrowsable = async (
  * derives the caller-relative subset for filtering.
  */
 export const getUseLevelKnowledgeBaseIds = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   workspaceId: string,
 ): Promise<string[]> => {
   const rows = await db

@@ -11,7 +11,7 @@ import { createReadableStream } from '../../core/streams/utils';
 import { AgentRuntimeErrorType } from '../../types/error';
 import type { ModelRuntimeDiagnostics } from '../../types/providerDiagnostics';
 import * as debugStreamModule from '../../utils/debugStream';
-import { experimental_buildLlama2Prompt, LobeBedrockAI } from './index';
+import { experimental_buildLlama2Prompt, NorthCXBedrockAI } from './index';
 
 const loadModelsMock = vi.hoisted(() => vi.fn().mockResolvedValue([]));
 
@@ -31,10 +31,10 @@ vi.mock('@aws-sdk/client-bedrock-runtime', async (importOriginal) => {
   };
 });
 
-let instance: LobeBedrockAI;
+let instance: NorthCXBedrockAI;
 
 beforeEach(() => {
-  instance = new LobeBedrockAI({
+  instance = new NorthCXBedrockAI({
     region: 'us-west-2',
     accessKeyId: 'test-access-key-id',
     accessKeySecret: 'test-access-key-secret',
@@ -47,20 +47,20 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-describe('LobeBedrockAI', () => {
+describe('NorthCXBedrockAI', () => {
   describe('init', () => {
     it('should correctly initialize with AWS credentials', async () => {
-      const instance = new LobeBedrockAI({
+      const instance = new NorthCXBedrockAI({
         region: 'us-west-2',
         accessKeyId: 'test-access-key-id',
         accessKeySecret: 'test-access-key-secret',
       });
-      expect(instance).toBeInstanceOf(LobeBedrockAI);
+      expect(instance).toBeInstanceOf(NorthCXBedrockAI);
       expect(instance.region).toBe('us-west-2');
     });
 
     it('should use default region if not provided', () => {
-      const instance = new LobeBedrockAI({
+      const instance = new NorthCXBedrockAI({
         accessKeyId: 'test-access-key-id',
         accessKeySecret: 'test-access-key-secret',
       });
@@ -68,22 +68,22 @@ describe('LobeBedrockAI', () => {
     });
 
     it('should correctly initialize with session token', () => {
-      const instance = new LobeBedrockAI({
+      const instance = new NorthCXBedrockAI({
         region: 'us-west-2',
         accessKeyId: 'test-access-key-id',
         accessKeySecret: 'test-access-key-secret',
         sessionToken: 'test-session-token',
       });
-      expect(instance).toBeInstanceOf(LobeBedrockAI);
+      expect(instance).toBeInstanceOf(NorthCXBedrockAI);
     });
 
     it('should correctly initialize with API key authentication', async () => {
-      const instance = new LobeBedrockAI({
+      const instance = new NorthCXBedrockAI({
         apiKey: 'test-bedrock-api-key',
         region: 'us-west-2',
       });
 
-      expect(instance).toBeInstanceOf(LobeBedrockAI);
+      expect(instance).toBeInstanceOf(NorthCXBedrockAI);
       expect(instance.region).toBe('us-west-2');
       await expect(instance['client'].config.authSchemePreference()).resolves.toEqual([
         'httpBearerAuth',
@@ -94,7 +94,7 @@ describe('LobeBedrockAI', () => {
     });
     it('should throw InvalidBedrockCredentials if accessKeyId is missing', () => {
       expect(() => {
-        new LobeBedrockAI({
+        new NorthCXBedrockAI({
           accessKeySecret: 'test-access-key-secret',
         });
       }).toThrow(
@@ -106,7 +106,7 @@ describe('LobeBedrockAI', () => {
 
     it('should throw InvalidBedrockCredentials if accessKeySecret is missing', () => {
       expect(() => {
-        new LobeBedrockAI({
+        new NorthCXBedrockAI({
           accessKeyId: 'test-access-key-id',
         });
       }).toThrow(
@@ -118,7 +118,7 @@ describe('LobeBedrockAI', () => {
 
     it('should throw InvalidBedrockCredentials if both credentials are missing', () => {
       expect(() => {
-        new LobeBedrockAI({});
+        new NorthCXBedrockAI({});
       }).toThrow(
         expect.objectContaining({
           errorType: AgentRuntimeErrorType.InvalidBedrockCredentials,
@@ -300,7 +300,7 @@ describe('LobeBedrockAI', () => {
 
       it('should omit disabled thinking when the mapped Bedrock id always thinks', async () => {
         // Sonnet 5 accepts `disabled`; a channel redirect to Sonnet 5.5 rejects it with a 400.
-        const mappedInstance = new LobeBedrockAI({
+        const mappedInstance = new NorthCXBedrockAI({
           accessKeyId: 'test-access-key-id',
           accessKeySecret: 'test-access-key-secret',
           modelIdMapping: { 'claude-sonnet-5': 'global.anthropic.claude-sonnet-5-5' },
@@ -326,7 +326,7 @@ describe('LobeBedrockAI', () => {
       it('should drop assistant prefill when a logical id maps to a Claude 5 Bedrock id', async () => {
         // The channel modelIdMapping resolves the actually-sent Bedrock model
         // id; the prefill guard must follow it, not the logical id.
-        const mappedInstance = new LobeBedrockAI({
+        const mappedInstance = new NorthCXBedrockAI({
           accessKeyId: 'test-access-key-id',
           accessKeySecret: 'test-access-key-secret',
           modelIdMapping: { 'my-router-model': 'global.anthropic.claude-opus-5' },
@@ -401,7 +401,7 @@ describe('LobeBedrockAI', () => {
             {
               content: 'Here is my response.',
               model: 'deepseek-v4-pro',
-              provider: 'lobehub',
+              provider: 'northcx',
               reasoning: {
                 content: 'DeepSeek reasoning',
                 signature: '340acffe-0000-4000-8000-000000000000',
@@ -823,7 +823,7 @@ describe('LobeBedrockAI', () => {
 
         it('should resolve Claude model IDs from channel modelIdMapping', async () => {
           // Arrange
-          const mappedInstance = new LobeBedrockAI({
+          const mappedInstance = new NorthCXBedrockAI({
             region: 'us-east-1',
             accessKeyId: 'test-access-key-id',
             accessKeySecret: 'test-access-key-secret',
@@ -1158,7 +1158,7 @@ describe('LobeBedrockAI', () => {
     });
 
     it('should resolve generateObject model IDs from channel modelIdMapping', async () => {
-      const mappedInstance = new LobeBedrockAI({
+      const mappedInstance = new NorthCXBedrockAI({
         region: 'us-east-1',
         accessKeyId: 'test-access-key-id',
         accessKeySecret: 'test-access-key-secret',
@@ -1205,7 +1205,7 @@ describe('LobeBedrockAI', () => {
     it('should drop assistant prefill in generateObject when a logical id maps to Claude 5', async () => {
       // The prefill guard must follow the resolved Bedrock model id, not the
       // logical alias the channel mapping hides it behind.
-      const mappedInstance = new LobeBedrockAI({
+      const mappedInstance = new NorthCXBedrockAI({
         accessKeyId: 'test-access-key-id',
         accessKeySecret: 'test-access-key-secret',
         modelIdMapping: { 'my-router-model': 'global.anthropic.claude-opus-5' },

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { randomUUID } from 'node:crypto';
 
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import {
   agents,
   files,
@@ -22,7 +22,7 @@ import {
 } from '@/server/routers/lambda/__tests__/integration/setup';
 import { ProjectReviewService } from '@/server/services/projectReview';
 
-let serverDB: LobeChatDatabase;
+let serverDB: NorthCXDatabase;
 
 const mocks = vi.hoisted(() => ({ submit: vi.fn(), upload: vi.fn(), uploaderId: '' }));
 
@@ -35,13 +35,13 @@ vi.mock('@/libs/oidc-provider/jwt', () => ({
       return {
         acceptanceId: target.slice(4),
         acceptanceOrigin: origin,
-        clientId: 'lobehub-acceptance',
+        clientId: 'northcx-acceptance',
         expiresAt: 2_000_000_000,
         userId,
       };
     }
     return {
-      clientId: 'lobehub-acceptance',
+      clientId: 'northcx-acceptance',
       expiresAt: 2_000_000_000,
       site: { origin, siteId: target },
       userId,
@@ -300,7 +300,7 @@ describe('review rounds on a site', () => {
 
   it('submits the round as the signed-in reviewer and returns it submitted', async () => {
     const { body: draft } = await start(memberId);
-    mocks.submit.mockImplementationOnce(async (db: LobeChatDatabase, _actor, reviewId) => {
+    mocks.submit.mockImplementationOnce(async (db: NorthCXDatabase, _actor, reviewId) => {
       const { AcceptanceReviewModel } = await import('@/database/models/acceptanceReview');
       await new AcceptanceReviewModel(db).markSubmitted(reviewId);
       return { operationId: 'op', taskId: 'task' };

@@ -33,7 +33,7 @@ import { asArray } from './shared';
 
 type Props = Record<string, any>;
 
-export const CHART_CLASS = 'lobe-canvas-chart';
+export const CHART_CLASS = 'northcx-canvas-chart';
 
 const usePaletteColors = (names: unknown): string[] | undefined => {
   const theme = useTheme() as unknown as Record<string, string>;
@@ -203,9 +203,9 @@ const Sankey = memo<{ props: Props }>(({ props }) => (
 ));
 
 export const chartViews: Record<string, CanvasView> = {
-  'lobe-area-chart': ({ props }) => <Area props={props} />,
-  'lobe-bar-chart': ({ props }) => <Bar props={props} />,
-  'lobe-candlestick-chart': ({ props }) => (
+  'northcx-area-chart': ({ props }) => <Area props={props} />,
+  'northcx-bar-chart': ({ props }) => <Bar props={props} />,
+  'northcx-candlestick-chart': ({ props }) => (
     <CandlestickChart
       {...heading(props)}
       className={CHART_CLASS}
@@ -215,8 +215,8 @@ export const chartViews: Record<string, CanvasView> = {
       variant={'a2ui'}
     />
   ),
-  'lobe-category-bar': ({ props }) => <CategoryBarView props={props} />,
-  'lobe-gauge': ({ props }) => (
+  'northcx-category-bar': ({ props }) => <CategoryBarView props={props} />,
+  'northcx-gauge': ({ props }) => (
     <GaugeChart
       {...chartFormat(props)}
       className={CHART_CLASS}
@@ -228,9 +228,9 @@ export const chartViews: Record<string, CanvasView> = {
       variant={'a2ui'}
     />
   ),
-  'lobe-sankey-chart': ({ props }) => <Sankey props={props} />,
-  'lobe-treemap': ({ props }) => <Treemap props={props} />,
-  'lobe-bar-list': ({ props }) => (
+  'northcx-sankey-chart': ({ props }) => <Sankey props={props} />,
+  'northcx-treemap': ({ props }) => <Treemap props={props} />,
+  'northcx-bar-list': ({ props }) => (
     <Framed props={props}>
       <BarList
         data={asArray(props.data)}
@@ -238,16 +238,16 @@ export const chartViews: Record<string, CanvasView> = {
       />
     </Framed>
   ),
-  'lobe-donut-chart': ({ props }) => <Donut props={props} />,
-  'lobe-funnel-chart': ({ props }) => (
+  'northcx-donut-chart': ({ props }) => <Donut props={props} />,
+  'northcx-funnel-chart': ({ props }) => (
     <Framed props={props}>
       <FunnelChart data={asArray(props.data)} />
     </Framed>
   ),
-  'lobe-heatmap': ({ props }) => <Heatmap props={props} />,
-  'lobe-line-chart': ({ props }) => <Line props={props} />,
-  'lobe-radar-chart': ({ props }) => <Radar props={props} />,
-  'lobe-scatter-chart': ({ props }) => <Scatter props={props} />,
-  'lobe-spark-chart': ({ props }) => <Spark props={props} />,
-  'lobe-tracker': ({ props }) => <TrackerView props={props} />,
+  'northcx-heatmap': ({ props }) => <Heatmap props={props} />,
+  'northcx-line-chart': ({ props }) => <Line props={props} />,
+  'northcx-radar-chart': ({ props }) => <Radar props={props} />,
+  'northcx-scatter-chart': ({ props }) => <Scatter props={props} />,
+  'northcx-spark-chart': ({ props }) => <Spark props={props} />,
+  'northcx-tracker': ({ props }) => <TrackerView props={props} />,
 };

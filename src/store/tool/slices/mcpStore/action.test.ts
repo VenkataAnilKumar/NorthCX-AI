@@ -1,5 +1,5 @@
 import { type PluginItem } from '@lobehub/market-sdk';
-import type * as LobechatConstModule from '@northcx/const';
+import type * as NorthCXConstModule from '@northcx/const';
 import { type ToolManifest } from '@northcx/types';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -71,7 +71,7 @@ const bootstrapToolStoreWithDesktop = async (isDesktopEnv: boolean) => {
   vi.resetModules();
 
   vi.doMock('@northcx/const', async () => {
-    const actual = await vi.importActual<typeof LobechatConstModule>('@northcx/const');
+    const actual = await vi.importActual<typeof NorthCXConstModule>('@northcx/const');
     return {
       ...actual,
       isDesktop: isDesktopEnv,

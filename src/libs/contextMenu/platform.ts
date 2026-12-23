@@ -1,5 +1,5 @@
-export type LobeEnv = NonNullable<Window['lobeEnv']>;
+export type NorthCXEnv = NonNullable<Window['northcxEnv']>;
 
-export const getDesktopEnv = (): LobeEnv | undefined => window.lobeEnv;
+export const getDesktopEnv = (): NorthCXEnv | undefined => window.northcxEnv;
 
 export const isDarwinDesktop = (): boolean => getDesktopEnv()?.platform === 'darwin';

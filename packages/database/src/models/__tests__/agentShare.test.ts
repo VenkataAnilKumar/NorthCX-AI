@@ -5,10 +5,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getTestDB } from '../../core/getTestDB';
 import type { AgentShareConfig } from '../../schemas';
 import { agents, agentShares, topics, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AgentShareModel } from '../agentShare';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'agent-share-test-user';
 const otherUserId = 'agent-share-test-other-user';
@@ -49,7 +49,7 @@ describe('AgentShareModel', () => {
           description: 'Shareable agent',
           id: agentId,
           name: 'Shareable Agent',
-          plugins: ['mcp-pinned', { identifier: 'lobe-calculator', mode: 'disabled' }],
+          plugins: ['mcp-pinned', { identifier: 'northcx-calculator', mode: 'disabled' }],
           // Explicit (the column defaults to random words): `create` seeds the
           // share slug from it, so tests below can assert the exact value.
           slug: 'shareable-agent',
@@ -728,7 +728,7 @@ describe('AgentShareModel', () => {
         agentDescription: 'Shareable agent',
         agentId,
         agentName: 'Shareable Agent',
-        agentPlugins: ['mcp-pinned', { identifier: 'lobe-calculator', mode: 'disabled' }],
+        agentPlugins: ['mcp-pinned', { identifier: 'northcx-calculator', mode: 'disabled' }],
         agentTitle: 'Shareable Agent Title',
         ownerId: userId,
         shareConfig: expect.objectContaining({ maxMessagesPerVisitor: 100 }),
@@ -939,7 +939,7 @@ describe('AgentShareModel', () => {
     // Counts only this share's upload lock: other test files run in parallel against the same
     // database and hold advisory locks of their own, so a database-wide count is flaky. A bigint
     // advisory key is stored as its high (`classid`) and low (`objid`) 32 bits.
-    const heldUploadLocks = async (db: LobeChatDatabase, shareId: string) => {
+    const heldUploadLocks = async (db: NorthCXDatabase, shareId: string) => {
       const { rows } = await db.execute(
         sql`SELECT count(*)::int AS held FROM pg_locks
           WHERE locktype = 'advisory' AND objsubid = 1

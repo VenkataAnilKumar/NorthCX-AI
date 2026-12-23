@@ -2,10 +2,10 @@
 import { eq, sql } from 'drizzle-orm';
 
 import { messages, topics, userMemories, userMemoriesPreferences } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 export class UserMemoryPreferenceModel {
-  constructor(private readonly db: LobeChatDatabase) {}
+  constructor(private readonly db: NorthCXDatabase) {}
 
   async delete(id: string) {
     return this.db.transaction(async (tx) => {

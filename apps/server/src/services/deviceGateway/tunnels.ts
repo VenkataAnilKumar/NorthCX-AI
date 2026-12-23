@@ -3,11 +3,11 @@ import debug from 'debug';
 
 import { gatewayEnv } from '@/envs/gateway';
 
-const log = debug('lobe-server:device-tunnels');
+const log = debug('northcx-server:device-tunnels');
 
 /**
  * Tunnel links: an opaque slug that makes one loopback port on one device
- * reachable at `https://<port>--<slug>.lobe.sh/`.
+ * reachable at `https://<port>--<slug>.tunnel.example.com/`.
  *
  * Separate from {@link DeviceGateway} because nothing here talks to a device —
  * these calls manage the gateway's own registry. Ownership is enforced on this
@@ -23,7 +23,7 @@ export interface TunnelLink {
   createdAt: number;
   deviceId: string;
   expiresAt?: number;
-  /** `<port>--<slug>.lobe.sh` */
+  /** `<port>--<slug>.tunnel.example.com` */
   hostname: string;
   port: number;
   slug: string;

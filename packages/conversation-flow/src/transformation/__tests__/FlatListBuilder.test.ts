@@ -108,7 +108,7 @@ describe('FlatListBuilder', () => {
               apiName: 'callAgent',
               arguments: '{"agentId":"target-agent"}',
               id: 'call-agent-1',
-              identifier: 'lobe-agent-management',
+              identifier: 'northcx-agent-management',
               type: 'default',
             },
           ],

@@ -104,7 +104,7 @@ export async function readLocalFile({
       // A file that cannot be opened is not fatal here; loadFile reports the
       // real IO error. Anything without an errno code is a defect in the
       // sniffer itself, and swallowing it silently disables binary detection
-      // (lobehub/lobehub#19934), so report it instead.
+      // (northcx/northcx#19934), so report it instead.
       if (!(error as NodeJS.ErrnoException).code) {
         return buildErrorResult(
           filePath,

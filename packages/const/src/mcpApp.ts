@@ -134,8 +134,8 @@ const securityMetaKeys = (enabled: boolean) =>
   enabled
     ? ['ui', 'openai/widgetCSP', 'openai/widgetDomain', 'openai/widgetPrefersBorder']
     : ['ui'];
-/** Display preferences only (`openai/ui`, `lobehub/ui`): filled key by key. */
-const displayMetaKeys = (enabled: boolean) => (enabled ? ['openai/ui', 'lobehub/ui'] : []);
+/** Display preferences only (`openai/ui`, `northcx/ui`): filled key by key. */
+const displayMetaKeys = (enabled: boolean) => (enabled ? ['openai/ui', 'northcx/ui'] : []);
 
 const pickMeta = (item: UiResourceItem | undefined, keys: readonly string[]) => {
   const meta = item?._meta as Record<string, unknown> | undefined;

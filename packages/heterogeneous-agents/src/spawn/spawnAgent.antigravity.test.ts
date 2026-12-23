@@ -37,7 +37,7 @@ describe('spawnAgent — Antigravity', () => {
       agentType: 'antigravity',
       command: 'agy',
       cwd: process.cwd(),
-      env: { LOBEHUB_CONNECT_SERVICE: '1', SSH_CONNECTION: '1 2 3 4' },
+      env: { NORTHCX_CONNECT_SERVICE: '1', SSH_CONNECTION: '1 2 3 4' },
       extraArgs: ['--model', 'gemini-4-neon-xhigh'],
       operationId: 'op-1',
       prompt: 'hello',

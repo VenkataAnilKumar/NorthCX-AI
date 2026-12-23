@@ -10,7 +10,7 @@ import {
 } from '@/server/services/enterpriseKnowledge/contentAccess';
 import { FileService } from '@/server/services/file';
 
-const log = debug('lobe-file:proxy');
+const log = debug('northcx-file:proxy');
 
 type Params = Promise<{ id: string }>;
 

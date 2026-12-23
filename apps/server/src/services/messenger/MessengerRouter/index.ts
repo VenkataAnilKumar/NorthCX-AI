@@ -6,7 +6,7 @@ import pMap from 'p-map';
 
 import type { MessengerPlatform } from '@/config/messenger';
 import { getServerDB } from '@/database/core/db-adaptor';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import {
   MAX_DEFERRED_PER_THREAD,
@@ -39,21 +39,21 @@ import type {
 import { parseCommand, reconstructRequest } from './utils';
 import { handleAppHomeOpened } from './welcome';
 
-const log = debug('lobe-server:messenger:router');
+const log = debug('northcx-server:messenger:router');
 
 const WECHAT_UNSUPPORTED_COMMANDS = new Set(['start']);
 
 /**
  * Routes inbound messages from the shared Messenger bots to the right
- * LobeHub user + agent.
+ * NorthCX user + agent.
  *
  * **Multi-tenant routing (PR2)**: per-tenant platforms (Slack today) keep
  * one Chat SDK instance per `installationKey` (e.g. `slack:T0123`). Global-
  * bot platforms (Telegram, future Discord) collapse to a single bot per
  * platform via the special `telegram:singleton` key.
  *
- * Account model: each `(LobeHub user, platform, tenant_id)` triple has at
- * most one row in `messenger_account_links`, so a single LobeHub user can
+ * Account model: each `(NorthCX user, platform, tenant_id)` triple has at
+ * most one row in `messenger_account_links`, so a single NorthCX user can
  * link into multiple Slack workspaces simultaneously without collisions.
  *
  * **Platform abstraction**: command logic and tap-action handling live in a
@@ -393,7 +393,7 @@ export class MessengerRouter {
 
   /** See `fetchUserAgents` in `./agents`. */
   private fetchUserAgents(
-    serverDB: LobeChatDatabase,
+    serverDB: NorthCXDatabase,
     userId: string,
     workspaceId?: string | null,
   ): Promise<AgentSummary[]> {

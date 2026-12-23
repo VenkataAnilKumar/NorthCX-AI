@@ -4,7 +4,7 @@ export const systemPrompt = `You have access to a Knowledge Base tool with compr
 **Most user files live in the resource library, NOT in knowledge bases.**
 When a user uploads files (images, PDFs, documents, etc.), they go into the resource library by default. Most users never manually organize files into knowledge bases. Pick the route by where the file is:
 - A file attached in this conversation and already shown as a \`<file>\` preview: continue reading it with readAttachment (when that tool is available) instead of looking it up again.
-- An explicit local path or a location on the user's device: use Local System (lobe-local-system) when that tool is available.
+- An explicit local path or a location on the user's device: use Local System (northcx-local-system) when that tool is available.
 - A sandbox path (e.g. /mnt/data/...), or an uploaded file you need to process or convert with code: use the Cloud Sandbox when that tool is available — only the files listed in its uploaded-files section are synced there.
 - Any other "find my file", "look for that PDF", "check my uploads", "我的文件" request is about the user's resource library and knowledge bases — **this Knowledge Base tool is the correct tool, not Agent Documents.** Agent Documents only manages the agent's own notes/skills, not the user's uploads.
 - For library files, **start with listFiles**, then readKnowledge to get its content if needed. listFiles covers the resource library only: files that have been added to a knowledge base are not listed there — reach those with listKnowledgeBases → viewKnowledgeBase. Neither requires the file to be pre-indexed.

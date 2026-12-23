@@ -7,7 +7,7 @@ import { GoalGraphModel } from '@/database/models/goalGraph';
 import { GoalRepository } from '@/database/repositories/goal';
 import { goals } from '@/database/schemas/goal';
 import { goalSubscriptions } from '@/database/schemas/goalSubscription';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { scheduleGoalAdvance } from './scheduler';
 import { planningInterval } from './subscriptionPolicy';
@@ -35,7 +35,7 @@ export const goalWakeEventSchema = z
 /** The Goal receipt owns waiting; queue messages only request another check. */
 export class GoalWaitService {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}
@@ -49,7 +49,7 @@ export class GoalWaitService {
   // The sweep also recovers lost callbacks after the deadline.
   schedule = async (goalId: string, delay: number) => {
     const bounded = await this.db.transaction(async (tx) => {
-      const db = tx as unknown as LobeChatDatabase;
+      const db = tx as unknown as NorthCXDatabase;
       const goal = await new GoalRepository(db, this.userId, this.workspaceId).lockById(goalId);
       if (!goal || !['planning', 'running'].includes(goal.status)) return delay;
       const subs = await db
@@ -91,7 +91,7 @@ export class GoalWaitService {
     });
   };
 
-  private save = async (db: LobeChatDatabase, goalId: string, state: GoalManagerState) => {
+  private save = async (db: NorthCXDatabase, goalId: string, state: GoalManagerState) => {
     await db
       .update(goals)
       .set({

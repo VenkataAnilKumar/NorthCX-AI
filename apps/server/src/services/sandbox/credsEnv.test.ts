@@ -34,7 +34,7 @@ describe('CREDS_ENV_MERGE_COMMAND', () => {
 
   it('keeps variables from an earlier injection after a later one rewrites the file', () => {
     marketWrites([
-      '# LOBEHUB_DATABASE_URL=po******db',
+      '# NORTHCX_DATABASE_URL=po******db',
       '# CLOUD_DATABASE_URL=po******db',
       '# MARKET_DATABASE_URL=po******db',
     ]);
@@ -44,7 +44,7 @@ describe('CREDS_ENV_MERGE_COMMAND', () => {
     runMerge();
 
     expect(listing()).toEqual([
-      '# LOBEHUB_DATABASE_URL=******',
+      '# NORTHCX_DATABASE_URL=******',
       '# CLOUD_DATABASE_URL=******',
       '# MARKET_DATABASE_URL=******',
       '# DEEPSEEK_API_KEY=******',

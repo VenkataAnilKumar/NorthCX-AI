@@ -142,7 +142,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-// lobehub#24202: the run finished on the server, but its `agent_runtime_end`
+// northcx#24202: the run finished on the server, but its `agent_runtime_end`
 // never reached a socket that stayed open. No loss signal fired, so the silent-end
 // reconcile never ran and the topic showed "Task is running on the server" until a
 // full reload.

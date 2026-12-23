@@ -4,7 +4,7 @@ import debug from 'debug';
 
 import { BaseSystemRoleProvider } from '../base/BaseSystemRoleProvider';
 import { ToolNameResolver } from '../engine/tools';
-import type { LobeToolManifest } from '../engine/tools/types';
+import type { NorthCXToolManifest } from '../engine/tools/types';
 import type { PipelineContext, ProcessorOptions } from '../types';
 
 declare module '../types' {
@@ -28,7 +28,7 @@ export interface ToolSystemRoleConfig {
   /** Function to check if function calling is supported */
   isCanUseFC: (model: string, provider: string) => boolean | undefined;
   /** Tool manifests with systemRole and API definitions */
-  manifests?: LobeToolManifest[];
+  manifests?: NorthCXToolManifest[];
   /** Model name */
   model: string;
   /** Provider name */
@@ -43,11 +43,13 @@ export interface ToolSystemRoleConfig {
  * predicate, whether an activation tool result's full documentation is already
  * carried by the system prompt and can therefore be trimmed from history.
  */
-export const selectToolPromptManifests = (manifests?: LobeToolManifest[]): LobeToolManifest[] =>
+export const selectToolPromptManifests = (
+  manifests?: NorthCXToolManifest[],
+): NorthCXToolManifest[] =>
   (manifests ?? []).filter((manifest) => manifest.api.length > 0 || manifest.systemRole);
 
 /** The prompt entry a manifest contributes to the tool instructions. */
-export const toToolPrompt = (manifest: LobeToolManifest): Tool => {
+export const toToolPrompt = (manifest: NorthCXToolManifest): Tool => {
   const toolNameResolver = new ToolNameResolver();
 
   return {
@@ -63,7 +65,7 @@ export const toToolPrompt = (manifest: LobeToolManifest): Tool => {
 };
 
 /** Render the same tool definitions in the initial prompt and after discovery. */
-export const renderToolInstructions = (manifests: LobeToolManifest[]): string =>
+export const renderToolInstructions = (manifests: NorthCXToolManifest[]): string =>
   pluginPrompts({ tools: selectToolPromptManifests(manifests).map(toToolPrompt) });
 
 /**

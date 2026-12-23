@@ -4,13 +4,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { agents, goalEvents, goalNodes, users, works, workVersions } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { GoalModel } from '../goal';
 import { GoalGraphModel } from '../goalGraph';
 import { TaskModel } from '../task';
 import { createProxyTestDB } from './_proxyTestDB';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'goal-graph-coverage-user';
 const otherUserId = 'goal-graph-coverage-other';
 
@@ -36,7 +36,7 @@ const createWorkVersion = async (ownerId: string, metadata?: Record<string, unkn
     .insert(works)
     .values({
       resourceType: 'task',
-      toolIdentifier: 'lobe-task',
+      toolIdentifier: 'northcx-task',
       toolName: 'createTask',
       type: 'task',
       userId: ownerId,
@@ -48,7 +48,7 @@ const createWorkVersion = async (ownerId: string, metadata?: Record<string, unkn
     .values({
       changeType: 'created',
       metadata,
-      toolIdentifier: 'lobe-task',
+      toolIdentifier: 'northcx-task',
       toolName: 'createTask',
       version: 1,
       workId: work.id,

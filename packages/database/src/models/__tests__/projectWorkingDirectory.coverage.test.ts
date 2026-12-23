@@ -15,7 +15,7 @@ import {
   topics,
   users,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import {
   normalizeProjectDirectory,
   ProjectWorkingDirectoryModel,
@@ -24,7 +24,7 @@ import {
 const userId = 't863-proj-dir-user';
 const projectId = 't863-proj-dir-project';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const model = new ProjectWorkingDirectoryModel(serverDB, userId);
 

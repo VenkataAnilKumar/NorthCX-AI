@@ -3,7 +3,7 @@ import debug from 'debug';
 import { z } from 'zod';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { router } from '@/libs/trpc/lambda';
 import { findOwnLiveRuns } from '@/server/services/aiAgent/steerQueue/liveRuns';
 import { parkStoppedTaskRun } from '@/server/services/taskLifecycle/reconcileInterrupted';
@@ -15,7 +15,7 @@ import {
 } from './guards';
 import { aiAgentWriteProcedure } from './procedures';
 
-const log = debug('lobe-server:ai-agent-router');
+const log = debug('northcx-server:ai-agent-router');
 
 /** What `interruptTask` answers; `running` / `stopped` are set when it stopped a whole topic. */
 type InterruptTaskResult = {
@@ -39,7 +39,7 @@ const isConfirmedStop = (result: { deviceCancellationConfirmed?: boolean; succes
  * it. A failure only defers to that sweep; the stop itself already succeeded.
  */
 const parkStoppedRun = async (
-  ctx: { serverDB: LobeChatDatabase; userId: string; workspaceId?: string | null },
+  ctx: { serverDB: NorthCXDatabase; userId: string; workspaceId?: string | null },
   operationId: string,
   topicId?: string,
 ) => {

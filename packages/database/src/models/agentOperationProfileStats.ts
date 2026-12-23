@@ -5,7 +5,7 @@ import { today } from '@/utils/time';
 
 import { agents } from '../schemas/agent';
 import { agentOperations } from '../schemas/agentOperations';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 import { buildWorkspaceWhere } from '../utils/workspace';
 
 /** Aggregates come back as numeric strings (or numbers), and NULL over no rows. */
@@ -37,7 +37,7 @@ const toNumber = (value: number | string | null | undefined): number | null => {
  * the plain wall clock; it starts excluding approval waits once that field is written.
  */
 export const getAgentProfileStats = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   owner: { userId: string; workspaceId?: string },
   agentId: string,
 ): Promise<AgentProfileStats> => {

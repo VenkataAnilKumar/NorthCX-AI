@@ -1,6 +1,6 @@
 import { resolveSubAgentChatConfig } from '@northcx/const';
 import type { AgentConfigResolverContext } from '@northcx/mecha';
-import type { ConversationMode, LobeAgentChatConfig } from '@northcx/types';
+import type { ConversationMode, NorthCXAgentChatConfig } from '@northcx/types';
 
 import { resolveAgentConfig } from '@/services/chat/mecha';
 
@@ -11,7 +11,7 @@ export const resolveClientRunConfig = ({
   modelOverride,
   chatConfigOverride,
 }: {
-  chatConfigOverride?: Partial<LobeAgentChatConfig> | null;
+  chatConfigOverride?: Partial<NorthCXAgentChatConfig> | null;
   context: AgentConfigResolverContext;
   conversationMode?: ConversationMode;
   modelOverride?: { model: string; provider: string };

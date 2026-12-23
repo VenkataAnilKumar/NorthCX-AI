@@ -51,7 +51,7 @@ vi.mock('@/server/services/contextReplay/toolDispatch', () => ({
 }));
 
 vi.mock('@/envs/app', () => ({
-  appEnv: { APP_URL: 'https://app.lobehub.com' },
+  appEnv: { APP_URL: 'https://app.example.com' },
 }));
 
 vi.mock('@/server/services/market', () => ({
@@ -337,8 +337,8 @@ describe('buildServerCallLlmContext - workspace context', () => {
   it('injects the app origin and workspace slug when the run is workspace-scoped', async () => {
     workspaceFindByIdMock.mockResolvedValue({
       id: 'workspace-1',
-      name: 'LobeHub Team',
-      slug: 'lobehub',
+      name: 'NorthCX Team',
+      slug: 'northcx',
     });
 
     await buildServerCallLlmContext({
@@ -354,8 +354,8 @@ describe('buildServerCallLlmContext - workspace context', () => {
     expect(serverMessagesEngineMock).toHaveBeenCalledWith(
       expect.objectContaining({
         workspaceContext: {
-          appUrl: 'https://app.lobehub.com',
-          workspace: { slug: 'lobehub' },
+          appUrl: 'https://app.example.com',
+          workspace: { slug: 'northcx' },
         },
       }),
     );
@@ -377,7 +377,7 @@ describe('buildServerCallLlmContext - workspace context', () => {
     expect(serverMessagesEngineMock).toHaveBeenCalledWith(
       expect.objectContaining({
         workspaceContext: {
-          appUrl: 'https://app.lobehub.com',
+          appUrl: 'https://app.example.com',
           workspace: { slug: 'acme' },
         },
       }),
@@ -396,7 +396,7 @@ describe('buildServerCallLlmContext - workspace context', () => {
 
     expect(workspaceFindByIdMock).not.toHaveBeenCalled();
     expect(serverMessagesEngineMock).toHaveBeenCalledWith(
-      expect.objectContaining({ workspaceContext: { appUrl: 'https://app.lobehub.com' } }),
+      expect.objectContaining({ workspaceContext: { appUrl: 'https://app.example.com' } }),
     );
   });
 

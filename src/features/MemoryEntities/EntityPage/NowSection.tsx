@@ -22,7 +22,7 @@ const styles = stylex.create({
   },
   placeholder: {
     color: cssVar.colorTextTertiary,
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
   },
   foot: {
     alignItems: 'center',

@@ -4,7 +4,7 @@ import type { VerifyCheckResultMetadata, VerifyRunMetadata } from '@northcx/type
 import { GoalModel } from '@/database/models/goal';
 import { VerifyEvidenceModel } from '@/database/models/verifyEvidence';
 import { VerifyRunModel } from '@/database/models/verifyRun';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { AcceptanceService, buildAcceptanceCheckUnion } from './acceptanceService';
 import { mapWithConcurrency } from './concurrency';
@@ -35,7 +35,7 @@ const namedBlocker = (error: unknown): string | undefined => {
 
 /** Called under the verify run's task-drive claim, before completing a Goal task. */
 export const reviewGoalDelivery = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   taskId: string,
   operationId: string,

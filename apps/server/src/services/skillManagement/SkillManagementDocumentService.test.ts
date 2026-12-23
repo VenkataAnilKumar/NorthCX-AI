@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { LobeChatDatabase, Transaction } from '@northcx/database';
+import type { NorthCXDatabase, Transaction } from '@northcx/database';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
@@ -279,7 +279,7 @@ const createService = () => {
     {
       transaction: async <T>(callback: (trx: Transaction) => Promise<T>) =>
         callback({} as Transaction),
-    } as LobeChatDatabase,
+    } as NorthCXDatabase,
     'user-1',
     undefined,
     {

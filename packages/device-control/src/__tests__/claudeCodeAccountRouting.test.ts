@@ -38,7 +38,7 @@ describe('resolveClaudeAccountSpawnEnv', () => {
     });
 
     expect(result).toEqual({
-      env: { CLAUDE_CONFIG_DIR: '/profiles/a', LOBEHUB_ROUTED_ACCOUNT_ID: 'acc-a' },
+      env: { CLAUDE_CONFIG_DIR: '/profiles/a', NORTHCX_ROUTED_ACCOUNT_ID: 'acc-a' },
       kind: 'spawn',
     });
     expect(prepareLogin).toHaveBeenCalledWith('acc-a');
@@ -50,7 +50,7 @@ describe('resolveClaudeAccountSpawnEnv', () => {
         inheritedEnv: {},
         listLogins: async () => [login('acc-a')],
       }),
-    ).toEqual({ env: { LOBEHUB_ROUTED_ACCOUNT_ID: 'acc-a' }, kind: 'spawn' });
+    ).toEqual({ env: { NORTHCX_ROUTED_ACCOUNT_ID: 'acc-a' }, kind: 'spawn' });
   });
 
   it('rejects a pin this device holds no login for, naming the account', async () => {
@@ -83,7 +83,7 @@ describe('resolveClaudeAccountSpawnEnv', () => {
         listLogins: async () => [login('acc-c'), login('acc-b', '/profiles/b')],
       }),
     ).toEqual({
-      env: { CLAUDE_CONFIG_DIR: '/profiles/b', LOBEHUB_ROUTED_ACCOUNT_ID: 'acc-b' },
+      env: { CLAUDE_CONFIG_DIR: '/profiles/b', NORTHCX_ROUTED_ACCOUNT_ID: 'acc-b' },
       kind: 'spawn',
     });
   });
@@ -107,7 +107,7 @@ describe('resolveClaudeAccountSpawnEnv', () => {
     });
 
     expect(result).toEqual({
-      env: { CLAUDE_CONFIG_DIR: '/profiles/b', LOBEHUB_ROUTED_ACCOUNT_ID: 'acc-b' },
+      env: { CLAUDE_CONFIG_DIR: '/profiles/b', NORTHCX_ROUTED_ACCOUNT_ID: 'acc-b' },
       kind: 'spawn',
     });
   });
@@ -118,7 +118,7 @@ describe('resolveClaudeAccountSpawnEnv', () => {
       listLogins: async () => [login('acc-a')],
     });
 
-    expect(result).toEqual({ env: { LOBEHUB_ROUTED_ACCOUNT_ID: 'acc-a' }, kind: 'spawn' });
+    expect(result).toEqual({ env: { NORTHCX_ROUTED_ACCOUNT_ID: 'acc-a' }, kind: 'spawn' });
   });
 
   it('names no account when no candidate is signed in here', async () => {

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { getTestDB } from '@northcx/database/test-utils';
 import {
   LINEAR_DEFAULT_IMPORT_STATE_TYPES,
@@ -52,7 +52,7 @@ const TOKEN = 'token';
 const TEAM = 'team-1';
 
 // Module-level: the first call migrates a fresh database.
-const db: LobeChatDatabase = await getTestDB();
+const db: NorthCXDatabase = await getTestDB();
 
 const issue = (overrides: Partial<LinearIssue> & { id: string }): LinearIssue => ({
   description: `Body of ${overrides.id}`,
@@ -133,7 +133,7 @@ describe('LinearIssueSyncService (real PostgreSQL)', () => {
     expect(all).toHaveLength(1);
   });
 
-  it('keeps a task edited in LobeHub instead of overwriting it', async () => {
+  it('keeps a task edited in NorthCX instead of overwriting it', async () => {
     serve([issue({ id: '1' })]);
     const service = new LinearIssueSyncService(db, userId);
     await service.syncByFilter(TOKEN, { ...filter, stateTypes: [...filter.stateTypes] });
@@ -169,24 +169,24 @@ describe('LinearIssueSyncService (real PostgreSQL)', () => {
   });
 
   it('closes the task of a project issue that lives in another team than the filter', async () => {
-    // A project linked to teams PKG and LOBE whose issues all live in LOBE,
+    // A project linked to teams PKG and NORTHCX whose issues all live in NORTHCX,
     // synced through a rule that names PKG.
     const projectFilter = {
       linearProjectId: 'project-1',
       stateTypes: [...filter.stateTypes],
       teamId: 'team-pkg',
     };
-    const project = { id: 'project-1', name: 'LobeHub Model' };
-    const lobeIssue = issue({ id: '1', project, team: { id: 'team-lobe', key: 'LOBE' } });
-    linear.getLinearProjectTeamIds.mockResolvedValue(['team-pkg', 'team-lobe']);
-    serve([lobeIssue]);
+    const project = { id: 'project-1', name: 'NorthCX Model' };
+    const northcxIssue = issue({ id: '1', project, team: { id: 'team-northcx', key: 'NORTHCX' } });
+    linear.getLinearProjectTeamIds.mockResolvedValue(['team-pkg', 'team-northcx']);
+    serve([northcxIssue]);
     const service = new LinearIssueSyncService(db, userId);
     expect((await service.syncByFilter(TOKEN, projectFilter)).created).toBe(1);
 
     // Closed in Linear, so the open-states filter no longer returns it.
     linear.listLinearIssues.mockResolvedValue({ hasMore: false, issues: [] });
     linear.getLinearIssuesByIds.mockResolvedValue([
-      { ...lobeIssue, state: { name: 'Done', type: 'completed' } },
+      { ...northcxIssue, state: { name: 'Done', type: 'completed' } },
     ]);
     const result = await service.syncByFilter(TOKEN, projectFilter);
 
@@ -196,7 +196,7 @@ describe('LinearIssueSyncService (real PostgreSQL)', () => {
 
   it('fails a project rule whose teams cannot be read instead of narrowing the closing pass', async () => {
     linear.getLinearProjectTeamIds.mockRejectedValue(new Error('Linear API error: timeout'));
-    serve([issue({ id: '1', team: { id: 'team-lobe', key: 'LOBE' } })]);
+    serve([issue({ id: '1', team: { id: 'team-northcx', key: 'NORTHCX' } })]);
 
     await expect(
       new LinearIssueSyncService(db, userId).syncByFilter(TOKEN, {
@@ -522,7 +522,7 @@ describe('LinearIssueSyncService (real PostgreSQL)', () => {
     expect((await linkedTask('nc-149'))?.name).toBe('Renamed in Linear');
   }, 60_000);
 
-  it('keeps a LobeHub edit made after the batch was loaded', async () => {
+  it('keeps a NorthCX edit made after the batch was loaded', async () => {
     serve([issue({ id: '1' })]);
     const service = new LinearIssueSyncService(db, userId);
     await service.importIssues(TOKEN, ['1']);
@@ -1043,7 +1043,7 @@ describe('LinearIssueSyncService archived issues (real PostgreSQL, Linear over f
       expect((await linkedTask('1'))?.archivedAt).toBeNull();
     });
 
-    it('does not archive again a task restored in LobeHub', async () => {
+    it('does not archive again a task restored in NorthCX', async () => {
       const service = new LinearIssueSyncService(db, userId);
       linearIssues = [archivedIssue('1')];
       await service.syncByFilter(TOKEN, rule);
@@ -1099,7 +1099,7 @@ describe('LinearIssueSyncService archived issues (real PostgreSQL, Linear over f
       expect((await linkedTask('1'))?.archivedAt?.toISOString()).toBe(later);
     });
 
-    it('keeps the time of a task archived in LobeHub first, without counting it', async () => {
+    it('keeps the time of a task archived in NorthCX first, without counting it', async () => {
       const service = new LinearIssueSyncService(db, userId);
       linearIssues = [issue({ id: '1', state: done })];
       await service.syncByFilter(TOKEN, rule);

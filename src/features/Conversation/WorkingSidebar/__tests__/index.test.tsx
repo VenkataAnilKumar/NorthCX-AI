@@ -314,7 +314,7 @@ describe('Pull request panel', () => {
   const rawHtml = '<aside data-raw-html="true">raw HTML</aside>';
   const detail: DeviceGitPullRequestDetail = {
     additions: 1,
-    author: 'lobehub',
+    author: 'northcx',
     autoMerge: null,
     baseBehindBy: 0,
     baseRefName: 'canary',
@@ -338,12 +338,12 @@ describe('Pull request panel', () => {
     mergeable: 'MERGEABLE',
     mergeStateStatus: 'CLEAN',
     number: 1,
-    repo: { name: 'lobehub', owner: 'lobehub' },
+    repo: { name: 'northcx', owner: 'northcx' },
     reviewDecision: null,
     reviews: [],
     state: 'open',
     title: 'Markdown rendering',
-    url: 'https://github.com/lobehub/lobehub/pull/1',
+    url: 'https://github.com/northcx/northcx/pull/1',
     viewerCanBypass: false,
     viewerCanWrite: true,
   };

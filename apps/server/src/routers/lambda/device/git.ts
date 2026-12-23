@@ -16,7 +16,7 @@ import { assertWorkspaceRootApproved } from '../deviceWorkspaceGuard';
 import { assertDeviceOperable } from './guards';
 import { deviceProcedure } from './procedures';
 
-const log = debug('lobe-server:device-git');
+const log = debug('northcx-server:device-git');
 
 /** A device's home directory rarely changes; reuse a recent system-info read. */
 const WORKTREE_HOME_MAX_AGE_MS = 10 * 60 * 1000;
@@ -333,7 +333,7 @@ export const gitRouter = router({
    *
    * The target directory is derived here from the trusted `sourcePath` (the
    * repo's main checkout, falling back to `path` for released clients) and
-   * `branch` — `<home>/.lobehub/worktrees/<repoKey>/<branch>`, with `<home>`
+   * `branch` — `<home>/.northcx/worktrees/<repoKey>/<branch>`, with `<home>`
    * from the device's reported `homePath` — rather than accepted from the
    * request, so a crafted web call can't ask the device to check out at an
    * arbitrary absolute path: the branch is folded to `-` in the folder name, so
@@ -355,7 +355,7 @@ export const gitRouter = router({
         startPoint: z.string().optional(),
         /**
          * Name the folder after the branch without the app's own namespace
-         * (`lobehub/x` → `…/x`). A flag rather than a prefix string: the server
+         * (`northcx/x` → `…/x`). A flag rather than a prefix string: the server
          * owns which namespace is dropped, so the request can only choose
          * between two server-derived folders under the same root.
          */

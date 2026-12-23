@@ -1,4 +1,4 @@
-import type { LobeAgentAgencyConfig } from '@northcx/types';
+import type { NorthCXAgentAgencyConfig } from '@northcx/types';
 import { describe, expect, it } from 'vitest';
 
 import { getTopicBoundDeviceId, isTopicDeviceUnknown } from './executionTarget';
@@ -26,7 +26,10 @@ describe('getTopicBoundDeviceId', () => {
 });
 
 describe('isTopicDeviceUnknown', () => {
-  const deviceTarget: LobeAgentAgencyConfig = { boundDeviceId: 'dev-b', executionTarget: 'device' };
+  const deviceTarget: NorthCXAgentAgencyConfig = {
+    boundDeviceId: 'dev-b',
+    executionTarget: 'device',
+  };
 
   // Regression: a topic whose cwd lives on another computer showed the agent
   // default machine as if the conversation belonged to it.

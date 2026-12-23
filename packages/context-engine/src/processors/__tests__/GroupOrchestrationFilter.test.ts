@@ -7,7 +7,7 @@ const createGroupManagementTool = (apiName: string, args: string, callId: string
   apiName,
   arguments: args,
   id: callId,
-  identifier: 'lobe-group-management',
+  identifier: 'northcx-group-management',
 });
 
 const createSupervisorOrchestrationMessage = () => ({
@@ -134,7 +134,7 @@ describe('GroupOrchestrationFilterProcessor', () => {
           id: 'msg_2',
           plugin: {
             apiName: 'broadcast',
-            identifier: 'lobe-group-management',
+            identifier: 'northcx-group-management',
           },
           role: 'tool',
           tool_call_id: 'call_1',
@@ -158,7 +158,7 @@ describe('GroupOrchestrationFilterProcessor', () => {
           id: 'msg_1',
           plugin: {
             apiName: 'speak',
-            identifier: 'lobe-group-management',
+            identifier: 'northcx-group-management',
           },
           role: 'tool',
           tool_call_id: 'call_1',
@@ -251,7 +251,7 @@ describe('GroupOrchestrationFilterProcessor', () => {
           id: 'msg_2',
           plugin: {
             apiName: 'broadcast',
-            identifier: 'lobe-group-management',
+            identifier: 'northcx-group-management',
           },
           role: 'tool',
           tool_call_id: 'call_1',
@@ -324,7 +324,7 @@ describe('GroupOrchestrationFilterProcessor', () => {
           id: 'msg_2',
           plugin: {
             apiName: 'broadcast',
-            identifier: 'lobe-group-management',
+            identifier: 'northcx-group-management',
           },
           role: 'tool',
           tool_call_id: 'call_1',
@@ -489,7 +489,7 @@ describe('GroupOrchestrationFilterProcessor', () => {
             {
               arguments: '{}',
               id: 'call_1',
-              identifier: 'lobe-group-management',
+              identifier: 'northcx-group-management',
               // Missing apiName
             },
           ],
@@ -518,7 +518,7 @@ describe('GroupOrchestrationFilterProcessor', () => {
           id: 'msg_2',
           plugin: {
             apiName: 'broadcast',
-            identifier: 'lobe-group-management',
+            identifier: 'northcx-group-management',
           },
           role: 'tool',
           tool_call_id: 'call_1',
@@ -576,7 +576,7 @@ describe('GroupOrchestrationFilterProcessor', () => {
           id: 'msg_3',
           plugin: {
             apiName: 'broadcast',
-            identifier: 'lobe-group-management',
+            identifier: 'northcx-group-management',
           },
           role: 'tool',
           tool_call_id: 'call_1',
@@ -608,7 +608,7 @@ describe('GroupOrchestrationFilterProcessor', () => {
           id: 'msg_8',
           plugin: {
             apiName: 'speak',
-            identifier: 'lobe-group-management',
+            identifier: 'northcx-group-management',
           },
           role: 'tool',
           tool_call_id: 'call_2',

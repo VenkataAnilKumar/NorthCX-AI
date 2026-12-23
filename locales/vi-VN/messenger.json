@@ -203,7 +203,7 @@
   "verify.confirm.defaultAgent": "Đại lý mặc định",
   "verify.confirm.defaultAgentMarketplaceHint": "Tin nhắn của bạn sẽ được chuyển đến đây trước. Bạn có thể chuyển đổi bất kỳ lúc nào bằng /agents trong bot hoặc từ Marketplace → Ứng dụng.",
   "verify.confirm.defaultAgentPlaceholder": "Chọn một đại lý",
-  "verify.confirm.fields.lobeHubAccount": "Tài khoản NorthCX",
+  "verify.confirm.fields.northcxHubAccount": "Tài khoản NorthCX",
   "verify.confirm.fields.platformAccount": "Tài khoản {{platform}}",
   "verify.confirm.fields.workspace": "Không gian làm việc",
   "verify.confirm.noAgents": "Bạn chưa có đại lý nào. Tạo một đại lý trong NorthCX, sau đó quay lại để hoàn tất liên kết.",
@@ -222,7 +222,7 @@
   "verify.error.unlinkBeforeRelink": "Tài khoản NorthCX này đã được liên kết với một tài khoản khác trên nền tảng này. Hãy ngắt kết nối tài khoản đó trong Marketplace → Ứng dụng trước khi liên kết tài khoản mới.",
   "verify.signInCta": "Đăng nhập để tiếp tục",
   "verify.signInRequired": "Vui lòng đăng nhập vào NorthCX để xác nhận liên kết.",
-  "verify.success.backToLobeHub": "Quay lại NorthCX",
+  "verify.success.backToNorthCX": "Quay lại NorthCX",
   "verify.success.description": "Tài khoản của bạn hiện đã được kết nối với {{platform}}. Mở {{platform}} và gửi tin nhắn đầu tiên của bạn.",
   "verify.success.openBot": "Mở trong {{platform}}",
   "verify.success.title": "Liên kết thành công!"

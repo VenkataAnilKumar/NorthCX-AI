@@ -2,7 +2,7 @@
 import { mergeNotificationSettings } from '@northcx/utils/mergeNotificationSettings';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { NotificationRestService } from './notification.service';
 
@@ -101,7 +101,7 @@ const WORKSPACE = 'ws-1';
  */
 describe('NotificationRestService live-transfer reconciliation', () => {
   const service = (workspaceId?: string) =>
-    new NotificationRestService({} as LobeChatDatabase, CALLER, workspaceId);
+    new NotificationRestService({} as NorthCXDatabase, CALLER, workspaceId);
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -155,7 +155,7 @@ describe('NotificationRestService live-transfer reconciliation', () => {
 
 describe('NotificationRestService settings', () => {
   const service = (workspaceId?: string) =>
-    new NotificationRestService({} as LobeChatDatabase, CALLER, workspaceId);
+    new NotificationRestService({} as NorthCXDatabase, CALLER, workspaceId);
 
   beforeEach(() => {
     personalSettings.clear();

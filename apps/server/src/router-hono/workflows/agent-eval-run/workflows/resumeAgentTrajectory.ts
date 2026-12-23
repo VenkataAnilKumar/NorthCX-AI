@@ -7,7 +7,7 @@ import type { ResumeAgentTrajectoryPayload } from '@/server/workflows/agentEvalR
 import { resolveAgentEvalRunWorkspace } from '@/server/workflows/agentEvalRun/utils';
 import { runStep } from '@/server/workflows/step';
 
-const log = debug('lobe-server:workflows:resume-agent-trajectory');
+const log = debug('northcx-server:workflows:resume-agent-trajectory');
 
 export const resumeAgentTrajectoryHandler = async (
   context: WorkflowContext<ResumeAgentTrajectoryPayload>,

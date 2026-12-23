@@ -1,6 +1,6 @@
 import type { ToolActivationPlan } from '@northcx/types';
 
-import type { LobeToolManifest } from '../engine/tools/types';
+import type { NorthCXToolManifest } from '../engine/tools/types';
 import { generateToolsFromManifest } from '../engine/tools/utils';
 import type { PipelineContext } from '../types';
 import { isActivateToolsCall, readActivatedToolIds } from '../utils/activatedTools';
@@ -9,7 +9,7 @@ import { contextReplaySnapshots } from '../utils/contextReplayMessages';
 /** A replay anchor can only keep a schema which was absent from the original baseline. */
 export const replayToolActivationPlan = (
   context: PipelineContext,
-  manifests: LobeToolManifest[],
+  manifests: NorthCXToolManifest[],
 ): ToolActivationPlan | undefined => {
   const own = context.metadata.contextReplaySnapshot;
   if (!own?.toolDefinitions) return;

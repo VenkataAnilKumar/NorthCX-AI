@@ -8,7 +8,7 @@ import {
 import { PageAgentIdentifier } from '@northcx/builtin-tool-page-agent';
 import { TaskIdentifier } from '@northcx/builtin-tool-task';
 import { isOnDemandBuiltinTool } from '@northcx/builtin-tools';
-import { type LobeToolManifest } from '@northcx/context-engine';
+import { type NorthCXToolManifest } from '@northcx/context-engine';
 import {
   type AgentModelConfig,
   type AgentModelOverride,
@@ -17,9 +17,9 @@ import {
   type ConversationMode,
   getActivePluginIds,
   getOptedInPluginIds,
-  type LobeAgentChatConfig,
-  type LobeAgentConfig,
   type MessageMapScope,
+  type NorthCXAgentChatConfig,
+  type NorthCXAgentConfig,
   resolveAgentModelConfig,
   resolveEffectiveMemberModelOverride,
   resolveToolMode,
@@ -49,9 +49,9 @@ const isBuiltinAgentSlug = (slug: string): slug is BuiltinAgentSlug => {
  * non-sampling metadata (such as `forkedFromIdentifier`) stored in `params`.
  */
 const applyParamsFromChatConfig = (
-  agentConfig: LobeAgentConfig,
-  chatConfig: LobeAgentChatConfig,
-): LobeAgentConfig => {
+  agentConfig: NorthCXAgentConfig,
+  chatConfig: NorthCXAgentChatConfig,
+): NorthCXAgentConfig => {
   if (!agentConfig?.params) {
     return agentConfig;
   }
@@ -113,11 +113,11 @@ export interface AgentConfigSnapshot {
     workspaceId?: string | null;
   };
   /** The agent's stored config, before runtime merging. */
-  agentConfig: LobeAgentConfig;
+  agentConfig: NorthCXAgentConfig;
   /** Author-or-admin for this agent; see the interface doc. */
   canManage: boolean;
   /** The agent's stored chat config. */
-  chatConfig: LobeAgentChatConfig;
+  chatConfig: NorthCXAgentChatConfig;
   /** Committed topic intent, applied after personal preferences. */
   conversationMode?: ConversationMode;
   /** The group named by `groupId`, when the caller is running in group scope. */
@@ -170,7 +170,7 @@ export interface AgentConfigResolverContext {
 
   /**
    * Whether this is a sub-agent execution.
-   * When true, filters out the lobe-agent tool (which owns the sub-agent
+   * When true, filters out the northcx-agent tool (which owns the sub-agent
    * dispatch APIs) to prevent nested sub-agent creation.
    */
   isSubAgent?: boolean;
@@ -197,7 +197,7 @@ export interface AgentConfigResolverContext {
   /** Message map scope (e.g., 'page', 'main', 'thread') */
   scope?: MessageMapScope;
   /** Target agent config for agent-builder */
-  targetAgentConfig?: LobeAgentConfig;
+  targetAgentConfig?: NorthCXAgentConfig;
 }
 
 /**
@@ -205,11 +205,11 @@ export interface AgentConfigResolverContext {
  */
 export interface ResolvedAgentConfig {
   /** The resolved agent config */
-  agentConfig: LobeAgentConfig;
+  agentConfig: NorthCXAgentConfig;
   /** The chat config */
-  chatConfig: LobeAgentChatConfig;
+  chatConfig: NorthCXAgentChatConfig;
   /** Enabled manifests for context engineering (populated by internal_createAgentState) */
-  enabledManifests?: LobeToolManifest[];
+  enabledManifests?: NorthCXToolManifest[];
   /** Enabled tool IDs after filtering (populated by internal_createAgentState) */
   enabledToolIds?: string[];
   /** Whether this is a builtin agent */
@@ -228,7 +228,7 @@ export interface ResolvedAgentConfig {
    * copy lets the model-params resolver re-apply the user's explicit sub-agent
    * reasoning choices on top of the model-instance defaults.
    */
-  subAgentChatConfigOverride?: Partial<LobeAgentChatConfig>;
+  subAgentChatConfigOverride?: Partial<NorthCXAgentChatConfig>;
   /** Pre-generated tools array (populated by internal_createAgentState, undefined means tools disabled) */
   tools?: ChatCompletionTool[];
 }
@@ -269,9 +269,9 @@ export const resolveAgentConfig = (
   // 1. If disableTools is true, return empty array (for broadcast scenarios)
   // 2. Drop page-agent outside page scope.
   //
-  // lobe-agent's context trimming (hide `callSubAgent` in group / sub-agent runs)
-  // now lives in its manifest resolver (resolveLobeAgentManifest), applied at
-  // tools-engine build time. That keeps lobe-agent's plan / todo / media-analysis
+  // northcx-agent's context trimming (hide `callSubAgent` in group / sub-agent runs)
+  // now lives in its manifest resolver (resolveNorthCXAgentManifest), applied at
+  // tools-engine build time. That keeps northcx-agent's plan / todo / media-analysis
   // available to sub-agents — only the nested dispatch API is removed — instead of
   // dropping the whole tool here.
   const injectPageAgent = ctx.scope === 'page' && !ctx.pageAgentUnavailable;
@@ -569,7 +569,7 @@ export const resolveAgentConfig = (
       : basePlugins;
 
   // Merge chatConfig: runtime chatConfig overrides base chatConfig
-  let resolvedChatConfig: LobeAgentChatConfig = withConversationMode(
+  let resolvedChatConfig: NorthCXAgentChatConfig = withConversationMode(
     {
       ...chatConfig,
       ...runtimeConfig?.chatConfig,
@@ -626,7 +626,7 @@ export const resolveAgentConfig = (
   }
 
   // Merge runtime systemRole into agent config
-  const resolvedAgentConfig: LobeAgentConfig = {
+  const resolvedAgentConfig: NorthCXAgentConfig = {
     ...agentConfig,
     ...(resolvedAgencyConfig ? { agencyConfig: resolvedAgencyConfig } : {}),
     systemRole: resolvedSystemRole,

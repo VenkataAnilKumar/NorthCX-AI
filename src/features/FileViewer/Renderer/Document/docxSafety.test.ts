@@ -39,7 +39,7 @@ const buildDocx = (): Blob => {
 <Relationships xmlns="${PKG}">
   <Relationship Id="rIdChunk" Type="${R}/aFChunk" Target="chunk.htm"/>
   <Relationship Id="rIdJs" Type="${R}/hyperlink" Target="javascript:alert(1)" TargetMode="External"/>
-  <Relationship Id="rIdWeb" Type="${R}/hyperlink" Target="https://lobehub.com/" TargetMode="External"/>
+  <Relationship Id="rIdWeb" Type="${R}/hyperlink" Target="https://example.com/" TargetMode="External"/>
 </Relationships>`,
     'word/chunk.htm': CHUNK_HTML,
     'word/document.xml': `<?xml version="1.0" encoding="UTF-8"?>
@@ -87,7 +87,7 @@ describe('docx preview safety', () => {
     const scriptLink = linkByText(container, 'Script link');
     expect(scriptLink).toBeDefined();
     expect(scriptLink!.hasAttribute('href')).toBe(false);
-    expect(linkByText(container, 'Web link')!.getAttribute('href')).toBe('https://lobehub.com/');
+    expect(linkByText(container, 'Web link')!.getAttribute('href')).toBe('https://example.com/');
     expect(linkByText(container, 'Bookmark link')!.getAttribute('href')).toBe('#_Toc1');
   });
 

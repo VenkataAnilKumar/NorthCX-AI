@@ -6,17 +6,17 @@ import { extractFile } from '../extract/index';
 import type { ExtractOptions } from '../extract/types';
 import { carriedClasses, globalRulesChanged } from './globalRules';
 
-const CSS = `::highlight(lobe-comment) {
+const CSS = `::highlight(northcx-comment) {
   text-decoration-color: var(--lobe-color-warning);
   text-underline-offset: 3px;
 }
 
-::highlight(lobe-comment-active) {
+::highlight(northcx-comment-active) {
   background-color: var(--lobe-color-warning-border);
 }
 `;
 
-const REGISTRY = `export const REGISTRY = { active: 'lobe-comment-active', all: 'lobe-comment' } as const;\n`;
+const REGISTRY = `export const REGISTRY = { active: 'northcx-comment-active', all: 'northcx-comment' } as const;\n`;
 
 const base = `import './Highlight.css';
 
@@ -91,7 +91,7 @@ describe('global rules that hang on no element', () => {
   });
 
   it('still compares a rule whose class no element carries', () => {
-    const css = () => '[data-submenu] > [role="menu"]:has(.lobe-skill-search) { width: 1px; }\n';
+    const css = () => '[data-submenu] > [role="menu"]:has(.northcx-skill-search) { width: 1px; }\n';
     const element = `import './Highlight.css';\n\nexport const A = () => <div />;\n`;
     expect(gaps(element, 'export const A = () => <div />;\n', css)).toEqual([
       'GLOBAL_RULES_CHANGED:1/0',
@@ -99,8 +99,8 @@ describe('global rules that hang on no element', () => {
   });
 
   it('leaves a class the file writes outside JSX to the outside-JSX flag', () => {
-    const css = () => '.lobe-input-38d9-editor p { margin: 0; }\n';
-    const outside = `import './Highlight.css';\n\nconst className = \`\${'lobe-input-38d9-editor'}\`;\nexport const A = () => <div />;\n`;
+    const css = () => '.northcx-input-38d9-editor p { margin: 0; }\n';
+    const outside = `import './Highlight.css';\n\nconst className = \`\${'northcx-input-38d9-editor'}\`;\nexport const A = () => <div />;\n`;
     expect(gaps(outside, 'export const A = () => <div />;\n', css)).toEqual([]);
   });
 });

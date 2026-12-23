@@ -1,5 +1,5 @@
 import { CRAWL_SAVE_MAX_CHARS } from '@northcx/builtin-tool-web-browsing/executionRuntime';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { type DocumentAccessScope, ordinaryDocumentAccessScope } from '@northcx/types';
 import { TRPCError } from '@trpc/server';
 import { Md5 } from 'ts-md5';
@@ -87,14 +87,14 @@ const snapshotCrawledContent = async (content: string) => {
  * Single owner of "crawl a web page, persist it as a document" semantics.
  *
  * Both the server agent runtime (`serverRuntimes/webBrowsing.ts`) and the
- * client builtin-tool executor (`store/.../lobe-web-browsing.ts`) route
+ * client builtin-tool executor (`store/.../northcx-web-browsing.ts`) route
  * through `upsertCrawledDocument`, so dedupe + content-hash short-circuit +
  * `document_histories` snapshot all live in one place. Splitting these
  * across two call sites previously caused (client path created a
  * fresh row every crawl while the server path was being patched to dedupe).
  */
 export class WebBrowsingDocumentService {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
   private readonly workspaceId?: string;
   private readonly documentAccessScope: DocumentAccessScope;
@@ -109,7 +109,7 @@ export class WebBrowsingDocumentService {
   private readonly callerAgentVisibility?: 'private' | 'public' | null;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     callerAgentVisibility?: 'private' | 'public' | null,

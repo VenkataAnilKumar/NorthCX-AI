@@ -61,7 +61,7 @@ export default {
     'Vertex authentication failed. Please check your credentials and try again.',
   LlmStepTimeout:
     'The model took too long on this step and was stopped before it finished. Try a lower reasoning effort, or split the work into smaller requests.',
-  LobeHubModelDeprecated:
+  NorthCXModelDeprecated:
     'The selected model is no longer available. Ask the bot or assistant owner to select an available model, then try again.',
   LocationNotSupportError:
     "We're sorry, your current location does not support this model service. This may be due to regional restrictions or the service not being available. Please confirm if the current location supports using this service, or try using a different location.",

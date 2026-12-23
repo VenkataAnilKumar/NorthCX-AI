@@ -1,5 +1,5 @@
 import { isHeterogeneousAgentModelId, LOADING_FLAT } from '@northcx/const';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { HeterogeneousAgentType } from '@northcx/heterogeneous-agents';
 import type {
   AgentSenderMetadata,
@@ -55,13 +55,13 @@ import { hasPendingTopicMove, resolveTurnProjectId, withProjectSandbox } from '.
 import { withUserTurnConversationMode } from './userTurnConversationMode';
 import { buildUserTurnMetadata } from './userTurnMetadata';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 const traceTurnStage = createStageTracer('turn_setup');
 const openTurnStage = openStageMark('turn_setup');
 
 export interface TurnSetupDeps {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   messageModel: MessageModel;
   /** The turn's shared facts; the signal enqueue reuses its preference read. */
   runFacts?: RunFacts;
@@ -827,8 +827,8 @@ export const setupTurn = async (
       files,
       throwIfAborted: throwIfExecutionAborted,
     });
-    span.setAttribute('lobehub.turn_setup.raw_file_count', files?.length ?? 0);
-    span.setAttribute('lobehub.turn_setup.attached_file_count', attachedFileIds?.length ?? 0);
+    span.setAttribute('northcx.turn_setup.raw_file_count', files?.length ?? 0);
+    span.setAttribute('northcx.turn_setup.attached_file_count', attachedFileIds?.length ?? 0);
     return resolved;
   });
 

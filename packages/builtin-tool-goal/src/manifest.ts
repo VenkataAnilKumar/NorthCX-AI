@@ -10,7 +10,7 @@ export const GoalIdentifier = 'builtin-goal';
  * tool calls, pending approvals and agents that pinned the tool still carry it,
  * so renders, the server runtime and plugin resolution accept both.
  */
-export const LegacyGoalIdentifier = 'lobe-goal';
+export const LegacyGoalIdentifier = 'northcx-goal';
 
 /** Whether a tool identifier names the goal tool, under its current or legacy id. */
 export const isGoalIdentifier = (identifier: unknown): boolean =>

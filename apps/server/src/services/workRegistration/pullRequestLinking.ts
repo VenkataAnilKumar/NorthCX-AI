@@ -1,6 +1,6 @@
 import { ScmChangeRequestModel } from '@/database/models/scm';
 import type { WorkModel } from '@/database/models/work';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 /** A pull request a `git push` updated, as the GitHub App last reported it. */
 export interface PushedPullRequest {
@@ -35,7 +35,7 @@ export interface ShellPullRequestLinking {
  * repository it finds nothing, and the client's device lookup takes over.
  */
 export const createShellPullRequestLinking = (params: {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   topicId: string;
   userId: string;
   workModel: WorkModel;

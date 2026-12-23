@@ -14,7 +14,7 @@ const {
   mockFindUserById,
   mockGenerationTopicFindById,
   mockGetVideoAvgLatencies,
-  mockIsLobeHubModelAvailable,
+  mockIsNorthCXModelAvailable,
   mockProcessBackgroundVideoPolling,
   mockResolveBusinessModelMapping,
   mockAfter,
@@ -49,7 +49,7 @@ const {
   const mockFindUserById = vi.fn();
   const mockGenerationTopicFindById = vi.fn();
   const mockGetVideoAvgLatencies = vi.fn();
-  const mockIsLobeHubModelAvailable = vi.fn();
+  const mockIsNorthCXModelAvailable = vi.fn();
   const mockProcessBackgroundVideoPolling = vi.fn().mockResolvedValue(undefined);
   const mockResolveBusinessModelMapping = vi.fn();
   return {
@@ -60,7 +60,7 @@ const {
     mockFindUserById,
     mockGenerationTopicFindById,
     mockGetVideoAvgLatencies,
-    mockIsLobeHubModelAvailable,
+    mockIsNorthCXModelAvailable,
     mockProcessBackgroundVideoPolling,
     mockResolveBusinessModelMapping,
     mockAfter,
@@ -113,13 +113,13 @@ vi.mock('@northcx/business-model-runtime', async (importOriginal) => ({
     mockResolveBusinessModelMapping(...args),
 }));
 vi.mock('@northcx/business-model-bank/model-config', () => ({
-  isLobeHubModelAvailable: (
+  isNorthCXModelAvailable: (
     ...args: [
       string,
       string,
       { getUserEmail?: () => Promise<string | null | undefined>; userEmail?: string | null }?,
     ]
-  ) => mockIsLobeHubModelAvailable(...args),
+  ) => mockIsNorthCXModelAvailable(...args),
 }));
 vi.mock('@/server/services/generation/videoPricingDefaults', () => ({
   fillVideoPricingDefaults: mockFillVideoPricingDefaults,
@@ -236,7 +236,7 @@ describe('videoRouter', () => {
     mockFindPreviousGeneration.mockResolvedValue(undefined);
     mockGenerationTopicFindById.mockResolvedValue({ id: 'topic-1' });
     mockGetVideoAvgLatencies.mockResolvedValue(new Map());
-    mockIsLobeHubModelAvailable.mockResolvedValue(true);
+    mockIsNorthCXModelAvailable.mockResolvedValue(true);
     mockServerDB.query.generationBatches.findFirst.mockResolvedValue(undefined);
     mockAppEnv.VIDEO_GENERATION_PREFER_WEBHOOK = false;
     mockAppEnv.WEBHOOK_PROXY_URL = undefined;
@@ -297,7 +297,7 @@ describe('videoRouter', () => {
 
     it('should keep a path prefix from the configured callback base URL', async () => {
       setupMocks();
-      mockAppEnv.WEBHOOK_PROXY_URL = 'https://proxy.example.com/lobehub/';
+      mockAppEnv.WEBHOOK_PROXY_URL = 'https://proxy.example.com/northcx/';
 
       const caller = videoRouter.createCaller(mockCtx);
       await caller.createVideo(defaultInput);
@@ -305,7 +305,7 @@ describe('videoRouter', () => {
       expect(mockCreateVideo).toHaveBeenCalledWith(
         expect.objectContaining({
           callbackUrl: expect.stringMatching(
-            /^https:\/\/proxy\.example\.com\/lobehub\/api\/webhooks\/video\/[^?]+\?/,
+            /^https:\/\/proxy\.example\.com\/northcx\/api\/webhooks\/video\/[^?]+\?/,
           ),
         }),
         expect.any(Object),
@@ -488,7 +488,7 @@ describe('videoRouter', () => {
       expect(mockCreateVideo).not.toHaveBeenCalled();
     });
 
-    it('should validate mapped model id before rejecting deprecated lobehub video models', async () => {
+    it('should validate mapped model id before rejecting deprecated northcx video models', async () => {
       setupMocks();
       mockResolveBusinessModelMapping.mockResolvedValue({
         requestedModelId: 'onboarding-video',
@@ -503,17 +503,17 @@ describe('videoRouter', () => {
       const result = await caller.createVideo({
         ...defaultInput,
         model: 'onboarding-video',
-        provider: 'lobehub',
+        provider: 'northcx',
       });
 
       expect(result.success).toBe(true);
-      expect(mockResolveBusinessModelMapping).toHaveBeenCalledWith('lobehub', 'onboarding-video');
-      expect(mockIsLobeHubModelAvailable).toHaveBeenCalledWith(
+      expect(mockResolveBusinessModelMapping).toHaveBeenCalledWith('northcx', 'onboarding-video');
+      expect(mockIsNorthCXModelAvailable).toHaveBeenCalledWith(
         'dreamina-seedance-2-0-260128',
         'video',
         { getUserEmail: expect.any(Function) },
       );
-      const availabilityOptions = mockIsLobeHubModelAvailable.mock.calls.at(-1)?.[2];
+      const availabilityOptions = mockIsNorthCXModelAvailable.mock.calls.at(-1)?.[2];
       expect(mockFindUserById).not.toHaveBeenCalled();
       await expect(availabilityOptions!.getUserEmail!()).resolves.toBe('user@example.com');
       expect(mockFindUserById).toHaveBeenCalledWith(mockServerDB, mockCtx.userId);
@@ -526,9 +526,9 @@ describe('videoRouter', () => {
       );
     });
 
-    it('should reject unavailable lobehub video models before creating async tasks', async () => {
+    it('should reject unavailable northcx video models before creating async tasks', async () => {
       setupMocks();
-      mockIsLobeHubModelAvailable.mockResolvedValue(false);
+      mockIsNorthCXModelAvailable.mockResolvedValue(false);
 
       const caller = videoRouter.createCaller(mockCtx);
 
@@ -536,11 +536,11 @@ describe('videoRouter', () => {
         caller.createVideo({
           ...defaultInput,
           model: 'restricted-video-model',
-          provider: 'lobehub',
+          provider: 'northcx',
         }),
       ).rejects.toMatchObject({
         code: 'BAD_REQUEST',
-        message: 'LobeHubModelDeprecated',
+        message: 'NorthCXModelDeprecated',
       });
 
       expect(mockTransaction).not.toHaveBeenCalled();
@@ -647,7 +647,7 @@ describe('videoRouter', () => {
     it('fails the task before the provider generates a video the deployment cannot process', async () => {
       const { mockUpdate } = setupMocks();
       mockAssertFfmpegAvailable.mockRejectedValue(
-        new Error('Install ffmpeg on PATH or set FFMPEG_PATH, or deploy LobeHub with Docker'),
+        new Error('Install ffmpeg on PATH or set FFMPEG_PATH, or deploy NorthCX with Docker'),
       );
 
       const caller = videoRouter.createCaller(mockCtx);
@@ -660,7 +660,7 @@ describe('videoRouter', () => {
         expect.objectContaining({
           error: expect.objectContaining({
             body: expect.objectContaining({
-              detail: expect.stringContaining('deploy LobeHub with Docker'),
+              detail: expect.stringContaining('deploy NorthCX with Docker'),
             }),
           }),
           status: AsyncTaskStatus.Error,

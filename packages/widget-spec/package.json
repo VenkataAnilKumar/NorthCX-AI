@@ -2,7 +2,7 @@
   "name": "@northcx/widget-spec",
   "version": "1.0.0",
   "private": true,
-  "description": "Widget authoring contract: layout, view, manifest and preset validation shared by LobeHub and Market",
+  "description": "Widget authoring contract: layout, view, manifest and preset validation shared by NorthCX and Market",
   "sideEffects": false,
   "type": "module",
   "exports": {

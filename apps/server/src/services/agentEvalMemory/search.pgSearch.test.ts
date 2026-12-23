@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { describe, expect, it, vi } from 'vitest';
 
 import { hasPgSearch } from './search';
@@ -9,7 +9,7 @@ describe('evaluation Memory pg_search detection', () => {
       .fn()
       .mockRejectedValueOnce(new Error('Temporary database connection failure'))
       .mockResolvedValue({ rows: [{ exists: 1 }] });
-    const db = { execute } as unknown as LobeChatDatabase;
+    const db = { execute } as unknown as NorthCXDatabase;
 
     await expect(hasPgSearch(db)).resolves.toBe(false);
     await expect(hasPgSearch(db)).resolves.toBe(true);
@@ -19,7 +19,7 @@ describe('evaluation Memory pg_search detection', () => {
 
   it('remembers a successful probe that confirms pg_search is unavailable', async () => {
     const execute = vi.fn().mockResolvedValue({ rows: [] });
-    const db = { execute } as unknown as LobeChatDatabase;
+    const db = { execute } as unknown as NorthCXDatabase;
 
     await expect(hasPgSearch(db)).resolves.toBe(false);
     await expect(hasPgSearch(db)).resolves.toBe(false);
@@ -34,7 +34,7 @@ describe('evaluation Memory pg_search detection', () => {
           resolveProbe = resolve;
         }),
     );
-    const db = { execute } as unknown as LobeChatDatabase;
+    const db = { execute } as unknown as NorthCXDatabase;
 
     const searches = [hasPgSearch(db), hasPgSearch(db), hasPgSearch(db)];
     expect(execute).toHaveBeenCalledTimes(1);

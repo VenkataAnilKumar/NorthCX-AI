@@ -22,7 +22,7 @@ import { useElectronStore } from '@/store/electron';
 
 /**
  * Whether a run of this agent is offered a tool that reads local files. Heterogeneous agents bring
- * their own. Otherwise `lobe-local-system` must survive the tool mode: chat mode never includes it
+ * their own. Otherwise `northcx-local-system` must survive the tool mode: chat mode never includes it
  * and custom mode only when pinned, so a `<localFile>` tag there would replace an upload with a
  * path the model cannot open.
  */

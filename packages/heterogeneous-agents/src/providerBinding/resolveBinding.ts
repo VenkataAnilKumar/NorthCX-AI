@@ -78,7 +78,7 @@ const normalizeEndpoint = (
     // supported provider endpoint shape and must never reach profile files or metadata.
     if (url.username || url.password || url.search || url.hash) return;
     const endpoint = stripTrailingSlashes(url.toString());
-    // LobeHub's Google runtime accepts a host root and lets the SDK append its
+    // NorthCX's Google runtime accepts a host root and lets the SDK append its
     // default v1beta version. Pi custom providers instead set apiVersion=""
     // and require the configured baseUrl to include the version path.
     if (protocol === 'google-generative-ai' && !/\/v\d+(?:beta\d*)?\/?$/.test(url.pathname)) {
@@ -144,9 +144,9 @@ const resolveEndpointError = (
   const requiresEndpoint =
     policy === 'required' ||
     protocol === 'openai-responses' ||
-    // The CLI only knows the selected wire protocol, not LobeHub's provider id.
+    // The CLI only knows the selected wire protocol, not NorthCX's provider id.
     // Without an explicit endpoint, its SDK would silently use OpenAI or
-    // Anthropic instead of a third-party provider whose URL LobeHub normally
+    // Anthropic instead of a third-party provider whose URL NorthCX normally
     // supplies inside that provider's own model runtime.
     (policy === 'first-party-default' && FIRST_PARTY_PROVIDER[protocol] !== providerId);
   if (!requiresEndpoint) return {};

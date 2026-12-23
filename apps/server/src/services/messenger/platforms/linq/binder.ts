@@ -20,7 +20,7 @@ import {
 import type { MessengerPlatformBinder, UnlinkedMessageContext } from '../../types';
 import { LinqMessengerClient, sendLinqTextToHandle } from './client';
 
-const log = debug('lobe-server:messenger:linq:binder');
+const log = debug('northcx-server:messenger:linq:binder');
 
 const settingsUrl = (): string | undefined => {
   if (!appEnv.APP_URL) return undefined;

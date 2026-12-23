@@ -22,10 +22,10 @@ const pdfkitFontsPlugin: Plugin = {
       recursive: true,
     });
   },
-  name: 'lobe-hono-pdfkit-fonts',
+  name: 'northcx-hono-pdfkit-fonts',
 };
 
-const MISSING_TEMPLATE_PREFIX = '\0lobe-spa-template-missing:';
+const MISSING_TEMPLATE_PREFIX = '\0northcx-spa-template-missing:';
 
 // Generated SPA templates exist only after build:spa:copy; a server build without them still
 // succeeds, and shells.ts rejects the page request instead of serving an empty document.
@@ -42,7 +42,7 @@ const spaTemplatesPlugin: Plugin = {
       .map((name) => `export const ${name} = undefined;`)
       .join('\n');
   },
-  name: 'lobe-hono-missing-spa-templates',
+  name: 'northcx-hono-missing-spa-templates',
   resolveId(source, importer) {
     if (!importer || !source.startsWith('./templates/')) return;
     if (!importer.replaceAll('\\', '/').endsWith('src/libs/spaHtml/shells.ts')) return;

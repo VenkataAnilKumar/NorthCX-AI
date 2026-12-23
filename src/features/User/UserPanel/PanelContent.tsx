@@ -37,7 +37,7 @@ const PanelContent: FC<{ closePopover: () => void }> = ({ closePopover }) => {
   };
 
   return (
-    // lobe-ui List rows carry no outer padding, so the panel keeps a 4px bottom
+    // @lobehub/ui List rows carry no outer padding, so the panel keeps a 4px bottom
     // inset (matching the rows' 4px side inset) or the last row sits on the edge.
     <Flexbox gap={2} paddingBlock={'0 4px'} style={{ minWidth: compact ? 280 : 300 }}>
       {isDesktop || isLoginWithAuth ? (

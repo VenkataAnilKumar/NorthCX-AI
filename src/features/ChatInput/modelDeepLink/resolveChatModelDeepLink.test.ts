@@ -17,7 +17,7 @@ const group = (id: string, models: string[]) =>
   }) as unknown as EnabledProviderWithModels;
 
 const enabledList = [
-  group('lobehub', ['claude-sonnet-4-5', 'gpt-5']),
+  group('northcx', ['claude-sonnet-4-5', 'gpt-5']),
   group('anthropic', ['claude-sonnet-4-5']),
 ];
 
@@ -31,14 +31,14 @@ describe('resolveChatModelDeepLink', () => {
   it('picks the first enabled provider for a model without a provider', () => {
     expect(resolveChatModelDeepLink({ enabledList, model: 'claude-sonnet-4-5' })).toEqual({
       model: 'claude-sonnet-4-5',
-      provider: 'lobehub',
+      provider: 'northcx',
     });
   });
 
   it('falls back to another provider when the named one does not offer the model', () => {
     expect(resolveChatModelDeepLink({ enabledList, model: 'gpt-5', provider: 'openai' })).toEqual({
       model: 'gpt-5',
-      provider: 'lobehub',
+      provider: 'northcx',
     });
   });
 
@@ -55,7 +55,7 @@ describe('resolveChatModelDeepLink', () => {
     expect(
       resolveChatModelDeepLink({
         enabledList,
-        guard: { isModelRestricted: (_, provider) => provider === 'lobehub' },
+        guard: { isModelRestricted: (_, provider) => provider === 'northcx' },
         model: 'claude-sonnet-4-5',
       }),
     ).toEqual({ model: 'claude-sonnet-4-5', provider: 'anthropic' });
@@ -67,7 +67,7 @@ describe('resolveChatModelDeepLink', () => {
         enabledList,
         guard: {
           getModelDisabledReason: (_, provider) => (provider === 'anthropic' ? 'tier' : undefined),
-          isModelHidden: (_, provider) => provider === 'lobehub',
+          isModelHidden: (_, provider) => provider === 'northcx',
         },
         model: 'claude-sonnet-4-5',
       }),
@@ -90,7 +90,7 @@ describe('planChatModelDeepLink', () => {
 
   it('opens the blank conversation on an available model', () => {
     expect(planChatModelDeepLink(base)).toEqual({
-      target: { model: 'gpt-5', provider: 'lobehub' },
+      target: { model: 'gpt-5', provider: 'northcx' },
     });
   });
 

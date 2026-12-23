@@ -31,7 +31,7 @@ const projectIdentifier = z
   .trim()
   .transform((value) => value.toUpperCase())
   .pipe(z.string().regex(PROJECT_IDENTIFIER_REGEX, 'Invalid project identifier'))
-  .describe('Task prefix, 3–6 letters or digits starting with a letter (e.g. `LOBE`).');
+  .describe('Task prefix, 3–6 letters or digits starting with a letter (e.g. `NORTHCX`).');
 
 export const ProjectStatusSchema = z
   .enum(PROJECT_STATUSES)
@@ -68,7 +68,7 @@ export const ProjectSchema = z
     completedAt: dateTimeSchema.nullable(),
     coordinatorAgentId: z
       .string()
-      .describe("The project's main agent; LobeAI when the project has none of its own."),
+      .describe("The project's main agent; NorthCXAI when the project has none of its own."),
     createdAt: dateTimeSchema,
     description: z.string().nullable(),
     id: z.string(),

@@ -8,7 +8,7 @@ import {
 import { AcceptanceCommentModel } from '@/database/models/acceptanceComment';
 import type { AcceptanceItem } from '@/database/schemas/verify';
 import { acceptances } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { isUuid } from '@/database/utils/uuid';
 import { publicProcedure } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
@@ -58,7 +58,7 @@ export const acceptanceWriteProcedure = acceptanceProcedure.use(
  * author is worse than one nobody can sign.
  */
 export const resolveAcceptanceForWrite = async (
-  ctx: { serverDB: LobeChatDatabase; userId: string },
+  ctx: { serverDB: NorthCXDatabase; userId: string },
   id: string,
 ): Promise<{ acceptance: AcceptanceItem; service: AcceptanceService }> => {
   const acceptance = isUuid(id)
@@ -102,7 +102,7 @@ export const resolveAcceptanceForWrite = async (
  * as the owner rather than as a visitor who can reach neither.
  */
 export const resolveAcceptanceForReject = async (
-  ctx: { serverDB: LobeChatDatabase; userId: string },
+  ctx: { serverDB: NorthCXDatabase; userId: string },
   id: string,
 ): Promise<{ acceptance: AcceptanceItem; delegated: boolean; service: AcceptanceService }> => {
   try {

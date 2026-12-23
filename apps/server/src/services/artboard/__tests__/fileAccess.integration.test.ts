@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { getTestDB } from '@northcx/database/test-utils';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -19,7 +19,7 @@ const artboardId = 'art_file_access';
 const otherArtboardId = 'art_file_access_other';
 const now = new Date('2026-11-18T00:00:00Z').getTime();
 
-const db: LobeChatDatabase = await getTestDB();
+const db: NorthCXDatabase = await getTestDB();
 
 const blobs = new Map<string, Uint8Array>();
 const store: ArtboardBlobStore = {

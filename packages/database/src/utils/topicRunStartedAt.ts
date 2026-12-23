@@ -7,7 +7,7 @@ import {
   UNBOUNDED_OPERATION_STATUSES,
 } from '../models/topic/runningOperation';
 import { agentOperations, topics } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { NorthCXDatabase } from '../type';
 
 /**
  * Start of the live run a server-set `runningOperation` marker names, on a
@@ -16,7 +16,7 @@ import type { LobeChatDatabase } from '../type';
  * `topicRunStartedAtColumn` and the by-status sort rank, so a row ranks with
  * `running` exactly when the list reports it as running elsewhere.
  */
-export const topicLiveMarkerRunStartedAt = (db: LobeChatDatabase) => {
+export const topicLiveMarkerRunStartedAt = (db: NorthCXDatabase) => {
   // No `IS [NOT] NULL` on the extracted value: with pg_search's bm25 index on
   // `topics` that shape crashes the planner (see `jsonbNullTest.test.ts`).
   const markerOperationId = sql`${topics.metadata} -> 'runningOperation' ->> 'operationId'`;
@@ -101,7 +101,7 @@ export const topicLiveMarkerRunStartedAt = (db: LobeChatDatabase) => {
  * CASE-gated so only rows that are actually running pay for the lookup — and
  * a stale running op (or stamp) under a finished topic can't resurrect a timer.
  */
-export const topicRunStartedAtColumn = (db: LobeChatDatabase) => {
+export const topicRunStartedAtColumn = (db: NorthCXDatabase) => {
   const operationStartedAt = db
     .select({ value: agentOperations.startedAt })
     .from(agentOperations)

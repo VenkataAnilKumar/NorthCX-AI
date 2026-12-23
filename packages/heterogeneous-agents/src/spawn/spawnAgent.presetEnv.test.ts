@@ -54,7 +54,7 @@ describe('spawnAgent preset env', () => {
   it.each(['antigravity', 'claude-code', 'codex', 'opencode'] as const)(
     'only filters inherited SSH session data for Antigravity service runs (%s)',
     async (agentType) => {
-      vi.stubEnv('LOBEHUB_CONNECT_SERVICE', '1');
+      vi.stubEnv('NORTHCX_CONNECT_SERVICE', '1');
       vi.stubEnv('SSH_CONNECTION', 'test-connection');
       vi.stubEnv('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus');
 
@@ -104,25 +104,25 @@ describe('spawnAgent preset env', () => {
 
   // `claude -p` defaults to the `sdk-cli` entrypoint, whose usage weighs about
   // twice as much against the subscription's 5-hour window.
-  it('runs Claude Code under the fixed lobehub entrypoint and disables terminal titles', async () => {
+  it('runs Claude Code under the fixed northcx entrypoint and disables terminal titles', async () => {
     vi.stubEnv('CLAUDE_CODE_ENTRYPOINT', 'cli');
     vi.stubEnv('CLAUDE_CODE_DISABLE_TERMINAL_TITLE', undefined);
 
     const env = await spawnClaudeCode();
 
-    expect(env.CLAUDE_CODE_ENTRYPOINT).toBe('lobehub');
+    expect(env.CLAUDE_CODE_ENTRYPOINT).toBe('northcx');
     expect(env.CLAUDE_CODE_DISABLE_TERMINAL_TITLE).toBe('1');
   });
 
   // Existing agents may still carry a cleared or custom value saved before the setting was removed.
   it.each(['custom-app', 'sdk-cli'])(
-    'pins CLAUDE_CODE_ENTRYPOINT to lobehub even when agent env has %j',
+    'pins CLAUDE_CODE_ENTRYPOINT to northcx even when agent env has %j',
     async (legacyValue) => {
       vi.stubEnv('CLAUDE_CODE_DISABLE_TERMINAL_TITLE', undefined);
 
       const env = await spawnClaudeCode({ CLAUDE_CODE_ENTRYPOINT: legacyValue });
 
-      expect(env.CLAUDE_CODE_ENTRYPOINT).toBe('lobehub');
+      expect(env.CLAUDE_CODE_ENTRYPOINT).toBe('northcx');
       expect(env.CLAUDE_CODE_DISABLE_TERMINAL_TITLE).toBe('1');
     },
   );
@@ -145,7 +145,7 @@ describe('spawnAgent preset env', () => {
       CLAUDE_CODE_DISABLE_TERMINAL_TITLE: '0',
     });
 
-    expect(env.CLAUDE_CODE_ENTRYPOINT).toBe('lobehub');
+    expect(env.CLAUDE_CODE_ENTRYPOINT).toBe('northcx');
     expect(env.CLAUDE_CODE_DISABLE_TERMINAL_TITLE).toBe('0');
   });
 

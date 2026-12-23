@@ -1,8 +1,8 @@
 import { A2uiInspectors, A2uiManifest, A2uiRenders } from '@northcx/builtin-tool-a2ui/client';
 import {
-  LobeActivatorInspectors,
-  LobeActivatorManifest,
-  LobeActivatorRenders,
+  NorthCXActivatorInspectors,
+  NorthCXActivatorManifest,
+  NorthCXActivatorRenders,
 } from '@northcx/builtin-tool-activator/client';
 import {
   AgentBuilderInspectors,
@@ -89,13 +89,6 @@ import {
   KnowledgeBaseRenders,
 } from '@northcx/builtin-tool-knowledge-base/client';
 import {
-  LobeAgentInspectors,
-  LobeAgentInterventions,
-  LobeAgentManifest,
-  LobeAgentRenders,
-  LobeAgentStreamings,
-} from '@northcx/builtin-tool-lobe-agent/client';
-import {
   LocalSystemApiName,
   LocalSystemIdentifier,
   LocalSystemInspectors,
@@ -126,6 +119,13 @@ import {
   MessageRenders,
   MessageStreamings,
 } from '@northcx/builtin-tool-message/client';
+import {
+  NorthCXAgentInspectors,
+  NorthCXAgentInterventions,
+  NorthCXAgentManifest,
+  NorthCXAgentRenders,
+  NorthCXAgentStreamings,
+} from '@northcx/builtin-tool-northcx-agent/client';
 import {
   PageAgentInspectors,
   PageAgentManifest,
@@ -231,13 +231,13 @@ const KIMI_CODE_IDENTIFIER = 'kimi-code';
 
 const heterogeneousCliInspectors: Record<string, BuiltinInspector> = {
   bash: createRunCommandInspector(
-    'builtins.lobe-local-system.apiName.runCommand',
+    'builtins.northcx-local-system.apiName.runCommand',
   ) as BuiltinInspector,
   read: createReadLocalFileInspector(
-    'builtins.lobe-local-system.apiName.readFile',
+    'builtins.northcx-local-system.apiName.readFile',
   ) as BuiltinInspector,
   write: createWriteLocalFileInspector(
-    'builtins.lobe-local-system.apiName.writeFile',
+    'builtins.northcx-local-system.apiName.writeFile',
   ) as BuiltinInspector,
 };
 
@@ -258,7 +258,7 @@ const heterogeneousCliStreamings: Record<string, BuiltinStreaming> = {
  * shared command and local-file surfaces apply under those apiName keys.
  * `edit` gets an inspector but no render: its tool result is flattened diff
  * text, not the `diffText` patch EditLocalFile expects. `grep`/`glob` stay
- * inspector-less too — their count icons key off lobe-shaped pluginState
+ * inspector-less too — their count icons key off northcx-shaped pluginState
  * (totalMatches/totalCount) that ACP updates never carry, so a successful
  * search would render as a failure.
  */
@@ -314,7 +314,7 @@ export const registerBuiltinToolSurfaces = (): void => {
     [ImageGenerationManifest.identifier]: ImageGenerationRenders as Record<string, BuiltinRender>,
     [VideoGenerationManifest.identifier]: VideoGenerationRenders as Record<string, BuiltinRender>,
     [KnowledgeBaseManifest.identifier]: KnowledgeBaseRenders as Record<string, BuiltinRender>,
-    [LobeAgentManifest.identifier]: LobeAgentRenders as Record<string, BuiltinRender>,
+    [NorthCXAgentManifest.identifier]: NorthCXAgentRenders as Record<string, BuiltinRender>,
     [BrowserManifest.identifier]: BrowserRenders as Record<string, BuiltinRender>,
     [LocalSystemManifest.identifier]: LocalSystemRenders as Record<string, BuiltinRender>,
     [McpEventsIdentifier]: McpEventsRenders,
@@ -326,14 +326,14 @@ export const registerBuiltinToolSurfaces = (): void => {
     [RemoteDeviceManifest.identifier]: RemoteDeviceRenders as Record<string, BuiltinRender>,
     [SkillStoreManifest.identifier]: SkillStoreRenders as Record<string, BuiltinRender>,
     [SkillsManifest.identifier]: SkillsRenders as Record<string, BuiltinRender>,
-    // Skills calls persisted before the rename from `lobe-skills`.
+    // Skills calls persisted before the rename from `northcx-skills`.
     [LegacySkillsIdentifier]: SkillsRenders as Record<string, BuiltinRender>,
     [DashboardManifest.identifier]: DashboardRenders as Record<string, BuiltinRender>,
     // Dashboard tool calls persisted before the rename to `builtin-dashboard`.
     [LegacyDashboardIdentifier]: DashboardRenders as Record<string, BuiltinRender>,
     [TaskManifest.identifier]: TaskRenders as Record<string, BuiltinRender>,
     [UserInteractionIdentifier]: UserInteractionRenders as Record<string, BuiltinRender>,
-    [LobeActivatorManifest.identifier]: LobeActivatorRenders as Record<string, BuiltinRender>,
+    [NorthCXActivatorManifest.identifier]: NorthCXActivatorRenders as Record<string, BuiltinRender>,
     [WebBrowsingManifest.identifier]: WebBrowsingRenders as Record<string, BuiltinRender>,
     [OPENCODE_IDENTIFIER]: {
       ...heterogeneousCliRenders,
@@ -355,8 +355,8 @@ export const registerBuiltinToolSurfaces = (): void => {
     ...businessBuiltinInspectors,
     [AuvIdentifier]: AuvInspectors as Record<string, BuiltinInspector>,
     // Read-only alias for messages recorded by the original private desktop PR.
-    // New manifests and execution routes only advertise lobe-computer-use.
-    'lobe-auv': AuvInspectors as Record<string, BuiltinInspector>,
+    // New manifests and execution routes only advertise northcx-computer-use.
+    'northcx-auv': AuvInspectors as Record<string, BuiltinInspector>,
     [AgentBuilderManifest.identifier]: AgentBuilderInspectors as Record<string, BuiltinInspector>,
     [AgentDocumentsManifest.identifier]: AgentDocumentsInspectors as Record<
       string,
@@ -372,7 +372,7 @@ export const registerBuiltinToolSurfaces = (): void => {
     },
     [COPILOT_IDENTIFIER]: {
       execute: createRunCommandInspector(
-        'builtins.lobe-local-system.apiName.runCommand',
+        'builtins.northcx-local-system.apiName.runCommand',
       ) as BuiltinInspector,
       [ClaudeCodeApiName.AskUserQuestion]: ClaudeCodeInspectors[ClaudeCodeApiName.AskUserQuestion],
     },
@@ -406,7 +406,7 @@ export const registerBuiltinToolSurfaces = (): void => {
       BuiltinInspector
     >,
     [KnowledgeBaseManifest.identifier]: KnowledgeBaseInspectors as Record<string, BuiltinInspector>,
-    [LobeAgentManifest.identifier]: LobeAgentInspectors as Record<string, BuiltinInspector>,
+    [NorthCXAgentManifest.identifier]: NorthCXAgentInspectors as Record<string, BuiltinInspector>,
     [BrowserManifest.identifier]: BrowserInspectors as Record<string, BuiltinInspector>,
     [LocalSystemManifest.identifier]: LocalSystemInspectors as Record<string, BuiltinInspector>,
     [McpEventsIdentifier]: McpEventsInspectors,
@@ -416,7 +416,10 @@ export const registerBuiltinToolSurfaces = (): void => {
     [MessageManifest.identifier]: MessageInspectors as Record<string, BuiltinInspector>,
     [PageAgentManifest.identifier]: PageAgentInspectors as Record<string, BuiltinInspector>,
     [RemoteDeviceManifest.identifier]: RemoteDeviceInspectors as Record<string, BuiltinInspector>,
-    [LobeActivatorManifest.identifier]: LobeActivatorInspectors as Record<string, BuiltinInspector>,
+    [NorthCXActivatorManifest.identifier]: NorthCXActivatorInspectors as Record<
+      string,
+      BuiltinInspector
+    >,
     [selfFeedbackIntentManifest.identifier]: SelfFeedbackIntentInspectors as Record<
       string,
       BuiltinInspector
@@ -470,7 +473,7 @@ export const registerBuiltinToolSurfaces = (): void => {
       string,
       BuiltinStreaming
     >,
-    [LobeAgentManifest.identifier]: LobeAgentStreamings as Record<string, BuiltinStreaming>,
+    [NorthCXAgentManifest.identifier]: NorthCXAgentStreamings as Record<string, BuiltinStreaming>,
     [LocalSystemManifest.identifier]: LocalSystemStreamings as Record<string, BuiltinStreaming>,
     [MemoryManifest.identifier]: MemoryStreamings as Record<string, BuiltinStreaming>,
     [MessageManifest.identifier]: MessageStreamings as Record<string, BuiltinStreaming>,
@@ -526,7 +529,10 @@ export const registerBuiltinToolSurfaces = (): void => {
     [GoalManifest.identifier]: GoalInterventions as Record<string, BuiltinIntervention>,
     // Goal tool calls persisted before the rename to `builtin-goal`.
     [LegacyGoalIdentifier]: GoalInterventions as Record<string, BuiltinIntervention>,
-    [LobeAgentManifest.identifier]: LobeAgentInterventions as Record<string, BuiltinIntervention>,
+    [NorthCXAgentManifest.identifier]: NorthCXAgentInterventions as Record<
+      string,
+      BuiltinIntervention
+    >,
     [LocalSystemIdentifier]: LocalSystemInterventions as Record<string, BuiltinIntervention>,
     [McpEventsIdentifier]: McpEventsInterventions,
     [WebhookIdentifier]: WebhookInterventions,

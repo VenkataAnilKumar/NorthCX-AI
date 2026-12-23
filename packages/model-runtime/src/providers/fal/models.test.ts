@@ -3,7 +3,7 @@ import { fal } from '@fal-ai/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { clearFalInputSchemaCache, FAL_INPUT_SCHEMA_TTL_MS, getFalInputSchema } from './catalog';
-import { LobeFalAI } from './index';
+import { NorthCXFalAI } from './index';
 import { buildFalCatalogResponse, buildFalOpenAPI } from './testUtils';
 
 vi.mock('@fal-ai/client', () => ({
@@ -13,7 +13,7 @@ vi.mock('@fal-ai/client', () => ({
 
 const mockFal = vi.mocked(fal);
 
-let instance: LobeFalAI;
+let instance: NorthCXFalAI;
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -23,7 +23,7 @@ beforeEach(() => {
     'fetch',
     vi.fn(async () => new Response('{}', { status: 500 })),
   );
-  instance = new LobeFalAI({ apiKey: 'test-api-key' });
+  instance = new NorthCXFalAI({ apiKey: 'test-api-key' });
   mockFal.subscribe.mockResolvedValue({
     data: { images: [{ url: 'https://example.com/out.png' }] },
     requestId: 'r',
@@ -46,7 +46,7 @@ const stubInputSchema = (endpointId: string, properties?: Record<string, any>) =
   return fetchMock;
 };
 
-describe('LobeFalAI createImage with any fal endpoint', () => {
+describe('NorthCXFalAI createImage with any fal endpoint', () => {
   it('sends endpoints from other owners verbatim', async () => {
     stubInputSchema('black-forest-labs/flux-2-pro');
 
@@ -128,7 +128,7 @@ describe('LobeFalAI createImage with any fal endpoint', () => {
   });
 });
 
-describe('LobeFalAI models', () => {
+describe('NorthCXFalAI models', () => {
   const catalogModel = (
     endpointId: string,
     category: string,

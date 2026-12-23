@@ -51,7 +51,7 @@ export const composioStoreSelectors = {
     return s.composioExecutingToolIds?.has(toolId) || false;
   },
 
-  composioAsLobeTools: (s: ToolStore) => {
+  composioAsNorthCXTools: (s: ToolStore) => {
     const servers = s.composioServers || [];
     const tools: any[] = [];
 

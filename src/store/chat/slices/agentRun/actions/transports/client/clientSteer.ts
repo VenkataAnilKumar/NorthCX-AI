@@ -19,7 +19,7 @@ import type { ChatStore } from '@/store/chat/store';
 
 import { leadingSteerCount } from '../../lifecycle/queuedFollowUpMode';
 
-const log = debug('lobe-store:client-steer');
+const log = debug('northcx-store:client-steer');
 
 /** The decision points right before the run calls the model again — where the server steers too. */
 const LLM_NEXT_PHASES = new Set([

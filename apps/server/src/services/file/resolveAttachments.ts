@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type {
   ChatAudioItem,
   ChatFileItem,
@@ -15,7 +15,7 @@ import { readOriginalCharCount } from '@/database/utils/parsedDocument';
 import { DocumentService } from '@/server/services/document';
 import { FileService, getFileProxyUrl } from '@/server/services/file';
 
-const log = debug('lobe-server:resolveAttachments');
+const log = debug('northcx-server:resolveAttachments');
 
 export interface ResolvedAttachments {
   audioList: ChatAudioItem[];
@@ -32,7 +32,7 @@ export interface ResolvedAttachments {
 }
 
 interface ResolveArgs {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   fileAccessScope?: FileAccessScope;
   fileIds: string[];
   userId: string;

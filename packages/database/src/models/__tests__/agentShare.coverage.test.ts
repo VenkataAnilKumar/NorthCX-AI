@@ -4,10 +4,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { agents, agentShares, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AgentShareModel } from '../agentShare';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'ascov-user';
 const workspaceId = 'ascov-workspace';
@@ -64,12 +64,12 @@ describe('AgentShareModel coverage edges', () => {
       // Simulates a concurrent hard delete that commits between the conflicting
       // INSERT ... ON CONFLICT DO NOTHING and the follow-up SELECT: the
       // re-read of the existing share comes back empty.
-      const authorizeMutation = vi.fn(async (tx: LobeChatDatabase) => {
+      const authorizeMutation = vi.fn(async (tx: NorthCXDatabase) => {
         vi.spyOn(tx, 'select').mockImplementationOnce(
           () =>
             ({
               from: () => ({ where: () => ({ limit: async () => [] }) }),
-            }) as unknown as ReturnType<LobeChatDatabase['select']>,
+            }) as unknown as ReturnType<NorthCXDatabase['select']>,
         );
       });
       const racingModel = new AgentShareModel(serverDB, userId, undefined, { authorizeMutation });
@@ -119,7 +119,7 @@ describe('AgentShareModel coverage edges', () => {
         workspaceAgentId,
         'link',
       );
-      const authorizeMutation = vi.fn(async (tx: LobeChatDatabase) => {
+      const authorizeMutation = vi.fn(async (tx: NorthCXDatabase) => {
         await tx.delete(agentShares).where(eq(agentShares.id, share.id));
       });
 

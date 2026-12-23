@@ -9,7 +9,7 @@ import { shinyTextStyles } from '@/styles';
 import { densityTokens } from '@/styles/density.stylex';
 
 const styles = stylex.create({
-  container: { paddingBlock: densityTokens['--lobe-density-content-gap'] },
+  container: { paddingBlock: densityTokens['--northcx-density-content-gap'] },
 });
 
 const InitializingState = memo(() => {

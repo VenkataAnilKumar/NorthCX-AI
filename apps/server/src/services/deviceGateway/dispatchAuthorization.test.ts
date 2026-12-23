@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({ findWorkspaceDeviceById: vi.fn() }));
@@ -12,7 +12,7 @@ vi.mock('@/database/models/device', () => ({
 }));
 
 const { resolveDeviceDispatchAuthorizationFailure } = await import('./dispatchAuthorization');
-const serverDB = {} as LobeChatDatabase;
+const serverDB = {} as NorthCXDatabase;
 
 describe('resolveDeviceDispatchAuthorizationFailure', () => {
   beforeEach(() => vi.clearAllMocks());

@@ -1,11 +1,11 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { buildSentAt } from '@northcx/prompts';
 import type { SentAtMetadata } from '@northcx/types';
 import debug from 'debug';
 
 import { UserModel } from '@/database/models/user';
 
-const log = debug('lobe-server:ai-agent:sent-at');
+const log = debug('northcx-server:ai-agent:sent-at');
 
 /** The IANA timezone a user picked (or the client detected) in their general settings. */
 export const timezoneFromSettings = (settings: { general?: unknown } | null | undefined) =>
@@ -28,7 +28,7 @@ export const resolveSentAt = async (
 };
 
 /** `resolveSentAt` for a caller that holds only the database and the sender. */
-export const resolveUserSentAt = (db: LobeChatDatabase, userId: string, now?: Date) =>
+export const resolveUserSentAt = (db: NorthCXDatabase, userId: string, now?: Date) =>
   resolveSentAt(() => new UserModel(db, userId).getUserSettings(), now);
 
 /**

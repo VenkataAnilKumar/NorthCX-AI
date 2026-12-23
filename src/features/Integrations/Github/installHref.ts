@@ -4,7 +4,7 @@ import urlJoin from 'url-join';
 export const GITHUB_RETURN_TO = '/settings/integrations/github';
 
 interface GithubInstallHrefParams {
-  /** Absolute origin of the LobeHub server that owns the install route. */
+  /** Absolute origin of the NorthCX server that owns the install route. */
   appOrigin?: string;
   /** `null` outside a workspace; the id the installation should bind to inside one. */
   workspaceId?: string | null;

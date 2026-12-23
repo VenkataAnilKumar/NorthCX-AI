@@ -6,10 +6,10 @@ import { desc, eq } from 'drizzle-orm';
 import { businessFileUploadCheck } from '@/business/server/lambda-routers/file';
 import { AcceptanceCommentModel } from '@/database/models/acceptanceComment';
 import { users, verifyRuns } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { FileService } from '@/server/services/file';
 
-export const latestRound = async (db: LobeChatDatabase, acceptanceId: string) => {
+export const latestRound = async (db: NorthCXDatabase, acceptanceId: string) => {
   const [run] = await db
     .select({ id: verifyRuns.id, metadata: verifyRuns.metadata, roundIndex: verifyRuns.roundIndex })
     .from(verifyRuns)
@@ -25,7 +25,7 @@ export const latestRound = async (db: LobeChatDatabase, acceptanceId: string) =>
   };
 };
 
-export const findProfile = async (db: LobeChatDatabase, userId: string) => {
+export const findProfile = async (db: NorthCXDatabase, userId: string) => {
   const [profile] = await db
     .select({ avatar: users.avatar, fullName: users.fullName, username: users.username })
     .from(users)
@@ -35,7 +35,7 @@ export const findProfile = async (db: LobeChatDatabase, userId: string) => {
 };
 
 export const commentBelongsTo = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   commentId: string,
   acceptanceId: string,
 ) => {
@@ -46,7 +46,7 @@ export const commentBelongsTo = async (
 const SCREENSHOT = /^data:image\/(jpeg|webp);base64,(.+)$/;
 
 export const uploadScreenshot = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId: string | null,
   dataUrl: string,

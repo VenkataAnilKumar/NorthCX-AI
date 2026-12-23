@@ -24,7 +24,7 @@ const styles = stylex.create({
   infoBar: {
     borderRadius: cssVar.borderRadiusLG,
     paddingBlock: '10px',
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
   infoLabel: {
     color: cssVar.colorTextTertiary,
@@ -35,7 +35,7 @@ const styles = stylex.create({
 
 /**
  * The GitHub App half of the GitHub connector page: who installed it, on which
- * accounts, and what LobeHub does with the events. A failed lookup costs only
+ * accounts, and what NorthCX does with the events. A failed lookup costs only
  * this block, never the account connection beside it.
  */
 const RepositoryAccess = memo(() => {

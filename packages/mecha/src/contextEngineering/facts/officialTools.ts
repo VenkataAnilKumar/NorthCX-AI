@@ -5,17 +5,17 @@ import type { AvailablePluginInfo, OfficialToolItem } from '@northcx/context-eng
 import type { ContextFactRequest } from './types';
 
 const connectorIdentifier = (item: ConnectorCatalogItem) =>
-  item.type === 'lobehub' ? item.provider.id : item.serverType.identifier;
+  item.type === 'northcx' ? item.provider.id : item.serverType.identifier;
 
 /**
  * Tools that only make sense for the agent they ship with; never offered as
  * something to create a new agent with.
  */
 const INTERNAL_TOOLS = new Set([
-  'lobe-agent-management',
-  'lobe-agent-builder',
-  'lobe-group-agent-builder',
-  'lobe-page-agent',
+  'northcx-agent-management',
+  'northcx-agent-builder',
+  'northcx-group-agent-builder',
+  'northcx-page-agent',
 ]);
 
 /**
@@ -34,7 +34,7 @@ export const listOfficialTools = (params: {
   const { connectedConnectorIds, enabledPlugins, features, uninstalledBuiltinIds } = params;
   const catalog = getConnectorCatalog({
     composio: features.composio,
-    lobehub: features.lobehubSkill,
+    northcx: features.northcxSkill,
   });
   const connectorIdentifiers = new Set(catalog.map(connectorIdentifier));
   const officialTools: OfficialToolItem[] = [];
@@ -70,7 +70,7 @@ export const listOfficialTools = (params: {
       identifier: item.provider.id,
       installed: connectedConnectorIds.has(item.provider.id),
       name: item.provider.label,
-      type: 'lobehub-skill',
+      type: 'northcx-skill',
     });
   }
 
@@ -87,7 +87,7 @@ export const listAvailablePlugins = (
 ): AvailablePluginInfo[] => {
   const catalog = getConnectorCatalog({
     composio: features.composio,
-    lobehub: features.lobehubSkill,
+    northcx: features.northcxSkill,
   });
   const connectorIdentifiers = new Set(catalog.map(connectorIdentifier));
   const plugins: AvailablePluginInfo[] = [];
@@ -116,7 +116,7 @@ export const listAvailablePlugins = (
       description: item.provider.description,
       identifier: item.provider.id,
       name: item.provider.label,
-      type: 'lobehub-skill',
+      type: 'northcx-skill',
     });
   }
 

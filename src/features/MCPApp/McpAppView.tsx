@@ -103,7 +103,7 @@ export interface McpAppViewProps {
 
 /**
  * Renders an MCP Apps (SEP-1865) view: the `ui://` HTML a tool declares, in a
- * sandboxed iframe that talks to LobeHub over the MCP Apps postMessage protocol.
+ * sandboxed iframe that talks to NorthCX over the MCP Apps postMessage protocol.
  */
 const McpAppView = memo<McpAppViewProps>(
   ({
@@ -323,7 +323,7 @@ const McpAppView = memo<McpAppViewProps>(
             allow={APP_IFRAME_ALLOW}
             ref={iframeRef}
             // No `allow-same-origin`: the view runs on an opaque origin and can
-            // reach LobeHub only through the postMessage bridge. The frame loads
+            // reach NorthCX only through the postMessage bridge. The frame loads
             // the wrapper, which holds the view to its declared frame domains.
             sandbox={VIEW_FRAME_SANDBOX}
             srcDoc={srcDoc}

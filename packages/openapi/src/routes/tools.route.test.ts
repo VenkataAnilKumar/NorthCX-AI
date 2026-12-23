@@ -68,11 +68,11 @@ const AGENT = 'agt_r7_tools_owner';
 const STRANGER_AGENT = 'agt_r7_tools_stranger';
 
 const KEYS = {
-  invoke: 'sk-lh-r7toolsinvoke001',
-  mcpRead: 'sk-lh-r7toolsmcpread01',
-  mcpWrite: 'sk-lh-r7toolsmcpwrite1',
-  stranger: 'sk-lh-r7toolsstranger1',
-  workspace: 'sk-lh-r7toolsworkspac1',
+  invoke: 'sk-ncx-r7toolsinvoke001',
+  mcpRead: 'sk-ncx-r7toolsmcpread01',
+  mcpWrite: 'sk-ncx-r7toolsmcpwrite1',
+  stranger: 'sk-ncx-r7toolsstranger1',
+  workspace: 'sk-ncx-r7toolsworkspac1',
 } as const;
 
 const call = (

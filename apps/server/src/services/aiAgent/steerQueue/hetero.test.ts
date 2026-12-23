@@ -325,7 +325,7 @@ describe('takeHeteroSteer', () => {
   });
 
   describe('images pasted into the body', () => {
-    const pasted = '![image.png](https://app.lobehub.com/f/file_1)\n\nCI 挂了';
+    const pasted = '![image.png](https://app.example.com/f/file_1)\n\nCI 挂了';
     const image = { id: 'file_1', url: 'https://bucket.example.com/files/1.png?X-Amz-Signature=s' };
 
     it('hands them over with the text when the session takes images', async () => {

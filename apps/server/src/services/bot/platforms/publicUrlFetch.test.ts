@@ -12,7 +12,7 @@ vi.mock('@/envs/app', () => ({
   appEnv: {
     APP_URL: 'https://app.example.com',
     EDGE_URL: 'http://edge.internal:8081',
-    LOBEHUB_URL: 'http://files.internal:8080',
+    NORTHCX_URL: 'http://files.internal:8080',
   },
 }));
 vi.mock('@/envs/file', () => ({
@@ -150,7 +150,7 @@ describe('fetchPublicUrl', () => {
 
   it.each([
     ['EDGE_URL', 'http://edge.internal:8081/f/file_1'],
-    ['LOBEHUB_URL', 'http://files.internal:8080/f/file_1'],
+    ['NORTHCX_URL', 'http://files.internal:8080/f/file_1'],
   ])('trusts the %s origin that file links are built on', async (_name, url) => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(ok()));
 

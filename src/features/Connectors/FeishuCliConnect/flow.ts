@@ -2,7 +2,7 @@ import { type FeishuCliConnectionState, getCliConnectorById } from '@northcx/con
 
 /**
  * Connecting Feishu is two device flows in a row, each a QR code the user
- * scans with the Feishu app: `app` creates the LobeHub app in their tenant,
+ * scans with the Feishu app: `app` creates the NorthCX app in their tenant,
  * `user` authorizes that app to act as them.
  */
 export type FeishuCliStep = 'app' | 'user';

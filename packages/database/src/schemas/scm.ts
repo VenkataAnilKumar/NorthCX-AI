@@ -35,14 +35,14 @@ import { works } from './work';
 import { workspaces } from './workspace';
 
 /**
- * One installation of the LobeHub-owned SCM app (the GitHub App today) on a
+ * One installation of the NorthCX-owned SCM app (the GitHub App today) on a
  * provider account. Modeled after `messenger_installations`, with one
  * deliberate difference: **no credentials column**. A GitHub App mints
  * short-lived installation tokens from the app private key on demand, so
  * there is nothing durable to encrypt here — tokens live in the cache layer.
  *
  * `installation_id` is provider-opaque (GitHub `installation.id`; a GitLab
- * group hook id later). One installation binds to exactly one LobeHub scope
+ * group hook id later). One installation binds to exactly one NorthCX scope
  * (personal user or workspace) in this version.
  */
 export const scmInstallations = pgTable(
@@ -50,7 +50,7 @@ export const scmInstallations = pgTable(
   {
     id: uuid('id').defaultRandom().primaryKey().notNull(),
 
-    /** LobeHub user who connected the installation; owns it in personal scope. */
+    /** NorthCX user who connected the installation; owns it in personal scope. */
     userId: text('user_id')
       .references(() => users.id, { onDelete: 'cascade' })
       .notNull(),
@@ -61,7 +61,7 @@ export const scmInstallations = pgTable(
     /** Provider-side installation identifier. Unique within a provider. */
     installationId: varchar255('installation_id').notNull(),
 
-    /** Provider account (`lobehub`) the app is installed on. */
+    /** Provider account (`northcx`) the app is installed on. */
     accountLogin: varchar255('account_login').notNull(),
     accountExternalId: varchar255('account_external_id').notNull(),
     accountType: text('account_type').$type<ScmInstallationAccountType>().notNull(),
@@ -106,9 +106,9 @@ export type NewScmInstallation = typeof scmInstallations.$inferInsert;
 export type ScmInstallationItem = typeof scmInstallations.$inferSelect;
 
 /**
- * A LobeHub user's identity on a provider, captured when the user authorizes
+ * A NorthCX user's identity on a provider, captured when the user authorizes
  * the app during installation. Lets provider actors (`merged_by`, a reviewer)
- * resolve to LobeHub users, and holds the user-to-server token for acting on
+ * resolve to NorthCX users, and holds the user-to-server token for acting on
  * the user's behalf later.
  *
  * Kept apart from `user_connectors`: that table backs the connector-data read
@@ -145,7 +145,7 @@ export const scmIdentities = pgTable(
   (t) => [
     /** One row per provider account. */
     uniqueIndex('scm_identities_provider_external_user_unique').on(t.provider, t.externalUserId),
-    /** One provider identity per LobeHub user. */
+    /** One provider identity per NorthCX user. */
     uniqueIndex('scm_identities_provider_user_unique').on(t.provider, t.userId),
     /** Supports the token refresh sweep. */
     index('scm_identities_token_expires_at_idx').on(t.tokenExpiresAt),

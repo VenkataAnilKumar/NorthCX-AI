@@ -3,7 +3,7 @@ import { and, desc, eq, inArray, lt, or, sql } from 'drizzle-orm';
 
 import type { InboundWebhookView } from '@/database/models/inboundWebhook';
 import { signalDecisions, signals, topics } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { getInboundWebhookKind } from './kinds';
 
@@ -29,7 +29,7 @@ const previewOf = (payload: Record<string, unknown>) => {
  * `(user_id, scope_key, source, created_at)` index serves.
  */
 export async function listInboundWebhookDeliveries(
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   row: InboundWebhookView,
   cursor?: { createdAt: string; id: string },
 ): Promise<InboundWebhookDeliveryPage> {

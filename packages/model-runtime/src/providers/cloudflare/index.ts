@@ -1,7 +1,7 @@
 import type { ChatModelCard } from '@northcx/types';
 import { ModelProvider } from 'model-bank';
 
-import type { LobeRuntimeAI } from '../../core/BaseAI';
+import type { NorthCXRuntimeAI } from '../../core/BaseAI';
 import {
   captureRawProviderResponse,
   finalizeProviderResponse,
@@ -55,17 +55,17 @@ function extractProviderErrorMessage(err: unknown): string | undefined {
   return undefined;
 }
 
-export interface LobeCloudflareParams {
+export interface NorthCXCloudflareParams {
   apiKey?: string;
   baseURLOrAccountID?: string;
 }
 
-export class LobeCloudflareAI implements LobeRuntimeAI {
+export class NorthCXCloudflareAI implements NorthCXRuntimeAI {
   baseURL: string;
   accountID: string;
   apiKey?: string;
 
-  constructor({ apiKey, baseURLOrAccountID }: LobeCloudflareParams = {}) {
+  constructor({ apiKey, baseURLOrAccountID }: NorthCXCloudflareParams = {}) {
     if (!baseURLOrAccountID) {
       throw AgentRuntimeError.createError(AgentRuntimeErrorType.InvalidProviderAPIKey);
     }
@@ -182,7 +182,7 @@ export class LobeCloudflareAI implements LobeRuntimeAI {
   }
 
   async models(): Promise<ChatModelCard[]> {
-    const { LOBE_DEFAULT_MODEL_LIST } = await import('model-bank');
+    const { NORTHCX_DEFAULT_MODEL_LIST } = await import('model-bank');
 
     const url = `${DEFAULT_BASE_URL_PREFIX}/client/v4/accounts/${this.accountID}/ai/models/search`;
     const response = await fetch(url, {
@@ -202,7 +202,7 @@ export class LobeCloudflareAI implements LobeRuntimeAI {
 
     return modelList
       .map((model) => {
-        const knownModel = LOBE_DEFAULT_MODEL_LIST.find(
+        const knownModel = NORTHCX_DEFAULT_MODEL_LIST.find(
           (m) => model.name.toLowerCase() === m.id.toLowerCase(),
         );
 

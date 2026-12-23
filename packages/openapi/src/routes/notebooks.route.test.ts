@@ -49,10 +49,10 @@ const TOPIC = 'tpc_r3_owner_topic';
 const STRANGER_TOPIC = 'tpc_r3_stranger_topic';
 
 const KEYS = {
-  chatOnly: 'sk-lh-r3nbchatonly0001',
-  ownerRead: 'sk-lh-r3nbownerread001',
-  ownerWrite: 'sk-lh-r3nbownerwrite01',
-  stranger: 'sk-lh-r3nbstranger0001',
+  chatOnly: 'sk-ncx-r3nbchatonly0001',
+  ownerRead: 'sk-ncx-r3nbownerread001',
+  ownerWrite: 'sk-ncx-r3nbownerwrite01',
+  stranger: 'sk-ncx-r3nbstranger0001',
 } as const;
 
 const call = (path: string, init: { body?: unknown; key?: string; method?: string } = {}) =>

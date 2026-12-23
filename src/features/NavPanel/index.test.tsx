@@ -14,7 +14,7 @@ import SideBarLayout from './SideBarLayout';
 
 const panelRender = vi.fn();
 
-let pathname = '/lobe-team/settings/general';
+let pathname = '/northcx-team/settings/general';
 
 interface WorkspaceMock {
   activeWorkspaceId: string;
@@ -31,7 +31,7 @@ interface NavPanelDraggableMockProps {
 
 const workspaceState: WorkspaceMock = {
   activeWorkspaceId: 'workspace-1',
-  workspaces: [{ id: 'workspace-1', slug: 'lobe-team' }],
+  workspaces: [{ id: 'workspace-1', slug: 'northcx-team' }],
 };
 
 vi.mock('react-router', () => ({
@@ -61,7 +61,7 @@ vi.mock('@/features/HomeSidebar/Content', () => ({
 
 describe('NavPanel', () => {
   beforeEach(() => {
-    pathname = '/lobe-team/settings/general';
+    pathname = '/northcx-team/settings/general';
     clearNavPanelRegistry();
   });
 
@@ -122,7 +122,7 @@ describe('NavPanel', () => {
   });
 
   it('uses the Home entry for routes without a dedicated navigation panel', async () => {
-    pathname = '/lobe-team/tasks';
+    pathname = '/northcx-team/tasks';
 
     render(
       <>
@@ -140,7 +140,7 @@ describe('NavPanel', () => {
   });
 
   it('keeps the Home entry behind the collapsed panel on a full screen artboard page', async () => {
-    pathname = '/lobe-team/artboards/art-1';
+    pathname = '/northcx-team/artboards/art-1';
 
     render(
       <>
@@ -158,7 +158,7 @@ describe('NavPanel', () => {
   });
 
   it('shows a route-keyed fallback instead of stale Home content while a dedicated portal loads', async () => {
-    pathname = '/lobe-team/community';
+    pathname = '/northcx-team/community';
 
     render(
       <>
@@ -189,7 +189,7 @@ describe('NavPanel', () => {
   });
 
   it('drops the search placeholder for the searchless workspace settings sidebar', async () => {
-    pathname = '/lobe-team/settings/general';
+    pathname = '/northcx-team/settings/general';
 
     render(<NavPanel />);
 

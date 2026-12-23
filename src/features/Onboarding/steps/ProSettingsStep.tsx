@@ -5,7 +5,7 @@ import { Undo2Icon } from 'lucide-react';
 import { memo, useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import LobeMessage from '@/features/Onboarding/components/LobeMessage';
+import NorthCXMessage from '@/features/Onboarding/components/NorthCXMessage';
 
 import ComposioServerList from '../components/ComposioServerList';
 
@@ -36,7 +36,7 @@ const ProSettingsStep = memo<ProSettingsStepProps>(({ onBack, onNext }) => {
 
   return (
     <Flexbox gap={16}>
-      <LobeMessage sentences={[t('proSettings.connectors.title')]} />
+      <NorthCXMessage sentences={[t('proSettings.connectors.title')]} />
 
       <ComposioServerList />
 

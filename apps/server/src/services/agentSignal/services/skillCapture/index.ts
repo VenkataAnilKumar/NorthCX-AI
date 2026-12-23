@@ -6,7 +6,7 @@ import { and, count, desc, eq, gte, inArray, isNotNull, isNull, max, sql } from 
 
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { TopicModel } from '@/database/models/topic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { assertAgentUsableBy } from '@/database/utils/agent-access';
 import { notTrashed } from '@/database/utils/softDelete';
 import { normalizeWorkspaceId } from '@/database/utils/workspace';
@@ -93,11 +93,11 @@ const readSkillMutation = (data: unknown) => {
  * hides the entry, so one workflow is offered once whether the user saved or dismissed it.
  */
 export class SkillCaptureService {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
   private readonly workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = normalizeWorkspaceId(workspaceId) ?? undefined;

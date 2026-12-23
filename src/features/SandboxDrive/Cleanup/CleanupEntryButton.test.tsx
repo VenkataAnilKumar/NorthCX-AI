@@ -24,7 +24,7 @@ describe('CleanupEntryButton', () => {
     expect(variantOf()).toBe('primary');
   });
 
-  // lobehub-cloud's storage cell still passes the old prop.
+  // northcx-cloud's storage cell still passes the old prop.
   it('maps the deprecated type="default" to the outline variant', () => {
     render(<CleanupEntryButton type={'default'} />);
     expect(variantOf()).toBe('outline');

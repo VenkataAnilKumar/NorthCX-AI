@@ -42,7 +42,7 @@ import { AiGenerationService } from '@/server/services/aiGeneration';
 import { FileService } from '@/server/services/file';
 import { archiveToolResultIfNeeded } from '@/server/services/toolExecution/archiveToolResult';
 
-const log = debug('lobe-lambda-router:ai-chat');
+const log = debug('northcx-lambda-router:ai-chat');
 
 const PG_UNIQUE_VIOLATION = '23505';
 
@@ -68,7 +68,7 @@ const rethrowIdConflict = (error: unknown): never => {
   throw error;
 };
 const { createPrefixedTimingContext, logTiming, runTimedStage } = createTimingHelpers(
-  'lobe-server:chat:lobehub:timing',
+  'northcx-server:chat:northcx:timing',
 );
 
 const aiChatProcedure = wsCompatProcedure.use(serverDatabase).use(async (opts) => {
@@ -107,7 +107,7 @@ export const aiChatRouter = router({
       ).resolveConversationMode(input.topicId, input.fallback);
     }),
   /**
-   * Asks a decision model (e.g. `lobehub/jev-1.14.0`) typed questions about one state and returns
+   * Asks a decision model (e.g. `northcx/jev-1.14.0`) typed questions about one state and returns
    * its answers with probabilities: `lh generate decide`. The same `runtime.decide` call bot wake
    * and channel routing make, so a prompt can be replayed on the model production uses.
    */
@@ -234,7 +234,7 @@ export const aiChatRouter = router({
         sessionId: context.sessionId ?? undefined,
       };
       const timingContext =
-        input.newAssistantMessage.provider === 'lobehub'
+        input.newAssistantMessage.provider === 'northcx'
           ? { requestId: createTimingRequestId(), startedAt: Date.now() }
           : undefined;
       logTiming(timingContext, 'lambda.aiChat.sendMessageInServer:start', {

@@ -2,7 +2,7 @@ import { FileSource } from '@northcx/types';
 import { and, eq, inArray, sql } from 'drizzle-orm';
 
 import { files } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { NorthCXDatabase, Transaction } from '../type';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 
 export interface ArtboardStoredFile {
@@ -17,7 +17,7 @@ const pathField = sql<string | null>`${files.metadata} ->> 'path'`;
 
 export class ArtboardFileModel {
   constructor(
-    private db: LobeChatDatabase | Transaction,
+    private db: NorthCXDatabase | Transaction,
     private userId: string,
     private workspaceId?: string,
   ) {}

@@ -74,14 +74,14 @@ describe('GET /oidc/interaction/[uid]', () => {
   it('returns interaction details for a consent prompt with a first-party client', async () => {
     mocks.getInteractionDetails.mockResolvedValue({
       params: {
-        client_id: 'lobehub-desktop',
+        client_id: 'northcx-desktop',
         redirect_uri: 'https://example.com/callback',
         scope: 'openid profile email',
       },
       prompt: { name: 'consent' },
     });
     mocks.getConsentClientMetadata.mockResolvedValue({
-      clientName: 'LobeHub Desktop',
+      clientName: 'NorthCX Desktop',
       isFirstParty: true,
       logo: 'https://example.com/logo.png',
     });
@@ -92,9 +92,9 @@ describe('GET /oidc/interaction/[uid]', () => {
     await expect(response.json()).resolves.toEqual({
       canSwitchAccount: true,
       clientAccess: { allowed: true },
-      clientId: 'lobehub-desktop',
+      clientId: 'northcx-desktop',
       clientMetadata: {
-        clientName: 'LobeHub Desktop',
+        clientName: 'NorthCX Desktop',
         isFirstParty: true,
         logo: 'https://example.com/logo.png',
       },
@@ -105,13 +105,13 @@ describe('GET /oidc/interaction/[uid]', () => {
       uid: 'uid-1',
     });
     expect(mocks.getInteractionDetails).toHaveBeenCalledWith('uid-1');
-    expect(mocks.getConsentClientMetadata).toHaveBeenCalledWith('lobehub-desktop');
+    expect(mocks.getConsentClientMetadata).toHaveBeenCalledWith('northcx-desktop');
   });
 
   it('tells the consent page when this authorization already confirmed the sign-in', async () => {
     mocks.getInteractionDetails.mockResolvedValue({
       lastSubmission: { login: { accountId: 'user-1' } },
-      params: { client_id: 'lobehub-desktop', scope: 'profile' },
+      params: { client_id: 'northcx-desktop', scope: 'profile' },
       prompt: { name: 'consent' },
     });
     mocks.getConsentClientMetadata.mockResolvedValue({ isFirstParty: true });
@@ -172,11 +172,11 @@ describe('GET /oidc/interaction/[uid]', () => {
 
   it('returns interaction details for a login prompt', async () => {
     mocks.getInteractionDetails.mockResolvedValue({
-      params: { client_id: 'lobehub-desktop' },
+      params: { client_id: 'northcx-desktop' },
       prompt: { name: 'login' },
     });
     mocks.getConsentClientMetadata.mockResolvedValue({
-      clientName: 'LobeHub Desktop',
+      clientName: 'NorthCX Desktop',
       isFirstParty: true,
     });
 
@@ -192,10 +192,10 @@ describe('GET /oidc/interaction/[uid]', () => {
   it('offers no account switch on a device-flow sign-in', async () => {
     mocks.getInteractionDetails.mockResolvedValue({
       deviceCode: 'device-code-jti',
-      params: { client_id: 'lobehub-cli' },
+      params: { client_id: 'northcx-cli' },
       prompt: { name: 'login' },
     });
-    mocks.getConsentClientMetadata.mockResolvedValue({ clientName: 'LobeHub CLI' });
+    mocks.getConsentClientMetadata.mockResolvedValue({ clientName: 'NorthCX CLI' });
 
     const response = await GET(createRequest('uid-4'), createProps('uid-4'));
 
@@ -236,14 +236,14 @@ describe('GET /oidc/interaction/[uid]', () => {
   });
 
   describe('acceptance review client', () => {
-    const RESOURCE = 'urn:lobehub:acceptance:7f0c9a7e-0000-4000-8000-000000000001';
+    const RESOURCE = 'urn:northcx:acceptance:7f0c9a7e-0000-4000-8000-000000000001';
 
     beforeEach(() => {
       mocks.getInteractionDetails.mockResolvedValue({
-        params: { client_id: 'lobehub-acceptance', resource: RESOURCE, scope: 'acceptance:review' },
+        params: { client_id: 'northcx-acceptance', resource: RESOURCE, scope: 'acceptance:review' },
         prompt: { name: 'consent' },
       });
-      mocks.getConsentClientMetadata.mockResolvedValue({ clientName: 'LobeHub Acceptance' });
+      mocks.getConsentClientMetadata.mockResolvedValue({ clientName: 'NorthCX Acceptance' });
       mocks.getUserAuth.mockResolvedValue({ userId: 'user-1' });
     });
 
@@ -276,7 +276,7 @@ describe('GET /oidc/interaction/[uid]', () => {
 
     it('is not looked up for other clients', async () => {
       mocks.getInteractionDetails.mockResolvedValue({
-        params: { client_id: 'lobehub-desktop', scope: 'openid' },
+        params: { client_id: 'northcx-desktop', scope: 'openid' },
         prompt: { name: 'consent' },
       });
 

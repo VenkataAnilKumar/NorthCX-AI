@@ -12,7 +12,7 @@ import {
   userMemoriesPreferences,
   users,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { UserMemoryModel } from '../model';
 
 /**
@@ -24,7 +24,7 @@ import { UserMemoryModel } from '../model';
 const userId = 'memory-create-contract-user';
 
 let memoryModel: UserMemoryModel;
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 beforeEach(async () => {
   await serverDB.delete(userMemoriesActivities);

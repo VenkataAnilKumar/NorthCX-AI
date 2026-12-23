@@ -126,7 +126,7 @@ describe('personaUpdateHandler persona writer failures', () => {
     },
     errorType: 403,
     message: 'Model "gpt-6.3-astra" is available on paid plans only (model tier: pro).',
-    provider: 'lobehub',
+    provider: 'northcx',
   };
 
   const stepResultOf = (context: ReturnType<typeof makeContext>, stepName: string) => {
@@ -193,7 +193,7 @@ describe('personaUpdateHandler persona writer failures', () => {
     await expect(
       stepResultOf(context, 'memory:pipelines:persona:update-writing:users:free-user'),
     ).resolves.toEqual({
-      reason: 'lobehub: Model "gpt-6.3-astra" is available on paid plans only (model tier: pro).',
+      reason: 'northcx: Model "gpt-6.3-astra" is available on paid plans only (model tier: pro).',
       skipped: true,
       userId: 'free-user',
     });
@@ -203,10 +203,10 @@ describe('personaUpdateHandler persona writer failures', () => {
   it.each([
     ['FreePlanLimit'],
     ['InsufficientBudgetForModel'],
-    ['LobeHubModelDeprecated'],
+    ['NorthCXModelDeprecated'],
     ['SubscriptionPlanLimit'],
   ])('also skips on the %s refusal', async (errorType) => {
-    mocks.composeWriting.mockRejectedValue({ errorType, provider: 'lobehub' });
+    mocks.composeWriting.mockRejectedValue({ errorType, provider: 'northcx' });
 
     await expect(personaUpdateHandler(makeContext(['user-1']) as never)).resolves.toEqual({
       message: 'User persona processed via workflow.',
@@ -222,7 +222,7 @@ describe('personaUpdateHandler persona writer failures', () => {
       { errorType: 403, message: 'Model "x" needs a Plus, Pro or Max subscription.' },
     ],
   ])('also skips on an explained 403: %s', async (_label, error) => {
-    mocks.composeWriting.mockRejectedValue({ provider: 'lobehub', ...error });
+    mocks.composeWriting.mockRejectedValue({ provider: 'northcx', ...error });
 
     await expect(personaUpdateHandler(makeContext(['user-1']) as never)).resolves.toMatchObject({
       processedUsers: 0,
@@ -231,8 +231,8 @@ describe('personaUpdateHandler persona writer failures', () => {
   });
 
   it.each([
-    ['a bare 403 without the gate explanation', { errorType: 403, provider: 'lobehub' }],
-    ['an upstream 5xx', { errorType: 'ProviderBizError', provider: 'lobehub', status: 502 }],
+    ['a bare 403 without the gate explanation', { errorType: 403, provider: 'northcx' }],
+    ['an upstream 5xx', { errorType: 'ProviderBizError', provider: 'northcx', status: 502 }],
     ['a timeout', new Error('The operation was aborted due to timeout')],
   ])('keeps %s retryable by failing the step', async (_label, error) => {
     mocks.composeWriting.mockRejectedValue(error);

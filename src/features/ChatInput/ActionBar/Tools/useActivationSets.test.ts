@@ -19,7 +19,7 @@ describe('resolveActivationSets', () => {
     const { disabledIdSet } = resolve([]);
 
     expect([...disabledIdSet]).toEqual([]);
-    expect(disabledIdSet.has('lobe-creds')).toBe(false);
+    expect(disabledIdSet.has('northcx-creds')).toBe(false);
   });
 
   it('lists a user-defined MCP under Disabled until the agent turns it on', () => {
@@ -46,10 +46,10 @@ describe('resolveActivationSets', () => {
   });
 
   it('treats legacy pinned entries as Auto (not Disabled)', () => {
-    const { disabledIdSet } = resolve(['gmail', 'lobe-image-generation']);
+    const { disabledIdSet } = resolve(['gmail', 'northcx-image-generation']);
 
     expect(disabledIdSet.has('gmail')).toBe(false);
-    expect(disabledIdSet.has('lobe-image-generation')).toBe(false);
+    expect(disabledIdSet.has('northcx-image-generation')).toBe(false);
   });
 
   it('switches Feishu (a CLI connector) like a connected app: on in agent mode, off in chat', () => {
@@ -81,6 +81,6 @@ describe('resolveActivationSets', () => {
     const { optInIds } = resolve([]);
 
     expect(resolveImplicitMode('gmail', optInIds)).toBe('auto');
-    expect(resolveImplicitMode('lobe-image-generation', optInIds)).toBe('auto');
+    expect(resolveImplicitMode('northcx-image-generation', optInIds)).toBe('auto');
   });
 });

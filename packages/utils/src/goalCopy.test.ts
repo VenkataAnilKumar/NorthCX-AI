@@ -13,11 +13,11 @@ describe('machine gate reasons', () => {
   it('names the missing working directory', () => {
     expect(
       reasonOf(
-        'Setup problem: Working directory does not exist: /Users/user/lobehub. Create /Users/user/lobehub on the device the agent runs on, or point the agent at a working directory that exists there. Fix it, then retry or retire this task node?',
+        'Setup problem: Working directory does not exist: /Users/user/northcx. Create /Users/user/northcx on the device the agent runs on, or point the agent at a working directory that exists there. Fix it, then retry or retire this task node?',
       ),
     ).toEqual({
       key: 'goalProcess.gate.reason.setupWorkingDirectory',
-      params: { path: '/Users/user/lobehub' },
+      params: { path: '/Users/user/northcx' },
     });
   });
 

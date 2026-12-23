@@ -1,5 +1,5 @@
 import { USD_TO_CNY } from '@northcx/const';
-import { LOBE_DEFAULT_MODEL_LIST, type Pricing } from 'model-bank';
+import { NORTHCX_DEFAULT_MODEL_LIST, type Pricing } from 'model-bank';
 
 import { type ModelUsage } from '@/types/message';
 import {
@@ -13,7 +13,7 @@ const PER_MILLION = 1_000_000;
 
 // Keep the first priced card as the fallback for messages with a different provider.
 const pricingByKey = new Map<string, Pricing | undefined>();
-for (const { id, pricing, providerId } of LOBE_DEFAULT_MODEL_LIST) {
+for (const { id, pricing, providerId } of NORTHCX_DEFAULT_MODEL_LIST) {
   pricingByKey.set(`${providerId}/${id}`, pricing);
   if (pricing && !pricingByKey.has(id)) pricingByKey.set(id, pricing);
 }

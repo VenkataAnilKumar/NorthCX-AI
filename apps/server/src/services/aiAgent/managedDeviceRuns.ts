@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { isLocalHeterogeneousType } from '@northcx/heterogeneous-agents';
 import debug from 'debug';
 import { eq } from 'drizzle-orm';
@@ -10,7 +10,7 @@ import { parkStoppedTaskRun } from '@/server/services/taskLifecycle/reconcileInt
 import { AiAgentService } from './index';
 import { readHeteroDeviceRoute } from './pipeline/heteroDispatch/deviceRoute';
 
-const log = debug('lobe-server:managed-device-runs');
+const log = debug('northcx-server:managed-device-runs');
 
 export interface ManagedDeviceRunInterruptResult {
   deviceCancellationConfirmed?: boolean;
@@ -36,7 +36,7 @@ export interface ManagedDeviceRunInterruptResult {
  * its own owner's scope.
  */
 export const interruptManagedDeviceRun = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   principal: ManagedDevicePrincipal,
   operationId: string,
 ): Promise<ManagedDeviceRunInterruptResult | undefined> => {

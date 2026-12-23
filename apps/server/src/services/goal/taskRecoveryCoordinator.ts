@@ -6,7 +6,7 @@ import { AgentOperationModel } from '@/database/models/agentOperation';
 import { GoalModel } from '@/database/models/goal';
 import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { TaskRunnerService } from '@/server/services/taskRunner';
 
 import { clearDeviceDispatchStreak, parkDeviceUnavailableDispatch } from './deviceDispatchStreak';
@@ -20,7 +20,7 @@ import {
 import { statusAuthoredByActor } from './supervisor/policy';
 import { claimGoalTask } from './taskClaim';
 
-const log = debug('lobe-server:goal-task-recovery');
+const log = debug('northcx-server:goal-task-recovery');
 
 /**
  * Goal statuses under which no recovery may start a run. `close` fences a goal
@@ -85,7 +85,7 @@ export const describeSpawnFailure = (error: unknown): string | undefined => {
 /** Retry budget and spawn boundary for a Goal Graph Task. */
 export class TaskRecoveryCoordinator {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}

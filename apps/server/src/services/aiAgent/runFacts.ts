@@ -1,18 +1,18 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import debug from 'debug';
 
 import type { TopicModel } from '@/database/models/topic';
 import { UserModel } from '@/database/models/user';
 import { deviceGateway, type DeviceSystemInfo } from '@/server/services/deviceGateway';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 type UserSettings = Awaited<ReturnType<UserModel['getUserSettings']>>;
 type UserPreferenceRow = Awaited<ReturnType<UserModel['getUserPreference']>>;
 type TopicRow = Awaited<ReturnType<TopicModel['findById']>>;
 
 export interface RunFactsSource {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /**
    * The run user's settings row as the request already read it (for the market
    * token). A successful read only: a failed one leaves the turn to read (and
@@ -28,7 +28,7 @@ export interface RunFactsSource {
  * stage of it. The send window (tool discovery, then operation prep) asked
  * some of them twice: a routed device answered the same system-info RPC over
  * its WebSocket, and the user's settings row was read once for the market
- * access token behind LobeHub skills and again for the memory and timezone
+ * access token behind NorthCX skills and again for the memory and timezone
  * settings. Each of those is a round trip between the user pressing send and
  * the operation existing.
  *
@@ -62,7 +62,7 @@ export interface RunFacts {
   userPreference: () => Promise<UserPreferenceRow>;
   /**
    * A user's settings row. Asked for the market access token when resolving
-   * LobeHub skills and for the memory / timezone settings of the turn.
+   * NorthCX skills and for the memory / timezone settings of the turn.
    * Defaults to the run's own user; a share-visitor turn asks for the visitor.
    *
    * Rejects when the read fails, so a caller can tell that apart from a row

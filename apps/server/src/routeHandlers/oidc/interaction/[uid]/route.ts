@@ -12,7 +12,7 @@ import { OIDCService } from '@/server/services/oidc';
 import type { RouteRequest } from '@/server/utils/routeRequest';
 import type { OidcInteractionDetailsResponse, OidcInteractionErrorResponse } from '@/types/oidc';
 
-const log = debug('lobe-oidc:interaction');
+const log = debug('northcx-oidc:interaction');
 
 // Site and acceptance details are only revealed once the signed-in reviewer may review them.
 const acceptanceReviewOf = async (

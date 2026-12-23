@@ -38,7 +38,7 @@ import {
 } from '@/server/services/generation/musicParams';
 import { FileSource } from '@/types/files';
 
-const log = debug('lobe-music:async');
+const log = debug('northcx-music:async');
 
 /** Delay between two status queries of an asynchronous provider task */
 export const MUSIC_POLL_INTERVAL_MS = 5000;

@@ -1,5 +1,5 @@
 import { loadModels } from '@northcx/business-model-bank/model-config';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import type { MusicModelParamsSchema, Pricing } from 'model-bank';
 
 import { AiModelModel } from '@/database/models/aiModel';
@@ -44,7 +44,7 @@ export const resolveMusicModelCard = async ({
   userId,
   workspaceId,
 }: {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   model: string;
   provider: string;
   userId: string;

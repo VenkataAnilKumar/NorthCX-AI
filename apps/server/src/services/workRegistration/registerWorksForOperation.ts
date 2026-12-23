@@ -19,7 +19,7 @@ import { AgentOperationModel } from '@/database/models/agentOperation';
 import { FileModel } from '@/database/models/file';
 import { MessageModel } from '@/database/models/message';
 import { WorkModel } from '@/database/models/work';
-import { type LobeChatDatabase } from '@/database/type';
+import { type NorthCXDatabase } from '@/database/type';
 import { FileService } from '@/server/services/file';
 import { MarketService } from '@/server/services/market';
 import { createSandboxService, resolveSandboxSessionConfig } from '@/server/services/sandbox';
@@ -29,7 +29,7 @@ import { createShellPullRequestLinking } from './pullRequestLinking';
 import { resolveRunWorkAccessScope, type ShareVisitorWorkIdentity } from './shareWorkScope';
 import { registerShellWorks, SHELL_COMMAND_IDENTIFIERS } from './shellWorkRegistration';
 
-const log = debug('lobe-server:file-work-registration');
+const log = debug('northcx-server:file-work-registration');
 
 /** One tool call gathered from the operation tree, tagged for ordering + provenance. */
 type ScannedRecord = FileEditToolCallRecord & { content?: string; createdAt: Date; id: string };
@@ -71,7 +71,7 @@ export interface RegisterWorksForOperationParams {
   /** Terminal in-memory usage blob of the completing operation (`state.usage`). */
   finalUsage?: Record<string, unknown> | null;
   operationId: string;
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   workspaceId?: string;
 }
@@ -172,7 +172,7 @@ export const redeployFileWork = async (_params: {
 /**
  * Sandbox location of a successful `exportFile` call, across both export
  * surfaces:
- * - `lobe-cloud-sandbox` exportFile — `state.path` IS the sandbox location.
+ * - `northcx-cloud-sandbox` exportFile — `state.path` IS the sandbox location.
  *   Unlike edits, an export carries no other success signal, so the persisted
  *   result state is required.
  * - `builtin-skills` exportFile — a skill flow (e.g. the pptx skill) routes ALL
@@ -306,7 +306,7 @@ const collectOperationRecords = async (
  *
  * Besides file Works, the SAME collected records feed the shell github Work
  * scan (`registerShellWorks`): heterogeneous CLI shells (codex /
- * claude-code) and the device `lobe-local-system` tool run `gh issue|pr
+ * claude-code) and the device `northcx-local-system` tool run `gh issue|pr
  * create/edit` outside the skill-tool registration hook, so their github
  * entities are recovered here at completion time and — for hetero runs, which
  * never pass `callLlmFinalizer` — the Work display anchor is stamped onto the
@@ -417,7 +417,7 @@ export const registerWorksForOperation = async (
       }
     : null;
 
-  // Works the agent wrote itself (`lobe-work` / `lh work`) were saved mid-run
+  // Works the agent wrote itself (`northcx-work` / `lh work`) were saved mid-run
   // without a cost; give them the same run total the Works below carry. This
   // runs before the record scan: a run whose only output is such a Work may
   // leave no plugin records the scan below needs.
@@ -470,7 +470,7 @@ export const registerWorksForOperation = async (
   };
 
   // Recover external Works (github issue/PR today) from hetero / device shell
-  // records (codex, claude-code, lobe-local-system) — these surfaces never pass
+  // records (codex, claude-code, northcx-local-system) — these surfaces never pass
   // the skill-tool registration hook. Self-guarded: per-record failures are
   // counted, never thrown. Unlike file Works there is no device-provenance
   // objection: the registered entities are REMOTE resources whose identity/url
@@ -550,7 +550,7 @@ export const registerWorksForOperation = async (
   const entities = scannedEntities.filter((entry) => {
     // Only sandbox-backed edits are exportable: the export below reads the file
     // from THIS topic's cloud sandbox, so a hetero edit (codex / claude-code /
-    // lobe-local-system, including entities detected from shell command text) —
+    // northcx-local-system, including entities detected from shell command text) —
     // which lives on the executing device, not in the sandbox — would either
     // fail the export or, worse, pick up an unrelated stale sandbox file at the
     // same path. Mirrors `stateHasEntityFileEdits`, which also only considers
@@ -618,7 +618,7 @@ export const registerWorksForOperation = async (
   // every export. It must be the SAME sandbox the run's tools wrote to: the
   // session is keyed by the acting account (`workspaceId`) and the drive
   // entitlement (`sandboxStorage` claim) on the trusted token, plus the topic's
-  // placement. Resolve them exactly like the `builtin-skills` / `lobe-cloud-sandbox`
+  // placement. Resolve them exactly like the `builtin-skills` / `northcx-cloud-sandbox`
   // runtimes do; a token without them reaches the personal ephemeral sandbox,
   // where a workspace or drive-entitled run's file does not exist, so the
   // export fails and the file card never appears.

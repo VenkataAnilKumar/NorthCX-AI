@@ -7,7 +7,7 @@ import { buildGoogleTool } from '../../core/contextBuilders/google';
 import { convertGoogleAIUsage } from '../../core/usageConverters/google-ai';
 import type { ChatCompletionTool, GenerateObjectOptions, GenerateObjectSchema } from '../../types';
 
-const debug = Debug('lobe-mode-runtime:google:generateObject');
+const debug = Debug('northcx-mode-runtime:google:generateObject');
 
 enum HarmCategory {
   HARM_CATEGORY_DANGEROUS_CONTENT = 'HARM_CATEGORY_DANGEROUS_CONTENT',
@@ -100,7 +100,7 @@ export const convertOpenAISchemaToGoogleSchema = (openAISchema: GenerateObjectSc
 
     // Only include enum if type is STRING and enum is non-empty.
     // Gemini proto: enum is only allowed for STRING type.
-    // @see https://linear.app/lobehub/issue/
+    // @see https://linear.app/northcx/issue/
     if (schema.enum && schema.enum.length > 0 && isStringType(schema.type)) {
       converted.enum = schema.enum;
     }
@@ -118,7 +118,7 @@ export const convertOpenAISchemaToGoogleSchema = (openAISchema: GenerateObjectSc
 
     // Only include required if type is OBJECT and required is non-empty.
     // Gemini proto: required is only allowed for OBJECT type.
-    // @see https://linear.app/lobehub/issue/
+    // @see https://linear.app/northcx/issue/
     if (schema.required && schema.required.length > 0 && isObjectType(schema.type)) {
       converted.required = schema.required;
     }

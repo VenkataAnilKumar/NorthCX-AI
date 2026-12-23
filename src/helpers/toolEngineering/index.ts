@@ -11,7 +11,7 @@ import { getFeatureDisabledToolIds } from '@northcx/builtin-tools/featureGates';
 import { serverOnlyToolIds } from '@northcx/builtin-tools/serverOnly';
 import {
   createEnableChecker,
-  type LobeToolManifest,
+  type NorthCXToolManifest,
   type PluginEnableChecker,
   ToolsEngine,
 } from '@northcx/context-engine';
@@ -23,7 +23,7 @@ import {
   getActivePluginIds,
   getBuiltinOverrides,
   getOptedInPluginIds,
-  type LobeAgentChatConfig,
+  type NorthCXAgentChatConfig,
   resolveToolMode,
   type ToolManifest,
   type WorkingModel,
@@ -43,7 +43,7 @@ import { getServerConfigStoreState } from '@/store/serverConfig';
 import { getToolStoreState } from '@/store/tool';
 import {
   composioStoreSelectors,
-  lobehubSkillStoreSelectors,
+  northcxSkillStoreSelectors,
   pluginSelectors,
 } from '@/store/tool/selectors';
 import { runtimeUninstalledBuiltinTools } from '@/store/tool/slices/builtin/projection';
@@ -132,7 +132,7 @@ export const createToolsEngine = (config: ToolsEngineConfig = {}): ToolsEngine =
   const toolStoreState = getToolStoreState();
 
   // The row each identifier runs on for tools another path executes (plugins,
-  // Composio, LobeHub skills), whose permissions are keyed by identifier.
+  // Composio, NorthCX skills), whose permissions are keyed by identifier.
   const runConnectors = pickRunConnectors(connectorSelectors.connectorList(toolStoreState), {
     agentId,
     includePrivate: includePrivateConnectors,
@@ -185,19 +185,19 @@ export const createToolsEngine = (config: ToolsEngineConfig = {}): ToolsEngine =
   // the server; the browser only reads its stores.
   const { manifests } = assembleManifestPool(
     {
-      additional: additionalManifests as LobeToolManifest[],
+      additional: additionalManifests as NorthCXToolManifest[],
       builtinTools: toolStoreState.builtinTools,
       composio: composioStoreSelectors
-        .composioAsLobeTools(toolStoreState)
+        .composioAsNorthCXTools(toolStoreState)
         .filter((tool) => !composioOutsideRun.has(tool.identifier))
-        .map((tool) => tool.manifest as LobeToolManifest),
-      connectors: buildClientConnectorManifests(connectorToolSets) as LobeToolManifest[],
+        .map((tool) => tool.manifest as NorthCXToolManifest),
+      connectors: buildClientConnectorManifests(connectorToolSets) as NorthCXToolManifest[],
       installedPlugins: pluginSelectors.installedPluginManifestList(
         toolStoreState,
-      ) as LobeToolManifest[],
-      lobehubSkills: lobehubSkillStoreSelectors
-        .lobehubSkillAsLobeTools(toolStoreState)
-        .map((tool) => tool.manifest as LobeToolManifest),
+      ) as NorthCXToolManifest[],
+      northcxSkills: northcxSkillStoreSelectors
+        .northcxSkillAsNorthCXTools(toolStoreState)
+        .map((tool) => tool.manifest as NorthCXToolManifest),
     },
     {
       connectorPermissions,
@@ -243,7 +243,7 @@ export const createAgentToolsEngine = (
     /** Resolved for the executing agent, which can differ from the agent open in the UI. */
     runAgent?: {
       id?: string;
-      chatConfig?: LobeAgentChatConfig;
+      chatConfig?: NorthCXAgentChatConfig;
       connectors?: AgentConnectorActivation;
       enabledPluginIds?: string[];
       plugins?: AgentPluginEntry[];

@@ -12,7 +12,7 @@ import {
   UserMemoryConsolidationModel,
 } from '@/database/models/userMemory/consolidation';
 import { AiInfraRepos } from '@/database/repositories/aiInfra';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { getServerDefaultFilesConfig } from '@/server/globalConfig';
 import {
   type MemoryAgentConfig,
@@ -44,7 +44,7 @@ import {
   SYNTHESIZE_SYSTEM,
 } from './prompts';
 
-const log = debug('lobe-server:memory:consolidation');
+const log = debug('northcx-server:memory:consolidation');
 
 /** Memories per classification call. */
 export const CLASSIFY_BATCH = 20;
@@ -97,7 +97,7 @@ const overlap = (a: Map<string, number>, b: Map<string, number>) => {
 };
 
 export class MemoryConsolidationService {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
   private readonly agentConfig: MemoryAgentConfig;
   private readonly runId: string;
@@ -106,7 +106,7 @@ export class MemoryConsolidationService {
   private embeddingRuntime?: { model: string; runtime: UserMemoryEmbeddingRuntime };
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     runId: string,
     override?: ConsolidationModelOverride,
@@ -153,7 +153,7 @@ export class MemoryConsolidationService {
         preferred: { providerIds: [providerId] },
         userId: this.userId,
       },
-      getBusinessModelRuntimeHooks(this.userId, 'lobehub'),
+      getBusinessModelRuntimeHooks(this.userId, 'northcx'),
     );
     this.runtime = { model: this.agentConfig.model, runtime };
     return this.runtime;

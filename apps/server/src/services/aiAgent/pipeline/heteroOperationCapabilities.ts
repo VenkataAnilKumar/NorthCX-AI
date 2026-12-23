@@ -42,8 +42,8 @@ import type { HeteroOperationCapability } from '@/libs/trpc/utils/internalJwt';
  * at hand is the login of whoever enrolled it. A share visitor's run never gets
  * it: the visitor is not a member who may act in the workspace.
  *
- * `tools:exec` lets the run search and execute its agent's LobeHub tools through
- * the builtin MCP (`lobehub_search` / `lobehub_exec`), under the same per-agent
+ * `tools:exec` lets the run search and execute its agent's NorthCX tools through
+ * the builtin MCP (`northcx_search` / `northcx_exec`), under the same per-agent
  * tool policy a native run dispatches with. A share visitor's run never gets it:
  * those tools act with the creator's data and connectors.
  *

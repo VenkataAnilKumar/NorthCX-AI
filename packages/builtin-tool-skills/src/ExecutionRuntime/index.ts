@@ -217,7 +217,7 @@ const hasHiddenSegment = (rel: string): boolean =>
 /**
  * Case-insensitive lookup by `name`. The model frequently emits a different
  * casing than what's registered (e.g. `Agent-Browser` for `agent-browser`,
- * `lobehub` for `LobeHub`); normalize both sides before comparing.
+ * `northcx` for `NorthCX`); normalize both sides before comparing.
  */
 const findByNameCI = <T extends { name: string }>(items: T[], target: string): T | undefined => {
   const lower = target.toLowerCase();
@@ -263,7 +263,7 @@ const rankByResemblance = <T extends { name: string }>(items: T[], requested: st
 const buildProjectDirectoryHint = (skillName: string, skillDir: string): string =>
   `## Skill resources
 
-This filesystem skill lives in \`${skillDir}\`. Use the Local System \`globFiles\` (\`lobe-local-system\`) with scope="${skillDir}" and pattern="**/*" to discover reference files, then \`readReference\` with id="${skillName}" + the relative path to load any of them.`;
+This filesystem skill lives in \`${skillDir}\`. Use the Local System \`globFiles\` (\`northcx-local-system\`) with scope="${skillDir}" and pattern="**/*" to discover reference files, then \`readReference\` with id="${skillName}" + the relative path to load any of them.`;
 
 export class SkillsExecutionRuntime {
   private activatedSkills?: ExecScriptActivatedSkill[];

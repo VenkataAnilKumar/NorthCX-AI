@@ -18,7 +18,7 @@ export { getDeviceTunnelStoreState, useDeviceTunnelStore } from './tunnel/store'
 
 /**
  * Tunnel links for one device: a port on that machine, reachable at
- * `https://<port>--<slug>.lobe.sh/`.
+ * `https://<port>--<slug>.tunnel.example.com/`.
  *
  * A replica: a reload paints the links persisted last session, and the read
  * confirms them. Read on demand — no polling, no focus revalidation: a link's

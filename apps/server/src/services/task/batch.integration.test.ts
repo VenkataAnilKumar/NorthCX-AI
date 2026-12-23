@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { getTestDB } from '@northcx/database/test-utils';
 import {
   applyTaskReposSelection,
@@ -38,7 +38,7 @@ const otherUserId = 'task-batch-integration-other';
 
 // Module-level, like the database model tests: the first call migrates a
 // fresh database, which can outlast a hook timeout on a loaded CI shard.
-const db: LobeChatDatabase = await getTestDB();
+const db: NorthCXDatabase = await getTestDB();
 
 const activitiesOf = (ids: string[], type: TaskActivityLogType) =>
   db
@@ -107,7 +107,7 @@ describe('TaskBatchService (real PostgreSQL)', () => {
         await model.updateTaskConfig(task.id, {
           checkpoint: { onAgentRequest: true },
           execution: toTaskExecutionConfigPatch(
-            applyTaskReposSelection(undefined, ['lobehub/lobehub']),
+            applyTaskReposSelection(undefined, ['northcx/northcx']),
           ),
         });
       }
@@ -406,7 +406,7 @@ describe('TaskBatchService (real PostgreSQL)', () => {
         changeType: 'created',
         projectId,
         title: artboard.title,
-        toolIdentifier: 'lobe-artboard',
+        toolIdentifier: 'northcx-artboard',
         toolName: 'createArtboard',
       });
       await workModel.recordArtboardPublish(artboard.id, {
@@ -414,7 +414,7 @@ describe('TaskBatchService (real PostgreSQL)', () => {
         publishedRevision: 1,
         publisherUserId: userId,
         snapshotHash: 'hash',
-        url: 'https://onboarding.lobe.page',
+        url: 'https://onboarding.pages.example.com',
       });
 
       await service.delete([task.id]);
@@ -459,7 +459,7 @@ describe('TaskBatchService (real PostgreSQL)', () => {
         changeType: 'created',
         projectId,
         title: artboard.title,
-        toolIdentifier: 'lobe-artboard',
+        toolIdentifier: 'northcx-artboard',
         toolName: 'createArtboard',
       });
       await teammateWorks.recordArtboardPublish(artboard.id, {
@@ -467,7 +467,7 @@ describe('TaskBatchService (real PostgreSQL)', () => {
         publishedRevision: 1,
         publisherUserId: otherUserId,
         snapshotHash: 'hash',
-        url: 'https://shared.lobe.page',
+        url: 'https://shared.pages.example.com',
       });
 
       await new TaskBatchService(db, userId, workspaceId).delete([task.id]);

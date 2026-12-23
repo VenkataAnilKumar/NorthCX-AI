@@ -2,7 +2,7 @@
 import { TRPCError } from '@trpc/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { canPerformResourceAction, getResourceMeta } from '@/server/services/resourcePermission';
 
 import { getDocumentForViewer } from './index';
@@ -19,7 +19,7 @@ vi.mock('@/server/services/knowledgeBaseAccess', () => ({
 const getDocumentById = vi.fn();
 const createContext = (workspaceId: string | null = 'ws-1') => ({
   documentService: { getDocumentById },
-  serverDB: {} as LobeChatDatabase,
+  serverDB: {} as NorthCXDatabase,
   userId: 'viewer',
   workspaceId,
   workspacePermissionCodes: ['document:read:all'],

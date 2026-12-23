@@ -11,7 +11,7 @@ const CHATGPT_RESPONSES_LITE_MODEL_IDS = new Set(['gpt-5.6-luna', 'gpt-5.6-sol',
 // The version OpenAI is told when someone signs in with ChatGPT. Its Codex service may offer fewer
 // models to a lower one, so it is not this app's own version.
 const CLIENT_VERSION = '2.3.11';
-const USER_AGENT = `LobeHub/${CLIENT_VERSION}`;
+const USER_AGENT = `NorthCX/${CLIENT_VERSION}`;
 
 interface ChatGPTClientOptions {
   chatgptAccountId?: string;
@@ -51,7 +51,7 @@ const CHATGPT_REASONING_MODE_MODEL_PREFIXES = ['gpt-5.6-'];
 const supportsReasoningMode = (model: string | undefined) =>
   !!model && CHATGPT_REASONING_MODE_MODEL_PREFIXES.some((prefix) => model.startsWith(prefix));
 
-export const LobeChatGPTAI = createOpenAICompatibleRuntime<ChatGPTClientOptions>({
+export const NorthCXGPTAI = createOpenAICompatibleRuntime<ChatGPTClientOptions>({
   baseURL: CHATGPT_CODEX_BASE_URL,
   chatCompletion: {
     useResponse: true,
@@ -64,7 +64,7 @@ export const LobeChatGPTAI = createOpenAICompatibleRuntime<ChatGPTClientOptions>
           ...options.defaultHeaders,
           ...(chatgptAccountId && { 'ChatGPT-Account-Id': chatgptAccountId }),
           'User-Agent': USER_AGENT,
-          'originator': 'lobehub',
+          'originator': 'northcx',
           'session-id': crypto.randomUUID(),
           'version': CLIENT_VERSION,
         },

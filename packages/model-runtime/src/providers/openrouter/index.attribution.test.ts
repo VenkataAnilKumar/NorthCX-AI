@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from 'vitest';
 
-import { LobeOpenRouterAI, params } from './index';
+import { NorthCXOpenRouterAI, params } from './index';
 
 vi.mock('@northcx/business-model-bank/model-config', () => ({
   loadModels: vi.fn().mockResolvedValue([]),
@@ -12,7 +12,7 @@ const ATTRIBUTION_HEADERS = {
   'X-OpenRouter-Title': 'NorthCX',
 };
 
-describe('LobeOpenRouterAI app attribution', () => {
+describe('NorthCXOpenRouterAI app attribution', () => {
   it('declares the attribution headers', () => {
     expect(params.constructorOptions.defaultHeaders).toEqual(ATTRIBUTION_HEADERS);
   });
@@ -23,7 +23,7 @@ describe('LobeOpenRouterAI app attribution', () => {
         headers: { 'content-type': 'application/json' },
       }),
     );
-    const instance = new LobeOpenRouterAI({ apiKey: 'test', fetch: fetchMock });
+    const instance = new NorthCXOpenRouterAI({ apiKey: 'test', fetch: fetchMock });
 
     await instance['client'].models.list();
 

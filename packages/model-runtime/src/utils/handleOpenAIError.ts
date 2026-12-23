@@ -1,12 +1,12 @@
 import OpenAI from 'openai';
 
-import type { ILobeAgentRuntimeErrorType } from '../types/error';
+import type { INorthCXAgentRuntimeErrorType } from '../types/error';
 import { AgentRuntimeErrorType } from '../types/error';
 import { isErrorCausedByContentFilter } from './isErrorCausedByContentFilter';
 
 export const handleOpenAIError = (
   error: any,
-): { RuntimeError?: ILobeAgentRuntimeErrorType; errorResult: any; message?: string } => {
+): { RuntimeError?: INorthCXAgentRuntimeErrorType; errorResult: any; message?: string } => {
   let errorResult: any;
 
   // Check if the error is an OpenAI APIError

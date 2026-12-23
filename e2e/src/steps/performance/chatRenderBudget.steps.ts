@@ -1,6 +1,6 @@
 /**
  * Render-budget scenarios for opening and switching chats. They need a server
- * built with `LOBE_REACT_PROFILING=1` and run only under `E2E_PERF=1`; see
+ * built with `NORTHCX_REACT_PROFILING=1` and run only under `E2E_PERF=1`; see
  * `e2e/src/features/performance/chat-render-budget.feature`.
  */
 import fs from 'node:fs';

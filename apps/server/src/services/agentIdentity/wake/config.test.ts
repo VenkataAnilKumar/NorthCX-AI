@@ -21,14 +21,14 @@ describe('resolveWakeConfig', () => {
       wake: {
         digestMinutes: 1.5,
         mode: 'loud' as any,
-        wakeSenders: ['CEO@LobeHub.com', 'not-an-address', 42 as any, '@Team.io'],
+        wakeSenders: ['CEO@NorthCX.com', 'not-an-address', 42 as any, '@Team.io'],
       },
     });
 
     expect(config).toEqual({
       digestMs: DEFAULT_DIGEST_MINUTES * 60_000,
       mode: 'on',
-      wakeSenders: ['ceo@lobehub.com', '@team.io'],
+      wakeSenders: ['ceo@example.com', '@team.io'],
     });
   });
 
@@ -39,17 +39,17 @@ describe('resolveWakeConfig', () => {
 });
 
 describe('isWakeSender', () => {
-  const senders = ['ceo@lobehub.com', '@team.io'];
+  const senders = ['ceo@example.com', '@team.io'];
 
   it('matches a full address or a whole domain, ignoring case', () => {
-    expect(isWakeSender('CEO@lobehub.com', senders)).toBe(true);
+    expect(isWakeSender('CEO@example.com', senders)).toBe(true);
     expect(isWakeSender('anyone@team.io', senders)).toBe(true);
   });
 
   it('does not match a look-alike domain or another address at the same domain', () => {
     expect(isWakeSender('anyone@evilteam.io', senders)).toBe(false);
     expect(isWakeSender('anyone@team.io.evil.com', senders)).toBe(false);
-    expect(isWakeSender('cfo@lobehub.com', senders)).toBe(false);
+    expect(isWakeSender('cfo@example.com', senders)).toBe(false);
   });
 });
 
@@ -60,11 +60,11 @@ describe('agentAccountSettingsSchema', () => {
         wake: {
           digestMinutes: 30,
           mode: 'on',
-          wakeSenders: [' CEO@lobehub.com ', '@team.io'],
+          wakeSenders: [' CEO@example.com ', '@team.io'],
         },
       }),
     ).toEqual({
-      wake: { digestMinutes: 30, mode: 'on', wakeSenders: ['ceo@lobehub.com', '@team.io'] },
+      wake: { digestMinutes: 30, mode: 'on', wakeSenders: ['ceo@example.com', '@team.io'] },
     });
   });
 

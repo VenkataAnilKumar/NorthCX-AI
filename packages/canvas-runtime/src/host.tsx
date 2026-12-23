@@ -90,7 +90,7 @@ export const createHostRoot = (options: {
   };
 
   const container = document.createElement('div');
-  container.dataset.lobeCanvasRoot = '';
+  container.dataset.northcxCanvasRoot = '';
   (document.body ?? document.documentElement).append(container);
   const root = createRoot(container);
   root.render(<Hosts />);

@@ -36,7 +36,7 @@ describe('PlaceholderVariablesProcessor — tool result passthrough', () => {
       {
         role: 'tool',
         tool_call_id: 't1',
-        name: 'lobe-local-system____runCommand',
+        name: 'northcx-local-system____runCommand',
         content: diff,
       },
     ]);
@@ -53,7 +53,7 @@ describe('PlaceholderVariablesProcessor — tool result passthrough', () => {
       {
         role: 'tool',
         tool_call_id: 't1',
-        plugin: { apiName: 'runCommand', identifier: 'lobe-local-system' },
+        plugin: { apiName: 'runCommand', identifier: 'northcx-local-system' },
         content: 'at {{time}}',
       },
       {
@@ -80,7 +80,7 @@ describe('PlaceholderVariablesProcessor — tool result passthrough', () => {
     const ctx = buildContext([
       {
         role: 'user',
-        foldedToolResult: { apiName: 'runCommand', identifier: 'lobe-local-system' },
+        foldedToolResult: { apiName: 'runCommand', identifier: 'northcx-local-system' },
         content:
           '<speaker name="Dev" />\n<tool_result id="t1" name="runCommand">\nat {{time}}\n</tool_result>',
       },
@@ -148,7 +148,7 @@ describe('PlaceholderVariablesProcessor — tool result passthrough', () => {
 
   it('honours a caller-supplied allowlist', async () => {
     const processor = new PlaceholderVariablesProcessor({
-      hydratedToolResults: { 'lobe-local-system': ['runCommand'] },
+      hydratedToolResults: { 'northcx-local-system': ['runCommand'] },
       variableGenerators: { topic_id: () => 'tpc_abc' },
     });
 
@@ -156,7 +156,7 @@ describe('PlaceholderVariablesProcessor — tool result passthrough', () => {
       {
         role: 'tool',
         tool_call_id: 't1',
-        name: 'lobe-local-system____runCommand',
+        name: 'northcx-local-system____runCommand',
         content: 'topic {{topic_id}}',
       },
       {

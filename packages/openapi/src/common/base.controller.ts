@@ -4,7 +4,7 @@ import { HTTPException } from 'hono/http-exception';
 import { RBAC_PERMISSIONS } from '@/const/rbac';
 import { getServerDB } from '@/database/core/db-adaptor';
 import { RbacModel } from '@/database/models/rbac';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { parseFormData } from '../helpers/file';
 import type { PaginationRequest } from '../helpers/pagination';
@@ -57,13 +57,13 @@ export const ERROR_NAME_TO_STATUS: Record<string, number> = {
  * Provides unified response formatting, error handling, and common utility methods
  */
 export abstract class BaseController {
-  private _db: LobeChatDatabase | null = null;
+  private _db: NorthCXDatabase | null = null;
 
   /**
    * Get database connection instance
    * Lazy initialization to avoid initializing the database during module import
    */
-  protected async getDatabase(): Promise<LobeChatDatabase> {
+  protected async getDatabase(): Promise<NorthCXDatabase> {
     if (!this._db) {
       this._db = await getServerDB();
     }

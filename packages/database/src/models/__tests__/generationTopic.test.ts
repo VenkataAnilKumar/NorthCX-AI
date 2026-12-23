@@ -7,7 +7,7 @@ import type { FileService } from '@/server/services/file';
 
 import { getTestDB } from '../../core/getTestDB';
 import { generationBatches, generations, generationTopics, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { GenerationTopicModel } from '../generationTopic';
 
 // Mock FileService
@@ -20,7 +20,7 @@ vi.mock('@/server/services/file', () => ({
   }),
 }));
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 // Server-DB test files share one module cache per worker (`isolate: false`), so
 // another file's `@/server/services/file` mock can win over the one above (the

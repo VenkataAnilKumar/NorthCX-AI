@@ -9,7 +9,7 @@ import type { WeComOutbound } from './types';
  * messenger find it when they answer. Kept on `globalThis` because the webhook route and the
  * gateway can load this module through different bundles of the same process.
  */
-const REGISTRY_KEY = Symbol.for('lobehub.chat-adapter-wecom.connections');
+const REGISTRY_KEY = Symbol.for('northcx.chat-adapter-wecom.connections');
 
 const getStore = (): Map<string, WeComLongConnection> => {
   const holder = globalThis as unknown as Record<symbol, Map<string, WeComLongConnection>>;

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { SkillImporter } from './importer';
@@ -24,7 +24,7 @@ vi.mock('./parser', () => ({
 vi.mock('@northcx/ssrf-safe-fetch', () => ({ ssrfSafeFetch: mocks.ssrfSafeFetch }));
 
 const url = 'https://example.com/skills/slow/SKILL.md';
-const importer = () => new SkillImporter({} as LobeChatDatabase, 'owner', 'scope');
+const importer = () => new SkillImporter({} as NorthCXDatabase, 'owner', 'scope');
 
 /**
  * Like ssrfSafeFetch: resolves at the headers and streams a body that only the caller's

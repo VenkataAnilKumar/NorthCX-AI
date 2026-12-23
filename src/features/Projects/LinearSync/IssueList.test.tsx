@@ -29,13 +29,13 @@ const filter = { connectionId: 'connection-1', stateTypes: ['unstarted' as const
 
 const issue = (index: number): LinearIssueSummary => ({
   id: `issue-${index}`,
-  identifier: `LOBE-${index}`,
+  identifier: `NORTHCX-${index}`,
   priority: 0,
   stateName: 'Todo',
   stateType: 'unstarted',
   title: `Issue ${index}`,
   updatedAt: '2026-11-04T00:00:00.000Z',
-  url: `https://linear.app/lobehub/issue/LOBE-${index}`,
+  url: `https://linear.app/northcx/issue/NORTHCX-${index}`,
 });
 
 const page = (count: number, hasMore: boolean): LinearIssuePage => ({

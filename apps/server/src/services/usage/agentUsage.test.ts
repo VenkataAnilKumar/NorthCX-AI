@@ -135,12 +135,12 @@ describe('aggregateAgentUsage', () => {
     });
   });
 
-  describe('calls to the LobeHub provider', () => {
-    const lobehubCall = {
+  describe('calls to the NorthCX provider', () => {
+    const northcxCall = {
       createdAt: new Date('2026-12-02T12:00:00'),
       metadata: { operationId: 'native-run' },
       model: 'fixture-model',
-      provider: 'lobehub',
+      provider: 'northcx',
       usage: { cost: 0.05, totalInputTokens: 1000, totalOutputTokens: 100, totalTokens: 1100 },
     };
 
@@ -152,7 +152,7 @@ describe('aggregateAgentUsage', () => {
         ...range,
         heterogeneous: true,
         operations,
-        rows: [lobehubCall],
+        rows: [northcxCall],
         runRows: [],
       });
 
@@ -160,9 +160,9 @@ describe('aggregateAgentUsage', () => {
       expect(stats.sources.system?.totalCost).toBeCloseTo(0.05);
     });
 
-    it('treats a lobehub row with a CLI session as a relay run', () => {
+    it('treats a northcx row with a CLI session as a relay run', () => {
       const relayed = {
-        ...lobehubCall,
+        ...northcxCall,
         metadata: { heteroSessionId: 'session-1', operationId: 'relayed-run' },
       };
       const stats = aggregateAgentUsage({
@@ -187,7 +187,7 @@ describe('aggregateAgentUsage', () => {
         {
           ...relayOperation,
           createdAt: new Date('2026-12-02T08:00:00'),
-          model: 'lobehub/fixture-model',
+          model: 'northcx/fixture-model',
           provider: 'claude-code',
         },
         // Already attributed through its messages: must not be counted twice.
@@ -260,8 +260,8 @@ describe('aggregateAgentUsage', () => {
   it('marks relay rows with no recorded charge as unpriced despite CLI or stored estimates', () => {
     const rows = [
       { ...relay, usage: { ...relay.usage, cost: 0.1 } },
-      { ...relay, model: 'lobehub/fixture-model', metadata: { operationId: 'missing-operation' } },
-      { ...relay, metadata: { heteroSessionId: 'session-1' }, provider: 'lobehub' },
+      { ...relay, model: 'northcx/fixture-model', metadata: { operationId: 'missing-operation' } },
+      { ...relay, metadata: { heteroSessionId: 'session-1' }, provider: 'northcx' },
     ];
     const stats = aggregateAgentUsage({
       ...range,
@@ -285,7 +285,7 @@ describe('aggregateAgentUsage', () => {
     ]);
   });
 
-  it('keeps the stored charge and model-bank cache savings for a LobeHub agent', () => {
+  it('keeps the stored charge and model-bank cache savings for a NorthCX agent', () => {
     const rows = [
       { ...opus, metadata: null, provider: 'anthropic', usage: { ...opus.usage, cost: 0.012 } },
     ];

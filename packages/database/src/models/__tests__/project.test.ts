@@ -20,7 +20,7 @@ import {
   works,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AgentModel } from '../agent';
 import type { CreateProjectInput } from '../project';
 import { ProjectModel } from '../project';
@@ -28,7 +28,7 @@ import { TaskModel } from '../task';
 import { TopicModel } from '../topic';
 import { releaseProjectEnvironment } from '../utils/projectEnvironmentCleanup';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'project-model-user';
 const otherUserId = 'project-model-other-user';
 let projectIdentifierSequence = 0;
@@ -197,7 +197,7 @@ describe('ProjectModel', () => {
     expect((await model.findById(second.id))?.coordinatorAgentId).toBe(shared.id);
   });
 
-  it('keeps LobeAI when a project led by it is deleted', async () => {
+  it('keeps NorthCXAI when a project led by it is deleted', async () => {
     const inbox = (await new AgentModel(serverDB, userId).getBuiltinAgent(INBOX_SESSION_ID))!;
     const project = await createProject(repo, { name: 'Inbox-led' });
     await serverDB
@@ -211,7 +211,7 @@ describe('ProjectModel', () => {
     expect(await serverDB.select().from(agents).where(eq(agents.id, inbox.id))).toHaveLength(1);
   });
 
-  it('clears the main agent when it is deleted and resolves to LobeAI', async () => {
+  it('clears the main agent when it is deleted and resolves to NorthCXAI', async () => {
     const agentModel = new AgentModel(serverDB, userId);
     const agent = await agentModel.create({ title: 'Short-lived' });
     const project = await createProject(repo, { name: 'Orphan' });
@@ -851,7 +851,7 @@ describe('ProjectModel', () => {
     const [work] = await serverDB
       .insert(works)
       .values({
-        resourceId: 'lobehub/lobehub#1',
+        resourceId: 'northcx/northcx#1',
         resourceType: 'github_pull_request',
         toolIdentifier: 'github',
         toolName: 'create_pull_request',

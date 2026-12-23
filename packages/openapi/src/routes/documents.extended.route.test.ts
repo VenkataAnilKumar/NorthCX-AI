@@ -52,14 +52,14 @@ const STRANGER = 'r3-docs-stranger';
 const WORKSPACE = 'r3-docs-ws';
 const OTHER_WORKSPACE = 'r3-docs-other-ws';
 
-/** `sk-lh-` + 16 lowercase alphanumerics — the format the auth middleware checks. */
+/** `sk-ncx-` + 16 lowercase alphanumerics — the format the auth middleware checks. */
 const KEYS = {
-  knowledgeOnly: 'sk-lh-r3docsknowonly01',
-  ownerRead: 'sk-lh-r3docsownerread1',
-  ownerPublish: 'sk-lh-r3docsownerpub01',
-  ownerWrite: 'sk-lh-r3docsownerwrit1',
-  stranger: 'sk-lh-r3docsstranger01',
-  workspace: 'sk-lh-r3docsworkspace1',
+  knowledgeOnly: 'sk-ncx-r3docsknowonly01',
+  ownerRead: 'sk-ncx-r3docsownerread1',
+  ownerPublish: 'sk-ncx-r3docsownerpub01',
+  ownerWrite: 'sk-ncx-r3docsownerwrit1',
+  stranger: 'sk-ncx-r3docsstranger01',
+  workspace: 'sk-ncx-r3docsworkspace1',
 } as const;
 
 const call = (

@@ -304,7 +304,7 @@ describe('GitStatus', () => {
     // whole cluster used to collapse, while the sidebar hover card (which reads
     // the same persisted snapshot, no probe) still showed branch + PR.
     const fallbackGit = {
-      activeWorktree: '/tmp/lobehub-wt-subtask',
+      activeWorktree: '/tmp/northcx-wt-subtask',
       branch: 'feat/task-list-subtask-nesting',
       isWorktree: true,
     };
@@ -325,7 +325,7 @@ describe('GitStatus', () => {
           isGithub
           agentId="agent-1"
           fallbackGit={fallbackGit}
-          path="/tmp/lobehub-wt-subtask"
+          path="/tmp/northcx-wt-subtask"
           sourcePath="/repo"
         />,
       );
@@ -341,7 +341,7 @@ describe('GitStatus', () => {
     // worktree alone must still hand off, or the reset-to-source action vanishes
     // with the rest of the cluster and the conversation is stuck on a missing cwd.
     describe('snapshot that recorded only the worktree, no branch', () => {
-      const branchless = { activeWorktree: '/tmp/lobehub-wt-subtask', isWorktree: true };
+      const branchless = { activeWorktree: '/tmp/northcx-wt-subtask', isWorktree: true };
       const source = { branch: 'canary', current: false, path: '/repo' };
 
       const mockSourceListing = (listing: unknown[] | undefined) => {
@@ -361,7 +361,7 @@ describe('GitStatus', () => {
             agentId="agent-1"
             deviceId="device-1"
             fallbackGit={branchless}
-            path="/tmp/lobehub-wt-subtask"
+            path="/tmp/northcx-wt-subtask"
             sourcePath="/repo"
           />,
         );
@@ -379,7 +379,7 @@ describe('GitStatus', () => {
       it('hands off when the source lists the worktree only as prunable', () => {
         mockSourceListing([
           source,
-          { current: false, path: '/tmp/lobehub-wt-subtask', prunable: true },
+          { current: false, path: '/tmp/northcx-wt-subtask', prunable: true },
         ]);
 
         renderBranchless();
@@ -399,7 +399,7 @@ describe('GitStatus', () => {
       });
 
       it('does not condemn a worktree the source still lists as live', () => {
-        mockSourceListing([source, { current: false, path: '/tmp/lobehub-wt-subtask' }]);
+        mockSourceListing([source, { current: false, path: '/tmp/northcx-wt-subtask' }]);
 
         const { container } = renderBranchless();
 
@@ -418,7 +418,7 @@ describe('GitStatus', () => {
           isGithub
           agentId="agent-1"
           fallbackGit={fallbackGit}
-          path="/tmp/lobehub-wt-subtask"
+          path="/tmp/northcx-wt-subtask"
         />,
       );
 
@@ -427,7 +427,7 @@ describe('GitStatus', () => {
 
     it('renders nothing when the topic carries no git snapshot either', () => {
       const { container } = render(
-        <GitStatus isGithub agentId="agent-1" path="/tmp/lobehub-wt-subtask" />,
+        <GitStatus isGithub agentId="agent-1" path="/tmp/northcx-wt-subtask" />,
       );
 
       expect(container).toBeEmptyDOMElement();
@@ -439,14 +439,14 @@ describe('GitStatus', () => {
           isGithub
           agentId="agent-1"
           fallbackGit={fallbackGit}
-          path="/tmp/lobehub-wt-subtask"
+          path="/tmp/northcx-wt-subtask"
         />,
       );
 
       // Left enabled, the diff poll alone keeps shelling out to git every 10s
       // against a path that cannot be read.
       expect(gitHookMocks.useReviewPatches).toHaveBeenCalledWith(
-        '/tmp/lobehub-wt-subtask',
+        '/tmp/northcx-wt-subtask',
         'unstaged',
         undefined,
         undefined,
@@ -474,7 +474,7 @@ describe('GitStatus', () => {
           agentId="agent-1"
           deviceId="device-1"
           fallbackGit={fallbackGit}
-          path="/tmp/lobehub-wt-subtask"
+          path="/tmp/northcx-wt-subtask"
         />,
       );
 
@@ -482,7 +482,7 @@ describe('GitStatus', () => {
       // …and the reads stay enabled, so the cluster comes back on reconnect.
       expect(gitHookMocks.useFetchGitWorktrees).toHaveBeenCalledWith(
         'device-1',
-        '/tmp/lobehub-wt-subtask',
+        '/tmp/northcx-wt-subtask',
       );
     });
 
@@ -495,7 +495,7 @@ describe('GitStatus', () => {
           agentId="agent-1"
           deviceId="device-1"
           fallbackGit={fallbackGit}
-          path="/tmp/lobehub-wt-subtask"
+          path="/tmp/northcx-wt-subtask"
         />,
       );
 
@@ -511,7 +511,7 @@ describe('GitStatus', () => {
           number: 42,
           state: 'OPEN',
           title: 'Stale-first git chips',
-          url: 'https://github.com/lobehub/lobehub/pull/42',
+          url: 'https://github.com/northcx/northcx/pull/42',
         },
       },
     };

@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { imageUrlToBase64 } from '../../utils/imageToBase64';
 import { RemoteBinaryTooLargeError } from '../../utils/readBlobWithLimit';
-import { LobeMoonshotAnthropicAI } from './index';
+import { NorthCXMoonshotAnthropicAI } from './index';
 
 const { loadModelsMock } = vi.hoisted(() => ({
   loadModelsMock: vi.fn(),
@@ -26,8 +26,8 @@ const videoMessage = (...urls: string[]) => ({
   role: 'user' as const,
 });
 
-describe('LobeMoonshotAnthropicAI video input', () => {
-  let instance: InstanceType<typeof LobeMoonshotAnthropicAI>;
+describe('NorthCXMoonshotAnthropicAI video input', () => {
+  let instance: InstanceType<typeof NorthCXMoonshotAnthropicAI>;
 
   const getLastRequestPayload = () => {
     const calls = ((instance as any).client.messages.create as Mock).mock.calls;
@@ -36,7 +36,7 @@ describe('LobeMoonshotAnthropicAI video input', () => {
 
   beforeEach(() => {
     loadModelsMock.mockResolvedValue([]);
-    instance = new LobeMoonshotAnthropicAI({ apiKey: 'test' });
+    instance = new NorthCXMoonshotAnthropicAI({ apiKey: 'test' });
 
     vi.spyOn((instance as any).client.messages, 'create').mockResolvedValue(
       new ReadableStream() as any,

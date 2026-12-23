@@ -25,7 +25,7 @@ import type { InstallationCredentials } from './installations/types';
 import { createLinqApi } from './platforms/linq/client';
 import { pickLinqPoolNumber } from './platforms/linq/pool';
 
-const log = debug('lobe-messenger:outbound');
+const log = debug('northcx-messenger:outbound');
 
 /**
  * Outbound-only DM delivery for the System Bot, deliberately kept off

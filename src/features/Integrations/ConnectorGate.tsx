@@ -6,7 +6,7 @@ import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import AsyncError from '@/components/AsyncError';
-import LobehubSkillItem from '@/features/Settings/skill/features/LobehubSkillItem';
+import NorthCXSkillItem from '@/features/Settings/skill/features/NorthCXSkillItem';
 import { SkillListVariantProvider } from '@/features/Settings/skill/features/SkillListRow';
 import { densityTokens } from '@/styles/density.stylex';
 
@@ -23,7 +23,7 @@ const styles = stylex.create({
     overflowY: 'auto',
     paddingBlockEnd: '24px',
     paddingBlockStart: '8px',
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
 });
 
@@ -61,7 +61,7 @@ const ConnectorGate = memo<ConnectorGateProps>(({ children, identifier }) => {
         {view === 'error' && <AsyncError error={error} variant={'block'} onRetry={retry} />}
         {view === 'ready' && provider && (
           <SkillListVariantProvider value={'page'}>
-            <LobehubSkillItem
+            <NorthCXSkillItem
               showConnectLabel
               provider={provider}
               server={server}

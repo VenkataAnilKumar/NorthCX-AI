@@ -30,8 +30,8 @@ vi.mock('@northcx/builtin-tools', () => ({
   builtinTools: [
     ...[
       { discoverable: false, identifier: 'agent-signal-review' },
-      { identifier: 'lobe-agent' },
-      { identifier: 'lobe-user-memory' },
+      { identifier: 'northcx-agent' },
+      { identifier: 'northcx-user-memory' },
     ].map((tool) => ({
       ...tool,
       manifest: {
@@ -41,10 +41,10 @@ vi.mock('@northcx/builtin-tools', () => ({
       },
     })),
     {
-      identifier: 'lobe-knowledge-base',
+      identifier: 'northcx-knowledge-base',
       manifest: {
         api: [{ description: 'Search knowledge', name: 'search', parameters: {} }],
-        identifier: 'lobe-knowledge-base',
+        identifier: 'northcx-knowledge-base',
         meta: { title: 'Knowledge Base' },
       },
       title: 'Knowledge Base',
@@ -75,7 +75,7 @@ vi.mock('@/server/services/composio', () => ({
 }));
 vi.mock('@/server/services/market', () => ({
   MarketService: class {
-    getLobehubSkillManifests = mocks.skillManifests;
+    getNorthCXSkillManifests = mocks.skillManifests;
   },
 }));
 vi.mock('@/database/models/user', () => ({
@@ -135,7 +135,7 @@ describe('HeteroToolBridge', () => {
     mocks.queryByConnector.mockResolvedValue([]);
   });
 
-  it('keeps a Composio or LobeHub Skill tool the user set to need approval out of reach', async () => {
+  it('keeps a Composio or NorthCX Skill tool the user set to need approval out of reach', async () => {
     // The raw manifests carry no stored permissions; without them `needs_approval` ran unasked.
     mocks.skillManifests.mockResolvedValue([
       {
@@ -176,11 +176,11 @@ describe('HeteroToolBridge', () => {
     await bridge().exec({
       api: 'search',
       arguments: { q: 'x' },
-      identifier: 'lobe-knowledge-base',
+      identifier: 'northcx-knowledge-base',
     });
 
     expect(mocks.executeTool).toHaveBeenCalledWith(
-      expect.objectContaining({ identifier: 'lobe-knowledge-base', source: 'builtin' }),
+      expect.objectContaining({ identifier: 'northcx-knowledge-base', source: 'builtin' }),
       expect.objectContaining({ agentId: 'agt_1', agentVisibility: 'public' }),
     );
   });
@@ -191,7 +191,7 @@ describe('HeteroToolBridge', () => {
     await new HeteroToolBridge({} as any, { ...run, billingAgentId: 'agt_root' }).exec({
       api: 'search',
       arguments: { q: 'x' },
-      identifier: 'lobe-knowledge-base',
+      identifier: 'northcx-knowledge-base',
     });
 
     expect(mocks.executeTool).toHaveBeenCalledWith(
@@ -305,18 +305,18 @@ describe('HeteroToolBridge', () => {
     expect(ids).not.toContain('new-mcp');
   });
 
-  it('runs a LobeHub Skill (e.g. GitHub) through the builtin executor', async () => {
+  it('runs a NorthCX Skill (e.g. GitHub) through the builtin executor', async () => {
     mocks.skillManifests.mockResolvedValue([manifest('github', 'list_issues')]);
 
     await bridge().exec({ api: 'list_issues', arguments: {}, identifier: 'github' });
 
     expect(mocks.executeTool).toHaveBeenCalledWith(
-      expect.objectContaining({ identifier: 'github', source: 'lobehubSkill' }),
+      expect.objectContaining({ identifier: 'github', source: 'northcxSkill' }),
       expect.anything(),
     );
   });
 
-  it('lists Composio and LobeHub Skill apps as connector categories', async () => {
+  it('lists Composio and NorthCX Skill apps as connector categories', async () => {
     mocks.composioManifests.mockResolvedValue([manifest('gmail', 'GMAIL_SEND_EMAIL')]);
     mocks.skillManifests.mockResolvedValue([manifest('github', 'list_issues')]);
 
@@ -326,7 +326,7 @@ describe('HeteroToolBridge', () => {
       categories: expect.arrayContaining([
         expect.objectContaining({ identifier: 'gmail', source: 'connector' }),
         expect.objectContaining({ identifier: 'github', source: 'connector' }),
-        expect.objectContaining({ identifier: 'lobe-knowledge-base', source: 'builtin' }),
+        expect.objectContaining({ identifier: 'northcx-knowledge-base', source: 'builtin' }),
       ]),
       kind: 'categories',
     });
@@ -337,7 +337,7 @@ describe('HeteroToolBridge', () => {
       chatConfig: { memory: { toolPermission: 'read-only' } },
       plugins: [],
     });
-    await bridge().exec({ api: 'run', identifier: 'lobe-user-memory' });
+    await bridge().exec({ api: 'run', identifier: 'northcx-user-memory' });
     expect(mocks.executeTool).toHaveBeenCalledWith(
       expect.anything(),
       expect.objectContaining({ memoryToolPermission: 'read-only' }),
@@ -348,17 +348,17 @@ describe('HeteroToolBridge', () => {
     ['memory is off', { globalMemoryEnabled: false, uninstalledBuiltinIds: [] }],
     [
       'the tool is uninstalled',
-      { globalMemoryEnabled: true, uninstalledBuiltinIds: ['lobe-user-memory'] },
+      { globalMemoryEnabled: true, uninstalledBuiltinIds: ['northcx-user-memory'] },
     ],
   ])('refuses the memory tool when %s', async (_, settings) => {
     mocks.resolveRunSettings.mockResolvedValue(settings);
-    await expect(bridge().exec({ api: 'run', identifier: 'lobe-user-memory' })).rejects.toThrow(
+    await expect(bridge().exec({ api: 'run', identifier: 'northcx-user-memory' })).rejects.toThrow(
       'not available',
     );
     expect(mocks.executeTool).not.toHaveBeenCalled();
   });
 
-  it.each(['agent-signal-review', 'lobe-agent'])(
+  it.each(['agent-signal-review', 'northcx-agent'])(
     'neither lists nor runs %s, which only a native run can host',
     async (identifier) => {
       const result = await bridge().search({});

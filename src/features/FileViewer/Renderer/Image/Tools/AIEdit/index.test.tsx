@@ -51,8 +51,8 @@ vi.mock('@lobehub/ui', async (importOriginal) => ({
 
 const EDIT_MODEL = {
   children: [{ abilities: {}, id: 'gemini-3.1-flash-image:image', parameters: { imageUrls: {} } }],
-  id: 'lobehub',
-  name: 'LobeHub',
+  id: 'northcx',
+  name: 'NorthCX',
   source: 'builtin',
 };
 
@@ -78,7 +78,7 @@ const renderMode = (operation: 'erase' | 'removeBackground', deps = createMockDe
     setMarkup: vi.fn(),
     setReserve: vi.fn(),
     toImagePoint: (client) => clientToImagePoint(client, RECT, 0),
-    url: 'https://app.lobehub.com/f/file_src',
+    url: 'https://app.example.com/f/file_src',
     zoom: 1,
   };
   const wrapper = ({ children }: { children: ReactNode }) => (
@@ -142,7 +142,7 @@ describe('AIEditMode — remove background', () => {
       fileId: 'file_KWGzzbWzaunM',
       name: 'scene-no-bg.png',
       operation: 'removeBackground',
-      url: 'https://app.lobehub.com/f/file_KWGzzbWzaunM',
+      url: 'https://app.example.com/f/file_KWGzzbWzaunM',
     });
   });
 
@@ -233,7 +233,7 @@ describe('AIEditMode — erase', () => {
       expect.objectContaining({ file: expect.objectContaining({ name: 'scene-erase-guide.png' }) }),
     );
     expect((deps.createImage as any).mock.calls[0][0].params.imageUrls).toEqual([
-      'https://app.lobehub.com/f/file_guide',
+      'https://app.example.com/f/file_guide',
     ]);
   });
 

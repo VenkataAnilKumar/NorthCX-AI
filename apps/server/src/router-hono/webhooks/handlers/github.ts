@@ -29,7 +29,7 @@ const pruneDeliveryLedger = async (db: Awaited<ReturnType<typeof getServerDB>>) 
   log('pruned %d webhook deliveries received before %s', pruned, before.toISOString());
 };
 
-const log = debug('lobe-server:scm:github-webhook');
+const log = debug('northcx-server:scm:github-webhook');
 
 /**
  * Inbound GitHub App webhook. Order matters:

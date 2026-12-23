@@ -19,7 +19,7 @@ const getRuntimeErrorType = (error: unknown): number | string | undefined => {
 
 /**
  * The HTTP status a model-runtime error carries: a numeric `errorType` in the
- * 4xx/5xx range (an upstream status, e.g. the `lobehub` provider's 403 usage
+ * 4xx/5xx range (an upstream status, e.g. the `northcx` provider's 403 usage
  * block), or the `httpStatus` of a named `errorType` in the error spec. Note the
  * spec's 47x pseudo-statuses (`ProviderBizError`, `UpstreamGatewayError`, ...)
  * mark unclassified runtime / upstream failures, not caller errors.

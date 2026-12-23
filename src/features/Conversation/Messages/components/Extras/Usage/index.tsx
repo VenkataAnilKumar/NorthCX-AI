@@ -13,7 +13,7 @@ import { CoinsIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ModelIcon } from '@/components/LobeIcons';
+import { ModelIcon } from '@/components/NorthCXIcons';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 import { aiModelSelectors, useAiInfraStore } from '@/store/aiInfra';
@@ -90,8 +90,8 @@ const Usage = memo<UsageProps>(({ model, usage, performance, provider }) => {
   // Only remote platform agents (openclaw, hermes) replace the model name with
   // the brand label — they don't expose a real model id. Local CLI agents
   // (claude-code, codex) report their actual model on `turn_metadata` and
-  // should keep showing it. Server-default bindings report `lobehub/${id}`
-  // (or the legacy `lobehub-default` alias); unwrap to the catalog id so this
+  // should keep showing it. Server-default bindings report `northcx/${id}`
+  // (or the legacy `northcx-default` alias); unwrap to the catalog id so this
   // footer matches what the user selected.
   const heteroName =
     provider && isExternalAgentType(provider) ? HETEROGENEOUS_TYPE_LABELS[provider] : undefined;
@@ -158,7 +158,7 @@ const Usage = memo<UsageProps>(({ model, usage, performance, provider }) => {
         )}
         {/* CLI subscription credits (e.g. Qoder) — the CLI reports these instead
             of token counts, so without them the footer would show no usage at
-            all. Not LobeHub 积分 and not USD, hence the separate label. */}
+            all. Not NorthCX 积分 and not USD, hence the separate label. */}
         {!!usage?.credits && (
           <Tooltip title={t('messages.tokenDetails.cliCredits.tooltip')}>
             <Center horizontal gap={2}>

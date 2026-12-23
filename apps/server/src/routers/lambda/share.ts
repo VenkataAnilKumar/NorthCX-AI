@@ -13,7 +13,7 @@ import { buildSharedAgentData } from '@/server/services/agentShare/sharedAgentDa
 import { assertAgentShareVisitorEnabled } from './_helpers/agentShareFeatureGate';
 import { sharedTopicText } from './_helpers/sharedTopicText';
 
-const log = debug('lobe-server:router:share');
+const log = debug('northcx-server:router:share');
 
 export const shareRouter = router({
   getSharedTopicText: publicProcedure

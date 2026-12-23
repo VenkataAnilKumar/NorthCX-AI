@@ -41,7 +41,7 @@ import type {
   VideoPollingRoute,
 } from '../types';
 
-export interface LobeRuntimeAI {
+export interface NorthCXRuntimeAI {
   baseURL?: string;
   chat?: (payload: ChatStreamPayload, options?: ChatMethodOptions) => Promise<Response>;
 
@@ -126,7 +126,7 @@ export interface LobeRuntimeAI {
 }
 /* eslint-enabled */
 
-export abstract class LobeOpenAICompatibleRuntime {
+export abstract class NorthCXOpenAICompatibleRuntime {
   abstract baseURL: string;
   abstract client: OpenAI;
 

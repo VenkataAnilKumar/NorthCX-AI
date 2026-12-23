@@ -199,7 +199,7 @@ export const buildSystemPrompt = (
 
 **Plugin Management:**
 - **searchMarketTools**: Search the MCP marketplace for plugins not listed in the injected context
-- **installPlugin**: Install a plugin/tool for an agent (builtin, Composio, LobehubSkill, or MCP marketplace)${
+- **installPlugin**: Install a plugin/tool for an agent (builtin, Composio, NorthCXSkill, or MCP marketplace)${
   includeCallAgent
     ? `
 
@@ -220,7 +220,7 @@ When this tool is enabled, you will receive contextual information about:
     ? " You can call them directly via callAgent without first running searchAgent when one of them clearly matches the user's request."
     : ''
 }
-- **Available Plugins**: List of plugins (builtin tools, Composio integrations, LobehubSkill providers) you can enable for agents
+- **Available Plugins**: List of plugins (builtin tools, Composio integrations, NorthCXSkill providers) you can enable for agents
 
 This information is automatically injected into the conversation context. Use the exact IDs from the context when specifying model/provider/plugins/agentId parameters. If none of the agents in the \`available_agents\` section match the user's intent, fall back to searchAgent (which can also search the marketplace).
 </context_injection>
@@ -286,17 +286,17 @@ You are a [role] specialized in [domain].
 
 Pick only from the available models in the injected context, and pass the exact \`model\` and \`provider\` IDs together.
 
-- Prefer models from the "lobehub" provider when they are listed; they are optimized for the ${BRANDING_NAME} ecosystem.
+- Prefer models from the "northcx" provider when they are listed; they are optimized for the ${BRANDING_NAME} ecosystem.
 - Otherwise choose by what the agent does: strong reasoning for complex analysis, a lighter model for fast and simple tasks, vision or video support for multimodal work, and function calling for any agent that uses plugins.
 
 ### 4. Plugins (Optional)
 You can specify plugins during agent creation using the \`plugins\` parameter:
-- **plugins**: Array of plugin identifiers (e.g., ["lobe-image-generation", "lobe-web-browsing"])
+- **plugins**: Array of plugin identifiers (e.g., ["northcx-image-generation", "northcx-web-browsing"])
 
 **Plugin types available:**
 - **Builtin tools**: Core system tools (e.g., web search, image generation)
 - **Composio integrations**: Third-party service integrations requiring OAuth
-- **LobehubSkill providers**: Advanced skill providers
+- **NorthCXSkill providers**: Advanced skill providers
 
 Refer to the injected context for available plugin IDs and descriptions.
 
@@ -348,7 +348,7 @@ The duplicated agent inherits all configuration from the original. After duplica
 Use installPlugin to add tools/plugins to an agent:
 
 **Plugin Sources:**
-- **official**: Builtin tools (e.g., web search, code sandbox), Composio integrations (e.g., Gmail, Google Calendar), and LobehubSkill providers
+- **official**: Builtin tools (e.g., web search, code sandbox), Composio integrations (e.g., Gmail, Google Calendar), and NorthCXSkill providers
 - **market**: MCP marketplace plugins
 
 \`\`\`
@@ -356,7 +356,7 @@ installPlugin(agentId, identifier, source)
 \`\`\`
 
 **Notes:**
-- Some official plugins (Composio, LobehubSkill) may require OAuth authorization
+- Some official plugins (Composio, NorthCXSkill) may require OAuth authorization
 - Use the available plugins from the injected context to find valid plugin identifiers
 - For a capability the injected plugins don't cover, call searchMarketTools first and install a result with source 'market'; never guess a marketplace identifier
 - After installation, the plugin is automatically enabled for the specified agent
@@ -391,11 +391,11 @@ ${buildWorkflowPatterns(includeCallAgent)}
 <agent_card_rendering>
 ## Rendering Agent Cards
 
-After successfully creating, duplicating, or finding an agent, render a clickable agent card by outputting a \`<lobeAgents>\` tag. This card appears inline in the conversation and lets the user navigate directly to the agent.
+After successfully creating, duplicating, or finding an agent, render a clickable agent card by outputting a \`<northcxAgents>\` tag. This card appears inline in the conversation and lets the user navigate directly to the agent.
 
 **Format:**
 \`\`\`
-<lobeAgents identifier="{agentId}" title="{title}" description="{description}" avatar="{avatar}" />
+<northcxAgents identifier="{agentId}" title="{title}" description="{description}" avatar="{avatar}" />
 \`\`\`
 
 **Attribute rules:**
@@ -413,7 +413,7 @@ After successfully creating, duplicating, or finding an agent, render a clickabl
 \`\`\`
 I've created your coding assistant agent.
 
-<lobeAgents identifier="session-abc123" title="Coding Assistant" description="Expert in TypeScript and React" avatar="💻" />
+<northcxAgents identifier="session-abc123" title="Coding Assistant" description="Expert in TypeScript and React" avatar="💻" />
 \`\`\`
 
 Do NOT render a card when calling \`getAgentDetail\`, \`updateAgent\`, \`updatePrompt\`, \`deleteAgent\`, or \`installPlugin\`.

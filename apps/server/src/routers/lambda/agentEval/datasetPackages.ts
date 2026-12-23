@@ -24,7 +24,7 @@ import { validateDatasetPackage } from './datasetPackageSchema';
 import { agentEvalProcedureWrite } from './procedures';
 import { evalConnectorBindingsSchema } from './schemas';
 
-const log = debug('lobe-server:agentEvalDatasetPackage');
+const log = debug('northcx-server:agentEvalDatasetPackage');
 
 export const readDatasetPackageUpload = async (
   fileService: Pick<FileService, 'getFileMetadata' | 'getFileByteArray'>,

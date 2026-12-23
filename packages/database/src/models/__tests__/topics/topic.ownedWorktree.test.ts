@@ -5,14 +5,14 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { topics, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { TopicModel } from '../../topic';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'topic-owned-wt-user';
 const otherId = 'topic-owned-wt-other';
-const WT = '/Users/me/.lobehub/worktrees/repo-1a2b3c4d/quiet-hill';
+const WT = '/Users/me/.northcx/worktrees/repo-1a2b3c4d/quiet-hill';
 
 const autoCreated = (extra: Partial<ChatTopicMetadata> = {}): ChatTopicMetadata => ({
   boundDeviceId: 'dev-1',
@@ -22,7 +22,7 @@ const autoCreated = (extra: Partial<ChatTopicMetadata> = {}): ChatTopicMetadata 
       activeWorktree: WT,
       autoCreated: true,
       autoCreatedAt: '2026-11-16T00:00:00.000Z',
-      branch: 'lobehub/quiet-hill',
+      branch: 'northcx/quiet-hill',
       isWorktree: true,
     },
     path: '/code/repo',
@@ -63,7 +63,7 @@ describe('ownedWorktrees claim', () => {
     const topic = await model().create({ metadata: autoCreated(), title: 't' });
     expect(topic.metadata?.ownedWorktrees).toEqual([
       {
-        branch: 'lobehub/quiet-hill',
+        branch: 'northcx/quiet-hill',
         createdAt: '2026-11-16T00:00:00.000Z',
         deviceId: 'dev-1',
         path: WT,
@@ -146,7 +146,7 @@ describe('updateOwnedWorktree', () => {
       ...entry,
       cleanup: { at: 'now', state: 'removed', trigger: 'archived' },
     }));
-    expect(written).toMatchObject({ branch: 'lobehub/quiet-hill', deviceId: 'dev-1', path: WT });
+    expect(written).toMatchObject({ branch: 'northcx/quiet-hill', deviceId: 'dev-1', path: WT });
     expect((await readMetadata('t-legacy'))?.ownedWorktrees).toEqual([
       expect.objectContaining({ cleanup: { at: 'now', state: 'removed', trigger: 'archived' } }),
     ]);

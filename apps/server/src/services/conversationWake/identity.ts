@@ -2,7 +2,7 @@ import { eq } from 'drizzle-orm';
 
 import { agents } from '@/database/schemas/agent';
 import { users } from '@/database/schemas/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 /** Who the bot is and who owns it, as people know them: names and a title, never ids or contact data. */
 export interface WakeIdentity {
@@ -13,7 +13,7 @@ export interface WakeIdentity {
   agentDescription?: string;
   agentName?: string;
   agentTitle?: string;
-  /** What the owner is called in LobeHub: their full name and username. */
+  /** What the owner is called in NorthCX: their full name and username. */
   ownerNames: string[];
 }
 
@@ -51,7 +51,7 @@ export const createWakeIdentityLoader = ({
   userId,
 }: {
   agentId: string;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   userId: string;
 }) => {
   let cached: { expiresAt: number; identity: WakeIdentity } | undefined;

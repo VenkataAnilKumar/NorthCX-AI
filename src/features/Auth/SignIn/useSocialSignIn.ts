@@ -8,7 +8,7 @@ import { signIn } from '@/libs/better-auth/auth-client';
 import { normalizeProviderId } from '@/libs/better-auth/utils/client';
 import { buildOnboardingRedirectUrl, toAbsoluteAuthCallbackUrl } from '@/utils/onboardingRedirect';
 
-const LAST_AUTH_PROVIDER_KEY = 'lobehub:auth:last-provider:v1';
+const LAST_AUTH_PROVIDER_KEY = 'northcx:auth:last-provider:v1';
 
 /**
  * Sign in (or sign up, for a first-time account) through an OAuth/SSO provider. Shared by the

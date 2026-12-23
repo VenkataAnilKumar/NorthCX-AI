@@ -1,4 +1,4 @@
-import type { LobeToolManifest } from '@northcx/context-engine';
+import type { NorthCXToolManifest } from '@northcx/context-engine';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -9,11 +9,11 @@ import {
 
 describe('per-agent vault access', () => {
   it.each([
-    ['lobe-creds', 'injectCredsToSandbox', { keys: ['allowed', 'private'] }],
-    ['lobe-creds', 'requestCredsInput', { key: 'private' }],
-    ['lobe-creds', 'checkDeviceCredential', { key: 'private' }],
-    ['lobe-creds', 'authorizeDeviceCredential', { key: 'private' }],
-    ['lobe-local-system', 'runCommand', { command: 'echo ok', credentialKey: 'private' }],
+    ['northcx-creds', 'injectCredsToSandbox', { keys: ['allowed', 'private'] }],
+    ['northcx-creds', 'requestCredsInput', { key: 'private' }],
+    ['northcx-creds', 'checkDeviceCredential', { key: 'private' }],
+    ['northcx-creds', 'authorizeDeviceCredential', { key: 'private' }],
+    ['northcx-local-system', 'runCommand', { command: 'echo ok', credentialKey: 'private' }],
   ] as const)('checks the live policy for %s.%s', (identifier, apiName, args) => {
     const credentialKeys = getToolCredentialKeys({
       apiName,
@@ -38,7 +38,7 @@ describe('per-agent vault access', () => {
     ).toBeUndefined();
     expect(
       getToolCredentialKeys({
-        identifier: 'lobe-creds',
+        identifier: 'northcx-creds',
         apiName: 'injectCredsToSandbox',
         arguments: '{"keys":',
       }),
@@ -68,7 +68,7 @@ it('rejects a disabled tool after an earlier declaration and normalizes legacy c
   ).toThrow();
   expect(() =>
     assertToolDispatchPolicy({
-      identifier: 'lobe-local-system',
+      identifier: 'northcx-local-system',
       apiName: 'runCommand',
       chatConfig: { enableAgentMode: true },
       conversationMode: 'chat',
@@ -76,7 +76,7 @@ it('rejects a disabled tool after an earlier declaration and normalizes legacy c
   ).not.toThrow();
 });
 it('rejects a removed API and permits an eligible current API', () => {
-  const manifest: LobeToolManifest = {
+  const manifest: NorthCXToolManifest = {
     identifier: 'test',
     api: [{ name: 'current', description: '', parameters: {} }],
     meta: {},
@@ -90,16 +90,16 @@ it('rejects a removed API and permits an eligible current API', () => {
   ).not.toThrow();
 });
 it('dispatches a tool the run granted beyond a custom tool set, and still refuses a removed plugin', () => {
-  // A pinned verifier in custom mode gets `lobe-verify` injected for the run only.
+  // A pinned verifier in custom mode gets `northcx-verify` injected for the run only.
   const input = {
     apiName: 'submitVerdict',
     chatConfig: { toolMode: 'custom' as const },
-    grantedToolIds: ['lobe-verify'],
-    plugins: [{ identifier: 'lobe-web-browsing', mode: 'auto' as const }],
+    grantedToolIds: ['northcx-verify'],
+    plugins: [{ identifier: 'northcx-web-browsing', mode: 'auto' as const }],
   };
-  expect(() => assertToolDispatchPolicy({ ...input, identifier: 'lobe-verify' })).not.toThrow();
+  expect(() => assertToolDispatchPolicy({ ...input, identifier: 'northcx-verify' })).not.toThrow();
   expect(() =>
-    assertToolDispatchPolicy({ ...input, grantedToolIds: undefined, identifier: 'lobe-verify' }),
+    assertToolDispatchPolicy({ ...input, grantedToolIds: undefined, identifier: 'northcx-verify' }),
   ).toThrow(/custom tool set/);
   expect(() => assertToolDispatchPolicy({ ...input, identifier: 'removed-plugin' })).toThrow(
     /custom tool set/,
@@ -113,7 +113,7 @@ it('dispatches a tool the run granted beyond a custom tool set, and still refuse
  * refused every device call for its whole lifetime.
  */
 describe('device and execution-environment revalidation', () => {
-  const local = { identifier: 'lobe-local-system', apiName: 'runCommand' };
+  const local = { identifier: 'northcx-local-system', apiName: 'runCommand' };
   const pinned = (topicDeviceId: string | null, agentDeviceId: string | null = null) => ({
     agentDeviceId,
     executionTarget: 'device' as const,
@@ -138,7 +138,7 @@ describe('device and execution-environment revalidation', () => {
     };
     for (const apiName of ['runCommand', 'globFiles', 'writeFile'])
       expect(() =>
-        assertToolDispatchPolicy({ ...fallback, identifier: 'lobe-local-system', apiName }),
+        assertToolDispatchPolicy({ ...fallback, identifier: 'northcx-local-system', apiName }),
       ).not.toThrow();
     // Exec degrades to the sandbox: builtin-skills runCommand is not device-bound.
     expect(() =>
@@ -152,7 +152,7 @@ describe('device and execution-environment revalidation', () => {
     expect(() =>
       assertToolDispatchPolicy({
         ...fallback,
-        identifier: 'lobe-remote-device',
+        identifier: 'northcx-remote-device',
         apiName: 'listOnlineDevices',
       }),
     ).not.toThrow();
@@ -251,7 +251,7 @@ describe('device and execution-environment revalidation', () => {
     expect(error.message).toContain('from "device" to "none"');
     expect(error.message).toMatch(/device switcher/);
     for (const call of [
-      { identifier: 'lobe-cloud-sandbox', apiName: 'runCommand' },
+      { identifier: 'northcx-cloud-sandbox', apiName: 'runCommand' },
       { identifier: 'builtin-skills', apiName: 'execScript' },
     ])
       expect(refusal(() => assertToolDispatchPolicy({ ...turnedOff, ...call })).reason).toBe(
@@ -328,7 +328,7 @@ describe('device and execution-environment revalidation', () => {
       refusal(() =>
         assertToolDispatchPolicy({
           ...local,
-          plugins: [{ identifier: 'lobe-local-system', mode: 'disabled' }],
+          plugins: [{ identifier: 'northcx-local-system', mode: 'disabled' }],
         }),
       ).reason,
     ).toBe('tool_disabled');

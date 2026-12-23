@@ -303,7 +303,7 @@ export const ExecAgentFieldsSchema = z.object({
   resumeApprovals: z.array(ResumeApprovalDecisionSchema).min(1).optional(),
   /**
    * Resume a previous op paused on a `humanIntervention: 'always'` tool (e.g.
-   * lobe-agent `askUserQuestion`). When set, the new op writes the
+   * northcx-agent `askUserQuestion`). When set, the new op writes the
    * human-provided answer as the target tool message's result and resumes from
    * `phase: 'tool_result'` — the tool is NOT re-executed, so the runtime never
    * overwrites the answer with a fresh "pending" placeholder. Mutually
@@ -385,7 +385,7 @@ export const ExecAgentFieldsSchema = z.object({
   /**
    * The conversation this new topic is opened from (its parent topic;
    * `lh topic send --new` passes `--parent-topic-id` or its own
-   * `LOBEHUB_TOPIC_ID`): the topic records it as `metadata.openedBy` and lists
+   * `NORTHCX_TOPIC_ID`): the topic records it as `metadata.openedBy` and lists
    * under it. Needs `use` on that topic.
    */
   openedByTopicId: z.string().optional(),

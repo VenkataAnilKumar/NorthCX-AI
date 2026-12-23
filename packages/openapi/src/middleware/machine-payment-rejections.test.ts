@@ -24,7 +24,7 @@ const createApp = (status: PaymentIntentStatus, { wrap = true } = {}) => {
 
   const mppx = Mppx.create({
     methods: [wrap ? withPaymentRejections(method) : method],
-    realm: 'lobehub.test',
+    realm: 'northcx.test',
     secretKey: 'machine-payment-test-secret-key-at-least-32-bytes',
   });
 

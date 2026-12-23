@@ -16,7 +16,7 @@ const createWebBrowsingTools = () => [
     type: 'function',
     description:
       'a search service. Useful for when you need to answer questions about current events. Input should be a search query. Output is a JSON array of the query results',
-    name: 'lobe-web-browsing____search',
+    name: 'northcx-web-browsing____search',
     parameters: {
       properties: {
         query: { description: 'The search query', type: 'string' },
@@ -70,7 +70,7 @@ const createWebBrowsingTools = () => [
     type: 'function',
     description:
       'A crawler can visit page content. Output is a JSON object of title, content, url and website',
-    name: 'lobe-web-browsing____crawlSinglePage',
+    name: 'northcx-web-browsing____crawlSinglePage',
     parameters: {
       properties: { url: { description: 'The url need to be crawled', type: 'string' } },
       required: ['url'],
@@ -82,7 +82,7 @@ const createWebBrowsingTools = () => [
     type: 'function',
     description:
       'A crawler can visit multi pages. If need to visit multi website, use this one. Output is an array of JSON object of title, content, url and website',
-    name: 'lobe-web-browsing____crawlMultiPages',
+    name: 'northcx-web-browsing____crawlMultiPages',
     parameters: {
       properties: {
         urls: {

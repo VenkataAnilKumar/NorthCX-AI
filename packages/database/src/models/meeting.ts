@@ -16,7 +16,7 @@ import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm';
 
 import type { MeetingItem } from '../schemas/meeting';
 import { meetingMinutes, meetings, meetingSegments, meetingSpeakers } from '../schemas/meeting';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { NorthCXDatabase, Transaction } from '../type';
 import { isUuid } from '../utils/uuid';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 
@@ -97,7 +97,7 @@ const isLive = (status: MeetingStatus) =>
  */
 export class MeetingModel {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}
@@ -125,7 +125,7 @@ export class MeetingModel {
     return { ...meeting, localAudioPath: null };
   }
 
-  private async findManageable(id: string, db: LobeChatDatabase | Transaction = this.db) {
+  private async findManageable(id: string, db: NorthCXDatabase | Transaction = this.db) {
     if (!isUuid(id)) return undefined;
 
     const [meeting] = await db

@@ -39,9 +39,9 @@ import { densityTokens } from '@/styles/density.stylex';
 
 const styles = stylex.create({
   card: {
-    paddingBlockStart: densityTokens['--lobe-density-card-padding'],
+    paddingBlockStart: densityTokens['--northcx-density-card-padding'],
     paddingBlockEnd: '4px',
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: cssVar.colorBorderSecondary,
@@ -51,17 +51,17 @@ const styles = stylex.create({
   },
   cardHeader: {
     display: 'flex',
-    gap: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingBlockEnd: densityTokens['--lobe-density-content-gap'],
+    paddingBlockEnd: densityTokens['--northcx-density-content-gap'],
   },
   title: {
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     fontWeight: 500,
   },
   titleRow: {
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
   },
   detailList: {
     borderBlockStartWidth: '1px',
@@ -70,7 +70,7 @@ const styles = stylex.create({
   },
   detailRow: {
     display: 'flex',
-    gap: densityTokens['--lobe-density-section-gap'],
+    gap: densityTokens['--northcx-density-section-gap'],
     alignItems: 'center',
     minHeight: '44px',
     paddingBlock: '6px',

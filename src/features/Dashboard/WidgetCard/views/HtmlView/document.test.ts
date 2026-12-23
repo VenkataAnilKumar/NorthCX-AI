@@ -45,7 +45,7 @@ describe('WIDGET_HTML_WRAPPER_DOCUMENT', () => {
 
 describe('isOpenableWidgetUrl', () => {
   it.each([
-    ['https://github.com/lobehub/lobehub/pull/1', true],
+    ['https://github.com/northcx/northcx/pull/1', true],
     ['http://example.com', true],
     ['javascript:alert(1)', false],
     ['data:text/html,hi', false],
@@ -58,7 +58,7 @@ describe('isOpenableWidgetUrl', () => {
 
 describe('isWidgetHtmlFrameMessage', () => {
   it('only accepts messages from the widget frame', () => {
-    expect(isWidgetHtmlFrameMessage({ source: 'lobe-widget-frame', type: 'ready' })).toBe(true);
+    expect(isWidgetHtmlFrameMessage({ source: 'northcx-widget-frame', type: 'ready' })).toBe(true);
     expect(isWidgetHtmlFrameMessage({ source: 'other', type: 'ready' })).toBe(false);
     expect(isWidgetHtmlFrameMessage(null)).toBe(false);
   });

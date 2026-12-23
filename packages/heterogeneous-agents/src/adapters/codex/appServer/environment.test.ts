@@ -7,15 +7,15 @@ describe('Codex thread environment', () => {
     expect(
       pickCodexRunProvenance({
         CODEX_HOME: '/codex',
-        LOBEHUB_JWT: 'test-token',
-        LOBEHUB_OPERATION_ID: 'op',
-        LOBEHUB_TOPIC_ID: 'topic',
+        NORTHCX_JWT: 'test-token',
+        NORTHCX_OPERATION_ID: 'op',
+        NORTHCX_TOPIC_ID: 'topic',
       } as unknown as NodeJS.ProcessEnv),
     ).toEqual({
-      LOBEHUB_AGENT_ID: undefined,
-      LOBEHUB_OPERATION_ID: 'op',
-      LOBEHUB_TOPIC_ID: 'topic',
-      LOBEHUB_WORKSPACE_ID: undefined,
+      NORTHCX_AGENT_ID: undefined,
+      NORTHCX_OPERATION_ID: 'op',
+      NORTHCX_TOPIC_ID: 'topic',
+      NORTHCX_WORKSPACE_ID: undefined,
     });
   });
 
@@ -25,7 +25,7 @@ describe('Codex thread environment', () => {
     const launch = (workspace: string) =>
       getCodexProcessEnv({
         CODEX_HOME: '/codex',
-        LOBEHUB_WORKSPACE_ID: workspace,
+        NORTHCX_WORKSPACE_ID: workspace,
       } as unknown as NodeJS.ProcessEnv);
     expect(launch('ws-a')).toEqual(launch('ws-b'));
     expect(launch('ws-a')).toEqual({ CODEX_HOME: '/codex' });
@@ -37,16 +37,16 @@ describe('Codex thread environment', () => {
         'model_reasoning_effort': 'low',
         'shell_environment_policy': {
           inherit: 'all',
-          set: { EXTRA: 'kept', LOBEHUB_OPERATION_ID: 'old' },
+          set: { EXTRA: 'kept', NORTHCX_OPERATION_ID: 'old' },
         },
-        'shell_environment_policy.set': { ANOTHER: 'kept', LOBEHUB_TOPIC_ID: 'old' },
-        'shell_environment_policy.set.LOBEHUB_OPERATION_ID': 'old',
+        'shell_environment_policy.set': { ANOTHER: 'kept', NORTHCX_TOPIC_ID: 'old' },
+        'shell_environment_policy.set.NORTHCX_OPERATION_ID': 'old',
         'shell_environment_policy.exclude': ['SECRET_*'],
       },
       cwd: '/workspace',
     };
 
-    const result = withCodexThreadEnv(params, { LOBEHUB_OPERATION_ID: 'current' });
+    const result = withCodexThreadEnv(params, { NORTHCX_OPERATION_ID: 'current' });
 
     // One key per subtree: Codex applies overrides in hash order, so a sibling spelling could
     // otherwise replace the run's IDs.
@@ -57,13 +57,13 @@ describe('Codex thread environment', () => {
         inherit: 'all',
         set: {
           ANOTHER: 'kept',
-          LOBEHUB_AGENT_ID: '',
-          LOBEHUB_OPERATION_ID: 'current',
-          LOBEHUB_TOPIC_ID: '',
-          LOBEHUB_WORKSPACE_ID: '',
+          NORTHCX_AGENT_ID: '',
+          NORTHCX_OPERATION_ID: 'current',
+          NORTHCX_TOPIC_ID: '',
+          NORTHCX_WORKSPACE_ID: '',
         },
       },
     });
-    expect(params.config.shell_environment_policy.set.LOBEHUB_OPERATION_ID).toBe('old');
+    expect(params.config.shell_environment_policy.set.NORTHCX_OPERATION_ID).toBe('old');
   });
 });

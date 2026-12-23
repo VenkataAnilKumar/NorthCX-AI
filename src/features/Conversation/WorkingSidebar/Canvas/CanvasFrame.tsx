@@ -64,7 +64,7 @@ const CanvasDocumentFrame = memo<{ path?: string; project: CanvasPreviewProject 
 
     const postTheme = useCallback(() => {
       ref.current?.contentWindow?.postMessage(
-        { source: 'lobe-canvas-host', theme, type: 'theme' },
+        { source: 'northcx-canvas-host', theme, type: 'theme' },
         '*',
       );
     }, [theme]);
@@ -77,14 +77,14 @@ const CanvasDocumentFrame = memo<{ path?: string; project: CanvasPreviewProject 
       const frame = ref.current;
       if (!frame) return;
       return attachCanvasRuntime(frame, (error) => {
-        console.error('[lobe-canvas]', error);
+        console.error('[northcx-canvas]', error);
         setErrors((current) => [...current, { message: String(error) }].slice(-MAX_ERRORS));
       });
     }, [project]);
 
     useEffect(() => {
       const onMessage = (event: MessageEvent) => {
-        if (event.source !== ref.current?.contentWindow || event.data?.source !== 'lobe-canvas')
+        if (event.source !== ref.current?.contentWindow || event.data?.source !== 'northcx-canvas')
           return;
         if (event.data.type === 'ready') postTheme();
         if (

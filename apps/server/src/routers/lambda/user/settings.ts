@@ -13,7 +13,7 @@ import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 
 import { RbacModel } from '@/database/models/rbac';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { router } from '@/libs/trpc/lambda';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 
@@ -42,7 +42,7 @@ const hasMemberSettingChange = (input: SettingsSections) =>
  * Shared by `updateSettings` and the REST `PATCH /users/me/settings`.
  */
 export const assertCanUpdateWorkspaceSettings = async (
-  ctx: { serverDB: LobeChatDatabase; userId: string; workspaceId?: string | null },
+  ctx: { serverDB: NorthCXDatabase; userId: string; workspaceId?: string | null },
   input: SettingsSections,
 ) => {
   if (!ctx.workspaceId || !(hasOwnerSettingChange(input) || hasMemberSettingChange(input))) return;

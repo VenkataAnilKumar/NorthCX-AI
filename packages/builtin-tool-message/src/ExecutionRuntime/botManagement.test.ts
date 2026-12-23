@@ -188,12 +188,14 @@ describe('MessageExecutionRuntime messenger management', () => {
         .mockResolvedValueOnce([]),
       listMessengerPlatforms: vi
         .fn()
-        .mockResolvedValueOnce([{ appId: 'A1', botUsername: 'lobe', id: 'slack', name: 'Slack' }])
+        .mockResolvedValueOnce([
+          { appId: 'A1', botUsername: 'northcx', id: 'slack', name: 'Slack' },
+        ])
         .mockResolvedValueOnce([]),
     });
 
     expect((await runtime.listMessengerPlatforms({})).content).toContain(
-      '- slack (Slack) appId: A1 botUsername: lobe',
+      '- slack (Slack) appId: A1 botUsername: northcx',
     );
     expect((await runtime.listMessengerPlatforms({})).content).toMatch(/^No System Bot platforms/);
     expect((await runtime.listMessengerLinks({})).content).toBe(

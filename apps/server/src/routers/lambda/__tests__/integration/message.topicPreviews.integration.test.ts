@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { deriveOperationEditedFiles } from '@northcx/builtin-tools/operationArtifacts';
 import { resolveConversationTail } from '@northcx/conversation-flow';
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { chatGroups, messagePlugins, messages, topics } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -20,7 +20,7 @@ vi.mock('@/server/services/file', () => ({
   }),
 }));
 
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
@@ -36,7 +36,7 @@ vi.mock('@/server/featureFlags', async (importOriginal) => ({
 const at = (seconds: number) => new Date(Date.UTC(2024, 0, 1, 0, 0, seconds));
 
 describe('message.getTopicPreviews', () => {
-  let serverDB: LobeChatDatabase;
+  let serverDB: NorthCXDatabase;
   let userId: string;
 
   const createTopic = async (values: Partial<typeof topics.$inferInsert> = {}) => {
@@ -88,10 +88,10 @@ describe('message.getTopicPreviews', () => {
       ? {
           apiName: 'writeFile',
           arguments: '{"path":"/workspace/a.ts","content":"x"}',
-          identifier: 'lobe-cloud-sandbox',
+          identifier: 'northcx-cloud-sandbox',
           state: { path: '/workspace/a.ts', success: true },
         }
-      : { apiName: 'search', arguments: '{"query":"x"}', identifier: 'lobe-web-browsing' };
+      : { apiName: 'search', arguments: '{"query":"x"}', identifier: 'northcx-web-browsing' };
     await serverDB.insert(messages).values([
       { content: 'question', createdAt: at(0), id: `${topicId}-u1`, role: 'user', topicId, userId },
       {

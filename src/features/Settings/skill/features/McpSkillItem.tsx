@@ -12,7 +12,7 @@ import { ICON_SIZE } from '@/const/iconSize';
 import McpDetail from '@/features/MCP/MCPDetail';
 import McpDetailLoading from '@/features/MCP/MCPDetail/Loading';
 import { createPluginDetailModal } from '@/features/PluginDetailModal';
-import { type LobeToolType } from '@/types/tool/tool';
+import { type NorthCXToolType } from '@/types/tool/tool';
 
 import Actions from './Actions';
 import { RowMoreMenu } from './RowActions';
@@ -31,7 +31,7 @@ interface McpSkillItemProps {
   onSelect?: () => void;
   runtimeType?: string;
   title: string;
-  type: LobeToolType;
+  type: NorthCXToolType;
 }
 
 const McpSkillItem = memo<McpSkillItemProps>(
@@ -124,7 +124,7 @@ const McpSkillItem = memo<McpSkillItemProps>(
                 <Icon icon={McpIcon} size={ICON_SIZE.md} />
               )}
             </div>
-            {/* lobe-design-ignore LOBE-DIV-CLICK: legacy compact row; its Actions menu is the keyboard path to the same detail */}
+            {/* northcx-design-ignore NORTHCX-DIV-CLICK: legacy compact row; its Actions menu is the keyboard path to the same detail */}
             <span {...stylex.props(styles.title)} onClick={onSelect ? undefined : openDetail}>
               {title}
             </span>

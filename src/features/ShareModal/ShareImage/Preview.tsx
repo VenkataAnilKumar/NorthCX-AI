@@ -10,7 +10,7 @@ import { memo } from 'react';
 
 import AgentAvatar from '@/components/AgentAvatar';
 import { ProductLogo } from '@/components/Branding';
-import { ModelTag } from '@/components/LobeIcons';
+import { ModelTag } from '@/components/NorthCXIcons';
 import PluginTag from '@/features/PluginTag';
 import { filterToolIds } from '@/helpers/toolFilters';
 import { useAgentStore } from '@/store/agent';

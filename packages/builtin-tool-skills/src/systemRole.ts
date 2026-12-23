@@ -43,7 +43,7 @@ End \`body\` with this section, filled in for this skill; the headings alone are
 export const sharedSkillGuidelines = `- **activateSkill**: Call when the user's task matches an available skill to load and follow its instructions. Do NOT call \`activateSkill\` if the skill's content is already provided in \`<selected_skill_context>\` within the user message.
 - **readReference**: Load reference files explicitly mentioned in an activated skill's instructions.`;
 
-const runCommandGuideline = `Execute general CLI and shell commands (e.g., \`lh\` CLI, \`npm\`, system commands) in the cloud sandbox. If \`lobe-local-system\` \`runCommand\` is also available, default shell execution to \`lobe-local-system\` and use this sandbox \`runCommand\` only when the task needs NorthCX-managed credentials, isolation, or a tool missing on the local device.`;
+const runCommandGuideline = `Execute general CLI and shell commands (e.g., \`lh\` CLI, \`npm\`, system commands) in the cloud sandbox. If \`northcx-local-system\` \`runCommand\` is also available, default shell execution to \`northcx-local-system\` and use this sandbox \`runCommand\` only when the task needs NorthCX-managed credentials, isolation, or a tool missing on the local device.`;
 
 const getCommandOutputGuideline = (commands: string) =>
   `- **getCommandOutput**: When a ${commands} result says the command is still running and gives a \`shell_id\`, call this with that \`shell_id\` to read its later output and exit code. Do not run the command again just to see its result.`;

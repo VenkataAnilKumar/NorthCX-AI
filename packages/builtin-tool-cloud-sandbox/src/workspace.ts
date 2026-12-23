@@ -1,5 +1,5 @@
 /**
- * Persistent sandbox workspace: the vocabulary LobeHub needs to ASK for one and
+ * Persistent sandbox workspace: the vocabulary NorthCX needs to ASK for one and
  * to tell the model it has one.
  *
  * The cloud sandbox is a per-topic, disposable runtime. A persistent workspace
@@ -7,9 +7,9 @@
  * shared across the user's topics. Two independent inputs decide whether a run
  * actually gets one:
  *
- * 1. **Entitlement** — LobeHub resolves the caller's plan into a signed
+ * 1. **Entitlement** — NorthCX resolves the caller's plan into a signed
  *    `sandboxStorage` claim (`{ key, quotaBytes }` or none) on the trusted
- *    client token. LobeHub is the sole authority for the key; nothing derives
+ *    client token. NorthCX is the sole authority for the key; nothing derives
  *    it from a request body.
  * 2. **Mode** — the run asks for `'drive'`, `'persistent'` or `'ephemeral'`.
  *    Default is ephemeral: persistence is an explicit choice per topic, made by
@@ -96,7 +96,7 @@ export interface SandboxStorageClaim {
    * Whether this subject may write past {@link quotaBytes} and be billed for
    * what it goes over, the way file storage already works.
    *
-   * The decision belongs to LobeHub because only LobeHub knows it: it turns on
+   * The decision belongs to NorthCX because only NorthCX knows it: it turns on
    * a plan, a consent, a payment method and a monthly cap. The execution plane
    * knows none of those, so it is told the answer rather than the inputs.
    *
@@ -142,7 +142,7 @@ const MEMBER_KEY_WORKSPACE_ID = /^\w+$/;
  * - workspace, personal drive — `ws-mem-<workspaceId>-<userId>`, the member's
  *   own, billed to the workspace's pool like the public one.
  *
- * LobeHub is the sole authority for this mapping: the execution plane reads
+ * NorthCX is the sole authority for this mapping: the execution plane reads
  * the key off the signed claim and never recomputes it from an identity of its
  * own.
  *

@@ -7,7 +7,7 @@ import { createAgentSignalSelfIterationPrompt } from '@northcx/prompts';
 import { isNonEmptyString } from '@northcx/utils';
 import debug from 'debug';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { AGENT_SIGNAL_DEFAULTS } from '../../../constants';
 import { defineSourceHandler } from '../../../runtime/middleware';
@@ -16,7 +16,7 @@ import { resolveSelfIterationResponseLanguage } from '../dispatch/resolveRespons
 import { buildNightlyReviewSourceId, ReviewRunStatus } from '../types';
 import type { CollectNightlyReviewContextInput, NightlyReviewContext } from './collect';
 
-const log = debug('lobe-server:agent-signal:nightly-review');
+const log = debug('northcx-server:agent-signal:nightly-review');
 
 /**
  * Describes a refused nightly topic claim for skip details and logs.
@@ -115,7 +115,7 @@ export interface CreateNightlyReviewSourceHandlerDependencies {
   /** Collects bounded digest context without mutating shared resources. */
   collectContext: (input: CollectNightlyReviewContextInput) => Promise<NightlyReviewContext>;
   /** Postgres handle used by the dispatch helper to enqueue the execAgent run. */
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /** Enqueues the async self-iteration run. Overridable for tests. */
   dispatch?: typeof enqueueSelfIterationRun;
   /**

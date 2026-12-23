@@ -5,7 +5,7 @@ import { resolveTabVisual } from './resolveTabVisual';
 
 describe('resolveTabVisual', () => {
   it('draws the workspace avatar for a workspace home page instead of its route icon', () => {
-    expect(resolveTabVisual({ avatarKind: 'workspace', icon: Circle, title: 'LobeHub' })).toBe(
+    expect(resolveTabVisual({ avatarKind: 'workspace', icon: Circle, title: 'NorthCX' })).toBe(
       'workspace',
     );
   });

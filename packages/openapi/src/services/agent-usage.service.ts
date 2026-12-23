@@ -1,7 +1,7 @@
 import { and, eq } from 'drizzle-orm';
 
 import { agents } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { assertCanViewConversationTargets } from '@/server/routers/lambda/_helpers/conversationResourceGuard';
 import { UsageRecordService } from '@/server/services/usage';
 import type { AgentUsageStats } from '@/types/usage/usageRecord';
@@ -17,7 +17,7 @@ import type { AgentUsageQuery } from '../types/usage.type';
  * needs view access.
  */
 export class AgentUsageRestService extends BaseService {
-  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string | null, workspaceId?: string) {
     super(db, userId, workspaceId);
   }
 

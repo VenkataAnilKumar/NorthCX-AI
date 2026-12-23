@@ -107,7 +107,7 @@ export interface GatewayClientOptions {
    * NOT participate in stale-connection dedupe (that's `connectionId`).
    */
   channel?: string;
-  /** Sent as `x-lobe-client-version` on the WebSocket upgrade, for version gating. */
+  /** Sent as `x-northcx-client-version` on the WebSocket upgrade, for version gating. */
   clientVersion?: string;
   /**
    * Stable per-install random UUID identifying this connection. The gateway uses
@@ -486,7 +486,7 @@ export class GatewayClient extends EventEmitter {
       const proxyAgent = createWebSocketProxyAgent(wsUrl);
       const headers: Record<string, string> = {
         ...(this.userAgent ? { 'User-Agent': this.userAgent } : {}),
-        ...(this.clientVersion ? { 'x-lobe-client-version': this.clientVersion } : {}),
+        ...(this.clientVersion ? { 'x-northcx-client-version': this.clientVersion } : {}),
       };
       const wsOptions = {
         handshakeTimeout: this.connectTimeoutMs,

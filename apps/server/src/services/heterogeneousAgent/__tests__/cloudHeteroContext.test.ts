@@ -4,15 +4,15 @@ import { buildCloudHeteroContext } from '../cloudHeteroContext';
 
 describe('buildCloudHeteroContext', () => {
   it('describes the ephemeral box at /workspace when no placement is given', () => {
-    const context = buildCloudHeteroContext({ repos: ['lobehub/lobehub'] });
+    const context = buildCloudHeteroContext({ repos: ['northcx/northcx'] });
 
     expect(context).toContain('Your working directory is `/workspace`');
     expect(context).toContain('This sandbox is **ephemeral**');
-    expect(context).toContain('- `/workspace/lobehub`');
+    expect(context).toContain('- `/workspace/northcx`');
   });
 
   it('renders an explicit ephemeral placement exactly like no placement', () => {
-    const repos = ['lobehub/lobehub'];
+    const repos = ['northcx/northcx'];
 
     expect(buildCloudHeteroContext({ repos, sandbox: { mode: 'ephemeral' } })).toBe(
       buildCloudHeteroContext({ repos }),
@@ -21,13 +21,13 @@ describe('buildCloudHeteroContext', () => {
 
   it('describes a persistent instance by its place in the workspace, never by an absolute path', () => {
     const context = buildCloudHeteroContext({
-      repos: ['lobehub/lobehub'],
-      sandbox: { cwd: 'lobehub-main', mode: 'persistent' },
+      repos: ['northcx/northcx'],
+      sandbox: { cwd: 'northcx-main', mode: 'persistent' },
     });
 
-    expect(context).toContain('Your working directory is `lobehub-main`');
+    expect(context).toContain('Your working directory is `northcx-main`');
     expect(context).toContain('environment directory');
-    expect(context).toContain('- `./lobehub`');
+    expect(context).toContain('- `./northcx`');
     expect(context).not.toContain('/workspace');
     expect(context).not.toContain('ephemeral');
     // Code still has to reach the remote.
@@ -36,7 +36,7 @@ describe('buildCloudHeteroContext', () => {
 
   it('describes a drive folder as a folder on the network drive', () => {
     const context = buildCloudHeteroContext({
-      repos: ['lobehub/lobehub'],
+      repos: ['northcx/northcx'],
       sandbox: { cwd: 'reports', mode: 'drive' },
     });
 

@@ -1,6 +1,6 @@
 import { Flexbox, Switch } from '@lobehub/ui';
 import { Form, type FormFieldProps, useForm, useWatch } from '@lobehub/ui/form';
-import type { LobeAgentChatConfig } from '@northcx/types';
+import type { NorthCXAgentChatConfig } from '@northcx/types';
 import isEqual from 'fast-deep-equal';
 import type { ReactNode } from 'react';
 import { memo, useEffect, useMemo } from 'react';
@@ -33,7 +33,7 @@ interface ControlsFormProps {
    * Override the config source. Defaults to the agent's own chatConfig; the
    * sub-agent params panel passes the sub-agent's effective (merged) config.
    */
-  chatConfig?: LobeAgentChatConfig;
+  chatConfig?: NorthCXAgentChatConfig;
   disabled?: boolean;
   /**
    * Hide the reasoning effort + reasoningMode controls. The main-agent
@@ -48,7 +48,7 @@ interface ControlsFormProps {
    * Override the write sink. Defaults to updating the agent's chatConfig; the
    * sub-agent params panel redirects writes into `agencyConfig.subagent.chatConfig`.
    */
-  onChatConfigChange?: (patch: Partial<LobeAgentChatConfig>) => Promise<void>;
+  onChatConfigChange?: (patch: Partial<NorthCXAgentChatConfig>) => Promise<void>;
   onUpdatingChange?: (updating: boolean) => void;
   provider?: string;
 }
@@ -58,7 +58,7 @@ interface ControlsFormProps {
  * Users may still have only `thinking: 'disabled'`; treating that as unset would
  * show the model default and could persist the opposite value on unrelated edits.
  */
-const resolveEnableReasoningInitialValue = (config: LobeAgentChatConfig) => {
+const resolveEnableReasoningInitialValue = (config: NorthCXAgentChatConfig) => {
   if (Object.hasOwn(config, 'enableReasoning')) return config.enableReasoning;
 
   if (config.thinking === 'enabled') return true;
@@ -67,7 +67,10 @@ const resolveEnableReasoningInitialValue = (config: LobeAgentChatConfig) => {
   return undefined;
 };
 
-const resolveEnableAdaptiveThinkingInitialValue = (config: LobeAgentChatConfig, model?: string) => {
+const resolveEnableAdaptiveThinkingInitialValue = (
+  config: NorthCXAgentChatConfig,
+  model?: string,
+) => {
   if (Object.hasOwn(config, 'enableAdaptiveThinking')) return config.enableAdaptiveThinking;
 
   return resolveDefaultEnableAdaptiveThinkingForModel(model);
@@ -121,14 +124,14 @@ const ControlsForm = memo<ControlsFormProps>(
       };
     }, [config, model]);
 
-    const form = useForm<LobeAgentChatConfig>({
+    const form = useForm<NorthCXAgentChatConfig>({
       initialValues,
       onValuesChange: async (values) => {
         if (disabled) return;
         onUpdatingChange?.(true);
         try {
           await (onChatConfigChange ?? updateAgentChatConfig)(
-            values as Partial<LobeAgentChatConfig>,
+            values as Partial<NorthCXAgentChatConfig>,
           );
         } finally {
           onUpdatingChange?.(false);
@@ -159,7 +162,7 @@ const ControlsForm = memo<ControlsFormProps>(
           <Trans i18nKey={'extendParams.disableContextCaching.desc'} ns={'chat'}>
             单条对话生成成本最高可降低 90%，响应速度提升 4 倍（
             <a
-              href={'https://www.anthropic.com/news/prompt-caching?utm_source=lobechat'}
+              href={'https://www.anthropic.com/news/prompt-caching?utm_source=northcx'}
               rel="noreferrer nofollow"
               target="_blank"
             >
@@ -318,9 +321,9 @@ const ControlsForm = memo<ControlsFormProps>(
           paddingBottom: 0,
         },
       },
-    ].filter(Boolean) as FormFieldProps<LobeAgentChatConfig>[];
+    ].filter(Boolean) as FormFieldProps<NorthCXAgentChatConfig>[];
 
-    const reasoningEffortItem: FormFieldProps<LobeAgentChatConfig> | undefined =
+    const reasoningEffortItem: FormFieldProps<NorthCXAgentChatConfig> | undefined =
       reasoningEffortSettings && !hideReasoningParams
         ? {
             children: <ReasoningEffortSlider settings={reasoningEffortSettings} />,
@@ -335,7 +338,7 @@ const ControlsForm = memo<ControlsFormProps>(
     const extendParamItems = (modelExtendParams || [])
       .filter((param) => !(hideReasoningParams && param === 'reasoningMode'))
       .map((param) => items.find((item) => item.name === param))
-      .filter(Boolean) as FormFieldProps<LobeAgentChatConfig>[];
+      .filter(Boolean) as FormFieldProps<NorthCXAgentChatConfig>[];
 
     // The effort control comes from the card's `reasoningEffort`, not its
     // extend params; it sits right before the reasoning mode, else last.

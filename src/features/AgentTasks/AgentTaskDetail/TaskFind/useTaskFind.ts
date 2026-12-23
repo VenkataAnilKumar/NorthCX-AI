@@ -9,8 +9,8 @@ import {
 } from '@/utils/findInDom';
 
 export const TASK_FIND_HIGHLIGHT = {
-  active: 'lobe-task-find-active',
-  all: 'lobe-task-find',
+  active: 'northcx-task-find-active',
+  all: 'northcx-task-find',
 } as const;
 
 interface UseTaskFindOptions {

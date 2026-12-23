@@ -2,10 +2,10 @@
 import { and, eq } from 'drizzle-orm';
 
 import { tasks, workspaceMembers } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 
 export class WorkspaceMemberModel {
-  constructor(private readonly db: LobeChatDatabase) {}
+  constructor(private readonly db: NorthCXDatabase) {}
 
   async updateRole(workspaceId: string, userId: string, role: string) {
     // alint-expect

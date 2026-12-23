@@ -6,7 +6,7 @@ import { getRowPriceMultiplier, resolveMetaColumns } from '../metaColumns';
 
 vi.mock('@northcx/business-const', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
-  isOfficialProvider: (id: string) => id === 'lobehub',
+  isOfficialProvider: (id: string) => id === 'northcx',
 }));
 
 const pricing = {
@@ -28,7 +28,7 @@ const resolveRating = () => undefined;
 
 describe('getRowPriceMultiplier', () => {
   it('returns the credit multiplier for the official provider', () => {
-    expect(getRowPriceMultiplier('lobehub', pricing)).toBe(4);
+    expect(getRowPriceMultiplier('northcx', pricing)).toBe(4);
   });
 
   it('hides the multiplier for models on the user’s own provider', () => {
@@ -44,7 +44,7 @@ describe('resolveMetaColumns', () => {
   });
 
   it('keeps the price column for official provider models', () => {
-    expect(resolveMetaColumns([singleItem('lobehub')], resolvePricing, resolveRating).price).toBe(
+    expect(resolveMetaColumns([singleItem('northcx')], resolvePricing, resolveRating).price).toBe(
       true,
     );
   });

@@ -37,7 +37,7 @@ vi.mock('@/database/models/goal', () => ({ GoalModel: vi.fn() }));
 
 const { creationRouter } = await import('./creation');
 
-const modelConfig = { model: 'deepseek-flash', provider: 'lobehub' };
+const modelConfig = { model: 'deepseek-flash', provider: 'northcx' };
 const caller = () =>
   creationRouter.createCaller({ serverDB: {}, userId: 'user-1', workspaceId: 'ws-1' } as any);
 
@@ -48,7 +48,7 @@ describe('goal.create with a task model', () => {
     mocks.delete.mockResolvedValue(undefined);
     mocks.scheduleGoalAdvance.mockResolvedValue(undefined);
     mocks.setTaskModel.mockResolvedValue({
-      config: { taskModel: 'deepseek-flash', taskProvider: 'lobehub' },
+      config: { taskModel: 'deepseek-flash', taskProvider: 'northcx' },
       id: 'goal_1',
     });
   });

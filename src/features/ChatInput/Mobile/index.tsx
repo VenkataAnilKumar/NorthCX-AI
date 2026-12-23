@@ -26,7 +26,7 @@ const styles = stylex.create({
     inset: 0,
     width: '100%',
     height: '100%',
-    padding: densityTokens['--lobe-density-content-gap'],
+    padding: densityTokens['--northcx-density-content-gap'],
     backgroundColor: cssVar.colorBgLayout,
     backgroundImage: 'none',
   },

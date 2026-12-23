@@ -23,7 +23,7 @@ vi.mock('model-bank', async (importOriginal) => {
   const actual = await importOriginal();
   return {
     ...(actual as any),
-    LOBE_DEFAULT_MODEL_LIST: [
+    NORTHCX_DEFAULT_MODEL_LIST: [
       {
         id: 'gpt-4',
         displayName: 'GPT-4',
@@ -59,9 +59,9 @@ vi.mock('model-bank', async (importOriginal) => {
       },
       {
         id: 'hidden-chat-model',
-        displayName: 'LobeHub Onboarding',
+        displayName: 'NorthCX Onboarding',
         description: 'Runtime-only onboarding alias model',
-        providerId: 'lobehub',
+        providerId: 'northcx',
         contextWindowTokens: 1_000_000,
         abilities: {
           functionCall: true,
@@ -75,9 +75,9 @@ vi.mock('model-bank', async (importOriginal) => {
 });
 
 vi.mock('@/business/client/model-bank/loadModels', async () => {
-  const { LOBE_DEFAULT_MODEL_LIST } = await import('model-bank');
+  const { NORTHCX_DEFAULT_MODEL_LIST } = await import('model-bank');
   return {
-    loadModels: vi.fn().mockResolvedValue(LOBE_DEFAULT_MODEL_LIST),
+    loadModels: vi.fn().mockResolvedValue(NORTHCX_DEFAULT_MODEL_LIST),
   };
 });
 
@@ -770,7 +770,7 @@ describe('DiscoverService', () => {
             }),
           ]),
         );
-        expect(result.some((item) => item.category === 'lobehub')).toBe(false);
+        expect(result.some((item) => item.category === 'northcx')).toBe(false);
       });
     });
   });

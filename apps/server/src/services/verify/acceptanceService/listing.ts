@@ -16,7 +16,7 @@ import { notTrashed } from '@/database/utils/softDelete';
 import type { AcceptanceServiceDeps } from './deps';
 import type { AcceptanceSubjectSummary } from './subjects';
 
-const log = debug('lobe-server:verify-acceptance');
+const log = debug('northcx-server:verify-acceptance');
 
 /** The list filter as a status set — one definition for the flat and paged reads. */
 export type AcceptanceListFilter = 'active' | 'all' | 'completed';

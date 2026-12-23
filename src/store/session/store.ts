@@ -44,7 +44,7 @@ const devtools = createDevtools('session');
 export const useSessionStore = createWithEqualityFn<SessionStore>()(
   subscribeWithSelector(
     devtools(createStore, {
-      name: 'LobeChat_Session' + (isDev ? '_DEV' : ''),
+      name: 'NorthCX_Session' + (isDev ? '_DEV' : ''),
     }),
   ),
   shallow,

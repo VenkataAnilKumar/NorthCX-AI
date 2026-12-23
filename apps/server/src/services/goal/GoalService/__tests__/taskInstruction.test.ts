@@ -16,7 +16,7 @@ const build = (graph: GoalGraphSnapshot) =>
 
 describe('buildTaskInstruction original input', () => {
   it("hands the executor the user's original input next to the drafted requirement", () => {
-    const original = '基于仓库改造站点 ![mock](https://app.lobehub.com/f/file_1)';
+    const original = '基于仓库改造站点 ![mock](https://app.example.com/f/file_1)';
     const instruction = build(graphOf('AI drafted requirement', original));
 
     expect(instruction).toContain(

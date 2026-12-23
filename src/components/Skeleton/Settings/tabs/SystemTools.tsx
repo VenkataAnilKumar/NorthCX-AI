@@ -4,7 +4,7 @@ import SettingsSectionSkeleton from '../Section';
 import { useSkeletonText } from '../useSkeletonText';
 import type { SettingsTabSkeleton } from './types';
 
-const RUNTIME_TOOLS = ['lobehub', 'node', 'python', 'npm', 'bun', 'bunx', 'pnpm', 'uv'];
+const RUNTIME_TOOLS = ['northcx', 'node', 'python', 'npm', 'bun', 'bunx', 'pnpm', 'uv'];
 const CLI_AGENTS = ['claude', 'codex', 'gemini', 'qwen', 'kimi', 'aider'];
 
 /**

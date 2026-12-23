@@ -23,7 +23,7 @@ import { useReportChapter, useReportGraph } from './useReportGraph';
 const styles = stylex.create({
   detour: {
     paddingBlock: '10px',
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     borderWidth: '1px',
     borderStyle: 'dashed',
     borderColor: cssVar.colorWarningBorder,

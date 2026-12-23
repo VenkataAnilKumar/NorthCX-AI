@@ -161,7 +161,7 @@ const probeCodex = async (
       'Authorization': `Bearer ${accessToken}`,
       'OpenAI-Beta': 'codex-1',
       'User-Agent': 'codex-cli',
-      'originator': 'LobeHub',
+      'originator': 'NorthCX',
     };
     if (typeof auth.tokens?.account_id === 'string' && auth.tokens.account_id) {
       headers['ChatGPT-Account-Id'] = auth.tokens.account_id;

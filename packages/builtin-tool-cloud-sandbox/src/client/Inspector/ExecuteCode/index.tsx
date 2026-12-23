@@ -32,7 +32,7 @@ export const ExecuteCodeInspector = memo<
       return (
         <div className={inspectorTextStyles.root}>
           <span className={shinyTextStyles.shinyText}>
-            {t('builtins.lobe-cloud-sandbox.apiName.executeCode')}
+            {t('builtins.northcx-cloud-sandbox.apiName.executeCode')}
           </span>
         </div>
       );
@@ -40,7 +40,7 @@ export const ExecuteCodeInspector = memo<
     return (
       <div className={inspectorTextStyles.root}>
         <span className={shinyTextStyles.shinyText}>
-          {t('builtins.lobe-cloud-sandbox.apiName.executeCode')}:{' '}
+          {t('builtins.northcx-cloud-sandbox.apiName.executeCode')}:{' '}
         </span>
         <span className={highlightTextStyles.gold}>{description}</span>
       </div>
@@ -51,7 +51,7 @@ export const ExecuteCodeInspector = memo<
     <div className={inspectorTextStyles.root}>
       <span style={{ marginInlineStart: 2 }}>
         <span className={cx(isLoading && shinyTextStyles.shinyText)}>
-          {t('builtins.lobe-cloud-sandbox.apiName.executeCode')}:{' '}
+          {t('builtins.northcx-cloud-sandbox.apiName.executeCode')}:{' '}
         </span>
         {description && <span className={highlightTextStyles.primary}>{description}</span>}
         {isLoading ? null : pluginState?.success ? (

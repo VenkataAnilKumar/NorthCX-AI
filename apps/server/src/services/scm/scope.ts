@@ -1,5 +1,5 @@
 import { WorkspaceMemberModel } from '@/database/models/workspaceMember';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 /**
  * Who may write into a workspace through the SCM loop: every active member
@@ -16,7 +16,7 @@ export const canManageWorkspaceScm = (role: string | null | undefined): boolean 
 
 /** `true` for a personal scope, or a workspace the user may install into. */
 export const canWriteScmScope = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId: string | null | undefined,
 ): Promise<boolean> => {

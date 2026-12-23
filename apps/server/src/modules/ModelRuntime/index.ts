@@ -10,7 +10,7 @@ import {
   setInlineImageNormalizer,
 } from '@northcx/model-runtime';
 import { isResponsesAPIModel } from '@northcx/model-runtime/providers/openai/modelId';
-import { LobeVertexAI } from '@northcx/model-runtime/vertexai';
+import { NorthCXVertexAI } from '@northcx/model-runtime/vertexai';
 import {
   type AiProviderConfig,
   type AiProviderSettings,
@@ -36,7 +36,7 @@ import { getDefaultModelProviderList } from 'model-bank/modelProviders';
 
 import { getBusinessModelRuntimeHooks } from '@/business/server/model-runtime';
 import { AiProviderModel } from '@/database/models/aiProvider';
-import { type LobeChatDatabase } from '@/database/type';
+import { type NorthCXDatabase } from '@/database/type';
 import { getLLMConfig } from '@/envs/llm';
 import { getServerAiProviderConfig } from '@/server/globalConfig';
 import { createLLMGenerationTracingHook } from '@/server/services/llmGenerationTracing/hook';
@@ -235,7 +235,7 @@ const getParamsFromPayload = (provider: string, payload: ClientSecretPayload) =>
   const runtimeProvider = payload.runtimeProvider ?? provider;
 
   switch (runtimeProvider) {
-    case ModelProvider.LobeHub: {
+    case ModelProvider.NorthCX: {
       return { apikey: payload.apiKey, baseURL: payload.baseURL, ...payload };
     }
 
@@ -525,18 +525,18 @@ export const initModelRuntimeWithUserPayload = (
   /**
    * Endpoints in the payload are user-supplied (keyVaults or the client), so
    * requests to them are SSRF-guarded. Env-configured `*_PROXY_URL` endpoints
-   * are operator-trusted and stay unguarded. The LobeHub provider is
+   * are operator-trusted and stay unguarded. The NorthCX provider is
    * platform-owned and routes through server config only.
    */
   const userEndpoints =
-    runtimeProvider === ModelProvider.LobeHub
+    runtimeProvider === ModelProvider.NorthCX
       ? []
       : [payload.baseURL, payload.cloudflareBaseURLOrAccountID];
 
   const runtime = createUserEndpointGuardedRuntime({
     create: () =>
       runtimeProvider === ModelProvider.VertexAI
-        ? LobeVertexAI.initFromVertexAI(
+        ? NorthCXVertexAI.initFromVertexAI(
             buildVertexOptions(payload, params, canUseServerProviderConfig(provider, payload)),
           )
         : ModelRuntime.createProviderRuntime(runtimeProvider, {
@@ -582,7 +582,7 @@ export type ProviderConfigReader = () => Promise<ProviderConfigSnapshot | undefi
  * ```
  */
 export const initModelRuntimeFromDB = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   provider: string,
   workspaceId?: string,
@@ -668,7 +668,7 @@ export const initModelRuntimeFromDB = async (
 export type ProviderResponseApiMode = 'responses' | 'chatCompletion';
 
 export const resolveProviderResponseApiMode = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   provider: string,
   workspaceId?: string,
@@ -702,7 +702,7 @@ export type ServerDefaultHeterogeneousModels = Record<
 >;
 
 /**
- * Every supported CLI uses the single LobeHub relay provider. `lobehub` is a
+ * Every supported CLI uses the single NorthCX relay provider. `northcx` is a
  * deployment-owned router slot, not a hosted-only upstream: official and
  * private distributions provide their own model catalog and RouterRuntime
  * behind it.
@@ -710,7 +710,7 @@ export type ServerDefaultHeterogeneousModels = Record<
  * The shared agent matrix selects either the Anthropic Messages or OpenAI
  * Responses ingress. Both translate the wire protocol in both directions
  * rather than proxying it, and every CLI addresses the relay as
- * `lobehub/${catalogId}`. The operation token remains the source of truth and
+ * `northcx/${catalogId}`. The operation token remains the source of truth and
  * the request must match that selection.
  *
  * Every CLI accepts the same enabled, visible chat models unless the catalog
@@ -757,7 +757,7 @@ export const getServerDefaultHeterogeneousModels = async () => {
     models[agentType] = [];
   }
 
-  for (const model of await getEnabledServerChatModels(ModelProvider.LobeHub)) {
+  for (const model of await getEnabledServerChatModels(ModelProvider.NorthCX)) {
     if (!isServerDefaultHeterogeneousModelCandidate(model)) continue;
     for (const agentType of SERVER_DEFAULT_HETEROGENEOUS_AGENT_TYPES) {
       models[agentType].push({ model: model.id });
@@ -772,7 +772,7 @@ export const resolveServerModel = async (provider: string, model: string) =>
   toServerModelSelection(provider, await findEnabledServerChatModel(provider, model));
 
 const findServerDefaultHeterogeneousModel = async (model: string) => {
-  const modelConfig = await findEnabledServerChatModel(ModelProvider.LobeHub, model);
+  const modelConfig = await findEnabledServerChatModel(ModelProvider.NorthCX, model);
   if (!isServerDefaultHeterogeneousModelCandidate(modelConfig)) {
     throw new Error('The selected server model is not compatible with this heterogeneous agent');
   }
@@ -808,7 +808,7 @@ export const resolveServerDefaultHeterogeneousModel = async (
   const modelConfig = await findServerDefaultHeterogeneousModel(model);
 
   return {
-    ...toServerModelSelection(ModelProvider.LobeHub, modelConfig),
+    ...toServerModelSelection(ModelProvider.NorthCX, modelConfig),
     ...(modelConfig.maxOutput !== undefined && { maxOutput: modelConfig.maxOutput }),
     supportsAdaptiveThinking:
       modelConfig.settings?.extendParams?.includes('enableAdaptiveThinking') === true,
@@ -820,7 +820,7 @@ export const resolveServerDefaultHeterogeneousModel = async (
  *
  * Do not resolve `DEFAULT_AGENT_CONFIG` here or translate this into OpenAI /
  * Anthropic environment credentials. Those names describe the two CLI ingress
- * protocols only; the deployment-owned LobeHub RouterRuntime owns the one
+ * protocols only; the deployment-owned NorthCX RouterRuntime owns the one
  * upstream endpoint, credentials, model routing, fallback, and billing policy.
  */
 export const initModelRuntimeFromServerConfig = async (params: {
@@ -829,16 +829,16 @@ export const initModelRuntimeFromServerConfig = async (params: {
 }): Promise<ModelRuntime> => {
   const businessHooks = getBusinessModelRuntimeHooks(
     params.actorUserId,
-    ModelProvider.LobeHub,
+    ModelProvider.NorthCX,
     params.workspaceId,
   );
   const tracingHooks = createLLMGenerationTracingHook(
     params.actorUserId,
-    ModelProvider.LobeHub,
+    ModelProvider.NorthCX,
     params.workspaceId,
   );
   return ModelRuntime.initializeWithProvider(
-    ModelProvider.LobeHub,
+    ModelProvider.NorthCX,
     { userId: params.actorUserId, workspaceId: params.workspaceId },
     mergeModelRuntimeHooks(businessHooks, tracingHooks),
   );

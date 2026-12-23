@@ -11,26 +11,26 @@ import type { FollowUpChip, FollowUpExtractInput, FollowUpExtractResult } from '
 import { RequestTrigger } from '@northcx/types';
 import debug from 'debug';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { notShareVisitorMessage } from '@/database/utils/shareVisitor';
 import { AiGenerationService } from '@/server/services/aiGeneration';
 import { getLLMGenerationTracingService } from '@/server/services/llmGenerationTracing';
 
 import { RawResponseSchema } from './schema';
 
-const log = debug('lobe-server:follow-up-action-service');
+const log = debug('northcx-server:follow-up-action-service');
 
 const EMPTY_RESULT = (messageId: string): FollowUpExtractResult => ({ chips: [], messageId });
 
 interface FollowUpActionServiceOptions {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   userAgent?: string;
   userId: string;
   workspaceId?: string;
 }
 
 export class FollowUpActionService {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
   private readonly workspaceId?: string;
   private readonly userAgent?: string;

@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { searchElasticsearchCandidates } from './elasticsearch/candidates';
 import {
   hydrateAgents,
@@ -74,7 +74,7 @@ export class ElasticsearchFtsSearchBackend implements FtsSearchBackend {
   private readonly observer?: ElasticsearchFtsSearchObserver;
 
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     { client, indexNamespace, observer }: ElasticsearchFtsSearchBackendOptions,
   ) {
     const namespace = indexNamespace.trim();

@@ -27,7 +27,7 @@ const styles = stylex.create({
   header: {
     display: 'flex',
     flexDirection: 'column',
-    gap: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
   },
   eyebrow: {
     alignItems: 'center',
@@ -42,7 +42,7 @@ const styles = stylex.create({
   now: { color: cssVar.colorText, fontSize: '17px', lineHeight: '28px', margin: 0 },
   placeholder: {
     color: cssVar.colorTextTertiary,
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
   },
   pair: {
     display: 'grid',
@@ -52,7 +52,7 @@ const styles = stylex.create({
   list: {
     display: 'flex',
     flexDirection: 'column',
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     gap: '6px',
     lineHeight: '22px',
     margin: 0,
@@ -61,12 +61,12 @@ const styles = stylex.create({
   dossiers: {
     display: 'flex',
     flexDirection: 'column',
-    gap: densityTokens['--lobe-density-content-gap'],
+    gap: densityTokens['--northcx-density-content-gap'],
   },
   scattered: {
     display: 'flex',
     flexDirection: 'column',
-    gap: densityTokens['--lobe-density-section-gap'],
+    gap: densityTokens['--northcx-density-section-gap'],
   },
   generated: { color: cssVar.colorTextQuaternary, fontSize: '12px' },
 });

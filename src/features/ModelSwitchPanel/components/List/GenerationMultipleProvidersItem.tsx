@@ -157,7 +157,7 @@ const GenerationMultipleProvidersItem = memo<GenerationMultipleProvidersItemProp
                   </Flexbox>
                   {item.data.providers.map((p) => {
                     const pKey = menuKey(p.id, item.data.model.id);
-                    const isProviderActive = isActive ? activeKey === pKey : p.id === 'lobehub';
+                    const isProviderActive = isActive ? activeKey === pKey : p.id === 'northcx';
                     const providerRestricted = isModelRestricted?.(item.data.model.id, p.id);
                     const providerDisabledReason = resolveModelDisabledReason(
                       { getDisabledReason, isModelRestricted },

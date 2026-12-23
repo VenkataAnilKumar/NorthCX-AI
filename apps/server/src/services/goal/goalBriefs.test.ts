@@ -25,14 +25,14 @@ import {
   userSettings,
   workspaces,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { applyGoalBriefAction } from '@/server/routers/lambda/_helpers/goalBriefAction';
 
 import { GoalBriefService } from './goalBriefs';
 import { GoalService } from './index';
 import * as scheduler from './scheduler';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 const userId = 'goal-brief-test-user';
 const agentId = 'goal-brief-test-agent';
 

@@ -2,13 +2,13 @@ import { BRANDING_NAME } from '@northcx/business-const';
 import type { AcceptanceStatus, ScmProvider } from '@northcx/types';
 
 /**
- * The comment LobeHub keeps on a tracked pull request. Modelled on Vercel's
+ * The comment NorthCX keeps on a tracked pull request. Modelled on Vercel's
  * bot comment: a hidden marker line that carries machine-readable identity,
  * a one-line headline, and a status table that is rewritten in place as
  * the pull request moves — one comment per pull request, never a thread.
  */
 
-export const TRACKING_MARKER_LABEL = 'lobehub';
+export const TRACKING_MARKER_LABEL = 'northcx';
 
 export interface TrackingCommentMarker {
   acceptanceId?: string;
@@ -20,7 +20,7 @@ export interface TrackingCommentMarker {
 
 /**
  * A link reference definition renders as nothing on GitHub, which makes it
- * the conventional place to hide state: `[lobehub]: #<base64 json>`.
+ * the conventional place to hide state: `[northcx]: #<base64 json>`.
  */
 export const encodeTrackingMarker = (marker: TrackingCommentMarker) =>
   `[${TRACKING_MARKER_LABEL}]: #${Buffer.from(JSON.stringify(marker)).toString('base64')}`;

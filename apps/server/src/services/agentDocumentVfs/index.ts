@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 
 import type { AgentDocument } from '@/database/models/agentDocuments';
 import { AgentDocumentModel } from '@/database/models/agentDocuments';
@@ -29,8 +29,8 @@ import {
   applyListLimit,
   assertNotSelfReferentialCopy,
   buildOrdinaryPath,
-  LOBE_PATH,
   normalizeAgentDocumentPath,
+  NORTHCX_PATH,
   sliceReadContent,
   splitAgentDocumentPath,
 } from './paths';
@@ -92,7 +92,7 @@ export class AgentDocumentVfsService {
   private readonly deps: AgentDocumentVfsDeps;
 
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {
@@ -145,12 +145,12 @@ export class AgentDocumentVfsService {
     const normalizedPath = normalizeAgentDocumentPath(path);
 
     if (normalizedPath === './') {
-      const [ordinaryNodes, lobeNode] = await Promise.all([
+      const [ordinaryNodes, northcxNode] = await Promise.all([
         listOrdinaryNodes(this.deps, ctx.agentId, null, './', options),
-        Promise.resolve(createSyntheticDirectoryNode(LOBE_PATH, 'lobe')),
+        Promise.resolve(createSyntheticDirectoryNode(NORTHCX_PATH, 'northcx')),
       ]);
 
-      return [...ordinaryNodes, lobeNode];
+      return [...ordinaryNodes, northcxNode];
     }
 
     const syntheticChildren = listSyntheticChildren(normalizedPath);
@@ -332,8 +332,8 @@ export class AgentDocumentVfsService {
 
     if (
       normalizedPath === './' ||
-      normalizedPath === LOBE_PATH ||
-      normalizedPath.startsWith(`${LOBE_PATH}/`)
+      normalizedPath === NORTHCX_PATH ||
+      normalizedPath.startsWith(`${NORTHCX_PATH}/`)
     ) {
       throw new AgentDocumentVfsError(`Cannot create reserved path: ${path}`, 'BAD_REQUEST');
     }

@@ -123,11 +123,11 @@ describe('the three placements a run can have', () => {
 describe('the repositories of the environment', () => {
   it('tells a temporary run which repository its working directory checks out', () => {
     const { sandbox_workspace } = formatSandboxStoragePromptVariables({
-      repositories: [{ ref: 'canary', repository: 'lobehub/lobehub' }],
+      repositories: [{ ref: 'canary', repository: 'northcx/northcx' }],
     });
 
     expect(sandbox_workspace).toContain(
-      'Your working directory is a checkout of `lobehub/lobehub` (`canary`)',
+      'Your working directory is a checkout of `northcx/northcx` (`canary`)',
     );
     expect(sandbox_workspace).toContain('AGENTS.md');
   });
@@ -135,14 +135,14 @@ describe('the repositories of the environment', () => {
   it('lists several side by side and says the top is not a repository', () => {
     const { sandbox_workspace } = formatSandboxStoragePromptVariables({
       repositories: [
-        { folder: 'lobehub', repository: 'lobehub/lobehub' },
-        { folder: 'lobe-ui', repository: 'lobehub/lobe-ui' },
+        { folder: 'northcx', repository: 'northcx/northcx' },
+        { folder: 'northcx-ui', repository: 'northcx/northcx-ui' },
       ],
     });
 
     expect(sandbox_workspace).toContain('checks out 2 repositories side by side');
-    expect(sandbox_workspace).toContain('`lobehub/` — `lobehub/lobehub`');
-    expect(sandbox_workspace).toContain('`lobe-ui/` — `lobehub/lobe-ui`');
+    expect(sandbox_workspace).toContain('`northcx/` — `northcx/northcx`');
+    expect(sandbox_workspace).toContain('`northcx-ui/` — `northcx/northcx-ui`');
     expect(sandbox_workspace).toContain('The working directory itself is not a git repository');
   });
 

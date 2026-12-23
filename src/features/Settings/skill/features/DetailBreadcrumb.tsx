@@ -23,8 +23,8 @@ const styles = stylex.create({
     backgroundColor: 'transparent',
   },
   root: {
-    paddingBlock: densityTokens['--lobe-density-card-padding'],
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingBlock: densityTokens['--northcx-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
 });
 

@@ -48,7 +48,7 @@ describe('continueInNewTopic', () => {
   });
 
   it('opens the blank topic on the model this conversation was switched to', async () => {
-    const model = { model: 'gemini-4-argon', provider: 'lobehub' };
+    const model = { model: 'gemini-4-argon', provider: 'northcx' };
 
     await continueInNewTopic({ context, editor: createEditor(''), model });
 

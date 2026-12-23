@@ -49,7 +49,7 @@ import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
 import { TopicModel } from '@/database/models/topic';
 import { VerifyRunModel } from '@/database/models/verifyRun';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 import { taskRunSettleReason } from '@/server/services/agentRuntime/completionReason';
 import { resolveFailedRunStatus } from '@/server/services/goal/recoveryPolicy';
@@ -116,7 +116,7 @@ export interface TopicCompleteParams {
  */
 export class TaskLifecycleService {
   private briefModel: BriefModel;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private messageModel: MessageModel;
   private systemAgentService: SystemAgentService;
   readonly taskModel: TaskModel;
@@ -126,7 +126,7 @@ export class TaskLifecycleService {
 
   readonly workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

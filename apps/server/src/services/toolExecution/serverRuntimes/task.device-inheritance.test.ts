@@ -50,7 +50,7 @@ vi.mock('@/server/routers/lambda/task', () => ({
 }));
 
 vi.mock('@/envs/app', () => ({
-  appEnv: { APP_URL: 'https://app.lobehub.com' },
+  appEnv: { APP_URL: 'https://app.example.com' },
 }));
 
 vi.mock('@/server/services/task', () => ({

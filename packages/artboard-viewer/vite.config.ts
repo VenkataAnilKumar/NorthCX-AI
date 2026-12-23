@@ -3,8 +3,8 @@ import path from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 
-import { lobeIconImports } from '../../plugins/vite/lobeIconImports';
-import { lobeUiImports } from '../../plugins/vite/lobeUiImports';
+import { northcxIconImports } from '../../plugins/vite/northcxIconImports';
+import { northcxUiImports } from '../../plugins/vite/northcxUiImports';
 import { vitePlatformResolve } from '../../plugins/vite/platformResolve';
 import {
   sharedRendererDedupe,
@@ -34,7 +34,7 @@ export default defineConfig({
       entry: 'src/index.tsx',
       fileName: () => 'artboard-viewer.js',
       formats: ['iife'],
-      name: 'LobeArtboardViewer',
+      name: 'NorthCXArtboardViewer',
     },
     minify: true,
     outDir: 'dist',
@@ -53,8 +53,8 @@ export default defineConfig({
     vitePlatformResolve('web'),
     stylexPlugin(),
     react(),
-    ...lobeUiImports(),
-    ...lobeIconImports(),
+    ...northcxUiImports(),
+    ...northcxIconImports(),
   ],
   resolve: {
     dedupe: [...sharedRendererDedupe, '@lobehub/ui'],

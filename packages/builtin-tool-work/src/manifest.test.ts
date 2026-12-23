@@ -5,8 +5,8 @@ import { WorkApiName, WorkIdentifier } from './types';
 
 describe('work tool manifest', () => {
   it('declares every API once, under the stable identifier', () => {
-    expect(WorkManifest.identifier).toBe('lobe-work');
-    expect(WorkIdentifier).toBe('lobe-work');
+    expect(WorkManifest.identifier).toBe('northcx-work');
+    expect(WorkIdentifier).toBe('northcx-work');
     expect(WorkManifest.api.map((entry) => entry.name).sort()).toEqual(
       Object.values(WorkApiName).sort(),
     );

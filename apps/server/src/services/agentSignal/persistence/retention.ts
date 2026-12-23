@@ -3,7 +3,7 @@ import {
   DEFAULT_SIGNAL_RETENTION_PER_SOURCE,
   SignalRetentionModel,
 } from '@/database/models/signalRetention';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 export interface SignalRetentionConfig {
   /** Newest unpromoted rows kept per `(user, channel, source)`. Defaults to 10 000. */
@@ -31,7 +31,7 @@ const positive = (value: unknown): number | undefined =>
  * - A scheduled job wants to bound the table; safe to run as often as hourly and to re-run
  */
 export const sweepSignals = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   config: SignalRetentionConfig = {},
   now = new Date(),
 ): Promise<SignalRetentionOutcome> => {

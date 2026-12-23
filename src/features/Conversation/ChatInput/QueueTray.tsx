@@ -108,7 +108,7 @@ const styles = stylex.create({
   imageThumbImage: { width: '28px', height: '28px', objectFit: 'cover' },
   item: {
     paddingBlock: '6px',
-    paddingInlineStart: densityTokens['--lobe-density-content-gap'],
+    paddingInlineStart: densityTokens['--northcx-density-content-gap'],
     paddingInlineEnd: '8px',
     fontSize: '13px',
   },

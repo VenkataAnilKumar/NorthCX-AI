@@ -5,10 +5,10 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { agentSkills, agentSkillVersions, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AgentSkillModel } from '../agentSkill';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'agent-skill-library-versions-user';
 const model = new AgentSkillModel(serverDB, userId);
@@ -152,7 +152,7 @@ describe('AgentSkillModel library versions', () => {
     const skill = await createSkill();
 
     const replaced = await model.replaceImportedSkill(skill, {
-      upstream: { owner: 'lobehub', path: '', ref: 'main', repo: 'skills' },
+      upstream: { owner: 'northcx', path: '', ref: 'main', repo: 'skills' },
     });
 
     expect(replaced?.latestVersion).toBe(1);

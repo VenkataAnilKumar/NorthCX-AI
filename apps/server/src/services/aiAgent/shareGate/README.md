@@ -13,7 +13,7 @@ denial itself needs no code beyond "not in the Set".
 
 Confirmed leak paths (a concrete visitor→creator-data route was found):
 
-- `lobe-agent-management`: `agentManagementRuntime` is scoped by `userId`
+- `northcx-agent-management`: `agentManagementRuntime` is scoped by `userId`
   (the creator — the run executes as the creator), but `agentId` is a
   free-form model argument on nearly every API. `searchAgent` enumerates the
   creator's whole workspace; `getAgentDetail` returns any creator-owned
@@ -28,46 +28,46 @@ Confirmed leak paths (a concrete visitor→creator-data route was found):
   `replaceSkillContentCAS` are unconditional creator-scoped mutations, and
   share grants are `none`/`read` only.
 
-- `lobe-skill-maintainer` / `agent-signal-skill-management`: hidden,
+- `northcx-skill-maintainer` / `agent-signal-skill-management`: hidden,
   system-only tools whose every API WRITES agent-document rows under the
   creator's account. No write grant exists to honor.
 
-- `lobe-task` / `builtin-goal`: `TaskModel`/`taskRouter` are scoped only by
+- `northcx-task` / `builtin-goal`: `TaskModel`/`taskRouter` are scoped only by
   `userId`/`workspaceId` — the CREATOR's. Every mutating and single-task-read
   API takes a model-supplied identifier resolved with no topic/conversation
   check, letting a visitor read, edit, delete, reschedule or RUN (spending
   the creator's budget) any task in the workspace. `listTasks`'s `scope:
 'allAgents'` makes the breadth explicit.
 
-- `lobe-creds`: `injectCreds` takes a free-form `keys: string[]` and decrypts
+- `northcx-creds`: `injectCreds` takes a free-form `keys: string[]` and decrypts
   matching entries out of the creator's ENTIRE saved credential store.
 
-- `lobe-message`: every bot-management API resolves `botId` straight from
+- `northcx-message`: every bot-management API resolves `botId` straight from
   model args with no check against `context.agentId`; the messenger APIs act
   on the creator's whole personal messenger account.
 
-- `lobe-skill-store`: the `importFrom*` family fetches attacker-chosen
+- `northcx-skill-store`: the `importFrom*` family fetches attacker-chosen
   remote code/zip content and persists it into the creator's skill catalog.
 
-- `lobe-agent-builder`: `updateConfig`/`updatePrompt` overwrite the shared
+- `northcx-agent-builder`: `updateConfig`/`updatePrompt` overwrite the shared
   agent's own `systemRole`/config wholesale — a visitor rewriting the
   creator's live agent. `installPlugin` installs an arbitrary market MCP
   plugin onto it as the creator, with no consent step.
 
-- `lobe-brief`: `createBrief` unconditionally persists a row via
+- `northcx-brief`: `createBrief` unconditionally persists a row via
   `BriefModel.create` under `context.userId` (the creator) from
   model-supplied content, with no intervention marker to gate it.
 
-- `lobe-group-agent-builder` / `lobe-group-management`: group-orchestration
+- `northcx-group-agent-builder` / `northcx-group-management`: group-orchestration
   tools operating on the creator's group-agent collection and membership,
   with no share-run scoping designed in — same risk class as
-  `lobe-agent-management`.
+  `northcx-agent-management`.
 
 Denied for lack of positive safety evidence (no confirmed exploit was
 required to withhold access — the point of default-deny is that an unproven
 tool does not ship):
 
-- `lobe-local-system` / `lobe-browser` / `lobe-remote-device`: these proxy
+- `northcx-local-system` / `northcx-browser` / `northcx-remote-device`: these proxy
   through `deviceGateway` to the creator's own registered physical
   device(s). A visitor executing arbitrary commands or driving a live
   browser session on the CREATOR's own machine is a far larger blast radius
@@ -88,23 +88,23 @@ tool does not ship):
   is always the Agent's configured execution environment; a visitor never
   picks it, and project directories stay denied. The grant covers the
   engine's device tools (`DEVICE_TOOL_IDENTIFIERS`, so computer use too)
-  except the `lobe-remote-device` picker: with it the visitor's model could
+  except the `northcx-remote-device` picker: with it the visitor's model could
   list and activate the creator's other machines, so it stays default-denied
   even under the grant. The same grant lets the visitor run a heterogeneous
   Agent that runs locally (Claude Code, Codex and the other local CLIs) on that device; without it the run is refused,
   and a share run never falls back to the cloud sandbox.
 
-- `lobe-self-feedback-intent` / `agent-signal-reflection` /
+- `northcx-self-feedback-intent` / `agent-signal-reflection` /
   `agent-signal-feedback-intent`: hidden, system-only self-iteration tools
   whose write paths were never audited for share safety.
 
-- `lobe-page-agent`: not unsafe — genuinely unreachable for a share
+- `northcx-page-agent`: not unsafe — genuinely unreachable for a share
   visitor's run (`execAgent` strips it whenever `appContext?.scope !==
 'page'`, and the share visitor path never sets `scope`), so allowlisting
   it would only let the owner-facing tool picker confirm a grant no visitor
   conversation can ever exercise.
 
-- `lobe-user-interaction`: originally denied because share runs were forced
+- `northcx-user-interaction`: originally denied because share runs were forced
   headless, so it could never honestly complete. Share runs now honor the
   visitor's approval flow, but it stays denied until audited on its own.
 
@@ -125,13 +125,13 @@ data store — recorded here, rather than left implicit, because their
 general-purpose reach needs an explicit safety argument instead of just the
 absence of a known exploit.
 
-- `lobe-cloud-sandbox`: general-purpose shell/script execution, but a share
+- `northcx-cloud-sandbox`: general-purpose shell/script execution, but a share
   visitor's run gets a fresh, isolated per-topic sandbox session — never
   the creator's own sandbox state. The `lh` CLI's JWT credential shim
   (`preprocessLhCommand.ts`) that would otherwise mint a creator-scoped
   token inside a shell the visitor controls is skipped entirely for
   `agentShareVisitor` runs (`serverRuntimes/cloudSandbox.ts`), and
-  `lobe-creds` stays denied above so nothing ever writes `~/.creds/env`
+  `northcx-creds` stays denied above so nothing ever writes `~/.creds/env`
   into that session either. No creator credential or JWT is therefore
   reachable from inside a visitor's sandbox command. The kept manifest's
   `systemRole` also gets `shareVisitorSystemPrompt` appended
@@ -139,7 +139,7 @@ absence of a known exploit.
   is refused before it plans a flow the agent prompt or a skill routes
   through the CLI.
 
-- `lobe-activator`: widens the run's tool surface at runtime, so it is
+- `northcx-activator`: widens the run's tool surface at runtime, so it is
   allowed only because every source it reads is already the gated set.
   Never picked by the owner: any tool grant implies it, and so does the
   device grant (Computer Use is discoverable, not enabled), scoped to
@@ -149,9 +149,9 @@ absence of a known exploit.
   historical activations as already enabled (`shareGate/toolSet.ts:166`). A
   kept activator gets the share-visitor `systemRole`
   (`getSystemPromptForShareVisitor`), which omits the default prompt's push
-  to activate `lobe-skill-store` first and keeps its `activateSkill` lines
+  to activate `northcx-skill-store` first and keeps its `activateSkill` lines
   only when `builtin-skills` itself survived the gate. Credential discovery
-  lives in the `lobe-creds` manifest, which the gate excludes.
+  lives in the `northcx-creds` manifest, which the gate excludes.
 
   1. What it can see. `<available_tools>` is the operation's `manifestMap`
      minus enabled tools (`apps/server/src/modules/AgentRuntime/executorHelpers.ts:644`), and
@@ -183,7 +183,7 @@ absence of a known exploit.
      skills runtime enforces, so it cannot reach a skill the share did not
      grant.
 
-- `builtin-skills` (legacy id `lobe-skills`, which both dispatch gates
+- `builtin-skills` (legacy id `northcx-skills`, which both dispatch gates
   normalize to the current one before any check): the tool DOES resolve skills out of the creator's personal
   catalog — that is what it is for, and it was denied for exactly that reason
   until the catalog stopped being the unit of authorization. What changed is
@@ -217,7 +217,7 @@ absence of a known exploit.
   the premise of Agent Share, not a hole in it. The gate's job is to execute
   the grant exactly, not to second-guess which skills a creator should share.
 
-- `lobe-work`: the one builtin a visitor run gets WITHOUT a creator grant
+- `northcx-work`: the one builtin a visitor run gets WITHOUT a creator grant
   (`AGENT_SHARE_IMPLIED_BUILTIN_IDENTIFIERS`): `resolveEffectiveShareToolGrants`
   implies it, `getShareGrantActivatedPluginIds` enables it, and
   `filterPluginsByShareGate` keeps it, so the owner's picker shows no toggle
@@ -238,4 +238,4 @@ absence of a known exploit.
      guessed id of another creator image is refused as not found.
 
   Its implied grant is added after the activator check, so it never implies
-  `lobe-activator` on its own.
+  `northcx-activator` on its own.

@@ -5,7 +5,7 @@ import type { SandboxSelection } from '@/features/ChatInput/ControlBar/useSandbo
 import { sandboxStorageService } from '@/services/sandboxStorage';
 import { sandboxSelectors, useSandboxStore } from '@/store/sandbox';
 
-const log = debug('lobe-client:sandbox:pending-selection');
+const log = debug('northcx-client:sandbox:pending-selection');
 
 /**
  * Module-level singleton for a sandbox selection made before the topic exists.

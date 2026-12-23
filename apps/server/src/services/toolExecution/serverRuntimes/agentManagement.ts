@@ -11,7 +11,7 @@ import {
   type UpdateAgentParams,
   type UpdatePromptParams,
 } from '@northcx/builtin-tool-agent-management';
-import { buildBackgroundSubAgentReceipt } from '@northcx/builtin-tool-lobe-agent';
+import { buildBackgroundSubAgentReceipt } from '@northcx/builtin-tool-northcx-agent';
 import { isOnDemandBuiltinTool } from '@northcx/builtin-tools';
 import { isHeterogeneousAgentModelId } from '@northcx/const';
 import { searchAgentsResultsPrompt } from '@northcx/prompts';
@@ -61,7 +61,7 @@ const noPermissionResult = (action: string, agentId: string): ToolExecutionResul
 /** Max results per searchAgent call (mirrored in the tool manifest: "max: 20") */
 const MAX_SEARCH_AGENT_LIMIT = 20;
 
-const log = debug('lobe-server:agent-management-runtime');
+const log = debug('northcx-server:agent-management-runtime');
 
 export const agentManagementRuntime: ServerRuntimeRegistration = {
   factory: (context) => {

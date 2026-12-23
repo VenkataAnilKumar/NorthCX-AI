@@ -4,7 +4,7 @@ import { inArray } from 'drizzle-orm';
 import type { FtsSearchCandidateSource } from '../../repositories/ftsSearch';
 import { MessageApprovalRepo } from '../../repositories/messageApproval';
 import { messages } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { MessageAnalyticsQueries } from './analytics';
 import { MessageAnnotationMutations } from './annotation';
 import { MessageBackgroundSubAgentQueries } from './backgroundSubAgent';
@@ -131,7 +131,7 @@ export class MessageModel {
   private readonly annotations: MessageAnnotationMutations;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     ftsSearchCandidateSource?: FtsSearchCandidateSource,
@@ -255,7 +255,7 @@ export class MessageModel {
    * Check which user IDs from the given list have at least one message.
    */
   static checkUsersHaveMessages = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userIds: string[],
   ): Promise<Set<string>> => {
     if (userIds.length === 0) return new Set();

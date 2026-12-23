@@ -7,7 +7,7 @@ import {
   threads,
   topics,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 
 /** A queued case given a slot that has not started within this long gets its slot back. */
@@ -16,7 +16,7 @@ export const QUEUED_DISPATCH_STALE_MS = 5 * 60_000;
 /** Coordinates the run, case and attempt generations under one transaction. */
 export class AgentEvalExecutionRepo {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}

@@ -1,4 +1,4 @@
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { GetStreamableMcpServerManifestInputSchema } from '@northcx/types';
 import type { McpDeviceBinding } from '@northcx/utils/mcpEndpoint';
 import { TRPCError } from '@trpc/server';
@@ -78,7 +78,7 @@ export const getDeviceMcpManifest = async ({
   workspaceId,
 }: {
   connection: DeviceMcpManifestInput;
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
   /** The caller's scope: a binding names a device of this workspace, or a personal one. */
   workspaceId?: string;

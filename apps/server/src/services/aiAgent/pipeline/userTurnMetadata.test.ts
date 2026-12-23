@@ -71,11 +71,11 @@ describe('buildUserTurnMetadata', () => {
     expect(
       buildUserTurnMetadata({
         hasMentionedAgents: true,
-        selectedToolIds: ['lobe-web-browsing', 'xmind', 'lobe-web-browsing'],
+        selectedToolIds: ['northcx-web-browsing', 'xmind', 'northcx-web-browsing'],
         trigger: RequestTrigger.Chat,
       }),
     ).toEqual({
-      selectedToolIds: ['lobe-web-browsing', 'xmind', 'lobe-agent-management'],
+      selectedToolIds: ['northcx-web-browsing', 'xmind', 'northcx-agent-management'],
       trigger: RequestTrigger.Chat,
     });
   });

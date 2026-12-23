@@ -31,7 +31,7 @@ const inputs = {
   integrationConnected: () => false,
   installedChannels: new Set<string>(),
   linkedChannels: new Set<string>(),
-  tools: getConnectorCatalog({ composio: true, lobehub: true }),
+  tools: getConnectorCatalog({ composio: true, northcx: true }),
 };
 
 describe('marketplace apps', () => {
@@ -79,7 +79,7 @@ describe('marketplace apps', () => {
     const apps = buildMarketplaceApps({ ...inputs, channels: [slack, discord] });
     const byId = (id: string) => apps.find((app) => app.id === id)!;
     expect(getInlineConnectTool(byId('google-docs'), true)?.type).toBe('composio');
-    expect(getInlineConnectTool(byId('posthog'), true)?.type).toBe('lobehub');
+    expect(getInlineConnectTool(byId('posthog'), true)?.type).toBe('northcx');
     expect(getInlineConnectTool(byId('discord'), true)).toBeUndefined();
     expect(getInlineConnectTool(byId('slack'), true)).toBeUndefined();
     expect(getInlineConnectTool({ ...byId('slack'), channel: undefined }, true)?.type).toBe(
@@ -148,8 +148,8 @@ describe('marketplace apps', () => {
   it('keeps official MCP identifiers unique and clear of the existing catalogs', () => {
     const ids = OFFICIAL_MCP_SERVERS.map((server) => server.identifier);
     const taken = new Set(
-      getConnectorCatalog({ composio: true, lobehub: true }).map((item) =>
-        item.type === 'lobehub' ? item.provider.id : item.serverType.identifier,
+      getConnectorCatalog({ composio: true, northcx: true }).map((item) =>
+        item.type === 'northcx' ? item.provider.id : item.serverType.identifier,
       ),
     );
     expect(new Set(ids).size).toBe(ids.length);
@@ -158,8 +158,8 @@ describe('marketplace apps', () => {
   });
 
   it('files every NorthCX and Composio app under a named category', () => {
-    const uncategorized = getConnectorCatalog({ composio: true, lobehub: true })
-      .map((item) => (item.type === 'lobehub' ? item.provider.id : item.serverType.identifier))
+    const uncategorized = getConnectorCatalog({ composio: true, northcx: true })
+      .map((item) => (item.type === 'northcx' ? item.provider.id : item.serverType.identifier))
       .filter((id) => getConnectorCategory(id) === 'other');
     expect(uncategorized).toEqual([]);
   });
@@ -173,7 +173,7 @@ describe('getAppFacts', () => {
   });
 
   it('falls back to the integrator for an app without a known vendor', () => {
-    expect(getAppFacts({ id: 'acme', name: 'Acme', tool: { type: 'lobehub' } as any })).toEqual({
+    expect(getAppFacts({ id: 'acme', name: 'Acme', tool: { type: 'northcx' } as any })).toEqual({
       vendor: 'NorthCX',
     });
   });

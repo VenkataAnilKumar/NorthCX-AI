@@ -23,7 +23,9 @@ const CreateFolderIntervention = memo<BuiltinInterventionProps<CreateFolderArgs>
         <Text strong>{args?.title}</Text>
       </Flexbox>
       <Flexbox horizontal align={'center'} gap={8}>
-        <Text className={cardStyles.label}>{t('builtins.lobe-agent-documents.ref.location')}</Text>
+        <Text className={cardStyles.label}>
+          {t('builtins.northcx-agent-documents.ref.location')}
+        </Text>
         <DocumentRef lookup={lookup} refId={args?.parentId} />
       </Flexbox>
     </Flexbox>

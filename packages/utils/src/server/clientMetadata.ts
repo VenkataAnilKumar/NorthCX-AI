@@ -2,7 +2,7 @@ import { CLIENT_VERSION_HEADER } from '@northcx/const';
 
 export type ClientType = 'cli' | 'desktop' | 'mobile' | 'unknown' | 'web';
 /** Which product a desktop client is. Lobot ships its own version line. */
-export type DesktopClientApp = 'lobehub' | 'lobot';
+export type DesktopClientApp = 'northcx' | 'lobot';
 export type MobileClientPlatform = 'android' | 'ios';
 
 export interface ClientMetadata {
@@ -13,11 +13,11 @@ export interface ClientMetadata {
 }
 
 const MAX_CLIENT_VERSION_LENGTH = 128;
-const CLI_USER_AGENT_PATTERN = /@lobehub\/cli\/(\S+)/i;
-const DESKTOP_USER_AGENT_PATTERN = /\bLobeHub Desktop\/(\S+)/i;
+const CLI_USER_AGENT_PATTERN = /@[\w-]+\/cli\/(\S+)/i;
+const DESKTOP_USER_AGENT_PATTERN = /\bNorthCX Desktop\/(\S+)/i;
 const LOBOT_DESKTOP_USER_AGENT_PATTERN = /\bLobot Desktop\/(\S+)/i;
-const MOBILE_USER_AGENT_PATTERN = /\bLobeHub-Mobile\/(android|ios)-v(\S+)/i;
-const LEGACY_IOS_USER_AGENT_PATTERNS = [/\bLobeHub-iOS\/(\S+)/i, /\bLobeHub\/(\S+)\s+CFNetwork\//i];
+const MOBILE_USER_AGENT_PATTERN = /\bNorthCX-Mobile\/(android|ios)-v(\S+)/i;
+const LEGACY_IOS_USER_AGENT_PATTERNS = [/\bNorthCX-iOS\/(\S+)/i, /\bNorthCX\/(\S+)\s+CFNetwork\//i];
 
 const normalizeVersion = (version: string | null | undefined) => {
   const normalizedVersion = version?.trim();
@@ -59,7 +59,7 @@ export const parseClientMetadata = (headers: Headers): ClientMetadata => {
   const desktopMatch = userAgent.match(DESKTOP_USER_AGENT_PATTERN);
   if (desktopMatch) {
     return {
-      app: 'lobehub',
+      app: 'northcx',
       type: 'desktop',
       version: normalizeVersion(desktopMatch[1]),
     };

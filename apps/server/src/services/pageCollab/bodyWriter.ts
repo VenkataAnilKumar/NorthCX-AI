@@ -7,7 +7,7 @@ import {
 import { TRPCError } from '@trpc/server';
 import * as Y from 'yjs';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { isValidEditorData } from '@/libs/editor/isValidEditorData';
 import {
   createDocumentHeadlessEditor,
@@ -47,7 +47,7 @@ const STALE_BASE_BACKOFF_MS = 40;
 
 // Only workspace pages have rooms, unless older clients may still hold one open
 // on a personal page; a write around that room would be projected over.
-const mayHaveRoom = async (db: LobeChatDatabase, documentId: string, writer: PageWriter) => {
+const mayHaveRoom = async (db: NorthCXDatabase, documentId: string, writer: PageWriter) => {
   if (!isPageCollabEnabled()) return false;
   if (isLegacyPageCollabEnabled()) return true;
   const row = await new DocumentService(db, writer.userId, writer.workspaceId).getDocumentById(
@@ -136,7 +136,7 @@ const versionMismatch = () =>
  * queued behind another, or retried, sees what came before it.
  */
 const assertRoomAtVersion = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   documentId: string,
   session: RoomPageSession,
   expectedUpdatedAt: Date,
@@ -184,7 +184,7 @@ const assertRoomAtVersion = async (
  * before, and a room opened later seeds itself from it.
  */
 export const writePageBodyThroughRoom = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   documentId: string,
   body: PageBody,
   writer: PageWriter,
@@ -252,7 +252,7 @@ export const writePageBodyThroughRoom = async (
  * rest of the update still lands on the row.
  */
 export const updateDocumentThroughRoom = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   service: Pick<DocumentService, 'assertCanWriteBody' | 'updateDocument'>,
   documentId: string,
   params: UpdateDocumentParams,
@@ -305,7 +305,7 @@ export const updateDocumentThroughRoom = async (
  * records them. Resolves false when the page has no live room.
  */
 export const snapshotPageThroughRoom = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   documentId: string,
   writer: PageWriter,
 ): Promise<boolean> => {

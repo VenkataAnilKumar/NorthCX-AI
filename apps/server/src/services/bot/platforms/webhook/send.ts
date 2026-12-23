@@ -15,7 +15,7 @@ export interface SignedWebhookResult {
 export interface SignedWebhookRequest {
   /** The raw JSON body; the signature covers exactly these bytes. */
   body: string;
-  /** Identifying headers (`X-LobeHub-Event-Type` …) sent alongside the signature. */
+  /** Identifying headers (`X-NorthCX-Event-Type` …) sent alongside the signature. */
   headers?: Record<string, string>;
   secret: string;
   url: string;

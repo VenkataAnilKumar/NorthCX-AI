@@ -14,11 +14,11 @@ const closedResponseSource = {
     }),
 };
 
-describe('LobeOpenAICompatibleFactory Responses input conversion', () => {
+describe('NorthCXOpenAICompatibleFactory Responses input conversion', () => {
   afterEach(() => vi.restoreAllMocks());
 
   it('should enable strictToolPairing when building Responses API input', async () => {
-    const LobeMockProviderUseResponses = createOpenAICompatibleRuntime({
+    const NorthCXMockProviderUseResponses = createOpenAICompatibleRuntime({
       baseURL: 'https://api.test.com/v1',
       chatCompletion: {
         useResponse: true,
@@ -26,7 +26,7 @@ describe('LobeOpenAICompatibleFactory Responses input conversion', () => {
       provider: ModelProvider.OpenAI,
     });
 
-    const inst = new LobeMockProviderUseResponses({ apiKey: 'test' });
+    const inst = new NorthCXMockProviderUseResponses({ apiKey: 'test' });
     const convertSpy = vi
       .spyOn(responsesInputs, 'convertOpenAIResponseInputs')
       .mockResolvedValue([{ role: 'user', content: 'mocked input' }] as any);

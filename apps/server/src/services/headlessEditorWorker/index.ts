@@ -30,7 +30,7 @@ const reportOnce = (() => {
   };
 })();
 
-const SHARED_POOL_KEY = Symbol.for('lobehub.headlessEditor.sharedPool');
+const SHARED_POOL_KEY = Symbol.for('northcx.headlessEditor.sharedPool');
 
 type SharedPoolHolder = { [SHARED_POOL_KEY]?: { path: string; pool: HeadlessEditorPool } };
 

@@ -19,7 +19,7 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import { type LobeChatDatabase } from '../../type';
+import { type NorthCXDatabase } from '../../type';
 import { sanitizeBm25Query } from '../../utils/bm25';
 import {
   isInboxAgentIdentity,
@@ -67,11 +67,11 @@ export type {
 export class HomeRepository {
   private userId: string;
   private workspaceId?: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private ftsSearchCandidateSource?: FtsSearchCandidateSource;
 
   constructor(
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     userId: string,
     workspaceId?: string,
     ftsSearchCandidateSource?: FtsSearchCandidateSource,
@@ -99,7 +99,7 @@ export class HomeRepository {
    * @param includeLabels - whether the caller holds `agent_label:read`. The
    *   router decides; defaulting to `true` keeps personal mode and every
    *   existing caller unchanged, since that grant only exists in a workspace.
-   * @param includeInbox - list the scope's inbox (Lobe AI) as an ordinary item.
+   * @param includeInbox - list the scope's inbox (NorthCX AI) as an ordinary item.
    *   Off by default: released clients render the inbox as their own row.
    */
   async getSidebarAgentList(
@@ -107,7 +107,7 @@ export class HomeRepository {
     includeGroups = true,
     includeInbox = false,
   ): Promise<SidebarAgentListResponse> {
-    // 1. Query all non-virtual agents, plus the scope's inbox (Lobe AI).
+    // 1. Query all non-virtual agents, plus the scope's inbox (NorthCX AI).
     //    `visibility` is selected so we can later bucket public vs. the
     //    current user's private rows; the WHERE already hides other members'
     //    private rows via the workspace-aware predicate.
@@ -579,7 +579,7 @@ export class HomeRepository {
       }),
     ];
 
-    // Sort all items by updatedAt descending. The inbox (LobeAI) leads its
+    // Sort all items by updatedAt descending. The inbox (NorthCXAI) leads its
     // bucket: its row is rarely updated, so by recency alone the default
     // Agent would sink below the page-size cut and vanish from the sidebar.
     allItems.sort(
@@ -661,7 +661,7 @@ export class HomeRepository {
    * Search agents and chat groups by keyword
    * Searches in title and description fields
    *
-   * @param includeInbox - also match the scope's inbox (Lobe AI); see
+   * @param includeInbox - also match the scope's inbox (NorthCX AI); see
    *   {@link getSidebarAgentList}.
    */
   async searchAgents(keyword: string, includeInbox = false): Promise<SidebarAgentItem[]> {
@@ -716,7 +716,7 @@ export class HomeRepository {
                   : sql`(${agents.title} @@@ ${bm25Query} OR ${agents.description} @@@ ${bm25Query})`,
               ),
               // The inbox is a virtual row the search index skips, so it is matched by name
-              // here. Its stored title is usually blank and shown as Lobe AI, so a blank
+              // here. Its stored title is usually blank and shown as NorthCX AI, so a blank
               // title also matches that default name.
               includeInbox
                 ? and(

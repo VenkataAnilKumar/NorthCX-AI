@@ -79,23 +79,23 @@ describe('browserRuntime', () => {
       expect(mockReadDeviceSystemInfo).toHaveBeenCalledWith('user-1', 'vm-cli', undefined, {
         clientKinds: ['cli'],
       });
-      // lobe-web-browsing is not in this run's tool set, so it must not be offered.
-      expect(result.content).not.toContain('lobe-web-browsing');
+      // northcx-web-browsing is not in this run's tool set, so it must not be offered.
+      expect(result.content).not.toContain('northcx-web-browsing');
     });
 
-    it('points at lobe-web-browsing only when the run can call it', async () => {
+    it('points at northcx-web-browsing only when the run can call it', async () => {
       mockQueryDeviceList.mockResolvedValue([
         { channels: [{ channel: 'cli', connectedAt: 1, connectionId: 'c1' }], deviceId: 'vm-cli' },
       ]);
 
       const runtime = browserRuntime.factory({
         ...context,
-        toolManifestMap: { 'lobe-web-browsing': {} as any },
+        toolManifestMap: { 'northcx-web-browsing': {} as any },
       });
       const result = await runtime.navigate({ url: 'https://example.com' });
 
       expect(result.error.code).toBe('BROWSER_DEVICE_UNSUPPORTED');
-      expect(result.content).toContain('use lobe-web-browsing (search / crawl) instead');
+      expect(result.content).toContain('use northcx-web-browsing (search / crawl) instead');
     });
 
     it('dispatches to the CLI when it lists the browser in supportedTools', async () => {
@@ -162,7 +162,7 @@ describe('browserRuntime', () => {
       const result = await runtime.navigate({ url: 'https://example.com' });
 
       expect(mockExecuteToolCall).toHaveBeenCalledTimes(1);
-      // Both clients can serve lobe-browser now; the desktop's panel wins.
+      // Both clients can serve northcx-browser now; the desktop's panel wins.
       expect(mockExecuteToolCall.mock.calls[0][0]).toMatchObject({ clientKinds: ['desktop'] });
       expect(mockReadDeviceSystemInfo).not.toHaveBeenCalled();
       expect(result.success).toBe(true);
@@ -303,8 +303,8 @@ describe('browserRuntime', () => {
       const context: ToolExecutionContext = {
         agentId: 'agt-1',
         // Device-unrouted run WITH the picker still advertised: recovery via
-        // lobe-remote-device activation is possible.
-        toolManifestMap: { 'lobe-remote-device': {} as any },
+        // northcx-remote-device activation is possible.
+        toolManifestMap: { 'northcx-remote-device': {} as any },
         userId: 'user-1',
       };
 
@@ -321,7 +321,7 @@ describe('browserRuntime', () => {
 
       expect(result.success).toBe(false);
       expect(result.error).toMatchObject({ code: 'NO_ACTIVE_DEVICE' });
-      expect(result.content).toContain('lobe-remote-device.listOnlineDevices');
+      expect(result.content).toContain('northcx-remote-device.listOnlineDevices');
       expect(result.content).toContain('activateDevice');
       expect(result.content).toContain('desktop application or cli');
       // No device dispatch happened.
@@ -332,7 +332,7 @@ describe('browserRuntime', () => {
       const context: ToolExecutionContext = {
         agentId: 'agt-1',
         toolManifestMap: {
-          'lobe-browser': {} as any,
+          'northcx-browser': {} as any,
         },
         userId: 'user-1',
       };

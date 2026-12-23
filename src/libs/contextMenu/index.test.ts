@@ -27,16 +27,16 @@ vi.mock('@/services/electron/system', () => ({
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 const stubDarwin = () => {
-  window.lobeEnv = { platform: 'darwin' };
+  window.northcxEnv = { platform: 'darwin' };
 };
 
 beforeEach(() => {
   vi.clearAllMocks();
-  delete window.lobeEnv;
+  delete window.northcxEnv;
 });
 
 afterEach(() => {
-  delete window.lobeEnv;
+  delete window.northcxEnv;
 });
 
 describe('showContextMenu routing', () => {

@@ -61,7 +61,7 @@ describe('maybeAutoRepair', () => {
       repairOperationId: 'repair-op',
     });
 
-    // Without a trigger, LobeHub-routed model calls throw RouteAttemptMissingContext
+    // Without a trigger, NorthCX-routed model calls throw RouteAttemptMissingContext
     // in development. Inheriting `chat` would make the completion gate push the
     // user for this internal round.
     expect(execAgent).toHaveBeenCalledWith(

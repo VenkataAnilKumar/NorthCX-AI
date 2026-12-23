@@ -15,13 +15,13 @@ import { withNoStore } from '@/server/routeHandlers/middleware/cacheControl';
 import { OIDCService } from '@/server/services/oidc';
 import { appendSetCookie, type RouteRequest } from '@/server/utils/routeRequest';
 
-const log = debug('lobe-oidc:app-switch-account');
+const log = debug('northcx-oidc:app-switch-account');
 
 const seeOther = (location: string) => new Response(null, { headers: { location }, status: 303 });
 
 /**
  * Signing out is the one thing a forged form could make this route do, so take the button only
- * from LobeHub's own pages. Browsers without Fetch Metadata fall back to Better Auth's own origin
+ * from NorthCX's own pages. Browsers without Fetch Metadata fall back to Better Auth's own origin
  * check on the sign-out below.
  */
 const isCrossSite = (request: RouteRequest) => {
@@ -31,7 +31,7 @@ const isCrossSite = (request: RouteRequest) => {
 
 /**
  * Restart an authorization with another account. Clients may have no account switcher of their
- * own (an app, LobeHub Desktop), so the confirmation page offers one: sign out of LobeHub, then
+ * own (an app, NorthCX Desktop), so the confirmation page offers one: sign out of NorthCX, then
  * send the browser back to the same authorization, which now lands on the sign-in page (the
  * app's own one when it has one) and returns to the client after sign-in.
  */

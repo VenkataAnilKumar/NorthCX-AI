@@ -42,7 +42,7 @@ export const resolveStepMaxTokens = ({
   if (typeof requested === 'number') return undefined;
 
   const matches = (card: ModelCardFacts) => card.id === model || card.deploymentName === model;
-  // The LobeHub provider's own card may omit the window; the canonical card of
+  // The NorthCX provider's own card may omit the window; the canonical card of
   // the same model id still declares it.
   const maxOutput =
     cards?.find((card) => card.providerId === provider && matches(card))?.maxOutput ??

@@ -156,7 +156,7 @@ describe('aiChatRouter structured output', () => {
         throw new Error('Expected outputJSON to throw');
       } catch (error) {
         expect(error).toBeInstanceOf(TRPCError);
-        expect((runtimeError as any).__lobeSilentTRPCErrorLog).toBe(true);
+        expect((runtimeError as any).__northcxSilentTRPCErrorLog).toBe(true);
       }
     });
 
@@ -181,7 +181,7 @@ describe('aiChatRouter structured output', () => {
         throw new Error('Expected outputJSON to throw');
       } catch (error) {
         expect(error).toBeInstanceOf(TRPCError);
-        expect((runtimeError as any).__lobeSilentTRPCErrorLog).toBeUndefined();
+        expect((runtimeError as any).__northcxSilentTRPCErrorLog).toBeUndefined();
       }
     });
 
@@ -204,7 +204,7 @@ describe('aiChatRouter structured output', () => {
         await caller.outputJSON({
           messages: [{ content: 'test', role: 'user' }],
           model: 'claude-fable-5',
-          provider: 'lobehub',
+          provider: 'northcx',
         });
         throw new Error('Expected outputJSON to throw');
       } catch (error) {
@@ -249,7 +249,7 @@ describe('aiChatRouter structured output', () => {
         caller.outputJSON({
           messages: [{ content: 'test', role: 'user' }],
           model: 'claude-fable-5',
-          provider: 'lobehub',
+          provider: 'northcx',
         }),
       ).rejects.toMatchObject({
         cause: accessError,
@@ -282,7 +282,7 @@ describe('aiChatRouter structured output', () => {
           caller.outputJSON({
             messages: [{ content: 'test', role: 'user' }],
             model: 'claude-fable-5',
-            provider: 'lobehub',
+            provider: 'northcx',
           }),
         ).rejects.toMatchObject({
           cause: accessError,
@@ -310,7 +310,7 @@ describe('aiChatRouter structured output', () => {
         await caller.outputJSON({
           messages: [{ content: 'test', role: 'user' }],
           model: 'claude-fable-5',
-          provider: 'lobehub',
+          provider: 'northcx',
           tracing: { scenario: 'input_completion' },
         });
         throw new Error('Expected outputJSON to throw');
@@ -320,7 +320,7 @@ describe('aiChatRouter structured output', () => {
           code: 'SERVICE_UNAVAILABLE',
           message: runtimeError.error.message,
         });
-        expect((runtimeError as any).__lobeSilentTRPCErrorLog).toBeUndefined();
+        expect((runtimeError as any).__northcxSilentTRPCErrorLog).toBeUndefined();
       }
     });
 
@@ -339,7 +339,7 @@ describe('aiChatRouter structured output', () => {
         await caller.outputJSON({
           messages: [{ content: 'test', role: 'user' }],
           model: 'claude-fable-5',
-          provider: 'lobehub',
+          provider: 'northcx',
           tracing: { scenario: 'input_completion' },
         });
         throw new Error('Expected outputJSON to throw');
@@ -347,7 +347,7 @@ describe('aiChatRouter structured output', () => {
         expect(error).toBeInstanceOf(TRPCError);
         expect(error).toMatchObject({ code: 'INTERNAL_SERVER_ERROR' });
         expect((error as Error).message).not.toBe(`Request failed (${errorType})`);
-        expect((runtimeError as any).__lobeSilentTRPCErrorLog).toBeUndefined();
+        expect((runtimeError as any).__northcxSilentTRPCErrorLog).toBeUndefined();
       }
     });
 
@@ -434,7 +434,7 @@ describe('aiChatRouter structured output', () => {
       );
     });
 
-    it.each([undefined, 'Mozilla/5.0', 'LobeHub-Mobile/ios-v1.0.5'])(
+    it.each([undefined, 'Mozilla/5.0', 'NorthCX-Mobile/ios-v1.0.5'])(
       'preserves extensible metadata and uses request UA %s',
       async (userAgent) => {
         const { initModelRuntimeFromDB } = await import('@/server/modules/ModelRuntime');
@@ -449,7 +449,7 @@ describe('aiChatRouter structured output', () => {
             privateOption: true,
             topicId: 'topic-1',
             trigger: 'custom_feature',
-            userAgent: 'LobeHub-Mobile/android-v1.0.5',
+            userAgent: 'NorthCX-Mobile/android-v1.0.5',
           },
           model: 'test-model',
           provider: 'test-provider',

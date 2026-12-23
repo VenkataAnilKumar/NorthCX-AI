@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { stopSandboxInstance } from './stopInstance';
@@ -38,7 +38,7 @@ const fixture = () => ({
   },
   id: 'instance-1',
   instanceModel: { findOwnedById: vi.fn().mockResolvedValue({ id: 'instance-1' }) },
-  serverDB: {} as LobeChatDatabase,
+  serverDB: {} as NorthCXDatabase,
   userId: 'environment-owner',
   workspaceId: 'workspace-1',
 });

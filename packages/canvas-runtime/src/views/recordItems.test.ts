@@ -24,12 +24,12 @@ describe('timelineItems', () => {
 });
 
 describe('galleryImages', () => {
-  it('reads lobe-image children in order and skips images without a source', () => {
+  it('reads northcx-image children in order and skips images without a source', () => {
     expect(
       galleryImages([
-        child('lobe-image', { caption: 'Before', src: 'blob:a' }),
-        child('lobe-image', { caption: 'No source' }),
-        child('lobe-image', { src: 'blob:b' }),
+        child('northcx-image', { caption: 'Before', src: 'blob:a' }),
+        child('northcx-image', { caption: 'No source' }),
+        child('northcx-image', { src: 'blob:b' }),
       ]),
     ).toEqual([
       { caption: 'Before', url: 'blob:a' },
@@ -41,15 +41,15 @@ describe('galleryImages', () => {
 describe('listItems', () => {
   it('labels an item by its label attribute, else by its text', () => {
     const items = listItems([
-      child('lobe-list-item', { label: 'Collect' }, 'detail'),
-      child('lobe-list-item', {}, 'Plain'),
+      child('northcx-list-item', { label: 'Collect' }, 'detail'),
+      child('northcx-list-item', {}, 'Plain'),
     ]);
     expect(items.map((item) => item.label)).toEqual(['Collect', 'Plain']);
   });
 
   it('keeps the value a display fact, since an A2UI list hides the value of a clickable row', () => {
     const [item] = listItems([
-      child('lobe-list-item', { label: 'Design review', value: 'Mon 10:00' }),
+      child('northcx-list-item', { label: 'Design review', value: 'Mon 10:00' }),
     ]);
     expect(item.value).toBe('Mon 10:00');
     expect('onClick' in item).toBe(false);
@@ -57,8 +57,8 @@ describe('listItems', () => {
 
   it('keeps a disabled item disabled unless the attribute says false', () => {
     const items = listItems([
-      child('lobe-list-item', { disabled: '' }),
-      child('lobe-list-item', { disabled: 'false' }),
+      child('northcx-list-item', { disabled: '' }),
+      child('northcx-list-item', { disabled: 'false' }),
     ]);
     expect(items.map((item) => item.disabled)).toEqual([true, false]);
   });

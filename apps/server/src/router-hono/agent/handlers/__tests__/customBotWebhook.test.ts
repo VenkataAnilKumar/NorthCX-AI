@@ -24,7 +24,7 @@ const { customBotWebhook } = await import('../customBotWebhook');
 const ROW_ID = '3f2b6c1e-8d4a-4b6e-9c1f-2a7d5e8b9c0d';
 
 const context = (botId: string | undefined) => {
-  const raw = new Request(`https://lobehub.test/api/agent/webhooks/custom/${botId}`, {
+  const raw = new Request(`https://northcx.test/api/agent/webhooks/custom/${botId}`, {
     body: '{}',
     method: 'POST',
   });

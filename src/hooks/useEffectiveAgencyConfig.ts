@@ -1,5 +1,5 @@
 import { isDesktop, isHeterogeneousAgentModelId } from '@northcx/const';
-import type { LobeAgentAgencyConfig } from '@northcx/types';
+import type { NorthCXAgentAgencyConfig } from '@northcx/types';
 import { applicableAgentDeviceOverride, resolveAgentAgencyConfig } from '@northcx/types';
 
 import { useAgentManagementAccess } from '@/features/ResourcePermission/useAgentManagementAccess';
@@ -27,7 +27,7 @@ export interface UseEffectiveAgencyConfigResult {
    * then pinned to the topic's machine when that conversation already ran on
    * one (see `applyTopicDeviceBinding`).
    */
-  agencyConfig: LobeAgentAgencyConfig | undefined;
+  agencyConfig: NorthCXAgentAgencyConfig | undefined;
   /** Whether the execution target is ready to be shown as an effective runtime summary. */
   canDisplayExecutionTarget: boolean;
   /** Whether this caller may open the execution-target selector. */

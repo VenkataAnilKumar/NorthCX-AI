@@ -45,13 +45,13 @@ const raw = (overrides: Record<string, unknown> = {}) => ({
   configuration: {
     bootstrapCommand: 'pnpm install',
     env: { API_TOKEN: 'secret-value' },
-    sources: [{ kind: 'git', url: 'https://github.com/lobehub/lobehub.git' }],
+    sources: [{ kind: 'git', url: 'https://github.com/northcx/northcx.git' }],
   },
   createdAt: new Date('2026-10-01T00:00:00Z'),
   creator: { avatar: null, fullName: 'Ada', id: 'user-1', username: 'ada' },
   description: 'Main repo',
   id: 'env-1',
-  name: 'Lobehub Dev',
+  name: 'NorthCX Dev',
   updatedAt: new Date('2026-10-01T00:00:00Z'),
   userId: 'user-1',
   visibility: 'private',
@@ -68,8 +68,8 @@ const storedRow = (overrides: Partial<SandboxEnvironment> = {}): SandboxEnvironm
   description: 'Main repo',
   id: 'env-1',
   kind: 'code',
-  name: 'Lobehub Dev',
-  repository: 'lobehub/lobehub',
+  name: 'NorthCX Dev',
+  repository: 'northcx/northcx',
   userId: 'user-1',
   visibility: 'private',
   workspaceId: 'ws-1',
@@ -125,7 +125,7 @@ describe('sandbox environments replica', () => {
     renderHook(() => sandboxActions.useFetchEnvironments('private'), { wrapper });
 
     await waitFor(() =>
-      expect(sandboxSelectors.environments('private')(state())?.[0].name).toBe('Lobehub Dev'),
+      expect(sandboxSelectors.environments('private')(state())?.[0].name).toBe('NorthCX Dev'),
     );
     // Restored, not confirmed: no configuration and no server answer yet.
     expect(sandboxSelectors.environments('private')(state())?.[0].configuration).toBeUndefined();
@@ -197,7 +197,7 @@ describe('sandbox environments replica', () => {
     });
 
     await waitFor(() => expect(result.current.error).toBeTruthy());
-    expect(sandboxSelectors.environments('private')(state())?.[0].name).toBe('Lobehub Dev');
+    expect(sandboxSelectors.environments('private')(state())?.[0].name).toBe('NorthCX Dev');
   });
 
   it('serves the page and the picker from one request', async () => {

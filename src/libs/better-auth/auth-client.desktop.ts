@@ -14,7 +14,7 @@ function getClient() {
   if (!_client) {
     _client = createAuthClient({
       // better-auth getBaseURL only accepts http(s); app://renderer throws.
-      baseURL: 'http://lobehub.invalid',
+      baseURL: 'http://northcx.invalid',
       fetchOptions: {
         customFetchImpl: desktopAuthFetch,
       },

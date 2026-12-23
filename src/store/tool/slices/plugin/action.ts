@@ -1,6 +1,6 @@
 import { type Schema, type ValidationResult } from '@cfworker/json-schema';
 import { type ReadResourceResult } from '@modelcontextprotocol/client';
-import { type LobeTool } from '@northcx/types';
+import { type NorthCXTool } from '@northcx/types';
 import { type SWRResponse } from 'swr';
 
 import { createReplicaSlice, type ReplicaLens, type ReplicaSyncResult } from '@/libs/replica';
@@ -32,7 +32,7 @@ const n = setNamespace('plugin');
  * must read `undefined`, otherwise the empty default would block hydration from
  * storage.
  */
-const installedPluginsLens: ReplicaLens<ToolStore, LobeTool[]> = {
+const installedPluginsLens: ReplicaLens<ToolStore, NorthCXTool[]> = {
   clear: () => ({ installedPlugins: [], isInstalledPluginsInit: false }),
   get: (state) => (state.isInstalledPluginsInit ? state.installedPlugins : undefined),
   keys: (state) => (state.isInstalledPluginsInit ? [INSTALLED_PLUGINS_KEY] : []),

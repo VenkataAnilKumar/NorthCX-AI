@@ -1,7 +1,7 @@
 /**
  * @vitest-environment happy-dom
  */
-import type { LobeToolCustomPlugin } from '@northcx/types';
+import type { NorthCXToolCustomPlugin } from '@northcx/types';
 import { render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -17,7 +17,7 @@ const mocks = vi.hoisted(() => ({
     | {
         getOAuthPlan?: (fields: DevModalOAuthFields) => DevModalOAuthPlan;
         onSave?: (
-          value: LobeToolCustomPlugin,
+          value: NorthCXToolCustomPlugin,
           ctx?: { oauthPopup?: Window | null },
         ) => Promise<void>;
       },
@@ -417,12 +417,12 @@ describe('CustomConnectorModal edit save', () => {
  */
 describe('CustomConnectorModal OAuth on save', () => {
   const URL = 'https://mail.example.com/mcp';
-  const oauthValue = (url = URL): LobeToolCustomPlugin =>
+  const oauthValue = (url = URL): NorthCXToolCustomPlugin =>
     ({
       customParams: { mcp: { auth: { type: 'oauth2' }, type: 'http', url } },
       identifier: 'mail',
       type: 'customPlugin',
-    }) as LobeToolCustomPlugin;
+    }) as NorthCXToolCustomPlugin;
 
   const openEdit = async (accountCount: number) => {
     mocks.state.connector = {
@@ -511,7 +511,7 @@ describe('CustomConnectorModal create visibility', () => {
     mocks.devModal!.onSave!({
       customParams: { mcp: { auth: { type: 'none' }, type: 'http', url: 'https://mcp.example' } },
       identifier: 'my-notion',
-    } as LobeToolCustomPlugin);
+    } as NorthCXToolCustomPlugin);
 
   beforeEach(() => {
     vi.clearAllMocks();

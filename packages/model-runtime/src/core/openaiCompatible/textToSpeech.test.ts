@@ -111,7 +111,7 @@ describe('createOpenAICompatibleSpeech', () => {
       client,
       { input: '你好, hi', model: 'speech-2.8-hd', voice: 'female-shaonv' },
       undefined,
-      { ...context, provider: 'lobehub', requestModel: 'minimax/speech-2.8-hd' },
+      { ...context, provider: 'northcx', requestModel: 'minimax/speech-2.8-hd' },
     );
 
     // 2 Han × 2 + ", hi" (4) = 8 billed characters
@@ -152,7 +152,7 @@ describe('createOpenAICompatibleSpeech', () => {
       client,
       { input: '你好, hi', model: 's2.1-pro', params: { speed: 1.2 }, voice: 'default' },
       undefined,
-      { ...context, provider: 'lobehub', requestModel: 'fish-audio/s2.1-pro' },
+      { ...context, provider: 'northcx', requestModel: 'fish-audio/s2.1-pro' },
     );
 
     expect(create).toHaveBeenCalledWith(

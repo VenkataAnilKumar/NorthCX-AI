@@ -12,7 +12,7 @@ import debug from 'debug';
 
 import { AgentSkillModel } from '@/database/models/agentSkill';
 import { TaskModel } from '@/database/models/task';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { filterBuiltinSkills } from '@/helpers/skillFilters';
 import { AgentDocumentsService } from '@/server/services/agentDocuments';
 import { loadBusinessConnectorSkills } from '@/server/services/businessConnectorSkills';
@@ -33,10 +33,10 @@ import {
 } from './librarySkillGate';
 import { resolveContentWorkspaceId, resolveRunWorkspaceId } from './resolveWorkspaceScope';
 
-const log = debug('lobe-server:skill-activation');
+const log = debug('northcx-server:skill-activation');
 
 export type SkillActivationContext = ToolExecutionContext & {
-  serverDB: LobeChatDatabase;
+  serverDB: NorthCXDatabase;
   userId: string;
 };
 
@@ -58,7 +58,7 @@ export interface ResolvedSkillActivationResources {
 
 /**
  * Shared skill-source resolution for both `builtin-skills` (`skills.ts`) and the
- * `lobe-activator` skill fallback (`activator.ts`).
+ * `northcx-activator` skill fallback (`activator.ts`).
  *
  * Keeping one assembly path ensures agent-document bundles (`agent-skills:*`),
  * project/device filesystem skills, user-library skills (`user-skills:*`),
@@ -67,7 +67,7 @@ export interface ResolvedSkillActivationResources {
  */
 /** Identifiers of the registry skills `agentId` owns. */
 const readOwnedSkillIdentifiers = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   workspaceId: string | undefined,
   agentId: string,
@@ -381,7 +381,7 @@ export const resolveSkillActivationResources = async (
 };
 
 /**
- * Create a read-only `SkillsExecutionRuntime` for `lobe-activator`'s
+ * Create a read-only `SkillsExecutionRuntime` for `northcx-activator`'s
  * `activateSkill` / `activateTools` skill fallback, wired to the exact same
  * sources and gates as `builtin-skills`.
  */

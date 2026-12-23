@@ -7,7 +7,7 @@ import { OIDCService } from '@/server/services/oidc';
 import type { RouteRequest } from '@/server/utils/routeRequest';
 import type { OidcClientMetadata } from '@/types/oidc';
 
-const log = debug('lobe-oidc:client-metadata');
+const log = debug('northcx-oidc:client-metadata');
 
 async function clientMetadata(
   _request: RouteRequest,

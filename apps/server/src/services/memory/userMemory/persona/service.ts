@@ -17,7 +17,7 @@ import { UserModel } from '@/database/models/user';
 import { UserMemoryModel } from '@/database/models/userMemory';
 import { UserPersonaModel } from '@/database/models/userMemory/persona';
 import { AiInfraRepos } from '@/database/repositories/aiInfra';
-import { type LobeChatDatabase } from '@/database/type';
+import { type NorthCXDatabase } from '@/database/type';
 import { visibleMemoryState } from '@/database/utils/memoryVisibility';
 import { notTrashed } from '@/database/utils/softDelete';
 import { type MemoryAgentConfig } from '@/server/globalConfig/parseMemoryExtractionConfig';
@@ -62,12 +62,12 @@ const normalizeProvider = (provider: string) => provider.toLowerCase();
 
 export class UserPersonaService {
   private readonly preferredLanguage?: string;
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly agentConfig: MemoryAgentConfig;
   private readonly preferredModels?: string[];
   private readonly preferredProviders?: string[];
 
-  constructor(db: LobeChatDatabase) {
+  constructor(db: NorthCXDatabase) {
     const {
       agentPersonaWriter,
       agentPersonaWriterPreferredModels,
@@ -141,7 +141,7 @@ export class UserPersonaService {
       {} as ProviderKeyVaultMap,
     );
 
-    const hooks = getBusinessModelRuntimeHooks(payload.userId, 'lobehub');
+    const hooks = getBusinessModelRuntimeHooks(payload.userId, 'northcx');
 
     const runtime = await resolveRuntimeAgentConfig(
       agentConfig,
@@ -194,7 +194,7 @@ export class UserPersonaService {
   }
 }
 
-export const buildUserPersonaJobInput = async (db: LobeChatDatabase, userId: string) => {
+export const buildUserPersonaJobInput = async (db: NorthCXDatabase, userId: string) => {
   const personaModel = new UserPersonaModel(db, userId);
   const latestPersona = await personaModel.getLatestPersonaDocument();
   const { agentPersonaWriter } = parseMemoryExtractionConfig();

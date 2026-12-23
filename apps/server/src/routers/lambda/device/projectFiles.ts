@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { requireWorkspaceRoleWhenScoped } from '@/business/server/trpc-middlewares/workspaceAuth';
 import { AgentModel } from '@/database/models/agent';
 import { TopicModel } from '@/database/models/topic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { router } from '@/libs/trpc/lambda';
 import {
   deviceGateway,
@@ -126,7 +126,7 @@ const workspacePublishProcedure = workspaceFileProcedure.use(
  * request: the memory directory they point at becomes an approved root.
  */
 const resolveAgentClaudeMemoryEnv = async (
-  ctx: { serverDB: LobeChatDatabase; userId: string; workspaceId?: string },
+  ctx: { serverDB: NorthCXDatabase; userId: string; workspaceId?: string },
   agentId: string,
 ) => {
   const agencyConfig = await new AgentModel(

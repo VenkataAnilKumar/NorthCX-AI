@@ -61,7 +61,7 @@ describe('findOperationProcessGroups on macOS', () => {
   it("reads only this user's environments once the wrapper is gone", async () => {
     answerPs((args) =>
       args.includes('-E')
-        ? `65137 64656 claude -p LOBEHUB_OPERATION_ID=${OP}`
+        ? `65137 64656 claude -p NORTHCX_OPERATION_ID=${OP}`
         : '65137 64656 claude -p\n70000 70000 vim',
     );
 

@@ -124,7 +124,7 @@ const styles = stylex.create({
     backgroundImage: 'none',
   },
   dayPlain: {
-    paddingBlockStart: densityTokens['--lobe-density-content-gap'],
+    paddingBlockStart: densityTokens['--northcx-density-content-gap'],
     paddingBlockEnd: '6px',
     fontSize: '12px',
     fontWeight: 600,

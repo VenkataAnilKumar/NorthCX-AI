@@ -49,7 +49,7 @@ const styles = stylex.create({
     fontSize: 13,
     lineHeight: 1.4,
     overflow: 'hidden',
-    paddingBlock: densityTokens['--lobe-density-space2xs'],
+    paddingBlock: densityTokens['--northcx-density-space2xs'],
     paddingInlineEnd: 8,
     textOverflow: 'ellipsis',
     transition: 'background-color 0.15s',
@@ -91,7 +91,7 @@ const styles = stylex.create({
     insetInlineEnd: 0,
     maxHeight: 'min(480px, 60vh)',
     overflowY: 'auto',
-    padding: densityTokens['--lobe-density-space-xs'],
+    padding: densityTokens['--northcx-density-space-xs'],
     position: 'absolute',
     // The rail's center, so scaling reads as the panel unfolding from it. The
     // vertical centering is a motion `y`, which composes with the scale.
@@ -105,8 +105,8 @@ const styles = stylex.create({
   title: {
     color: cssVar.colorTextTertiary,
     fontSize: 12,
-    paddingBlockStart: densityTokens['--lobe-density-space2xs'],
-    paddingBlockEnd: densityTokens['--lobe-density-space-xs'],
+    paddingBlockStart: densityTokens['--northcx-density-space2xs'],
+    paddingBlockEnd: densityTokens['--northcx-density-space-xs'],
     paddingInline: 8,
   },
 });

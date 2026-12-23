@@ -8,22 +8,17 @@ describe('workerDeployAnnotationArgs', () => {
       workerDeployAnnotationArgs({
         GITHUB_ACTIONS: 'true',
         GITHUB_ACTOR: 'octocat',
-        GITHUB_REPOSITORY: 'lobehub/lobehub',
+        GITHUB_REPOSITORY: 'northcx/northcx',
         GITHUB_RUN_ID: '123456',
         GITHUB_SHA: 'abcdef1234567890',
       }),
-    ).toEqual([
-      '--tag',
-      'abcdef1',
-      '--message',
-      'octocat lobehub/lobehub@abcdef1 run 123456',
-    ]);
+    ).toEqual(['--tag', 'abcdef1', '--message', 'octocat northcx/northcx@abcdef1 run 123456']);
   });
 
   it('falls back to the local operator and commit outside Actions', () => {
     expect(
-      workerDeployAnnotationArgs({}, { email: 'dev@lobehub.com', sha: '0123456789abcdef' }),
-    ).toEqual(['--tag', '0123456', '--message', 'dev@lobehub.com local@0123456']);
+      workerDeployAnnotationArgs({}, { email: 'dev@example.com', sha: '0123456789abcdef' }),
+    ).toEqual(['--tag', '0123456', '--message', 'dev@example.com local@0123456']);
   });
 
   it('annotates nothing when neither source can name an operator', () => {

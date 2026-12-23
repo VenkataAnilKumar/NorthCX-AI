@@ -3,11 +3,11 @@ import debug from 'debug';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { VerifyRunModel } from '@/database/models/verifyRun';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { AcceptanceService } from './acceptanceService';
 
-const log = debug('lobe-server:verify-undelivered-round');
+const log = debug('northcx-server:verify-undelivered-round');
 
 /** Terminal states of a run that produced nothing to verify. */
 const UNDELIVERED_STATUSES = new Set<AgentOperationStatus>(['abandoned', 'error', 'interrupted']);
@@ -28,7 +28,7 @@ const UNDELIVERED_STATUSES = new Set<AgentOperationStatus>(['abandoned', 'error'
  * verification already under way and is closed by `settleFailedRepair`.
  */
 export const releaseUndeliveredRound = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   userId: string,
   operationId: string,
   workspaceId?: string,

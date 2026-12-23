@@ -12,7 +12,7 @@ import { LocalQueueServiceImpl } from '@/server/services/queue/impls';
 import { dispatchWorktreeTurn } from './dispatchWorktreeTurn';
 import { dispatchScheduledRun } from './scheduledRunKinds';
 
-const log = debug('lobe-server:workflows:task:scheduled-topic-dispatch');
+const log = debug('northcx-server:workflows:task:scheduled-topic-dispatch');
 
 /** How long a claim lease is held before another tick may re-claim the topic. */
 const CLAIM_LEASE_MS = 5 * 60 * 1000;

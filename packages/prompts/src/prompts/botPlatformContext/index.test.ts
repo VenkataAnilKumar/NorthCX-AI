@@ -310,10 +310,10 @@ describe('formatBotPlatformContext', () => {
     expect(result).toContain('make the change durable in this same turn');
     // One carrier per kind of lesson, each with the tool that writes it.
     expect(result).toContain(
-      'your bot duties (`botWakeDuties`): `lobe-message` getBotDetail → updateBot',
+      'your bot duties (`botWakeDuties`): `northcx-message` getBotDetail → updateBot',
     );
     expect(result).toContain(
-      'your system prompt: `lobe-agent-management` getAgentDetail → updatePrompt',
+      'your system prompt: `northcx-agent-management` getAgentDetail → updatePrompt',
     );
     expect(result).toContain('createDocument with hintIsSkill=true');
     // updateBot is owner-only at runtime, so a non-owner's rule falls back to the system prompt.

@@ -31,7 +31,7 @@ gate that blocks first use. This is a **surface-class norm** for setup flows (No
 `file:line` to grep, so name it as an expected capability and check it as present / missing.
 
 > ✅ An onboarding wizard shows "Step 2 of 5" (or a progress bar) on every screen and lets the
-> user skip the name / interests / connectors steps. ❌ LobeHub onboarding runs up to 6 classic
+> user skip the name / interests / connectors steps. ❌ NorthCX onboarding runs up to 6 classic
 > / 4 desktop screens with **no progress indicator** (the only `<Steps>` are decorative feature
 > lists, `current={null}`), and the classic flow **hard-gates on a required name** with no skip
 > until the final step (`FullNameStep.tsx`, `_layout/index.tsx`) — see the onboarding audit.

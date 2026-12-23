@@ -1,6 +1,6 @@
 import type { AgentStreamEvent } from '@northcx/agent-gateway-client';
 import { type ISnapshotStore, parseOperationId } from '@northcx/agent-tracing';
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import {
   type LocalHeterogeneousAgentType,
   type LocalRuntimeHeterogeneousAgentType,
@@ -57,7 +57,7 @@ import {
 import { redactOutputSecrets } from './outputSecrets';
 import { settlePermissionModeReport } from './permissionModeReport';
 
-const log = debug('lobe-server:hetero-agent-service');
+const log = debug('northcx-server:hetero-agent-service');
 
 /** Producers that stream through `heteroIngest`: local CLIs and bundled runtimes. */
 export type HeterogeneousAgentType =
@@ -73,7 +73,7 @@ export type HeterogeneousFinishResult = 'success' | 'error' | 'cancelled' | 'int
 
 export interface HeterogeneousIngestParams {
   agentType: HeterogeneousAgentType;
-  /** Forwarded from the sandbox LOBEHUB_ASSISTANT_MESSAGE_ID env var.
+  /** Forwarded from the sandbox NORTHCX_ASSISTANT_MESSAGE_ID env var.
    * Passed through to the persistence handler so loadOrCreateState can skip
    * the topic.metadata DB read on cold Lambda instances. */
   assistantMessageId?: string;
@@ -272,7 +272,7 @@ export interface HeterogeneousAgentServiceOptions {
  */
 export class HeterogeneousAgentService {
   private readonly agentOperationModel: AgentOperationModel;
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly messageModel: MessageModel;
   private readonly persistenceHandler: HeterogeneousPersistenceHandler;
   private readonly queuedFollowUpStarter?: HeterogeneousAgentServiceOptions['startQueuedFollowUp'];
@@ -283,11 +283,7 @@ export class HeterogeneousAgentService {
   private readonly userId: string;
   private readonly workspaceId?: string;
 
-  constructor(
-    db: LobeChatDatabase,
-    userId: string,
-    options: HeterogeneousAgentServiceOptions = {},
-  ) {
+  constructor(db: NorthCXDatabase, userId: string, options: HeterogeneousAgentServiceOptions = {}) {
     this.db = db;
     this.userId = userId;
     const workspaceId = options.workspaceId;

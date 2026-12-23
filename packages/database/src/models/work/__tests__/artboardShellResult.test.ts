@@ -60,11 +60,11 @@ describe('parseArtboardShellChange', () => {
   it('recognises the CLI path the app hands to an agent', () => {
     const output = 'artboard art_4 · revision 1 · 0 groups · 0 boards';
     for (const program of [
-      '"$LOBEHUB_CLI"',
-      '"${LOBEHUB_CLI}"',
-      '"${LOBEHUB_CLI:-lh}"',
-      '/tmp/app/bin/lobehub',
-      'lobe',
+      '"$NORTHCX_CLI"',
+      '"${NORTHCX_CLI}"',
+      '"${NORTHCX_CLI:-lh}"',
+      '/tmp/app/bin/northcx',
+      'northcx',
     ])
       expect(
         parseArtboardShellChange({
@@ -81,7 +81,7 @@ describe('parseArtboardShellChange', () => {
       `cd /tmp/portal && cat > ops.json <<'EOF'`,
       `[{"type":"addGroup","ref":"gj","group":{"kind":"journey","title":"发现与使用"}}]`,
       'EOF',
-      `LH=\${LOBEHUB_CLI:-lh}; $LH artboard create --title "门户" --ops @ops.json 2>&1 | head -40`,
+      `LH=\${NORTHCX_CLI:-lh}; $LH artboard create --title "门户" --ops @ops.json 2>&1 | head -40`,
     ].join('\n');
 
     expect(
@@ -204,7 +204,7 @@ describe('WorkModel.registerShellArtboardResult', () => {
 
     const work = await new WorkModel(serverDB, userId).registerShellArtboardResult({
       data: {
-        command: `LH=\${LOBEHUB_CLI:-lh}; $LH artboard create --title 门户 --json | head -5`,
+        command: `LH=\${NORTHCX_CLI:-lh}; $LH artboard create --title 门户 --json | head -5`,
         exitCode: 0,
         output: '{\n  "artboard": {\n    "acceptanceId": null,',
       },
@@ -320,7 +320,7 @@ describe('WorkModel.registerShellArtboardResult', () => {
     await model.registerShellArtboardResult({
       ...base,
       data: {
-        command: `"$LOBEHUB_CLI" artboard update ${artboardId} --revision 1 --ops '[]'`,
+        command: `"$NORTHCX_CLI" artboard update ${artboardId} --revision 1 --ops '[]'`,
         exitCode: 0,
         output: line(),
       },

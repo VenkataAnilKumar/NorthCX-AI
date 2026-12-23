@@ -222,7 +222,7 @@ ${'lossless tool result\n'.repeat(100)}
       content: '# Draft',
       name: 'SKILL.md',
       namespace: 'agent',
-      path: './lobe/skills/agent/skills/writer/SKILL.md',
+      path: './northcx/skills/agent/skills/writer/SKILL.md',
       readOnly: false,
       type: 'file',
     });
@@ -230,20 +230,20 @@ ${'lossless tool result\n'.repeat(100)}
       content: '# Final',
       name: 'SKILL.md',
       namespace: 'agent',
-      path: './lobe/skills/agent/skills/writer/SKILL.md',
+      path: './northcx/skills/agent/skills/writer/SKILL.md',
       readOnly: false,
       type: 'file',
     });
 
     const service = new AgentDocumentVfsService(db, userId);
-    const node = await service.write('./lobe/skills/agent/skills/writer/SKILL.md', '# Final', {
+    const node = await service.write('./northcx/skills/agent/skills/writer/SKILL.md', '# Final', {
       agentId: 'agent-1',
     });
 
     expect(mockSkillMount.update).toHaveBeenCalledWith({
       agentId: 'agent-1',
       content: '# Final',
-      path: './lobe/skills/agent/skills/writer/SKILL.md',
+      path: './northcx/skills/agent/skills/writer/SKILL.md',
       topicId: undefined,
     });
     expect(node).toEqual(
@@ -316,7 +316,7 @@ ${'lossless tool result\n'.repeat(100)}
     );
   });
 
-  it.each(['./', './lobe', './lobe/notes.md'])(
+  it.each(['./', './northcx', './northcx/notes.md'])(
     'rejects writes to the reserved path %s',
     async (path) => {
       const service = new AgentDocumentVfsService(db, userId);
@@ -380,7 +380,7 @@ ${'lossless tool result\n'.repeat(100)}
       service.mkdir('./a/b', { agentId: 'agent-1' }, { recursive: true }),
     ).rejects.toThrow('Path segment is not a directory: ./a');
     await expect(
-      service.mkdir('./lobe/skills/agent/skills/x', { agentId: 'agent-1' }),
+      service.mkdir('./northcx/skills/agent/skills/x', { agentId: 'agent-1' }),
     ).rejects.toMatchObject({ code: 'BAD_REQUEST' });
   });
 
@@ -391,7 +391,7 @@ ${'lossless tool result\n'.repeat(100)}
       content: '# New',
       name: 'SKILL.md',
       namespace: 'agent',
-      path: './lobe/skills/agent/skills/writer/SKILL.md',
+      path: './northcx/skills/agent/skills/writer/SKILL.md',
       type: 'file',
     });
 
@@ -399,12 +399,12 @@ ${'lossless tool result\n'.repeat(100)}
     const ctx = { agentId: 'agent-1', topicId: 'topic-1' };
 
     await expect(
-      service.write('./lobe/skills/agent/skills/writer/SKILL.md', '# New', ctx, {
+      service.write('./northcx/skills/agent/skills/writer/SKILL.md', '# New', ctx, {
         createMode: 'must-exist',
       }),
     ).rejects.toMatchObject({ code: 'NOT_FOUND' });
 
-    const node = await service.write('./lobe/skills/agent/skills/writer/SKILL.md', '# New', ctx);
+    const node = await service.write('./northcx/skills/agent/skills/writer/SKILL.md', '# New', ctx);
 
     expect(mockSkillMount.create).toHaveBeenCalledWith({
       agentId: 'agent-1',
@@ -416,12 +416,12 @@ ${'lossless tool result\n'.repeat(100)}
     expect(node).toEqual(expect.objectContaining({ id: expect.stringMatching(/^skills:agent:/) }));
 
     await expect(
-      service.write('./lobe/skills/builtin/skills/lobehub/SKILL.md', 'x', ctx),
+      service.write('./northcx/skills/builtin/skills/northcx/SKILL.md', 'x', ctx),
     ).rejects.toMatchObject({ code: 'FORBIDDEN' });
 
     mockSkillMount.get.mockResolvedValue({ name: 'SKILL.md', namespace: 'agent', type: 'file' });
     await expect(
-      service.write('./lobe/skills/agent/skills/writer/SKILL.md', 'x', ctx, {
+      service.write('./northcx/skills/agent/skills/writer/SKILL.md', 'x', ctx, {
         createMode: 'always-new',
       }),
     ).rejects.toMatchObject({ code: 'CONFLICT' });

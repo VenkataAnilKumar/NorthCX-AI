@@ -65,12 +65,12 @@ const styles = stylex.create({
     borderBlockStartStyle: 'solid',
     borderBlockStartWidth: 1,
     paddingBlock: 12,
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
     fontSize: 12,
   },
   header: {
-    paddingBlock: densityTokens['--lobe-density-card-padding'],
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingBlock: densityTokens['--northcx-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
   iconTile: {
     alignItems: 'center',
@@ -88,7 +88,7 @@ const styles = stylex.create({
     borderBlockStartStyle: 'solid',
     borderBlockStartWidth: 1,
     paddingBlock: 14,
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
   noteIcon: {
     color: cssVar.colorTextTertiary,
@@ -117,7 +117,7 @@ const styles = stylex.create({
     borderBlockEndStyle: 'solid',
     borderBlockEndWidth: 1,
     paddingBlock: 10,
-    paddingInline: densityTokens['--lobe-density-card-padding'],
+    paddingInline: densityTokens['--northcx-density-card-padding'],
   },
   switcherChip: {
     alignItems: 'center',

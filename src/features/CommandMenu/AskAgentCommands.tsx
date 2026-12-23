@@ -35,7 +35,7 @@ const AskAgentCommands = memo(() => {
 
   // Filter agents based on the query after "@"
   const filteredAgents = useMemo(() => {
-    // Lobe AI has its own fixed `@` row, so its list item is left out.
+    // NorthCX AI has its own fixed `@` row, so its list item is left out.
     const agents = allAgents.filter(
       (item) => item.type === 'agent' && item.slug !== INBOX_SESSION_ID,
     );
@@ -63,14 +63,15 @@ const AskAgentCommands = memo(() => {
   if (!isAtMention) return null;
 
   // Check if the default assistant matches the query
-  const showLobeAI = !mentionQuery || inboxTitle.toLowerCase().includes(mentionQuery.toLowerCase());
+  const showNorthCXAI =
+    !mentionQuery || inboxTitle.toLowerCase().includes(mentionQuery.toLowerCase());
 
   return (
     <Command.Group heading={t('cmdk.mentionAgent')}>
       {/* @<default assistant> option */}
-      {showLobeAI && (
+      {showNorthCXAI && (
         <Command.Item
-          value="@lobe-ai"
+          value="@northcx-ai"
           onMouseDown={preventDefault}
           onSelect={() => handleAgentSelect(inboxAgentId, inboxTitle, inboxAvatar)}
         >

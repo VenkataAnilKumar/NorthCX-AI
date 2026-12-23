@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { createTaskRunHooks } from './runHooks';
 
@@ -13,7 +13,7 @@ vi.mock('@/server/services/taskLifecycle', () => ({
 }));
 
 describe('createTaskRunHooks', () => {
-  const db = {} as LobeChatDatabase;
+  const db = {} as NorthCXDatabase;
 
   beforeEach(() => {
     vi.clearAllMocks();

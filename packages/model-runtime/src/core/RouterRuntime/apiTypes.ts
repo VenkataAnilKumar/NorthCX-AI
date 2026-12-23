@@ -1,4 +1,4 @@
-import type { LobeRuntimeAI } from '../BaseAI';
+import type { NorthCXRuntimeAI } from '../BaseAI';
 
 export type ApiType =
   | 'anthropic'
@@ -24,4 +24,4 @@ export type ApiType =
   | 'xiaomimimo'
   | 'zhipu';
 
-export type RuntimeClass = new (options?: any) => LobeRuntimeAI;
+export type RuntimeClass = new (options?: any) => NorthCXRuntimeAI;

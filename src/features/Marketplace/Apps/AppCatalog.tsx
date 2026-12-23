@@ -58,7 +58,7 @@ export default function AppCatalog() {
   const category = isAppCategory(categoryParam) ? categoryParam : undefined;
   const navigate = useCatalogDetailNavigate();
   const summaryOf = useAppSummary();
-  const { apps, lobehubEnabled, loading, refreshing, error, retry } = useMarketplaceApps();
+  const { apps, northcxEnabled, loading, refreshing, error, retry } = useMarketplaceApps();
   const workspace = useActiveWorkspaceId();
   const useFetchConnectors = useToolStore((s) => s.useFetchConnectors);
   const connectorsSync = useFetchConnectors(!!workspace);
@@ -82,7 +82,7 @@ export default function AppCatalog() {
       const isConnected = hasAppConnection(app);
       const home = getAppHome(app);
       const open = () => navigate(home);
-      const inlineTool = getInlineConnectTool(app, lobehubEnabled);
+      const inlineTool = getInlineConnectTool(app, northcxEnabled);
       const label = t('catalog.rowAction', {
         action: isConnected
           ? t('apps.manage')

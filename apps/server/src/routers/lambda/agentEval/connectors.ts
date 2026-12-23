@@ -17,7 +17,7 @@ import { router } from '@/libs/trpc/lambda';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import {
   EvalConnectorBindingError,
-  getLobeBenchForwardingEndpoint,
+  getNorthCXBenchForwardingEndpoint,
 } from '@/server/services/agentEvalConnector';
 import { syncConnectorToolsById } from '@/server/services/connector/sync';
 
@@ -163,8 +163,8 @@ export const evalConnectorRouter = router({
       const { connectorModel } = await ctx.evalConnectorModelsForDataset(input.datasetId);
       if (parseEnvironmentConnectionId(input.id)) {
         try {
-          // A stored connection is always a LobeBench mock route.
-          getLobeBenchForwardingEndpoint(input.mcpServerUrl);
+          // A stored connection is always a NorthCXBench mock route.
+          getNorthCXBenchForwardingEndpoint(input.mcpServerUrl);
           const credentials =
             input.credentials === undefined
               ? undefined

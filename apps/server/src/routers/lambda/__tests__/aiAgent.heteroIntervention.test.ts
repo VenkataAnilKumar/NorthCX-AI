@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { type LobeChatDatabase } from '@northcx/database';
+import { type NorthCXDatabase } from '@northcx/database';
 import { agents, messagePlugins, messages, topics, userSettings } from '@northcx/database/schemas';
 import { getTestDB } from '@northcx/database/test-utils';
 import { AskUserBridge } from '@northcx/heterogeneous-agents/askUser';
@@ -42,7 +42,7 @@ const aiAgentService = vi.hoisted(() => ({
 }));
 
 // Mock getServerDB to return our test database instance
-let testDB: LobeChatDatabase;
+let testDB: NorthCXDatabase;
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
@@ -102,7 +102,7 @@ vi.mock('@/server/services/heterogeneousAgent', () => ({
 }));
 
 describe('aiAgentRouter — remote Human-in-the-loop', () => {
-  let serverDB: LobeChatDatabase;
+  let serverDB: NorthCXDatabase;
   let userId: string;
 
   beforeEach(async () => {
@@ -146,11 +146,11 @@ describe('aiAgentRouter — remote Human-in-the-loop', () => {
     aiAgentRouter.createCaller({
       jwtPayload: { userId },
       oidcAuth: {
-        aud: 'urn:lobehub:hetero-operation',
+        aud: 'urn:northcx:hetero-operation',
         capabilities: ['hetero:intervention:read'],
         exp: Math.floor(Date.now() / 1000) + 3600,
         iat: Math.floor(Date.now() / 1000),
-        iss: 'urn:lobehub:internal',
+        iss: 'urn:northcx:internal',
         jti: `jti-${operationId}`,
         operation_id: operationId,
         purpose: 'hetero-operation',
@@ -198,7 +198,7 @@ describe('aiAgentRouter — remote Human-in-the-loop', () => {
       apiName: 'editFile',
       arguments: '{"path":"/tmp/a"}',
       id: params.messageId,
-      identifier: 'lobe-local-system',
+      identifier: 'northcx-local-system',
       intervention: {
         batchId: params.batchId,
         operationId: params.operationId,
@@ -947,7 +947,7 @@ describe('aiAgentRouter — remote Human-in-the-loop', () => {
         operationId: sourceOperationId,
         principal: {
           policy: {
-            userIntervention: { allowList: ['lobe-web-browsing'], approvalMode: 'manual' },
+            userIntervention: { allowList: ['northcx-web-browsing'], approvalMode: 'manual' },
           },
         },
         status: 'waiting_for_human',
@@ -962,7 +962,7 @@ describe('aiAgentRouter — remote Human-in-the-loop', () => {
       // the user again instead of being blocked as a headless run.
       expect(aiAgentService.execAgent).toHaveBeenCalledWith(
         expect.objectContaining({
-          userInterventionConfig: { allowList: ['lobe-web-browsing'], approvalMode: 'manual' },
+          userInterventionConfig: { allowList: ['northcx-web-browsing'], approvalMode: 'manual' },
         }),
       );
     });
@@ -973,7 +973,7 @@ describe('aiAgentRouter — remote Human-in-the-loop', () => {
         operationId: sourceOperationId,
         principal: {
           policy: {
-            userIntervention: { allowList: ['lobe-web-browsing'], approvalMode: 'allow-list' },
+            userIntervention: { allowList: ['northcx-web-browsing'], approvalMode: 'allow-list' },
           },
         },
         status: 'waiting_for_human',
@@ -986,7 +986,7 @@ describe('aiAgentRouter — remote Human-in-the-loop', () => {
           id: userId,
           tool: {
             humanIntervention: {
-              allowList: ['lobe-web-browsing', 'lobe-local-system____runCommand'],
+              allowList: ['northcx-web-browsing', 'northcx-local-system____runCommand'],
               approvalMode: 'allow-list',
             },
           },
@@ -995,7 +995,7 @@ describe('aiAgentRouter — remote Human-in-the-loop', () => {
           set: {
             tool: {
               humanIntervention: {
-                allowList: ['lobe-web-browsing', 'lobe-local-system____runCommand'],
+                allowList: ['northcx-web-browsing', 'northcx-local-system____runCommand'],
                 approvalMode: 'allow-list',
               },
             },
@@ -1011,7 +1011,7 @@ describe('aiAgentRouter — remote Human-in-the-loop', () => {
       expect(aiAgentService.execAgent).toHaveBeenCalledWith(
         expect.objectContaining({
           userInterventionConfig: {
-            allowList: ['lobe-web-browsing', 'lobe-local-system____runCommand'],
+            allowList: ['northcx-web-browsing', 'northcx-local-system____runCommand'],
             approvalMode: 'allow-list',
           },
         }),
@@ -1075,7 +1075,7 @@ describe('aiAgentRouter — remote Human-in-the-loop', () => {
           id: userId,
           tool: {
             humanIntervention: {
-              allowList: ['lobe-local-system____runCommand'],
+              allowList: ['northcx-local-system____runCommand'],
               approvalMode: 'allow-list',
             },
           },

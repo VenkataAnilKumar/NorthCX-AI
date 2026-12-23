@@ -63,7 +63,7 @@ describe('callback authentication across HTTP delivery and Hono', () => {
       vi.stubGlobal(
         'fetch',
         vi.fn(async (target: string, init: RequestInit) => {
-          expect(new Headers(init.headers).get('x-lobe-callback-signature')).toBeTruthy();
+          expect(new Headers(init.headers).get('x-northcx-callback-signature')).toBeTruthy();
           received = await app.request(target, init);
           payload = await received.json();
           return new Response(null, { status: received.status });
@@ -87,7 +87,7 @@ describe('callback authentication across HTTP delivery and Hono', () => {
     vi.stubGlobal(
       'fetch',
       vi.fn(async (target: string, init: RequestInit) => {
-        expect(new Headers(init.headers).get('x-lobe-callback-signature')).toBeTruthy();
+        expect(new Headers(init.headers).get('x-northcx-callback-signature')).toBeTruthy();
         received = await app.request(target, init);
         return new Response(null, { status: received.status });
       }),
@@ -164,7 +164,7 @@ describe('callback authentication across HTTP delivery and Hono', () => {
     vi.stubEnv('QSTASH_CURRENT_SIGNING_KEY', 'current-test-key');
     vi.stubEnv('QSTASH_NEXT_SIGNING_KEY', 'next-test-key');
     const headers = signInternalCallback(url, body);
-    expect(headers['x-lobe-callback-signature']).toBeTruthy();
+    expect(headers['x-northcx-callback-signature']).toBeTruthy();
     expect(
       await verifyQStashSignature(new Request(url, { body, headers, method: 'POST' }), body),
     ).toBe(true);
@@ -179,7 +179,7 @@ describe('callback authentication across HTTP delivery and Hono', () => {
       let content = body;
       if (change === 'body') content = '{}';
       if (change === 'forged') {
-        headers['x-lobe-callback-signature'] = `${Date.now()}.${'0'.repeat(64)}`;
+        headers['x-northcx-callback-signature'] = `${Date.now()}.${'0'.repeat(64)}`;
       }
       if (change === 'expired') vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 301_000);
       expect(
@@ -203,7 +203,7 @@ describe('callback authentication across HTTP delivery and Hono', () => {
       if (change === 'method') method = 'PUT';
       if (change === 'expired') vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 301_000);
       if (change === 'missing-secret') vi.stubEnv('KEY_VAULTS_SECRET', '');
-      if (change === 'malformed') headers['x-lobe-callback-signature'] = 'invalid';
+      if (change === 'malformed') headers['x-northcx-callback-signature'] = 'invalid';
       if (change === 'partial-qstash') vi.stubEnv('QSTASH_CURRENT_SIGNING_KEY', 'current-test-key');
       expect(
         await verifyQStashSignature(

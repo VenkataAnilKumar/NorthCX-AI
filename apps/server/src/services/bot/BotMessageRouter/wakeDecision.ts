@@ -10,7 +10,7 @@ import {
 import type { BotWakeKind, SignalDecisionVerdict } from '@northcx/types';
 import debug from 'debug';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { recordSignalDecision } from '@/server/services/agentSignal/persistence/recordDecision';
 import { aggregateWakeVerdictsAsync } from '@/server/services/conversationWake/aggregator';
 import { parseBotWakeSettings } from '@/server/services/conversationWake/config';
@@ -60,7 +60,7 @@ import {
 } from '../wake/platformFacts';
 import { buildWakeSignal, type WakeMessageLike } from '../wake/signal';
 
-const log = debug('lobe-server:bot:wake-decision');
+const log = debug('northcx-server:bot:wake-decision');
 
 /** Revision of the bot-wake pipeline recorded on every decision. Bump when the judgement changes. */
 export const BOT_WAKE_PIPELINE_VERSION = 'bot-wake@3';
@@ -218,7 +218,7 @@ export interface BotWakeRecorderOptions {
   botWakeConfig?: BotWakeConfig | null;
   /** Model call for the classifier policy; without it the classifier is not evaluated. */
   classify?: WakeClassify;
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   /**
    * Model call for the duty policy (a message nobody addressed to the bot that falls within its
    * duties); without it, without duties, or with `botWake.duties.mode` off, the bot never steps in
@@ -554,7 +554,7 @@ export const createBotWakeRecorder = (options: BotWakeRecorderOptions): BotWakeR
     const recent = lines ?? [];
     const lastBotLine = recent.findLast((line) => line.isBot && line.authorId === applicationId);
 
-    // The owner is known by their LobeHub name, and by whatever they go by on the platform: the
+    // The owner is known by their NorthCX name, and by whatever they go by on the platform: the
     // name on their earlier lines and on the message being judged.
     const { author } = observation.message;
     const platformNames = [

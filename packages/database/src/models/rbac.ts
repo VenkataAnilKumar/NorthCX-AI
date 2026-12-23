@@ -1,7 +1,7 @@
 import { getWorkspaceRolePermissionCodes, PERSONAL_DEFAULT_PERMISSIONS } from '@northcx/const/rbac';
 import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import type { RoleItem } from '../schemas/rbac';
 import { permissions, rolePermissions, roles, userRoles } from '../schemas/rbac';
@@ -45,9 +45,9 @@ const normalizeScope = (arg: string | RbacScopeOptions | undefined): RbacScopeOp
 
 export class RbacModel {
   private userId: string;
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
 
-  constructor(db: LobeChatDatabase, userId: string) {
+  constructor(db: NorthCXDatabase, userId: string) {
     this.userId = userId;
     this.db = db;
   }
@@ -61,7 +61,7 @@ export class RbacModel {
     userIds,
     workspaceId,
   }: {
-    db: LobeChatDatabase;
+    db: NorthCXDatabase;
     userIds: string[];
     workspaceId: string;
   }) => {
@@ -131,7 +131,7 @@ export class RbacModel {
     userIds,
     workspaceId,
   }: {
-    db: LobeChatDatabase;
+    db: NorthCXDatabase;
     requireMembership?: boolean;
     userIds: string[];
     workspaceId: string;

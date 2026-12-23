@@ -14,11 +14,11 @@ import {
   works,
   workVersions,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { GoalModel } from '../goal';
 import { GoalGraphModel } from '../goalGraph';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'goal-trail-user';
 const otherUserId = 'goal-trail-other';
@@ -143,7 +143,7 @@ describe('GoalGraphModel.listProducedWorkIds', () => {
       .insert(works)
       .values({
         resourceType: 'task',
-        toolIdentifier: 'lobe-task',
+        toolIdentifier: 'northcx-task',
         toolName: 'createTask',
         type: 'task',
         userId,
@@ -154,7 +154,7 @@ describe('GoalGraphModel.listProducedWorkIds', () => {
       .insert(works)
       .values({
         resourceType: 'task',
-        toolIdentifier: 'lobe-task',
+        toolIdentifier: 'northcx-task',
         toolName: 'createTask',
         type: 'task',
         userId,
@@ -166,14 +166,14 @@ describe('GoalGraphModel.listProducedWorkIds', () => {
       .values([
         {
           changeType: 'created',
-          toolIdentifier: 'lobe-task',
+          toolIdentifier: 'northcx-task',
           toolName: 'createTask',
           version: 1,
           workId: producedWork.id,
         },
         {
           changeType: 'created',
-          toolIdentifier: 'lobe-task',
+          toolIdentifier: 'northcx-task',
           toolName: 'createTask',
           version: 1,
           workId: relatedWork.id,

@@ -1,7 +1,7 @@
 import type { TaskItem } from '@northcx/types';
 
 import { TaskModel } from '@/database/models/task';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 export type SubtaskRunnableStatus = 'backlog' | 'paused' | 'failed';
 
@@ -232,7 +232,7 @@ const findCycleMembers = (unplaced: string[], downstream: Map<string, string[]>)
 export class TaskGraphService {
   private taskModel: TaskModel;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.taskModel = new TaskModel(db, userId, workspaceId);
   }
 

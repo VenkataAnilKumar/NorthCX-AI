@@ -29,7 +29,7 @@ describe('Channel soft-delete upgrade from the archived flag', () => {
   let historicalFolder: string;
 
   beforeAll(async () => {
-    historicalFolder = await mkdtemp(path.join(tmpdir(), 'lobe-channel-soft-delete-migration-'));
+    historicalFolder = await mkdtemp(path.join(tmpdir(), 'northcx-channel-soft-delete-migration-'));
     await mkdir(path.join(historicalFolder, 'meta'));
     const last = journal.entries.findIndex(({ tag }) => tag === TAG);
     const entries = journal.entries.slice(0, last);

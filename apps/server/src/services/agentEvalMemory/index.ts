@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import {
   type EvalMemoryFixture,
   type EvalMemoryReference,
@@ -28,7 +28,7 @@ import { EvalMemoryRuntimeService } from './runtime';
 import { attemptWhere } from './where';
 
 type MemoryDatabase =
-  LobeChatDatabase | Parameters<Parameters<LobeChatDatabase['transaction']>[0]>[0];
+  NorthCXDatabase | Parameters<Parameters<NorthCXDatabase['transaction']>[0]>[0];
 
 /** How deep sub-agents may nest inside one attempt (a sub-agent of a sub-agent …). */
 const MAX_SUB_AGENT_DEPTH = 4;
@@ -86,7 +86,7 @@ const assertFixture = (
  */
 export class AgentEvalMemoryService {
   constructor(
-    private readonly db: LobeChatDatabase,
+    private readonly db: NorthCXDatabase,
     private readonly userId: string,
     private readonly workspaceId?: string,
   ) {}

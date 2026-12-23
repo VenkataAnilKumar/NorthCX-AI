@@ -4,10 +4,10 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { messagePlugins, messages, topics, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { MessageModel } from '../../message';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'plugin-lookup-user';
 const otherUserId = 'plugin-lookup-other-user';
@@ -63,7 +63,7 @@ const seedToolMessage = async (args: SeedArgs) => {
     apiName: args.id,
     arguments: args.arguments,
     id: args.id,
-    identifier: args.identifier === undefined ? 'lobe-tool' : args.identifier,
+    identifier: args.identifier === undefined ? 'northcx-tool' : args.identifier,
     intervention: args.intervention,
     state: args.state,
     toolCallId: args.toolCallId === undefined ? `tc-${args.id}` : args.toolCallId,
@@ -136,7 +136,7 @@ describe('MessageModel.findMessagePlugin', () => {
       clientId: undefined,
       error: undefined,
       id: 'plug-full',
-      identifier: 'lobe-tool',
+      identifier: 'northcx-tool',
       intervention: undefined,
       state: { running: true },
       toolCallId: 'tc-full',
@@ -182,7 +182,7 @@ describe('MessageModel.listMessagePluginsByTopic', () => {
 
     expect(rows.map((row) => row.id)).toEqual(['plug-a', 'plug-b']);
     expect(rows[0].metadata).toEqual({ phase: 'first' });
-    expect(rows[0]).toMatchObject({ identifier: 'lobe-tool', type: 'default', userId });
+    expect(rows[0]).toMatchObject({ identifier: 'northcx-tool', type: 'default', userId });
   });
 
   it('breaks createdAt ties by id', async () => {
@@ -364,7 +364,7 @@ describe('MessageModel.listToolCallIndexByTopic', () => {
         apiName: 'plug-approval',
         arguments: '{"question":"approve?"}',
         id: 'plug-approval',
-        identifier: 'lobe-tool',
+        identifier: 'northcx-tool',
         intervention: { status: 'pending' },
         metadata: {
           heterogeneousToolStateOperationId: 'op-1',
@@ -377,7 +377,7 @@ describe('MessageModel.listToolCallIndexByTopic', () => {
       {
         apiName: 'plug-plain',
         id: 'plug-plain',
-        identifier: 'lobe-tool',
+        identifier: 'northcx-tool',
         metadata: {},
         toolCallId: 'tc-plug-plain',
       },
@@ -483,7 +483,7 @@ describe('MessageModel.listMessagePluginsByIds', () => {
     expect(rows[0]).toMatchObject({
       content: 'stdout of a',
       createdAt: new Date('2026-10-01T00:00:01Z'),
-      identifier: 'lobe-tool',
+      identifier: 'northcx-tool',
       state: { done: true },
       type: 'default',
       userId,
@@ -657,7 +657,7 @@ describe('MessageModel.listToolCallIndexByTopic', () => {
   it('carries the run metadata and leaves absent columns undefined', async () => {
     await seedToolMessage({
       id: 'idx-full',
-      identifier: 'lobe-tool',
+      identifier: 'northcx-tool',
       metadata: {
         heterogeneousToolStateOperationId: 'op-hetero',
         heterogeneousToolStateSeq: 4,

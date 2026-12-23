@@ -361,7 +361,7 @@ const AgentViewAllPage = memo(() => {
   );
 
   const filteredItems = useMemo(() => {
-    // Case and spacing are ignored, so "lobeai" still finds "Lobe AI".
+    // Case and spacing are ignored, so "northcxai" still finds "NorthCX AI".
     const fold = (value?: string | null) => value?.toLowerCase().replaceAll(/\s+/g, '') ?? '';
     const query = fold(keyword);
     let matched = query

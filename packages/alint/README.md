@@ -1,8 +1,8 @@
-# LobeHub alint rules
+# NorthCX alint rules
 
 Model-backed lint rules for the judgement calls eslint cannot express. Each rule is a prompt plus a structured-output schema, run per file by [alint](https://github.com/moeru-ai/alint) and cached by file content, so a repeated run over unchanged files costs nothing.
 
-This is Phase 0: the rule set is a private workspace package (`@northcx/alint`) of declarative `rule.alint.toml` files. Rules that prove generic move to `@lobehub/lint` as a published plugin later; repo-specific rules stay here.
+This is Phase 0: the rule set is a private workspace package (`@northcx/alint`) of declarative `rule.alint.toml` files. Rules that prove generic move to `@example/lint` as a published plugin later; repo-specific rules stay here.
 
 ## Rules
 
@@ -73,7 +73,7 @@ precision on CI's DeepSeek provider; both new rules stay at `warn`.
 
 Rules come in two layers, and each layer is registered as its own plugin in `alint.config.toml`:
 
-- **Repo-wide rules** live in `packages/alint/rules` under the `lobehub/` prefix. They state something true of a kind of code wherever it is, for example "browser code imports nothing Node-only" (`no-node-in-browser`).
+- **Repo-wide rules** live in `packages/alint/rules` under the `northcx/` prefix. They state something true of a kind of code wherever it is, for example "browser code imports nothing Node-only" (`no-node-in-browser`).
 - **Package-level rules** live next to the package they describe, in `packages/<pkg>/alint/rules` with their fixtures in `packages/<pkg>/alint/fixtures`, under a prefix of their own (`hetero/` for `heterogeneous-agents`). They encode that package's architecture, for example which of its layers the web app reaches (`agent-layering`), and are only ever scoped to that package.
 
 A per-file rule cannot see an import graph. When a package's boundary matters, pair its package-level rule with a deterministic test of the graph: `heterogeneous-agents` lists its browser entries in `browser-entries.json`; `src/runtimeBoundary.test.ts` walks everything those entries reach and fails on Node built-ins, Node globals such as `Buffer`, or files owned by a Node-only entry, and the root ESLint config reads the same list to reject value imports of any other entry from `src/`.
@@ -84,33 +84,32 @@ To add a package-level rule: register the directory as a plugin in the rule's `[
 
 The twelve security rules combine regressions from actual fixes with other common
 injection and trust-boundary mistakes. They use concrete source-to-sink checks.
-Historical anchors:
+What each was drawn from:
 
-- **SSRF:** [#16601](https://github.com/lobehub/lobehub/pull/16601)
-  (GHSA-53h9-fmjf-frwr) replaced raw fetch for imported skill/image URLs with
+- **SSRF:** an earlier fix (GHSA-53h9-fmjf-frwr) replaced raw fetch for imported skill/image URLs with
   `@northcx/ssrf-safe-fetch`. URL parsing or HTTPS-only validation is insufficient.
   Fixed destinations, administrator configuration, and unknown URL provenance are
   excluded to avoid treating every backend fetch as vulnerable.
 
-- **IDOR:** [#13683](https://github.com/lobehub/lobehub/pull/13683) added target
-  knowledge-base ownership checks; [#16586](https://github.com/lobehub/lobehub/pull/16586)
+- **IDOR:** [#13683](https://github.com/northcx/northcx/pull/13683) added target
+  knowledge-base ownership checks; [#16586](https://github.com/northcx/northcx/pull/16586)
   scoped group-membership deletion. Relation creation must account for both endpoints;
   deleting ownership-scoped junction rows does not require redundant endpoint checks.
   Workspace ownership, fail-closed parent guards, and documented privileged primitives
   are recognized. Cross-file caller authorization still needs human verification.
 
-- **Path traversal:** [#13684](https://github.com/lobehub/lobehub/pull/13684)
-  (GHSA-2g9j-v25c-4j97, temporary-file overwrite) and [#13937](https://github.com/lobehub/lobehub/pull/13937) sanitized
+- **Path traversal:** [#13684](https://github.com/northcx/northcx/pull/13684)
+  (GHSA-2g9j-v25c-4j97, temporary-file overwrite) and [#13937](https://github.com/northcx/northcx/pull/13937) sanitized
   untrusted filenames. `join`/`resolve` alone and bare string-prefix containment are
   unsafe. Flat private temp stores, properly confined nested paths, generated names,
   and filesystem tools with explicit approved-path guards are accepted.
 
-- **HTML artifact XSS-to-RCE:** [#13529](https://github.com/lobehub/lobehub/pull/13529)
+- **HTML artifact XSS-to-RCE:** [#13529](https://github.com/northcx/northcx/pull/13529)
   (GHSA-xq4x-622m-q8fq) introduced HTML sanitization and iframe sandboxing.
   The HTML rule covers the injection entry point; the Electron rule covers the
   privilege boundary that can turn renderer script execution into host execution.
 
-- **Credential disclosure:** [#19452](https://github.com/lobehub/lobehub/pull/19452)
+- **Credential disclosure:** [#19452](https://github.com/northcx/northcx/pull/19452)
   removed credentials from bot inventories and masked detail reads. The secret rule
   distinguishes accidental logging/list disclosure from intentional issuance to
   an authenticated credential owner.

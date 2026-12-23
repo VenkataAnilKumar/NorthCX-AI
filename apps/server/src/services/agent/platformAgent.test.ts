@@ -45,7 +45,7 @@ const definition: PlatformAgentDefinition = {
   model: 'platform-model',
   openingMessage: 'Hi there',
   openingQuestions: ['What can you do?'],
-  plugins: ['lobe-web-browsing'],
+  plugins: ['northcx-web-browsing'],
   provider: 'platform-provider',
   skills: ['builtin-skill', 'platform-skill'],
   systemRole: 'Platform system role',
@@ -92,7 +92,7 @@ describe('overlayPlatformAgentDefinition', () => {
     });
     // Builtin tools pinned, builtin skills turned on; platform skills are not plugins.
     expect(result.plugins).toEqual([
-      'lobe-web-browsing',
+      'northcx-web-browsing',
       { identifier: 'builtin-skill', mode: 'auto' },
     ]);
   });

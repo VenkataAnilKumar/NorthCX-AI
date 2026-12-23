@@ -4,10 +4,10 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { agents, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import { AgentModel } from '../agent';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 
 const userId = 'slug-test-user-id';
 
@@ -82,7 +82,7 @@ describe('AgentModel.updateSlug', () => {
     await serverDB.insert(agents).values({
       id: 'agent-inbox',
       slug: BUILTIN_AGENT_SLUGS.inbox,
-      title: 'Lobe AI',
+      title: 'NorthCX AI',
       userId,
     });
 
@@ -105,7 +105,7 @@ describe('AgentModel.updateSlug', () => {
     await serverDB.insert(agents).values({
       id: 'agent-inbox-noop',
       slug: BUILTIN_AGENT_SLUGS.inbox,
-      title: 'Lobe AI',
+      title: 'NorthCX AI',
       userId,
     });
 

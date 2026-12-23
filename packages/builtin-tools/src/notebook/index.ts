@@ -2,7 +2,7 @@ import { type BuiltinRender } from '@northcx/types';
 
 import CreateDocumentRender from './CreateDocumentRender';
 
-export const NotebookIdentifier = 'lobe-notebook';
+export const NotebookIdentifier = 'northcx-notebook';
 
 export const NotebookApiName = {
   createDocument: 'createDocument',

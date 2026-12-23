@@ -14,7 +14,7 @@ const styles = stylex.create({
   signInPrompt: {
     display: 'flex',
     flexDirection: 'column',
-    gap: densityTokens['--lobe-density-section-gap'],
+    gap: densityTokens['--northcx-density-section-gap'],
     alignItems: 'center',
     justifyContent: 'center',
     padding: '48px',

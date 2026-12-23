@@ -156,7 +156,7 @@ describe('TaskResultBridgeService.deliver', () => {
   it.each(['manual', 'auto-run', 'allow-list'] as const)(
     'preserves %s preferences so creator questions can wait for user input',
     async (approvalMode) => {
-      const intervention = { allowList: ['lobe-task/viewTask'], approvalMode };
+      const intervention = { allowList: ['northcx-task/viewTask'], approvalMode };
       getUserSettings.mockResolvedValue({ tool: { humanIntervention: intervention } });
 
       await new TaskResultBridgeService(db, TEST_USER).deliver(baseParams);

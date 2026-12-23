@@ -2,7 +2,7 @@
 import { TRPCError } from '@trpc/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { GoalRestService } from './goal.service';
 
@@ -84,7 +84,7 @@ const WORKSPACE = 'ws-1';
  */
 describe('GoalRestService creator gate on restart/delete', () => {
   const service = (workspaceId?: string) =>
-    new GoalRestService({} as LobeChatDatabase, CALLER, workspaceId);
+    new GoalRestService({} as NorthCXDatabase, CALLER, workspaceId);
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -145,7 +145,7 @@ describe('GoalRestService combined patch atomicity', () => {
     new GoalRestService(
       {
         transaction: (fn: (tx: unknown) => Promise<unknown>) => fn(TX),
-      } as unknown as LobeChatDatabase,
+      } as unknown as NorthCXDatabase,
       CALLER,
       WORKSPACE,
     );

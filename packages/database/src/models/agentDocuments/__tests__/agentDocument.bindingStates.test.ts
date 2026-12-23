@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { agentDocuments, agents, documents, knowledgeBases, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { NorthCXDatabase } from '../../../type';
 import { AgentDocumentModel } from '../agentDocument';
 
 const userId = 'binding-states-user';
@@ -12,7 +12,7 @@ const otherUserId = 'binding-states-other-user';
 const agentId = 'binding-states-agent';
 const secondAgentId = 'binding-states-agent-2';
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 let model: AgentDocumentModel;
 
 beforeEach(async () => {

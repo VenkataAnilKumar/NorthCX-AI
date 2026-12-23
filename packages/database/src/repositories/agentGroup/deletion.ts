@@ -4,7 +4,7 @@ import { ChatGroupModel } from '../../models/chatGroup';
 import { RESERVED_BUILTIN_AGENT_SLUGS } from '../../models/chatGroup/constants';
 import type { ChatGroupItem, FileItem } from '../../schemas';
 import { agents } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { NorthCXDatabase } from '../../type';
 import {
   type AgentStorageReleaseOptions,
   AgentStorageReleaseRepository,
@@ -25,7 +25,7 @@ type GroupDeletionOptions = Pick<AgentStorageReleaseOptions, 'removeGlobalFile'>
  */
 const deleteOwnedMemberAgents = async (
   scope: AgentGroupScope,
-  executor: LobeChatDatabase,
+  executor: NorthCXDatabase,
   agentIds: string[],
   options: GroupDeletionOptions,
 ): Promise<{ deletedIds: string[]; releasedFiles: FileItem[] }> => {
@@ -69,7 +69,7 @@ export const deleteGroupWithOwnedAgents = async (
   options: GroupDeletionOptions = {},
 ): Promise<{ deletedOwnedAgentIds: string[]; group: ChatGroupItem; releasedFiles: FileItem[] }> =>
   scope.db.transaction(async (trx) => {
-    const executor = trx as LobeChatDatabase;
+    const executor = trx as NorthCXDatabase;
     const groupModel = new ChatGroupModel(executor, scope.userId, scope.workspaceId);
     // Collect BEFORE the delete: the junction rows cascade away with the
     // group, taking the only record of which agents were group-owned.
@@ -94,7 +94,7 @@ export const deleteAllGroupsWithOwnedAgents = async (
   options: GroupDeletionOptions = {},
 ): Promise<{ releasedFiles: FileItem[] }> =>
   scope.db.transaction(async (trx) => {
-    const executor = trx as LobeChatDatabase;
+    const executor = trx as NorthCXDatabase;
     const groupModel = new ChatGroupModel(executor, scope.userId, scope.workspaceId);
     const groupIds = await groupModel.findIdsInScope();
     const ownedAgentIds = await groupModel.findOwnedMemberAgentIds(groupIds);

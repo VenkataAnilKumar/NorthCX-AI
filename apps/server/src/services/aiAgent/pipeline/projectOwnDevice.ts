@@ -1,4 +1,4 @@
-import type { ChatTopicMetadata, LobeAgentAgencyConfig } from '@northcx/types';
+import type { ChatTopicMetadata, NorthCXAgentAgencyConfig } from '@northcx/types';
 import { RequestTrigger } from '@northcx/types';
 
 import { getAgentOwnDevice } from '@/helpers/agentOwnDevice';
@@ -30,7 +30,7 @@ export const projectFallsBackToSandbox = ({
   projectId,
   requestedDeviceId,
 }: {
-  agencyConfig: LobeAgentAgencyConfig | undefined;
+  agencyConfig: NorthCXAgentAgencyConfig | undefined;
   /** The device this turn is already pinned to (directory, topic pin, fixed target). */
   boundDeviceId: string | undefined;
   interactive: boolean;
@@ -65,9 +65,9 @@ export const withProjectSandboxFallback = async (
     shareGate?: unknown;
     trigger?: string;
   },
-  { agencyConfig }: { agencyConfig?: LobeAgentAgencyConfig },
+  { agencyConfig }: { agencyConfig?: NorthCXAgentAgencyConfig },
   turn: { boundDeviceId: string | undefined; projectId: string | undefined; topicId?: string },
-): Promise<LobeAgentAgencyConfig | undefined> => {
+): Promise<NorthCXAgentAgencyConfig | undefined> => {
   const mayFallBack = projectFallsBackToSandbox({
     agencyConfig,
     boundDeviceId: turn.boundDeviceId,

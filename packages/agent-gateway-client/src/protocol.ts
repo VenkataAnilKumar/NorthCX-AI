@@ -42,10 +42,10 @@ export const LLM_RELAY_LEASE_HEADER = 'x-llm-relay-lease';
 export const LLM_RELAY_CHANNEL_PREFIX = 'llmcall:';
 
 /** Request header: the one-shot channel this tab subscribed to for the call. */
-export const LLM_RELAY_CHANNEL_HEADER = 'x-lobe-llm-relay-channel';
+export const LLM_RELAY_CHANNEL_HEADER = 'x-northcx-llm-relay-channel';
 
 /** Request header: this tab's client id (`getLlmRelayClientId`), the call's preferred executor. */
-export const LLM_RELAY_CLIENT_ID_HEADER = 'x-lobe-client-id';
+export const LLM_RELAY_CLIENT_ID_HEADER = 'x-northcx-client-id';
 
 const CHANNEL_NONCE = /^[\w-]{8,64}$/;
 

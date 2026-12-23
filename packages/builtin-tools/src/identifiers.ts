@@ -1,6 +1,6 @@
 import { A2uiManifest } from '@northcx/builtin-tool-a2ui';
 import { AcceptanceEvidenceManifest } from '@northcx/builtin-tool-acceptance-evidence';
-import { LobeActivatorManifest } from '@northcx/builtin-tool-activator';
+import { NorthCXActivatorManifest } from '@northcx/builtin-tool-activator';
 import { AgentBuilderManifest } from '@northcx/builtin-tool-agent-builder';
 import { AgentDocumentsManifest } from '@northcx/builtin-tool-agent-documents';
 import { AgentManagementManifest } from '@northcx/builtin-tool-agent-management';
@@ -29,10 +29,10 @@ import { GroupAgentBuilderManifest } from '@northcx/builtin-tool-group-agent-bui
 import { GroupManagementManifest } from '@northcx/builtin-tool-group-management';
 import { ImageGenerationManifest } from '@northcx/builtin-tool-image-generation';
 import { KnowledgeBaseManifest } from '@northcx/builtin-tool-knowledge-base';
-import { LobeAgentManifest } from '@northcx/builtin-tool-lobe-agent';
 import { LocalSystemManifest } from '@northcx/builtin-tool-local-system';
 import { McpEventsManifest } from '@northcx/builtin-tool-mcp-events';
 import { MemoryManifest } from '@northcx/builtin-tool-memory';
+import { NorthCXAgentManifest } from '@northcx/builtin-tool-northcx-agent';
 import { NotebookManifest } from '@northcx/builtin-tool-notebook';
 import { PageAgentManifest } from '@northcx/builtin-tool-page-agent';
 import { ProjectManifest } from '@northcx/builtin-tool-project';
@@ -88,9 +88,9 @@ export const builtinToolIdentifiers: string[] = [
   agentSignalSkillCuratorManifest.identifier,
   SkillsManifest.identifier,
   SkillStoreManifest.identifier,
-  LobeActivatorManifest.identifier,
+  NorthCXActivatorManifest.identifier,
   WebBrowsingManifest.identifier,
   UserInteractionManifest.identifier,
-  LobeAgentManifest.identifier,
+  NorthCXAgentManifest.identifier,
   VerifyToolManifest.identifier,
 ];

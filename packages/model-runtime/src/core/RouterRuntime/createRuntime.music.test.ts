@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import type { CreateMusicPayload } from '../../types';
-import type { LobeRuntimeAI } from '../BaseAI';
+import type { NorthCXRuntimeAI } from '../BaseAI';
 import { createRouterRuntime } from './createRuntime';
 
 const payload: CreateMusicPayload = { model: 'song-model', params: { prompt: 'a happy song' } };
@@ -11,7 +11,7 @@ describe('createRouterRuntime music', () => {
     const submitKeys: string[] = [];
     const pollKeys: string[] = [];
 
-    class MockMusicRuntime implements LobeRuntimeAI {
+    class MockMusicRuntime implements NorthCXRuntimeAI {
       private apiKey: string;
       constructor({ apiKey }: { apiKey: string }) {
         this.apiKey = apiKey;
@@ -54,7 +54,7 @@ describe('createRouterRuntime music', () => {
   it('forwards the poll options to the channel runtime', async () => {
     const handlePollMusicStatus = vi.fn(async () => ({ status: 'pending' as const }));
 
-    class MockMusicRuntime implements LobeRuntimeAI {
+    class MockMusicRuntime implements NorthCXRuntimeAI {
       handlePollMusicStatus = handlePollMusicStatus;
     }
 
@@ -83,7 +83,7 @@ describe('createRouterRuntime music', () => {
   it('returns the accepting channel as route and polls that pinned channel', async () => {
     const pollKeys: string[] = [];
 
-    class MockMusicRuntime implements LobeRuntimeAI {
+    class MockMusicRuntime implements NorthCXRuntimeAI {
       private apiKey: string;
       constructor({ apiKey }: { apiKey: string }) {
         this.apiKey = apiKey;
@@ -130,7 +130,7 @@ describe('createRouterRuntime music', () => {
   it('submits to the first channel after sorting, without falling back', async () => {
     const submitKeys: string[] = [];
 
-    class MockMusicRuntime implements LobeRuntimeAI {
+    class MockMusicRuntime implements NorthCXRuntimeAI {
       private apiKey: string;
       constructor({ apiKey }: { apiKey: string }) {
         this.apiKey = apiKey;
@@ -169,7 +169,7 @@ describe('createRouterRuntime music', () => {
   it('pins an id-less sorted channel by its position', async () => {
     const pollKeys: string[] = [];
 
-    class MockMusicRuntime implements LobeRuntimeAI {
+    class MockMusicRuntime implements NorthCXRuntimeAI {
       private apiKey: string;
       constructor({ apiKey }: { apiKey: string }) {
         this.apiKey = apiKey;
@@ -209,7 +209,7 @@ describe('createRouterRuntime music', () => {
   it('polls a model-dependent router from the route alone', async () => {
     const pollKeys: string[] = [];
 
-    class MockMusicRuntime implements LobeRuntimeAI {
+    class MockMusicRuntime implements NorthCXRuntimeAI {
       private apiKey: string;
       constructor({ apiKey }: { apiKey: string }) {
         this.apiKey = apiKey;
@@ -257,7 +257,7 @@ describe('createRouterRuntime music', () => {
   });
 
   it('reports the serving channel through onRouteSuccess and onRouteAttempt', async () => {
-    class MockMusicRuntime implements LobeRuntimeAI {
+    class MockMusicRuntime implements NorthCXRuntimeAI {
       createMusic = vi.fn(async () => ({ inferenceId: 'task-1', status: 'pending' as const }));
     }
     const onRouteSuccess = vi.fn();
@@ -293,16 +293,16 @@ describe('createRouterRuntime music', () => {
     );
   });
 
-  it('carries the request trigger so a lobehub route attempt passes the dev context guard', async () => {
+  it('carries the request trigger so a northcx route attempt passes the dev context guard', async () => {
     vi.stubEnv('NODE_ENV', 'development');
     const createMusic = vi.fn(async () => ({ inferenceId: 'task-1', status: 'pending' as const }));
 
-    class MockMusicRuntime implements LobeRuntimeAI {
+    class MockMusicRuntime implements NorthCXRuntimeAI {
       createMusic = createMusic;
     }
 
     const Runtime = createRouterRuntime({
-      id: 'lobehub',
+      id: 'northcx',
       routers: [
         {
           apiType: 'fal',
@@ -326,7 +326,7 @@ describe('createRouterRuntime music', () => {
   });
 
   it('reports runtimes without music support', async () => {
-    class ChatOnlyRuntime implements LobeRuntimeAI {}
+    class ChatOnlyRuntime implements NorthCXRuntimeAI {}
 
     const Runtime = createRouterRuntime({
       id: 'chat-router',

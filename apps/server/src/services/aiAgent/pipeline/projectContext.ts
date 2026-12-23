@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@northcx/database';
+import type { NorthCXDatabase } from '@northcx/database';
 import {
   buildCoordinatorHandoffPrompt,
   buildProjectContextPrompt,
@@ -11,7 +11,7 @@ import { ProjectModel } from '@/database/models/project';
 import type { AgentShareGate } from '../shareGate';
 import { readProjectRunnersContext } from './projectRunners';
 
-const log = debug('lobe-server:ai-agent-service');
+const log = debug('northcx-server:ai-agent-service');
 
 /** Open work is anything a member may still act on. */
 const CLOSED_TASK_STATUSES = new Set(['canceled', 'completed']);
@@ -19,7 +19,7 @@ const CLOSED_TASK_STATUSES = new Set(['canceled', 'completed']);
 const MAX_LISTED_TASKS = 20;
 
 export interface ProjectContextDeps {
-  db: LobeChatDatabase;
+  db: NorthCXDatabase;
   userId: string;
   workspaceId?: string;
 }
@@ -119,7 +119,7 @@ export const buildCoordinatorHandoffContext = async (
 
 /**
  * The same project context for a heterogeneous (CLI) agent's system context,
- * which has no context engine to wrap it and no LobeHub task tools to follow
+ * which has no context engine to wrap it and no NorthCX task tools to follow
  * delegation rules with. It carries the artboard rules instead: a CLI agent
  * reaches the project's artboard only through `lh artboard`.
  */

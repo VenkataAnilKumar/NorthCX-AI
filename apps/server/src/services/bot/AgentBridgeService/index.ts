@@ -5,7 +5,7 @@ import debug from 'debug';
 
 import { TopicModel } from '@/database/models/topic';
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { createAbortError } from '@/server/services/agentRuntime/abort';
 import { AiAgentService } from '@/server/services/aiAgent';
 import { isQueueAgentRuntimeEnabled } from '@/server/services/queue/impls';
@@ -34,7 +34,7 @@ import type {
 } from './types';
 import { isTopicBusyError, safeSideEffect } from './utils';
 
-const log = debug('lobe-server:bot:agent-bridge');
+const log = debug('northcx-server:bot:agent-bridge');
 
 // If the last activity in a bot topic is older than this threshold,
 // create a new topic instead of continuing in the stale one.
@@ -53,7 +53,7 @@ const PG_FOREIGN_KEY_VIOLATION = '23503';
  * Provides real-time feedback via emoji reactions and editable progress messages.
  */
 export class AgentBridgeService {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
   private readonly workspaceId?: string;
 
@@ -227,7 +227,7 @@ export class AgentBridgeService {
     }
   }
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

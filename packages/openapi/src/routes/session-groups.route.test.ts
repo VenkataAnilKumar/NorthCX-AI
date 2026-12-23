@@ -32,10 +32,10 @@ const AGENT = 'agt_r8_folder_owner';
 const STRANGER_AGENT = 'agt_r8_folder_stranger';
 
 const KEYS = {
-  chatOnly: 'sk-lh-r8folderchatonly',
-  ownerRead: 'sk-lh-r8folderownerrea',
-  ownerWrite: 'sk-lh-r8folderownerwri',
-  stranger: 'sk-lh-r8folderstranger',
+  chatOnly: 'sk-ncx-r8folderchatonly',
+  ownerRead: 'sk-ncx-r8folderownerrea',
+  ownerWrite: 'sk-ncx-r8folderownerwri',
+  stranger: 'sk-ncx-r8folderstranger',
 } as const;
 
 const create = (body: Record<string, unknown>, key: string = KEYS.ownerWrite) =>

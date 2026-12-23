@@ -6,7 +6,7 @@ export const SkillsIdentifier = 'builtin-skills';
  * renders, inspectors, executors, the server runtime and every identifier match
  * accept both, while everything new is written as {@link SkillsIdentifier}.
  */
-export const LegacySkillsIdentifier = 'lobe-skills';
+export const LegacySkillsIdentifier = 'northcx-skills';
 
 /** Whether a tool identifier names the skills tool, under its current or legacy id. */
 export const isSkillsIdentifier = (identifier: unknown): boolean =>

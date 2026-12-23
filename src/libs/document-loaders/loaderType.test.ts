@@ -30,7 +30,7 @@ describe('getChunkingLoaderType', () => {
 });
 
 describe('isChunkingSupported', () => {
-  // https://github.com/lobehub/lobehub/issues/19620
+  // https://github.com/northcx/northcx/issues/19620
   it('rejects unknown extensions even when the MIME type is generic or empty', () => {
     expect(isChunkingSupported({ fileType: 'application/octet-stream', name: 'a.dwg' })).toBe(
       false,

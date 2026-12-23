@@ -174,8 +174,8 @@ const ASK_USER_QUESTION_IDENTIFIERS = new Set([
   'cursor',
   'devin',
   'droid',
-  'lobe-agent',
-  'lobe-user-interaction',
+  'northcx-agent',
+  'northcx-user-interaction',
   'qoder',
 ]);
 
@@ -200,7 +200,7 @@ export const classifyToolInterventionPresentation = (
   // Keep ordinary approval semantics, but require the card: a batch or push
   // action would skip secret entry or the review of the exact device grant.
   if (
-    identifier === 'lobe-creds' &&
+    identifier === 'northcx-creds' &&
     (apiName === 'requestCredsInput' || apiName === 'authorizeDeviceCredential')
   ) {
     return { interactionKind: 'tool_approval', surface: 'form' };

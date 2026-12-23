@@ -3,14 +3,14 @@ import { ModelProvider } from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { GithubModelCard } from './index';
-import { LobeGithubAI, params } from './index';
+import { NorthCXGithubAI, params } from './index';
 
 // Custom feature tests
-describe('LobeGithubAI - custom features', () => {
-  let instance: InstanceType<typeof LobeGithubAI>;
+describe('NorthCXGithubAI - custom features', () => {
+  let instance: InstanceType<typeof NorthCXGithubAI>;
 
   beforeEach(() => {
-    instance = new LobeGithubAI({ apiKey: 'test_api_key' });
+    instance = new NorthCXGithubAI({ apiKey: 'test_api_key' });
     vi.spyOn(instance['client'].chat.completions, 'create').mockResolvedValue(
       new ReadableStream() as any,
     );

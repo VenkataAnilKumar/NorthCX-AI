@@ -1,6 +1,6 @@
 /**
  * One-off cleanup of `files` rows (and their stored objects) that the storage
- * leaks of lobehub/lobehub#23571 left behind: rows the user can no longer see or
+ * leaks of northcx/northcx#23571 left behind: rows the user can no longer see or
  * delete, that nothing live references, yet still count toward storage usage.
  *
  * Categories (see `OrphanedStorageRepository` for the exact checks):
@@ -51,7 +51,7 @@ import {
   type OrphanTally,
 } from '../../packages/database/src/repositories/orphanedStorage';
 import * as schema from '../../packages/database/src/schemas';
-import type { LobeChatDatabase } from '../../packages/database/src/type';
+import type { NorthCXDatabase } from '../../packages/database/src/type';
 
 export interface CleanupOptions {
   batchSize: number;
@@ -88,7 +88,7 @@ const addTally = (
 };
 
 export const cleanupOrphanedStorage = async (
-  db: LobeChatDatabase,
+  db: NorthCXDatabase,
   objectStore: ObjectStore,
   options: CleanupOptions,
   log: (line: object) => void = () => {},
@@ -223,7 +223,7 @@ const main = async () => {
 
   const pool = new pg.Pool({ connectionString });
   try {
-    const db = drizzle(pool, { schema }) as unknown as LobeChatDatabase;
+    const db = drizzle(pool, { schema }) as unknown as NorthCXDatabase;
     const result = await cleanupOrphanedStorage(db, new FileS3(), options, (line) =>
       console.log(JSON.stringify(line)),
     );

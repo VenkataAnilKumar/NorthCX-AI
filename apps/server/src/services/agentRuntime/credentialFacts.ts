@@ -1,6 +1,6 @@
 import { CredsApiName, CredsIdentifier } from '@northcx/builtin-tool-creds';
 import { GroupManagementIdentifier } from '@northcx/builtin-tool-group-management';
-import { LobeAgentIdentifier } from '@northcx/builtin-tool-lobe-agent';
+import { NorthCXAgentIdentifier } from '@northcx/builtin-tool-northcx-agent';
 
 /**
  * Creds APIs that change what the credential list contains.
@@ -18,7 +18,7 @@ const MUTATING_API_NAMES = new Set<string>([
  * snapshot, so a credential it saves clears only its own — nothing tells this
  * run what the nested one did. Assume the worst and read the list live again.
  */
-const NESTED_RUN_IDENTIFIERS = new Set<string>([GroupManagementIdentifier, LobeAgentIdentifier]);
+const NESTED_RUN_IDENTIFIERS = new Set<string>([GroupManagementIdentifier, NorthCXAgentIdentifier]);
 
 interface ToolCallRef {
   apiName?: string;

@@ -17,7 +17,7 @@ import type {
   UnlinkedMessageContext,
 } from '../../types';
 
-const log = debug('lobe-server:messenger:slack');
+const log = debug('northcx-server:messenger:slack');
 
 /**
  * Application prefix on Slack `action_id`s so we can distinguish OUR buttons
@@ -440,7 +440,7 @@ export class MessengerSlackBinder implements MessengerPlatformBinder {
   /**
    * Channel-mention link flow: post an ephemeral, anchored in the mention's
    * thread, that only the mentioner sees. Used when an unlinked user pings
-   * `@LobeHub` in a public channel — we want them to get the verify-im URL
+   * `@NorthCX` in a public channel — we want them to get the verify-im URL
    * without leaking it to the rest of the channel.
    */
   async replyEphemeral(params: {

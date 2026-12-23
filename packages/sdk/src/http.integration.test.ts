@@ -11,7 +11,7 @@ import { runInNewContext } from 'node:vm';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { createLobeHub, LobeHubTimeoutError } from './index';
+import { createNorthCX, NorthCXTimeoutError } from './index';
 
 interface Seen {
   body: string;
@@ -125,9 +125,9 @@ afterAll(() => {
 
 describe('over real HTTP', () => {
   it('resends a keyed POST with its body and the workspace / idempotency headers', async () => {
-    const lobehub = createLobeHub({ apiKey: 'sk-lh-it', baseURL, workspaceId: 'ws_it' });
+    const northcx = createNorthCX({ apiKey: 'sk-ncx-it', baseURL, workspaceId: 'ws_it' });
 
-    const { data, error } = await lobehub.agents.create({
+    const { data, error } = await northcx.agents.create({
       body: { title: 'Retried' },
       idempotencyKey: 'it-key',
     });
@@ -140,39 +140,39 @@ describe('over real HTTP', () => {
       expect(JSON.parse(post.body)).toEqual({ title: 'Retried' });
       expect(post.headers['idempotency-key']).toBe('it-key');
       expect(post.headers['x-workspace-id']).toBe('ws_it');
-      expect(post.headers.authorization).toBe('Bearer sk-lh-it');
+      expect(post.headers.authorization).toBe('Bearer sk-ncx-it');
     }
   });
 
   it('paginates across real responses', async () => {
-    const lobehub = createLobeHub({ apiKey: 'k', baseURL });
+    const northcx = createNorthCX({ apiKey: 'k', baseURL });
     const ids: string[] = [];
-    for await (const agent of lobehub.paginate(lobehub.agents.list)) ids.push(agent.id);
+    for await (const agent of northcx.paginate(northcx.agents.list)) ids.push(agent.id);
     expect(ids).toEqual(['a1', 'a2']);
   });
 
   it('times out a request whose headers never arrive', async () => {
-    const lobehub = createLobeHub({ apiKey: 'k', baseURL, maxRetries: 0, timeout: 50 });
-    const { error } = await lobehub.topics.list();
-    expect(error).toBeInstanceOf(LobeHubTimeoutError);
+    const northcx = createNorthCX({ apiKey: 'k', baseURL, maxRetries: 0, timeout: 50 });
+    const { error } = await northcx.topics.list();
+    expect(error).toBeInstanceOf(NorthCXTimeoutError);
   });
 
   it('streams server-sent events as they are written', async () => {
-    const lobehub = createLobeHub({ apiKey: 'k', baseURL });
+    const northcx = createNorthCX({ apiKey: 'k', baseURL });
     let text = '';
-    for await (const event of lobehub.responses.stream({ input: 'hi', model: 'agt_1' })) {
+    for await (const event of northcx.responses.stream({ input: 'hi', model: 'agt_1' })) {
       if (event.type === 'response.output_text.delta') text += event.delta;
     }
     expect(text).toBe('Hi there');
   });
 
   it('closes a stream mid-body on abort() and on the caller signal', async () => {
-    const lobehub = createLobeHub({ apiKey: 'k', baseURL });
+    const northcx = createNorthCX({ apiKey: 'k', baseURL });
 
     for (const cancel of ['abort', 'signal'] as const) {
       endlessClosed = false;
       const caller = new AbortController();
-      const stream = lobehub.responses.stream(
+      const stream = northcx.responses.stream(
         { input: 'endless', model: 'agt_1' },
         { signal: caller.signal },
       );
@@ -193,13 +193,13 @@ describe('over real HTTP', () => {
   // Node drops a collected `Request`'s link to the signal it was built with,
   // so nothing the SDK holds only through that request may carry the abort.
   it('still closes a stream once the request object has been garbage-collected', async () => {
-    const lobehub = createLobeHub({ apiKey: 'k', baseURL });
+    const northcx = createNorthCX({ apiKey: 'k', baseURL });
     const collectGarbage = exposeGarbageCollector();
 
     for (const cancel of ['abort', 'signal'] as const) {
       endlessClosed = false;
       const caller = new AbortController();
-      const stream = lobehub.responses.stream(
+      const stream = northcx.responses.stream(
         { input: 'endless', model: 'agt_1' },
         { signal: caller.signal },
       );
@@ -223,9 +223,9 @@ describe('over real HTTP', () => {
   });
 
   it('uploads multipart form data', async () => {
-    const lobehub = createLobeHub({ apiKey: 'k', baseURL, throwOnError: true });
+    const northcx = createNorthCX({ apiKey: 'k', baseURL, throwOnError: true });
 
-    const { data } = await lobehub.files.upload(Buffer.from('real bytes'), { name: 'real.txt' });
+    const { data } = await northcx.files.upload(Buffer.from('real bytes'), { name: 'real.txt' });
 
     expect(data.data.file.id).toBe('file_1');
     const upload = seen.findLast((entry) => entry.url === '/api/v1/files')!;
@@ -234,9 +234,9 @@ describe('over real HTTP', () => {
     expect(upload.body).toContain('real bytes');
   });
 
-  it('surfaces a real error answer as LobeHubAPIError', async () => {
-    const lobehub = createLobeHub({ apiKey: 'k', baseURL });
-    const { error } = await lobehub.users.me();
+  it('surfaces a real error answer as NorthCXAPIError', async () => {
+    const northcx = createNorthCX({ apiKey: 'k', baseURL });
+    const { error } = await northcx.users.me();
     expect(error).toMatchObject({ code: 'not_found', requestId: 'req_x', status: 404 });
   });
 });

@@ -1,7 +1,7 @@
 name = "no-inferred-schema-types"
 builtInAgent = "basic-structured"
 instruction = """
-You are reviewing one TypeScript file from LobeHub that is NOT a database schema file (`packages/database/src/schemas/**` is out of scope).
+You are reviewing one TypeScript file from NorthCX that is NOT a database schema file (`packages/database/src/schemas/**` is out of scope).
 
 Team rule, from the owner's review rejection of `diff?: typeof userPersonaDocumentHistories.$inferSelect; document: typeof userPersonaDocuments.$inferSelect;`: "这种写法不对，应该都换成放在 types 包里面的导入，而不是用 db schema。"
 

@@ -1,4 +1,4 @@
-import type * as LobechatConstModule from '@northcx/const';
+import type * as NorthCXConstModule from '@northcx/const';
 import { getWorktreeModeKey } from '@northcx/types';
 import type { TFunction } from 'i18next';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -25,7 +25,7 @@ import {
 } from './prepareSend';
 
 vi.mock('@northcx/const', async (importOriginal) => ({
-  ...(await importOriginal<typeof LobechatConstModule>()),
+  ...(await importOriginal<typeof NorthCXConstModule>()),
   isDesktop: true,
 }));
 
@@ -65,8 +65,8 @@ const target: DraftGitTarget = {
   deviceId: 'dev-1',
   isGithub: true,
   keyDeviceId: 'dev-1',
-  path: '/code/lobehub',
-  sourcePath: '/code/lobehub',
+  path: '/code/northcx',
+  sourcePath: '/code/northcx',
 };
 const context = { agentId: 'agent-1', topicId: null };
 
@@ -96,7 +96,7 @@ beforeEach(() => {
   setWorktreeMode(false);
   vi.mocked(gitService.getGitBranch).mockResolvedValue({ branch: 'main' });
   vi.mocked(gitService.listGitWorktrees).mockResolvedValue([
-    { current: true, path: '/code/lobehub', branch: 'main' },
+    { current: true, path: '/code/northcx', branch: 'main' },
   ]);
   vi.mocked(gitService.listGitBranches).mockResolvedValue([
     { current: true, name: 'main' },
@@ -180,7 +180,7 @@ describe('prepareDraftGitSend — snapshot taken at send time', () => {
       ok: true,
     });
     expect(gitService.checkoutGitBranch).toHaveBeenCalledWith(
-      expect.objectContaining({ branch: 'feat', path: '/code/lobehub' }),
+      expect.objectContaining({ branch: 'feat', path: '/code/northcx' }),
     );
   });
 });
@@ -206,7 +206,7 @@ describe('prepareDraftGitSend — switch in place', () => {
     expect(gitService.checkoutGitBranch).toHaveBeenCalledWith({
       branch: 'feat',
       deviceId: 'dev-1',
-      path: '/code/lobehub',
+      path: '/code/northcx',
     });
     expect(getDraftBranch(draftBranchKey(target))).toBeUndefined();
   });
@@ -280,7 +280,7 @@ describe('prepareDraftGitSend — switch in place', () => {
   it('cuts a named branch from a branch another worktree holds', async () => {
     pick('feat');
     vi.mocked(gitService.listGitWorktrees).mockResolvedValue([
-      { branch: 'main', current: true, path: '/code/lobehub' },
+      { branch: 'main', current: true, path: '/code/northcx' },
       { branch: 'feat', current: false, path: '/wt/feat' },
     ]);
     vi.mocked(gitService.checkoutGitBranch).mockResolvedValue({
@@ -288,7 +288,7 @@ describe('prepareDraftGitSend — switch in place', () => {
       success: true,
     });
     const p = prompts();
-    p.askBranchName.mockResolvedValue('lobehub/mine');
+    p.askBranchName.mockResolvedValue('northcx/mine');
 
     expect(await prepareDraftGitSend(context, { prompts: p, t })).toEqual({
       acted: true,
@@ -299,10 +299,10 @@ describe('prepareDraftGitSend — switch in place', () => {
     );
     expect(p.askBranchName.mock.calls[0][0].defaultName).toMatch(/\//);
     expect(gitService.checkoutGitBranch).toHaveBeenCalledWith({
-      branch: 'lobehub/mine',
+      branch: 'northcx/mine',
       create: true,
       deviceId: 'dev-1',
-      path: '/code/lobehub',
+      path: '/code/northcx',
       startPoint: 'feat',
     });
   });
@@ -349,9 +349,9 @@ describe('prepareDraftGitSend — new worktree', () => {
       firstSendWorktree: {
         baseBranch: 'feat',
         deviceId: 'dev-1',
-        path: '/code/lobehub',
+        path: '/code/northcx',
         repoType: 'github',
-        sourcePath: '/code/lobehub',
+        sourcePath: '/code/northcx',
       },
       ok: true,
       onMessagePersisted: expect.any(Function),

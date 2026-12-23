@@ -15,7 +15,7 @@ import {
   signals,
   users,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import type * as AgentIdentityProviders from '../providers';
 
@@ -29,13 +29,13 @@ import type * as AgentIdentityProviders from '../providers';
  *
  * Only two things are faked, and both are named:
  *  - the Agent Mail **SaaS** behind provisioning (a loopback server, because the
- *    lobe.id tenant key is an operations prerequisite this environment lacks);
+ *    mail.example.com tenant key is an operations prerequisite this environment lacks);
  *  - `AiAgentService`, whose `execAgent` would otherwise call an LLM. The waker
  *    itself is real — the fake records the call the waker makes, which is what
  *    proves the wake is stamped `trigger: inbox` on the account's owner.
  */
 
-const holder = vi.hoisted(() => ({ db: undefined as unknown as LobeChatDatabase }));
+const holder = vi.hoisted(() => ({ db: undefined as unknown as NorthCXDatabase }));
 
 vi.mock('@/database/core/db-adaptor', () => ({
   getServerDB: async () => holder.db,
@@ -103,7 +103,7 @@ vi.mock('../providers', async (importOriginal) => {
 
 const { default: agentApp } = await import('@/server/router-hono/agent');
 
-const serverDB: LobeChatDatabase = await getTestDB();
+const serverDB: NorthCXDatabase = await getTestDB();
 holder.db = serverDB;
 
 const userId = 'agent-inbound-chain-user';
@@ -115,7 +115,7 @@ const inboundBody = (overrides: { address?: string; messageId?: string; eventId?
     createdAt: '2026-10-02T12:00:00.000Z',
     data: {
       inbox: {
-        address: overrides.address ?? 'toby-agent@lobe.id',
+        address: overrides.address ?? 'toby-agent@mail.example.com',
         clientId: 'cli_chain',
         id: 'inb_chain',
       },
@@ -131,7 +131,7 @@ const mailDetail = (text: string, id = 'msg_in_chain') => ({
   cc: [],
   codes: [],
   direction: 'inbound' as const,
-  envelope: { from: 'login@service.com', to: 'toby-agent@lobe.id' },
+  envelope: { from: 'login@service.com', to: 'toby-agent@mail.example.com' },
   error: null,
   from: { address: 'login@service.com', name: 'Service' },
   html: null,
@@ -149,7 +149,7 @@ const mailDetail = (text: string, id = 'msg_in_chain') => ({
   status: 'received',
   subject: 'Your verification code',
   text,
-  to: [{ address: 'toby-agent@lobe.id' }],
+  to: [{ address: 'toby-agent@mail.example.com' }],
 });
 
 let mockServer: ReturnType<typeof createServer>;
@@ -170,7 +170,11 @@ beforeAll(async () => {
       };
 
       if (method === 'POST' && pathname === '/v1/inboxes')
-        return json(200, { address: 'toby-agent@lobe.id', clientId: 'cli_chain', id: 'inb_chain' });
+        return json(200, {
+          address: 'toby-agent@mail.example.com',
+          clientId: 'cli_chain',
+          id: 'inb_chain',
+        });
       if (method === 'POST' && pathname === '/v1/webhooks')
         return json(200, { id: 'wh_chain', secret: WEBHOOK_SECRET, url: 'http://127.0.0.1/hook' });
       const messageMatch = /^\/v1\/messages\/([^/]+)$/.exec(pathname);
@@ -374,7 +378,10 @@ describe('Agent inbound webhook — end to end over the real route', () => {
     expect(unknownProvider.status).toBe(404);
 
     // 7. A signed delivery for an address with no account cannot be routed.
-    const unroutedBody = inboundBody({ address: 'nobody@lobe.id', messageId: 'msg_other' });
+    const unroutedBody = inboundBody({
+      address: 'nobody@mail.example.com',
+      messageId: 'msg_other',
+    });
     const unrouted = await post('agent-mail', unroutedBody, signedHeaders(unroutedBody));
     const unroutedJson = await unrouted.json();
     transcript.push(
@@ -503,7 +510,7 @@ describe('Agent inbound webhook — end to end over the real route', () => {
               providerMessageId: 'msg_race',
               receivedAt: new Date(),
               text: 'race',
-              to: 'toby-agent@lobe.id',
+              to: 'toby-agent@mail.example.com',
             },
             outcome: 'delivered',
           }),
@@ -536,7 +543,7 @@ describe('Agent inbound webhook — end to end over the real route', () => {
             providerMessageId: 'msg_throws',
             receivedAt: new Date(),
             text: 'x',
-            to: 'toby-agent@lobe.id',
+            to: 'toby-agent@mail.example.com',
           },
           outcome: 'delivered',
         }),
@@ -613,12 +620,12 @@ describe('Agent inbound webhook — end to end over the real route', () => {
               cc: [],
               references: [],
               replyTo: [],
-              to: [{ address: 'toby-agent@lobe.id' }],
+              to: [{ address: 'toby-agent@mail.example.com' }],
             },
             providerMessageId: 'msg_photo_only',
             receivedAt: new Date(),
             text: '',
-            to: 'toby-agent@lobe.id',
+            to: 'toby-agent@mail.example.com',
           },
           outcome: 'delivered',
         }),

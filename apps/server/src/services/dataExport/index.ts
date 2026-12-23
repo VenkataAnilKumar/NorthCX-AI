@@ -8,7 +8,7 @@ import { AsyncTaskModel } from '@/database/models/asyncTask';
 import { DrizzleMigrationModel } from '@/database/models/drizzleMigration';
 import { DataExporterRepos } from '@/database/repositories/dataExporter';
 import type { AsyncTaskSelectItem } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 import { FileService } from '@/server/services/file';
 
 import { serializeDataExport } from './serialize';
@@ -89,12 +89,12 @@ export const getDataExportFileName = (createdAt: Date) =>
  * files and their tasks are removed.
  */
 export class DataExportService {
-  private db: LobeChatDatabase;
+  private db: NorthCXDatabase;
   private taskModel: AsyncTaskModel;
   private userId: string;
   private workspaceId?: string;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;

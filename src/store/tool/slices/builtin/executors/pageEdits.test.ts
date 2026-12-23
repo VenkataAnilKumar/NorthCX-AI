@@ -21,7 +21,7 @@ const { pageAgentHookExecutor, withPageEditHooks } = await import('./pageEdits')
 
 const call = (overrides: Partial<ToolHookContext> = {}): ToolHookContext => ({
   apiName: 'runCommand',
-  identifier: 'lobe-cloud-sandbox',
+  identifier: 'northcx-cloud-sandbox',
   params: { command: 'cat /mnt/page/doc.xml' },
   toolCallId: 'call_1',
   topicId: 'tpc_page',
@@ -31,7 +31,7 @@ const call = (overrides: Partial<ToolHookContext> = {}): ToolHookContext => ({
 const sandboxExecutor = {
   getApiNames: () => ['runCommand'],
   hasApi: () => true,
-  identifier: 'lobe-cloud-sandbox',
+  identifier: 'northcx-cloud-sandbox',
   invoke: vi.fn(),
   onAfterCall: vi.fn(),
 };
@@ -111,7 +111,7 @@ describe('page edit hooks', () => {
 
   it('tracks the page agent full rewrite through its hook-only executor', async () => {
     await pageAgentHookExecutor.onBeforeCall!(
-      call({ apiName: 'initPage', identifier: 'lobe-page-agent' }),
+      call({ apiName: 'initPage', identifier: 'northcx-page-agent' }),
     );
 
     expect(documentState.beginAgentEdit).toHaveBeenCalledWith('doc_1');

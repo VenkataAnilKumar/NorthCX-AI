@@ -44,7 +44,7 @@ describe('clarification draft storage', () => {
   });
 
   it('treats an unreadable entry as no draft', () => {
-    window.localStorage.setItem('lobechat:clarification:draft:v1:goal:g1:d1', '{not json');
+    window.localStorage.setItem('northcx:clarification:draft:v1:goal:g1:d1', '{not json');
 
     expect(readClarificationDraft('goal:g1:d1')).toBeUndefined();
   });

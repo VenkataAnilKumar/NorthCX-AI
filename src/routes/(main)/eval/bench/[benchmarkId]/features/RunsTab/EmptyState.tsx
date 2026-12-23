@@ -34,7 +34,7 @@ const styles = createStaticStyles(({ css }) => ({
 }));
 
 interface EmptyStateProps {
-  /** The button text; a Lobe Bench benchmark starts an experiment rather than a run. */
+  /** The button text; a NorthCX Bench benchmark starts an experiment rather than a run. */
   createLabel?: string;
   onCreate: () => void;
 }

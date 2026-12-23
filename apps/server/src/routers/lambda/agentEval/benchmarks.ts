@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { router } from '@/libs/trpc/lambda';
 
 import { assertNewBenchmarkStandard, keepBenchmarkStandard } from './benchmarkStandard';
-import { prepareBenchmarkDeletion } from './lobeBenchMembership';
+import { prepareBenchmarkDeletion } from './northcxBenchMembership';
 import { agentEvalProcedure, agentEvalProcedureWrite } from './procedures';
 
 export const benchmarkRouter = router({

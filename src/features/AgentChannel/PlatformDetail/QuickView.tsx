@@ -22,7 +22,7 @@ import {
 } from './previewModel';
 
 // Discord's own brand colour, used only on the marks that identify its messages.
-// lobe-design-ignore LOBE-RAW-COLOR: platform brand colour
+// northcx-design-ignore NORTHCX-RAW-COLOR: platform brand colour
 const DISCORD_BLURPLE = '#5865F2';
 
 const styles = stylex.create({
@@ -33,7 +33,7 @@ const styles = stylex.create({
     fontSize: 13,
     lineHeight: 1.6,
     paddingBlock: 8,
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
     wordBreak: 'break-word',
   },
   mention: {
@@ -42,7 +42,7 @@ const styles = stylex.create({
   appTag: {
     backgroundColor: DISCORD_BLURPLE,
     borderRadius: 3,
-    color: '#fff', // lobe-design-ignore LOBE-RAW-COLOR: text on the platform's brand tag
+    color: '#fff', // northcx-design-ignore NORTHCX-RAW-COLOR: text on the platform's brand tag
     fontSize: 10,
     fontWeight: 600,
     lineHeight: '14px',
@@ -56,7 +56,7 @@ const styles = stylex.create({
     color: cssVar.colorTextSecondary,
     display: 'flex',
     flexShrink: 0,
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     fontWeight: 600,
     height: 36,
     justifyContent: 'center',
@@ -64,7 +64,7 @@ const styles = stylex.create({
   },
   discordBody: {
     color: cssVar.colorText,
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     lineHeight: 1.5,
     wordBreak: 'break-word',
   },
@@ -76,7 +76,7 @@ const styles = stylex.create({
   },
   discordName: {
     color: cssVar.colorText,
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--northcx-density-font-size'],
     fontWeight: 600,
   },
   mono: {
@@ -101,7 +101,7 @@ const styles = stylex.create({
     fontFamily: cssVar.fontFamilyCode,
     fontSize: 12,
     paddingBlock: 6,
-    paddingInline: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--northcx-density-content-gap'],
   },
 });
 

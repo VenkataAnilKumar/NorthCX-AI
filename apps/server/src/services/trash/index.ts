@@ -18,7 +18,7 @@ import { AgentDocumentModel } from '@/database/models/agentDocuments';
 import { TopicModel } from '@/database/models/topic';
 import { TrashModel } from '@/database/models/trash';
 import type { TrashItemRow } from '@/database/schemas';
-import type { LobeChatDatabase, Transaction } from '@/database/type';
+import type { NorthCXDatabase, Transaction } from '@/database/type';
 import type { SoftDeleteOptions } from '@/database/utils/softDelete';
 import { AgentDocumentVfsService } from '@/server/services/agentDocumentVfs';
 import { AgentDocumentVfsError } from '@/server/services/agentDocumentVfs/errors';
@@ -41,7 +41,7 @@ import {
   TrashRestoreError,
 } from './handlers';
 
-const log = debug('lobe-server:trash');
+const log = debug('northcx-server:trash');
 
 export { TrashRestoreError } from './handlers';
 
@@ -82,7 +82,7 @@ export const trashTasksInTransaction = async (
   scope: { userId: string; workspaceId?: string },
   targets: TaskTrashTarget[],
 ): Promise<string[]> => {
-  const db = tx as unknown as LobeChatDatabase;
+  const db = tx as unknown as NorthCXDatabase;
   const deletedAt = new Date();
   const cascades = await softDeleteTasks(
     { db, userId: scope.userId, workspaceId: scope.workspaceId },
@@ -107,13 +107,13 @@ export const trashTasksInTransaction = async (
  * never leave rows hidden but unlisted.
  */
 export class TrashService {
-  private readonly db: LobeChatDatabase;
+  private readonly db: NorthCXDatabase;
   private readonly userId: string;
   private readonly workspaceId?: string;
   private readonly trashModel: TrashModel;
   private fileServiceInstance?: FileService;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.db = db;
     this.userId = userId;
     this.workspaceId = workspaceId;
@@ -130,7 +130,7 @@ export class TrashService {
     return this.fileServiceInstance;
   }
 
-  private ctx = (db: LobeChatDatabase = this.db): TrashHandlerContext => {
+  private ctx = (db: NorthCXDatabase = this.db): TrashHandlerContext => {
     const getFileService = () => this.fileService;
     return {
       db,
@@ -155,7 +155,7 @@ export class TrashService {
     const removedTopics: string[] = [];
     const removedAgents: string[] = [];
     const result = await this.db.transaction(async (tx) => {
-      const db = tx as unknown as LobeChatDatabase;
+      const db = tx as unknown as NorthCXDatabase;
       const produced = await run(this.ctx(db));
       const cascades = (Array.isArray(produced) ? produced : produced ? [produced] : []).filter(
         Boolean,
@@ -329,7 +329,7 @@ export class TrashService {
         }
         try {
           await this.db.transaction(async (tx) => {
-            const db = tx as unknown as LobeChatDatabase;
+            const db = tx as unknown as NorthCXDatabase;
             const registry = new TrashModel(db, this.userId, this.workspaceId);
             const children = await registry.findChildren(root.id, tx);
             await resolveTrashHandler(root.resourceType).restore(this.ctx(db), root, children);
@@ -485,7 +485,7 @@ export class TrashService {
    * VFS `trash rm` runs, so their hidden uploads stop counting toward storage.
    */
   static sweepExpired = async (
-    db: LobeChatDatabase,
+    db: NorthCXDatabase,
     options?: { limit?: number; now?: Date },
   ): Promise<TrashSweepOutcome> => {
     const deadline = Date.now() + TRASH_PURGE_TIME_BUDGET_MS;

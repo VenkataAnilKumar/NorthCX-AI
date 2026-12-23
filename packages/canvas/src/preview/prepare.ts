@@ -19,7 +19,7 @@ export const prepareCanvasProject = (snapshot: CanvasProjectSnapshot): CanvasPre
     if (!path) return href;
     const hash = href.includes('#') ? href.slice(href.indexOf('#')) : '';
     const prefix = page && getCanvasFileExtension(path) === 'html' ? 'page' : 'file';
-    return `lobe-canvas-${prefix}/${encodeURIComponent(path)}${hash}`;
+    return `northcx-canvas-${prefix}/${encodeURIComponent(path)}${hash}`;
   };
   const css = (from: string, source: string) => {
     const value = valueParser(source);
@@ -57,7 +57,7 @@ export const prepareCanvasProject = (snapshot: CanvasProjectSnapshot): CanvasPre
       edits.push({
         start: node.start,
         end: node.end,
-        text: JSON.stringify(`lobe-canvas-project/${path}`),
+        text: JSON.stringify(`northcx-canvas-project/${path}`),
       });
     };
     simple(ast, {
@@ -70,7 +70,7 @@ export const prepareCanvasProject = (snapshot: CanvasProjectSnapshot): CanvasPre
         edits.push({
           start: node.start,
           end: node.source.start,
-          text: `window.__LOBE_CANVAS_IMPORT__(${JSON.stringify(from)},`,
+          text: `window.__NORTHCX_CANVAS_IMPORT__(${JSON.stringify(from)},`,
         });
       },
       NewExpression: (node) => {
@@ -89,7 +89,7 @@ export const prepareCanvasProject = (snapshot: CanvasProjectSnapshot): CanvasPre
         edits.push({
           start: node.start,
           end: node.end,
-          text: `window.__LOBE_CANVAS_URL__(${JSON.stringify(from)},${source.slice(node.arguments[0].start, node.arguments[0].end)})`,
+          text: `window.__NORTHCX_CANVAS_URL__(${JSON.stringify(from)},${source.slice(node.arguments[0].start, node.arguments[0].end)})`,
         });
       },
       MemberExpression: (node) => {

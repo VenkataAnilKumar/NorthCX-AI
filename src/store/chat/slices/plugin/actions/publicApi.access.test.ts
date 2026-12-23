@@ -46,7 +46,7 @@ it('rejects a call whose arguments were cut off, without running any executor', 
     apiName: 'modifyNodes',
     arguments: '{"id":"doc","operations":[{"action":"modify","litexml":"<span id=\\"a\\">long',
     id: 'call1',
-    identifier: 'lobe-agent-documents',
+    identifier: 'northcx-agent-documents',
     type: 'builtin',
   });
 

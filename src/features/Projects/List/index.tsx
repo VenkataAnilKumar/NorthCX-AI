@@ -293,7 +293,7 @@ const ProjectOwnerCell = memo<{ project: ProjectListItem; showMember: boolean }>
   ({ project, showMember }) => {
     const { coordinatorAgent } = project;
     const joinedLabel = coordinatorAgent ? agentDisplayName(coordinatorAgent) : undefined;
-    // Rows without a joined name (a cleared main agent, which resolves to LobeAI, or a row
+    // Rows without a joined name (a cleared main agent, which resolves to NorthCXAI, or a row
     // inserted from a create response) name their agent the way their avatar resolves it.
     const fallbackMeta = useAgentDisplayMeta(joinedLabel ? undefined : project.coordinatorAgentId);
     const label = joinedLabel || fallbackMeta?.title;

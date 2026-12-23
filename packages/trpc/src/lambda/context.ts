@@ -13,7 +13,7 @@ import { ApiKeyModel } from '@/database/models/apiKey';
 import type { WorkTypeOptIn } from '@/database/models/work/registry';
 import { hasActiveWorkspaceMembership } from '@/database/models/workspace';
 import { normalizeWorkspaceId } from '@/database/utils/workspace';
-import { authEnv, LOBE_CHAT_OIDC_AUTH_HEADER } from '@/envs/auth';
+import { authEnv, NORTHCX_OIDC_AUTH_HEADER } from '@/envs/auth';
 import { extractTraceContext } from '@/libs/observability/traceparent';
 import {
   assertOIDCUserActive,
@@ -34,8 +34,8 @@ import type { HeteroOperationCapability } from '../utils/internalJwt';
 import { HETERO_OPERATION_JWT_PURPOSE } from '../utils/internalJwt';
 
 // Create context logger namespace
-const log = debug('lobe-trpc:lambda:context');
-const LOBE_CHAT_API_KEY_HEADER = 'X-API-Key';
+const log = debug('northcx-trpc:lambda:context');
+const NORTHCX_API_KEY_HEADER = 'X-API-Key';
 
 interface ValidatedApiKey {
   scopes: string[] | null;
@@ -240,7 +240,7 @@ export const createLambdaContext = async (request: Request): Promise<LambdaConte
 
   // we have a special header to debug the api endpoint in development mode
   // IT WON'T GO INTO PRODUCTION ANYMORE
-  const isDebugApi = request.headers.get('lobe-auth-dev-backend-api') === '1';
+  const isDebugApi = request.headers.get('northcx-auth-dev-backend-api') === '1';
   const isMockUser = process.env.ENABLE_MOCK_DEV_USER === '1';
 
   if (process.env.NODE_ENV === 'development' && (isDebugApi || isMockUser)) {
@@ -284,7 +284,7 @@ export const createLambdaContext = async (request: Request): Promise<LambdaConte
     workspaceId,
   };
 
-  const apiKeyToken = request.headers.get(LOBE_CHAT_API_KEY_HEADER)?.trim();
+  const apiKeyToken = request.headers.get(NORTHCX_API_KEY_HEADER)?.trim();
   log('X-API-Key header: %s', apiKeyToken ? 'exists' : 'not found');
 
   if (apiKeyToken) {
@@ -378,7 +378,7 @@ export const createLambdaContext = async (request: Request): Promise<LambdaConte
   // Prioritize checking for OIDC authentication (both standard Authorization and custom Oidc-Auth headers)
   if (authEnv.ENABLE_OIDC) {
     log('OIDC enabled, attempting OIDC authentication');
-    const oidcAuthToken = request.headers.get(LOBE_CHAT_OIDC_AUTH_HEADER);
+    const oidcAuthToken = request.headers.get(NORTHCX_OIDC_AUTH_HEADER);
     log('Oidc-Auth header: %s', oidcAuthToken ? 'exists' : 'not found');
     if (!oidcAuthToken) authFailure = 'no_token';
 

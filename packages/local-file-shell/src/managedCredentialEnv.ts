@@ -3,10 +3,10 @@
 const credentialName =
   /^(?:[A-Z][A-Z0-9]*_)*(?:KEY|TOKEN|SECRET|PASSWORD|PASSPHRASE|USERNAME|ACCESS_KEY_ID|CLIENT_ID|TENANT_ID|DATABASE_URL)$/;
 const reservedPrefix =
-  /^(?:BASH|CURL|DYLD|GIT|LD|LOBEHUB|NODE|NPM_CONFIG|OPENSSL|PYTHON|SSL|SSH|SYSTEMD)_/;
+  /^(?:BASH|CURL|DYLD|GIT|LD|NORTHCX|NODE|NPM_CONFIG|OPENSSL|PYTHON|SSL|SSH|SYSTEMD)_/;
 
 export const isManagedCredentialEnvName = (key: string): boolean =>
-  key === 'LOBEHUB_DATABASE_URL' ||
+  key === 'NORTHCX_DATABASE_URL' ||
   (key.length <= 128 && credentialName.test(key) && !reservedPrefix.test(key));
 
 /** Validate the original JSON object before a parser can silently strip a key like __proto__. */

@@ -145,7 +145,7 @@ describe('SkillAuthoringRuntime', () => {
           files: [],
           id: 'skill-1',
           name: 'weekly-report',
-          url: 'https://app.lobehub.com/acme/skill/skill-1',
+          url: 'https://app.example.com/acme/skill/skill-1',
           version: 1,
         })),
       });
@@ -157,7 +157,7 @@ describe('SkillAuthoringRuntime', () => {
       );
 
       expect(result.content).toContain(
-        '[weekly-report](https://app.lobehub.com/acme/skill/skill-1)',
+        '[weekly-report](https://app.example.com/acme/skill/skill-1)',
       );
       expect(result.content).not.toContain('include this link');
     });
@@ -327,7 +327,7 @@ describe('SkillAuthoringRuntime', () => {
           files: [],
           id: 'skill-1',
           name: 'weekly-report',
-          url: 'https://app.lobehub.com/acme/skill/skill-1',
+          url: 'https://app.example.com/acme/skill/skill-1',
           version: 3,
         })),
       });
@@ -339,7 +339,7 @@ describe('SkillAuthoringRuntime', () => {
       );
 
       expect(result.content).toContain(
-        '[weekly-report](https://app.lobehub.com/acme/skill/skill-1)',
+        '[weekly-report](https://app.example.com/acme/skill/skill-1)',
       );
     });
 

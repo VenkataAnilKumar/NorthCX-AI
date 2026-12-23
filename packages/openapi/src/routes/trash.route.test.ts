@@ -54,14 +54,14 @@ const STRANGER = 'r12-trash-stranger';
 const WORKSPACE = 'ws_r12_trash';
 const MISSING_ID = '00000000-0000-4000-8000-000000000000';
 
-// `sk-lh-` + exactly 16 lowercase alphanumerics.
+// `sk-ncx-` + exactly 16 lowercase alphanumerics.
 const KEYS = {
-  chatOnly: 'sk-lh-r12trchatonly001',
-  memberWs: 'sk-lh-r12trmemberws001',
-  ownerRead: 'sk-lh-r12trownerread01',
-  ownerWrite: 'sk-lh-r12trownerwrite1',
-  ownerWs: 'sk-lh-r12trownerws0001',
-  stranger: 'sk-lh-r12trstranger001',
+  chatOnly: 'sk-ncx-r12trchatonly001',
+  memberWs: 'sk-ncx-r12trmemberws001',
+  ownerRead: 'sk-ncx-r12trownerread01',
+  ownerWrite: 'sk-ncx-r12trownerwrite1',
+  ownerWs: 'sk-ncx-r12trownerws0001',
+  stranger: 'sk-ncx-r12trstranger001',
 } as const;
 
 const call = (

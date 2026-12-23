@@ -19,7 +19,7 @@ vi.mock('@/store/tool', () => ({
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
     t: (key: string, options: { defaultValue: string }) =>
-      key === 'tools.builtins.lobe-agent-browser.title' ? '助手浏览器' : options.defaultValue,
+      key === 'tools.builtins.northcx-agent-browser.title' ? '助手浏览器' : options.defaultValue,
   }),
 }));
 
@@ -49,11 +49,11 @@ describe('skill detail breadcrumb names', () => {
 
   it('uses the localized builtin name, falling back to the manifest name', () => {
     mocks.state.builtinSkills = [
-      { identifier: 'lobe-agent-browser', name: 'Agent Browser' },
+      { identifier: 'northcx-agent-browser', name: 'Agent Browser' },
       { identifier: 'custom-builtin', name: 'Custom builtin' },
     ];
     expect(
-      renderHook(() => useToolDisplayName('lobe-agent-browser', 'builtin-skill')).result.current,
+      renderHook(() => useToolDisplayName('northcx-agent-browser', 'builtin-skill')).result.current,
     ).toBe('助手浏览器');
     expect(
       renderHook(() => useToolDisplayName('custom-builtin', 'builtin-skill')).result.current,

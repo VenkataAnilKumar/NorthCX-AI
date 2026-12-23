@@ -7,7 +7,7 @@ import { UNEXECUTED_INTERVENTION_STATUSES } from './constants';
 import type { ShellPullRequestLinking } from './pullRequestLinking';
 import { registerShellWorks } from './shellWorkRegistration';
 
-const log = debug('lobe-server:local-run-work-registration');
+const log = debug('northcx-server:local-run-work-registration');
 
 /**
  * Prefix for the synthetic root operation id minted for desktop-local hetero

@@ -8,9 +8,7 @@ import { SubAgentBridgeUndeliverableError } from '../subAgentBridgeError';
 import { setUpService } from './testUtils';
 
 vi.mock('@northcx/model-runtime', (...args) =>
-  import('./testUtils').then((m) =>
-    (m.lobechatModelRuntimeModule as (...a: any[]) => any)(...args),
-  ),
+  import('./testUtils').then((m) => (m.northcxModelRuntimeModule as (...a: any[]) => any)(...args)),
 );
 
 const { ssrfSafeFetch: mockSsrfSafeFetch } = vi.hoisted(() => ({ ssrfSafeFetch: vi.fn() }));
@@ -82,9 +80,7 @@ vi.mock('@/server/modules/AgentRuntime', (...args) =>
 // Keeps the real status predicates + package-hosted executors (e.g. `finish`),
 // so this mock survives future executor migrations without edits.
 vi.mock('@northcx/agent-runtime', (...args) =>
-  import('./testUtils').then((m) =>
-    (m.lobechatAgentRuntimeModule as (...a: any[]) => any)(...args),
-  ),
+  import('./testUtils').then((m) => (m.northcxAgentRuntimeModule as (...a: any[]) => any)(...args)),
 );
 
 vi.mock('@/server/services/queue', (...args) =>
@@ -133,7 +129,7 @@ describe('AgentRuntimeService sub-agent timeout', () => {
     (service as any).messageModel.updateToolMessage = updateToolMessage;
     (service as any).messageModel.findMessagePlugin = vi
       .fn()
-      .mockResolvedValue({ apiName: 'callSubAgent', identifier: 'lobe-agent' });
+      .mockResolvedValue({ apiName: 'callSubAgent', identifier: 'northcx-agent' });
     (service as any).messageModel.query = vi.fn().mockResolvedValue([
       { content: 'Research the topic', id: 'u1', role: 'user' },
       { content: 'Found three sources so far.', id: 'a1', role: 'assistant' },
@@ -264,7 +260,7 @@ describe('AgentRuntimeService sub-agent timeout', () => {
     it('delivers the marked summary to a background parent', async () => {
       (service as any).messageModel.findMessagePlugin = vi.fn(async () => ({
         apiName: 'callSubAgent',
-        identifier: 'lobe-agent',
+        identifier: 'northcx-agent',
         state: { background: true, status: 'pending' },
       }));
       (service as any).messageModel.findById = vi
@@ -326,7 +322,7 @@ describe('AgentRuntimeService sub-agent timeout', () => {
         pluginState = { background: true, status: 'pending' };
         (service as any).messageModel.findMessagePlugin = vi.fn(async () => ({
           apiName: 'callSubAgent',
-          identifier: 'lobe-agent',
+          identifier: 'northcx-agent',
           state: pluginState,
         }));
         (service as any).messageModel.findById = vi

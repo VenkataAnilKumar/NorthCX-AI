@@ -1,7 +1,7 @@
 import type { GoalItem } from '@northcx/types';
 
 import { GoalModel } from '@/database/models/goal';
-import type { LobeChatDatabase } from '@/database/type';
+import type { NorthCXDatabase } from '@/database/type';
 
 import { GoalAssignmentService } from './assignment';
 
@@ -28,7 +28,7 @@ export class GoalTopicHandoffService {
   private assignment: GoalAssignmentService;
   private goalModel: GoalModel;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: NorthCXDatabase, userId: string, workspaceId?: string) {
     this.assignment = new GoalAssignmentService(db, userId, workspaceId);
     this.goalModel = new GoalModel(db, userId, workspaceId);
   }

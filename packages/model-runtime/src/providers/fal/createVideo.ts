@@ -7,7 +7,7 @@ import type { CreateVideoResult, PollVideoStatusResult } from '../../types/video
 import type { FalJsonSchema } from './schema';
 import { coerceFalInput } from './schema';
 
-const log = debug('lobe-video:fal');
+const log = debug('northcx-video:fal');
 
 interface FalVideoModelSpec {
   /** Model-specific input fields sent with every task */

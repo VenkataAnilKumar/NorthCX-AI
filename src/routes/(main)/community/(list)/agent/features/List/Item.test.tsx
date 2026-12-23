@@ -34,7 +34,7 @@ vi.mock('@/services/discover', () => ({
 }));
 
 const item = {
-  author: 'LobeHub',
+  author: 'NorthCX',
   avatar: 'avatar',
   category: 'life',
   createdAt: '2026-05-29',
@@ -42,7 +42,7 @@ const item = {
   identifier: 'jailbreak-mode',
   title: 'Jailbreak Mode',
   tokenUsage: 138,
-  userName: 'lobehub',
+  userName: 'northcx',
 } as DiscoverAssistantItem;
 
 describe('AssistantItem', () => {
@@ -51,10 +51,10 @@ describe('AssistantItem', () => {
     render(<AssistantItem {...item} />);
 
     try {
-      fireEvent.click(screen.getByText('LobeHub'));
+      fireEvent.click(screen.getByText('NorthCX'));
 
       expect(openSpy).toHaveBeenCalledWith(
-        '/marketplace/user/lobehub',
+        '/marketplace/user/northcx',
         '_blank',
         'noopener,noreferrer',
       );

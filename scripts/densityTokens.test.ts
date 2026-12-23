@@ -12,7 +12,7 @@ const sourceRoot = path.join(root, 'src');
 const SPEC_FILE = path.join(sourceRoot, 'styles/densityScale.ts');
 
 const SCANNED_EXTENSIONS = ['.css', '.less', '.ts', '.tsx'];
-const VAR_REFERENCE = /var\((--lobe-density-[a-z-]+)/g;
+const VAR_REFERENCE = /var\((--northcx-density-[a-z-]+)/g;
 
 const walk = (dir: string): string[] =>
   readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -33,7 +33,7 @@ describe('density token codegen', () => {
     }
   });
 
-  it('declares every --lobe-density-* variable that the app references', () => {
+  it('declares every --northcx-density-* variable that the app references', () => {
     const declared = new Set(DENSITY_VARS);
     const unknown = new Map<string, string[]>();
 
@@ -50,12 +50,12 @@ describe('density token codegen', () => {
 
     expect(
       Object.fromEntries(unknown),
-      'Add these keys to densityScale.ts (they become --lobe-density-* automatically)',
+      'Add these keys to densityScale.ts (they become --northcx-density-* automatically)',
     ).toEqual({});
   });
 
   it('derives kebab-case variable names from the scale keys', () => {
-    expect(toVarName('controlHeight')).toBe('--lobe-density-control-height');
-    expect(toVarName('pageTitleFontSize')).toBe('--lobe-density-page-title-font-size');
+    expect(toVarName('controlHeight')).toBe('--northcx-density-control-height');
+    expect(toVarName('pageTitleFontSize')).toBe('--northcx-density-page-title-font-size');
   });
 });

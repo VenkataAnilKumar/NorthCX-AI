@@ -156,7 +156,7 @@ export interface ModelListView {
    */
   hasFavoritesTab: boolean;
   items: ListItem[];
-  /** Rail entries: every provider with at least one listed model, lobehub first. */
+  /** Rail entries: every provider with at least one listed model, northcx first. */
   providers: ProviderSummary[];
 }
 
@@ -177,9 +177,9 @@ export interface ProviderCatalog {
   isFeatured: (modelId: string, providerId: string) => boolean;
   /** Each rail provider's list, keyed by provider id. */
   lists: Map<string, ListItem[]>;
-  /** Rail entries: every provider with at least one listed model, lobehub first. */
+  /** Rail entries: every provider with at least one listed model, northcx first. */
   providers: ProviderSummary[];
-  /** Every provider: lobehub first, then the user's provider order. */
+  /** Every provider: northcx first, then the user's provider order. */
   sortedProviders: EnabledProviderWithModels[];
   sortModelLast?: SortModelLast;
 }
@@ -220,9 +220,9 @@ export const buildProviderCatalog = (
     return [{ badge: featured.badge, model, provider, type: 'featured-model-item' }];
   });
 
-  // lobehub first, then the user's provider order
+  // northcx first, then the user's provider order
   const sortedProviders = sourceList.toSorted(
-    (a, b) => Number(b.id === 'lobehub') - Number(a.id === 'lobehub'),
+    (a, b) => Number(b.id === 'northcx') - Number(a.id === 'northcx'),
   );
 
   const listOf = (providerItem: EnabledProviderWithModels): ListItem[] => {

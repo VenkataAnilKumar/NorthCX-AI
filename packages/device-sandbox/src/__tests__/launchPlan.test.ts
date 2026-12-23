@@ -56,16 +56,16 @@ describe('device sandbox launch plan', () => {
       warning: 'missing Sandbox Runtime dependency',
     });
     // The command runs unfenced, so it must not claim to be in the sandbox.
-    expect(plan.env).not.toHaveProperty('LOBEHUB_SANDBOX');
+    expect(plan.env).not.toHaveProperty('NORTHCX_SANDBOX');
   });
 
   it('keeps only the default environment and explicit allowlist', () => {
     expect(
       createSandboxEnv(
-        { HOME: '/Users/test', LOBE_TEST_ALLOWED: 'yes', LOBE_TEST_SECRET: 'no' },
-        { envAllowlist: ['LOBE_TEST_ALLOWED'] },
+        { HOME: '/Users/test', NORTHCX_TEST_ALLOWED: 'yes', NORTHCX_TEST_SECRET: 'no' },
+        { envAllowlist: ['NORTHCX_TEST_ALLOWED'] },
       ),
-    ).toEqual({ HOME: '/Users/test', LOBE_TEST_ALLOWED: 'yes' });
+    ).toEqual({ HOME: '/Users/test', NORTHCX_TEST_ALLOWED: 'yes' });
   });
 
   it('normalizes roots and rejects relative paths', () => {
@@ -93,7 +93,7 @@ describe('device sandbox launch plan', () => {
     expect(createSrtConfig(policy).network.allowMachLookup).toBeUndefined();
   });
 
-  it('maps the LobeHub policy to a fail-closed Sandbox Runtime configuration', () => {
+  it('maps the NorthCX policy to a fail-closed Sandbox Runtime configuration', () => {
     const config = createSrtConfig({
       ...policy,
       allowedNetworkDomains: ['api.github.com'],

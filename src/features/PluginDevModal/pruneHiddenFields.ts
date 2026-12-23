@@ -1,9 +1,9 @@
-import { type LobeToolCustomPlugin } from '@northcx/types';
+import { type NorthCXToolCustomPlugin } from '@northcx/types';
 import { isDeviceOnlyMcpEndpoint } from '@northcx/utils/mcpEndpoint';
 
 // The form keeps values of unmounted conditional fields, so switching transport or auth type
 // would otherwise persist the abandoned branch (e.g. a bearer token after choosing "none").
-export const pruneHiddenFields = (values: LobeToolCustomPlugin): LobeToolCustomPlugin => {
+export const pruneHiddenFields = (values: NorthCXToolCustomPlugin): NorthCXToolCustomPlugin => {
   const mcp = values.customParams?.mcp;
   if (!mcp || (mcp.type !== 'http' && mcp.type !== 'stdio')) return values;
 
