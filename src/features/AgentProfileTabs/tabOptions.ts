@@ -71,6 +71,7 @@ export const buildAgentProfileTabOptions = ({
   automationsSupported = false,
   canConfigure,
   deliveriesSupported = false,
+  environmentSupported = true,
   graphSupported = false,
   hosted = false,
   instructionSupported,
@@ -89,6 +90,8 @@ export const buildAgentProfileTabOptions = ({
   canConfigure: boolean;
   /** This deployment records the agent's deliveries and this surface lists them (`deliveries`). */
   deliveriesSupported?: boolean;
+  /** This deployment has a device or a sandbox for the agent to work on (`environment`). */
+  environmentSupported?: boolean;
   /** The Graph runtime option applies to this agent on this surface (`graph`). */
   graphSupported?: boolean;
   /**
@@ -126,7 +129,8 @@ export const buildAgentProfileTabOptions = ({
   // Where the agent runs and what it needs there. A LobeHub agent's tools reach a device just as a
   // heterogeneous agent's CLI does, so nearly every agent has the page. A hosted agent runs on its
   // own platform: there is nothing of ours to pick or configure, so it has none.
-  const showEnvironment = (canConfigure && !hosted) || active === 'environment';
+  const showEnvironment =
+    (canConfigure && environmentSupported && !hosted) || active === 'environment';
   // Where a hosted agent's runs wait for it, and the keys it takes them with.
   const showInbox = (canConfigure && hosted) || active === 'inbox';
   const showTools = (canConfigure && !heterogeneous) || active === 'tools';

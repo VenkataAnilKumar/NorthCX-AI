@@ -4,9 +4,16 @@ export const featureFlagsSelectors = (s: ServerConfigStore) => s.featureFlags;
 
 const EMPTY_PROVIDERS: string[] = [];
 
+/** A computer can connect only through a device gateway, a service of its own. */
+const devicesAvailable = (s: ServerConfigStore) => s.serverConfig.deviceGatewayConfigured === true;
+
 export const serverConfigSelectors = {
   agentIdentityProviders: (s: ServerConfigStore) =>
     s.serverConfig.agentIdentityProviders ?? EMPTY_PROVIDERS,
+  devicesAvailable,
+  /** An assistant can work somewhere other than this server: on a device or in our own sandbox. */
+  environmentsAvailable: (s: ServerConfigStore) =>
+    devicesAvailable(s) || s.serverConfig.sandbox === 'onlyboxes',
   disableEmailPassword: (s: ServerConfigStore) => s.serverConfig.disableEmailPassword || false,
   enableArtboard: (s: ServerConfigStore) => s.featureFlags.enableArtboard === true,
   enableBusinessFeatures: (s: ServerConfigStore) => s.serverConfig.enableBusinessFeatures || false,

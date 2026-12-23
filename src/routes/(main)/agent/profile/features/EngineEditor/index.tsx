@@ -30,6 +30,7 @@ import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors, agentSelectors } from '@/store/agent/selectors';
 import { aiModelSelectors, useAiInfraStore } from '@/store/aiInfra';
+import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 
 import { WorkspaceAgentModelPolicy } from '../ProfileEditor/WorkspaceAgentModelPolicy';
 
@@ -55,6 +56,10 @@ const EngineEditor = memo(() => {
   const updateAgentConfigById = useAgentStore((s) => s.updateAgentConfigById);
   const isHeterogeneous = useAgentStore(agentSelectors.isCurrentAgentHeterogeneous);
   const heterogeneousProvider = config?.agencyConfig?.heterogeneousProvider;
+  const environmentsAvailable = useServerConfigStore(serverConfigSelectors.environmentsAvailable);
+  // The other drivers run on a device or in a sandbox. Without either, only an agent that already
+  // has one still needs the choice, to get back.
+  const showDriver = environmentsAvailable || !!heterogeneousProvider;
   const driverName = heterogeneousProvider
     ? HETEROGENEOUS_TYPE_LABELS[heterogeneousProvider.type]
     : t('settingAgent.driver.harness');
@@ -255,7 +260,7 @@ const EngineEditor = memo(() => {
         </Text>
         <Text type={'secondary'}>{t('settingAgent.engine.desc')}</Text>
       </Flexbox>
-      {driverForm}
+      {showDriver && driverForm}
       {isHeterogeneous ? (
         hasHeteroDefaults || showLaunchSource ? (
           heteroDefaultsForm

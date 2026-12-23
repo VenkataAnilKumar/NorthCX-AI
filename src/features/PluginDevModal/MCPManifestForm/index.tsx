@@ -19,6 +19,7 @@ import KeyValueEditor from '@/components/KeyValueEditor';
 import MCPStdioCommandInput from '@/components/MCPStdioCommandInput';
 import ErrorDetails from '@/features/MCP/MCPInstallProgress/InstallError/ErrorDetails';
 import { lambdaClient } from '@/libs/trpc/client';
+import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useToolStore } from '@/store/tool';
 import { mcpStoreSelectors, pluginSelectors } from '@/store/tool/selectors';
 import { type McpConnectionParams, type MCPErrorInfoMetadata } from '@/types/plugins';
@@ -118,8 +119,10 @@ const MCPManifestForm = ({
   const authType = useWatch(form, AUTH_TYPE);
   const connectVia = useWatch(form, CONNECT_VIA);
   const httpUrl = useWatch(form, HTTP_URL_KEY);
+  const devicesAvailable = useServerConfigStore(serverConfigSelectors.devicesAvailable);
   // Only a server that runs on the user's device can be bound to one
   const showDeviceBinding =
+    devicesAvailable &&
     enableDeviceBinding &&
     (mcpType === 'stdio' ||
       (mcpType === 'http' && isDeviceOnlyMcpEndpoint({ connectVia, type: 'http', url: httpUrl })));

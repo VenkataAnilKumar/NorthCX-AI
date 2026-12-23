@@ -30,12 +30,21 @@ vi.hoisted(() => {
   });
 });
 
-const createWrapper = (showProvider: boolean, enableBusinessFeatures = false) => {
+const createWrapper = (
+  showProvider: boolean,
+  enableBusinessFeatures = false,
+  deviceGatewayConfigured = true,
+) => {
   const Wrapper = ({ children }: { children: ReactNode }) => (
     <Provider
       createStore={() =>
         initServerConfigStore({
-          serverConfig: { aiProvider: {}, enableBusinessFeatures, telemetry: {} },
+          serverConfig: {
+            aiProvider: {},
+            deviceGatewayConfigured,
+            enableBusinessFeatures,
+            telemetry: {},
+          },
           featureFlags: {
             ...mapFeatureFlagsEnvToState({
               provider_settings: true,
@@ -181,6 +190,18 @@ describe('settings useCategory', () => {
       SettingsTabs.SubscriptionAccounts,
       SettingsTabs.Environments,
     ]);
+  });
+
+  it('leaves out devices and their accounts where no device can connect', () => {
+    const { result } = renderHook(() => useCategory(), {
+      wrapper: createWrapper(true, false, false),
+    });
+
+    expect(
+      result.current
+        .find((group) => group.key === SettingsGroupKey.Resource)
+        ?.items.map((item) => item.key),
+    ).toEqual([SettingsTabs.Environments]);
   });
 
   it('keeps Provider and hides Messenger and OAuth Apps by default', () => {

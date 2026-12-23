@@ -99,6 +99,7 @@ export const useCategory = () => {
   const remoteServerUrl = useElectronStore(electronSyncSelectors.remoteServerUrl);
   const enableOAuthApps = useUserStore(labPreferSelectors.enableOAuthApps);
   const enableWebhook = useServerConfigStore(serverConfigSelectors.enableWebhook);
+  const devicesAvailable = useServerConfigStore(serverConfigSelectors.devicesAvailable);
 
   const avatarUrl = useMemo(() => {
     if (!avatar) return undefined;
@@ -303,14 +304,14 @@ export const useCategory = () => {
 
     // Resource group — where agents run: shown as Advanced, after what people change often.
     const resourceItems: CategoryItem[] = [
-      {
+      devicesAvailable && {
         icon: MonitorSmartphoneIcon,
         key: SettingsTabs.Devices,
         label: t('tab.devices'),
       },
       // The coding-agent subscriptions this member's devices signed in to:
       // the capacity their agents are balanced onto.
-      {
+      devicesAvailable && {
         icon: GaugeIcon,
         key: SettingsTabs.SubscriptionAccounts,
         label: t('tab.subscriptionAccounts'),
@@ -391,6 +392,7 @@ export const useCategory = () => {
     showApiKeyManage,
     showProvider,
     enableOAuthApps,
+    devicesAvailable,
     enableWebhook,
     avatarUrl,
     username,

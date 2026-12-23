@@ -11,6 +11,7 @@ import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
 import { useDeviceList } from '@/store/device/useDeviceList';
 import { useProjectDirectories, useProjectDirectoryStore } from '@/store/projectWorkingDirectory';
+import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 
 import { useTopicId } from '../hooks/useTopicId';
 import { type DeviceSwitcherPlacement } from './deviceSwitcherPlacement';
@@ -220,13 +221,16 @@ const AgentDeviceSwitcher = ({ agentId, placement }: DeviceSwitcherProps) => (
  * conversation — in one of its folders or in the cloud sandbox, started or
  * still blank — only chooses among the project's own execution environments;
  * everything else gets the general execution-target picker. Every bar that shows a device control mounts this,
- * so no surface can fall back to the general picker for a project topic.
+ * so no surface can fall back to the general picker for a project topic. With no device gateway
+ * and no sandbox there is nothing to choose, so it shows nothing.
  */
 const DeviceSwitcher = ({ agentId, placement }: DeviceSwitcherProps) => {
   const projectTopicId = useActiveProjectDirectoryTopicId();
   const stagedDirectoryId = useStagedProjectDirectoryId(agentId);
   const sandboxProject = useProjectWithoutFolder(agentId);
+  const environmentsAvailable = useServerConfigStore(serverConfigSelectors.environmentsAvailable);
 
+  if (!environmentsAvailable) return null;
   if (projectTopicId)
     return (
       <ProjectTopicDeviceSwitcher

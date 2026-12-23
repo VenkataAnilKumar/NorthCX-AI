@@ -54,6 +54,16 @@ vi.mock('@/store/device/useDeviceList', () => ({
   useDeviceList: () => ({ mutate: move.refreshDevices }),
 }));
 
+const server = vi.hoisted(() => ({ config: {} as Record<string, unknown> }));
+vi.mock('@/store/serverConfig', async () => {
+  const { serverConfigSelectors } = await import('@/store/serverConfig/selectors');
+  return {
+    serverConfigSelectors,
+    useServerConfigStore: (selector: (s: any) => unknown) =>
+      selector({ serverConfig: server.config }),
+  };
+});
+
 vi.mock('../../store', () => ({
   useChatInputStore: (selector: (s: object) => unknown) => selector({ topicId: undefined }),
 }));
@@ -96,6 +106,7 @@ vi.mock('../ProjectDeviceSwitcher', () => ({
 
 describe('DeviceSwitcher', () => {
   beforeEach(() => {
+    server.config = { deviceGatewayConfigured: true };
     state.activeTopicId = undefined;
     state.pendingNewTopicDirectory = undefined;
     state.setPendingNewTopicDirectory.mockClear();
@@ -148,6 +159,15 @@ describe('DeviceSwitcher', () => {
     render(<DeviceSwitcher agentId="agent-1" />);
 
     expect(screen.getByText('general-picker')).toBeInTheDocument();
+  });
+
+  it('shows nothing where the server has neither a device gateway nor a sandbox', () => {
+    server.config = {};
+    state.pendingNewTopicDirectory = { agentId: 'agent-1', projectWorkingDirectoryId: 'dir-b' };
+
+    const { container } = render(<DeviceSwitcher agentId="agent-1" />);
+
+    expect(container).toBeEmptyDOMElement();
   });
 
   it('leaves an open plain topic on the general picker', () => {

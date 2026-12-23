@@ -17,6 +17,7 @@ import { ConnectAgentContent } from '@/features/ConnectAgent';
 import CreateVisibilityField, { useCreateVisibility } from '@/features/CreateVisibilityField';
 import { useGlobalStore } from '@/store/global';
 import { globalGeneralSelectors } from '@/store/global/selectors';
+import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useDensity } from '@/styles/density';
 import { densityTokens } from '@/styles/density.stylex';
 
@@ -123,6 +124,7 @@ const CreateAgentIdentityContent = memo<CreateAgentIdentityContentProps>(
     const { close } = useModalContext();
     const locale = useGlobalStore(globalGeneralSelectors.currentLanguage);
     const { compact, tokens } = useDensity();
+    const devicesAvailable = useServerConfigStore(serverConfigSelectors.devicesAvailable);
     const avatarSize = compact ? 52 : 60;
     // `visibility` is only the starting point; in a workspace the user sees and
     // can change who the agent is for before it exists. A private workspace
@@ -294,11 +296,11 @@ const CreateAgentIdentityContent = memo<CreateAgentIdentityContentProps>(
               </Flexbox>
             </div>
           </Flexbox>
-        ) : (
+        ) : devicesAvailable ? (
           <DeviceField cloudHost={form.cloudHost} value={form.device} onChange={form.setDevice} />
-        )}
+        ) : null}
         <CreateVisibilityField state={visibilityState} />
-        {!boundDevice && (
+        {!boundDevice && devicesAvailable && (
           <>
             <Divider {...stylex.props(styles.orDivider)}>{t('or', { ns: 'common' })}</Divider>
             <button

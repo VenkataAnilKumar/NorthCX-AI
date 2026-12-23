@@ -15,6 +15,16 @@ const state = vi.hoisted(() => ({
   topicModel: undefined as ModelPin | undefined,
 }));
 
+const server = vi.hoisted(() => ({ config: {} as Record<string, unknown> }));
+vi.mock('@/store/serverConfig', async () => {
+  const { serverConfigSelectors } = await import('@/store/serverConfig/selectors');
+  return {
+    serverConfigSelectors,
+    useServerConfigStore: (selector: (s: any) => unknown) =>
+      selector({ serverConfig: server.config }),
+  };
+});
+
 vi.mock('@/features/ChatInput/hooks/effectiveAgentModePreference', () => ({
   useEffectiveAgentModePreference: () => ({
     enableAgentMode: true,
@@ -65,6 +75,7 @@ const renderAvailability = () =>
   renderHook(() => useTaskExecutionAvailability('agent-1')).result.current;
 
 beforeEach(() => {
+  server.config = { deviceGatewayConfigured: true };
   state.agentModel = { model: 'agent-model', provider: 'agent-provider' };
   state.isPreferenceLoading = false;
   state.toolUseModels = [];
@@ -74,6 +85,15 @@ beforeEach(() => {
 // A task runs on its assignee's default model; whatever topic the chat page has
 // active must not decide whether the task gets an execution environment.
 describe('useTaskExecutionAvailability', () => {
+  it('is unavailable where the server has neither a device gateway nor a sandbox', () => {
+    state.toolUseModels = [state.agentModel];
+    server.config = { sandbox: 'market' };
+    expect(renderAvailability()).toBe(false);
+
+    server.config = { sandbox: 'onlyboxes' };
+    expect(renderAvailability()).toBe(true);
+  });
+
   it('is available when the assignee default model supports tool use', () => {
     state.toolUseModels = [state.agentModel];
 

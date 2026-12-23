@@ -657,3 +657,22 @@ describe('opening and graph tabs', () => {
     expect(options.map((option) => option.value)).toContain(active);
   });
 });
+
+describe('environment tab without a device gateway or a sandbox', () => {
+  it('is left out, but stays on its own page', () => {
+    const values = (active: AgentProfileTab) =>
+      buildAgentProfileTabOptions({
+        active,
+        canConfigure: true,
+        environmentSupported: false,
+        heterogeneous: false,
+        labels,
+        mailSupported: false,
+        selfLearningSupported: false,
+        shareSupported: false,
+      }).map((option) => option.value);
+
+    expect(values('profile')).not.toContain('environment');
+    expect(values('environment')).toContain('environment');
+  });
+});
