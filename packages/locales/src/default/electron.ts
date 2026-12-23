@@ -85,6 +85,7 @@ export default {
   'navigation.customerAgents': 'Agents',
   'navigation.customerKnowledge': 'Knowledge',
   'navigation.customers': 'Customers',
+  'navigation.quality': 'Quality',
   'navigation.goals': 'Goals',
   'navigation.topics': 'Topics',
   'navigation.unpin': 'Unpin',

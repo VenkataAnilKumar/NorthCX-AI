@@ -167,12 +167,23 @@ const ConversationPanel = memo<ConversationPanelProps>(
           {data.rating !== null && (
             <Fact name={'Customer’s rating'} value={`${data.rating} out of 5`} />
           )}
+          {data.review && (
+            <Fact
+              name={`Reviewed by ${data.review.reviewer}`}
+              value={
+                data.review.verdict === 'correct' ? 'The agent was right' : 'Something was wrong'
+              }
+            />
+          )}
         </Facts>
         {canOpenCustomer && (
           <Button block onClick={() => navigate(customerPath(sessionId))}>
             Open this customer
           </Button>
         )}
+        <Button block onClick={() => navigate(`/quality?id=${encodeURIComponent(sessionId)}`)}>
+          {data.review ? 'Open the review' : 'Review this conversation'}
+        </Button>
         <Tags
           sessionId={sessionId}
           tags={data.tags}

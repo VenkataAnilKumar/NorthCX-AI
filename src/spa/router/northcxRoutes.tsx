@@ -1,5 +1,6 @@
 import {
   BookOpenIcon,
+  ClipboardCheckIcon,
   ContactIcon,
   HeadsetIcon,
   InboxIcon,
@@ -78,5 +79,17 @@ export const northcxRoutes: RouteObject[] = [
       }),
     },
     path: 'knowledge',
+  },
+  {
+    element: dynamicElement(() => import('@/routes/(main)/quality'), 'NorthCX > Quality'),
+    errorElement: <ErrorBoundary />,
+    handle: {
+      meta: routeMeta({
+        icon: ClipboardCheckIcon,
+        Skeleton: createSurfaceSkeleton('list'),
+        titleKey: 'navigation.quality',
+      }),
+    },
+    path: 'quality',
   },
 ];

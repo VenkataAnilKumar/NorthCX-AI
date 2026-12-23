@@ -82,7 +82,13 @@ export const confirmDiscard = (onOk: () => void, onCancel?: () => void) =>
  */
 export const useLeaveGuard = (dirty: boolean) => {
   const released = useRef(false);
-  const blocker = useBlocker(() => dirty && !released.current);
+  const blocker = useBlocker(
+    ({ currentLocation: from, nextLocation: to }) =>
+      dirty &&
+      !released.current &&
+      // Clicking the item that is already open loses nothing.
+      (from.pathname !== to.pathname || from.search !== to.search),
+  );
   const { proceed, reset, state } = blocker;
 
   useEffect(() => {

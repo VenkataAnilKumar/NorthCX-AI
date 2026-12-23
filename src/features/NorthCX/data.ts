@@ -51,6 +51,26 @@ export const useCustomerAgents = () =>
 export const useOverview = () =>
   useClientDataSWR(['northcx', 'overview'], northcxService.overview, { refreshInterval: 60_000 });
 
+export const useReviewQueue = (filter: { agentId?: string; days: number; reviewed: boolean }) =>
+  useClientDataSWR(['northcx', 'reviewQueue', filter], () => northcxService.reviewQueue(filter), {
+    keepPreviousData: true,
+    refreshInterval: 30_000,
+  });
+
+export const useQualityResults = (days: number) =>
+  useClientDataSWR(['northcx', 'qualityResults', days], () => northcxService.qualityResults(days), {
+    keepPreviousData: true,
+  });
+
+export const useScorecard = () =>
+  useClientDataSWR(['northcx', 'scorecard'], northcxService.scorecard);
+
+/** Without a conversation, the newest notes on any. */
+export const useCoachingNotes = (sessionId?: string) =>
+  useClientDataSWR(['northcx', 'coachingNotes', sessionId], () =>
+    northcxService.coachingNotes(sessionId),
+  );
+
 export const useKnowledgeSources = () =>
   useClientDataSWR(['northcx', 'knowledgeSources'], northcxService.knowledgeSources);
 

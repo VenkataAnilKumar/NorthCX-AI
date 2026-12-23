@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import type {
   NorthCXAgent,
   NorthCXApproval,
+  NorthCXCoachingNote,
   NorthCXConversation,
   NorthCXConversationFilter,
   NorthCXConversationSummary,
@@ -16,10 +17,16 @@ import type {
   NorthCXKnowledgeDocument,
   NorthCXKnowledgeDocumentText,
   NorthCXKnowledgeSource,
+  NorthCXOpinion,
   NorthCXOrderMatches,
   NorthCXOverview,
   NorthCXPassage,
+  NorthCXQualityResults,
+  NorthCXReviewInput,
+  NorthCXReviewItem,
   NorthCXSaveStatus,
+  NorthCXScorecard,
+  NorthCXScorecardInput,
   NorthCXSearchIndex,
   NorthCXWebsites,
   NorthCXWebsiteSettings,
@@ -29,6 +36,8 @@ import { safeParseJSON } from '@lobechat/utils';
 const TIMEOUT_MS = 30_000;
 /** Deciding also runs the action and the agent's next turn before NorthCX answers. */
 const DECISION_TIMEOUT_MS = 120_000;
+/** An AI model that runs on the company's own machine can take a while. */
+const OPINION_TIMEOUT_MS = 120_000;
 /** NorthCX gives itself 25 seconds to read a PDF, after the upload. */
 const IMPORT_TIMEOUT_MS = 60_000;
 
@@ -45,6 +54,8 @@ export class NorthCXError extends Error {
 
 /** The most conversations NorthCX returns for one search. */
 const MAX_CONVERSATIONS = 200;
+/** The most conversations NorthCX lists for review at once. */
+const MAX_REVIEWS = 200;
 /** The most documents NorthCX lists at once. */
 const MAX_DOCUMENTS = 1000;
 
@@ -65,6 +76,8 @@ const hideCustomer = <T extends { customerRef: string | null }>(item: FromNorthC
     : null;
   return { ...rest, customerRef } as unknown as T;
 };
+
+const daysAgo = (days: number) => String(Math.floor(Date.now() / 1000) - days * 86_400);
 
 const documentPath = (sourceId: string, externalId: string) =>
   `/v1/knowledge/sources/${encodeURIComponent(sourceId)}/documents/${encodeURIComponent(externalId)}`;
@@ -182,7 +195,7 @@ export class NorthCXService {
   }: NorthCXConversationFilter) => {
     const query = new URLSearchParams({ limit: String(MAX_CONVERSATIONS) });
     if (agentId) query.set('agent', agentId);
-    if (days) query.set('from', String(Math.floor(Date.now() / 1000) - days * 86_400));
+    if (days) query.set('from', daysAgo(days));
     if (handedOff !== undefined) query.set('handedOff', String(handedOff));
     if (q) query.set('q', q);
     if (status) query.set('status', status);
@@ -247,6 +260,87 @@ export class NorthCXService {
   resolve = async (id: string, note: string, returnToAgent: boolean) =>
     hideCustomer<NorthCXHandoff>(
       await this.request(`/v1/handoffs/${encodeURIComponent(id)}/resolve`, { note, returnToAgent }),
+    );
+
+  /** Conversations that need a look, most worrying first, or those that have had one. */
+  reviewQueue = async ({
+    agentId,
+    days,
+    reviewed,
+  }: {
+    agentId?: string;
+    days: number;
+    reviewed: boolean;
+  }) => {
+    // The scorecard sets how many ordinary conversations join the flagged ones.
+    const sample = reviewed ? 1 : (await this.scorecard()).sample;
+    const query = new URLSearchParams({
+      from: daysAgo(days),
+      includeReviewed: String(reviewed),
+      limit: String(MAX_REVIEWS),
+      sample: String(sample),
+    });
+    if (agentId) query.set('agent', agentId);
+    const { queue } = await this.request<{ queue: NorthCXReviewItem[] }>(
+      `/v1/reviews/queue?${query}`,
+    );
+    return {
+      items: reviewed ? queue.filter(({ review }) => review) : queue,
+      more: queue.length >= MAX_REVIEWS,
+    };
+  };
+
+  review = (sessionId: string, review: NorthCXReviewInput) =>
+    this.request<{ saved: boolean }>(
+      `/v1/sessions/${encodeURIComponent(sessionId)}/review`,
+      review,
+      { method: 'PUT' },
+    );
+
+  qualityResults = async (days: number): Promise<NorthCXQualityResults> => {
+    const [reviews, scores, calibration] = await Promise.all([
+      this.request<NorthCXQualityResults['reviews']>(
+        `/v1/insights/review-quality?from=${daysAgo(days)}`,
+      ),
+      this.request<NorthCXQualityResults['scores']>(`/v1/quality/scorecards?days=${days}`),
+      this.request<NorthCXQualityResults['calibration']>(`/v1/quality/calibration?days=${days}`),
+    ]);
+    return { calibration, reviews, scores };
+  };
+
+  scorecard = () => this.request<NorthCXScorecard>('/v1/quality/rubric');
+
+  saveScorecard = (scorecard: NorthCXScorecardInput) =>
+    this.request<NorthCXScorecard>('/v1/quality/rubric', scorecard, { method: 'PUT' });
+
+  resetScorecard = () =>
+    this.request<{ reset: boolean }>('/v1/quality/rubric', undefined, { method: 'DELETE' });
+
+  /** Asks the AI model. NorthCX sends it the conversation with personal data masked. */
+  opinion = (sessionId: string) =>
+    this.request<NorthCXOpinion>(
+      '/v1/quality/judge',
+      { sessionId },
+      { timeout: OPINION_TIMEOUT_MS },
+    );
+
+  coachingNotes = async (sessionId?: string) =>
+    (
+      await this.request<{ notes: NorthCXCoachingNote[] }>(
+        `/v1/quality/coaching${sessionId ? `?${new URLSearchParams({ sessionId })}` : ''}`,
+      )
+    ).notes;
+
+  addCoachingNote = (note: { about: string; note: string; sessionId: string }) =>
+    this.request<NorthCXCoachingNote>('/v1/quality/coaching', note);
+
+  deleteCoachingNote = (id: string) =>
+    this.request<{ deleted: boolean }>(
+      `/v1/quality/coaching/${encodeURIComponent(id)}`,
+      undefined,
+      {
+        method: 'DELETE',
+      },
     );
 
   knowledgeSources = async () =>

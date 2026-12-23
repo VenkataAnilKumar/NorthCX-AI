@@ -71,6 +71,7 @@ export interface NorthCXConversationSummary {
 export interface NorthCXConversation {
   handoffs: { id: string; reason: string; state: string }[];
   rating: number | null;
+  review: NorthCXReview | null;
   sessionId: string;
   tags: string[];
   traces: { id: string; startedAt: number | null; status: string; tools: string[] }[];
@@ -269,4 +270,102 @@ export interface NorthCXOrderMatches {
   /** NorthCX could not look through every conversation. */
   truncated: boolean;
   windowDays: number;
+}
+
+/** A colleague's verdict on one conversation. */
+export interface NorthCXReviewInput {
+  /** What went wrong; empty when the agent was right. */
+  failures: string[];
+  handoff: 'needed' | 'not_applicable' | 'unneeded';
+  note: string;
+  verdict: 'correct' | 'wrong';
+}
+
+export interface NorthCXReview extends NorthCXReviewInput {
+  reviewedAt: number;
+  reviewer: string;
+}
+
+/** A conversation worth a person's look, and why. */
+export interface NorthCXReviewItem {
+  agentId: string;
+  endedAt: number;
+  firstMessage: string;
+  reasons: string[];
+  review: NorthCXReview | null;
+  sessionId: string;
+}
+
+export interface NorthCXQualityResults {
+  /** How far the automatic score agrees with people's reviews. */
+  calibration: {
+    agreement: NorthCXRate;
+    compared: number;
+    disagreements: { score: number; sessionId: string; verdict: string }[];
+    /** The same for opinions asked of the AI model. */
+    model: { agreement: NorthCXRate; compared: number; judged: number };
+  };
+  reviews: {
+    correctRate: NorthCXRate;
+    escalationCorrectness: NorthCXRate;
+    failuresByKind: Record<string, number>;
+    reviewed: number;
+  };
+  scores: {
+    averageScore: number | null;
+    byAgent: { agent: string; average: number; scored: number }[];
+    byCheck: { failed: number; id: string; label: string; passed: number }[];
+    conversations: number;
+    lowest: {
+      agentId: string;
+      criteria: { id: string; label: string; reason: string | null; result: string }[];
+      score: number;
+      sessionId: string;
+      startedAt: number;
+    }[];
+    passMark: number;
+    passRate: NorthCXRate;
+    scored: number;
+    /** There were more conversations than NorthCX scores at once. */
+    truncated: boolean;
+  };
+}
+
+/** One rule of the scorecard, checked against what NorthCX recorded. */
+export interface NorthCXRule {
+  check: string;
+  id: string;
+  label: string;
+  /** The rating or number of messages, for the checks that need one. */
+  n?: number;
+  phrases?: string[];
+  weight: number;
+}
+
+export interface NorthCXScorecardInput {
+  criteria: NorthCXRule[];
+  passMark: number;
+  /** Share of other conversations also sent for review, 0 to 1. */
+  sample: number;
+}
+
+export interface NorthCXScorecard extends NorthCXScorecardInput {
+  isDefault: boolean;
+  version: number;
+}
+
+/** What the AI model thinks of a conversation. */
+export interface NorthCXOpinion {
+  reason: string;
+  verdict: 'good' | 'poor';
+}
+
+export interface NorthCXCoachingNote {
+  /** The person or agent the note is for. */
+  about: string;
+  author: string;
+  createdAt: number;
+  id: string;
+  note: string;
+  sessionId: string;
 }

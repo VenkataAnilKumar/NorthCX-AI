@@ -1,6 +1,8 @@
 import type {
   NorthCXConversationFilter,
   NorthCXCustomerTarget,
+  NorthCXReviewInput,
+  NorthCXScorecardInput,
   NorthCXWebsiteSettings,
 } from '@lobechat/types';
 
@@ -36,6 +38,21 @@ class NorthCXClientService {
     lambdaClient.northcx.revealCustomer.mutate({ customer, reason });
   setCustomersEnabled = (enabled: boolean) =>
     lambdaClient.northcx.setCustomersEnabled.mutate({ enabled });
+
+  addCoachingNote = (note: { about: string; note: string; sessionId: string }) =>
+    lambdaClient.northcx.addCoachingNote.mutate(note);
+  coachingNotes = (sessionId?: string) => lambdaClient.northcx.coachingNotes.query({ sessionId });
+  deleteCoachingNote = (id: string) => lambdaClient.northcx.deleteCoachingNote.mutate({ id });
+  opinion = (sessionId: string) => lambdaClient.northcx.opinion.mutate({ sessionId });
+  qualityResults = (days: number) => lambdaClient.northcx.qualityResults.query({ days });
+  resetScorecard = () => lambdaClient.northcx.resetScorecard.mutate();
+  review = (sessionId: string, review: NorthCXReviewInput) =>
+    lambdaClient.northcx.review.mutate({ ...review, sessionId });
+  reviewQueue = (filter: { agentId?: string; days: number; reviewed: boolean }) =>
+    lambdaClient.northcx.reviewQueue.query(filter);
+  saveScorecard = (scorecard: NorthCXScorecardInput) =>
+    lambdaClient.northcx.saveScorecard.mutate(scorecard);
+  scorecard = () => lambdaClient.northcx.scorecard.query();
 
   createKnowledgeSource = (source: { id: string; name: string; staleAfterDays?: number }) =>
     lambdaClient.northcx.createKnowledgeSource.mutate(source);

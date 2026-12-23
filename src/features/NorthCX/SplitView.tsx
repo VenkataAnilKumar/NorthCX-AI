@@ -129,7 +129,7 @@ const styles = stylex.create({
 interface RowProps {
   actor: Actor;
   /** Seconds since 1970. */
-  at: number;
+  at?: number;
   children?: ReactNode;
   icon: LucideIcon;
   onSelect: () => void;
@@ -149,7 +149,7 @@ export const Row = ({ actor, at, children, icon, onSelect, selected, title }: Ro
       <span {...stylex.props(styles.rowText)}>
         <span {...stylex.props(styles.rowTop)}>
           <span {...stylex.props(styles.rowTitle)}>{title}</span>
-          <span {...stylex.props(styles.rowTime)}>{formatAgo(at)}</span>
+          {at !== undefined && <span {...stylex.props(styles.rowTime)}>{formatAgo(at)}</span>}
         </span>
         {children}
       </span>

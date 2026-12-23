@@ -112,13 +112,46 @@ const website = z.object({
   url: z.string().trim().min(8).max(500),
 });
 
+/** NorthCX checks the rules themselves and says what is wrong with one. */
+const scorecard = z.object({
+  criteria: z
+    .array(
+      z.object({
+        check: z.string().max(40),
+        id: z.string().max(30),
+        label: z.string().max(120),
+        n: z.number().int().optional(),
+        phrases: z.array(z.string().max(80)).max(20).optional(),
+        weight: z.number().int(),
+      }),
+    )
+    .min(1)
+    .max(20),
+  passMark: z.number().min(1).max(100),
+  sample: z.number().min(0).max(1),
+});
+
 /** NorthCX takes files of up to 10 MB; base64 makes that a third longer. */
 const MAX_FILE_BASE64 = Math.ceil((10 * 1024 * 1024) / 3) * 4;
 
 export const northcxRouter = router({
+  addCoachingNote: personProcedure
+    .input(
+      z.object({
+        about: z.string().trim().min(2).max(80),
+        note: z.string().trim().min(5).max(300),
+        sessionId: id,
+      }),
+    )
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.addCoachingNote(input))),
+
   agents: connectedProcedure.query(({ ctx }) => call(ctx.northcx.agents)),
 
   approvals: connectedProcedure.query(({ ctx }) => call(ctx.northcx.approvals)),
+
+  coachingNotes: connectedProcedure
+    .input(z.object({ sessionId: id.optional() }))
+    .query(({ ctx, input }) => call(() => ctx.northcx.coachingNotes(input.sessionId))),
 
   connect: northcxProcedure
     .use(requirePerson)
@@ -234,6 +267,10 @@ export const northcxRouter = router({
       return call(() => ctx.northcx.decide(input.id, input.approved, input.note));
     }),
 
+  deleteCoachingNote: personProcedure
+    .input(z.object({ id }))
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.deleteCoachingNote(input.id))),
+
   deleteDocument: personProcedure
     .input(documentId)
     .mutation(({ ctx, input }) =>
@@ -292,7 +329,16 @@ export const northcxRouter = router({
 
   knowledgeSources: connectedProcedure.query(({ ctx }) => call(ctx.northcx.knowledgeSources)),
 
+  // It costs a call to the AI model, so it is never repeated like a query.
+  opinion: personProcedure
+    .input(z.object({ sessionId: id }))
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.opinion(input.sessionId))),
+
   overview: connectedProcedure.query(({ ctx }) => call(ctx.northcx.overview)),
+
+  qualityResults: connectedProcedure
+    .input(z.object({ days: z.number().int().min(1).max(90) }))
+    .query(({ ctx, input }) => call(() => ctx.northcx.qualityResults(input.days))),
 
   readWebsite: personProcedure
     .input(website.extend({ sourceId: id }))
@@ -304,11 +350,37 @@ export const northcxRouter = router({
     .input(z.object({ id, text: z.string().trim().min(1).max(2000) }))
     .mutation(({ ctx, input }) => call(() => ctx.northcx.reply(input.id, input.text))),
 
+  resetScorecard: personProcedure.mutation(({ ctx }) => call(ctx.northcx.resetScorecard)),
+
   resolve: personProcedure
     .input(z.object({ id, note: z.string().trim().min(1).max(1000), returnToAgent: z.boolean() }))
     .mutation(({ ctx, input }) =>
       call(() => ctx.northcx.resolve(input.id, input.note, input.returnToAgent)),
     ),
+
+  review: personProcedure
+    .input(
+      z.object({
+        failures: z.array(z.string().max(40)).max(9),
+        handoff: z.enum(['needed', 'not_applicable', 'unneeded']),
+        note: z.string().trim().max(1000),
+        sessionId: id,
+        verdict: z.enum(['correct', 'wrong']),
+      }),
+    )
+    .mutation(({ ctx, input: { sessionId, ...review } }) =>
+      call(() => ctx.northcx.review(sessionId, review)),
+    ),
+
+  reviewQueue: connectedProcedure
+    .input(
+      z.object({
+        agentId: id.optional(),
+        days: z.number().int().min(1).max(90),
+        reviewed: z.boolean(),
+      }),
+    )
+    .query(({ ctx, input }) => call(() => ctx.northcx.reviewQueue(input))),
 
   saveDocument: personProcedure
     .input(
@@ -329,6 +401,12 @@ export const northcxRouter = router({
     .mutation(({ ctx, input: { everyHours, sourceId, ...settings } }) =>
       call(() => ctx.northcx.scheduleWebsite(sourceId, settings, everyHours)),
     ),
+
+  saveScorecard: personProcedure
+    .input(scorecard)
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.saveScorecard(input))),
+
+  scorecard: connectedProcedure.query(({ ctx }) => call(ctx.northcx.scorecard)),
 
   searchIndex: connectedProcedure.query(({ ctx }) => call(ctx.northcx.searchIndex)),
 

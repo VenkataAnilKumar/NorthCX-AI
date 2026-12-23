@@ -1,5 +1,6 @@
 import {
   BookOpenIcon,
+  ClipboardCheckIcon,
   ContactIcon,
   HeadsetIcon,
   HomeIcon,
@@ -23,7 +24,7 @@ export interface NavItem {
   activeTab?: string;
   additionalActiveTabs?: string[];
   /** Heading of the sidebar group the item belongs to. */
-  group?: 'Build' | 'Work';
+  group?: 'Build' | 'Improve' | 'Work';
   hidden?: boolean;
   icon: any;
   isNew?: boolean;
@@ -111,6 +112,13 @@ export const useNavLayout = (): NavLayout => {
           key: SidebarTabKey.Knowledge,
           title: 'Knowledge',
           url: '/knowledge',
+        },
+        {
+          group: 'Improve',
+          icon: ClipboardCheckIcon,
+          key: SidebarTabKey.Quality,
+          title: 'Quality',
+          url: '/quality',
         },
         {
           // Keyed `project` to match the sidebar layout id; the page is `/projects`.

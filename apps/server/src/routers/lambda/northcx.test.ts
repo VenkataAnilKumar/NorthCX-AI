@@ -305,6 +305,28 @@ describe('northcxRouter with a key', () => {
     });
   });
 
+  it('saves a review with the person’s own key, and shows why NorthCX refuses one', async () => {
+    const review = {
+      failures: ['wrong_answer'],
+      handoff: 'needed' as const,
+      note: 'The refund rule changed',
+      verdict: 'wrong' as const,
+    };
+    answers.set('/v1/sessions/s1/review', () => Response.json({ saved: true }));
+    await caller('ana').review({ ...review, sessionId: 's1' });
+
+    const init = fetchMock.mock.calls[0][1]!;
+    expect(init.method).toBe('PUT');
+    expect(JSON.parse(init.body as string)).toEqual(review);
+
+    answers.set('/v1/sessions/s1/review', () =>
+      Response.json({ error: { message: 'say what went wrong' } }, { status: 400 }),
+    );
+    await expect(
+      caller('ana').review({ ...review, failures: [], sessionId: 's1' }),
+    ).rejects.toMatchObject({ code: 'BAD_REQUEST', message: 'say what went wrong' });
+  });
+
   it('names one customer in one way', async () => {
     await caller('ana').customer({ customerId: ' c-1 ' });
     expect(JSON.parse(fetchMock.mock.calls[0][1]!.body as string)).toEqual({ customerId: 'c-1' });
@@ -432,6 +454,24 @@ describe('northcxRouter with a key', () => {
       () =>
         agent.removeCustomerFact({ customer: { customerId: 'c-1' }, id: 'f1', reason: 'Asked' }),
       () => agent.setCustomersEnabled({ enabled: false }),
+      () =>
+        agent.review({
+          failures: [],
+          handoff: 'not_applicable',
+          note: '',
+          sessionId: 's1',
+          verdict: 'correct',
+        }),
+      () => agent.opinion({ sessionId: 's1' }),
+      () => agent.addCoachingNote({ about: 'Ben', note: 'Well done', sessionId: 's1' }),
+      () => agent.deleteCoachingNote({ id: 'n1' }),
+      () => agent.resetScorecard(),
+      () =>
+        agent.saveScorecard({
+          criteria: [{ check: 'no_errors', id: 'a', label: 'No error', weight: 1 }],
+          passMark: 70,
+          sample: 0.1,
+        }),
       () => agent.createKnowledgeSource({ id: 'help', name: 'Help' }),
       () => agent.deleteKnowledgeSource({ id: 'help' }),
       () => agent.saveDocument({ externalId: 'd1', sourceId: 'help', text: 'Hi', title: 'Hi' }),
