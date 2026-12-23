@@ -18,6 +18,12 @@ const MCP = `${API}/v1/mcp`;
 const ANA = 'ncx_ana_key';
 const BEN = 'ncx_ben_key';
 
+const AUTOMATION = {
+  id: 'weekly',
+  name: 'Weekly',
+  steps: [{ id: 'figures', kind: 'report' }],
+  trigger: { type: 'manual' as const },
+};
 const WEBSITE = { includePaths: [], maxPages: 50, prune: false, url: 'https://help.test/' };
 
 const db = await getTestDB();
@@ -389,6 +395,17 @@ describe('northcxRouter with a key', () => {
     ]);
   });
 
+  it('refuses an automation that would come with a secret', async () => {
+    fetchMock.mockClear();
+    await expect(
+      caller('ana').saveAutomation({
+        definition: { ...AUTOMATION, trigger: { type: 'webhook' as never } },
+        isNew: true,
+      }),
+    ).rejects.toMatchObject({ code: 'BAD_REQUEST' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it('never reports a refused key as the session of this app ending', async () => {
     delete people[ANA];
     try {
@@ -472,6 +489,11 @@ describe('northcxRouter with a key', () => {
       () => agent.draftTest({ sessionId: 's1' }),
       () => agent.runTests({ agent: 'support', mode: 'live' }),
       () => agent.saveAgent({ spec: { id: 'support', instructions: 'Hi', tools: [] } }),
+      () => agent.saveAutomation({ definition: AUTOMATION, isNew: true }),
+      () => agent.changeAutomation({ action: 'approve', id: 'weekly' }),
+      () => agent.runAutomation({ id: 'weekly' }),
+      () => agent.answerAutomationRun({ approve: true, id: 'run-1' }),
+      () => agent.switchAutomations({ enabled: true }),
       () => agent.releaseAgent({ environment: 'production', id: 'support', version: 1 }),
       () => agent.rollBackAgent({ id: 'support' }),
       () =>

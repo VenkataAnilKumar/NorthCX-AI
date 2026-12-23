@@ -4,8 +4,8 @@ import { useMemo } from 'react';
 import { useClientDataSWR } from '@/libs/swr';
 import { northcxService } from '@/services/northcx';
 
-import { buildQueue } from './format';
-import { isReading } from './knowledge';
+import { buildQueue } from './helpers/format';
+import { isReading } from './helpers/knowledge';
 
 const REFRESH = { refreshInterval: 5000 };
 
@@ -71,6 +71,28 @@ export const useAnalytics = (days: number, agentId?: string) =>
 
 export const useScorecard = () =>
   useClientDataSWR(['northcx', 'scorecard'], northcxService.scorecard);
+
+export const useAutomations = () =>
+  useClientDataSWR(['northcx', 'automations'], northcxService.automations, {
+    refreshInterval: 15_000,
+  });
+
+export const useAutomation = (id?: string) =>
+  useClientDataSWR(id ? ['northcx', 'automation', id] : null, () => northcxService.automation(id!));
+
+export const useAutomationCatalog = () =>
+  useClientDataSWR(['northcx', 'automationCatalog'], northcxService.automationCatalog);
+
+export const useAutomationRuns = (id: string) =>
+  useClientDataSWR(['northcx', 'automationRuns', id], () => northcxService.automationRuns(id), {
+    refreshInterval: 15_000,
+  });
+
+export const useAutomationRun = (id: string) =>
+  useClientDataSWR(['northcx', 'automationRun', id], () => northcxService.automationRun(id), {
+    refreshInterval: (run) =>
+      run?.status === 'running' ? 1000 : run?.status === 'waiting' ? 5000 : 0,
+  });
 
 export const useActions = () => useClientDataSWR(['northcx', 'actions'], northcxService.actions);
 

@@ -7,13 +7,13 @@ import { memo } from 'react';
 
 import Loading from '@/components/Loading/BrandTextLoading';
 
-import { outOf } from './analytics';
 import { useQualityResults } from './data';
 import { Fact, Facts } from './Facts';
 import { Heading, Hint, Pane } from './Form';
-import { agentName, formatRate } from './format';
+import { outOf } from './helpers/analytics';
+import { agentName, formatRate } from './helpers/format';
+import { failureLabel } from './helpers/quality';
 import LoadError from './LoadError';
-import { failureLabel } from './quality';
 import { Row, RowMeta, Rows } from './SplitView';
 import { Table } from './Table';
 

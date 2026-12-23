@@ -12,7 +12,7 @@ import { nanoid } from '@/utils/uuid';
 
 import { useWebsites } from './data';
 import { Field, FormError, Heading, Hint, Pane } from './Form';
-import { formatTime } from './format';
+import { formatTime } from './helpers/format';
 import {
   crawlSummary,
   FILE_RESULTS,
@@ -22,7 +22,7 @@ import {
   pathsFrom,
   repeatLabel,
   REPEATS,
-} from './knowledge';
+} from './helpers/knowledge';
 import KnowledgeEditor from './KnowledgeEditor';
 import { SourceForm } from './KnowledgeSources';
 import LoadError from './LoadError';

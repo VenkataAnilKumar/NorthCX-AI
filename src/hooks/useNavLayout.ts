@@ -9,6 +9,7 @@ import {
   InboxIcon,
   MessagesSquareIcon,
   SearchIcon,
+  WorkflowIcon,
 } from 'lucide-react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -121,6 +122,13 @@ export const useNavLayout = (): NavLayout => {
           key: SidebarTabKey.Simulations,
           title: 'Simulations',
           url: '/simulations',
+        },
+        {
+          group: 'Build',
+          icon: WorkflowIcon,
+          key: SidebarTabKey.Automations,
+          title: 'Automations',
+          url: '/automations',
         },
         {
           group: 'Improve',

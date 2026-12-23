@@ -9,10 +9,10 @@ import { Link } from 'react-router';
 import { northcxService } from '@/services/northcx';
 
 import { ActorTag } from './actor';
-import { customerPath, shortRef } from './customers';
 import { useCan } from './data';
 import { Fact, Facts } from './Facts';
-import { failureOf, formatValue, humanize, type QueueItem } from './format';
+import { customerPath, shortRef } from './helpers/customers';
+import { failureOf, formatValue, humanize, type QueueItem } from './helpers/format';
 
 const styles = stylex.create({
   label: { fontSize: '13px', color: cssVar.colorTextSecondary },

@@ -3,18 +3,19 @@
 import { Center, Empty, Flexbox, Segmented } from '@lobehub/ui';
 import { CircleCheckIcon, HandIcon, InboxIcon, MessageCircleIcon } from 'lucide-react';
 import { memo, useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 
 import Loading from '@/components/Loading/BrandTextLoading';
 import NavHeader from '@/features/NavHeader';
 
 import ConnectGate, { AccessButton } from './ConnectGate';
 import Conversation from './Conversation';
-import { useCan, useQueue } from './data';
+import { useAutomations, useCan, useQueue } from './data';
 import DecisionPanel from './DecisionPanel';
-import { agentName, type QueueItem } from './format';
+import { agentName, type QueueItem } from './helpers/format';
+import { countOf } from './helpers/knowledge';
 import LoadError from './LoadError';
-import { PageTitle, Row, RowMeta, Rows, SplitView } from './SplitView';
+import { ListNote, PageTitle, Row, RowMeta, Rows, SplitView } from './SplitView';
 
 type Filter = 'done' | 'open';
 
@@ -27,6 +28,7 @@ const InboxView = memo(() => {
   const { error, items, refresh } = useQueue();
   const [params, setParams] = useSearchParams();
   const canReply = useCan('handoffs:resolve');
+  const waiting = useAutomations().data?.waiting.length ?? 0;
   const [filter, setFilter] = useState<Filter>('open');
 
   if (error && !items) return <LoadError error={error} onRetry={refresh} />;
@@ -47,36 +49,45 @@ const InboxView = memo(() => {
       panelLabel={'Decision'}
       title={agentName(selected?.agentId)}
       list={
-        shown.length === 0 ? (
-          <Center flex={1} padding={24}>
-            <Empty
-              icon={filter === 'open' ? CircleCheckIcon : InboxIcon}
-              title={filter === 'open' ? 'Nothing needs you' : 'Nothing finished yet'}
-              description={
-                filter === 'open'
-                  ? 'When an agent needs a decision or a customer asks for a person, it appears here.'
-                  : 'Decisions and finished conversations appear here.'
-              }
-            />
-          </Center>
-        ) : (
-          <Rows>
-            {shown.map((item) => (
-              <Row
-                actor={item.open ? 'person' : 'neutral'}
-                at={item.at}
-                icon={icon(item)}
-                key={item.id}
-                selected={item.id === selected?.id}
-                title={item.title}
-                onSelect={() => select(item.id)}
-              >
-                {item.detail && <RowMeta>{item.detail}</RowMeta>}
-                {item.reason && <RowMeta>{item.reason}</RowMeta>}
-              </Row>
-            ))}
-          </Rows>
-        )
+        <>
+          {waiting > 0 && filter === 'open' && (
+            <ListNote>
+              <Link to={'/automations'}>
+                {countOf(waiting, 'automation')} {waiting === 1 ? 'waits' : 'wait'} for an answer
+              </Link>
+            </ListNote>
+          )}
+          {shown.length === 0 ? (
+            <Center flex={1} padding={24}>
+              <Empty
+                icon={filter === 'open' ? CircleCheckIcon : InboxIcon}
+                title={filter === 'open' ? 'Nothing needs you' : 'Nothing finished yet'}
+                description={
+                  filter === 'open'
+                    ? 'When an agent needs a decision or a customer asks for a person, it appears here.'
+                    : 'Decisions and finished conversations appear here.'
+                }
+              />
+            </Center>
+          ) : (
+            <Rows>
+              {shown.map((item) => (
+                <Row
+                  actor={item.open ? 'person' : 'neutral'}
+                  at={item.at}
+                  icon={icon(item)}
+                  key={item.id}
+                  selected={item.id === selected?.id}
+                  title={item.title}
+                  onSelect={() => select(item.id)}
+                >
+                  {item.detail && <RowMeta>{item.detail}</RowMeta>}
+                  {item.reason && <RowMeta>{item.reason}</RowMeta>}
+                </Row>
+              ))}
+            </Rows>
+          )}
+        </>
       }
       tools={
         <Segmented

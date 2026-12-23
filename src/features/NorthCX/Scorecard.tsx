@@ -12,8 +12,15 @@ import { nanoid } from '@/utils/uuid';
 
 import { useCan, useScorecard } from './data';
 import { Field, FormError, Heading, Hint, Pane, useLeaveGuard } from './Form';
+import {
+  CHECKS,
+  draftOf,
+  isWholeNumber,
+  type RuleDraft,
+  ruleOf,
+  ruleProblem,
+} from './helpers/quality';
 import LoadError from './LoadError';
-import { CHECKS, draftOf, isWholeNumber, type RuleDraft, ruleOf, ruleProblem } from './quality';
 
 const MAX_RULES = 20;
 

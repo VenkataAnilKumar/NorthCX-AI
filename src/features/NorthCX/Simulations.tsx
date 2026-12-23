@@ -11,11 +11,11 @@ import NavHeader from '@/features/NavHeader';
 import ConnectGate, { AccessButton } from './ConnectGate';
 import { useCan, useTests } from './data';
 import { FilterSelect } from './FilterSelect';
-import { humanize } from './format';
+import { humanize } from './helpers/format';
+import { standingOf, testTitle } from './helpers/simulations';
 import LoadError from './LoadError';
 import { EditTest, NewTest } from './SimulationEditor';
 import { ReleaseChecks, Run, Runs } from './SimulationRuns';
-import { standingOf, testTitle } from './simulations';
 import { TestPanel, TestScript } from './SimulationTest';
 import { ListNote, PageTitle, Row, RowMeta, Rows, SplitView } from './SplitView';
 

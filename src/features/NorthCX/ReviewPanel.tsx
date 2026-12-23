@@ -12,8 +12,8 @@ import { ConversationCoaching } from './CoachingNotes';
 import { useCan, useConversation } from './data';
 import { Fact, Facts } from './Facts';
 import { Field, FormError, Heading, Hint, useLeaveGuard } from './Form';
-import { agentName, formatTime } from './format';
-import { failureLabel, failureOptions, reasonsText } from './quality';
+import { agentName, formatTime } from './helpers/format';
+import { failureLabel, failureOptions, reasonsText } from './helpers/quality';
 
 const styles = stylex.create({
   title: { margin: 0, fontSize: '18px', fontWeight: 700, lineHeight: 1.3 },

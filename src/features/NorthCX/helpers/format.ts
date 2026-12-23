@@ -6,7 +6,7 @@ import type {
   NorthCXRate,
 } from '@lobechat/types';
 
-import type { Actor } from './actor';
+import type { Actor } from '../actor';
 
 /** `issue_refund` → `Issue refund`; `order_id` → `Order`. */
 export const humanize = (name: string) => {

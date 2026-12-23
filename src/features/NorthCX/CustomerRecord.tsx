@@ -9,11 +9,11 @@ import { useNavigate } from 'react-router';
 
 import { northcxService } from '@/services/northcx';
 
-import { conversationMeta, ratingText, timelineLimit } from './customers';
 import { useCan, useNorthCXStatus } from './data';
 import { Fact, Facts } from './Facts';
 import { FormError, Heading, Hint, Pane } from './Form';
-import { formatTime, outcomeOf } from './format';
+import { conversationMeta, ratingText, timelineLimit } from './helpers/customers';
+import { formatTime, outcomeOf } from './helpers/format';
 import { ReasonForm } from './ReasonForm';
 import { Row, RowMeta, Rows } from './SplitView';
 

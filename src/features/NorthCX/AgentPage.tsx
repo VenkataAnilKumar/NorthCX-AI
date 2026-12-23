@@ -9,12 +9,12 @@ import Loading from '@/components/Loading/BrandTextLoading';
 
 import { AgentEditor } from './AgentEditor';
 import { LivePanel, ReleasePanel, versionName } from './AgentRelease';
-import { agentDraft, specOf } from './agents';
 import { AgentChanges, AgentSetup, setupTools } from './AgentSetup';
 import { AgentTry } from './AgentTry';
 import { useActions, useAgentVersion, useAgentVersions, useCan, useLiveAgent } from './data';
 import { Heading, Hint, Pane } from './Form';
-import { agentName, formatTime } from './format';
+import { agentDraft, specOf } from './helpers/agents';
+import { agentName, formatTime } from './helpers/format';
 import LoadError from './LoadError';
 import { Row, RowMeta, Rows, SplitView } from './SplitView';
 

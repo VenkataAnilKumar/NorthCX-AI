@@ -12,7 +12,7 @@ import NavHeader from '@/features/NavHeader';
 import ConnectGate, { AccessButton } from './ConnectGate';
 import { useCan, useCustomerAgents, useDocuments, useKnowledgeSources, useWebsites } from './data';
 import { FilterSelect } from './FilterSelect';
-import { isReading, isWebPage, reviewedAt, SEARCH_TOOL } from './knowledge';
+import { isReading, isWebPage, reviewedAt, SEARCH_TOOL } from './helpers/knowledge';
 import KnowledgeAdd from './KnowledgeAdd';
 import { KnowledgeDocument, KnowledgePanel } from './KnowledgeDocument';
 import KnowledgeSearch from './KnowledgeSearch';

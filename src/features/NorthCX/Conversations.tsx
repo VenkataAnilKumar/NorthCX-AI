@@ -22,7 +22,14 @@ import Conversation from './Conversation';
 import ConversationPanel from './ConversationPanel';
 import { useConversations, useCustomerAgents } from './data';
 import { FilterSelect } from './FilterSelect';
-import { agentName, DEFAULT_DAYS, filterFrom, humanize, outcomeOf, OUTCOMES } from './format';
+import {
+  agentName,
+  DEFAULT_DAYS,
+  filterFrom,
+  humanize,
+  outcomeOf,
+  OUTCOMES,
+} from './helpers/format';
 import LoadError from './LoadError';
 import { ListNote, PageTitle, Row, RowMeta, Rows, SplitView } from './SplitView';
 

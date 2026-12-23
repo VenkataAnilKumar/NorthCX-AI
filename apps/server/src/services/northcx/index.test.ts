@@ -443,6 +443,37 @@ describe('NorthCXService errors', () => {
     expect(body(1)).toEqual({ mode: 'live', skipJudge: false });
   });
 
+  it('returns only what the app offers from what automations can use', async () => {
+    const offered = {
+      agents: ['support'],
+      assistants: [],
+      destinations: ['team'],
+      events: [],
+      reports: ['quality'],
+    };
+    answer({ ...offered, kinds: ['tool'], tools: [{ effect: 'write', name: 'issue_refund' }] });
+    await expect(service.automationCatalog()).resolves.toEqual(offered);
+  });
+
+  it('never returns the secret that NorthCX sends with a saved automation', async () => {
+    answer({ id: 'weekly', version: 1, webhookSecret: 'shh' });
+    const definition = {
+      id: 'weekly',
+      name: 'Weekly',
+      steps: [{ id: 'figures', kind: 'report', report: 'quality' }],
+      trigger: { type: 'manual' as const },
+    };
+    await expect(service.saveAutomation(definition, true)).resolves.toEqual({
+      id: 'weekly',
+      version: 1,
+    });
+    await service.saveAutomation(definition, false);
+    expect(fetchMock.mock.calls.map(([url, init]) => [init?.method, String(url)])).toEqual([
+      ['POST', 'http://northcx.test:8010/v1/automations'],
+      ['PUT', 'http://northcx.test:8010/v1/automations/weekly'],
+    ]);
+  });
+
   it('compares a period with as much time before it', async () => {
     vi.useFakeTimers({ now: Date.UTC(2026, 11, 23, 12), toFake: ['Date'] });
     fetchMock.mockImplementation(async () => new Response(JSON.stringify({ points: [] })));

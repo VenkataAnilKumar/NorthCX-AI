@@ -8,10 +8,10 @@ import { type FormEvent, memo, useState } from 'react';
 
 import { northcxService } from '@/services/northcx';
 
-import { type Exchange, historyOf } from './agents';
 import { Field, FormError, Heading, Hint } from './Form';
-import { humanize } from './format';
-import { OUTCOME_LABELS } from './simulations';
+import { type Exchange, historyOf } from './helpers/agents';
+import { humanize } from './helpers/format';
+import { OUTCOME_LABELS } from './helpers/simulations';
 
 const styles = stylex.create({
   agent: { backgroundColor: 'var(--ncx-agent-bg)' },

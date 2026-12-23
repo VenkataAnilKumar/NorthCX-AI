@@ -6,7 +6,7 @@ import * as stylex from '@stylexjs/stylex';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 
-import type { Change } from './analytics';
+import type { Change } from './helpers/analytics';
 
 const styles = stylex.create({
   bad: { color: cssVar.colorErrorText },

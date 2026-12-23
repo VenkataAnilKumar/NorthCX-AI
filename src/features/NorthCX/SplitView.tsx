@@ -7,7 +7,7 @@ import { ArrowLeftIcon, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { type Actor, ActorTile } from './actor';
-import { formatAgo } from './format';
+import { formatAgo } from './helpers/format';
 
 // Measured on the space beside the menu, which people can resize or hide.
 const NARROW = '@container (max-width: 940px)';

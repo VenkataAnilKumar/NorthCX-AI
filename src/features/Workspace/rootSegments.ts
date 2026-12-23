@@ -41,6 +41,7 @@ export const WORKSPACE_MIRRORED_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
   'quality',
   'analytics',
   'simulations',
+  'automations',
   'resource',
   'settings',
   // An agent-owned skill's own page.

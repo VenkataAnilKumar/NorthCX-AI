@@ -10,11 +10,11 @@ import { Link } from 'react-router';
 import Loading from '@/components/Loading/BrandTextLoading';
 import { northcxService } from '@/services/northcx';
 
-import { releaseChecks } from './agents';
 import { useCan, useReleaseChecklist, useTests } from './data';
 import { Fact, Facts } from './Facts';
 import { Heading, Hint } from './Form';
-import { agentName, formatTime } from './format';
+import { releaseChecks } from './helpers/agents';
+import { agentName, formatTime } from './helpers/format';
 import LoadError from './LoadError';
 import { RunTests, Verdict } from './SimulationRuns';
 

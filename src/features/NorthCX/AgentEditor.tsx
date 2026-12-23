@@ -8,6 +8,7 @@ import { type FormEvent, memo, type ReactNode, useState } from 'react';
 
 import { northcxService } from '@/services/northcx';
 
+import { Field, FormError, Heading, Hint, Pane, useLeaveGuard } from './Form';
 import {
   actionsFor,
   type AgentDraft,
@@ -15,9 +16,8 @@ import {
   isUnsupervised,
   specOf,
   toggleAction,
-} from './agents';
-import { Field, FormError, Heading, Hint, Pane, useLeaveGuard } from './Form';
-import { humanize } from './format';
+} from './helpers/agents';
+import { humanize } from './helpers/format';
 
 const styles = stylex.create({
   item: {

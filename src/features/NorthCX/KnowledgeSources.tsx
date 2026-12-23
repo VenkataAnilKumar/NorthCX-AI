@@ -11,8 +11,8 @@ import { nanoid } from '@/utils/uuid';
 
 import { useCan, useWebsites } from './data';
 import { Field, FormError, Heading, Hint, Pane } from './Form';
-import { formatTime } from './format';
-import { countOf, crawlSummary, idFrom, repeatLabel } from './knowledge';
+import { formatTime } from './helpers/format';
+import { countOf, crawlSummary, idFrom, repeatLabel } from './helpers/knowledge';
 
 const styles = stylex.create({
   list: {

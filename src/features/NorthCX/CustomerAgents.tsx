@@ -16,7 +16,7 @@ import { AgentSetup } from './AgentSetup';
 import ConnectGate, { AccessButton } from './ConnectGate';
 import { useCan, useCustomerAgents, useOverview, useQueue } from './data';
 import { Figure, Figures } from './Figure';
-import { agentName, formatRate } from './format';
+import { agentName, formatRate } from './helpers/format';
 import LoadError from './LoadError';
 
 const styles = stylex.create({

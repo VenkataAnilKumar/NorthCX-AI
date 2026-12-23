@@ -9,7 +9,7 @@ import { northcxService } from '@/services/northcx';
 
 import { useCan, useCoachingNotes, useNorthCXStatus } from './data';
 import { Field, FormError, Heading, Hint, Pane } from './Form';
-import { formatTime } from './format';
+import { formatTime } from './helpers/format';
 import LoadError from './LoadError';
 
 const styles = stylex.create({

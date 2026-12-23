@@ -13,9 +13,8 @@ import { nanoid } from '@/utils/uuid';
 
 import { useCan, useCustomerAgents, useTest } from './data';
 import { Field, FormError, Heading, Hint, Pane, useLeaveGuard } from './Form';
-import { agentName, humanize } from './format';
-import { idFrom } from './knowledge';
-import LoadError from './LoadError';
+import { agentName, humanize } from './helpers/format';
+import { idFrom } from './helpers/knowledge';
 import {
   CUSTOMERS,
   describeChecks,
@@ -27,7 +26,8 @@ import {
   testOf,
   testTitle,
   warningText,
-} from './simulations';
+} from './helpers/simulations';
+import LoadError from './LoadError';
 import { Checks } from './SimulationTest';
 
 const MAX_STEPS = 50;

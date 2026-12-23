@@ -6,9 +6,9 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 
 import { ActorTag } from './actor';
-import { changesBetween, isUnchanged } from './agents';
 import { Heading, Hint } from './Form';
-import { humanize } from './format';
+import { changesBetween, isUnchanged } from './helpers/agents';
+import { humanize } from './helpers/format';
 
 const styles = stylex.create({
   added: { marginInline: '2px', color: cssVar.colorSuccessText, fontWeight: 600 },

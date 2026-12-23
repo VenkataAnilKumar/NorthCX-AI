@@ -14,6 +14,7 @@ import { AsyncLocalStorage } from '@/utils/localStorage';
 
 export enum SidebarTabKey {
   Analytics = 'analytics',
+  Automations = 'automations',
   Chat = 'chat',
   Community = 'community',
   Conversations = 'conversations',

@@ -13,8 +13,8 @@ import { ActorTag } from './actor';
 import { useCan, useDocument } from './data';
 import { Fact, Facts } from './Facts';
 import { Hint, Pane } from './Form';
-import { formatTime } from './format';
-import { isWebPage, reviewedAt } from './knowledge';
+import { formatTime } from './helpers/format';
+import { isWebPage, reviewedAt } from './helpers/knowledge';
 import KnowledgeEditor, { type DocumentContent } from './KnowledgeEditor';
 import LoadError from './LoadError';
 

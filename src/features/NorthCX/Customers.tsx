@@ -12,9 +12,9 @@ import { northcxService } from '@/services/northcx';
 
 import ConnectGate, { AccessButton } from './ConnectGate';
 import { CustomerPanel, CustomerRecord } from './CustomerRecord';
-import { customerName, isOrderNumber, shortRef } from './customers';
 import { useCan, useCustomersEnabled } from './data';
-import { agentName } from './format';
+import { customerName, isOrderNumber, shortRef } from './helpers/customers';
+import { agentName } from './helpers/format';
 import LoadError from './LoadError';
 import { ListNote, PageTitle, Row, RowMeta, Rows, SplitView } from './SplitView';
 

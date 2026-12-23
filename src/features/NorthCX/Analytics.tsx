@@ -10,6 +10,12 @@ import { Link, useSearchParams } from 'react-router';
 import Loading from '@/components/Loading/BrandTextLoading';
 import NavHeader from '@/features/NavHeader';
 
+import ConnectGate, { AccessButton } from './ConnectGate';
+import { useAnalytics, useCustomerAgents } from './data';
+import { DayChart } from './DayChart';
+import { Figure, Figures } from './Figure';
+import { FilterSelect } from './FilterSelect';
+import { Heading, Hint } from './Form';
 import {
   changeOf,
   dayName,
@@ -19,14 +25,8 @@ import {
   ranked,
   reasonLabel,
   seconds,
-} from './analytics';
-import ConnectGate, { AccessButton } from './ConnectGate';
-import { useAnalytics, useCustomerAgents } from './data';
-import { DayChart } from './DayChart';
-import { Figure, Figures } from './Figure';
-import { FilterSelect } from './FilterSelect';
-import { Heading, Hint } from './Form';
-import { agentName, formatRate, humanize } from './format';
+} from './helpers/analytics';
+import { agentName, formatRate, humanize } from './helpers/format';
 import LoadError from './LoadError';
 import { PageTitle } from './SplitView';
 import { Table } from './Table';

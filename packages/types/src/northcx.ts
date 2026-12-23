@@ -578,3 +578,104 @@ export interface NorthCXTryAnswer {
   status: string;
   toolsCalled: string[];
 }
+
+/** One step of an automation. What else it holds depends on its kind. */
+export interface NorthCXAutomationStep {
+  [setting: string]: unknown;
+  id: string;
+  kind: string;
+}
+
+export interface NorthCXAutomationTrigger {
+  event?: string;
+  everyHours?: number;
+  type: 'event' | 'manual' | 'schedule' | 'webhook';
+  /** A condition on what the trigger brings with it. */
+  when?: string;
+}
+
+export interface NorthCXAutomationDefinition {
+  description?: string;
+  id: string;
+  limits?: { maxSeconds: number };
+  name: string;
+  steps: NorthCXAutomationStep[];
+  trigger: NorthCXAutomationTrigger;
+}
+
+export type NorthCXAutomationStatus =
+  'draft' | 'proposed' | 'published' | 'rejected' | 'retired' | 'superseded';
+
+export interface NorthCXAutomationRun {
+  automationId: string;
+  /** Who started it: a person's name, or what triggered it. */
+  by: string;
+  endedAt: number | null;
+  error: string | null;
+  id: string;
+  startedAt: number;
+  status: 'failed' | 'rejected' | 'running' | 'stopped' | 'succeeded' | 'timed_out' | 'waiting';
+  steps: {
+    ask?: string;
+    decidedBy?: string;
+    error?: string;
+    id: string;
+    kind: string;
+    note?: string;
+    output?: string;
+    status: string;
+    /** What a branch did: `continue`, `stop` or `skip 2`. */
+    took?: string;
+  }[];
+  trigger: string;
+  version: number;
+  /** Set while the run waits for a person to answer. */
+  waiting: {
+    approver: { group?: string; role?: string } | null;
+    ask: string;
+    /** The start of the result the person is asked about. */
+    preview: string;
+    until: number;
+  } | null;
+}
+
+/** An automation, by its newest version. An earlier version may be the one that runs. */
+export interface NorthCXAutomation {
+  /** Why the newest version was approved or not. */
+  decisionNote: string | null;
+  id: string;
+  lastRun: NorthCXAutomationRun | null;
+  name: string;
+  nextRun: number | null;
+  paused: boolean;
+  status: NorthCXAutomationStatus;
+  trigger: NorthCXAutomationTrigger;
+  updatedAt: number;
+  version: number;
+}
+
+export interface NorthCXAutomationDetail extends NorthCXAutomation {
+  definition: NorthCXAutomationDefinition;
+  /** Newest first. */
+  versions: { status: NorthCXAutomationStatus; version: number }[];
+}
+
+export interface NorthCXAutomations {
+  automations: NorthCXAutomation[];
+  /** Off: nothing starts, whatever each automation says. */
+  enabled: boolean;
+  /** Runs that wait for a person. */
+  waiting: NorthCXAutomationRun[];
+}
+
+/** What an automation can use on this server. */
+export interface NorthCXAutomationCatalog {
+  agents: string[];
+  assistants: string[];
+  destinations: string[];
+  events: string[];
+  reports: string[];
+}
+
+export type NorthCXAutomationAction =
+  'approve' | 'pause' | 'propose' | 'reject' | 'resume' | 'retire';

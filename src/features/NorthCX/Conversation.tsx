@@ -9,7 +9,7 @@ import Loading from '@/components/Loading/BrandTextLoading';
 import { northcxService } from '@/services/northcx';
 
 import { useConversation } from './data';
-import { humanize } from './format';
+import { humanize } from './helpers/format';
 import LoadError from './LoadError';
 
 const styles = stylex.create({

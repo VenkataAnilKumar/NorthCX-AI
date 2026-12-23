@@ -11,7 +11,7 @@ import Loading from '@/components/Loading/BrandTextLoading';
 import { ActorTag } from './actor';
 import { useKnowledgeSearch, useSearchIndex } from './data';
 import { FormError, Hint, Pane } from './Form';
-import { formatTime } from './format';
+import { formatTime } from './helpers/format';
 
 const styles = stylex.create({
   list: {

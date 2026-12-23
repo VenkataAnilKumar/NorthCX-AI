@@ -10,10 +10,10 @@ import { useNavigate } from 'react-router';
 import { northcxService } from '@/services/northcx';
 
 import { ActorTag } from './actor';
-import { customerPath } from './customers';
 import { useCan, useConversation, useQueue } from './data';
 import { Fact, Facts } from './Facts';
-import { formatTime, humanize, outcomeOf } from './format';
+import { customerPath } from './helpers/customers';
+import { formatTime, humanize, outcomeOf } from './helpers/format';
 
 const styles = stylex.create({
   label: { fontSize: '13px', color: cssVar.colorTextSecondary },

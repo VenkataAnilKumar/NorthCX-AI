@@ -12,10 +12,10 @@ import { northcxService } from '@/services/northcx';
 import { useCan, useTest, useTestRun } from './data';
 import { Fact, Facts } from './Facts';
 import { Heading, Hint, Pane } from './Form';
-import { agentName, formatTime } from './format';
+import { agentName, formatTime } from './helpers/format';
+import { CUSTOMERS, describeChecks, MODES, standingOf, testTitle } from './helpers/simulations';
 import LoadError from './LoadError';
 import { ResultDetails, RunTests, Verdict } from './SimulationRuns';
-import { CUSTOMERS, describeChecks, MODES, standingOf, testTitle } from './simulations';
 
 const styles = stylex.create({
   bubble: {

@@ -18,9 +18,9 @@ import { northcxService } from '@/services/northcx';
 import { useCan, useTestRun, useTestRuns } from './data';
 import { FilterSelect } from './FilterSelect';
 import { FormError, Heading, Hint, Pane } from './Form';
-import { agentName, formatTime } from './format';
+import { agentName, formatTime } from './helpers/format';
+import { explainFailure, MODES, placeOf, testTitle } from './helpers/simulations';
 import LoadError from './LoadError';
-import { explainFailure, MODES, placeOf, testTitle } from './simulations';
 import { Row, RowMeta, Rows } from './SplitView';
 
 const styles = stylex.create({
