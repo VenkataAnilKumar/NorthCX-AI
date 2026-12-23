@@ -91,9 +91,10 @@ const Notes = memo<CustomerProps>(({ customer, onChange, target }) => {
           <FormError>{failure}</FormError>
         </Flexbox>
       )}
-      {customer.notes.length === 0 ? (
-        <Hint>No notes yet. Only your team sees them, not the customer or the agents.</Hint>
-      ) : (
+      <Hint>
+        Agents do not see these. A customer who asks for their data gets them, so write with care.
+      </Hint>
+      {customer.notes.length > 0 && (
         <ul {...stylex.props(styles.list)}>
           {customer.notes.map(({ author, createdAt, id, note }) => (
             <li key={id}>
