@@ -14,6 +14,7 @@ import {
   sharedRendererDefine,
 } from '../../plugins/vite/sharedRendererConfig';
 import { stylexPlugin, stylexTokenModules } from '../../plugins/vite/stylex';
+import { viteWebsiteIcons } from '../../plugins/vite/websiteIcons';
 import { shikiCdnUrl } from './app/stubs/shikiCdn';
 import { isShikiSource } from './app/stubs/shikiSource';
 import { reportStubSurfaceGaps } from './app/stubs/surface';
@@ -306,6 +307,7 @@ export default defineConfig({
     clientI18nNsGuard(),
     buildInputsManifest(),
     viteMarkdownImport(),
+    viteWebsiteIcons(),
     viteNodeModuleStub(),
     vitePlatformResolve('mobile'),
     cloudflare({ viteEnvironment: { name: 'ssr' } }),

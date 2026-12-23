@@ -11,6 +11,7 @@ import { viteNodeModuleStub } from './nodeModuleStub';
 import { optionalPeerDepAssets } from './optionalPeerDepAssets';
 import { vitePlatformResolve } from './platformResolve';
 import { stylexPlugin, stylexTokenModules } from './stylex';
+import { viteWebsiteIcons } from './websiteIcons';
 
 /**
  * Shared manual chunk naming — groups leaf-node modules to reduce chunk file count.
@@ -522,6 +523,7 @@ export function sharedRendererPlugins(options: SharedRendererOptions) {
     viteMarkdownImport(),
     viteNodeModuleStub(),
     vitePlatformResolve(options.platform),
+    viteWebsiteIcons(),
 
     // Editor.tsx takes the provider-only entry so the editor runtime stays off
     // the first screen. In dev that entry is prebundled separately from

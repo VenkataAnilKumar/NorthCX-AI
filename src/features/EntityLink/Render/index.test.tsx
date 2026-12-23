@@ -180,10 +180,9 @@ beforeEach(() => {
 
 describe('Link Render — message link icon toggle', () => {
   describe('when enableMessageLinkIcon is ON (default)', () => {
-    it('renders a generic link with a leading favicon icon', () => {
+    it('marks a generic link with a globe and asks no icon service', () => {
       mockShowIcon = true;
       const { container } = renderLink({
-        linkDomain: 'thecoffee.club',
         linkHref: 'https://thecoffee.club',
         linkKind: 'generic',
         linkLabel: 'https://thecoffee.club',
@@ -191,9 +190,8 @@ describe('Link Render — message link icon toggle', () => {
       const anchor = container.querySelector('a')!;
       expect(anchor).toBeTruthy();
       expect(anchor.getAttribute('href')).toBe('https://thecoffee.club');
-      // icon span + favicon <img> present before the label
-      expect(anchor.querySelector('span')).toBeTruthy();
-      expect(anchor.querySelector('img')).toBeTruthy();
+      expect(anchor.querySelector('svg')).toBeTruthy();
+      expect(anchor.querySelector('img')).toBeNull();
       expect(anchor.textContent).toContain('https://thecoffee.club');
     });
 
@@ -214,7 +212,6 @@ describe('Link Render — message link icon toggle', () => {
     it('renders a generic link as a plain anchor with NO icon', () => {
       mockShowIcon = false;
       const { container } = renderLink({
-        linkDomain: 'thecoffee.club',
         linkHref: 'https://thecoffee.club',
         linkKind: 'generic',
         linkLabel: 'https://thecoffee.club',
@@ -671,7 +668,6 @@ describe('Link Render — desktop preload contract', () => {
 
   it('leaves external links unclaimed so the preload opens them in the system browser', () => {
     const { container } = renderLink({
-      linkDomain: 'github.com',
       linkHref: 'https://github.com/lobehub/lobehub',
       linkKind: 'github',
       linkLabel: 'lobehub/lobehub',
@@ -684,7 +680,6 @@ describe('Link Render — desktop preload contract', () => {
 describe('Link Render — open an external link in the side browser', () => {
   const renderExternal = () =>
     renderLink({
-      linkDomain: 'localhost',
       linkHref: 'http://localhost:3022/observability/context',
       linkKind: 'generic',
       linkLabel: 'http://localhost:3022/observability/context',
@@ -716,7 +711,6 @@ describe('Link Render — open an external link in the side browser', () => {
           type="element"
           node={{
             properties: {
-              linkDomain: 'localhost',
               linkHref: 'http://localhost:3022/observability/context',
               linkKind: 'generic',
               linkLabel: 'http://localhost:3022/observability/context',

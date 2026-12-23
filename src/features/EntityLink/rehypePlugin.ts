@@ -34,7 +34,6 @@ export const rehypeLobeLink = () => (tree: any) => {
     node.tagName = LOBE_LINK_TAG;
     node.children = [];
     node.properties = {
-      linkDomain: parsed.domain,
       linkHref: href,
       linkKind: parsed.kind,
       linkLabel: label,

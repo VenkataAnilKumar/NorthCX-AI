@@ -15,6 +15,7 @@ import {
   sharedRendererDefine,
 } from '../../plugins/vite/sharedRendererConfig';
 import { stylexPlugin, stylexTokenModules } from '../../plugins/vite/stylex';
+import { viteWebsiteIcons } from '../../plugins/vite/websiteIcons';
 
 export interface ShareRrConfigOptions {
   /** Directory holding `app/` and `src/` — the submodule copy when a host repo overlays this app. */
@@ -227,6 +228,7 @@ export const createShareRrConfig = ({
       shareClientOnlyStub(),
       buildInputsManifest(),
       viteMarkdownImport(),
+      viteWebsiteIcons(),
       viteNodeModuleStub(),
       vitePlatformResolve('web'),
       cloudflare({ viteEnvironment: { name: 'ssr' } }),

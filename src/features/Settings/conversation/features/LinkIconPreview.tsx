@@ -24,7 +24,6 @@ const styles = stylex.create({
 });
 
 interface SampleLinkProps {
-  domain?: string;
   href: string;
   kind: LobeLinkKind;
   label: string;
@@ -32,10 +31,10 @@ interface SampleLinkProps {
 
 // Reuse the real message link renderer so the preview reflects the live
 // `enableMessageLinkIcon` setting exactly as chat messages do.
-const SampleLink = memo<SampleLinkProps>(({ kind, href, label, domain }) => (
+const SampleLink = memo<SampleLinkProps>(({ kind, href, label }) => (
   <EntityLinkRender
     id={`link-icon-preview-${kind}`}
-    node={{ properties: { linkDomain: domain, linkHref: href, linkKind: kind, linkLabel: label } }}
+    node={{ properties: { linkHref: href, linkKind: kind, linkLabel: label } }}
     tagName="lobeLink"
     type="element"
   >
@@ -56,14 +55,7 @@ const LinkIconPreview = memo(() => (
             label={GITHUB.replace('https://github.com/', '')}
           />
         ),
-        site: (
-          <SampleLink
-            domain="example.com"
-            href="https://example.com"
-            kind="generic"
-            label="example.com"
-          />
-        ),
+        site: <SampleLink href="https://example.com" kind="generic" label="example.com" />,
       }}
     />
   </div>

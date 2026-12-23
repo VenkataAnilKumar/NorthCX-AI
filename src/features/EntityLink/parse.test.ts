@@ -48,7 +48,6 @@ describe('parseLobeLink', () => {
   it('uses the full URL as label for generic http links', () => {
     expect(parseLobeLink('https://example.com/foo')).toEqual({
       canonicalLabel: 'https://example.com/foo',
-      domain: 'example.com',
       kind: 'generic',
     });
     // bare github.com (no owner) → generic
@@ -58,7 +57,6 @@ describe('parseLobeLink', () => {
   it('labels npm packages by package name', () => {
     expect(parseLobeLink('https://www.npmjs.com/package/@lobehub/ui')).toEqual({
       canonicalLabel: '@lobehub/ui',
-      domain: 'npmjs.com',
       kind: 'generic',
     });
     expect(parseLobeLink('https://www.npmjs.com/package/react/v/18.0.0')?.canonicalLabel).toBe(

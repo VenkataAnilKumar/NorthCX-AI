@@ -1,27 +1,13 @@
+import { Globe } from 'lucide-react';
+
 import { ICON_SIZE } from '@/const/iconSize';
-import Image from '@/libs/next/Image';
 
-interface WebFaviconProps {
-  alt?: string;
-  size?: number;
-  title?: string;
-  url: string;
-}
-
-const WebFavicon = ({ url, title, alt, size = ICON_SIZE.sm }: WebFaviconProps) => {
-  const urlObj = new URL(url);
-  const host = urlObj.hostname;
-
-  return (
-    <Image
-      unoptimized
-      alt={alt || title || url}
-      height={size}
-      src={`https://icons.duckduckgo.com/ip3/${host}.ico`}
-      style={{ borderRadius: 4 }}
-      width={size}
-    />
-  );
-};
+/**
+ * Marks a website. A plain globe: asking an icon service for the site's own icon would tell that
+ * service which sites a conversation mentions.
+ */
+const WebFavicon = ({ size = ICON_SIZE.sm }: { size?: number }) => (
+  <Globe aria-hidden size={size} style={{ flexShrink: 0 }} />
+);
 
 export default WebFavicon;

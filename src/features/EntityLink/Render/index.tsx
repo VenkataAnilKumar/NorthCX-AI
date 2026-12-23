@@ -6,12 +6,12 @@ import { memo } from 'react';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { useWorkspaces } from '@/business/client/hooks/useWorkspaces';
+import WebFavicon from '@/components/WebFavicon';
 import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors } from '@/store/user/selectors';
 
 import { parseInternalLink } from '../internalLink';
 import { type EntityLinkElementProps, type EntityLinkProperties } from '../types';
-import FaviconIcon from './FaviconIcon';
 import { InternalEntityLink } from './InternalEntityLink';
 import LinearIcon from './LinearIcon';
 import LinkChip from './LinkChip';
@@ -20,7 +20,7 @@ const ICON_SIZE = 15;
 
 const Render = memo<EntityLinkElementProps>(({ node }) => {
   const properties: EntityLinkProperties = node?.properties ?? {};
-  const { linkHref, linkKind, linkLabel, linkDomain } = properties;
+  const { linkHref, linkKind, linkLabel } = properties;
   const showIcon = useUserStore(userGeneralSettingsSelectors.enableMessageLinkIcon);
   const workspaces = useWorkspaces();
   const activeWorkspaceSlug = useActiveWorkspaceSlug();
@@ -53,13 +53,7 @@ const Render = memo<EntityLinkElementProps>(({ node }) => {
     return <LinkChip href={linkHref} icon={<Mail size={ICON_SIZE} />} label={label} />;
   }
 
-  return (
-    <LinkChip
-      href={linkHref}
-      icon={<FaviconIcon domain={linkDomain || ''} size={ICON_SIZE} />}
-      label={label}
-    />
-  );
+  return <LinkChip href={linkHref} icon={<WebFavicon size={ICON_SIZE} />} label={label} />;
 });
 
 Render.displayName = 'LobeLinkRender';

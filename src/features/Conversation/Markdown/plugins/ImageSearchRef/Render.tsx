@@ -6,7 +6,8 @@ import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import { memo } from 'react';
 
-import Image from '@/libs/next/Image';
+import WebFavicon from '@/components/WebFavicon';
+import { ICON_SIZE } from '@/const/iconSize';
 
 import { dataSelectors, useConversationStore } from '../../../store';
 import { type MarkdownElementProps } from '../type';
@@ -115,14 +116,7 @@ const Render = memo<MarkdownElementProps<ImageSearchRefProperties>>(({ node, id 
           {image.title && <div {...stylex.props(styles.imageTitle)}>{stripHtml(image.title)}</div>}
           {image.domain && (
             <Flexbox horizontal align="center" gap={4}>
-              <Image
-                unoptimized
-                alt={image.domain}
-                height={12}
-                src={`https://icons.duckduckgo.com/ip3/${image.domain}.ico`}
-                style={{ borderRadius: 2, flexShrink: 0 }}
-                width={12}
-              />
+              <WebFavicon size={ICON_SIZE.xs} />
               <div {...stylex.props(styles.imageDomain)}>{image.domain}</div>
             </Flexbox>
           )}

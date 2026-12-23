@@ -77,7 +77,7 @@ const SearchItem = memo<SearchResultProps>((props) => {
         <Flexbox gap={8}>
           <Flexbox horizontal align={'center'} distribution={'space-between'}>
             <Flexbox horizontal align={'center'} gap={8}>
-              <WebFavicon title={title} url={url} />
+              <WebFavicon />
               <Flexbox className={stylex.props(styles.title).className}>{title}</Flexbox>
             </Flexbox>
             <TitleExtra

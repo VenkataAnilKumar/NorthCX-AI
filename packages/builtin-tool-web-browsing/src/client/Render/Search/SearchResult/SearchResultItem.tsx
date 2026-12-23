@@ -55,7 +55,7 @@ const SearchResultItem = memo<UniformSearchResult & { style?: CSSProperties }>(
         >
           <Text ellipsis={{ rows: 2 }}>{title}</Text>
           <Flexbox horizontal align={'center'} gap={4}>
-            <WebFavicon size={ICON_SIZE.xs} title={title} url={url} />
+            <WebFavicon size={ICON_SIZE.xs} />
             <Text ellipsis type={'secondary'}>
               {host.replace('www.', '')}
             </Text>

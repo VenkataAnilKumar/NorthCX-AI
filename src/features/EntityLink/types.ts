@@ -4,7 +4,6 @@ import { type LobeLinkKind } from './parse';
 
 /** Properties the rehype pass stamps onto a rewritten `<lobeLink>` element. */
 export interface EntityLinkProperties {
-  linkDomain?: string;
   linkHref?: string;
   linkKind?: LobeLinkKind;
   linkLabel?: string;

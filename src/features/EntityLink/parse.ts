@@ -9,7 +9,6 @@ export interface ParsedLobeLink {
    */
   canonicalLabel: string;
   /** Host for generic links, used to fetch a favicon. */
-  domain?: string;
   kind: LobeLinkKind;
 }
 
@@ -101,5 +100,5 @@ export const parseLobeLink = (href?: string): ParsedLobeLink | null => {
     (host === 'figma.com' && figmaFileName(segments)) ||
     href;
 
-  return { canonicalLabel: friendlyLabel, domain: host, kind: 'generic' };
+  return { canonicalLabel: friendlyLabel, kind: 'generic' };
 };

@@ -7,23 +7,10 @@ import * as m from 'motion/react-m';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import WebFavicon from '@/components/WebFavicon';
+import { ICON_SIZE } from '@/const/iconSize';
 import { useIsDark } from '@/hooks/useIsDark';
-import Image from '@/libs/next/Image';
 import { type GroundingSearch } from '@/types/search';
-
-// Resolve the favicon host defensively: some providers (e.g. OpenRouter built-in
-// web search) may emit citations with an empty/invalid url, and `new URL(undefined)`
-// would throw and crash the whole message render.
-// See https://github.com/lobehub/lobehub/issues/15043
-const getFaviconHost = (favicon?: string, url?: string): string => {
-  if (favicon) return favicon;
-  if (!url) return '';
-  try {
-    return new URL(url).host;
-  } catch {
-    return '';
-  }
-};
 
 const stripHtml = (html: string) =>
   html
@@ -149,48 +136,6 @@ const SearchGrounding = memo<GroundingSearch>(
           <Flexbox horizontal align={'center'} gap={8}>
             <Icon icon={titleIcon} />
             <Flexbox horizontal>{titleText}</Flexbox>
-            {!showDetail && hasWebResults && (
-              <Flexbox horizontal>
-                {validCitations?.slice(0, 8).map((item, index) => (
-                  <Image
-                    unoptimized
-                    alt={item.title || item.url}
-                    height={16}
-                    key={`${item.url}-${index}`}
-                    src={`https://icons.duckduckgo.com/ip3/${getFaviconHost(item.favicon, item.url)}.ico`}
-                    width={16}
-                    style={{
-                      background: cssVar.colorBgContainer,
-                      borderRadius: 8,
-                      marginInline: -2,
-                      padding: 2,
-                      zIndex: 100 - index,
-                    }}
-                  />
-                ))}
-              </Flexbox>
-            )}
-            {!showDetail && !hasWebResults && hasImageResults && (
-              <Flexbox horizontal>
-                {imageResults?.slice(0, 8).map((item, index) => (
-                  <Image
-                    unoptimized
-                    alt={item.domain || ''}
-                    height={16}
-                    key={`${item.domain}-${index}`}
-                    src={`https://icons.duckduckgo.com/ip3/${item.domain || ''}.ico`}
-                    width={16}
-                    style={{
-                      background: cssVar.colorBgContainer,
-                      borderRadius: 8,
-                      marginInline: -2,
-                      padding: 2,
-                      zIndex: 100 - index,
-                    }}
-                  />
-                ))}
-              </Flexbox>
-            )}
           </Flexbox>
 
           <Flexbox horizontal gap={4}>
@@ -280,14 +225,7 @@ const SearchGrounding = memo<GroundingSearch>(
                               )}
                               {item.domain && (
                                 <Flexbox horizontal align="center" gap={4}>
-                                  <Image
-                                    unoptimized
-                                    alt={item.domain}
-                                    height={12}
-                                    src={`https://icons.duckduckgo.com/ip3/${item.domain}.ico`}
-                                    style={{ borderRadius: 2, flexShrink: 0 }}
-                                    width={12}
-                                  />
+                                  <WebFavicon size={ICON_SIZE.xs} />
                                   <div {...stylex.props(styles.imageDomain)}>{item.domain}</div>
                                 </Flexbox>
                               )}
