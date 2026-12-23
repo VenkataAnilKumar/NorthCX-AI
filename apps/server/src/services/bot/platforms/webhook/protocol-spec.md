@@ -1,6 +1,5 @@
 # Custom Webhook channel — protocol notes
 
-User-facing format reference: `docs/usage/channels/webhook.mdx` (zh-CN: `webhook.zh-CN.mdx`).
 Schemas live in `protocol.ts`; keep the docs, the schemas and `protocol.test.ts` in step.
 
 ## Shape

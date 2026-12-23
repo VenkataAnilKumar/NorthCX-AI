@@ -1,8 +1,7 @@
 import { z } from 'zod';
 
 /**
- * Wire protocol of the custom webhook channel — see `protocol-spec.md` and the public
- * docs at `docs/usage/channels/webhook.mdx`. Both directions are JSON, signed with the
+ * Wire protocol of the custom webhook channel — see `protocol-spec.md`. Both directions are JSON, signed with the
  * HMAC scheme (`X-LobeHub-Signature: v1=<hex HMAC-SHA256(secret,
  * "<timestamp>.<raw body>")>` + `X-LobeHub-Timestamp`), using the bot's signing secret.
  */

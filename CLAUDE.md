@@ -10,3 +10,5 @@ Every commit is in the owner's name, as author and committer. Set this before th
 git config user.name "Venkata"
 git config user.email "25908037+VenkataAnilKumar@users.noreply.github.com"
 ```
+
+Commit messages and pull requests carry no Claude lines: no `Co-Authored-By`, no session link, no "Generated with".

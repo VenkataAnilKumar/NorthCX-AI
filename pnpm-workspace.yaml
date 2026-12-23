@@ -12,7 +12,6 @@ publicHoistPattern:
   - '*postcss*'
   - '*prettier*'
   - '*remark*'
-  - '*semantic-release*'
   - '*stylelint*'
   - '@auth/core'
   - 'pdfjs-dist'

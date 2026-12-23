@@ -226,7 +226,7 @@ export const lifecycleRouter = router({
     try {
       const model = ctx.taskModel;
       // Workspace clear-all is caller-scoped for every role — owners included
-      // (per docs/usage/workspace-permissions: bulk actions only affect
+      // (bulk actions only affect
       // caller-created content).
       const restrictToCreator = !!ctx.workspaceId;
       const count = await model.deleteAll({ restrictToCreator });

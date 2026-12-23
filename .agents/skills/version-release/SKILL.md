@@ -1,6 +1,6 @@
 ---
 name: version-release
-description: 'Version release workflow — release process and GitHub Release notes (not docs/changelog pages).'
+description: 'Version release workflow — release process and GitHub Release notes.'
 disable-model-invocation: true
 argument-hint: '[minor|patch] [version?]'
 ---
@@ -16,9 +16,6 @@ This skill is only for:
 1. Release branch / PR workflow
 2. CI trigger constraints (`auto-tag-release.yml`)
 3. GitHub Release note writing
-
-This skill is **not** for writing `docs/changelog/*.mdx`.\
-If the user asks for website changelog pages, load `../docs-changelog/SKILL.md`.
 
 ## Mandatory Companion Skill
 

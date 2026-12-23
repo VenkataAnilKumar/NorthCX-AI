@@ -13,8 +13,7 @@ import { widgetHandler } from './widget';
 /**
  * One handler per trashable kind. `Partial` on purpose: `TrashResourceType`
  * already names the kinds this feature will cover, and they are wired in one
- * at a time (see the phasing table in
- * docs/development/soft-delete-recycle-bin-design.md). Nothing can register a
+ * at a time. Nothing can register a
  * registry row for a kind with no handler, since registration happens inside
  * the handler itself.
  */

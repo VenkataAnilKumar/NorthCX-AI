@@ -7,8 +7,7 @@
  *
  * Phase 1 wires up the chat domain (agent / topic / message); the remaining
  * content kinds (chat groups, pages, files, knowledge bases, projects, tasks,
- * generation topics) follow once the pattern has proven itself — see
- * docs/development/soft-delete-recycle-bin-design.md.
+ * generation topics) follow once the pattern has proven itself.
  *
  * Only *root* kinds are user-visible in the recycle bin. Rows that were
  * trashed as part of a parent's cascade (e.g. a topic under a trashed agent)

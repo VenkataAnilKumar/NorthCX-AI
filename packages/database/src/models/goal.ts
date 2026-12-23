@@ -432,7 +432,6 @@ export class GoalModel {
       if (!goal || !['planning', 'running'].includes(goal.status)) return undefined;
       // A running goal without lease provenance may still have an unfenced
       // pre-lease worker in flight. Never infer abandonment from elapsed time.
-      // See docs/development/goal-planning-lease-rollout.md before rollout/rollback.
       if (
         goal.status === 'running' &&
         !goal.config?.planningProtocol &&

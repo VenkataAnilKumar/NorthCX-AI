@@ -1,6 +1,6 @@
-# LobeHub Development Guidelines
+# NorthCX Workspace development guidelines
 
-Guidelines for using AI coding agents in this opensource LobeHub repository.
+Guidelines for using AI coding agents in this repository.
 
 ## Tech Stack
 

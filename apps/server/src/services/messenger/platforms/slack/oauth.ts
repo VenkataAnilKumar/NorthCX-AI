@@ -13,7 +13,7 @@ import type {
  * every scope listed here, otherwise Slack rejects the install with
  * `invalid_scope`.
  *
- * Aligned with the per-agent bot path (`docs/usage/channels/slack.zh-CN.mdx`)
+ * Aligned with the per-agent bot path
  * so messenger v1 supports the full surface (channel @mention, slash
  * commands, channel/group/DM history, reactions, Slack AI assistant) instead
  * of the narrower DM-only set we shipped initially.
