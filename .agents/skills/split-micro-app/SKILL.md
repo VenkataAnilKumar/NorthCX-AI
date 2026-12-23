@@ -177,24 +177,6 @@ Cloud-only file.
 lobehub-cloud (`.github/workflows/deploy-share.yml`), not OSS. Never add a deploy workflow to a
 repo that can only produce the fallback.
 
-**OSS PRs can still verify with the real overlay.** Same-repo OSS PRs clone the overlay repo @
-HEAD via `.github/actions/business-overlay` (the clone+overlay step extracted from
-`desktop-build-setup`: overlay files land in `$GITHUB_WORKSPACE/..`, which works because the
-repo is named `lobehub` so the checkout already sits at the submodule path), then
-`cd .. && pnpm install` and run the overlay repo's own `bun run build:share` — the tsconfig /
-stub knowledge stays over there. **The OSS workflow never hardcodes the private repo
-name**: it comes from the Actions repository variable `OVERLAY_REPOSITORY`; the token reuses
-the pre-existing `LOBEHUB_CLOUD_TOKEN` secret (deliberately not renamed — the desktop release
-workflows already reference it, and a rename would mean reconfiguring the org secret). When
-either is unset (fork PRs always), the workflow falls back to the
-OSS-stub build + wrangler dry-run as a pure compile/size guard. Keep new public-facing CI
-wording on the neutral "business overlay" vocabulary — the older desktop release workflows
-still leak the internal naming and are the known remaining exception. One trap: an overlay
-build's `build-inputs.txt` is overlay-root-relative (`repoRoot =
-dirname(SHARE_TSCONFIG_PROJECT)`), so OSS files appear as `lobehub/src/...` — strip that
-prefix before exact-matching against the OSS repo's own diff (`sed 's#^lobehub/##'` in the
-verify workflow); the meta triggers already match both spellings.
-
 **Cloud affected-detection needs submodule history**: a bump is a single `lobehub` entry in the
 host diff, so the workflow runs `git -C lobehub fetch --unshallow` and compares the previous
 submodule SHA (carried in the state artifact) before diffing against `build-inputs.txt`.
