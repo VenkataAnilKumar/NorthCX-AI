@@ -21,7 +21,7 @@ describe('resolveWakeConfig', () => {
       wake: {
         digestMinutes: 1.5,
         mode: 'loud' as any,
-        wakeSenders: ['CEO@NorthCX.com', 'not-an-address', 42 as any, '@Team.io'],
+        wakeSenders: ['CEO@Example.com', 'not-an-address', 42 as any, '@Team.io'],
       },
     });
 

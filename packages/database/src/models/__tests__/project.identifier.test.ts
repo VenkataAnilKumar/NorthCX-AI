@@ -30,12 +30,12 @@ describe('ProjectModel identifier allocation', () => {
   });
 
   it('normalizes identifiers and enforces uniqueness within their ownership scope', async () => {
-    const first = await repo.create({ identifier: ' northcx ', name: 'First' });
-    expect(first.identifier).toBe('NORTHCX');
+    const first = await repo.create({ identifier: ' ncx ', name: 'First' });
+    expect(first.identifier).toBe('NCX');
 
-    await expect(repo.create({ identifier: 'NORTHCX', name: 'Duplicate' })).rejects.toThrow();
-    await expect(otherRepo.create({ identifier: 'NORTHCX', name: 'Other user' })).resolves.toEqual(
-      expect.objectContaining({ identifier: 'NORTHCX' }),
+    await expect(repo.create({ identifier: 'NCX', name: 'Duplicate' })).rejects.toThrow();
+    await expect(otherRepo.create({ identifier: 'NCX', name: 'Other user' })).resolves.toEqual(
+      expect.objectContaining({ identifier: 'NCX' }),
     );
 
     await serverDB.insert(workspaces).values({
@@ -53,14 +53,14 @@ describe('ProjectModel identifier allocation', () => {
   });
 
   it('reports a taken identifier as a field error and leaves no orphan coordinator', async () => {
-    await repo.create({ identifier: 'NORTHCX', name: 'First' });
+    await repo.create({ identifier: 'NCX', name: 'First' });
 
-    expect(await model.isIdentifierTaken('northcx')).toBe(true);
+    expect(await model.isIdentifierTaken('ncx')).toBe(true);
     expect(await model.isIdentifierTaken('MOBILE')).toBe(false);
 
     const agentsBefore = await serverDB.select().from(agents).where(eq(agents.userId, userId));
 
-    await expect(repo.create({ identifier: 'NORTHCX', name: 'Second' })).rejects.toThrow(
+    await expect(repo.create({ identifier: 'NCX', name: 'Second' })).rejects.toThrow(
       ProjectIdentifierTakenError,
     );
     // The check runs before the coordinator is inserted, so a collision must not

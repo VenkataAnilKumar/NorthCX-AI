@@ -35,12 +35,22 @@ describe('createDefaultAgentAccountRegistry', () => {
 
   it('registers agent-mail when its key is present', async () => {
     vi.stubEnv('AGENT_MAIL_API_KEY', 'am_test');
+    vi.stubEnv('AGENT_MAIL_API_BASE_URL', 'https://mail.example.com');
 
     const { createDefaultAgentAccountRegistry } = await loadProviders();
     const registry = createDefaultAgentAccountRegistry();
 
     expect(registry.list().map((provider) => provider.provider)).toEqual(['agent-mail']);
     expect(registry.capabilities('agent-mail')).toEqual({ receive: true, send: true });
+  });
+
+  it('stays out when the key is present but no service address is', async () => {
+    vi.stubEnv('AGENT_MAIL_API_KEY', 'am_test');
+    vi.stubEnv('AGENT_MAIL_API_BASE_URL', '');
+
+    const { createDefaultAgentAccountRegistry } = await loadProviders();
+
+    expect(createDefaultAgentAccountRegistry().list()).toEqual([]);
   });
 
   it('builds an explicit registry from injected config, independent of env', async () => {
@@ -61,6 +71,7 @@ describe('createDefaultAgentAccountRegistry', () => {
 
   it('backs Agent Mail replay claims with the shared Redis store, not per-process memory', async () => {
     vi.stubEnv('AGENT_MAIL_API_KEY', 'am_test');
+    vi.stubEnv('AGENT_MAIL_API_BASE_URL', 'https://mail.example.com');
     claimWebhookEvent.mockResolvedValueOnce(true).mockResolvedValueOnce(false);
 
     const { createDefaultAgentAccountRegistry } = await loadProviders();

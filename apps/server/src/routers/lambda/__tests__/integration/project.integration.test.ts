@@ -152,10 +152,10 @@ describe('Project Router Integration', () => {
   });
 
   it('answers a duplicate identifier as CONFLICT instead of a raw query failure', async () => {
-    await caller.create({ identifier: 'NORTHCX', name: 'NorthCX' });
+    await caller.create({ identifier: 'NCX', name: 'NorthCX' });
 
     await expect(
-      caller.create({ identifier: 'NORTHCX', name: 'NorthCX Mobile' }),
+      caller.create({ identifier: 'NCX', name: 'NorthCX Mobile' }),
     ).rejects.toMatchObject({
       code: 'CONFLICT',
       // The code, not prose: the create forms key off it to mark the field.

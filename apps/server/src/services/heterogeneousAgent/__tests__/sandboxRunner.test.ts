@@ -1,4 +1,3 @@
-import { northcxHubCliGuideBlock } from '@northcx/heterogeneous-agents/protocol';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { spawnHeteroSandbox } from '../sandboxRunner';
@@ -144,7 +143,7 @@ describe('spawnHeteroSandbox', () => {
     expect(command).not.toContain('"$(touch /tmp/pwned)"');
   });
 
-  it('introduces the NorthCX CLI to a run that starts a new session', async () => {
+  it('sends a new session only the prompt, because no NorthCX CLI is published', async () => {
     await spawnHeteroSandbox({
       agentType: 'claude-code',
       assistantMessageId: 'msg-1',
@@ -156,8 +155,7 @@ describe('spawnHeteroSandbox', () => {
       userId: 'user-1',
     });
 
-    const payload = JSON.parse(decodeStdinPayload(mockCallTool.mock.calls[0][1].command));
-    expect(payload).toEqual([northcxHubCliGuideBlock, { text: 'hi', type: 'text' }]);
+    expect(JSON.parse(decodeStdinPayload(mockCallTool.mock.calls[0][1].command))).toBe('hi');
   });
 
   it('gives a runtimePrompt none run no lh guide and tells lh to load none', async () => {

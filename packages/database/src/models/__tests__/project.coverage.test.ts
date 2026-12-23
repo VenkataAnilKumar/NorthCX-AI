@@ -250,12 +250,12 @@ describe('ProjectModel coverage', () => {
     });
 
     it('rethrows an identifier error raised inside the insert path', async () => {
-      const taken = new ProjectIdentifierTakenError('NORTHCX');
+      const taken = new ProjectIdentifierTakenError('NCX');
 
       await expect(
         new ProjectModel(failingDB(taken), userId).create({
           coordinatorAgentId: 'agent-1',
-          identifier: 'NORTHCX',
+          identifier: 'NCX',
           name: 'Taken',
         }),
       ).rejects.toBe(taken);
@@ -273,7 +273,7 @@ describe('ProjectModel coverage', () => {
       await expect(
         new ProjectModel(failingDB(driverError), userId).create({
           coordinatorAgentId: 'agent-1',
-          identifier: ' northcx ',
+          identifier: ' ncx ',
           name: 'Duplicate',
         }),
       ).rejects.toBeInstanceOf(ProjectIdentifierTakenError);

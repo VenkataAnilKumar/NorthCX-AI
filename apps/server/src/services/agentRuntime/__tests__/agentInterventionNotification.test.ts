@@ -53,7 +53,7 @@ describe('buildRuntimeInterventionNotification', () => {
     expect(result).toMatchObject({
       approvalMode: 'manual',
       batch: {
-        activityKey: '4369e854-719f-5301-bfa4-1f0742eec6ac',
+        activityKey: 'b0531acd-16de-56d9-b5c5-8983795ae3c1',
         allowedActions: ['approve_tool', 'reject_continue', 'stop'],
         id: 'batch-1',
         kind: 'single',

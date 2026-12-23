@@ -491,7 +491,7 @@ describe('ExpertiseModel', () => {
     await serverDB.insert(projects).values({
       coordinatorAgentId: 'rules-agent',
       id: 'rules-project',
-      identifier: 'NORTHCX',
+      identifier: 'NCX',
       name: 'northcx',
       userId,
     });

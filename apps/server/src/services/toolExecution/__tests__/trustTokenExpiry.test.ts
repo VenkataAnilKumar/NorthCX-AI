@@ -19,13 +19,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { BuiltinToolsExecutor } from '../builtin';
 import type { ToolExecutionContext } from '../types';
 
-const SECRET = 'northcx-market_tcs_repro-secret';
+const SECRET = 'lobehub-market_tcs_repro-secret';
 const EXPIRY_MS = 5 * 60 * 1000;
 
 vi.mock('@/envs/app', () => ({
   appEnv: {
     MARKET_TRUSTED_CLIENT_ID: 'northcx-cloud',
-    MARKET_TRUSTED_CLIENT_SECRET: 'northcx-market_tcs_repro-secret',
+    MARKET_TRUSTED_CLIENT_SECRET: 'lobehub-market_tcs_repro-secret',
   },
 }));
 

@@ -500,7 +500,7 @@ describe('AgentAccountService — actions', () => {
     // Settings are the owner's, not the provider's: patchable on an issued account.
     await expect(
       service.update(created.id, {
-        settings: { wake: { mode: 'on', wakeSenders: [' CEO@NorthCX.com '] } },
+        settings: { wake: { mode: 'on', wakeSenders: [' CEO@Example.com '] } },
       }),
     ).resolves.toBe(created.id);
     expect(await service.get(created.id)).toMatchObject({
