@@ -105,6 +105,8 @@ const customer = z.union([
   z.strictObject({ sessionId: id }),
 ]);
 const documentId = z.object({ externalId: id, sourceId: id });
+/** Days until a source's documents count as out of date. */
+const staleDays = z.number().int().min(1).max(3650);
 const website = z.object({
   includePaths: z.array(z.string().max(200)).max(20),
   maxPages: z.number().int().min(1).max(200),
@@ -428,12 +430,22 @@ export const northcxRouter = router({
     .input(z.object({ id }))
     .mutation(({ ctx, input }) => call(() => ctx.northcx.deleteKnowledgeSource(input.id))),
 
+  changeKnowledgeSource: personProcedure
+    .input(
+      z.object({
+        id,
+        name: z.string().trim().min(1).max(200),
+        staleAfterDays: staleDays.nullable(),
+      }),
+    )
+    .mutation(({ ctx, input }) => call(() => ctx.northcx.changeKnowledgeSource(input))),
+
   createKnowledgeSource: personProcedure
     .input(
       z.object({
         id,
         name: z.string().trim().min(1).max(200),
-        staleAfterDays: z.number().int().min(1).max(3650).optional(),
+        staleAfterDays: staleDays.optional(),
       }),
     )
     .mutation(({ ctx, input }) => call(() => ctx.northcx.createKnowledgeSource(input))),

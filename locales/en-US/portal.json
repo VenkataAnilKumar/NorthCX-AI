@@ -36,7 +36,7 @@
   "canvas.menu.versions": "Version history",
   "canvas.notFound": "This canvas no longer exists or is not available to you.",
   "canvas.runtimeErrors": "This canvas reported errors ({{count}})",
-  "canvas.runtimeErrorsHint": "Some components could not render. Ask the agent to fix the canvas, or expand to see details.",
+  "canvas.runtimeErrorsHint": "Some components could not render. Ask the assistant to fix the canvas, or expand to see details.",
   "canvas.share.confirmTitle": "Before you share this canvas",
   "canvas.share.failed": "Couldn’t share. Try again.",
   "canvas.share.note": "Newer versions stay private until you share them.",

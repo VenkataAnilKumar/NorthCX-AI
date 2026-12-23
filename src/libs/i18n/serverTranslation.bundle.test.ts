@@ -24,7 +24,7 @@ const runBundled = (ns: string, locale: string, key: string) => {
   const script = [
     `const { translation } = await import(${JSON.stringify(bundle)});`,
     `const { t } = await translation(${JSON.stringify(ns)}, ${JSON.stringify(locale)});`,
-    `process.stdout.write(t(${JSON.stringify(key)}, { appName: 'LobeHub' }));`,
+    `process.stdout.write(t(${JSON.stringify(key)}, { appName: 'NorthCX' }));`,
   ].join('\n');
 
   return execFileSync(process.execPath, ['--input-type=module', '-e', script], {
@@ -57,13 +57,13 @@ describe('server translation in the server bundle', () => {
     });
 
     expect(runBundled('metadata', 'zh-CN', 'chat.title')).toBe(
-      zhMetadata['chat.title'].replace('{{appName}}', 'LobeHub'),
+      zhMetadata['chat.title'].replace('{{appName}}', 'NorthCX'),
     );
     expect(runBundled('auth', 'zh-CN', 'betterAuth.signin.emailStep.title')).toBe(
       zhAuth['betterAuth.signin.emailStep.title'],
     );
     expect(runBundled('metadata', 'en-US', 'chat.title')).toBe(
-      'LobeHub · Agent teammates that grow with you',
+      'NorthCX · Customer service agents your team supervises',
     );
   }, 180_000);
 });

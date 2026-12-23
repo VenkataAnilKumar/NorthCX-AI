@@ -4,11 +4,14 @@ export const DEFAULT_CHANNEL_ROUTING_PROVIDER = 'typesafe';
 
 export const DEFAULT_EMBEDDING_PROVIDER = 'openai';
 
-/** DeepSeek V4.1 Flash through LobeBase, the provider self-hosted builds enable and list first. */
-export const DEFAULT_MODEL = 'deepseek-flash';
-export const DEFAULT_PROVIDER = 'lobebase';
+/**
+ * OpenAI already serves embeddings, voice and message routing here, so one key covers every default.
+ * People change the models they use in Settings → Default models.
+ */
+export const DEFAULT_MODEL = 'gpt-5.6-luna';
+export const DEFAULT_PROVIDER = 'openai';
 export const DEFAULT_MINI_MODEL = 'gpt-5.6-luna';
-export const DEFAULT_MINI_PROVIDER = 'lobebase';
+export const DEFAULT_MINI_PROVIDER = 'openai';
 
 /**
  * The model that scores "is this message talking to the bot?" before a bot joins a conversation

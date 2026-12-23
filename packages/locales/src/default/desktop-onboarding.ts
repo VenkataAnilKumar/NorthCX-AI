@@ -4,7 +4,7 @@ export default {
 
   'back': 'Back',
   'keepAwake.description':
-    "LobeHub connects this computer as a device, so agents running in the cloud, on the web or on your phone can use its files and tools. When the computer goes to sleep, the device drops offline and those tasks can't reach it.",
+    "LobeHub connects this computer as a device, so assistants running in the cloud, on the web or on your phone can use its files and tools. When the computer goes to sleep, the device drops offline and those tasks can't reach it.",
   'keepAwake.footerNote':
     'You can change this anytime in Settings → Devices. Closing a laptop lid without an external display still puts it to sleep.',
   'keepAwake.off.description':
@@ -15,12 +15,12 @@ export default {
     'Prevent automatic sleep while the device is connected. The display can still turn off.',
   'keepAwake.on.title': 'Stay available',
   'keepAwake.title': 'Keep this computer available',
-  'keepAwake.title2': 'So your agents can reach it anytime',
+  'keepAwake.title2': 'So your assistants can reach it anytime',
   'keepAwake.title3': 'Even when you step away',
   'navigation.next': 'Continue',
   'next': 'Next',
 
-  'screen1.description': 'AI-powered productivity platform with intelligent agents',
+  'screen1.description': 'AI-powered productivity platform with intelligent assistants',
   'screen1.navigation.next': 'Start setting up',
   'screen1.slogan.line1': 'Built for you',
   'screen1.slogan.line2': 'the Super Individual',
@@ -45,9 +45,9 @@ export default {
   'screen3.actions.granted': 'Access granted',
   'screen3.badge': 'Permissions',
   'screen3.description':
-    'Grant permissions to unlock the full potential of agents and groups. You can manage these anytime in settings.',
+    'Grant permissions to unlock the full potential of assistants and groups. You can manage these anytime in settings.',
   'screen3.permissions.1.description':
-    'Receive notifications when tasks complete, agents respond, or important updates arrive',
+    'Receive notifications when tasks complete, assistants respond, or important updates arrive',
   'screen3.permissions.1.title': 'Notifications',
   'screen3.permissions.2.description':
     'Access files and folders to enable document analysis, knowledge base creation, and file processing workflows',
@@ -80,7 +80,7 @@ export default {
   'screen4.privacy.items.3': 'All processing stays local',
   'screen4.privacy.title': 'Privacy mode',
   'screen4.share.description':
-    'Share anonymized usage data to help us improve LobeHub. This helps us understand how agents are used and make them better.',
+    'Share anonymized usage data to help us improve LobeHub. This helps us understand how assistants are used and make them better.',
   'screen4.share.items.1': 'Performance metrics',
   'screen4.share.items.2': 'Model usage patterns',
   'screen4.share.items.3': 'Feature interactions',
@@ -104,7 +104,7 @@ export default {
   'screen5.auth.remaining': 'Remaining: {{time}}s',
   'screen5.badge': 'Sign in',
   'screen5.description':
-    'Sign in to sync agents, groups, settings, and context across all devices.',
+    'Sign in to sync assistants, groups, settings, and context across all devices.',
   'screen5.errors.desktopOnlyOidc':
     'OIDC authorization is only available in the desktop app runtime.',
   'screen5.errors.timedOut': 'Authorization timed out, please try again',
@@ -118,9 +118,9 @@ export default {
   'screen5.selfhost.endpointPlaceholder': 'Enter your server URL (e.g., https://your-server.com)',
   'screen5.status.cloud.title': 'Connected to LobeHub Cloud',
   'screen5.status.description':
-    'Agents, groups, settings, and context are syncing across all your devices.',
+    'Assistants, groups, settings, and context are syncing across all your devices.',
   'screen5.status.selfhost.description':
-    'Syncing agents, groups, settings, and context with {{url}}.',
+    'Syncing assistants, groups, settings, and context with {{url}}.',
   'screen5.status.selfhost.title': 'Connected to your own server',
   'screen5.title': 'Sign in to sync across devices',
   'screen5.title2': 'Keep your data synchronized everywhere',

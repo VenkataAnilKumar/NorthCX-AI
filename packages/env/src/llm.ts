@@ -537,8 +537,7 @@ export const getLLMConfig = () => {
       ENABLED_STRAICO: !!process.env.STRAICO_API_KEY,
       STRAICO_API_KEY: process.env.STRAICO_API_KEY,
 
-      // On by default: LobeBase leads the provider list, and users add their own key in Settings.
-      ENABLED_LOBEBASE: process.env.ENABLED_LOBEBASE !== '0',
+      ENABLED_LOBEBASE: process.env.ENABLED_LOBEBASE === '1',
       LOBEBASE_API_KEY: process.env.LOBEBASE_API_KEY,
       LOBEBASE_PROXY_URL: process.env.LOBEBASE_PROXY_URL,
 

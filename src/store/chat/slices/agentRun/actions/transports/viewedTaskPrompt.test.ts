@@ -27,7 +27,7 @@ describe('buildViewedTaskPrompt', () => {
     const prompt = buildViewedTaskPrompt(detailContext);
 
     expect(prompt).toContain('The user is currently viewing the detail page of task T-858');
-    expect(prompt).toContain('Default Lobe AI agent id: agt_inbox');
+    expect(prompt).toContain('Default NorthCX AI agent id: agt_inbox');
   });
 
   it('returns undefined before the viewed task loads or outside Tasks', () => {

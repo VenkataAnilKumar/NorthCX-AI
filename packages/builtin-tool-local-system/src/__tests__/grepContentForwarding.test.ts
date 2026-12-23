@@ -14,6 +14,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 // The executor module pulls in @/services/electron/localFileService (renderer alias).
 // In the package's vitest env that alias doesn't resolve — stub it.
+vi.mock('@/store/electron', () => ({}));
 vi.mock('@/services/electron/localFileService', () => ({
   localFileService: {
     editLocalFile: vi.fn(),

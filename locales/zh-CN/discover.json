@@ -231,8 +231,6 @@
   "filterBy.timePeriod.title": "时间范围",
   "filterBy.timePeriod.week": "近 7 天",
   "filterBy.timePeriod.year": "近一年",
-  "footer.desc": "与全球 AI 用户共同进化。成为创作者，向 LobeHub 市场提交你的助手和技能。",
-  "footer.title": "立即在 LobeHub 市场分享你的创作",
   "fork.alreadyForked": "你已经派生了此代理。正在跳转到你的派生版本……",
   "fork.failed": "派生失败。请重试。",
   "fork.forkAndChat": "派生并聊天",

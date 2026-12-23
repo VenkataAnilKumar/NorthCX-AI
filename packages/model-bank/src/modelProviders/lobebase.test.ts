@@ -19,10 +19,11 @@ describe('LobeBase provider', () => {
     vi.doUnmock('@lobechat/business-const');
   });
 
-  it('leads the self-hosted provider list', async () => {
+  it('is not offered in the self-hosted provider list', async () => {
     const ids = await loadProviderIds(false);
 
-    expect(ids[0]).toBe('lobebase');
+    expect(ids).toContain('openai');
+    expect(ids).not.toContain('lobebase');
     expect(ids).not.toContain('lobehub');
   });
 
@@ -50,9 +51,8 @@ describe('LobeBase provider', () => {
 
     enableBusinessFeatures = false;
 
-    expect(getDefaultModelProviderList()[0].id).toBe('lobebase');
     expect(getDefaultModelProviderList().map((provider) => provider.id)).not.toContain('lobehub');
-    expect(getProviderDisplayName('lobebase')).toBe('LobeBase');
+    expect(getProviderDisplayName('openai')).toBe('OpenAI');
   });
 
   it('checks the connection with a model it bundles', async () => {

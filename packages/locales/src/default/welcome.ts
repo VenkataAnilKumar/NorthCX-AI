@@ -1,8 +1,8 @@
 export default {
   'guide.agents.replaceBtn': 'Refresh',
-  'guide.agents.title': 'New agent recommendations:',
+  'guide.agents.title': 'New assistant recommendations:',
   'guide.defaultMessage':
-    'I’m your agent {{appName}}. Start with any idea.<br />Need a more specialized agent? Click <plus /> to create one.',
+    'I’m your assistant {{appName}}. Start with any idea.<br />Need a more specialized assistant? Click <plus /> to create one.',
   'guide.defaultMessageWithoutCreate':
     'Welcome to {{appName}}. One sentence is enough—just state your goal.',
   'guide.groupActivities.analysis.codeReview.description':
@@ -175,7 +175,7 @@ export default {
     "Let's form a study group. Can you help us understand these concepts and solve problems together?",
   'guide.groupActivities.writing.studyGroup.title': 'Study group',
   'guide.groupMessage':
-    'Welcome to groups. In one shared conversation, let agents move the task forward together.',
+    'Welcome to groups. In one shared conversation, let assistants move the task forward together.',
   'guide.groupTemplates.analysis.description':
     'Data-driven insights and in-depth research analysis',
   'guide.groupTemplates.analysis.members': [
@@ -347,10 +347,11 @@ export default {
   'guide.welcome.night': 'Good evening',
   'guide.welcome.noon': 'Good noon',
   'header': 'Welcome',
-  'pickAgent': 'Or choose from the agent templates below',
+  'pickAgent': 'Or choose from the assistant templates below',
   'skip': 'Skip creation',
-  'slogan.desc1': 'Here, agents are always on call. Ideas can collaborate, capture, and evolve.',
-  'slogan.desc2': "Create your first agent and let's get started~",
+  'slogan.desc1':
+    'Here, assistants are always on call. Ideas can collaborate, capture, and evolve.',
+  'slogan.desc2': "Create your first assistant and let's get started~",
   'slogan.title': 'Give yourself a smarter mind',
   'welcomeMessages': {
     '1': 'Welcome back 😊',

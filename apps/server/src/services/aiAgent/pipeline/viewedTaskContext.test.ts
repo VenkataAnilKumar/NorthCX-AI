@@ -44,7 +44,7 @@ describe('buildViewedTaskContextPrompt', () => {
       'T-858',
     );
     expect(getTaskDetail).not.toHaveBeenCalled();
-    expect(prompt).toContain('Default Lobe AI agent id: agt_inbox');
+    expect(prompt).toContain('Default NorthCX AI agent id: agt_inbox');
   });
 
   it('describes the task viewed on a task detail page', async () => {
@@ -60,7 +60,7 @@ describe('buildViewedTaskContextPrompt', () => {
     );
     expect(prompt).toContain('The user is currently viewing the detail page of task T-858');
     expect(prompt).toContain('Make images in the task content draggable');
-    expect(prompt).toContain('Default Lobe AI agent id: agt_inbox');
+    expect(prompt).toContain('Default NorthCX AI agent id: agt_inbox');
   });
 
   it('keeps only the assignee defaults on the task list', async () => {
@@ -71,7 +71,7 @@ describe('buildViewedTaskContextPrompt', () => {
     );
 
     expect(getTaskDetail).not.toHaveBeenCalled();
-    expect(prompt).toContain('Default Lobe AI agent id: agt_inbox');
+    expect(prompt).toContain('Default NorthCX AI agent id: agt_inbox');
     expect(prompt).not.toContain('<task>');
   });
 
@@ -84,7 +84,7 @@ describe('buildViewedTaskContextPrompt', () => {
       'task-row-1',
     );
 
-    expect(prompt).toContain('Default Lobe AI agent id: agt_inbox');
+    expect(prompt).toContain('Default NorthCX AI agent id: agt_inbox');
     expect(prompt).not.toContain('T-858');
   });
 

@@ -24,8 +24,8 @@ describe('translation', () => {
     const { locale, t } = await translation('metadata', 'en-US');
 
     expect(locale).toBe('en-US');
-    expect(t('chat.title', { appName: 'LobeHub' })).toBe(
-      'LobeHub · Agent teammates that grow with you',
+    expect(t('chat.title', { appName: 'NorthCX' })).toBe(
+      'NorthCX · Customer service agents your team supervises',
     );
   });
 
@@ -35,8 +35,8 @@ describe('translation', () => {
     const metadata = await translation('metadata', 'zh-CN');
     const auth = await translation('auth', 'zh-CN');
 
-    expect(metadata.t('chat.title', { appName: 'LobeHub' })).toBe(
-      zhMetadata['chat.title'].replace('{{appName}}', 'LobeHub'),
+    expect(metadata.t('chat.title', { appName: 'NorthCX' })).toBe(
+      zhMetadata['chat.title'].replace('{{appName}}', 'NorthCX'),
     );
     expect(auth.t('betterAuth.signin.emailStep.title')).toBe(
       zhAuth['betterAuth.signin.emailStep.title'],
@@ -47,8 +47,8 @@ describe('translation', () => {
   it('serves English for an unsupported locale', async () => {
     const { t } = await translation('metadata', 'zz-ZZ');
 
-    expect(t('chat.title', { appName: 'LobeHub' })).toBe(
-      'LobeHub · Agent teammates that grow with you',
+    expect(t('chat.title', { appName: 'NorthCX' })).toBe(
+      'NorthCX · Customer service agents your team supervises',
     );
   });
 

@@ -1,12 +1,12 @@
 export default {
-  'messenger.activeAgent': 'Active agent',
-  'messenger.activeAgentPlaceholder': 'Select an agent',
+  'messenger.activeAgent': 'Active assistant',
+  'messenger.activeAgentPlaceholder': 'Select an assistant',
   'messenger.scope': 'Workspace',
   'messenger.scopePersonal': 'Personal',
   'messenger.scopePersonalTag': 'personal',
   'messenger.detail.addServer': 'Add server',
   'messenger.detail.addWorkspace': 'Add workspace',
-  'messenger.detail.commands.agents': 'List your agents and switch the active one',
+  'messenger.detail.commands.agents': 'List your assistants and switch the active one',
   'messenger.detail.commands.help': 'Show all commands in the bot',
   'messenger.detail.commands.hint': 'Send these commands to the bot in a direct message.',
   'messenger.detail.commands.new': 'Start a new conversation',
@@ -24,11 +24,11 @@ export default {
   'messenger.detail.connections.userLabel': 'user',
   'messenger.detail.connections.workspaceLabel': 'workspace',
   'messenger.detail.disconnect': 'Disconnect',
-  'messenger.error.agentNotFound': 'Agent not found.',
+  'messenger.error.agentNotFound': 'Assistant not found.',
   'messenger.error.disconnectNotAllowed': 'You can only disconnect installations you started.',
   'messenger.error.installationNotFound': 'Installation not found.',
   'messenger.error.linkRequired': 'Open the bot and send /start before changing this connection.',
-  'messenger.error.pickDefaultAgent': 'Select a default agent before confirming.',
+  'messenger.error.pickDefaultAgent': 'Select a default assistant before confirming.',
   'messenger.error.platformNotConfigured':
     "This messenger platform isn't available right now. Please try again later.",
   'messenger.linkCta': 'Connect',
@@ -114,13 +114,13 @@ export default {
     'Open the bot on Discord and send any message to finish linking your account.',
   'messenger.discord.userPending.name': 'Not linked yet',
   'messenger.list.discord.description':
-    'Chat with your LobeHub agents on Discord by DMing the LobeHub bot from any server.',
+    'Chat with your LobeHub assistants on Discord by DMing the LobeHub bot from any server.',
   'messenger.list.slack.description':
-    'Chat with your LobeHub agents on Slack by DMing or mentioning @LobeHub in any workspace.',
+    'Chat with your LobeHub assistants on Slack by DMing or mentioning @LobeHub in any workspace.',
   'messenger.list.telegram.description':
-    'Chat with your LobeHub agents on Telegram, and choose which agent replies.',
+    'Chat with your LobeHub assistants on Telegram, and choose which assistant replies.',
   'messenger.list.wechat.description':
-    'Scan with WeChat to chat privately with your LobeHub agents and switch agents with /agents.',
+    'Scan with WeChat to chat privately with your LobeHub assistants and switch assistants with /agents.',
   'messenger.paidBadge': 'Pro',
   'messenger.push.alwaysAvailable': 'Ready to send',
   'messenger.push.alwaysAvailableHint':
@@ -168,9 +168,9 @@ export default {
     '{{platform}} only lets the bot message you inside a send window — reply anything to reset it to {{max}} sends / 24 hours.',
   'messenger.push.windowOpen': 'Send window open',
   'messenger.setActiveFailed': 'Failed to set as active.',
-  'messenger.setActiveSuccess': 'Active agent updated.',
+  'messenger.setActiveSuccess': 'Active assistant updated.',
   'messenger.subtitle':
-    'Connect your account to the official LobeHub bot once. Pick which agent receives messages, switch any time from here or from the bot.',
+    'Connect your account to the official LobeHub bot once. Pick which assistant receives messages, switch any time from here or from the bot.',
   'messenger.title': 'Messenger',
   'messenger.unlinkConfirm':
     'Disconnect your {{platform}} account from LobeHub? Inbound messages will stop until you /start again.',
@@ -184,9 +184,9 @@ export default {
   'messenger.wechat.cancelRescan': 'Cancel rescan',
   'messenger.wechat.connectCta': 'Generate QR code',
   'messenger.wechat.connected': 'WeChat connected.',
-  'messenger.wechat.defaultAgent': 'Default agent',
+  'messenger.wechat.defaultAgent': 'Default assistant',
   'messenger.wechat.defaultAgentHint':
-    'New WeChat messages will be routed to this agent. You can switch later with /agents.',
+    'New WeChat messages will be routed to this assistant. You can switch later with /agents.',
   'messenger.wechat.error.alreadyLinkedToOther':
     'This WeChat account is already connected to another LobeHub account.',
   'messenger.wechat.error.connectionFailed':
@@ -232,10 +232,10 @@ export default {
     'The WeChat connection is offline. Rescan to refresh its credentials.',
   'messenger.wechat.runtime.failedTitle': 'WeChat connection needs attention',
   'messenger.wechat.runtime.sessionExpiredDescription':
-    'WeChat ended this login session. Rescan to reconnect without changing the active agent.',
+    'WeChat ended this login session. Rescan to reconnect without changing the active assistant.',
   'messenger.wechat.runtime.sessionExpiredTitle': 'WeChat session expired',
   'messenger.wechat.selectAgentHint':
-    'WeChat is connected. Select an agent to receive new messages.',
+    'WeChat is connected. Select an assistant to receive new messages.',
   'messenger.wechat.setupTitle': 'Connect WeChat',
   'messenger.wechat.upgradeCta': 'View plans',
   'verify.confirm.conflict.description':
@@ -243,15 +243,15 @@ export default {
   'verify.confirm.conflict.switchAccount': 'Sign in with another account',
   'verify.confirm.conflict.title': 'This account is already linked',
   'verify.confirm.cta': 'Confirm linking',
-  'verify.confirm.defaultAgent': 'Default agent',
+  'verify.confirm.defaultAgent': 'Default assistant',
   'verify.confirm.defaultAgentMarketplaceHint':
     'Your messages will be routed here first. You can switch any time via /agents in the bot or from Marketplace → Apps.',
-  'verify.confirm.defaultAgentPlaceholder': 'Select an agent',
+  'verify.confirm.defaultAgentPlaceholder': 'Select an assistant',
   'verify.confirm.fields.lobeHubAccount': 'LobeHub account',
   'verify.confirm.fields.platformAccount': '{{platform}} account',
   'verify.confirm.fields.workspace': 'Workspace',
   'verify.confirm.noAgents':
-    "You don't have any agents yet. Create one in LobeHub, then come back to finish linking.",
+    "You don't have any assistants yet. Create one in LobeHub, then come back to finish linking.",
   'verify.confirm.relink.disconnectInMarketplace':
     'This LobeHub account is already linked to {{platform}} account {{account}}. To link a different {{platform}} account, disconnect the current one first in Marketplace → Apps.',
   'verify.confirm.relink.openApp': 'Open app',
@@ -296,9 +296,9 @@ export default {
   'messenger.linq.retry': 'Get a new code',
   'messenger.linq.setupTitle': 'Connect iMessage',
   'messenger.list.linq.description':
-    'Text your LobeHub agents from iMessage or SMS — no app to install, and /agents switches agents.',
+    'Text your LobeHub assistants from iMessage or SMS — no app to install, and /agents switches assistants.',
   'messenger.unlinkConfirmLinq':
-    'Messages from this phone number will no longer reach your agents. You can reconnect any time with a new link code.',
+    'Messages from this phone number will no longer reach your assistants. You can reconnect any time with a new link code.',
   'messenger.linq.code.expiresAt': 'Valid until {{time}}',
   'messenger.linq.error.refreshFailed':
     'Your phone is connected, but this page could not refresh. Try again.',

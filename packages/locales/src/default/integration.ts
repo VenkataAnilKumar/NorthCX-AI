@@ -5,11 +5,11 @@ export default {
   'github.automation.description': 'What LobeHub does on its own when GitHub reports activity.',
   'github.automation.title': 'Automation',
   'github.automation.wakeOnCiFailure.description':
-    'When a check fails, notify the agent that opened the pull request with the failing job log. At most three times per pull request.',
-  'github.automation.wakeOnCiFailure.title': 'Notify agents on CI failure',
+    'When a check fails, notify the assistant that opened the pull request with the failing job log. At most three times per pull request.',
+  'github.automation.wakeOnCiFailure.title': 'Notify assistants on CI failure',
   'github.automation.wakeOnReview.description':
-    'When a reviewer requests changes or comments, deliver the feedback to the agent that opened the pull request.',
-  'github.automation.wakeOnReview.title': 'Notify agents on review feedback',
+    'When a reviewer requests changes or comments, deliver the feedback to the assistant that opened the pull request.',
+  'github.automation.wakeOnReview.title': 'Notify assistants on review feedback',
   'github.comments.commentOnPrivateRepositories.description':
     'Post one comment linking the acceptance and the conversation behind the pull request.',
   'github.comments.commentOnPrivateRepositories.title': 'Private repositories',
@@ -64,7 +64,7 @@ export default {
     'Could not connect the installation. Please try again from Connect account.',
   'github.pending.title': 'Connect GitHub installation',
   'github.connectorPage.description':
-    'Connect your account to give agents GitHub tools. Install the app to sync pull requests, CI results and reviews.',
+    'Connect your account to give assistants GitHub tools. Install the app to sync pull requests, CI results and reviews.',
   'github.repositoryAccess.description':
     'Install the LobeHub app to sync pull request activity and use repositories in projects and environments.',
   'github.repositoryAccess.title': 'Repository access',
@@ -84,7 +84,7 @@ export default {
   'linear.disconnect.success': 'Linear disconnected',
   'linear.disconnect.title': 'Disconnect Linear',
   'linear.connectorPage.description':
-    'Connect your account to give agents Linear tools. Connect a workspace to import its issues into projects.',
+    'Connect your account to give assistants Linear tools. Connect a workspace to import its issues into projects.',
   'linear.installResult.error.access_denied': 'Authorization was cancelled on Linear.',
   'linear.installResult.error.exchange_failed':
     'Linear did not accept the authorization. Please try connecting again.',
@@ -239,7 +239,7 @@ export default {
   'mcpEvent.truncatedDesc': 'Some events before these may not have arrived.',
   'mcpEvent.notice.subscription_terminated': 'Subscription ended',
   'mcpEvent.noticeReason.reconnectToResubscribe':
-    'The connector revoked access. Reconnect it, then ask the agent to subscribe again.',
+    'The connector revoked access. Reconnect it, then ask the assistant to subscribe again.',
   'mcpEvent.noticeReason.event_unavailable': 'The connector no longer offers this event',
   'mcpEvent.noticeReason.unknown': 'The connector ended the subscription',
   'mcpEvent.senderCaption': 'Event subscription',

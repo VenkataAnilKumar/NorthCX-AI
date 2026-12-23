@@ -37,7 +37,7 @@ export default {
   ExceededImageLimit:
     'This conversation contains more images than the model provider allows in one request. Start a new topic or remove some images, then try again.',
   ExceededToolLimit:
-    'This run reached its tool-call limit. Break the task into smaller steps, or ask the agent owner to adjust the tool-call limit.',
+    'This run reached its tool-call limit. Break the task into smaller steps, or ask the assistant owner to adjust the tool-call limit.',
   HarnessJsonParseError:
     'An internal payload could not be read back, so this operation stopped. Retrying the same request will hit the same failure — please start a new message; if it persists, contact support.',
   InputFileTooLarge:
@@ -48,7 +48,7 @@ export default {
     'Bedrock authentication failed. Please check the AccessKeyId/SecretAccessKey and retry.',
   InvalidComfyUIArgs: 'Invalid ComfyUI configuration. Please check the settings and try again.',
   InvalidGithubCopilotToken:
-    'GitHub Copilot authentication failed. Ask the bot or agent owner to refresh the GitHub Copilot credentials, then try again.',
+    'GitHub Copilot authentication failed. Ask the bot or assistant owner to refresh the GitHub Copilot credentials, then try again.',
   InvalidGithubToken:
     'The GitHub personal access token is incorrect or empty. Please check your GitHub personal access token and try again.',
   InvalidOllamaArgs:
@@ -62,7 +62,7 @@ export default {
   LlmStepTimeout:
     'The model took too long on this step and was stopped before it finished. Try a lower reasoning effort, or split the work into smaller requests.',
   LobeHubModelDeprecated:
-    'The selected model is no longer available. Ask the bot or agent owner to select an available model, then try again.',
+    'The selected model is no longer available. Ask the bot or assistant owner to select an available model, then try again.',
   LocationNotSupportError:
     "We're sorry, your current location does not support this model service. This may be due to regional restrictions or the service not being available. Please confirm if the current location supports using this service, or try using a different location.",
   ModelEmptyCompletion:

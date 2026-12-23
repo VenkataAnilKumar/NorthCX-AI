@@ -34,13 +34,13 @@ describe('fal credentials', () => {
 });
 
 describe('LobeBase enablement', () => {
-  it.each([undefined, '', '1'])('is on by default (ENABLED_LOBEBASE=%s)', (value) => {
+  it.each([undefined, '', '0'])('is off by default (ENABLED_LOBEBASE=%s)', (value) => {
     vi.stubEnv('ENABLED_LOBEBASE', value);
-    expect(getLLMConfig().ENABLED_LOBEBASE).toBe(true);
+    expect(getLLMConfig().ENABLED_LOBEBASE).toBe(false);
   });
 
-  it('is off when ENABLED_LOBEBASE=0', () => {
-    vi.stubEnv('ENABLED_LOBEBASE', '0');
-    expect(getLLMConfig().ENABLED_LOBEBASE).toBe(false);
+  it('is on when ENABLED_LOBEBASE=1', () => {
+    vi.stubEnv('ENABLED_LOBEBASE', '1');
+    expect(getLLMConfig().ENABLED_LOBEBASE).toBe(true);
   });
 });

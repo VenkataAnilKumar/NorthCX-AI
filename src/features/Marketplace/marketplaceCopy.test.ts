@@ -78,7 +78,7 @@ describe('Marketplace page copy', () => {
   it('uses plural collection names for the English Marketplace tabs', () => {
     expect(readNs('en-US', 'discover')).toMatchObject({
       'tab.apps': 'Apps',
-      'tab.assistant': 'Agents',
+      'tab.assistant': 'Assistants',
       'tab.mcp': 'MCP servers',
       'tab.skill': 'Skills',
     });

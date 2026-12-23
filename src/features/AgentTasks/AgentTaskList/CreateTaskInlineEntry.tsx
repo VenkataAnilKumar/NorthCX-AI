@@ -987,7 +987,7 @@ const CreateTaskInlineEntry = memo<CreateTaskInlineEntryProps>((props) => {
                 lockedReason={
                   isPrivateAgent
                     ? t('createTask.visibility.privateAgentLocked', {
-                        defaultValue: 'Private agents can only run private tasks.',
+                        defaultValue: 'Private assistants can only run private tasks.',
                       })
                     : isOtherMemberAssignee
                       ? t('createTask.visibility.memberAssigneeLocked', {

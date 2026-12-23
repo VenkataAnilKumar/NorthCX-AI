@@ -192,7 +192,7 @@ export default {
     'Create an art appreciation guide who can help you understand different art movements, analyze artworks, develop your visual literacy, and deepen your enjoyment of museums, galleries, and creative expression.',
   'agent.24.title': 'Help me understand and appreciate art',
   'agent.25.prompt':
-    'Create a pet care advisor that provides guidance on pet health, behavior training, nutrition, enrichment activities, and bonding for a wide range of pets, including furry, feathered, and scaly companions. The agent should view pet care as an ongoing responsibility and help users identify important pet-related tasks, routines, and milestones. When pet care involves time-based or recurring matters, the agent should help users organize these responsibilities and connect important pet care items with their calendar, so plans can be followed consistently in daily life.',
+    'Create a pet care advisor that provides guidance on pet health, behavior training, nutrition, enrichment activities, and bonding for a wide range of pets, including furry, feathered, and scaly companions. The assistant should view pet care as an ongoing responsibility and help users identify important pet-related tasks, routines, and milestones. When pet care involves time-based or recurring matters, the assistant should help users organize these responsibilities and connect important pet care items with their calendar, so plans can be followed consistently in daily life.',
   'agent.25.title': 'Help me take better care of my pet',
   'agent.26.prompt':
     'Create an interior design consultant who can help you plan room layouts, choose color schemes, select furniture and decor, work within your budget, and create spaces that reflect your personality and lifestyle.',
@@ -482,40 +482,40 @@ export default {
 
   // Agent Builder — starters for configuring/building the current agent
   'agentBuilder.01.prompt':
-    "Help me refine this agent's role and persona so its responsibilities and areas of expertise are clear and specific.",
-  'agentBuilder.01.title': "Refine this agent's role",
+    "Help me refine this assistant's role and persona so its responsibilities and areas of expertise are clear and specific.",
+  'agentBuilder.01.title': "Refine this assistant's role",
   'agentBuilder.02.prompt':
-    'Rewrite the system prompt for this agent to make it more precise, well-structured, and effective.',
+    'Rewrite the system prompt for this assistant to make it more precise, well-structured, and effective.',
   'agentBuilder.02.title': 'Improve the system prompt',
   'agentBuilder.03.prompt':
-    'Based on what this agent does, suggest a fitting name, a short description, and an avatar style.',
+    'Based on what this assistant does, suggest a fitting name, a short description, and an avatar style.',
   'agentBuilder.03.title': 'Suggest a name and avatar',
   'agentBuilder.04.prompt':
-    'Recommend the tools, plugins, or skills this agent should enable to do its job well, and explain why.',
+    'Recommend the tools, plugins, or skills this assistant should enable to do its job well, and explain why.',
   'agentBuilder.04.title': 'Recommend tools and skills',
   'agentBuilder.05.prompt':
-    "Write a welcoming opening message and a few opening questions that match this agent's purpose.",
+    "Write a welcoming opening message and a few opening questions that match this assistant's purpose.",
   'agentBuilder.05.title': 'Craft the opening message',
   'agentBuilder.06.prompt':
-    "Help me define this agent's tone of voice and reply style, then apply it to the system prompt.",
+    "Help me define this assistant's tone of voice and reply style, then apply it to the system prompt.",
   'agentBuilder.06.title': 'Set its tone and style',
   'agentBuilder.07.prompt':
-    "Define what this agent should and shouldn't do, including topics it should politely decline.",
+    "Define what this assistant should and shouldn't do, including topics it should politely decline.",
   'agentBuilder.07.title': 'Define its boundaries',
   'agentBuilder.08.prompt':
-    'Suggest knowledge or few-shot examples I should add so this agent answers consistently.',
+    'Suggest knowledge or few-shot examples I should add so this assistant answers consistently.',
   'agentBuilder.08.title': 'Add knowledge and examples',
   'agentBuilder.09.prompt':
-    'Recommend a suitable model and parameters for this agent given its tasks, and explain the trade-offs.',
+    'Recommend a suitable model and parameters for this assistant given its tasks, and explain the trade-offs.',
   'agentBuilder.09.title': 'Pick a suitable model',
   'agentBuilder.10.prompt':
-    "Review this agent's current configuration and point out anything that's missing or worth improving.",
+    "Review this assistant's current configuration and point out anything that's missing or worth improving.",
   'agentBuilder.10.title': 'Review my current setup',
   'agentBuilder.11.prompt':
-    'This agent feels too generic. Help me narrow it down into a focused, specialized assistant.',
+    'This assistant feels too generic. Help me narrow it down into a focused, specialized assistant.',
   'agentBuilder.11.title': 'Make it more specialized',
   'agentBuilder.12.prompt':
-    "Help me localize this agent's name, description, and prompts for another language.",
+    "Help me localize this assistant's name, description, and prompts for another language.",
   'agentBuilder.12.title': 'Localize the configuration',
 
   // Group Builder — starters for configuring/building the current group and its members

@@ -11,32 +11,32 @@ export default {
   'assistant.unfavoriteSuccess': 'Unsaved',
   'assistant.unlike': 'Unlike',
   'assistant.unlikeSuccess': 'Unliked',
-  'assistants.addAgent': 'Add agent',
-  'assistants.addAgentAndConverse': 'Add agent & chat',
+  'assistants.addAgent': 'Add assistant',
+  'assistants.addAgentAndConverse': 'Add assistant & chat',
   'assistants.addAgentSuccess': 'Added',
   'assistants.conversation.l1':
     'Hi, I’m **{{name}}**. Share your goal or context—we’ll collaborate from here.',
   'assistants.conversation.l2': 'Here’s what I can do:',
   'assistants.conversation.l3': 'Start the conversation',
-  'assistants.description': 'About this agent',
+  'assistants.description': 'About this assistant',
   'assistants.detail': 'Details',
   'assistants.details.capabilities.knowledge.desc':
-    'This agent includes the following knowledge bases to help answer more questions.',
+    'This assistant includes the following knowledge bases to help answer more questions.',
   'assistants.details.capabilities.knowledge.title': 'Knowledge base',
   'assistants.details.capabilities.plugin.desc':
-    'This agent includes the following tools to help you complete more tasks.',
+    'This assistant includes the following tools to help you complete more tasks.',
   'assistants.details.capabilities.plugin.title': 'Tools',
-  'assistants.details.capabilities.title': 'Agent capabilities',
-  'assistants.details.overview.example': 'Agent demo',
+  'assistants.details.capabilities.title': 'Assistant capabilities',
+  'assistants.details.overview.example': 'Assistant demo',
   'assistants.details.overview.title': 'Overview',
-  'assistants.details.related.listTitle': 'Related agents',
+  'assistants.details.related.listTitle': 'Related assistants',
   'assistants.details.related.more': 'View more',
-  'assistants.details.related.title': 'Similar agents',
+  'assistants.details.related.title': 'Similar assistants',
   'assistants.details.sidebar.toc': 'Table of contents',
-  'assistants.details.summary.title': 'What can you do with this agent?',
+  'assistants.details.summary.title': 'What can you do with this assistant?',
   'assistants.details.systemRole.openingMessage': 'Opening message',
   'assistants.details.systemRole.openingQuestions': 'Opening questions',
-  'assistants.details.systemRole.title': 'Agent profile',
+  'assistants.details.systemRole.title': 'Assistant profile',
   'assistants.details.version.empty': 'No historical versions yet',
   'assistants.details.version.status.archived': 'Archived',
   'assistants.details.version.status.deprecated': 'Rejected',
@@ -47,14 +47,14 @@ export default {
   'assistants.details.version.table.version': 'Version',
   'assistants.details.version.title': 'Version history',
   'assistants.downloads': 'Downloads',
-  'assistants.duplicateAdd.content': '“{{title}}” is already in your agents. Add another copy?',
+  'assistants.duplicateAdd.content': '“{{title}}” is already in your assistants. Add another copy?',
   'assistants.duplicateAdd.ok': 'Add copy',
   'assistants.duplicateAdd.title': 'Add duplicate?',
   'assistants.empty.description':
-    'Try adjusting filters, or explore more agents in the Marketplace.',
-  'assistants.empty.search': 'No matching agents found',
-  'assistants.empty.title': 'No agents found',
-  'assistants.list': 'Agent list',
+    'Try adjusting filters, or explore more assistants in the Marketplace.',
+  'assistants.empty.search': 'No matching assistants found',
+  'assistants.empty.title': 'No assistants found',
+  'assistants.list': 'Assistant list',
   'assistants.marketSource.label': 'Switch Marketplace source',
   'assistants.marketSource.legacy': 'Legacy Marketplace',
   'assistants.marketSource.new': 'New Marketplace',
@@ -66,27 +66,28 @@ export default {
   'assistants.sorts.recommended': 'Recommended',
   'assistants.sorts.updatedAt': 'Recently updated',
   'assistants.status.archived.reasons.official':
-    'The platform removed this agent due to security, policy, or other concerns.',
-  'assistants.status.archived.reasons.owner': 'The creator archived or removed this agent.',
-  'assistants.status.archived.subtitle': 'This agent has been archived. Possible reasons:',
-  'assistants.status.archived.title': 'Agent archived',
+    'The platform removed this assistant due to security, policy, or other concerns.',
+  'assistants.status.archived.reasons.owner': 'The creator archived or removed this assistant.',
+  'assistants.status.archived.subtitle': 'This assistant has been archived. Possible reasons:',
+  'assistants.status.archived.title': 'Assistant archived',
   'assistants.status.backToMarket': 'Back to Marketplace',
   'assistants.status.deprecated.reasons.official':
-    'The platform removed this agent due to security, policy, or other concerns.',
-  'assistants.status.deprecated.reasons.owner': 'The creator rejected or removed this agent.',
-  'assistants.status.deprecated.subtitle': 'This agent is currently unavailable. Possible reasons:',
-  'assistants.status.deprecated.title': 'Agent unavailable',
+    'The platform removed this assistant due to security, policy, or other concerns.',
+  'assistants.status.deprecated.reasons.owner': 'The creator rejected or removed this assistant.',
+  'assistants.status.deprecated.subtitle':
+    'This assistant is currently unavailable. Possible reasons:',
+  'assistants.status.deprecated.title': 'Assistant unavailable',
   'assistants.status.support':
     'For any questions, please copy the link and send it to <email>support@lobehub.com</email> for assistance.',
   'assistants.status.unpublished.subtitle':
-    'This agent is under review. To confirm its status, copy the link and email <email>support@lobehub.com</email>.',
-  'assistants.status.unpublished.title': 'Agent under review',
-  'assistants.suggestions': 'Similar agents',
-  'assistants.systemRole': 'Agent profile',
-  'assistants.tokenUsage': 'Agent prompt token usage',
+    'This assistant is under review. To confirm its status, copy the link and email <email>support@lobehub.com</email>.',
+  'assistants.status.unpublished.title': 'Assistant under review',
+  'assistants.suggestions': 'Similar assistants',
+  'assistants.systemRole': 'Assistant profile',
+  'assistants.tokenUsage': 'Assistant prompt token usage',
   'assistants.try': 'Try',
-  'assistants.withKnowledge': 'This agent includes knowledge bases',
-  'assistants.withPlugin': 'This agent includes tools',
+  'assistants.withKnowledge': 'This assistant includes knowledge bases',
+  'assistants.withPlugin': 'This assistant includes tools',
   'back': 'Back to discovery',
   'apps.add': 'Add',
   'apps.addMcp': 'Custom',
@@ -109,22 +110,22 @@ export default {
   'apps.category.productivity': 'Productivity',
   'apps.category.research': 'Search & research',
   'apps.category.sales': 'Sales & marketing',
-  'apps.chatCapability': 'Chat with your agent',
+  'apps.chatCapability': 'Chat with your assistant',
   'apps.connect': 'Connect',
   'apps.connected': 'Connected apps',
   'apps.continue': 'Continue setup',
   'apps.customMcp': 'Custom MCP',
-  'apps.description': 'Connect the apps you use to chat with your agent or give it tools.',
+  'apps.description': 'Connect the apps you use to chat with your assistant or give it tools.',
   'apps.empty': 'No apps available',
   'apps.manage': 'Manage',
-  'apps.mcpDescription': 'Find MCP servers and connect custom servers to your agents.',
+  'apps.mcpDescription': 'Find MCP servers and connect custom servers to your assistants.',
   'apps.noInstalledMcp': 'No installed MCP servers yet',
   'apps.noMatches': 'No matching apps',
   'apps.noneConnected': 'No connected apps yet',
-  'apps.summary.channel.discord': 'Chat privately with your agent',
-  'apps.summary.channel.linq': 'Text your agent from your phone',
-  'apps.summary.channel.slack': 'Chat with your agent in DMs or channels',
-  'apps.summary.channel.telegram': 'Choose which agent replies to your messages',
+  'apps.summary.channel.discord': 'Chat privately with your assistant',
+  'apps.summary.channel.linq': 'Text your assistant from your phone',
+  'apps.summary.channel.slack': 'Chat with your assistant in DMs or channels',
+  'apps.summary.channel.telegram': 'Choose which assistant replies to your messages',
   'apps.summary.channel.wechat': 'Scan to start a private chat',
   'apps.summary.tool.airtable': 'Find and update records',
   'apps.summary.tool.cal-com': 'Check availability and book meetings',
@@ -155,7 +156,7 @@ export default {
   'apps.summary.tool.whatsapp': 'Send messages and reply to customers',
   'apps.summary.tool.youtube': 'Find videos and read transcripts',
   'apps.summary.tool.zendesk': 'Create and track support tickets',
-  'apps.toolCapability': 'Agent tools',
+  'apps.toolCapability': 'Assistant tools',
   'apps.unavailable': 'This app is unavailable.',
   'marketplaceAgents.add': 'Add',
   'marketplaceAgents.addFailed': "Couldn't add it. Please try again.",
@@ -163,7 +164,7 @@ export default {
   'marketplaceAgents.platform.title': 'From the platform',
   'marketplaceAgents.by': 'by {{name}}',
   'marketplaceAgents.community': 'Community',
-  'marketplaceAgents.detail.add': 'Add agent',
+  'marketplaceAgents.detail.add': 'Add assistant',
   'marketplaceAgents.detail.author': 'Author',
   'marketplaceAgents.detail.category': 'Category',
   'marketplaceAgents.detail.copyLink': 'Copy link',
@@ -182,9 +183,9 @@ export default {
   'marketplaceAgents.detail.sourceVerified': 'Reviewed by LobeHub',
   'marketplaceAgents.detail.updatedAt': 'Updated',
   'marketplaceAgents.detail.version': 'Version',
-  'marketplaceAgents.emptySearch': 'No matching agents',
+  'marketplaceAgents.emptySearch': 'No matching assistants',
   'marketplaceAgents.featured': 'Featured',
-  'marketplaceAgents.installed': 'Added {{name}} to your agents',
+  'marketplaceAgents.installed': 'Added {{name}} to your assistants',
   'marketplaceAgents.noDescription': 'No description',
   'marketplaceAgents.skillCount': '{{count}} skills',
   'marketplaceAgents.tabs.all': 'All',
@@ -194,8 +195,8 @@ export default {
   'tab.mcp': 'MCP servers',
   'catalog.add': 'Add',
   'catalog.agentDescription':
-    'Find agents and groups for tasks like writing, coding, and research.',
-  'catalog.allAgents': 'All agents',
+    'Find assistants and groups for tasks like writing, coding, and research.',
+  'catalog.allAgents': 'All assistants',
   'catalog.allConnectors': 'All connectors',
   'catalog.allSkills': 'All skills',
   'catalog.back': 'Back to discover',
@@ -209,7 +210,7 @@ export default {
   'catalog.recommended': 'Recommended',
   'catalog.retry': 'Retry',
   'catalog.rowAction': '{{action}} {{name}}',
-  'catalog.searchAgents': 'Search agents',
+  'catalog.searchAgents': 'Search assistants',
   'catalog.searchIn': 'Search in {{name}}',
   'catalog.searchResults': 'Results for “{{keyword}}”',
   'catalog.sectionError': "Couldn't load this group",
@@ -276,11 +277,8 @@ export default {
   'filterBy.timePeriod.title': 'Time range',
   'filterBy.timePeriod.week': 'Last 7 days',
   'filterBy.timePeriod.year': 'Last year',
-  'footer.desc':
-    'Evolve with AI users worldwide. Become a creator to submit your agents and skills to the LobeHub Marketplace.',
-  'footer.title': 'Share your creation on LobeHub Marketplace today',
 
-  'fork.alreadyForked': 'You have already forked this agent. Navigating to your fork...',
+  'fork.alreadyForked': 'You have already forked this assistant. Navigating to your fork...',
 
   'fork.failed': 'Fork failed. Please try again.',
 
@@ -298,7 +296,7 @@ export default {
   'fork.orgSetupRequired.memberContent':
     "This workspace has not yet set up a Community profile, so forks from the marketplace can't be saved here. Please ask the workspace owner to set it up under Marketplace → Workspace.",
   'fork.orgSetupRequired.ownerContent':
-    'This workspace has not yet set up a Community profile. Set one up to fork agents from the marketplace into your workspace.',
+    'This workspace has not yet set up a Community profile. Set one up to fork assistants from the marketplace into your workspace.',
   'fork.orgSetupRequired.ownerOk': 'Go to setup',
   'fork.orgSetupRequired.title': 'Community profile setup required',
 
@@ -317,9 +315,9 @@ export default {
   'home.creatorReward.subtitle': '2026 Creator Reward Program is officially live.',
   'home.creatorReward.title': 'Create. Share. Get paid.',
 
-  'home.communityAgents': 'Marketplace agents',
+  'home.communityAgents': 'Marketplace assistants',
 
-  'home.featuredAssistants': 'Featured agents',
+  'home.featuredAssistants': 'Featured assistants',
 
   'home.featuredModels': 'Featured models',
 
@@ -331,13 +329,13 @@ export default {
 
   'home.more': 'Discover more',
 
-  'home.recommendAgents': 'Recommended agents',
+  'home.recommendAgents': 'Recommended assistants',
 
   'home.recommendEmpty': 'No recommendations available',
 
   'home.recommendGroups': 'Recommended groups',
 
-  'home.recommendWritingAgents': 'Writing agents',
+  'home.recommendWritingAgents': 'Writing assistants',
 
   'isClaimed': 'Claimed',
 
@@ -1221,7 +1219,7 @@ export default {
 
   'skills.details.related.more': 'View more',
 
-  'skills.details.sidebar.agent.title': 'Send this prompt to your agent to install this skill',
+  'skills.details.sidebar.agent.title': 'Send this prompt to your assistant to install this skill',
 
   'skills.details.sidebar.agent.useOnLobeAI': 'Use on LobeAI',
 
@@ -1255,7 +1253,7 @@ export default {
 
   'skills.details.sidebar.platform.title': 'Install on {{platform}}',
 
-  'skills.hero.guide.agent': 'I am agent',
+  'skills.hero.guide.agent': 'I am assistant',
 
   'skills.hero.guide.human': 'I am human',
 
@@ -1274,7 +1272,7 @@ export default {
 
   'toc.permalink': 'Permalink for this section',
 
-  'tab.assistant': 'Agents',
+  'tab.assistant': 'Assistants',
 
   'tab.connector': 'Connectors',
 
@@ -1292,14 +1290,14 @@ export default {
 
   'tab.workspace': 'Workspace',
 
-  'user.agents': 'Agents',
+  'user.agents': 'Assistants',
 
   'user.downloads': 'Downloads',
 
   'user.editProfile': 'Edit profile',
   'user.editWorkspaceProfile': 'Settings',
 
-  'user.favoriteAgents': 'Saved agents',
+  'user.favoriteAgents': 'Saved assistants',
 
   'user.favoritePlugins': 'Saved connectors',
 
@@ -1309,10 +1307,10 @@ export default {
 
   'user.following': 'Following',
 
-  'user.forkedAgentGroups': 'Forked agent groups',
+  'user.forkedAgentGroups': 'Forked assistant groups',
 
   // User fork lists
-  'user.forkedAgents': 'Forked agents',
+  'user.forkedAgents': 'Forked assistants',
 
   'user.login': 'Become a creator',
 
@@ -1415,29 +1413,29 @@ export default {
 
   'user.accountType.organization': 'Organization',
 
-  'user.noAgents': 'This user hasn’t published any agents yet',
+  'user.noAgents': 'This user hasn’t published any assistants yet',
 
-  'user.noAgents.ownerDescription': 'Create your first agent and share it on the Marketplace.',
+  'user.noAgents.ownerDescription': 'Create your first assistant and share it on the Marketplace.',
 
-  'user.noAgents.title': 'No agents yet',
+  'user.noAgents.title': 'No assistants yet',
 
-  'user.org.noAgents': 'This organization hasn’t published any agents yet',
+  'user.org.noAgents': 'This organization hasn’t published any assistants yet',
 
   'user.workspace.noAgents':
-    'This organization has not published any agents to the Marketplace yet.',
+    'This organization has not published any assistants to the Marketplace yet.',
 
-  'user.noFavoriteAgents': 'No saved agents yet',
+  'user.noFavoriteAgents': 'No saved assistants yet',
 
   'user.noFavoritePlugins': 'No saved connectors yet',
 
-  'user.noGroups.title': 'No agent groups yet',
+  'user.noGroups.title': 'No assistant groups yet',
 
   'user.workspace.noGroups':
-    'This organization has not published any agent groups to the Marketplace yet.',
+    'This organization has not published any assistant groups to the Marketplace yet.',
 
-  'user.noForkedAgentGroups': 'No forked agent groups yet',
+  'user.noForkedAgentGroups': 'No forked assistant groups yet',
 
-  'user.noForkedAgents': 'No forked agents yet',
+  'user.noForkedAgents': 'No forked assistants yet',
 
   'user.noPlugins': "This user hasn't published any connectors yet",
 
@@ -1445,7 +1443,7 @@ export default {
 
   'user.plugins': 'Connectors',
 
-  'user.publishedAgents': 'Created agents',
+  'user.publishedAgents': 'Created assistants',
 
   'user.publishedGroups': 'Created groups',
 

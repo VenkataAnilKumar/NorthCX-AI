@@ -229,8 +229,6 @@
   "filterBy.timePeriod.title": "Rango de Tiempo",
   "filterBy.timePeriod.week": "Últimos 7 Días",
   "filterBy.timePeriod.year": "Último Año",
-  "footer.desc": "Evoluciona junto a usuarios de IA de todo el mundo. Conviértete en creador para enviar tus agentes y habilidades al Mercado de LobeHub.",
-  "footer.title": "Comparte hoy tu creación en el Mercado de LobeHub",
   "fork.alreadyForked": "Ya has bifurcado este agente. Redirigiendo a tu bifurcación...",
   "fork.failed": "La bifurcación ha fallado. Por favor, inténtalo de nuevo.",
   "fork.forkAndChat": "Bifurcar y chatear",

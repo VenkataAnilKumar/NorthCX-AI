@@ -43,7 +43,7 @@ const ICON_SIZES = ['192x192', '512x512'] as const;
 
 export const buildWebManifest = () =>
   manifestModule.generate({
-    description: `${BRANDING_NAME} is a work-and-lifestyle space to find, build, and collaborate with agent teams that grow with you.`,
+    description: `${BRANDING_NAME} is where your team supervises customer service agents.`,
     icons: ICON_SIZES.flatMap((sizes) => [
       { purpose: 'any' as const, sizes, url: `/app-icons/icon-${sizes}.png` },
       { purpose: 'maskable' as const, sizes, url: `/app-icons/icon-${sizes}.maskable.png` },

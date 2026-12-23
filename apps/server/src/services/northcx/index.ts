@@ -598,6 +598,19 @@ export class NorthCXService {
   createKnowledgeSource = (source: { id: string; name: string; staleAfterDays?: number }) =>
     this.request<{ id: string }>('/v1/knowledge/sources', source);
 
+  /** `null` days: its documents never go out of date. */
+  changeKnowledgeSource = ({
+    id,
+    ...settings
+  }: {
+    id: string;
+    name: string;
+    staleAfterDays: number | null;
+  }) =>
+    this.request<{ id: string }>(`/v1/knowledge/sources/${encodeURIComponent(id)}`, settings, {
+      method: 'PUT',
+    });
+
   deleteKnowledgeSource = (id: string) =>
     this.request<{ documents: number }>(
       `/v1/knowledge/sources/${encodeURIComponent(id)}`,

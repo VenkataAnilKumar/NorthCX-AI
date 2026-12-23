@@ -13,7 +13,6 @@ const providerDefaults: Partial<
   [ModelProvider.DeepSeek]: { enabled: true },
   [ModelProvider.Google]: { enabled: true },
   [ModelProvider.LMStudio]: { fetchOnClient: true },
-  [ModelProvider.LobeBase]: { enabled: true },
   [ModelProvider.Ollama]: { fetchOnClient: true },
   [ModelProvider.OpenAI]: { enabled: true },
   [ModelProvider.OpenCodeZen]: { enabledModels: enabledOpenCodeZenModels },

@@ -509,6 +509,7 @@ describe('northcxRouter with a key', () => {
           sample: 0.1,
         }),
       () => agent.createKnowledgeSource({ id: 'help', name: 'Help' }),
+      () => agent.changeKnowledgeSource({ id: 'help', name: 'Help', staleAfterDays: null }),
       () => agent.deleteKnowledgeSource({ id: 'help' }),
       () => agent.saveDocument({ externalId: 'd1', sourceId: 'help', text: 'Hi', title: 'Hi' }),
       () => agent.deleteDocument({ externalId: 'd1', sourceId: 'help' }),

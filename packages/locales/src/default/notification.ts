@@ -24,7 +24,7 @@ export default {
   'agent_intervention_required': '{{agent}} needs your input: {{summary}}',
   'agent_intervention_required_title': '{{agent}} needs your review',
   'agent_run_completed': '{{preview}}',
-  'agent_run_completed_title': 'Agent task completed',
+  'agent_run_completed_title': 'Assistant task completed',
   'agent_task_run_failed': 'Your task "{{jobName}}" failed. Open the task to see the full error.',
   'agent_task_run_failed_heartbeat_timeout':
     'Your task "{{jobName}}" stopped responding and was marked as failed. Open the task to run it again.',
@@ -34,7 +34,7 @@ export default {
   'agent_task_run_failed_insufficient_budget_title': 'Task failed: insufficient usage',
   'agent_task_run_failed_title': 'Task failed',
   'agent_transfer_reassigned':
-    'A workspace owner transferred your agent "{{agentTitle}}" to {{recipientLabel}}.',
+    'A workspace owner transferred your assistant "{{agentTitle}}" to {{recipientLabel}}.',
   'bot_idle_warning':
     'Your {{platform}} bot for "{{agent}}" hasn\'t been used for 12 days. Free plan bots go to sleep after two weeks without use and stop receiving messages.\n\nTo keep it running, use it before then, or upgrade to a paid plan, where bots sleep only after a month without use.',
   'bot_idle_warning_webhook':
@@ -60,10 +60,10 @@ export default {
   'bot_sleeping_title': 'Your {{platform}} bot is asleep',
   'bot_sleeping_action': 'Wake up bot',
   'bot_sleeping_secondaryAction': 'Upgrade plan',
-  'agent_transfer_reassigned_title': 'Agent reassigned',
+  'agent_transfer_reassigned_title': 'Assistant reassigned',
   'agent_transfer_requested':
-    '{{actorLabel}} wants to transfer the agent "{{agentTitle}}" to you. Accept or decline it from Notifications.',
-  'agent_transfer_requested_title': 'Agent transfer request',
+    '{{actorLabel}} wants to transfer the assistant "{{agentTitle}}" to you. Accept or decline it from Notifications.',
+  'agent_transfer_requested_title': 'Assistant transfer request',
   'agent_transfer_result': 'The transfer of "{{agentTitle}}" was resolved.',
   'agent_transfer_result_accepted':
     '{{actorLabel}} accepted the transfer and now owns "{{agentTitle}}".',
@@ -74,7 +74,7 @@ export default {
   'agent_transfer_result_title': 'Transfer result',
   'billboard.learnMore': 'Learn more',
   'billboard.menuLabel': 'Announcements',
-  'category.agent': 'Agent',
+  'category.agent': 'Assistant',
   'category.billing': 'Billing',
   'category.contact': 'Contacts',
   'category.generation': 'Generation',
@@ -174,7 +174,7 @@ export default {
   'document_comment_activity_thread_title': 'New reply in your comment thread',
   'document_comment_mentioned': '{{actorLabel}} mentioned you in a comment on "{{documentTitle}}".',
   'document_comment_mentioned_title': 'You were mentioned in a document comment',
-  'channel_agent_message_title': 'Agent message',
+  'channel_agent_message_title': 'Assistant message',
   'channel_authorization_requested_connector':
     'Connect {{name}} so {{agentName}} can go on in "{{place}}".',
   'channel_authorization_requested_credential':
@@ -187,14 +187,14 @@ export default {
   'channel_mentioned': '{{actorLabel}} mentioned you in the channel "{{channelTitle}}".',
   'channel_mentioned_title': 'You were mentioned in a channel',
   'channel_opening_budget_exhausted_agent':
-    'The agent\'s budget is used up, so agents in "{{channelTitle}}" can\'t acknowledge your requests or open threads for them. They still answer where you asked. Ask a workspace admin to raise it.',
+    'The assistant\'s budget is used up, so assistants in "{{channelTitle}}" can\'t acknowledge your requests or open threads for them. They still answer where you asked. Ask a workspace admin to raise it.',
   'channel_opening_budget_exhausted_member':
-    'Your member budget is used up, so agents in "{{channelTitle}}" can\'t acknowledge your requests or open threads for them. They still answer where you asked. Ask a workspace admin to raise it.',
+    'Your member budget is used up, so assistants in "{{channelTitle}}" can\'t acknowledge your requests or open threads for them. They still answer where you asked. Ask a workspace admin to raise it.',
   'channel_opening_budget_exhausted_personal':
-    'Your account is out of usage, so agents in "{{channelTitle}}" can\'t acknowledge your requests or open threads for them. They still answer where you asked. Top up or upgrade your plan to restore it.',
-  'channel_opening_budget_exhausted_title': "Agents can't acknowledge your requests",
+    'Your account is out of usage, so assistants in "{{channelTitle}}" can\'t acknowledge your requests or open threads for them. They still answer where you asked. Top up or upgrade your plan to restore it.',
+  'channel_opening_budget_exhausted_title': "Assistants can't acknowledge your requests",
   'channel_opening_budget_exhausted_workspace':
-    'The workspace is out of balance, so agents in "{{channelTitle}}" can\'t acknowledge your requests or open threads for them. They still answer where you asked. Top up the workspace to restore it.',
+    'The workspace is out of balance, so assistants in "{{channelTitle}}" can\'t acknowledge your requests or open threads for them. They still answer where you asked. Top up the workspace to restore it.',
   'document_mentioned': '{{actorLabel}} mentioned you in "{{documentTitle}}".',
   'document_mentioned_title': 'You were mentioned in a document',
   'document_liked': '{{actorLabel}} liked your document "{{documentTitle}}".',

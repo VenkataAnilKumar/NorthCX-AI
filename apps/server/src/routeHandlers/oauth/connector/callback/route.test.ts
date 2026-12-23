@@ -166,7 +166,7 @@ describe('connector OAuth callback account check', () => {
     const body = await (await GET(makeReq())).text();
 
     expect(body).toContain('Authorization failed.');
-    expect(body).toContain('started by another LobeHub account');
+    expect(body).toContain('started by another NorthCX account');
     expectNothingStored();
   });
 
@@ -175,7 +175,7 @@ describe('connector OAuth callback account check', () => {
 
     const body = await (await GET(makeReq())).text();
 
-    expect(body).toContain('Sign in to LobeHub in this browser');
+    expect(body).toContain('Sign in to NorthCX in this browser');
     expect(mockConsume).not.toHaveBeenCalled();
     expectNothingStored();
   });
@@ -198,7 +198,7 @@ describe('connector OAuth callback account check', () => {
 
     const body = await (await GET(makeReq(undefined, { 'Oidc-Auth': 'other-token' }))).text();
 
-    expect(body).toContain('started by another LobeHub account');
+    expect(body).toContain('started by another NorthCX account');
     expectNothingStored();
   });
 
@@ -223,7 +223,7 @@ describe('connector OAuth callback account check', () => {
 
     const body = await (await GET(makeReq(undefined, { 'Oidc-Auth': 'token' }))).text();
 
-    expect(body).toContain('Sign in to LobeHub in this browser');
+    expect(body).toContain('Sign in to NorthCX in this browser');
     expect(mockGetSession).not.toHaveBeenCalled();
     expectNothingStored();
   });
@@ -234,7 +234,7 @@ describe('connector OAuth callback account check', () => {
     const body = await (await GET(makeReq())).text();
 
     expect(body).toContain('session store unavailable');
-    expect(body).not.toContain('Sign in to LobeHub');
+    expect(body).not.toContain('Sign in to NorthCX');
     expect(mockConsume).not.toHaveBeenCalled();
     expectNothingStored();
   });
@@ -245,7 +245,7 @@ describe('connector OAuth callback account check', () => {
     const body = await (await GET(makeReq(undefined, { 'Oidc-Auth': 'token' }))).text();
 
     expect(body).toContain('jwks unavailable');
-    expect(body).not.toContain('Sign in to LobeHub');
+    expect(body).not.toContain('Sign in to NorthCX');
     expect(mockGetSession).not.toHaveBeenCalled();
     expectNothingStored();
   });

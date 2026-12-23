@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { DEFAULT_MODEL } from '@lobechat/const';
 import { type LobeChatDatabase } from '@lobechat/database';
 import {
   agentOperations,
@@ -179,8 +180,8 @@ describe('SkillCaptureService', () => {
           topicId: 't3',
           trigger: 'user',
         },
-        // DeepSeek flash, passed explicitly over the agent row's stored model.
-        model: 'deepseek-flash',
+        // The default model, passed explicitly over the agent row's stored model.
+        model: DEFAULT_MODEL,
         slug: 'skill-curator',
         // Visible: a thread in the user's topic under the last reply, not a hidden topic.
         sourceMessageId: 't3-final',

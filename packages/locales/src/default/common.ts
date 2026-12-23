@@ -17,7 +17,7 @@ export default {
   'agentLabel.manage': 'Manage labels',
   'agentLabel.menuTitle': 'Labels',
   'agentSkills.ensureFailed':
-    'Some skills this agent relies on could not be installed automatically: {{skills}}. You can add them manually in the skill store.',
+    'Some skills this assistant relies on could not be installed automatically: {{skills}}. You can add them manually in the skill store.',
   'agentViewAll.author.left': '{{name}} (left)',
   'agentViewAll.groupBy.author': 'Author',
   'agentViewAll.groupBy.label': 'Label',
@@ -49,8 +49,8 @@ export default {
   'appLoading.initUser': 'Initializing user status...',
   'appLoading.showDetail': 'View details',
   'autoGenerate': 'Autocomplete',
-  'autoGenerateTooltip': 'Autocomplete the description from the agent profile',
-  'autoGenerateTooltipDisabled': 'Add an agent profile first to use autocomplete',
+  'autoGenerateTooltip': 'Autocomplete the description from the assistant profile',
+  'autoGenerateTooltipDisabled': 'Add an assistant profile first to use autocomplete',
   'back': 'Back',
   'batchDelete': 'Batch delete',
   'blog': 'Product blog',
@@ -77,15 +77,15 @@ export default {
   'cmdk.aiModeHint': 'Press Enter to ask',
   'cmdk.aiModePlaceholder': 'Ask AI anything...',
   'cmdk.aiPainting': 'AI image',
-  'cmdk.askAI': 'Ask agent',
+  'cmdk.askAI': 'Ask assistant',
   'cmdk.askAIHeading': 'Use the following features for {{query}}',
   'cmdk.askAIHeadingEmpty': 'Choose an AI feature',
-  'cmdk.askAgentHeading': 'Ask agent',
+  'cmdk.askAgentHeading': 'Ask assistant',
   'cmdk.askAgentPlaceholder': 'Ask {{agent}} something...',
   'cmdk.askLobeAI': 'Ask Lobe AI',
   'cmdk.communitySupport': 'Community support',
   'cmdk.contactUs': 'Contact us',
-  'cmdk.context.agent': 'Agent',
+  'cmdk.context.agent': 'Assistant',
   'cmdk.context.community': 'Marketplace',
   'cmdk.context.general': 'General',
   'cmdk.context.group': 'Group',
@@ -108,7 +108,7 @@ export default {
   'cmdk.keywords.billing': 'billing payment invoice transaction',
 
   'cmdk.keywords.marketplace':
-    'plugin plugins marketplace market community discover agent skill connector model provider mcp',
+    'plugin plugins marketplace market community discover assistant skill connector model provider mcp',
 
   // CMDK search keywords (space-separated for i18n)
   'cmdk.keywords.contactUs': 'feedback issue bug problem',
@@ -147,7 +147,7 @@ export default {
 
   'cmdk.keywords.submitIssue': 'issue bug problem feedback',
 
-  'cmdk.keywords.tasks': 'tasks todo agent kanban',
+  'cmdk.keywords.tasks': 'tasks todo assistant kanban',
 
   'cmdk.keywords.usage': 'usage statistics consumption quota',
 
@@ -155,11 +155,11 @@ export default {
 
   'cmdk.memory': 'Memory',
 
-  'cmdk.mentionAgent': 'Mention agent',
+  'cmdk.mentionAgent': 'Mention assistant',
 
   'cmdk.navigate': 'Navigate',
 
-  'cmdk.newAgent': 'Create new agent',
+  'cmdk.newAgent': 'Create new assistant',
 
   'cmdk.newAgentTeam': 'Create new group',
 
@@ -168,7 +168,7 @@ export default {
   'cmdk.newPage': 'Create new page',
   'cmdk.newTask': 'Create new task',
 
-  'cmdk.newTopic': 'New topic in current agent',
+  'cmdk.newTopic': 'New topic in current assistant',
 
   'cmdk.noResults': 'No results found',
 
@@ -180,19 +180,19 @@ export default {
 
   'cmdk.resource': 'Library',
 
-  'cmdk.search.agent': 'Agent',
+  'cmdk.search.agent': 'Assistant',
 
-  'cmdk.search.agents': 'Agents',
+  'cmdk.search.agents': 'Assistants',
 
-  'cmdk.search.assistant': 'Agent',
+  'cmdk.search.assistant': 'Assistant',
 
-  'cmdk.search.assistants': 'Agents',
+  'cmdk.search.assistants': 'Assistants',
 
   'cmdk.search.chatGroup': 'Group',
 
   'cmdk.search.chatGroups': 'Groups',
 
-  'cmdk.search.communityAgent': 'Marketplace agent',
+  'cmdk.search.communityAgent': 'Marketplace assistant',
 
   'cmdk.search.file': 'File',
 
@@ -272,18 +272,18 @@ export default {
   'copyFail': 'Copy failed',
   'copySuccess': 'Copied',
   'createdAt': 'Created at {{time}}',
-  'saveAgentConfigFail': 'Failed to save agent settings. Your change was not applied.',
+  'saveAgentConfigFail': 'Failed to save assistant settings. Your change was not applied.',
   'promptTransform.action': 'Refine idea',
   'promptTransform.actions.rewrite': 'Expand details',
   'promptTransform.actions.translate': 'Translate',
   'promptTransform.status.rewrite': 'Expanding details...',
   'promptTransform.status.translate': 'Translating...',
   'dataStatistics.messages': 'Messages',
-  'dataStatistics.sessions': 'Agents',
+  'dataStatistics.sessions': 'Assistants',
   'dataStatistics.today': "Today's new",
   'dataStatistics.topics': 'Topics',
-  'defaultAgent': 'Custom agent',
-  'defaultSession': 'Custom agent',
+  'defaultAgent': 'Custom assistant',
+  'defaultSession': 'Custom assistant',
   'delete': 'Delete',
   'document': 'User manual',
   'download': 'Download',
@@ -294,11 +294,11 @@ export default {
   'errors.invalidFileFormat': 'Invalid file format',
   'errors.unimplementedType': 'Unimplemented type. Please check the reducer.',
   'export': 'Export configuration',
-  'exportType.agent': 'Export agent settings',
-  'exportType.agentWithMessage': 'Export agent and messages',
-  'exportType.all': 'Export global settings and all agent data',
-  'exportType.allAgent': 'Export all agent settings',
-  'exportType.allAgentWithMessage': 'Export all agents and messages',
+  'exportType.agent': 'Export assistant settings',
+  'exportType.agentWithMessage': 'Export assistant and messages',
+  'exportType.all': 'Export global settings and all assistant data',
+  'exportType.allAgent': 'Export all assistant settings',
+  'exportType.allAgentWithMessage': 'Export all assistants and messages',
   'exportType.globalSetting': 'Export global settings',
   'favorite.add': 'Add to home favorites',
   'favorite.limitReached': 'Favorites can hold up to {{count}} items. Remove one to add another.',
@@ -373,7 +373,7 @@ export default {
   'importModal.result.errors': 'Import errors',
   'importModal.result.messages': 'Messages',
   'importModal.result.sessionGroups': 'Groups',
-  'importModal.result.sessions': 'Agents',
+  'importModal.result.sessions': 'Assistants',
   'importModal.result.skips': 'Duplicates skipped',
   'importModal.result.topics': 'Topics',
   'importModal.result.type': 'Data type',
@@ -565,7 +565,7 @@ export default {
   'supportAgent.inspect.target.account': 'your plan, balance and usage',
   'supportAgent.inspect.target.accountWithWorkspace':
     'your plan, balance and usage, including the workspace "{{title}}"',
-  'supportAgent.inspect.target.agent': 'the configuration of the agent "{{title}}"',
+  'supportAgent.inspect.target.agent': 'the configuration of the assistant "{{title}}"',
   'supportAgent.inspect.target.conversation':
     'the full conversation "{{title}}" ({{total}} messages)',
   'supportAgent.inspect.target.unavailable': 'an unavailable page',
@@ -573,7 +573,7 @@ export default {
   'supportAgent.newConversation': 'New conversation',
   'supportAgent.placeholder': 'Describe your question…',
   'supportAgent.starter.billing': 'How is usage calculated and charged?',
-  'supportAgent.starter.createAgent': 'How do I create and set up an agent?',
+  'supportAgent.starter.createAgent': 'How do I create and set up an assistant?',
   'supportAgent.starter.feedback': 'I want to report a problem or suggest a feature',
   'supportAgent.starter.modelError': 'A model call failed. How do I troubleshoot it?',
   'supportAgent.title': 'Lobe support',
@@ -671,7 +671,7 @@ export default {
   'time.yesterday': 'Yesterday',
   'unknownError': 'Unknown error',
   'update': 'Update',
-  'updateAgent': 'Update agent information',
+  'updateAgent': 'Update assistant information',
   'upgradeVersion.action': 'Upgrade',
   'upgradeVersion.hasNew': 'Update available',
   'upgradeVersion.newVersion': 'Update available: {{version}}',

@@ -139,7 +139,7 @@ export default {
   'response.FreePlanLimit':
     'Your free allowance is used up. Top up or upgrade your plan to continue, or use a model on your own API key.',
   'response.InsufficientBudgetForAgentRunFee':
-    'Not enough credits for the agent run fee. Running agents in LobeHub’s cloud carries a run fee per task, including when you use your own API key or CLI account. Top up or upgrade your plan, then try again.',
+    'Not enough credits for the assistant run fee. Running assistants in LobeHub’s cloud carries a run fee per task, including when you use your own API key or CLI account. Top up or upgrade your plan, then try again.',
   'response.InsufficientBudgetForModel':
     'Your remaining balance is insufficient for this model. Please top up, upgrade your plan, or try a less expensive model.',
   'response.GoogleAIBlockReason.BLOCKLIST':
@@ -174,7 +174,7 @@ export default {
   'response.PluginApiParamsError':
     'Sorry, the input parameter validation for the tool request failed. Please check if the input parameters match the API description',
   'response.PluginFailToTransformArguments':
-    'Sorry, the tool call arguments could not be parsed. Please try regenerating the agent message or switch to a more powerful AI model with tools calling capability and try again',
+    'Sorry, the tool call arguments could not be parsed. Please try regenerating the assistant message or switch to a more powerful AI model with tools calling capability and try again',
   'response.PluginGatewayError':
     'Sorry, there was an error with the connector gateway. Please check if the connector gateway configuration is correct.',
   'response.PluginManifestInvalid':
@@ -198,15 +198,15 @@ export default {
   'response.ProviderContentModeration':
     'Content policy check failed. Revise your prompt and try again.',
   'response.ProviderContentModerationChatText':
-    "The provider's safety policy blocked this request without giving a reason. Try adjusting your message, or switch to another model or agent.",
+    "The provider's safety policy blocked this request without giving a reason. Try adjusting your message, or switch to another model or assistant.",
   'response.ProviderContentModerationChatWithImage':
-    "The provider's safety policy blocked this request without giving a reason. Try a different image, or switch to another model or agent.",
+    "The provider's safety policy blocked this request without giving a reason. Try a different image, or switch to another model or assistant.",
   'response.ProviderContentModerationWarning':
     'Repeated content policy rejections detected. Please revise your prompt before retrying.',
   'response.ProviderImageContentModeration':
     'This generation was blocked by a safety policy, and no specific reason was given. Try adjusting the description, using a different reference image, or switching to another image model.',
   'response.ProviderImageContentModerationWarningChat':
-    'Repeated safety rejections detected. Another one may pause image models for a while. Try adjusting your message, or switch to another model or agent.',
+    'Repeated safety rejections detected. Another one may pause image models for a while. Try adjusting your message, or switch to another model or assistant.',
   'response.ProviderImageContentModerationWarning':
     'Repeated image safety rejections detected. Similar prompts may temporarily pause image generation.',
   'response.ProviderImageContentModerationCooldown':
@@ -218,11 +218,11 @@ export default {
   'response.ProviderImageContentModerationCooldownExpired':
     'This generation was paused due to content safety restrictions. Its waiting period has ended. Revise your prompt and try again.',
   'response.DeviceGatewayNotConfigured':
-    "Couldn't reach a run device for this agent. Connect a device, or configure the device gateway on the server, then try again.",
+    "Couldn't reach a run device for this assistant. Connect a device, or configure the device gateway on the server, then try again.",
   'response.ManagedDeviceEnded':
-    "This agent's cloud device was deleted because its service period ended.",
+    "This assistant's cloud device was deleted because its service period ended.",
   'response.ManagedDeviceFrozen':
-    "This agent's cloud device is paused because its service period ended.",
+    "This assistant's cloud device is paused because its service period ended.",
   'response.DeviceRejected': 'The device declined to start this run.',
   'response.DeviceResponseTimeout':
     "The device didn't respond in time. It may be offline or asleep, or it may still be starting this run. Check that the device is connected and whether this run is already in progress, then try again.",
@@ -239,7 +239,7 @@ export default {
   'response.RemoteServerUnreachable':
     'The server could not be reached. This usually indicates a local network problem — please check your internet connection, proxy, or VPN settings and try again.',
   'response.ServerAgentRuntimeError':
-    'Sorry, the agent service is currently unavailable. Please try again later or contact us via email for support.',
+    'Sorry, the assistant service is currently unavailable. Please try again later or contact us via email for support.',
   'response.SubscriptionPlanLimit':
     'You have reached your subscription usage limit, so this feature is unavailable. Upgrade your plan or configure a custom model API to continue.',
   'response.SubscriptionPlanLimitUltimate':
@@ -253,7 +253,7 @@ export default {
   'response.UnreadableServerResponse':
     'The server returned a response the app could not read. This is usually a temporary network or gateway problem — please try again in a moment.',
   'response.WorkspaceAgentRequiresWorkspaceDevice':
-    'This agent lives in a workspace, so it can only bind devices the whole team can reach. Personal devices stay with the user who registered them — pick a workspace device instead, or enroll this device to the workspace first.',
+    'This assistant lives in a workspace, so it can only bind devices the whole team can reach. Personal devices stay with the user who registered them — pick a workspace device instead, or enroll this device to the workspace first.',
   'response.WorkspaceFrozenByAdmin':
     'This workspace is frozen by an admin and cannot run requests. Please contact the workspace owner to resolve the issue.',
   'response.WorkspaceFrozenByRiskControl':
@@ -292,7 +292,7 @@ export default {
     'The group host is unable to function. Please check your host configuration to ensure the correct model, API key, and API endpoint are set.',
   'testConnectionFailed': 'Test connection failed: {{error}}',
   'transfer.agentOwnedByGroup':
-    'This agent belongs to a chat group and cannot be moved on its own. Move the group instead, or remove the agent from it first.',
+    'This assistant belongs to a chat group and cannot be moved on its own. Move the group instead, or remove the assistant from it first.',
   'transfer.groupHasInaccessibleMember':
     'This group includes a member you do not have access to. Ask its owner to share it with the workspace, or remove it from the group, then try again.',
   'transfer.noPermission': "You don't have permission to move this resource.",
@@ -300,24 +300,25 @@ export default {
   'transfer.resourceNotFound':
     'This resource no longer exists or you no longer have access. Refresh and try again.',
   'transfer.copyInProgress':
-    'A previous copy of this agent is still duplicating its history. Try again once it finishes.',
+    'A previous copy of this assistant is still duplicating its history. Try again once it finishes.',
   'transfer.transferInProgress':
     'A previous move of this resource is still migrating its history. Try again once it finishes.',
   'transfer.sharedTransferBlocked':
-    'This agent has a share link and cannot be transferred, even while sharing is paused.',
+    'This assistant has a share link and cannot be transferred, even while sharing is paused.',
   'transfer.sameWorkspace':
     'This resource is already in the selected workspace. Choose another target.',
-  'transfer.targetIsCurrentOwner': 'This agent already belongs to that member. Pick someone else.',
+  'transfer.targetIsCurrentOwner':
+    'This assistant already belongs to that member. Pick someone else.',
   'transfer.targetNoWriteAccess':
     'You need member or owner access to move resources into the target workspace.',
   'transfer.targetNotWorkspaceMember':
     'The selected recipient is not an active member of this workspace. Refresh the member list and try again.',
   'transfer.transferRequestPending':
-    'This agent already has a pending transfer request. Withdraw it or wait for the recipient to respond.',
+    'This assistant already has a pending transfer request. Withdraw it or wait for the recipient to respond.',
   'transfer.transferRequestExpired':
     'This transfer request has expired. Ask for a new one to be sent.',
   'transfer.transferRequestStale':
-    'The agent changed since this request was created, so it can no longer complete.',
+    'The assistant changed since this request was created, so it can no longer complete.',
   'unlock.addProxyUrl': 'Add OpenAI proxy URL (optional)',
   'unlock.apiKey.description': 'Enter your {{name}} API key to start the session',
   'unlock.apiKey.imageGenerationDescription': 'Enter your {{name}} API key to start generating',

@@ -50,6 +50,8 @@ describe('resolveAgentManagementManifest', () => {
     expect(Object.keys(callAgent.parameters.properties ?? {}).sort()).toEqual([
       'agentId',
       'instruction',
+      // Refused with a reason by the client runtime (see `executor.ts`), not dropped silently.
+      'runInBackground',
       'skipCallSupervisor',
     ]);
   });

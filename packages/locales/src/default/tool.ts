@@ -4,17 +4,17 @@ export default {
   'askUserQuestion.submitFailed':
     'Your response hasn’t been confirmed. Your answers are saved; please try again.',
 
-  'agentGroupManagement.executeTask.agent': 'Execute agent',
+  'agentGroupManagement.executeTask.agent': 'Execute assistant',
   'agentGroupManagement.executeTask.cancelled': 'Cancelled',
   'agentGroupManagement.executeTask.completed': 'Task completed',
   'agentGroupManagement.executeTask.cost': 'Cost',
   'agentGroupManagement.executeTask.failed': 'Task failed',
   'agentGroupManagement.executeTask.interrupted': 'Interrupted',
   'agentGroupManagement.executeTask.intervention.taskPlaceholder':
-    'Please provide a detailed description of the task for the agent to perform...',
+    'Please provide a detailed description of the task for the assistant to perform...',
   'agentGroupManagement.executeTask.intervention.timeout': 'Maximum execution time',
   'agentGroupManagement.executeTask.intervention.timeoutUnit': 'minutes',
-  'agentGroupManagement.executeTask.intervention.unknownAgent': 'Unknown agent',
+  'agentGroupManagement.executeTask.intervention.unknownAgent': 'Unknown assistant',
   'agentGroupManagement.executeTask.processing': 'Processing...',
   'agentGroupManagement.executeTask.steps': 'Execution steps',
   'agentGroupManagement.executeTask.task': 'Task content',
@@ -22,7 +22,7 @@ export default {
   'agentGroupManagement.executeTask.timeout': 'Execution timed out',
   'agentGroupManagement.executeTask.tokens': 'Token usage',
   'agentGroupManagement.executeTasks.intervention.instructionPlaceholder':
-    'Detailed instruction for the agent to perform this task...',
+    'Detailed instruction for the assistant to perform this task...',
   'agentGroupManagement.executeTasks.intervention.titlePlaceholder': 'Task title...',
   'agentGroupManagement.executeTasks.results': 'Results',
   'agentMarketplace.category.businessStrategy': 'Business & strategy',
@@ -166,7 +166,7 @@ export default {
   'connector.account.usingAccount': 'Account: {{name}}',
   'connector.actionFailed': 'Operation failed, please try again',
   'connector.dangerZone.desc':
-    'Disconnecting or removing {{name}} takes its tools away from every agent that uses them.',
+    'Disconnecting or removing {{name}} takes its tools away from every assistant that uses them.',
   'connector.dangerZone.title': 'Danger zone',
   'connector.error.network':
     'The network connection was interrupted. Check your connection and try again.',
@@ -199,9 +199,9 @@ export default {
   'connector.createTools': 'Create tools',
   'connector.delete': 'Delete',
   'connector.deleteAccountConfirmContent':
-    'This removes the connector and its authorization from your account. Any agent that uses it will need to be re-authorized afterwards.',
+    'This removes the connector and its authorization from your account. Any assistant that uses it will need to be re-authorized afterwards.',
   'connector.deleteAgentConfirmContent':
-    'This connector belongs to the agent “{{agent}}”. Deleting it will also remove this tool from that agent.',
+    'This connector belongs to the assistant “{{agent}}”. Deleting it will also remove this tool from that assistant.',
   'connector.deleteConfirm': 'Delete this connector?',
   'connector.deleteTools': 'Delete tools',
   'connector.disconnect': 'Disconnect',
@@ -209,13 +209,13 @@ export default {
   'connector.edit.success': 'Connector updated',
   'connector.enabled': 'Enabled',
   'connector.feishuCli.app.desc':
-    'Creates an app in your Feishu or Lark organization that LobeHub agents use to reach your Base, Docs, Sheets and Wiki.',
+    'Creates an app in your Feishu or Lark organization that LobeHub assistants use to reach your Base, Docs, Sheets and Wiki.',
   'connector.feishuCli.app.title': 'Scan with Feishu to create the LobeHub app',
   'connector.feishuCli.connected': 'Feishu connected',
   'connector.feishuCli.connection': 'Connection',
   'connector.feishuCli.continue': 'Continue',
   'connector.feishuCli.disconnectDesc':
-    'Agents will no longer reach your Feishu. The app stays in your Feishu organization until an admin removes it.',
+    'Assistants will no longer reach your Feishu. The app stays in your Feishu organization until an admin removes it.',
   'connector.feishuCli.disconnectFailed': "Couldn't disconnect Feishu. {{reason}}",
   'connector.feishuCli.expiredTag': 'Authorization expired',
   'connector.feishuCli.failure.denied': 'The request was declined in Feishu.',
@@ -225,7 +225,7 @@ export default {
   'connector.feishuCli.reconnect': 'Reconnect',
   'connector.feishuCli.regenerate': 'Generate a new code',
   'connector.feishuCli.startOver': 'Create a new app instead',
-  'connector.feishuCli.state.connected': 'Connected. Agents use Feishu as you.',
+  'connector.feishuCli.state.connected': 'Connected. Assistants use Feishu as you.',
   'connector.feishuCli.state.expired': 'Feishu authorization expired. Reconnect to keep using it.',
   'connector.feishuCli.state.pending':
     'The app is created but not authorized yet. Continue to finish connecting.',
@@ -233,11 +233,11 @@ export default {
   'connector.feishuCli.steps.user': 'Authorize',
   'connector.feishuCli.title': 'Connect Feishu',
   'connector.feishuCli.user.desc':
-    'Approve the access in Feishu. Agents then read and edit Feishu as you, within the permissions you grant.',
+    'Approve the access in Feishu. Assistants then read and edit Feishu as you, within the permissions you grant.',
   'connector.feishuCli.user.title': 'Scan again to authorize the app',
   'connector.feishuCli.userCode': 'Code',
   'connector.feishuCli.waiting': 'Waiting for confirmation in Feishu…',
-  'connector.kind.agent': 'Agent connector',
+  'connector.kind.agent': 'Assistant connector',
   'connector.kind.builtin': 'Built-in tool',
   'connector.kind.community': 'Marketplace tool',
   'connector.kind.custom': 'Custom connector',
@@ -263,7 +263,7 @@ export default {
   'connector.sync': 'Sync',
   'connector.tab.overview': 'Overview',
   'connector.tab.tools': 'Tools',
-  'connector.thisAgent': 'this agent',
+  'connector.thisAgent': 'this assistant',
   'connector.title': 'Connectors',
   'connector.toolCount_one': '{{count}} tool',
   'connector.toolCount_other': '{{count}} tools',
@@ -419,7 +419,7 @@ export default {
   'localFiles.writeFile.preview': 'Content preview',
   'localFiles.writeFile.truncated': 'truncated',
   'search.emptyResult': 'No results found, please modify your keywords and try again',
-  'search.genAiMessage': 'Create agent message',
+  'search.genAiMessage': 'Create assistant message',
   'search.includedTooltip':
     'The current search results will be included in the context of the conversation',
   'search.keywords': 'Keywords:',

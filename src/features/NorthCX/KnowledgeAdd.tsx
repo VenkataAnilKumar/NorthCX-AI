@@ -274,7 +274,7 @@ const KnowledgeAdd = memo<KnowledgeAddProps>(
             Agents answer from documents, and documents live in a source: a group such as your help
             centre or your returns policy. Create the first one, then add documents to it.
           </Hint>
-          <SourceForm onCreated={onAdded} />
+          <SourceForm onSaved={onAdded} />
         </Pane>
       );
 

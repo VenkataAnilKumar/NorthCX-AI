@@ -31,7 +31,7 @@ export default {
   'github.connect.action': 'Connect GitHub',
   'github.connect.addAnother': 'Add another account',
   'github.connect.description':
-    'Install the LobeHub GitHub App on your account or organization. Your agents will hear about CI failures, review feedback and merges without polling.',
+    'Install the LobeHub GitHub App on your account or organization. Your assistants will hear about CI failures, review feedback and merges without polling.',
   'github.connect.disabled': 'The GitHub App is not configured on this deployment.',
   'github.connect.identity': 'Signed in to GitHub as {{login}}',
   'github.connect.title': 'GitHub',

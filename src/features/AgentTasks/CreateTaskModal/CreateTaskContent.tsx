@@ -512,7 +512,7 @@ const CreateTaskContent = memo<CreateTaskContentProps>(
                 lockedReason={
                   isPrivateAgent
                     ? t('createTask.visibility.privateAgentLocked', {
-                        defaultValue: 'Private agents can only run private tasks.',
+                        defaultValue: 'Private assistants can only run private tasks.',
                       })
                     : isOtherMemberAssignee
                       ? t('createTask.visibility.memberAssigneeLocked', {

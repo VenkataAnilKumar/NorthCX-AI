@@ -36,12 +36,15 @@ const styles = stylex.create({
 });
 
 interface SourceFormProps {
-  onCreated: (id: string) => Promise<unknown> | void;
+  onCancel?: () => void;
+  onSaved: (id: string) => Promise<unknown> | void;
+  /** The source to change; without it the form makes a new one. */
+  source?: NorthCXKnowledgeSource;
 }
 
-export const SourceForm = memo<SourceFormProps>(({ onCreated }) => {
-  const [name, setName] = useState('');
-  const [days, setDays] = useState('');
+export const SourceForm = memo<SourceFormProps>(({ onCancel, onSaved, source }) => {
+  const [name, setName] = useState(source?.name ?? '');
+  const [days, setDays] = useState(source?.staleAfterDays?.toString() ?? '');
   const [saving, setSaving] = useState(false);
   const [failure, setFailure] = useState<string>();
   const staleAfterDays = days ? Number(days) : undefined;
@@ -54,14 +57,22 @@ export const SourceForm = memo<SourceFormProps>(({ onCreated }) => {
     setSaving(true);
     setFailure(undefined);
     try {
-      const { id } = await northcxService.createKnowledgeSource({
-        id: idFrom(name, `source-${nanoid(8)}`),
-        name: name.trim(),
-        staleAfterDays,
-      });
-      setName('');
-      setDays('');
-      await onCreated(id);
+      const { id } = await (source
+        ? northcxService.changeKnowledgeSource({
+            id: source.id,
+            name: name.trim(),
+            staleAfterDays: staleAfterDays ?? null,
+          })
+        : northcxService.createKnowledgeSource({
+            id: idFrom(name, `source-${nanoid(8)}`),
+            name: name.trim(),
+            staleAfterDays,
+          }));
+      if (!source) {
+        setName('');
+        setDays('');
+      }
+      await onSaved(id);
     } catch (e) {
       setFailure((e as Error).message);
     } finally {
@@ -80,7 +91,7 @@ export const SourceForm = memo<SourceFormProps>(({ onCreated }) => {
         />
       </Field>
       <Field
-        hint={'Leave empty if they never go out of date. This cannot be changed later.'}
+        hint={'Leave empty if they never go out of date.'}
         label={'Its documents go out of date after this many days'}
       >
         <Input
@@ -92,16 +103,21 @@ export const SourceForm = memo<SourceFormProps>(({ onCreated }) => {
       </Field>
       <FormError>{wrongDays && 'Use a whole number of days from 1 to 3650.'}</FormError>
       <FormError>{failure}</FormError>
-      <div>
+      <Flexbox horizontal gap={8}>
         <Button
           disabled={!name.trim() || wrongDays}
           htmlType={'submit'}
           loading={saving}
           type={'primary'}
         >
-          Create source
+          {source ? 'Save' : 'Create source'}
         </Button>
-      </div>
+        {onCancel && (
+          <Button disabled={saving} onClick={onCancel}>
+            Cancel
+          </Button>
+        )}
+      </Flexbox>
     </Flexbox>
   );
 });
@@ -116,6 +132,7 @@ const KnowledgeSources = memo<KnowledgeSourcesProps>(({ onChanged, sources }) =>
   const canEdit = useCan('knowledge:write');
   const websites = useWebsites();
   const [busy, setBusy] = useState<string>();
+  const [editing, setEditing] = useState<string>();
 
   const run = async (id: string, action: () => Promise<unknown>) => {
     setBusy(id);
@@ -158,6 +175,20 @@ const KnowledgeSources = memo<KnowledgeSourcesProps>(({ onChanged, sources }) =>
         <ul {...stylex.props(styles.list)}>
           {sources.map((source) => {
             const last = websites.data?.crawls.find(({ sourceId }) => sourceId === source.id);
+            if (editing === source.id)
+              return (
+                <li key={source.id} {...stylex.props(styles.source)}>
+                  <Heading>Edit “{source.name}”</Heading>
+                  <SourceForm
+                    source={source}
+                    onCancel={() => setEditing(undefined)}
+                    onSaved={async () => {
+                      await onChanged();
+                      setEditing(undefined);
+                    }}
+                  />
+                </li>
+              );
             return (
               <li key={source.id} {...stylex.props(styles.source)}>
                 <Flexbox horizontal align={'flex-start'} gap={12} justify={'space-between'}>
@@ -170,14 +201,23 @@ const KnowledgeSources = memo<KnowledgeSourcesProps>(({ onChanged, sources }) =>
                     </Hint>
                   </Flexbox>
                   {canEdit && (
-                    <Button
-                      danger
-                      aria-label={`Delete ${source.name}`}
-                      size={'small'}
-                      onClick={() => remove(source)}
-                    >
-                      Delete
-                    </Button>
+                    <Flexbox horizontal gap={8}>
+                      <Button
+                        aria-label={`Edit ${source.name}`}
+                        size={'small'}
+                        onClick={() => setEditing(source.id)}
+                      >
+                        Edit
+                      </Button>
+                      <Button
+                        danger
+                        aria-label={`Delete ${source.name}`}
+                        size={'small'}
+                        onClick={() => remove(source)}
+                      >
+                        Delete
+                      </Button>
+                    </Flexbox>
                   )}
                 </Flexbox>
                 {last && (
@@ -229,7 +269,7 @@ const KnowledgeSources = memo<KnowledgeSourcesProps>(({ onChanged, sources }) =>
       {canEdit && (
         <>
           <Heading>New source</Heading>
-          <SourceForm onCreated={onChanged} />
+          <SourceForm onSaved={onChanged} />
         </>
       )}
     </Pane>

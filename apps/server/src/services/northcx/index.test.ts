@@ -283,6 +283,17 @@ describe('NorthCXService requests', () => {
     );
   });
 
+  it('says "no limit" when a source is changed, so NorthCX does not keep the old one', async () => {
+    answer({ id: 'help' });
+
+    await service.changeKnowledgeSource({ id: 'help', name: 'Help centre', staleAfterDays: null });
+
+    const { init, url } = sent();
+    expect(url).toBe('http://northcx.test:8010/v1/knowledge/sources/help');
+    expect(init.method).toBe('PUT');
+    expect(JSON.parse(init.body as string)).toEqual({ name: 'Help centre', staleAfterDays: null });
+  });
+
   it('saves a document as reviewed now', async () => {
     vi.spyOn(Date, 'now').mockReturnValue(1_800_000_000_000);
     answer({ status: 'updated' });

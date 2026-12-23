@@ -56,7 +56,7 @@ export default {
   'detail.versionNone': 'Not published',
   'detail.versionPublished': 'v{{version}} live',
   'dryRun.intro':
-    'The agent wants to run this draft once in a sandbox to see its real output. Nothing goes live and no dashboard changes; it gets only the access listed below.',
+    'The assistant wants to run this draft once in a sandbox to see its real output. Nothing goes live and no dashboard changes; it gets only the access listed below.',
   'error.hideDetails': 'Hide details',
   'error.showDetails': 'Show details',
   'form.descriptionLabel': 'Description',
@@ -66,11 +66,11 @@ export default {
   'project.boards': 'Dashboards',
   'project.boardsEmpty': 'No dashboards in this project yet',
   'project.description':
-    "This project's dashboards and widgets, including the ones its agents built in project conversations.",
+    "This project's dashboards and widgets, including the ones its assistants built in project conversations.",
   'project.widgets_one': 'Widgets ({{count}})',
   'project.widgets_other': 'Widgets ({{count}})',
   'project.widgetsEmpty':
-    'No widgets yet. Ask an agent in a conversation of this project to build a monitoring widget and it will show up here.',
+    'No widgets yet. Ask an assistant in a conversation of this project to build a monitoring widget and it will show up here.',
   'layout.cancel': 'Discard changes',
   'layout.drag': 'Drag to reorder',
   'list.description':
@@ -118,7 +118,7 @@ export default {
   'review.title.dryRun': 'Dry-run approval · {{title}} · v{{version}}',
   'review.title.publish': 'Publish approval · {{title}} · v{{version}}',
   'review.versionMissing':
-    "This version is no longer available, so it can't be reviewed. Reject the request and ask the agent to try again.",
+    "This version is no longer available, so it can't be reviewed. Reject the request and ask the assistant to try again.",
   'run.empty': 'This widget has not run yet.',
   'run.error': 'Error',
   'run.logEmpty': '(empty)',
@@ -134,7 +134,7 @@ export default {
   'version.empty': 'No versions yet.',
   'version.publishedAt': 'Published {{time}}',
   'version.script': 'Script',
-  'version.source.agent': 'Written by an agent',
+  'version.source.agent': 'Written by an assistant',
   'version.source.user': 'Written by a user',
   'version.status.archived': 'Archived',
   'version.status.draft': 'Draft',
@@ -213,15 +213,15 @@ export default {
   'widgetEdit.saved': 'Widget updated',
   'board.emptyTitle': 'This dashboard has no widgets yet',
   'board.emptyDescription':
-    'A widget is a small script that runs on a schedule and shows its result as a card here. Ask an agent to write and dry-run one for you; it goes live only after you approve it.',
+    'A widget is a small script that runs on a schedule and shows its result as a card here. Ask an assistant to write and dry-run one for you; it goes live only after you approve it.',
   'board.emptyKind.stat': 'Number',
   'board.emptyKind.list': 'List',
   'board.emptyKind.series': 'Trend',
   'board.emptyKind.table': 'Table',
-  'board.emptyAction': 'Ask an agent to build a widget',
+  'board.emptyAction': 'Ask an assistant to build a widget',
   'board.emptyPrompt':
     'Build a monitoring widget and put it on the dashboard "{{title}}". I want to see: ',
-  'board.emptyAgentUnavailable': "Couldn't open the agent. Try again in a moment.",
+  'board.emptyAgentUnavailable': "Couldn't open the assistant. Try again in a moment.",
   'form.saveFailedRetry': "Couldn't save the dashboard. Check your network and try again.",
   'widget.saveFailedRetry': "Couldn't save the widget. Check your network and try again.",
 };

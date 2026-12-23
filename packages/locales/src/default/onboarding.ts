@@ -2,8 +2,8 @@ export default {
   'agentPicker.allCategories': 'All',
   'agentPicker.continue': 'Continue',
   'agentPicker.skip': 'Skip for now',
-  'agentPicker.subtitle': 'Add a few to your agent list now — discover more anytime later.',
-  'agentPicker.title': "Let's add a few agents to your list",
+  'agentPicker.subtitle': 'Add a few to your assistant list now — discover more anytime later.',
+  'agentPicker.title': "Let's add a few assistants to your list",
   'agentPicker.title2': 'Pick the ones that match how you work',
   'agentPicker.title3': 'You can always add more later — start with a few',
   'back': 'Back',
@@ -14,10 +14,10 @@ export default {
   'flow.steps.chiefAgent.avatarUpload': 'Upload your own avatar',
   'flow.steps.chiefAgent.birthday': 'Born {{date}}',
   'flow.steps.chiefAgent.defaultName': 'Potato',
-  'flow.steps.chiefAgent.hint': 'Customize your chief agent operator',
-  'flow.steps.chiefAgent.hire': 'Hire this agent',
-  'flow.steps.chiefAgent.hireError': 'Failed to hire this agent, please try again',
-  'flow.steps.chiefAgent.namePlaceholder': 'Name your agent',
+  'flow.steps.chiefAgent.hint': 'Customize your chief assistant operator',
+  'flow.steps.chiefAgent.hire': 'Hire this assistant',
+  'flow.steps.chiefAgent.hireError': 'Failed to hire this assistant, please try again',
+  'flow.steps.chiefAgent.namePlaceholder': 'Name your assistant',
   'flow.steps.chiefAgent.personas.blueprint.intro':
     'I habitually think one step ahead and name the risks first.',
   'flow.steps.chiefAgent.personas.breeze.intro':
@@ -50,7 +50,7 @@ export default {
     'I notice the details others miss — usually first.',
   'flow.steps.chiefAgent.personas.sienna.intro':
     'I love turning any idea into something vivid and story-like.',
-  'flow.steps.chiefAgent.title': 'Meet your chief agent',
+  'flow.steps.chiefAgent.title': 'Meet your chief assistant',
   'flow.steps.connectApps.apps.github.description':
     'We analyze your repos and contributions to understand your tech stack, skills, and work style',
   'flow.steps.connectApps.apps.gmail.description':
@@ -93,10 +93,10 @@ export default {
   'flow.steps.messenger.connected': 'Connected',
   'flow.steps.messenger.localAgents.download': 'Download',
   'flow.steps.messenger.localAgents.note':
-    "To link local agents, you'll need to download the desktop app first.",
+    "To link local assistants, you'll need to download the desktop app first.",
   'flow.steps.messenger.localAgents.subtitle':
     "Link tools like Claude Code, Codex, and I'll help keep them all in line.",
-  'flow.steps.messenger.localAgents.title': 'Got other agents working for you?',
+  'flow.steps.messenger.localAgents.title': 'Got other assistants working for you?',
   'flow.steps.messenger.platforms.discord': 'Discord',
   'flow.steps.messenger.platforms.slack': 'Slack',
   'flow.steps.messenger.platforms.telegram': 'Telegram',
@@ -166,13 +166,13 @@ export default {
   'telemetry.agreement':
     'All data collected is anonymous and used solely to improve the product experience. By continuing, you confirm that you understand and agree to the <terms>Terms and Conditions</terms> and <privacy>Privacy Policy</privacy>.',
   'telemetry.desc':
-    'I’m your agent concierge—here to help you think, create, and manage agents and groups.',
+    'I’m your assistant concierge—here to help you think, create, and manage assistants and groups.',
   'telemetry.next': "Let's get started",
   'telemetry.privacy': 'Privacy Policy',
   'telemetry.rows.collaborate.desc':
-    'Here, people and agents work, learn, and evolve together—letting productivity flow naturally.',
+    'Here, people and assistants work, learn, and evolve together—letting productivity flow naturally.',
   'telemetry.rows.collaborate.title': 'Collaborate · Evolve with intelligence',
-  'telemetry.rows.create.desc': 'From idea to action. Just think it, and your agent is born.',
+  'telemetry.rows.create.desc': 'From idea to action. Just think it, and your assistant is born.',
   'telemetry.rows.create.title': 'Create · Turn inspiration into reality',
   'telemetry.rows.evolve.desc':
     'Every interaction helps me understand you better—not just in response, but in comprehension.',
@@ -192,7 +192,7 @@ export default {
   'workspaceCreate.addDescription': 'Add a description',
   'workspaceCreate.customized.description': 'Description',
   'workspaceCreate.desc':
-    'A workspace is where your team shares agents, files and knowledge. You can change the name later.',
+    'A workspace is where your team shares assistants, files and knowledge. You can change the name later.',
   'workspaceCreate.hint':
     'Free to start. You can invite teammates and pick a plan in the next steps.',
   'workspaceCreate.limitReached':
@@ -201,12 +201,12 @@ export default {
   'workspaceCreate.submit': 'Create workspace',
   'workspaceCreate.title': 'What should we call your team?',
   'welcome.answer.desc': 'They follow your instructions and use only the tools you allow.',
-  'welcome.answer.title': 'Agents answer your customers',
+  'welcome.answer.title': 'Assistants answer your customers',
   'welcome.approve.desc': 'Approve or reject them in the Inbox, with the conversation beside you.',
   'welcome.approve.title': 'Risky actions wait for a person',
-  'welcome.desc': 'This is where people work alongside the agents that answer your customers.',
+  'welcome.desc': 'This is where people work alongside the assistants that answer your customers.',
   'welcome.next': 'Get started',
-  'welcome.takeOver.desc': 'Reply in the same conversation, then give it back to the agent.',
+  'welcome.takeOver.desc': 'Reply in the same conversation, then give it back to the assistant.',
   'welcome.takeOver.title': 'Take over when a customer wants a person',
   'welcome.title': 'Welcome to {{appName}}',
 };

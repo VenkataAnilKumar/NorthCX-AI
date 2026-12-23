@@ -41,7 +41,7 @@ export default {
   'detail.notFound.desc': 'This memory may have been deleted or is no longer available.',
   'detail.notFound.title': 'Memory not found',
   'empty.description':
-    'Memory retrieval is a gradual process. Please engage in more conversations to enrich the content available for recall. Try having deeper interactions with the agent to better capture and store valuable information.',
+    'Memory retrieval is a gradual process. Please engage in more conversations to enrich the content available for recall. Try having deeper interactions with the assistant to better capture and store valuable information.',
   'empty.search': 'No matching memories found',
   'empty.title': 'No memories yet',
   'filter.search': 'Search memory keywords or descriptions...',
@@ -83,7 +83,7 @@ export default {
   'preference.deleteTitle': 'Delete preference memory',
   'preference.empty': 'No preference memories available',
   'preference.source': 'Source',
-  'preference.suggestions': 'Actions the agent might take',
+  'preference.suggestions': 'Actions the assistant might take',
   'purge.action': 'Purge all',
   'purge.confirm':
     'Are you sure you want to delete all memories? This will permanently remove every memory entry and cannot be undone.',
@@ -122,7 +122,7 @@ export default {
     'Say in one sentence what you require. Have a whole guideline or document? Use "Distill from material" instead.',
   'rules.compose.describeTitle': 'Write a rule',
   'rules.compose.enforcementBlock': 'Block · will hold the delivery (not in effect yet)',
-  'rules.compose.enforcementRemind': 'Remind · nudges the agent only',
+  'rules.compose.enforcementRemind': 'Remind · nudges the assistant only',
   'rules.compose.generateFailed': 'Could not draft it. Fill it in yourself.',
   'rules.compose.generating': 'Drafting the rule…',
   'rules.compose.generatingFields': 'Working out why, an example and the limits…',
@@ -179,8 +179,8 @@ export default {
   'rules.enforcement.blockHint':
     'Block: will hold the delivery (not in effect yet, reminds for now). Click to switch to remind',
   'rules.enforcement.remind': 'Remind',
-  'rules.enforcement.remindDesc': 'Nudges the agent only; never holds a delivery',
-  'rules.enforcement.remindHint': 'Remind: nudges the agent only. Click to switch to block',
+  'rules.enforcement.remindDesc': 'Nudges the assistant only; never holds a delivery',
+  'rules.enforcement.remindHint': 'Remind: nudges the assistant only. Click to switch to block',
   'rules.enforcement.tasteWarning':
     'This one rests on your judgement with nothing hard to check against, so blocking on it may misfire.',
   'rules.exception.placeholder':
@@ -221,7 +221,7 @@ export default {
   'rules.group.submitCreate': 'Create',
   'rules.group.submitRename': 'Save',
   'rules.labOff.description':
-    'Turn on Self-evolving under Settings → Labs to see your rules and what each agent has learned.',
+    'Turn on Self-evolving under Settings → Labs to see your rules and what each assistant has learned.',
   'rules.labOff.open': 'Open Labs',
   'rules.labOff.title': 'Self-evolving is still in the lab',
   'rules.merge.banner':
@@ -240,8 +240,8 @@ export default {
   'rules.onboarding.agents.action': 'View',
   'rules.onboarding.agents.description': '{{name}} has learned {{count}} on its own',
   'rules.onboarding.agents.descriptionMany':
-    '{{agents}} agents have learned {{count}} on their own',
-  'rules.onboarding.agents.title': 'What agents learned',
+    '{{agents}} assistants have learned {{count}} on their own',
+  'rules.onboarding.agents.title': 'What assistants learned',
   'rules.onboarding.backlog': '{{count}} rounds not read yet',
   'rules.onboarding.description':
     'Say one thing you expect from a delivery; it becomes a rule that can be checked.',
@@ -270,10 +270,10 @@ export default {
   'rules.origin.oneOff':
     'Looks like a request about that one delivery; it becomes a standing rule once another delivery is sent back for it',
   'rules.origin.overSpecific': 'Looks tied to one page; may belong in a broader rule',
-  'rules.origin.taught': 'You taught it to this agent',
-  'rules.owner.agents': 'Agents',
+  'rules.origin.taught': 'You taught it to this assistant',
+  'rules.owner.agents': 'Assistants',
   'rules.owner.mine': 'My rules',
-  'rules.owner.untitledAgent': 'Untitled agent',
+  'rules.owner.untitledAgent': 'Untitled assistant',
   'rules.reason.inferred': 'inferred, you never said it',
   'rules.reason.mechanism': 'Has a reason',
   'rules.reason.reviewer': 'in your words',
@@ -290,7 +290,7 @@ export default {
   'rules.runs.none': 'Not checked yet',
   'rules.runs.overruled': 'you overruled it {{count}} times',
   'rules.saveFailed': 'Could not save that change. The page now shows what is actually saved.',
-  'rules.scope.agent': 'agent {{title}}',
+  'rules.scope.agent': 'assistant {{title}}',
   'rules.scope.project': 'project {{title}}',
   'rules.scope.user': 'all your runs',
   'rules.scope.workspace': 'the whole workspace',
@@ -314,12 +314,12 @@ export default {
   'rules.sources.rejected': 'you said it learned this wrong',
   'rules.sources.retry': 'Try again',
   'rules.sources.round': 'round {{index}}',
-  'rules.sources.taughtEmpty': 'You taught this to the agent; no feedback on record yet.',
+  'rules.sources.taughtEmpty': 'You taught this to the assistant; no feedback on record yet.',
   'rules.sources.title': 'Where it came from',
   'rules.subtitle':
-    '{{rules}} rules of yours · {{lessons}} lessons your agents learned on their own · all of them go with the agent into every run',
+    '{{rules}} rules of yours · {{lessons}} lessons your assistants learned on their own · all of them go with the assistant into every run',
   'rules.subtitleAgentsOnly':
-    '{{lessons}} lessons your agents learned on their own · all of them go with the agent into every run',
+    '{{lessons}} lessons your assistants learned on their own · all of them go with the assistant into every run',
   'rules.tag.authored': 'yours',
   'rules.tag.oneOff': 'one-off',
   'rules.tag.taught': 'taught',

@@ -1,8 +1,8 @@
 export default {
   'modal.created.connectSsh': 'SSH & SDK connect',
-  'modal.created.createNewAgent': 'Create new cloud agent',
+  'modal.created.createNewAgent': 'Create new cloud assistant',
   'modal.created.desc':
-    'Your cloud machine is starting in the background and sleeps automatically when idle. Bind an agent now to start running tasks on it.',
+    'Your cloud machine is starting in the background and sleeps automatically when idle. Bind an assistant now to start running tasks on it.',
   'modal.created.done': 'Set up later',
   'modal.created.openTerminal': 'Open terminal',
   'modal.created.otherActions': 'Or start another way',
@@ -15,9 +15,9 @@ export default {
   'showcase.banner.ctaUpgrade': 'Upgrade to unlock',
   'showcase.banner.dismiss': 'Dismiss',
   'showcase.banner.personal.descCreate':
-    'Keep files persistent and let agents run even when your laptop is asleep. Sleeps automatically when idle.',
+    'Keep files persistent and let assistants run even when your laptop is asleep. Sleeps automatically when idle.',
   'showcase.banner.personal.descUpgrade':
-    'Run agents without leaving your computer on. Files stay persistent and idle machines sleep automatically at no cost.',
+    'Run assistants without leaving your computer on. Files stay persistent and idle machines sleep automatically at no cost.',
   'showcase.banner.personal.title': 'Keep tasks running even when your laptop is closed',
   'showcase.banner.workspace.desc':
     'Give members a persistent cloud environment with no self-hosted setup. Sleeps automatically when idle.',
@@ -70,7 +70,7 @@ export default {
   'showcase.hero.personal.pillars.sleep.desc':
     'Files stay persistent. Sleeps after 5 minutes idle and stops consuming runtime.',
   'showcase.hero.personal.pillars.sleep.title': 'Auto-sleep saves runtime',
-  'showcase.hero.personal.title': 'Run your agents on a cloud machine',
+  'showcase.hero.personal.title': 'Run your assistants on a cloud machine',
   'showcase.hero.workspace.desc':
     'Give your team a persistent cloud environment without provisioning servers. Wakes when needed and sleeps when idle.',
   'showcase.hero.workspace.hintUpgrade':
@@ -79,12 +79,12 @@ export default {
     'Keep workspace tasks running without relying on any member’s personal machine.',
   'showcase.hero.workspace.pillars.alwaysOn.title': 'Always ready for team tasks',
   'showcase.hero.workspace.pillars.shared.desc':
-    'Members run agents by permission with no individual environment setup.',
+    'Members run assistants by permission with no individual environment setup.',
   'showcase.hero.workspace.pillars.shared.title': 'Shared across your team',
   'showcase.hero.workspace.pillars.sleep.desc':
     'Files stay persistent, idle machines sleep after 5 minutes, and SSH or SDK access is built in.',
   'showcase.hero.workspace.pillars.sleep.title': 'Auto-sleep & SSH access',
-  'showcase.hero.workspace.title': 'Run workspace agents on a cloud machine',
+  'showcase.hero.workspace.title': 'Run workspace assistants on a cloud machine',
   'showcase.menu.ctaUpgrade': 'Upgrade',
   'showcase.toolbar.ctaCreate': 'Create cloud machine',
   'showcase.toolbar.ctaUpgrade': 'Get cloud machine',
@@ -205,12 +205,12 @@ export default {
   'streaming.localNetwork.openSettings': 'Open System Settings',
   'streaming.localNetwork.restart': 'Restart LobeHub',
   'streaming.localNetwork.restartConfirm.content':
-    'LobeHub quits and opens again. Agent runs, terminals and remote views running in it stop.',
+    'LobeHub quits and opens again. Assistant runs, terminals and remote views running in it stop.',
   'streaming.localNetwork.restartConfirm.ok': 'Restart',
   'streaming.localNetwork.restartConfirm.title': 'Restart LobeHub?',
   'streaming.localNetwork.restartPeer': 'Restart LobeHub on {{name}}',
   'streaming.localNetwork.restartPeerConfirm.content':
-    'LobeHub on {{name}} quits and opens again. Agent runs, terminals and remote views running in it stop.',
+    'LobeHub on {{name}} quits and opens again. Assistant runs, terminals and remote views running in it stop.',
   'streaming.localNetwork.restartPeerConfirm.title': 'Restart LobeHub on {{name}}?',
   'streaming.localNetwork.restartPeerFailed': "Couldn't restart LobeHub on {{name}}: {{message}}",
   'streaming.localNetwork.restartPeerSent':
@@ -313,8 +313,8 @@ export default {
     'Enter an absolute path on the target device, e.g. /Users/name/projects',
   'workingDirectory.addFolderTitle': 'Add working directory',
   'workingDirectory.agentDescription':
-    'Default working directory for all conversations with this agent',
-  'workingDirectory.agentLevel': 'Agent working directory',
+    'Default working directory for all conversations with this assistant',
+  'workingDirectory.agentLevel': 'Assistant working directory',
   'workingDirectory.branchConfirming': 'Confirming the current branch…',
   'workingDirectory.branchInWorktree': 'In worktree {{name}}',
   'workingDirectory.branchSearchPlaceholder': 'Search branches',
@@ -356,7 +356,7 @@ export default {
   'workingDirectory.filesLoading': 'Loading changes…',
   'workingDirectory.filesModified': 'Modified',
   'workingDirectory.fixed': 'Fixed directory',
-  'workingDirectory.fixedTooltip': 'The agent’s author fixed the working directory',
+  'workingDirectory.fixedTooltip': 'The assistant’s author fixed the working directory',
   'workingDirectory.newBranchPlaceholder': 'feature/new-branch-name',
   'workingDirectory.newWorktreeLocation': 'Will be created at {{path}}',
   'workingDirectory.noMatch': 'No matching directories',
@@ -398,7 +398,7 @@ export default {
   'workingDirectory.title': 'Working directory',
   'workingDirectory.unselected': 'Not selected',
   'workingDirectory.undo': 'Undo',
-  'workingDirectory.topicDescription': 'Override agent default for this conversation only',
+  'workingDirectory.topicDescription': 'Override assistant default for this conversation only',
   'workingDirectory.topicLevel': 'Conversation override',
   'workingDirectory.topicOverride': 'Override for this conversation',
   'workingDirectory.uncommittedChanges_one': 'Uncommitted changes: {{count}} file',
@@ -436,7 +436,7 @@ export default {
   'workingDirectory.drive.inUseDesc': 'Another conversation is using this environment directory',
   'workingDirectory.drive.buildingDesc':
     'This environment directory is still building. It can be picked once the build finishes',
-  'workingDirectory.drive.privateBlocked': 'Private environment — a shared agent can’t use it',
+  'workingDirectory.drive.privateBlocked': 'Private environment — a shared assistant can’t use it',
   'workingDirectory.drive.createCopy': 'Create copy',
   'workingDirectory.drive.initializeWith': 'Initialize with',
   'workingDirectory.drive.initializeHint':

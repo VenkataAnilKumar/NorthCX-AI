@@ -39,14 +39,14 @@ export default {
   'acceptance.share.copyFailed': 'Could not copy the link. Copy it from the address bar.',
   'acceptance.video.annotateHint':
     'Press on the video to pause on that frame and circle a region; press M to mark the whole frame, or drag the lane below the timeline to comment on a span.',
-  'acceptance.video.captionsHide': 'Hide agent notes',
-  'acceptance.video.captionsShow': 'Show agent notes',
+  'acceptance.video.captionsHide': 'Hide assistant notes',
+  'acceptance.video.captionsShow': 'Show assistant notes',
   'acceptance.video.circled': 'circled',
-  'acceptance.video.claim.check': "Agent's self-check",
-  'acceptance.video.claim.flag': 'Agent flagged',
-  'acceptance.video.claim.step': 'Agent step',
+  'acceptance.video.claim.check': "Assistant's self-check",
+  'acceptance.video.claim.flag': 'Assistant flagged',
+  'acceptance.video.claim.step': 'Assistant step',
   'acceptance.video.claimsSummary':
-    'Agent notes in this recording: {{checks}} self-checks · {{flags}} flagged',
+    'Assistant notes in this recording: {{checks}} self-checks · {{flags}} flagged',
   'acceptance.video.clearRange': 'Clear span (Esc)',
   'acceptance.video.commentRange': 'Comment on this span',
   'acceptance.video.dispute': 'Disagree',
@@ -181,7 +181,7 @@ export default {
 
   'flow.pendingPlan': 'Draft',
   'flow.title': 'User flow',
-  'flow.empty': 'The agent will publish the verification flow here before running checks.',
+  'flow.empty': 'The assistant will publish the verification flow here before running checks.',
   'flow.run': 'Run {{number}}',
   'flow.coverage': 'Required branches: {{count}} / {{total}}',
   'flow.instruction': 'How to reach this state',
@@ -228,7 +228,7 @@ export default {
   'acceptance.bar.addComment': 'Add note',
   'acceptance.bar.addCommentDescription':
     'A note on the whole delivery, for anything the queued feedback doesn’t cover. The next verification round will read it.',
-  'acceptance.bar.copied': 'Copied — paste it into any agent to start the repair.',
+  'acceptance.bar.copied': 'Copied — paste it into any assistant to start the repair.',
   'acceptance.bar.copyReview': 'Copy repair prompt',
   'flow.noPicture': 'No screenshot',
   'flow.unvisitedShort': 'Not verified on this path',
@@ -321,10 +321,10 @@ export default {
   'acceptance.local.noReviews': 'Not reviewed yet',
   'acceptance.local.openExternalMedia': 'Open external media',
   'acceptance.local.save': 'Save reviews',
-  'acceptance.local.saved': 'Saved {{file}}. Tell your agent you have finished reviewing.',
+  'acceptance.local.saved': 'Saved {{file}}. Tell your assistant you have finished reviewing.',
   'acceptance.local.share': 'Share',
   'acceptance.local.shareHint':
-    'Comments, mentions and a shareable link need LobeHub. Ask your agent to publish this acceptance, or run:',
+    'Comments, mentions and a shareable link need LobeHub. Ask your assistant to publish this acceptance, or run:',
   'acceptance.local.shareTitle': 'Review with your team',
   'acceptance.local.unsaved': '{{count}} unsaved review(s)',
   'acceptance.comments.title': 'Discussion',
@@ -397,7 +397,7 @@ export default {
   'acceptance.comments.youApprovedNoRound': 'You approved this delivery',
   'acceptance.comments.approvalCount': '{{count}} reviewer(s) approved',
   'acceptance.comments.participants': 'Participants',
-  'acceptance.comments.author.agent': 'Agent',
+  'acceptance.comments.author.agent': 'Assistant',
   'acceptance.comments.author.former': 'Former member',
   'acceptance.comments.author.deactivated': 'Deactivated',
   'acceptance.comments.loadFailed': 'Failed to load the discussion. Please refresh.',
@@ -447,7 +447,7 @@ export default {
   'acceptance.checkWork.copied': 'Check-specific instruction copied',
   'acceptance.checkWork.copy': 'Copy check instruction',
   'acceptance.checkWork.description':
-    'Copy a focused prompt with this check, its evidence, and its feedback, then paste it to an AI agent.',
+    'Copy a focused prompt with this check, its evidence, and its feedback, then paste it to an AI assistant.',
   'acceptance.checkWork.drafted': 'Check-specific instruction drafted',
   'acceptance.checkWork.sent': 'This check was sent to the source conversation',
   'acceptance.checkWork.title': 'Work on this check',
@@ -461,14 +461,14 @@ export default {
   'acceptance.focus.state.needsFix': 'Needs fix',
   'acceptance.focus.state.pending': 'To review',
   'acceptance.focus.verifierDescription.failed':
-    'The agent judged that this check did not meet its acceptance criterion. Review the result and evidence before deciding.',
+    'The assistant judged that this check did not meet its acceptance criterion. Review the result and evidence before deciding.',
   'acceptance.focus.verifierDescription.notExecuted':
-    'This check was not executed, so there is no agent judgment or evidence to accept.',
+    'This check was not executed, so there is no assistant judgment or evidence to accept.',
   'acceptance.focus.verifierDescription.passed':
-    'The agent judged that this check met its acceptance criterion. Review the evidence before accepting it.',
+    'The assistant judged that this check met its acceptance criterion. Review the evidence before accepting it.',
   'acceptance.focus.verifierDescription.uncertain':
-    'The agent could not reach a confident judgment. Review the available evidence before deciding.',
-  'acceptance.focus.judgeLabel': 'Agent verdict',
+    'The assistant could not reach a confident judgment. Review the available evidence before deciding.',
+  'acceptance.focus.judgeLabel': 'Assistant verdict',
   'acceptance.goalCollapse': 'Collapse the acceptance goal',
   'acceptance.goalEdit': 'Edit the acceptance goal',
   'acceptance.goalExpand': 'Expand the acceptance goal',
@@ -503,21 +503,21 @@ export default {
   'acceptance.ledger.pending': 'Awaiting review',
   'acceptance.ledger.title': 'Runs',
   'acceptance.ledger.viewReport': 'View round report',
-  'acceptance.origin.agentFallback': 'Agent',
+  'acceptance.origin.agentFallback': 'Assistant',
   'acceptance.origin.backToRuns': 'Back to runs',
   'acceptance.origin.openTopic': 'Open topic',
   'acceptance.preview.review': 'Accept on preview',
   'acceptance.preview.reviewHint':
     'Open the deployed preview with the acceptance toolbar to comment on the live page',
   'acceptance.reject.descriptionCopy':
-    'No agent is attached to this delivery. Rejecting copies the repair prompt, including any reason you add — paste it to any agent to start the next round.',
+    'No assistant is attached to this delivery. Rejecting copies the repair prompt, including any reason you add — paste it to any assistant to start the next round.',
   'acceptance.reject.description':
     'Send this delivery back for another repair round. Optionally add a reason to guide the fix.',
   'acceptance.reject.included': 'Includes {{count}} feedback item(s)',
   'acceptance.reject.includedError':
-    "Couldn't load comments to preview — the agent still reads every unresolved comment",
+    "Couldn't load comments to preview — the assistant still reads every unresolved comment",
   'acceptance.reject.includedHint':
-    'The agent reads all of these, attachments included, along with your reason. Resolved comments are left out.',
+    'The assistant reads all of these, attachments included, along with your reason. Resolved comments are left out.',
   'acceptance.reject.includedLoading': 'Loading the feedback that goes along…',
   'acceptance.reject.includedMine': 'yours {{count}}',
   'acceptance.reject.includedNone': 'No other open feedback — only your reason goes along',
@@ -609,23 +609,23 @@ export default {
   'acceptance.status.closed': 'Acceptance closed',
   'acceptance.status.delivered': 'Ready for your decision',
   'acceptance.gate.decidedRevise':
-    'Sent back. The main agent is rewriting the plan from your correction and re-running the affected units on it; their new results come back here for your review.',
+    'Sent back. The main assistant is rewriting the plan from your correction and re-running the affected units on it; their new results come back here for your review.',
   'acceptance.gate.decidedRelease': 'Started. Wave {{wave}} is running.',
   'acceptance.gate.cancel': 'Cancel',
   'acceptance.gate.reviseSubmit': 'Send back to revise',
   'acceptance.gate.reviseHint':
-    'Your correction goes to the main agent, which writes a new version of the plan skill and re-runs the units it covers on that version. You review their new results before anything is released.',
+    'Your correction goes to the main assistant, which writes a new version of the plan skill and re-runs the units it covers on that version. You review their new results before anything is released.',
   'acceptance.gate.revisePlaceholder':
-    'Write the correction. The main agent writes it into a new version of the plan.',
+    'Write the correction. The main assistant writes it into a new version of the plan.',
   'acceptance.gate.revise': 'Revise plan',
   'acceptance.gate.releaseWave': 'Approve and release wave {{wave}} ({{count}})',
   'acceptance.gate.startBatch': 'Approve and start ({{count}})',
   'acceptance.gate.decisionHint':
-    'Start runs the plan on the next wave. Revise has the main agent rewrite the plan, then it comes back to you.',
+    'Start runs the plan on the next wave. Revise has the main assistant rewrite the plan, then it comes back to you.',
   'acceptance.gate.checks':
     'Gate checks {{passed}}/{{total}} passed. They show the experiments finished, not that the plan carries over.',
   'acceptance.gate.remaining':
-    '{{count}} more after that, each wave reviewed by the main agent. About {{estimate}} tokens in total, estimated from the experiments.',
+    '{{count}} more after that, each wave reviewed by the main assistant. About {{estimate}} tokens in total, estimated from the experiments.',
   'acceptance.gate.unitRuns_one': '{{count}} run',
   'acceptance.gate.unitRuns_other': '{{count}} runs',
   'acceptance.gate.unitTokens': '{{tokens}} tokens',
@@ -649,7 +649,7 @@ export default {
   'acceptance.gate.planRead': 'Read the full plan',
   'acceptance.gate.planFold': 'Hide the full plan',
   'acceptance.gate.panelClose': 'Close',
-  'acceptance.gate.agentSays': 'Main agent: {{reason}}',
+  'acceptance.gate.agentSays': 'Main assistant: {{reason}}',
   'acceptance.gate.unitArtifacts': 'Outputs',
   'acceptance.gate.unitArtifactsEmpty': 'No outputs registered for this unit.',
   'acceptance.gate.unitBrief': 'What this unit does',
@@ -659,9 +659,9 @@ export default {
   'acceptance.gate.asker': 'reports the experiments of “{{goal}}” and needs your decision',
   'acceptance.gate.leadRework': 'Reworked: {{codes}}.',
   'acceptance.gate.lead.unattended':
-    'Wave {{wave}} passed its checks, but no main agent could review the release.',
+    'Wave {{wave}} passed its checks, but no main assistant could review the release.',
   'acceptance.gate.lead.escalated':
-    'The main agent reviewed wave {{wave}} and brought this release back to you instead of releasing it.',
+    'The main assistant reviewed wave {{wave}} and brought this release back to you instead of releasing it.',
   'acceptance.gate.leadProbes':
     '{{count}} experiments are done. Once you start, the remaining {{remaining}} units follow this plan in batches.',
   'acceptance.gate.titleWave': 'Release wave {{wave}}?',
@@ -817,7 +817,7 @@ export default {
     'Copy this prompt to your coding agent and let it complete the setup.',
   'acceptance.workspace.onboarding.agent.prompt':
     'Read {{url}} and follow the instructions to install Acceptance.',
-  'acceptance.workspace.onboarding.agent.title': 'Install with an agent',
+  'acceptance.workspace.onboarding.agent.title': 'Install with an assistant',
   'acceptance.workspace.onboarding.enable.description': 'Run this from your project root.',
   'acceptance.workspace.onboarding.enable.title': 'Enable Acceptance',
   'acceptance.workspace.onboarding.install.description': 'Install the CLI once on this device.',
@@ -907,7 +907,7 @@ export default {
   'criterion.titleLabel': 'Title',
   'criterion.titlePlaceholder': 'Describe what to check',
   'criterion.verifierLabel': 'Checked by',
-  'criterion.verifierType.agent': 'Agent',
+  'criterion.verifierType.agent': 'Assistant',
   'criterion.verifierType.llm': 'LLM',
   'criterion.verifierType.program': 'Program',
   'criterion.verifierTypeDesc.agent': 'Spawn a sub-agent to investigate and judge',
@@ -922,11 +922,11 @@ export default {
   'detail.instruction': 'Judging rule',
   'detail.limitation': 'Limitation',
   'detail.method': 'Method',
-  'detail.methodAgent': 'Agent',
+  'detail.methodAgent': 'Assistant',
   'detail.methodLlm': 'LLM',
   'detail.methodProgram': 'Program',
   'detail.model': 'Model',
-  'detail.openTrace': 'View agent trace',
+  'detail.openTrace': 'View assistant trace',
   'detail.pending': 'This check has not run yet.',
   'detail.reasoning': 'Reasoning',
   'detail.suggestion': 'Suggested fix',
@@ -1099,10 +1099,10 @@ export default {
   'acceptance.access.decline': 'Decline',
   'acceptance.access.declinedNote': 'Your last request was declined.',
   'acceptance.access.description':
-    'Ask the creator for edit-collaboration access. Once they agree, you can send this delivery back yourself and talk to the agent that built it.',
+    'Ask the creator for edit-collaboration access. Once they agree, you can send this delivery back yourself and talk to the assistant that built it.',
   'acceptance.access.grant': 'Grant',
   'acceptance.access.grantHint':
-    'If you grant this, they can send the delivery back and read and talk in the bound conversation. Their messages run on your agent, under your account.',
+    'If you grant this, they can send the delivery back and read and talk in the bound conversation. Their messages run on your assistant, under your account.',
   'acceptance.access.pendingCount': '{{count}} edit-collaboration request(s) waiting',
   'acceptance.access.pendingDescription':
     'Waiting for the creator or a workspace member with edit access to respond.',
@@ -1125,32 +1125,33 @@ export default {
   'acceptance.collaboration.empty': 'No messages in this conversation yet.',
   'acceptance.collaboration.expand': 'Open the bound conversation',
   'acceptance.collaboration.hint':
-    "Your messages appear in the creator's conversation, and their agent replies.",
+    "Your messages appear in the creator's conversation, and their assistant replies.",
   'acceptance.collaboration.loadFailed': "Couldn't load the conversation.",
   'acceptance.collaboration.placeholder': 'Message {{agent}}…',
-  'acceptance.collaboration.running': 'The agent is replying, or waiting on the creator…',
+  'acceptance.collaboration.running': 'The assistant is replying, or waiting on the creator…',
   'acceptance.collaboration.send': 'Send',
   'acceptance.collaboration.sendFailed': "Couldn't send the message. Try again.",
-  'acceptance.collaboration.agentFallback': 'the agent',
+  'acceptance.collaboration.agentFallback': 'the assistant',
   'acceptance.access.submit': 'Send request',
   'acceptance.comments.createFailedRetry':
     "Couldn't post the comment. Check your network and try again.",
   'acceptance.repair.description':
-    'The project agent will create and run a repair task for the unresolved feedback at submission time. Later feedback stays for the next handoff. You confirm the fixes after reviewing the delivery.',
+    'The project assistant will create and run a repair task for the unresolved feedback at submission time. Later feedback stays for the next handoff. You confirm the fixes after reviewing the delivery.',
   'acceptance.repair.originDescription':
-    'The publishing agent will continue in the original conversation with the unresolved feedback at submission time. You confirm the fixes after reviewing the next delivery.',
-  'acceptance.repair.start': 'Ask agent to fix feedback',
+    'The publishing assistant will continue in the original conversation with the unresolved feedback at submission time. You confirm the fixes after reviewing the next delivery.',
+  'acceptance.repair.start': 'Ask assistant to fix feedback',
   'acceptance.repair.retry': 'Retry repair',
   'acceptance.repair.instructions': 'Additional repair instructions',
   'acceptance.repair.placeholder': 'For example, fix the menu contrast first',
   'acceptance.repair.starting': 'Preparing the repair task…',
-  'acceptance.repair.running': 'Agent is working on the submitted feedback',
-  'acceptance.repair.finished': 'This agent run has ended. Review the delivery to check the fixes.',
+  'acceptance.repair.running': 'Assistant is working on the submitted feedback',
+  'acceptance.repair.finished':
+    'This assistant run has ended. Review the delivery to check the fixes.',
   'acceptance.repair.failed': 'The repair could not continue',
   'acceptance.repair.failureHint':
     'Open the task or original conversation to check the cause, then retry.',
   'acceptance.repair.startError':
-    'The repair could not start. Your feedback is saved; check the task or agent permissions and retry.',
+    'The repair could not start. Your feedback is saved; check the task or assistant permissions and retry.',
   'acceptance.repair.refreshError':
     'Progress could not refresh. Refresh to check the latest repair status.',
   'acceptance.repair.openTask': 'Open repair task',
@@ -1161,7 +1162,7 @@ export default {
   'acceptance.repair.verificationFailed':
     'Verification needs attention. Open the delivery to review the failed or uncertain checks.',
   'acceptance.repair.awaitingDelivery':
-    'This agent run ended without a verified delivery. Open the task or original conversation to continue.',
+    'This assistant run ended without a verified delivery. Open the task or original conversation to continue.',
   'acceptance.repair.awaitingPreview':
     'Verification passed. Waiting for an accessible repaired preview.',
   'acceptance.repair.ready':

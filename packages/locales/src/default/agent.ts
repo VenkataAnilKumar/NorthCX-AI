@@ -170,7 +170,7 @@ export default {
   'channel.copy': 'Copy',
   'channel.deleteAllChannels': 'Remove all IM bots',
   'channel.deleteAllConfirmDesc':
-    'This action will permanently remove all bots and their configurations for this agent. This cannot be undone.',
+    'This action will permanently remove all bots and their configurations for this assistant. This cannot be undone.',
   'channel.deleteAllSuccess': 'All channels removed',
   'channel.deleteAllFailed': 'Failed to remove all bots',
   'channel.deleteConfirmDesc':
@@ -181,7 +181,7 @@ export default {
   'channel.discard': 'Discard',
   'channel.home.title': 'Chat with <avatar/>{{name}} on your favorite chat app',
   'channel.platform.default.description':
-    'Let people reach this agent from {{name}} without switching apps—ideal for anyone who wants help close at hand.',
+    'Let people reach this assistant from {{name}} without switching apps—ideal for anyone who wants help close at hand.',
   'channel.platform.dingtalk.name': 'DingTalk',
   'channel.platform.feishu.name': 'Feishu',
   'channel.platform.wecom.name': 'WeCom',
@@ -192,7 +192,7 @@ export default {
   'channel.platform.feishu.description':
     'Answer questions and assist work directly in chats—ideal for teams that collaborate in Feishu.',
   'channel.platform.imessage.description':
-    'Chat with the agent from Messages through your own Mac—ideal for private, personal assistance.',
+    'Chat with the assistant from Messages through your own Mac—ideal for private, personal assistance.',
   'channel.platform.lark.description':
     'Answer questions and assist work directly in chats—ideal for teams that collaborate in Lark.',
   'channel.platform.line.description':
@@ -200,19 +200,19 @@ export default {
   'channel.platform.qq.description':
     'Serve users in private, group, and guild chats—ideal for Chinese communities, support, and fan groups.',
   'channel.platform.webhook.description':
-    "Connect any chat platform you run: it POSTs signed messages in, and the agent's replies are POSTed to your callback URL—ideal for in-house IM, custom apps and platforms without a built-in channel.",
+    "Connect any chat platform you run: it POSTs signed messages in, and the assistant's replies are POSTed to your callback URL—ideal for in-house IM, custom apps and platforms without a built-in channel.",
   'channel.platform.wecom.description':
     'Answer colleagues in WeCom direct chats and in internal group chats when they @-mention the bot—ideal for teams that already work in WeCom.',
   'channel.platform.slack.description':
-    'Answer questions and run agent workflows in channels or DMs—ideal for teams that live in Slack.',
+    'Answer questions and run assistant workflows in channels or DMs—ideal for teams that live in Slack.',
   'channel.platform.telegram.description':
     'Offer fast AI help in private and group chats—ideal for communities, audiences, and lightweight support.',
   'channel.platform.wechat.description':
-    'Make the agent available in everyday chats—ideal for personal assistance and WeChat-based audiences.',
+    'Make the assistant available in everyday chats—ideal for personal assistance and WeChat-based audiences.',
   'channel.platform.whatsapp.description':
     'Meet customers in familiar mobile chats for support and follow-ups—ideal for customer-facing teams.',
   'channel.discord.description':
-    'Connect this agent to Discord server for channel chat and direct messages.',
+    'Connect this assistant to Discord server for channel chat and direct messages.',
   'channel.documentation': 'Documentation',
   'channel.messengerPromo.action': 'Try Messenger',
   'channel.messengerPromo.desc': 'No bot setup. Chat with LobeHub on Slack, Discord, Telegram.',
@@ -268,18 +268,18 @@ export default {
   'channel.dingtalk.clientSecretHint':
     'Shown next to the Client ID. Formerly called AppSecret. It will be encrypted and stored securely.',
   'channel.dingtalk.description':
-    'Connect this agent to a DingTalk robot for single chats and group @-mentions.',
+    'Connect this assistant to a DingTalk robot for single chats and group @-mentions.',
   'channel.dingtalk.identifierInvalid':
     'Use only letters, digits, hyphens and underscores. Copy the value from the DingTalk developer console without spaces.',
   'channel.dingtalk.robotCode': 'RobotCode',
   'channel.dingtalk.robotCodeHint':
     "Optional. An internal-app robot's RobotCode is its Client ID, which is used when this is blank. Fill it in only if the robot page shows a different code.",
-  'channel.feishu.description': 'Connect this agent to Feishu for private and group chats.',
+  'channel.feishu.description': 'Connect this assistant to Feishu for private and group chats.',
   'channel.feishu.webhookMigrationTitle': 'Consider migrating to WebSocket mode',
   'channel.feishu.webhookMigrationDesc':
     'WebSocket mode provides real-time event delivery without needing a public callback URL. To migrate, switch the Connection Mode to WebSocket under Connection options on the Connect tab. No additional configuration is needed on the Feishu/Lark Open Platform.',
   'channel.imessage.description':
-    'Connect this agent to iMessage through the local LobeHub Desktop BlueBubbles bridge.',
+    'Connect this assistant to iMessage through the local LobeHub Desktop BlueBubbles bridge.',
   'channel.imessage.applicationIdHint':
     'A stable identifier shared by the cloud bot and the Desktop bridge.',
   'channel.imessage.applicationIdPlaceholder': 'e.g. home-mac-mini',
@@ -331,9 +331,9 @@ export default {
   'channel.imessage.webhookSecret': 'Webhook secret',
   'channel.imessage.webhookSecretHint':
     'A shared secret used between LobeHub Desktop and the cloud webhook. Use the same value in the Desktop bridge config.',
-  'channel.lark.description': 'Connect this agent to Lark for private and group chats.',
+  'channel.lark.description': 'Connect this assistant to Lark for private and group chats.',
   'channel.line.description':
-    'Connect this agent to LINE Messaging API for direct and group chats.',
+    'Connect this assistant to LINE Messaging API for direct and group chats.',
   'channel.line.destinationUserId': 'Destination User ID',
   'channel.line.destinationUserIdHint':
     'The bot\'s own user ID (`U` + 32 chars) — click "Fetch from LINE" below to auto-fill. Not the personal "Your user ID" shown in LINE\'s Basic settings.',
@@ -360,7 +360,7 @@ export default {
     "Public Key must be a 64-character hex string. Copy it from the Discord app's General Information page — not the OAuth URL, and not an API key.",
   'channel.publicKeyPlaceholder': '64-character hex string',
   'channel.qq.appIdHint': 'Your QQ Bot App ID from QQ Open Platform',
-  'channel.qq.description': 'Connect this agent to QQ for group chats and direct messages.',
+  'channel.qq.description': 'Connect this assistant to QQ for group chats and direct messages.',
   'channel.qq.webhookMigrationTitle': 'Consider migrating to WebSocket mode',
   'channel.qq.webhookMigrationDesc':
     'WebSocket mode provides real-time event delivery and automatic reconnection without needing a callback URL. To migrate, create a new bot on QQ Open Platform without configuring a callback URL, then switch the Connection Mode to WebSocket under Connection options on the Connect tab.',
@@ -372,7 +372,7 @@ export default {
     'Use 3–64 letters, digits, "-" or "_", starting with a letter or digit (not a UUID).',
   'channel.webhook.callbackUrl': 'Callback URL',
   'channel.webhook.callbackUrlHint':
-    "Where LobeHub POSTs the agent's replies. It must be publicly reachable; private and internal addresses are refused.",
+    "Where LobeHub POSTs the assistant's replies. It must be publicly reachable; private and internal addresses are refused.",
   'channel.webhook.callbackUrlInvalid': 'Enter an http:// or https:// URL.',
   'channel.webhook.signingSecret': 'Signing Secret',
   'channel.webhook.signingSecretHint':
@@ -391,7 +391,7 @@ export default {
   'channel.wecom.secretHint':
     "The bot's long-connection Secret. A bot can be connected in only one place at a time: saving here takes over a connection it has elsewhere, and connecting it elsewhere later disconnects it here.",
   'channel.wechat.description':
-    'Connect this agent to WeChat via iLink Bot for private and group chats.',
+    'Connect this assistant to WeChat via iLink Bot for private and group chats.',
   'channel.wechatQrExpired': 'QR code expired. Please refresh to get a new one.',
   'channel.wechatQrLoadFailed': 'Failed to load the QR code. Please try again.',
   'channel.wechatQrRefresh': 'Refresh QR code',
@@ -429,14 +429,14 @@ export default {
   'channel.slack.appTokenHint':
     'Required for Socket Mode (WebSocket). Generate an app-level token (xapp-...) under Basic Information in your Slack app settings.',
   'channel.slack.description':
-    'Connect this agent to Slack for channel conversations and direct messages.',
+    'Connect this assistant to Slack for channel conversations and direct messages.',
   'channel.slack.webhookMigrationTitle': 'Consider migrating to Socket Mode (WebSocket)',
   'channel.slack.webhookMigrationDesc':
     'Socket Mode provides real-time event delivery via WebSocket without exposing a public HTTP endpoint. To migrate, enable Socket Mode in your Slack app settings, generate an App-Level Token, then switch the Connection Mode to WebSocket under Connection options on the Connect tab.',
   'channel.secretTokenHint':
     'Used to verify webhook requests from Telegram. Leave blank and LobeHub derives one for this bot — verification is always on.',
   'channel.secretTokenPlaceholder': 'Leave blank to auto-generate',
-  'channel.telegram.description': 'Connect this agent to Telegram for private and group chats.',
+  'channel.telegram.description': 'Connect this assistant to Telegram for private and group chats.',
   'channel.testConnection': 'Test connection',
   'channel.testFailed': 'Connection test failed',
   'channel.testSuccess': 'Connection test passed',
@@ -470,7 +470,7 @@ export default {
   'channel.credentials': 'Credentials',
   'channel.debounceMs': 'Wait window (ms)',
   'channel.debounceMsHint':
-    'How long to wait for additional messages before dispatching to the agent (ms)',
+    'How long to wait for additional messages before dispatching to the assistant (ms)',
   'channel.dm': 'Direct messages',
   'channel.dmPolicy': 'DM policy',
   'channel.dmPolicyHint': 'Who can DM the bot',
@@ -971,21 +971,22 @@ export default {
   'channel.updateFailedRetry': "Couldn't save this change. Check your network and try again.",
 
   'inbox.desc':
-    'This agent runs on its own platform. What is sent to it waits here until it takes it with an inbox key and posts the reply where the message came from.',
+    'This assistant runs on its own platform. What is sent to it waits here until it takes it with an inbox key and posts the reply where the message came from.',
   'inbox.endpoint.label': 'Inbox URL',
   'inbox.keys.create': 'New key',
   'inbox.keys.createFailed': 'Could not create the key. Try again.',
   'inbox.keys.created.done': 'Done, I copied it',
-  'inbox.keys.created.invite': 'Message for the agent',
+  'inbox.keys.created.invite': 'Message for the assistant',
   'inbox.keys.created.inviteHint':
-    'Send this to the agent on its platform. It holds the key and both calls it makes.',
+    'Send this to the assistant on its platform. It holds the key and both calls it makes.',
   'inbox.keys.created.key': 'Inbox key',
   'inbox.keys.created.onceHint':
     'This key is shown only once. Copy it or the message below before closing.',
   'inbox.keys.created.title': 'Inbox key created',
   'inbox.keys.desc':
-    'An inbox key speaks for this agent alone: it reads this inbox and posts its replies, and reaches nothing else in your account.',
-  'inbox.keys.empty': 'No keys yet. Create one and give it to the agent so it can read this inbox.',
+    'An inbox key speaks for this assistant alone: it reads this inbox and posts its replies, and reaches nothing else in your account.',
+  'inbox.keys.empty':
+    'No keys yet. Create one and give it to the assistant so it can read this inbox.',
   'inbox.keys.expired': 'Expired {{date}}',
   'inbox.keys.expiresAt': 'Expires {{date}}',
   'inbox.keys.inactive': 'Inactive',
@@ -993,7 +994,7 @@ export default {
   'inbox.keys.neverUsed': 'Never used',
   'inbox.keys.revoke.cancel': 'Cancel',
   'inbox.keys.revoke.content':
-    'The agent can no longer read its inbox or reply with “{{name}}”. This cannot be undone.',
+    'The assistant can no longer read its inbox or reply with “{{name}}”. This cannot be undone.',
   'inbox.keys.revoke.done': 'Key revoked',
   'inbox.keys.revoke.failed': 'Could not revoke the key. Try again.',
   'inbox.keys.revoke.ok': 'Revoke',
@@ -1007,16 +1008,16 @@ export default {
   'inbox.run.taken': 'Taken',
   'inbox.run.takenAt': 'taken {{time}}',
   'inbox.runs.count': '{{count}} open',
-  'inbox.runs.empty.desc': 'New messages to this agent wait here until it takes them.',
+  'inbox.runs.empty.desc': 'New messages to this assistant wait here until it takes them.',
   'inbox.runs.empty.title': 'Nothing waiting',
   'inbox.runs.expiryHint': 'A message nobody answers for an hour is closed.',
   'inbox.runs.title': 'Waiting for a reply',
-  'share.entry': 'Share this agent',
+  'share.entry': 'Share this assistant',
   'share.settings.autoGrant.desc':
-    'Visitors get every tool and skill turned on in this agent, including ones you turn on later. Anything you untick below stays closed.',
-  'share.settings.autoGrant.title': 'Open new agent tools and skills automatically',
+    'Visitors get every tool and skill turned on in this assistant, including ones you turn on later. Anything you untick below stays closed.',
+  'share.settings.autoGrant.title': 'Open new assistant tools and skills automatically',
   'share.settings.device.desc':
-    'Choose who may run this agent on your execution environment, for example to read files or run commands. Local CLI agents such as Claude Code and Codex run only there, so other visitors can’t use them. Chatting with the agent doesn’t include device access.',
+    'Choose who may run this assistant on your execution environment, for example to read files or run commands. Local CLI agents such as Claude Code and Codex run only there, so other visitors can’t use them. Chatting with the assistant doesn’t include device access.',
   'share.settings.device.title': 'Device access',
   'share.settings.device.who': 'Who can use your device',
   'share.settings.limits.desc':
@@ -1030,22 +1031,22 @@ export default {
     'Files visitors attach are stored in the workspace. Uploads stop once they reach this total; set 0 to turn attachments off.',
   'share.settings.limits.maxMessagesPerVisitor': 'Messages per visitor',
   'share.settings.limits.maxMessagesPerVisitorHint':
-    'How many messages each signed-in visitor can send to this agent in total. The agent’s replies don’t count.',
+    'How many messages each signed-in visitor can send to this assistant in total. The assistant’s replies don’t count.',
   'share.settings.limits.maxMessagesPerVisitorUnit': 'messages',
   'share.settings.limits.monthlySpendLimit': 'Monthly spend cap',
   'share.settings.limits.monthlySpendLimitHint':
-    'Visitor runs stop once this month’s spend on this agent reaches the cap. Resets on the 1st of each month (UTC).',
+    'Visitor runs stop once this month’s spend on this assistant reaches the cap. Resets on the 1st of each month (UTC).',
   'share.settings.limits.monthlySpendLimitTipsHint':
     'Caps what you pay for visitor runs each month. Visitors’ tips are spent first and don’t count toward it; set 0 to run on tips only. Resets on the 1st of each month (UTC).',
   'share.settings.limits.monthlySpendLimitUnit': 'USD',
   'share.settings.limits.saved': 'Limits saved',
   'share.settings.limits.title': 'Limits',
   'share.settings.limits.workspaceDesc':
-    'Every visitor run is billed to the workspace budget, not to the visitor or any member quota. These per-agent caps always apply — you can change the numbers, but not turn them off.',
+    'Every visitor run is billed to the workspace budget, not to the visitor or any member quota. These per-assistant caps always apply — you can change the numbers, but not turn them off.',
   'share.settings.link.copied': 'Link copied',
   'share.settings.link.copy': 'Copy link',
   'share.settings.link.desc':
-    'Anyone signed in who has the link can chat with this agent. Runs execute on your account.',
+    'Anyone signed in who has the link can chat with this assistant. Runs execute on your account.',
   'share.settings.link.disableConfirmContent':
     'Visitors lose access to the link right away. The link itself is kept, so turning sharing back on later republishes the exact same URL.',
   'share.settings.link.disableConfirmOk': 'Turn off sharing',
@@ -1074,27 +1075,27 @@ export default {
   'share.settings.link.slugSaved': 'Custom link updated',
   'share.settings.link.title': 'Share link',
   'share.settings.link.workspaceDesc':
-    'Anyone signed in who has the link can chat with this agent. Runs execute in the workspace and are charged to its budget.',
+    'Anyone signed in who has the link can chat with this assistant. Runs execute in the workspace and are charged to its budget.',
   'share.settings.notice.desc':
     'Visitors can use the tools and data you allow below. Review permissions and the monthly spend cap before sharing.',
   'share.settings.notice.title': 'You pay for visitor usage.',
   'share.settings.notice.workspaceDesc':
-    'Visitors don’t just read this agent — they run it. Every reply is generated in the workspace and charged to its shared budget, without consuming the creator’s or another member’s quota. The agent only acts with the visitor access you grant below.',
-  'share.settings.notice.workspaceTitle': 'Visitors run this agent on the workspace budget',
+    'Visitors don’t just read this assistant — they run it. Every reply is generated in the workspace and charged to its shared budget, without consuming the creator’s or another member’s quota. The assistant only acts with the visitor access you grant below.',
+  'share.settings.notice.workspaceTitle': 'Visitors run this assistant on the workspace budget',
   'share.settings.pendingGrants.decline': 'Don’t open',
   'share.settings.pendingGrants.desc':
     'Includes {{names}}. If you choose not to open them, you won’t be asked about them again.',
   'share.settings.pendingGrants.grantAll': 'Open to visitors',
   'share.settings.pendingGrants.title':
-    '{{count}} tools or skills turned on in this agent aren’t open to visitors yet',
+    '{{count}} tools or skills turned on in this assistant aren’t open to visitors yet',
   'share.settings.permissions.allowCreatorViewSessions': 'Let me read visitor conversations',
   'share.settings.permissions.allowCreatorViewSessionsHint':
-    "You can read visitors' conversations with the agent.",
+    "You can read visitors' conversations with the assistant.",
   'share.settings.permissions.allowCreatorViewSessionsOffHint':
     'Visitor conversations stay private to each visitor. Turn this on to read them.',
   'share.settings.permissions.allowReadMemory': 'Allow reading my memory',
   'share.settings.permissions.allowReadMemoryHint':
-    'The agent may draw on your long-term memory while answering a visitor.',
+    'The assistant may draw on your long-term memory while answering a visitor.',
   'share.settings.permissions.deviceAccessConfirm.messageLimit':
     'The monthly spend cap does not limit that usage. Only the message limit per visitor does.',
   'share.settings.permissions.deviceAccessOption.allowlist': 'Allowlist',
@@ -1102,17 +1103,17 @@ export default {
   'share.settings.permissions.deviceAccessOption.contacts': 'Friends only',
   'share.settings.permissions.deviceAccessOption.none': 'No visitors',
   'share.settings.permissions.deviceAccessOption.noneDesc':
-    'Visitors can chat with this agent but never run it on your execution environment.',
+    'Visitors can chat with this assistant but never run it on your execution environment.',
   'share.settings.permissions.deviceAccessOption.contactsDesc':
     'All your friends can use it, including friends you add later. Removing a friend also removes their access.',
   'share.settings.permissions.deviceAccessOption.allowlistDesc':
     'Only the friends you add to the allowlist below can use it.',
   'share.settings.permissions.deviceAccessConfirm.commands':
-    'They can run any command and read or write any file on the machine this agent runs on, including through a local CLI agent such as Claude Code or Codex.',
+    'They can run any command and read or write any file on the machine this assistant runs on, including through a local CLI agent such as Claude Code or Codex.',
   'share.settings.permissions.deviceAccessConfirm.contactsScope':
     'Friends you add later get this access too, not only your friends now.',
   'share.settings.permissions.deviceAccessConfirm.intro':
-    'People you grant access will run this agent on your execution environment:',
+    'People you grant access will run this assistant on your execution environment:',
   'share.settings.permissions.deviceAccessConfirm.ok': 'Allow people on the allowlist',
   'share.settings.permissions.deviceAccessConfirm.subscription':
     'Local CLI agents such as Claude Code and Codex use the model subscription or key signed in on that machine.',
@@ -1138,7 +1139,7 @@ export default {
     'Only the members or contacts you add to the allowlist below can use it.',
   'share.settings.permissions.deviceAccessOption.everyone': 'Anyone with the link',
   'share.settings.permissions.deviceAccessOption.everyoneDesc':
-    'Anyone who signs in with the share link can use it, friend or not. Choose this only for an agent you mean to open to the public.',
+    'Anyone who signs in with the share link can use it, friend or not. Choose this only for an assistant you mean to open to the public.',
   'share.settings.permissions.deviceAccessConfirm.contactsScopeWorkspace':
     'People who join this workspace or its contacts later get this access too.',
   'share.settings.permissions.deviceAccessConfirm.everyoneScope':
@@ -1168,27 +1169,27 @@ export default {
   'share.settings.profile.demoCases.item': 'Example {{number}}',
   'share.settings.profile.featuredWorks.select': 'Feature',
   'share.settings.profile.featuredWorks.selected': 'Selected: {{count}} / 100',
-  'share.settings.skills.autoGranted': 'Open automatically because this agent can use it',
+  'share.settings.skills.autoGranted': 'Open automatically because this assistant can use it',
   'share.settings.tabs.access': 'Access',
   'share.settings.tabs.profile': 'Public profile',
   'share.settings.tabs.stats': 'Stats',
   'share.settings.tips.desc':
-    'Visitors can tip this agent. Tips pay for visitor runs before your own credits. They can’t be withdrawn, expire 6 months after they’re given, and are lost if you permanently delete the agent.',
+    'Visitors can tip this assistant. Tips pay for visitor runs before your own credits. They can’t be withdrawn, expire 6 months after they’re given, and are lost if you permanently delete the assistant.',
   'share.settings.tips.emptyForfeit':
-    'The agents being deleted still hold {{amount}} in visitor tips. Emptying the trash forfeits them, and they can’t be refunded.',
+    'The assistants being deleted still hold {{amount}} in visitor tips. Emptying the trash forfeits them, and they can’t be refunded.',
   'share.settings.tips.enabled': 'Show the tip button',
   'share.settings.tips.enabledHint':
     'Turning it off only hides the button. Tips already given keep paying for visitor runs.',
   'share.settings.tips.purgeForfeit':
-    'This agent still holds {{amount}} in visitor tips. Deleting it permanently forfeits them, and they can’t be refunded.',
+    'This assistant still holds {{amount}} in visitor tips. Deleting it permanently forfeits them, and they can’t be refunded.',
   'share.settings.tips.style': 'Tip style',
   'share.settings.tips.style.formal': 'Formal',
   'share.settings.tips.style.playful': 'Playful',
   'share.settings.tips.styleHint':
-    'Playful lets visitors treat the agent to a coffee or a cake. Formal shows the amounts alone, for an agent used for work.',
+    'Playful lets visitors treat the assistant to a coffee or a cake. Formal shows the amounts alone, for an assistant used for work.',
   'share.settings.tips.title': 'Visitor tips',
-  'share.settings.title': 'Share agent',
-  'share.settings.tools.autoGranted': 'Open automatically because it’s turned on in this agent',
+  'share.settings.title': 'Share assistant',
+  'share.settings.tools.autoGranted': 'Open automatically because it’s turned on in this assistant',
   'share.settings.usage.conversations': 'Topics',
   'share.settings.usage.conversationsHint': 'Topics created by visitors through this share.',
   'share.settings.usage.desc': 'What this share has attracted, and what it has cost you.',
@@ -1208,7 +1209,7 @@ export default {
   'share.settings.usage.tips.balance': 'Tips left',
   'share.settings.usage.tips.balanceHint': 'Spent on visitor runs before your own credits.',
   'share.settings.usage.tips.desc':
-    'What visitors have tipped this agent. You never see who tipped.',
+    'What visitors have tipped this assistant. You never see who tipped.',
   'share.settings.usage.tips.lifetime': 'Tipped in total',
   'share.settings.usage.tips.lifetimeHint': 'Refunded and disputed tips excluded.',
   'share.settings.usage.tips.loadFailed': 'Tips could not be loaded',
@@ -1222,17 +1223,18 @@ export default {
   'share.settings.skills.availableGroup': 'Not granted · {{count}}',
   'share.settings.skills.desc':
     'Only the skills you tick here can be loaded during a visitor run. A skill you grant runs on your account, with whatever its instructions say.',
-  'share.settings.skills.empty': 'This agent has no skills that can be granted to visitors.',
+  'share.settings.skills.empty': 'This assistant has no skills that can be granted to visitors.',
   'share.settings.skills.grantedEmpty':
     'No skills granted yet — visitors cannot load any. Pick from the list below to grant one.',
   'share.settings.skills.grantedGroup': 'Granted to visitors · {{count}}',
   'share.settings.skills.loadFailed':
-    'Could not load this agent’s skills. Close and reopen the share settings to try again.',
+    'Could not load this assistant’s skills. Close and reopen the share settings to try again.',
   'share.settings.skills.loading': 'Loading skills…',
   'share.settings.skills.title': 'Skills visitors can use',
   'share.settings.tools.agentOffDesc':
-    'This tool is not turned on in the agent’s tools and connectors.',
-  'share.settings.tools.agentOffLegend': 'Tools not turned on in the agent’s tools and connectors',
+    'This tool is not turned on in the assistant’s tools and connectors.',
+  'share.settings.tools.agentOffLegend':
+    'Tools not turned on in the assistant’s tools and connectors',
   'share.settings.tools.apiWritesOwnerDocuments':
     'Visitors can never delete or copy your documents or change their load rules — this action stays off in shared runs.',
   'share.settings.tools.desc':
@@ -1244,20 +1246,20 @@ export default {
   'share.settings.tools.availableGroup': 'Not granted · {{count}}',
   'share.settings.tools.apiGrantedCount': '{{granted}} of {{total}} APIs granted',
   'share.settings.tools.configureApis': 'Choose which APIs visitors can call',
-  'share.settings.tools.empty': 'This agent has no tools that can be granted to visitors.',
+  'share.settings.tools.empty': 'This assistant has no tools that can be granted to visitors.',
   'share.settings.tools.grantedEmpty':
     'No tools granted yet — visitors get a plain chat. Pick from the list below to grant one.',
   'share.settings.tools.grantedGroup': 'Granted to visitors · {{count}}',
   'share.settings.tools.loadFailed':
-    'Could not load this agent’s tools. Close and reopen the share settings to try again.',
+    'Could not load this assistant’s tools. Close and reopen the share settings to try again.',
   'share.settings.tools.loading': 'Loading tools…',
   'share.settings.tools.needsMemoryPermission':
     'Also turn on “Allow reading my memory” above, or this tool stays inert for visitors.',
   'share.settings.tools.notAvailableToVisitors':
-    'This tool can never be used in a shared run — visitor runs are blocked from your knowledge base and agent files.',
+    'This tool can never be used in a shared run — visitor runs are blocked from your knowledge base and assistant files.',
   /** @deprecated Unused since the on-demand filter was removed; delete after the Cloud picker stops reading it. */
   'share.settings.tools.onDemandDesc':
-    'Not enabled on this agent. Once granted, the model turns it on in a visitor run only when needed.',
+    'Not enabled on this assistant. Once granted, the model turns it on in a visitor run only when needed.',
   'share.settings.tools.ownerCredentials':
     'Visitors use MCP servers, connections and plugins with your accounts and credentials.',
   /** @deprecated See `share.settings.tools.onDemandDesc`. */
@@ -1265,35 +1267,35 @@ export default {
   'share.settings.tools.title': 'Tools visitors can use',
   'share.settings.updateError': 'Could not save the change. Please try again.',
   'share.visitor.access.backHome': 'Back to home',
-  'share.visitor.access.forbidden': "You don't have access to this shared agent.",
+  'share.visitor.access.forbidden': "You don't have access to this shared assistant.",
   'share.visitor.access.notFound': 'This share link is no longer available.',
   'share.visitor.access.signInCta': 'Sign in',
   'share.visitor.access.signInDesc':
-    'Sign in to start chatting with this shared agent. Your topics stay tied to your account.',
+    'Sign in to start chatting with this shared assistant. Your topics stay tied to your account.',
   'share.visitor.access.signInTitle': 'Sign in to continue',
   'share.visitor.chat.channelsDisabled':
-    "Chatting with shared agents isn't available for your account yet.",
+    "Chatting with shared assistants isn't available for your account yet.",
   'share.visitor.errors.fileUnavailable':
     'One of the attachments is no longer available. Remove it and try again.',
   'share.visitor.errors.generic': 'Failed to send the message. Please try again.',
   'share.visitor.errors.heteroDeviceUnavailable':
     "The creator's device is offline. Try again later.",
   'share.visitor.errors.heterogeneousUnsupported':
-    "This agent can run for you only with its creator's permission. Ask its creator for access.",
+    "This assistant can run for you only with its creator's permission. Ask its creator for access.",
   'share.visitor.errors.insufficientBudget':
-    'This shared agent has run out of budget. Please contact its owner.',
+    'This shared assistant has run out of budget. Please contact its owner.',
   'share.visitor.errors.promptTooLong':
     'Your message is too long. Please shorten it to {{max}} characters or fewer and try again.',
   'share.visitor.errors.providerNotSupported':
-    'This shared agent is not available right now. Please contact its owner.',
+    'This shared assistant is not available right now. Please contact its owner.',
   'share.visitor.errors.sharingPaused':
     'The owner has paused sharing, so new messages are turned off.',
   'share.visitor.errors.spendLimit':
-    'This shared agent has reached its monthly usage limit set by its creator. It will be available again next month.',
+    'This shared assistant has reached its monthly usage limit set by its creator. It will be available again next month.',
   'share.visitor.errors.stopFailed': "Couldn't stop the run. Please try again.",
   'share.visitor.errors.unavailable':
     'This topic is no longer available. Try switching to another topic or starting a new one.',
-  'share.visitor.input.placeholder': 'Message this shared agent…',
+  'share.visitor.input.placeholder': 'Message this shared assistant…',
   'share.visitor.input.send': 'Send',
   'share.visitor.input.stop': 'Stop',
   'share.visitor.privacyNotice':
@@ -1303,7 +1305,7 @@ export default {
   'share.visitor.privacyNoticeWorkspace':
     'This topic runs in the owner workspace. Only you can see its messages.',
   'share.visitor.privacyNoticeWorkspaceCreatorVisible':
-    'This topic runs in the owner workspace. The agent creator has turned on topic access and may read its messages, so avoid sharing sensitive information.',
+    'This topic runs in the owner workspace. The assistant creator has turned on topic access and may read its messages, so avoid sharing sensitive information.',
   'share.visitor.profile.about': 'About',
   'share.visitor.profile.createdBy': 'Created by {{creator}}',
   'share.visitor.profile.cta': 'Start a conversation',
@@ -1312,7 +1314,7 @@ export default {
   'share.visitor.profile.freeNote': 'Free · paid for by the creator',
   'share.visitor.profile.freeNoteWorkspace': 'Free · paid for by the workspace',
   'share.visitor.profile.lobotFallback.description':
-    'If Lobot is not installed yet, download it to chat with this agent from your desktop, or keep chatting in the browser.',
+    'If Lobot is not installed yet, download it to chat with this assistant from your desktop, or keep chatting in the browser.',
   'share.visitor.profile.lobotFallback.download': 'Download Lobot',
   'share.visitor.profile.lobotFallback.title': 'Lobot didn’t open',
   'share.visitor.profile.openInLobot': 'Open in Lobot',
@@ -1339,7 +1341,7 @@ export default {
   'share.visitor.profile.terms.tools_one': '{{count}} tool is open to visitors.',
   'share.visitor.profile.terms.tools_other': '{{count}} tools are open to visitors.',
   'share.visitor.profile.terms.uploads':
-    'You can attach files; this agent has {{size}} of file storage for visitors.',
+    'You can attach files; this assistant has {{size}} of file storage for visitors.',
   'share.visitor.profile.terms.uploadsOff': 'Attachments are turned off.',
   'share.visitor.profile.terms.visibilityCreator':
     'The creator has turned on topic access and may read the messages in your topics.',
@@ -1349,9 +1351,9 @@ export default {
     'Enter an amount from {{min}} to {{max}}, with up to two decimals.',
   'share.visitor.tip.bindCard.action': 'Add a card to tip',
   'share.visitor.tip.bindCard.desc':
-    'Add a card to tip this agent. Tips are charged to your card right away, with no extra checkout.',
+    'Add a card to tip this assistant. Tips are charged to your card right away, with no extra checkout.',
   'share.visitor.tip.bindCard.descRefused':
-    'This agent has used up its funds for visitor replies. Add a card to tip it, and your message runs again once the tip arrives.',
+    'This assistant has used up its funds for visitor replies. Add a card to tip it, and your message runs again once the tip arrives.',
   'share.visitor.tip.bindCard.failed': 'Couldn’t open the card page. Please try again.',
   'share.visitor.tip.charge.error': 'Couldn’t complete your tip. Please try again.',
   'share.visitor.tip.charge.failed': 'Your card was declined. Update your card and try again.',
@@ -1365,43 +1367,43 @@ export default {
   'share.visitor.tip.continue': 'Leave a tip',
   'share.visitor.tip.customAmount': 'Other amount',
   'share.visitor.tip.desc':
-    'Your tip pays for the conversations visitors have with this agent, yours included. Tips expire 6 months after payment.',
+    'Your tip pays for the conversations visitors have with this assistant, yours included. Tips expire 6 months after payment.',
   'share.visitor.tip.processing': 'Your payment is processing. The tip is added once it clears.',
   'share.visitor.tip.refunded':
-    'This agent was deleted before your payment went through, so it has been refunded.',
+    'This assistant was deleted before your payment went through, so it has been refunded.',
   'share.visitor.tip.retryFailed':
     'Your tip arrived, but your last message didn’t run again. Please send it again.',
-  'share.visitor.tip.thanks': 'Thanks for your tip! The agent can keep replying to visitors.',
+  'share.visitor.tip.thanks': 'Thanks for your tip! The assistant can keep replying to visitors.',
   'share.visitor.tip.tipped': 'You’ve tipped {{amount}} so far',
-  'share.visitor.tip.title': 'Tip this agent',
+  'share.visitor.tip.title': 'Tip this assistant',
   'share.visitor.tip.treat.cake': '🍰 Cake',
   'share.visitor.tip.treat.coffee': '☕ Coffee',
   'share.visitor.tip.treat.gift': '🎁 Gift',
-  'share.visitor.tip.unavailable': 'This agent isn’t accepting tips right now.',
+  'share.visitor.tip.unavailable': 'This assistant isn’t accepting tips right now.',
   'share.visitor.topBar.home': 'Go to my LobeHub',
   'share.visitor.upload.creatorStorageBlocked':
-    "This agent's upload space is full. Ask its creator to free up room or raise the cap.",
+    "This assistant's upload space is full. Ask its creator to free up room or raise the cap.",
   'share.visitor.upload.fileTooLarge': 'Files must be under {{max}}.',
   'share.visitor.upload.tooManyFiles': 'You can attach up to {{max}} files per message.',
 
   'transfer.title': 'Move',
   'transfer.copyTo': 'Copy to…',
-  'transfer.desc': 'Move this agent to another workspace or your personal account.',
+  'transfer.desc': 'Move this assistant to another workspace or your personal account.',
   'transfer.button': 'Move',
-  'transfer.selectTarget': 'Move agent to',
+  'transfer.selectTarget': 'Move assistant to',
   'transfer.searchWorkspace': 'Search workspaces...',
   'transfer.personalAccount': 'Personal account',
-  'transfer.confirm.title': 'Move agent',
+  'transfer.confirm.title': 'Move assistant',
   'transfer.confirm.desc':
-    'This will move the agent and all associated data (topics, messages, files, etc.) to the target workspace.',
+    'This will move the assistant and all associated data (topics, messages, files, etc.) to the target workspace.',
   'transfer.confirm.warning': "Some links won't move:",
   'transfer.confirm.plugins': 'Custom connectors may not be available in the target workspace',
   'transfer.confirm.chatGroups': 'Multi-agent group associations will be removed',
   'transfer.confirm.botChannels': 'Bot connections may need to be refreshed after moving',
-  'transfer.success': 'Agent moved successfully',
+  'transfer.success': 'Assistant moved successfully',
   'transfer.transferTo': 'Move to…',
   'transfer.transferToMember': 'Transfer to member...',
-  'transfer.error': 'Failed to move agent',
+  'transfer.error': 'Failed to move assistant',
   'transferRequest.accept': 'Accept',
   'transferRequest.acceptedToast': 'Transfer complete',
   'transferRequest.acceptedToastDesc': 'Transfer accepted — you are now the owner of “{{name}}”.',
@@ -1412,8 +1414,8 @@ export default {
   'transferRequest.declinedToast': 'Transfer declined',
   'transferRequest.declinedToastDesc': '“{{name}}” stays with its current owner.',
   'transferRequest.incomingDesc':
-    'Accepting makes you the owner of this agent. Its settings and everyone’s conversations stay untouched.',
-  'transferRequest.incomingTitle': '{{name}} wants to transfer this agent to you',
+    'Accepting makes you the owner of this assistant. Its settings and everyone’s conversations stay untouched.',
+  'transferRequest.incomingTitle': '{{name}} wants to transfer this assistant to you',
   'transferRequest.itemIncoming': '{{name}} wants to transfer this to you',
   'transferRequest.itemOutgoing': 'Waiting for {{name}} to accept',
   'transferRequest.manifest.bots':
@@ -1423,33 +1425,33 @@ export default {
   'transferRequest.manifest.deviceReset':
     'Device bindings you cannot access will be reset on transfer',
   'transferRequest.manifest.expertiseAdjust':
-    '{{count}} private expertise domain(s) adjust — agent-exclusive ones transfer to you, shared ones unbind',
+    '{{count}} private expertise domain(s) adjust — assistant-exclusive ones transfer to you, shared ones unbind',
   'transferRequest.manifest.connectorsReset':
     '{{count}} connector(s) will be disconnected — reauthorize them with your own account',
   'transferRequest.manifest.knowledgeDetach':
     '{{count}} knowledge base / file attachment(s) you cannot access will be detached',
   'transferRequest.manifest.hiddenMember':
-    'This group references a private agent you cannot access — its owner must share it before you can accept',
+    'This group references a private assistant you cannot access — its owner must share it before you can accept',
   'transferRequest.manifestInitiator.bots':
     '{{count}} bot binding(s) ({{platforms}}) transfer with it, disabled until the new owner re-enables them',
   'transferRequest.manifestInitiator.cronJobs':
     '{{count}} scheduled job(s) transfer with it, disabled until the new owner re-enables them',
   'transferRequest.manifestInitiator.groupsLeave':
-    'This private agent will leave {{count}} group(s) not owned by the recipient',
+    'This private assistant will leave {{count}} group(s) not owned by the recipient',
   'transferRequest.manifestInitiator.projectsLeave':
-    'This private agent will leave {{count}} project(s) not owned by the recipient',
+    'This private assistant will leave {{count}} project(s) not owned by the recipient',
   'transferRequest.manifestInitiator.deviceReset':
     'Device bindings the new owner cannot access will be reset',
   'transferRequest.manifestInitiator.expertiseAdjust':
-    '{{count}} private expertise domain(s) adjust — ones exclusive to this agent transfer with it, shared ones unbind',
+    '{{count}} private expertise domain(s) adjust — ones exclusive to this assistant transfer with it, shared ones unbind',
   'transferRequest.manifestInitiator.connectorsReset':
     '{{count}} connector(s) will be disconnected — your credentials never transfer; the new owner reauthorizes with their own account',
   'transferRequest.manifestInitiator.knowledgeDetach':
     '{{count}} knowledge base / file attachment(s) the new owner cannot access will be detached',
   'transferRequest.manifestInitiator.hiddenMember':
-    'This group references a private agent the recipient cannot access — they cannot accept until its owner shares it',
+    'This group references a private assistant the recipient cannot access — they cannot accept until its owner shares it',
   'transferRequest.manifestInitiator.tasksDetach':
-    '{{count}} task assignment(s) on this private agent (yours or other members’) will be detached',
+    '{{count}} task assignment(s) on this private assistant (yours or other members’) will be detached',
   'transferRequest.manifest.unavailable':
     'The transfer summary could not be loaded. Retry to review it before accepting.',
   'transferRequest.manifestInitiator.unavailable':
@@ -1466,7 +1468,7 @@ export default {
   'transferRequest.outcomeWithdraw': 'You can withdraw the request anytime before they respond',
   'transferRequest.recipientLabel': 'Transfer to',
   'transferRequest.recipientPlaceholder': 'Select a workspace member...',
-  'transferRequest.resourceType.agent': 'Agent',
+  'transferRequest.resourceType.agent': 'Assistant',
   'transferRequest.resourceType.agentGroup': 'Group',
   'transferRequest.someone': 'A workspace member',
   'transferRequest.untitledResource': 'Untitled',
@@ -1483,7 +1485,8 @@ export default {
   'share.visitor.profile.metrics.costCaption': 'per work · paid by the creator',
   'share.visitor.profile.metrics.costPerWorkCaption': 'per work',
   'share.visitor.profile.works.title': 'Featured works',
-  'share.visitor.profile.works.desc': 'Selected by the creator. See what this agent can deliver.',
+  'share.visitor.profile.works.desc':
+    'Selected by the creator. See what this assistant can deliver.',
   'share.visitor.profile.works.untitled': 'Untitled work',
   'share.visitor.profile.works.open': 'Open work',
   'share.visitor.profile.works.type.artboard': 'Artboard',
@@ -1510,24 +1513,24 @@ export default {
     'Shown as the example title. Clicking it fills the visitor’s chat input without sending.',
   'share.settings.profile.demoCases.descriptionLabel': 'Description (optional)',
   'share.settings.profile.demoCases.descriptionHint':
-    'Shown below the task prompt to explain what this agent can help with. This text is not added to the chat.',
+    'Shown below the task prompt to explain what this assistant can help with. This text is not added to the chat.',
   'share.settings.profile.demoCases.title': 'Example tasks',
   'share.settings.profile.demoCases.desc':
-    'Write examples for visitors to try. These are separate from the agent’s opening questions.',
+    'Write examples for visitors to try. These are separate from the assistant’s opening questions.',
   'share.settings.profile.demoCases.add': 'Add example',
   'share.settings.profile.demoCases.empty': 'No examples published yet.',
   'share.settings.profile.demoCases.prompt': 'Task prompt',
-  'share.settings.profile.demoCases.promptPlaceholder': 'What would you ask this agent to do?',
+  'share.settings.profile.demoCases.promptPlaceholder': 'What would you ask this assistant to do?',
   'share.settings.profile.demoCases.description': 'Description',
   'share.settings.profile.demoCases.descriptionPlaceholder':
     'Explain the expected result (optional)',
   'share.settings.profile.demoCases.remove': 'Remove example',
   'share.settings.profile.featuredWorks.title': 'Featured works',
   'share.settings.profile.featuredWorks.desc':
-    'Choose this agent’s works to showcase. Visitor works are never included.',
+    'Choose this assistant’s works to showcase. Visitor works are never included.',
   'share.settings.profile.featuredWorks.withdraw': 'Remove',
   'share.settings.profile.featuredWorks.empty':
-    'No eligible works yet. Create a work with this agent first.',
+    'No eligible works yet. Create a work with this assistant first.',
   'share.settings.profile.featuredWorks.loadFailed': 'Could not load works. Try again.',
   'share.settings.profile.featuredWorks.reload': 'Retry',
   'share.settings.profile.featuredWorks.loadMore': 'Load more works',
@@ -1564,7 +1567,7 @@ export default {
   'webhook.columns.lastCall': 'Last call',
   'webhook.columns.name': 'Webhook',
   'webhook.columns.status': 'Status',
-  'webhook.columns.target': 'Agent & delivery',
+  'webhook.columns.target': 'Assistant & delivery',
   'webhook.details.instructions': 'Task',
   'webhook.details.routes': 'Delivery routes',
   'webhook.endpoint.copied': 'URL copied',
@@ -1577,7 +1580,7 @@ export default {
   'webhook.actions.test': 'Send test',
   'webhook.actions.usage': 'How to call',
   'webhook.autoApproveTag': 'Auto-approve',
-  'webhook.untitledAgent': 'Untitled agent',
+  'webhook.untitledAgent': 'Untitled assistant',
   'webhook.identifier': 'Identifier {{identifier}}',
   'webhook.renamed': 'Renamed',
   'webhook.actions.rename': 'Rename',
@@ -1608,7 +1611,7 @@ export default {
   'webhook.creator.me': 'Me',
   'webhook.defaultName': 'Webhook',
   'webhook.delete.content':
-    'The URL of "{{name}}" stops working at once, and its calls no longer wake this agent. This cannot be undone.',
+    'The URL of "{{name}}" stops working at once, and its calls no longer wake this assistant. This cannot be undone.',
   'webhook.delete.done': 'Webhook deleted',
   'webhook.delete.failed': "Couldn't delete the webhook. Try again",
   'webhook.delete.ok': 'Delete',
@@ -1620,10 +1623,11 @@ export default {
   'webhook.deliveries.empty': 'No calls yet. Send a test to see one here.',
   'webhook.deliveries.loadMore': 'Load more',
   'webhook.deliveries.purged': 'Content expired',
-  'webhook.deliveries.reason.agent_start_failed': "The agent couldn't start. It will be retried",
+  'webhook.deliveries.reason.agent_start_failed':
+    "The assistant couldn't start. It will be retried",
   'webhook.deliveries.reason.feature_disabled': 'Webhooks are turned off for this account',
-  'webhook.deliveries.reason.insufficient_budget': 'Not enough credits to run the agent',
-  'webhook.deliveries.reason.target_removed': 'The agent was removed',
+  'webhook.deliveries.reason.insufficient_budget': 'Not enough credits to run the assistant',
+  'webhook.deliveries.reason.target_removed': 'The assistant was removed',
   'webhook.deliveries.reason.topic_busy': 'Waiting for the topic to finish its current run',
   'webhook.deliveries.reason.unknown': 'Not run',
   'webhook.deliveries.reason.wake_cap': 'Skipped: over 30 runs in 10 minutes',
@@ -1639,24 +1643,24 @@ export default {
   'webhook.deliveries.title': 'Recent calls',
   'webhook.deliveries.untitledTopic': 'Untitled topic',
   'webhook.desc':
-    'Give this agent a URL. When any system sends a request to it, the agent runs with what was sent: alerts, CI results, form submissions, anything.',
+    'Give this assistant a URL. When any system sends a request to it, the assistant runs with what was sent: alerts, CI results, form submissions, anything.',
   'webhook.empty.desc':
-    'Create a webhook, give its URL and key to the system that should notify this agent, and each call starts a run. No signing or special format needed.',
-  'webhook.empty.title': 'Let other systems wake this agent',
+    'Create a webhook, give its URL and key to the system that should notify this assistant, and each call starts a run. No signing or special format needed.',
+  'webhook.empty.title': 'Let other systems wake this assistant',
   'webhook.endpoint.copy': 'Copy URL',
   'webhook.endpoint.label': 'Webhook URL',
   'webhook.form.autoApprove.label': 'Auto-approve tool calls',
   'webhook.form.autoApprove.offHint':
     'Runs follow your tool approval settings; a call that needs approval waits in the topic until you answer it.',
   'webhook.form.autoApprove.onHint':
-    'Runs from this webhook use tools without waiting for approval, so anyone with the URL can make the agent act. Tools marked to always ask still wait.',
+    'Runs from this webhook use tools without waiting for approval, so anyone with the URL can make the assistant act. Tools marked to always ask still wait.',
   'webhook.form.create': 'Create webhook',
   'webhook.form.createFailed': "Couldn't create the webhook. Try again",
   'webhook.form.createTitle': 'Create webhook',
   'webhook.form.editTitle': 'Edit webhook',
   'webhook.form.instructions.hint':
-    "Sent with every call. The agent treats the request's content as data, never as instructions.",
-  'webhook.form.instructions.label': 'What should the agent do?',
+    "Sent with every call. The assistant treats the request's content as data, never as instructions.",
+  'webhook.form.instructions.label': 'What should the assistant do?',
   'webhook.form.instructions.placeholder':
     'For example: Summarize the failure and open an issue if it is new.',
   'webhook.form.name.label': 'Name',
@@ -1668,7 +1672,7 @@ export default {
   'webhook.form.topicMode.newHint':
     'Each run starts a new topic. Calls that arrive while others are waiting are handled together in one run. A caller can add ?thread=<key> to keep related calls in one topic.',
   'webhook.form.topicMode.reuseHint':
-    'Every call continues one shared topic, so the agent sees the earlier calls.',
+    'Every call continues one shared topic, so the assistant sees the earlier calls.',
   'webhook.instructionsPreview': 'Task: {{instructions}}',
   'webhook.noCalls': 'No calls yet',
   'webhook.paused': 'Webhook paused. Calls are refused until you resume it',
@@ -1692,20 +1696,20 @@ export default {
   'webhook.route.form.addTitle': 'Add Channel route',
   'webhook.route.form.added': 'Route added',
   'webhook.route.form.channel.allTaken':
-    'This webhook already posts to every Channel this agent is in. Add the agent to another Channel to route there.',
-  'webhook.route.form.channel.hint': 'Only Channels this agent is a member of are listed.',
+    'This webhook already posts to every Channel this assistant is in. Add the assistant to another Channel to route there.',
+  'webhook.route.form.channel.hint': 'Only Channels this assistant is a member of are listed.',
   'webhook.route.form.channel.label': 'Channel',
   'webhook.route.form.channel.loadFailed': "Couldn't load your Channels",
   'webhook.route.form.channel.noMatch': 'No Channels match',
   'webhook.route.form.channel.none':
-    "This agent isn't in any Channel yet. Add it to a Channel, then come back to add a route.",
+    "This assistant isn't in any Channel yet. Add it to a Channel, then come back to add a route.",
   'webhook.route.form.channel.placeholder': 'Choose a Channel',
   'webhook.route.form.channel.required': 'Choose a Channel',
   'webhook.route.form.channel.retry': 'Retry',
   'webhook.route.form.channel.search': 'Search Channels',
   'webhook.route.form.editTitle': 'Edit Channel route',
   'webhook.route.form.instructions.hint':
-    'On each call the agent reads every route and posts only where the call matches. Say what belongs here and how to write it.',
+    'On each call the assistant reads every route and posts only where the call matches. Say what belongs here and how to write it.',
   'webhook.route.form.instructions.label': 'What should be posted here?',
   'webhook.route.form.instructions.placeholder':
     'e.g. Post only failed production deploys. Start with the service name and link the run.',
@@ -1729,7 +1733,7 @@ export default {
   'webhook.route.updateFailed': "Couldn't update the route",
   'webhook.test.failed': "Couldn't send the test. Try again",
   'webhook.test.paused': 'Resume the webhook before sending a test',
-  'webhook.test.sent': 'Test sent. The agent will run shortly',
+  'webhook.test.sent': 'Test sent. The assistant will run shortly',
   'webhook.topicMode.new': 'New topic',
   'webhook.topicMode.reuse': 'One shared topic',
   'webhook.updateFailed': "Couldn't update the webhook. Try again",
@@ -1743,16 +1747,16 @@ export default {
   'webhook.key.label': 'Key',
   'webhook.key.newTitle': 'New key',
   'webhook.key.onceHint':
-    'Copy this key now: it won\'t be shown again. Callers send it as "Authorization: Bearer <key>", or add ?key=<key> to the URL if they can only take a URL. Anyone with it can wake the agent; if it leaks, generate a new one.',
+    'Copy this key now: it won\'t be shown again. Callers send it as "Authorization: Bearer <key>", or add ?key=<key> to the URL if they can only take a URL. Anyone with it can wake the assistant; if it leaks, generate a new one.',
   'webhook.topic.continues': 'Continues "{{title}}"',
   'webhook.topic.pickedGone': "The picked topic was deleted · calls use the webhook's own topic",
   'webhook.topic.empty': 'No matching topics',
   'webhook.topic.hint':
-    'Pick one of your topics with this agent, or let the webhook keep a topic of its own.',
+    'Pick one of your topics with this assistant, or let the webhook keep a topic of its own.',
   'webhook.topic.label': 'Continue in',
   'webhook.topic.loadFailed': "Couldn't load topics",
   'webhook.topic.own': "The webhook's own topic",
   'webhook.topic.ownHint': 'Started on the first call',
-  'webhook.topic.searchPlaceholder': 'Search your topics with this agent',
+  'webhook.topic.searchPlaceholder': 'Search your topics with this assistant',
   'webhook.topic.untitled': 'Untitled topic',
 } as const;

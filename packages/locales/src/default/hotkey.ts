@@ -41,8 +41,8 @@ export default {
   'showApp.desc': 'Quickly open the main application window',
   'showApp.title': 'Show main window',
   'switchAgent.desc':
-    'Switch between pinned agents in the sidebar by holding Ctrl and pressing numbers 0-9',
-  'switchAgent.title': 'Quick switch agent',
+    'Switch between pinned assistants in the sidebar by holding Ctrl and pressing numbers 0-9',
+  'switchAgent.title': 'Quick switch assistant',
   'switchTab.desc':
     'Jump to a tab by its position (1–8) in the desktop app tab bar, or to the last tab with 9',
   'switchTab.title': 'Switch to tab by number',

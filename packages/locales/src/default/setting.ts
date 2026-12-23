@@ -27,7 +27,7 @@ export default {
     'Model that summarizes long conversations when the prompt cache has expired',
   'systemAgent.contextCompression.title': 'Context compression',
   'systemAgent.channelRouting.modelDesc':
-    'Choose which agents reply to messages without @mentions. When off, all eligible agents reply.',
+    'Choose which assistants reply to messages without @mentions. When off, all eligible assistants reply.',
 
   'chatPreference.assist.desc':
     'Personal preferences: they only apply to you, in your personal space and every workspace.',
@@ -65,13 +65,13 @@ export default {
   'marketSubmission.title': 'Publish to Market',
   'marketSubmission.submit': 'Publish',
   'marketSubmission.confirm':
-    '“{{name}}” will become a public agent when published to Market. Make sure its profile and prompt contain no private information or secrets.',
-  'marketSubmission.required': 'Add an agent name and prompt before publishing.',
+    '“{{name}}” will become a public assistant when published to Market. Make sure its profile and prompt contain no private information or secrets.',
+  'marketSubmission.required': 'Add an assistant name and prompt before publishing.',
   'marketSubmission.success':
-    'Submitted. Your agent is under review and will appear in Market after approval.',
+    'Submitted. Your assistant is under review and will appear in Market after approval.',
   'marketSubmission.failed': 'Could not submit. Please try again.',
   'marketSubmission.linkFailed':
-    'Submitted, but could not save the Market link locally ({{identifier}}). Keep this identifier and avoid resubmitting as a new agent.',
+    'Submitted, but could not save the Market link locally ({{identifier}}). Keep this identifier and avoid resubmitting as a new assistant.',
   'marketPublish.status.published': 'Published',
   'marketPublish.status.unpublished': 'Unpublished',
   'marketPublish.status.archived': 'Archived',
@@ -107,20 +107,20 @@ export default {
   'about.title': 'About',
   'agentImport.action': 'Copy to workspace...',
   'agentImport.description':
-    'Create an independent copy in a workspace. The original agent stays in your personal account.',
-  'agentImport.failed': 'Failed to copy agent.',
+    'Create an independent copy in a workspace. The original assistant stays in your personal account.',
+  'agentImport.failed': 'Failed to copy assistant.',
   'agentImport.backgroundCopy':
     'Chat history is large — it keeps copying in the background, and topics light up one by one as they finish.',
-  'agentImport.modal.configIncluded': 'Agent configuration is copied by default.',
+  'agentImport.modal.configIncluded': 'Assistant configuration is copied by default.',
   'agentImport.modal.confirm': 'Copy',
   'agentImport.modal.includeHistory': 'Copy topics and messages',
   'agentImport.modal.includeHistoryDesc':
-    'Optional. Copies this agent’s conversation history into the new agent.',
+    'Optional. Copies this assistant’s conversation history into the new assistant.',
   'agentImport.modal.knowledgeNotice': 'Knowledge bindings and files are not copied yet.',
-  'agentImport.success': 'Agent copied to {{name}}.',
+  'agentImport.success': 'Assistant copied to {{name}}.',
   'agentImport.title': 'Copy to workspace',
-  'agentConnectorUsage.goToAgent': 'Go to agent',
-  'agentConnectorUsage.label': 'Used by agent',
+  'agentConnectorUsage.goToAgent': 'Go to assistant',
+  'agentConnectorUsage.label': 'Used by assistant',
   'accountDeletion.cancelButton': 'Cancel deletion',
   'accountDeletion.cancelConfirmTitle': 'Cancel account deletion request?',
   'accountDeletion.cancelFailed': 'Failed to cancel deletion request',
@@ -140,7 +140,7 @@ export default {
   'accountDeletion.divert.bug':
     'Sorry about that! Come tell us in our <0>Discord</0> community and we’ll follow up.',
   'accountDeletion.blockedByAgentMigration':
-    'Deletion is paused: an agent is still migrating its conversation history. It will retry automatically once the migration finishes.',
+    'Deletion is paused: an assistant is still migrating its conversation history. It will retry automatically once the migration finishes.',
   'accountDeletion.blockedByOwnedWorkspaces':
     'Deletion is paused: you still own a workspace with other members. Transfer ownership or delete the workspace, and it will retry automatically.',
   'accountDeletion.blockedRetrying':
@@ -220,14 +220,14 @@ export default {
   'agentCronJobs.deleteFailed': 'Failed to delete scheduled task',
   'agentCronJobs.deleteJob': 'Delete task',
   'agentCronJobs.deleteSuccess': 'Scheduled task deleted successfully',
-  'agentCronJobs.description': 'Automate your agent with scheduled executions',
+  'agentCronJobs.description': 'Automate your assistant with scheduled executions',
   'agentCronJobs.disable': 'Disable',
   'agentCronJobs.editJob': 'Edit scheduled task',
-  'agentCronJobs.empty.description': 'Create your first scheduled task to automate your agent',
+  'agentCronJobs.empty.description': 'Create your first scheduled task to automate your assistant',
   'agentCronJobs.empty.title': 'No scheduled tasks yet',
   'agentCronJobs.enable': 'Enable',
   'agentCronJobs.form.at': 'at',
-  'agentCronJobs.form.content.placeholder': 'Enter the prompt or instruction for the agent',
+  'agentCronJobs.form.content.placeholder': 'Enter the prompt or instruction for the assistant',
   'agentCronJobs.form.every': 'Every',
   'agentCronJobs.form.frequency': 'Frequency',
   'agentCronJobs.form.hours': 'hour(s)',
@@ -295,7 +295,7 @@ export default {
   'agentInfoDescription.basic.description': 'Description',
   'agentInfoDescription.basic.name': 'Name',
   'agentInfoDescription.basic.tags': 'Tags',
-  'agentInfoDescription.basic.title': 'Agent info',
+  'agentInfoDescription.basic.title': 'Assistant info',
   'agentInfoDescription.chat.enableHistoryCount': 'Enable message history count',
   'agentInfoDescription.chat.historyCount': 'Message history count',
   'agentInfoDescription.chat.no': 'No',
@@ -311,11 +311,11 @@ export default {
   'agentInfoDescription.plugins.count': 'Tool settings ({{count}})',
   'agentInfoDescription.plugins.empty': 'No tools installed yet',
   'agentInfoDescription.plugins.title': 'Installed tools',
-  'agentInfoDescription.role.systemRole': 'Agent profile',
-  'agentInfoDescription.role.title': 'Agent profile',
+  'agentInfoDescription.role.systemRole': 'Assistant profile',
+  'agentInfoDescription.role.title': 'Assistant profile',
   'agentInfoDescription.value.unset': 'Not set',
 
-  'agentInfoDescription.value.untitled': 'Untitled agent',
+  'agentInfoDescription.value.untitled': 'Untitled assistant',
   'agentSkillDetail.addedAt': 'Added',
   'agentSkillDetail.githubSource': 'GitHub source',
   'agentSkillDetail.installedSource': 'View installed source',
@@ -344,7 +344,7 @@ export default {
   'agentSkillUpdate.track': 'Track branch',
   'agentSkillUpdate.unavailable': 'Couldn’t check GitHub',
   'agentSkillEdit.descriptionDesc':
-    'A brief summary of what the skill does, helping the agent understand when to use it',
+    'A brief summary of what the skill does, helping the assistant understand when to use it',
   'agentSkillEdit.fileReadonly':
     'This file is read-only. Only skill description and instructions can be edited.',
   'agentSkillEdit.instructions': 'Instructions',
@@ -355,8 +355,8 @@ export default {
   'agentSkillEdit.saveSuccess': 'Skill updated successfully',
   'agentSkillEdit.title': 'Skill settings',
   'agentSkillItem.deleteConfirm.desc':
-    'Are you sure you want to delete the agent skill "{{name}}"? This action cannot be undone.',
-  'agentSkillItem.deleteConfirm.title': 'Delete agent skill',
+    'Are you sure you want to delete the assistant skill "{{name}}"? This action cannot be undone.',
+  'agentSkillItem.deleteConfirm.title': 'Delete assistant skill',
   'agentSkillModal.content': 'Skill content',
   'agentSkillModal.contentPlaceholder': 'Enter skill content in Markdown format...',
   'agentSkillModal.description': 'Description',
@@ -415,7 +415,7 @@ export default {
   'agentSkillModal.github.updates_one': 'Updates {{count}} installed skill',
   'agentSkillModal.github.updates_other': 'Updates {{count}} installed skills',
   'agentSkillModal.importError': 'Import failed: {{error}}',
-  'agentSkillModal.importSuccess': 'Agent skill imported successfully',
+  'agentSkillModal.importSuccess': 'Assistant skill imported successfully',
   'agentSkillModal.importing': 'Importing…',
   'agentSkillModal.link': 'Link',
   'agentSkillModal.result.created': 'Imported {{name}}',
@@ -446,17 +446,17 @@ export default {
   'agentSkillModal.url.label': 'Skill URL',
   'agentSkillModal.url.title': 'Import from URL',
   'agentSkillModal.url.urlPlaceholder': 'https://example.com/path/to/SKILL.md',
-  'agentSkillTag': 'Agent skill',
+  'agentSkillTag': 'Assistant skill',
   'agentTab.graph': 'Graph runtime',
   'agentTab.opening': 'Greeting',
   'agentTab.plugin': 'Tool settings',
-  'agentTab.prompt': 'Agent profile',
+  'agentTab.prompt': 'Assistant profile',
   'agentTab.tts': 'Voice service',
   'identity.add': 'Add mailbox',
   'identity.copy': 'Copy address',
   'identity.empty.open': 'Open mailbox',
-  'identity.empty.readOnly': 'This agent has no mailbox yet',
-  'identity.empty.title': 'Give this agent a mailbox',
+  'identity.empty.readOnly': 'This assistant has no mailbox yet',
+  'identity.empty.title': 'Give this assistant a mailbox',
   'identity.hideDetail': 'Hide details',
   'identity.inbox.detail.attachments': 'Attachments',
   'identity.inbox.detail.from': 'From',
@@ -473,10 +473,10 @@ export default {
   'identity.inbox.title': 'Inbox',
   'identity.inbox.unread': '{{count}} unread',
   'identity.loadFailed': "Couldn't load the addresses.",
-  'identity.mail.desc': 'A @lobe.id inbox the agent can receive mail at and reply from.',
+  'identity.mail.desc': 'A @lobe.id inbox the assistant can receive mail at and reply from.',
   'identity.mail.title': 'Email',
   'identity.more': 'More actions',
-  'identity.noAgent': 'Select an agent to see the addresses it owns.',
+  'identity.noAgent': 'Select an assistant to see the addresses it owns.',
   'identity.prefix.required': 'Mailbox prefix',
   'identity.prefix.requiredHint':
     'Letters, numbers, dot, underscore and dash. A released address can be reopened with the same prefix for 30 days.',
@@ -528,7 +528,7 @@ export default {
     'Members can open the knowledge base and view the files inside',
   'permission.generalAccess.kbNoAccess': 'No access',
   'permission.generalAccess.kbNoAccessDesc':
-    'Members cannot see or attach this knowledge base; agents it is already attached to keep retrieving',
+    'Members cannot see or attach this knowledge base; assistants it is already attached to keep retrieving',
   'permission.generalAccess.usable': 'Can use',
   'permission.generalAccess.usableDesc': 'Members can view and use, but cannot edit',
   'permission.generalAccess.viewable': 'Can view',
@@ -538,7 +538,7 @@ export default {
   'permission.noManagePermission': 'Only the creator or a workspace owner can change permissions',
   'permission.page.accessLevelLabel': 'Access level',
   'permission.page.accessLevelPrivateHint':
-    'Members get this level once the agent is published to the workspace. It can be changed after publishing.',
+    'Members get this level once the assistant is published to the workspace. It can be changed after publishing.',
   'permission.page.agentEntry': 'Permissions',
   'permission.page.configGroup': 'Editable settings',
   'permission.page.devicePolicyDesc':
@@ -546,7 +546,7 @@ export default {
   'permission.page.devicePolicyFixedDesc': 'Members can only use the environment you set',
   'permission.page.devicePolicyMemberDesc': 'Members can set their own execution environment',
   'permission.page.devicePolicyUnset':
-    'Pick an execution environment in Agent profile first, then you can fix it here.',
+    'Pick an execution environment in Assistant profile first, then you can fix it here.',
   'permission.page.editableWhenShared': 'Can edit when shared',
   'permission.page.documentAccessLevelPrivateHint':
     'Members get this level once the page is published to the workspace. It can be changed after publishing.',
@@ -568,7 +568,7 @@ export default {
   'permission.page.libraryPrivateNotice':
     'This knowledge base is still private. Everything here takes effect once you publish it to the workspace.',
   'permission.page.generalAccessDesc':
-    'What every workspace member can do with this agent. The creator and workspace owners always keep full access.',
+    'What every workspace member can do with this assistant. The creator and workspace owners always keep full access.',
   'permission.page.groupAccessLevelPrivateHint':
     'Members get this level once the group is published to the workspace. It can be changed after publishing.',
   'permission.page.groupDevicePolicyDesc':
@@ -579,7 +579,7 @@ export default {
   'permission.page.groupDevicePolicyUnset':
     'Pick an execution environment for the orchestrator first, then you can fix it here.',
   'permission.page.groupGeneralAccessDesc':
-    'What every workspace member can do with this group. The same level is applied to the member agents the group owns. The creator and workspace owners always keep full access.',
+    'What every workspace member can do with this group. The same level is applied to the member assistants the group owns. The creator and workspace owners always keep full access.',
   'permission.page.groupPersonalDesc':
     'This group only belongs to you, so there is nothing to share yet. Publish it to a workspace to set member permissions.',
   'permission.page.groupPersonalTitle': 'Permissions apply to workspace groups',
@@ -603,36 +603,36 @@ export default {
     'Whether members can switch the model for their own conversations.',
   'permission.page.ownershipGroup': 'Ownership',
   'permission.page.personalDesc':
-    'This agent only belongs to you, so there is nothing to share yet. Publish it to a workspace to set member permissions.',
-  'permission.page.personalTitle': 'Permissions apply to workspace agents',
+    'This assistant only belongs to you, so there is nothing to share yet. Publish it to a workspace to set member permissions.',
+  'permission.page.personalTitle': 'Permissions apply to workspace assistants',
   'permission.page.privateNotice':
-    'This agent is still private. Everything here takes effect once you publish it to the workspace.',
+    'This assistant is still private. Everything here takes effect once you publish it to the workspace.',
   'permission.page.sharingGroup': 'Visibility & ownership',
   'permission.page.title': 'Permissions',
   'permission.page.topicSharePolicyDesc':
-    "Whether members can publish share links for this agent's topics.",
+    "Whether members can publish share links for this assistant's topics.",
   'permission.page.topicSharePolicyMemberDesc':
-    "Members can publish share links for any of this agent's topics",
+    "Members can publish share links for any of this assistant's topics",
   'permission.page.topicSharePolicyRestrictedDesc':
     'Only you and workspace owners can publish share links',
   'permission.page.transferDesc':
-    'Hand this agent to another workspace member. It moves to them once they accept.',
+    'Hand this assistant to another workspace member. It moves to them once they accept.',
   'permission.page.transferLabel': 'Transfer ownership',
   'permission.page.copyScopeDesc':
-    'Make a copy of this agent in another workspace or your personal account. The original stays here.',
+    'Make a copy of this assistant in another workspace or your personal account. The original stays here.',
   'permission.page.copyScopeLabel': 'Copy to another space',
   'permission.page.moveScopeDesc':
-    'Move this agent, with its topics, messages and files, to another workspace or your personal account.',
+    'Move this assistant, with its topics, messages and files, to another workspace or your personal account.',
   'permission.page.moveScopeLabel': 'Move to another space',
   'permission.page.moveScopePublicOwnerOnlyDesc':
-    "Moving a workspace-shared agent takes every member's conversations with it, so only the workspace owner can do it. Make it private first to move it yourself.",
+    "Moving a workspace-shared assistant takes every member's conversations with it, so only the workspace owner can do it. Make it private first to move it yourself.",
   'permission.page.usableWhenShared': 'Can use when shared',
   'permission.page.viewableWhenShared': 'Can view when shared',
   'permission.page.visibilityBuiltinDesc':
-    'Built-in agents are always visible to the whole workspace',
+    'Built-in assistants are always visible to the whole workspace',
   'permission.page.visibilityCreatorOnlyDesc':
-    'Only the creator can make a shared agent private again',
-  'permission.page.visibilityDesc': 'Who in the workspace can see and use this agent',
+    'Only the creator can make a shared assistant private again',
+  'permission.page.visibilityDesc': 'Who in the workspace can see and use this assistant',
   'permission.page.workingDirectoryPolicyDesc':
     'Whether members can switch the working directory in their own runs.',
   'permission.page.workingDirectoryPolicyFixedDesc':
@@ -655,7 +655,7 @@ export default {
   'agentDocuments.deleteConfirm': 'Delete this document?',
   'agentDocuments.deleteSuccess': 'Document deleted',
   'agentDocuments.desc':
-    'Manage documents for this agent and create starter files from a template.',
+    'Manage documents for this assistant and create starter files from a template.',
   'agentDocuments.empty': 'No documents yet',
   'agentDocuments.overwriteConfirm.confirm': 'Overwrite and apply',
   'agentDocuments.overwriteConfirm.more': 'and {{count}} more',
@@ -664,7 +664,7 @@ export default {
   'agentDocuments.overwriteConfirm.title': 'Overwrite existing documents?',
   'agentDocuments.overwriteConfirm.warning':
     'Existing documents with the same filename will be replaced.',
-  'agentDocuments.title': 'Agent documents',
+  'agentDocuments.title': 'Assistant documents',
   'agentSkillModal.github.connectFailedRetry':
     "Couldn't connect GitHub. Check your network and try again.",
   'analytics.telemetry.desc': 'Help us improve {{appName}} with anonymous usage data',
@@ -689,10 +689,10 @@ export default {
   'heterogeneousStatus.apiMode.provider': 'Provider',
   'heterogeneousStatus.apiMode.providerPlaceholder': 'Select a provider',
   'heterogeneousStatus.apiMode.useSubscription': 'Use subscription',
-  'heterogeneousStatus.apiMode.workspaceUnsupported': 'Not available for workspace agents',
+  'heterogeneousStatus.apiMode.workspaceUnsupported': 'Not available for workspace assistants',
   'heterogeneousStatus.apiMode.serverDefault.checking': 'Checking deployment provider...',
   'heterogeneousStatus.apiMode.serverDefault.disabled':
-    'The deployment administrator has disabled the default API provider for heterogeneous agents.',
+    'The deployment administrator has disabled the default API provider for heterogeneous assistants.',
   'heterogeneousStatus.apiMode.serverDefault.invalidConfiguration':
     'The deployment provider or its compatible models are not configured.',
   'heterogeneousStatus.apiMode.serverDefault.loadFailed':
@@ -742,7 +742,7 @@ export default {
   'heterogeneousStatus.cloud.tokenRemove': 'Remove',
   'heterogeneousStatus.cloud.tokenRemoveTitle': 'Remove Claude Code token?',
   'heterogeneousStatus.cloud.tokenRemoveConfirm':
-    'This deletes your Claude Code OAuth token from Credentials. Cloud runs of Claude Code agents will not be able to use it until you save a new token.',
+    'This deletes your Claude Code OAuth token from Credentials. Cloud runs of Claude Code assistants will not be able to use it until you save a new token.',
   'heterogeneousStatus.cloud.tokenRemoveError':
     'Failed to remove the Claude Code token. Please try again.',
   'heterogeneousStatus.cloud.githubLabel': 'GitHub connection',
@@ -779,7 +779,7 @@ export default {
     'New topics run here. Existing topics stay on the device they ran on.',
   'heterogeneousStatus.target.fixed': 'This environment is fixed. Members can’t change it.',
   'heterogeneousStatus.target.overridden':
-    'Applies only to you. Other members keep the agent default.',
+    'Applies only to you. Other members keep the assistant default.',
 
   // Connected agent profile config panel (openclaw / hermes)
   'externalAgentConfig.title': 'Connection',
@@ -849,14 +849,14 @@ export default {
   'creds.share.modalTitle': 'Share credential to workspace',
   'creds.share.revoke': 'Stop sharing',
   'creds.share.revokeConfirmDesc':
-    'Agent runs in that workspace will no longer be able to use it. The credential stays in your account.',
+    'Assistant runs in that workspace will no longer be able to use it. The credential stays in your account.',
   'creds.share.revokeConfirmTitle': 'Stop sharing to "{{name}}"?',
   'creds.share.selectPlaceholder': 'Select a workspace',
   'creds.share.sharedLabel': 'Shared to',
   'creds.share.success': 'Shared to {{name}}',
   'creds.share.targetLabel': 'Share to',
   'creds.share.unshareConfirmDesc':
-    "Agent runs in this workspace will no longer be able to use it. The credential stays in its owner's personal account.",
+    "Assistant runs in this workspace will no longer be able to use it. The credential stays in its owner's personal account.",
   'creds.share.unshareConfirmTitle': 'Stop sharing this credential to the workspace?',
   'creds.share.viewerHint': "Viewers can't share credentials",
   'creds.signIn': 'Sign in to Market',
@@ -890,7 +890,7 @@ export default {
   'devices.actions.remove': 'Remove',
   'devices.appUpdate.checkFailed': "Couldn't check for updates: {{message}}",
   'devices.appUpdate.confirmDesc':
-    'LobeHub on this device will quit and restart. Anything it is running, including agent tasks, will be interrupted.',
+    'LobeHub on this device will quit and restart. Anything it is running, including assistant tasks, will be interrupted.',
   'devices.appUpdate.confirmTitle': 'Restart and update to v{{version}}?',
   'devices.appUpdate.downloading': 'Downloading v{{version}}',
   'devices.appUpdate.installFailed':
@@ -910,20 +910,20 @@ export default {
   'devices.channel.connected': 'Connected {{time}}',
   'devices.channel.unknown': 'Unknown client',
   'devices.currentBadge': 'This device',
-  'devices.activity.boundAgents.bindExisting': 'Bind existing agent',
-  'devices.activity.boundAgents.createNew': 'New agent',
-  'devices.activity.boundAgents.empty': 'No agents are set to run on this device',
-  'devices.activity.boundAgents.open': 'Open agent',
-  'devices.activity.boundAgents.title': 'Bound agents',
+  'devices.activity.boundAgents.bindExisting': 'Bind existing assistant',
+  'devices.activity.boundAgents.createNew': 'New assistant',
+  'devices.activity.boundAgents.empty': 'No assistants are set to run on this device',
+  'devices.activity.boundAgents.open': 'Open assistant',
+  'devices.activity.boundAgents.title': 'Bound assistants',
   'devices.bindAgent.empty':
-    'No agents available to bind yet. Create a new agent to run on this device.',
+    'No assistants available to bind yet. Create a new assistant to run on this device.',
   'devices.bindAgent.heteroHint':
     'External CLI agents open on their execution environment page so you can verify or install the CLI on this device.',
-  'devices.bindAgent.label': 'Bind to an existing agent',
+  'devices.bindAgent.label': 'Bind to an existing assistant',
   'devices.bindAgent.modalDesc':
-    'Choose an agent to run its commands and file tools on "{{device}}".',
-  'devices.bindAgent.modalTitle': 'Bind agent to device',
-  'devices.bindAgent.placeholder': 'Select an agent',
+    'Choose an assistant to run its commands and file tools on "{{device}}".',
+  'devices.bindAgent.modalTitle': 'Bind assistant to device',
+  'devices.bindAgent.placeholder': 'Select an assistant',
   'devices.bindAgent.submit': 'Bind & chat',
   'devices.bindAgent.submitConfigure': 'Bind & configure',
   'devices.bindAgent.success': 'Bound "{{name}}" to this device',
@@ -932,13 +932,13 @@ export default {
   'devices.activity.runningTopics.empty': 'Nothing is running on this device right now',
   'devices.activity.runningTopics.open': 'Open topic',
   'devices.activity.runningTopics.title': 'Running topics',
-  'devices.agents.empty': 'No agents found on this device',
+  'devices.agents.empty': 'No assistants found on this device',
   'devices.agents.error': 'Could not check this device: {{error}}',
   'devices.agents.installed': 'Installed',
   'devices.agents.offline':
-    'This device is offline. Installed agents are detected once it reconnects.',
+    'This device is offline. Installed assistants are detected once it reconnects.',
   'devices.agents.rescan': 'Check again',
-  'devices.agents.scanning': 'Checking installed agents…',
+  'devices.agents.scanning': 'Checking installed assistants…',
   'devices.detail.addDir': 'Add directory',
   'devices.detail.architecture': 'Architecture',
   'devices.detail.back': 'Back to devices',
@@ -959,7 +959,7 @@ export default {
   'devices.detail.runtime': 'Runtime',
   'devices.detail.specs': 'Specs',
   'devices.detail.status': 'Status',
-  'devices.detail.tabs.agents': 'Agent runtimes',
+  'devices.detail.tabs.agents': 'Assistant runtimes',
   'devices.detail.tabs.connect': 'Connect',
   'devices.detail.tabs.files': 'Directories',
   'devices.detail.tabs.overview': 'Overview',
@@ -976,11 +976,11 @@ export default {
   'devices.capabilities.commands.desc': 'Safely execute terminal commands in your environment.',
   'devices.capabilities.commands.title': 'Run commands',
   'devices.capabilities.files.desc':
-    'Let agents read, write, and organize files directly on your device.',
+    'Let assistants read, write, and organize files directly on your device.',
   'devices.capabilities.files.title': 'Read & write files',
-  'devices.capabilities.title': 'What agents can do on your device',
+  'devices.capabilities.title': 'What assistants can do on your device',
   'devices.capabilities.tools.desc':
-    'Use installed tools and runtimes to extend what agents can do.',
+    'Use installed tools and runtimes to extend what assistants can do.',
   'devices.capabilities.tools.title': 'Call system tools',
   'devices.card.cpuUsage': 'CPU usage',
   'devices.card.diskUsage': 'Disk usage',
@@ -1001,11 +1001,11 @@ export default {
   'devices.connectWizard.cli.connectTitle': 'Start the daemon',
   'devices.connectWizard.cli.installTitle': 'Install the CLI',
   'devices.connectWizard.cli.loginDesc':
-    'Opens a browser to confirm. On a machine without one, or to sign in an agent from a single prompt, use a one-time pairing code instead.',
+    'Opens a browser to confirm. On a machine without one, or to sign in an assistant from a single prompt, use a one-time pairing code instead.',
   'devices.connectWizard.cli.loginTitle': 'Sign in',
   'devices.connectWizard.cli.pairButton': 'Generate pairing code',
   'devices.connectWizard.cli.pairDesc':
-    'Single use, expires in {{minutes}} minutes. Whoever runs it signs in as you, so only hand it to machines and agents you trust.',
+    'Single use, expires in {{minutes}} minutes. Whoever runs it signs in as you, so only hand it to machines and assistants you trust.',
   'devices.connectWizard.cli.pairError': 'Could not generate a pairing code. Please try again.',
   'devices.connectWizard.desktop.downloadLink': 'Download LobeHub Desktop',
   'devices.connectWizard.desktop.step1': 'Download the desktop app',
@@ -1024,7 +1024,7 @@ export default {
   'devices.connectWizard.subtitle': 'Choose how to connect your computer to LobeHub.',
   'devices.connectWizard.title': 'Connect device',
   'devices.empty.desc':
-    'Once connected, LobeHub agents can read/write files, run commands, and call system tools directly on your computer.',
+    'Once connected, LobeHub assistants can read/write files, run commands, and call system tools directly on your computer.',
   'devices.empty.methodCli.desc':
     'Install the CLI in your terminal — great for servers or headless machines.',
   'devices.empty.methodCli.title': 'Connect via CLI',
@@ -1042,11 +1042,11 @@ export default {
   'devices.errors.workspaceDeviceLimitReached':
     "This workspace's plan allows {{limit}} devices and all are in use. Remove a device from the workspace, or upgrade the workspace plan.",
   'devices.errors.boundToFixedAgent':
-    "This device is set as the fixed run device for one or more workspace agents. Change those agents' run device settings first.",
+    "This device is set as the fixed run device for one or more workspace assistants. Change those assistants' run device settings first.",
   'devices.execGrants.add': 'Grant access',
   'devices.execGrants.approve': 'Approve',
   'devices.execGrants.desc':
-    'The enroller, workspace owners and admins can always run commands on this device. Any other member needs a grant, whether they run commands themselves or through their agents.',
+    'The enroller, workspace owners and admins can always run commands on this device. Any other member needs a grant, whether they run commands themselves or through their assistants.',
   'devices.execGrants.empty': 'No member has been granted access yet.',
   'devices.execGrants.error': 'Could not load grants.',
   'devices.execGrants.expiresAt': 'Expires {{time}}',
@@ -1054,7 +1054,7 @@ export default {
   'devices.execGrants.lastUsed': 'Last used {{time}}',
   'devices.execGrants.loading': 'Loading…',
   'devices.execGrants.modal.desc':
-    'The member can run commands on this machine with the privileges of the account it runs under, from the CLI or through their agents.',
+    'The member can run commands on this machine with the privileges of the account it runs under, from the CLI or through their assistants.',
   'devices.execGrants.modal.duration': 'Expires',
   'devices.execGrants.modal.durations.day1': 'In 1 day',
   'devices.execGrants.modal.durations.day30': 'In 30 days',
@@ -1080,21 +1080,21 @@ export default {
   'devices.execGrants.title': 'Command access',
   'devices.fallbackBadge': 'Unstable identity',
   'devices.fixedAgents.cleared':
-    'No workspace agent pins this device any more. Members of those agents now choose their own run device.',
+    'No workspace assistant pins this device any more. Members of those assistants now choose their own run device.',
   'devices.fixedAgents.createdBy': 'Created by {{name}}',
   'devices.fixedAgents.createdByYou': 'Created by you',
   'devices.fixedAgents.desc':
-    'These workspace agents use this device as their fixed run device. Ask their creators to change it first.',
-  'devices.fixedAgents.hidden_one': '1 more agent you don’t have access to',
-  'devices.fixedAgents.hidden_other': '{{count}} more agents you don’t have access to',
-  'devices.fixedAgents.open': 'Open agent',
+    'These workspace assistants use this device as their fixed run device. Ask their creators to change it first.',
+  'devices.fixedAgents.hidden_one': '1 more assistant you don’t have access to',
+  'devices.fixedAgents.hidden_other': '{{count}} more assistants you don’t have access to',
+  'devices.fixedAgents.open': 'Open assistant',
   'devices.fixedAgents.unbind': 'Unbind',
   'devices.fixedAgents.unbindAll_one': 'Unbind {{count}}',
   'devices.fixedAgents.unbindAll_other': 'Unbind all {{count}}',
   'devices.fixedAgents.unbindDesc':
-    'These workspace agents use this device as their fixed run device. Unbinding lets each member choose the run device; you can fix it again in the agent’s permissions.',
+    'These workspace assistants use this device as their fixed run device. Unbinding lets each member choose the run device; you can fix it again in the assistant’s permissions.',
   'devices.fixedAgents.unbindFailed':
-    'Couldn’t unbind some agents. Try again, or change them in the agent’s permissions.',
+    'Couldn’t unbind some assistants. Try again, or change them in the assistant’s permissions.',
   'devices.fallbackTooltip':
     "This device couldn't be identified by its machine ID, so reinstalling the app may create a duplicate entry.",
   'devices.health.cpu': 'CPU',
@@ -1123,7 +1123,7 @@ export default {
   'devices.lastSeen': 'Last connected {{time}}',
   'devices.managed.badge': 'Cloud',
   'devices.managed.badgeTooltip':
-    'A cloud machine that LobeHub runs for you. It sleeps when idle and wakes when an agent needs it.',
+    'A cloud machine that LobeHub runs for you. It sleeps when idle and wakes when an assistant needs it.',
   'devices.managed.create.button': 'Create cloud machine',
   'devices.managed.create.class.label': 'Size',
   'devices.managed.create.class.notIncluded': 'Not in your plan',
@@ -1134,7 +1134,7 @@ export default {
   'devices.managed.create.custom.memoryLabel': 'Memory',
   'devices.managed.create.custom.memoryValue': '{{gib}} GiB',
   'devices.managed.create.desc':
-    'LobeHub runs this cloud machine for you. It sleeps when idle and wakes when an agent needs it.',
+    'LobeHub runs this cloud machine for you. It sleeps when idle and wakes when an assistant needs it.',
   'devices.managed.create.failed': 'Could not create the cloud machine. Try again.',
   'devices.managed.create.forbidden':
     'Only workspace members who can add devices can create a cloud machine.',
@@ -1183,7 +1183,7 @@ export default {
   'devices.managed.status.deleting': 'Deleting',
   'devices.managed.status.failed': 'Unavailable',
   'devices.managed.status.sleeping': 'Sleeping',
-  'devices.managed.status.sleepingHint': 'Sleeping · wakes when an agent needs it',
+  'devices.managed.status.sleepingHint': 'Sleeping · wakes when an assistant needs it',
   'devices.managed.status.starting': 'Starting',
   'devices.managed.status.stopping': 'Going to sleep',
   'devices.privateBlock.fixedDesc':
@@ -1213,7 +1213,7 @@ export default {
   'devices.share.goToTarget': 'Go to {{name}}',
   'devices.share.menu': 'Share to workspace…',
   'devices.share.modalDesc':
-    'Pick a workspace to share this device into. Members can dispatch agent runs to it while it stays online.',
+    'Pick a workspace to share this device into. Members can dispatch assistant runs to it while it stays online.',
   'devices.share.modalTitle': 'Share device to workspace',
   'devices.share.offlineDesc': 'The device must be online to share',
   'devices.share.overwriteConfirmDesc':
@@ -1280,10 +1280,10 @@ export default {
   'danger.reset.desc': 'Restore all settings to defaults. Your data wont be deleted.',
   'danger.reset.success': 'All settings have been reset',
   'danger.reset.title': 'Reset all settings',
-  'defaultAgent.model.desc': 'Model used when creating new agents',
+  'defaultAgent.model.desc': 'Model used when creating new assistants',
   'defaultAgent.model.title': 'Model',
-  'defaultAgent.title': 'New agent',
-  'group.aiConfig': 'Agent',
+  'defaultAgent.title': 'New assistant',
+  'group.aiConfig': 'Assistant',
   'group.common': 'General',
   'group.connection': 'Connections',
   'group.data': 'Data & developer',
@@ -1298,9 +1298,9 @@ export default {
   'header.global': 'Global settings',
   'header.group': 'Group settings',
   'header.groupDesc': 'Manage group and chat preferences',
-  'header.session': 'Agent settings',
-  'header.sessionDesc': 'Agent profile and chat preferences',
-  'header.sessionWithName': 'Agent settings · {{name}}',
+  'header.session': 'Assistant settings',
+  'header.sessionDesc': 'Assistant profile and chat preferences',
+  'header.sessionWithName': 'Assistant settings · {{name}}',
   'header.title': 'Settings',
   'hotkey.clearBinding': 'Clear binding',
   'hotkey.conflicts': 'Conflicts with existing hotkeys',
@@ -1425,7 +1425,7 @@ export default {
   'notification.test.queued': 'Test notification queued — it will arrive later',
   'notification.test.sent': 'Test notification sent',
   'notification.test.title': 'Test notifications',
-  'notification.category.agent.title': 'Agent',
+  'notification.category.agent.title': 'Assistant',
   'notification.category.billing.title': 'Billing',
   'notification.category.generation.title': 'Generation',
   'notification.category.mention.title': 'Mentions',
@@ -1434,7 +1434,7 @@ export default {
   'notification.item.agent_cron_job_completed': 'Scheduled task completed',
   'notification.item.agent_cron_job_failed': 'Scheduled task failed',
   'notification.item.agent_task_run_failed': 'Task failed',
-  'notification.item.agent_run_completed': 'Agent task completed',
+  'notification.item.agent_run_completed': 'Assistant task completed',
   'notification.item.agent_transfer_result': 'Transfer request result',
   'notification.item.channel_mentioned': 'Mentioned in a channel',
   'notification.item.checkout_abandoned': 'Unfinished checkout reminders',
@@ -1467,31 +1467,31 @@ export default {
   'myAgents.actions.confirmDeprecate': 'Confirm deprecate',
   'myAgents.actions.deprecate': 'Deprecate permanently',
   'myAgents.actions.deprecateConfirmContent':
-    'After deprecation, this agent will be permanently removed from the market and cannot be republished. This action is irreversible, please proceed with caution.',
-  'myAgents.actions.deprecateConfirmTitle': 'Deprecate agent',
-  'myAgents.actions.deprecateError': 'Failed to deprecate agent',
-  'myAgents.actions.deprecateLoading': 'Deprecating agent...',
-  'myAgents.actions.deprecateSuccess': 'Agent deprecated',
-  'myAgents.actions.edit': 'Edit agent',
+    'After deprecation, this assistant will be permanently removed from the market and cannot be republished. This action is irreversible, please proceed with caution.',
+  'myAgents.actions.deprecateConfirmTitle': 'Deprecate assistant',
+  'myAgents.actions.deprecateError': 'Failed to deprecate assistant',
+  'myAgents.actions.deprecateLoading': 'Deprecating assistant...',
+  'myAgents.actions.deprecateSuccess': 'Assistant deprecated',
+  'myAgents.actions.edit': 'Edit assistant',
   'myAgents.actions.viewDetail': 'View details',
   'myAgents.detail.category': 'Category',
   'myAgents.detail.description': 'Description',
   'myAgents.detail.identifier': 'Identifier',
-  'myAgents.detail.title': 'Agent details',
-  'myAgents.empty.description': "You haven't published any agents to the market yet",
-  'myAgents.empty.title': 'No published agents',
-  'myAgents.errors.editFailed': 'Failed to edit agent, please try again later',
-  'myAgents.errors.fetchFailed': 'Failed to fetch agent details',
+  'myAgents.detail.title': 'Assistant details',
+  'myAgents.empty.description': "You haven't published any assistants to the market yet",
+  'myAgents.empty.title': 'No published assistants',
+  'myAgents.errors.editFailed': 'Failed to edit assistant, please try again later',
+  'myAgents.errors.fetchFailed': 'Failed to fetch assistant details',
   'myAgents.errors.notAuthenticated': 'Please sign in to your market account first',
   'myAgents.loginRequired.button': 'Sign in to Market',
   'myAgents.loginRequired.description':
-    'Please sign in to your market account to view your published agents',
+    'Please sign in to your market account to view your published assistants',
   'myAgents.loginRequired.title': 'Sign in required',
   'myAgents.status.archived': 'Archived',
   'myAgents.status.deprecated': 'Deprecated',
   'myAgents.status.published': 'Published',
   'myAgents.status.unpublished': 'Unpublished',
-  'myAgents.title': 'My published agents',
+  'myAgents.title': 'My published assistants',
   'plugin.addMCPPlugin': 'Add MCP',
   'plugin.addTooltip': 'Custom connectors',
   'plugin.clearDeprecated': 'Remove deprecated tools',
@@ -1504,9 +1504,10 @@ export default {
   'settingAgent.avatar.persona': 'Ready-made tiles',
   'settingAgent.avatar.sizeExceeded': 'Image size exceeds 1MB limit, please choose a smaller image',
   'settingAgent.avatar.title': 'Avatar',
-  'settingAgent.artwork.avatar.generating': 'Creating an image that matches this agent…',
+  'settingAgent.artwork.avatar.generating': 'Creating an image that matches this assistant…',
   'settingAgent.artwork.avatar.image': 'AI avatar',
-  'settingAgent.artwork.background.empty': 'Add a background to give this agent a visual identity',
+  'settingAgent.artwork.background.empty':
+    'Add a background to give this assistant a visual identity',
   'settingAgent.artwork.background.emptyHint': 'Add a cover image',
   'settingAgent.artwork.background.generate': 'Generate background',
   'settingAgent.artwork.background.generating': 'Creating a matching background…',
@@ -1521,60 +1522,62 @@ export default {
   'settingAgent.artwork.studio.diyHint':
     'Upload your own image (under 1 MB), or click the avatar on the profile to pick an emoji.',
   'settingAgent.artwork.studio.generateHint':
-    "Pick a style and we'll create an avatar from this agent's profile.",
+    "Pick a style and we'll create an avatar from this assistant's profile.",
   'settingAgent.artwork.studio.open': 'Customize appearance',
   'settingAgent.artwork.studio.openAction': 'Open the avatar studio',
-  'settingAgent.artwork.studio.title': 'Agent appearance',
+  'settingAgent.artwork.studio.title': 'Assistant appearance',
   'settingAgent.artwork.styleMenu': 'Generation style',
   'settingAgent.artwork.uploadFailed': 'Could not upload the image. Try again.',
   'settingAgent.backgroundColor.title': 'Background color',
-  'settingAgent.description.desc': 'A brief introduction to your agent, not for character setting',
-  'settingAgent.description.hint': 'Other agents read this when they look up who to hand work to.',
+  'settingAgent.description.desc':
+    'A brief introduction to your assistant, not for character setting',
+  'settingAgent.description.hint':
+    'Other assistants read this when they look up who to hand work to.',
   'settingAgent.description.inputPlaceholder':
     'What it handles and when to use it, e.g. Reviews pull requests and runs the test suite',
   'settingAgent.description.label': 'Description',
-  'settingAgent.description.placeholder': 'Enter agent description',
-  'settingAgent.description.title': 'Agent description',
-  'settingAgent.export.dialogTitle': 'Export agent profile',
+  'settingAgent.description.placeholder': 'Enter assistant description',
+  'settingAgent.description.title': 'Assistant description',
+  'settingAgent.export.dialogTitle': 'Export assistant profile',
   'settingAgent.export.enabledPlugins': 'Enabled tools',
-  'settingAgent.export.error': 'Failed to export the agent profile',
+  'settingAgent.export.error': 'Failed to export the assistant profile',
   'settingAgent.export.metadata': 'Metadata',
   'settingAgent.export.model': 'Model',
   'settingAgent.export.provider': 'Provider',
-  'settingAgent.export.success': 'Agent profile exported successfully',
+  'settingAgent.export.success': 'Assistant profile exported successfully',
   'settingAgent.export.tags': 'Tags',
-  'settingAgent.export.untitled': 'Untitled agent',
-  'settingAgent.export.untitledFileName': 'agent-profile',
-  'settingAgent.name.placeholder': 'Enter agent name',
+  'settingAgent.export.untitled': 'Untitled assistant',
+  'settingAgent.export.untitledFileName': 'assistant-profile',
+  'settingAgent.name.placeholder': 'Enter assistant name',
   'settingAgent.name.title': 'Name',
   'settingAgent.personalName.label': 'Name',
   'settingAgent.personalName.placeholder': 'Give it a name, e.g. Alice',
-  'settingAgent.personalName.unnamed': 'This agent has no name yet',
+  'settingAgent.personalName.unnamed': 'This assistant has no name yet',
   'settingAgent.personalName.pickForMe': 'Name it for me',
   'settingAgent.personalName.pickFailed': 'Could not save the name, please try again',
   'settingAgent.personalName.roll': 'Roll a random name',
   'settingAgent.identity.create': 'Create',
-  'settingAgent.identity.createFailed': 'Could not create the agent, please try again',
+  'settingAgent.identity.createFailed': 'Could not create the assistant, please try again',
   'settingAgent.identity.done': 'Done',
   'settingAgent.identity.edit': 'Edit identity',
   'settingAgent.identity.externalRuntime': 'Use a third-party agent',
   'settingAgent.identity.externalRuntimeDesc':
-    'Runs with an agent already installed on your own device.',
+    'Runs with an assistant already installed on your own device.',
   'settingAgent.identity.externalRuntimeEntry': 'Use Claude Code, Codex, and more',
   'settingAgent.identity.saved': 'Saved',
   'settingAgent.identity.saveFailed': 'Could not save the identity, please try again',
-  'settingAgent.identity.untitled': 'Unnamed agent',
+  'settingAgent.identity.untitled': 'Unnamed assistant',
   'settingAgent.role.label': 'Role',
   'settingAgent.role.placeholder': 'What it is responsible for, e.g. Health Assistant',
   'settingAgent.role.unset': 'No role set yet',
   'settingAgent.slug.label': 'Identifier',
-  'settingAgent.slug.error.builtin': 'A builtin agent’s identifier can’t be changed',
+  'settingAgent.slug.error.builtin': 'A builtin assistant’s identifier can’t be changed',
   'settingAgent.slug.error.invalid': 'Use lowercase letters, numbers and hyphens only',
   'settingAgent.slug.error.reserved': 'This identifier is reserved',
   'settingAgent.slug.error.taken': 'This identifier is already in use',
   'settingAgent.slug.placeholder': 'url-identifier',
   'settingAgent.slug.openWith': 'Open it directly with /agent/{{slug}}',
-  'settingAgent.slug.tooltip': 'The agent’s url identifier — open it with /agent/<slug>',
+  'settingAgent.slug.tooltip': 'The assistant’s url identifier — open it with /agent/<slug>',
   'settingAgent.profile.activity.title': 'Token activity',
   'settingAgent.profile.activity.tooltip': '{{count}} tokens on {{date}}',
   'settingAgent.profile.activity.total': '{{count}} tokens in the past year',
@@ -1585,19 +1588,19 @@ export default {
   'settingAgent.profile.stats.medianDuration': 'Median task time',
   'settingAgent.profile.stats.totalTokens': 'Total tokens',
   'settingAgent.prompt.desc':
-    'Defines who this agent is, what it is responsible for, and how it works and responds. It serves as a core instruction in every conversation.',
+    'Defines who this assistant is, what it is responsible for, and how it works and responds. It serves as a core instruction in every conversation.',
   'settingAgent.prompt.editorPlaceholder':
     'Enter core instructions, press / to open the slash menu',
   'settingAgent.prompt.mode.source': 'Markdown source',
   'settingAgent.prompt.mode.visual': 'Visual editor',
-  'settingAgent.prompt.placeholder': 'Enter agent instructions',
+  'settingAgent.prompt.placeholder': 'Enter assistant instructions',
   'settingAgent.prompt.title': 'Core instructions',
   'settingAgent.agentTools.add': 'Add tool',
   'settingAgent.agentTools.authorizedBy': 'Authorized by {{name}}',
   'settingAgent.agentTools.pickerEmpty': 'No user connectors available to add',
   'settingAgent.tools.level.libraryEmpty':
-    'Nothing from the library is turned on for this agent yet',
-  'settingAgent.tools.level.skillsEmpty': 'No skills are turned on for this agent yet',
+    'Nothing from the library is turned on for this assistant yet',
+  'settingAgent.tools.level.skillsEmpty': 'No skills are turned on for this assistant yet',
   'settingAgent.tools.showAll': 'Show all {{count}}',
   'settingAgent.tools.showLess': 'Show less',
   'settingAgent.tools.toolCount_one': '{{count}} tool',
@@ -1606,45 +1609,46 @@ export default {
   'settingAgent.tools.enable': 'Turn on',
   'settingAgent.tools.disable': 'Turn off',
   'settingAgent.tools.close': 'Close',
-  'settingAgent.tools.detail.tools_one': '{{count}} tool it gives the agent',
-  'settingAgent.tools.detail.tools_other': '{{count}} tools it gives the agent',
+  'settingAgent.tools.detail.tools_one': '{{count}} tool it gives the assistant',
+  'settingAgent.tools.detail.tools_other': '{{count}} tools it gives the assistant',
   'settingAgent.tools.connection.own': 'Own connection',
   'settingAgent.tools.connection.ownTitle': 'Uses its own connection',
   'settingAgent.tools.connection.ownDesc':
-    'This agent signs in separately from your library. Changing or removing the library connection does not affect it.',
+    'This assistant signs in separately from your library. Changing or removing the library connection does not affect it.',
   'settingAgent.tools.connection.ownDescWorkspace':
-    'This agent signs in separately from the workspace library. Changing or removing the library connection does not affect it.',
+    'This assistant signs in separately from the workspace library. Changing or removing the library connection does not affect it.',
   'settingAgent.tools.connection.libraryTitle': 'Uses your library connection',
-  'settingAgent.tools.connection.libraryDesc': 'Shared by every agent of yours that turns this on.',
+  'settingAgent.tools.connection.libraryDesc':
+    'Shared by every assistant of yours that turns this on.',
   'settingAgent.tools.connection.workspaceTitle': 'Uses the workspace connection',
   'settingAgent.tools.connection.workspaceDesc':
-    'Shared by every agent in the workspace that turns this on.',
+    'Shared by every assistant in the workspace that turns this on.',
   'settingAgent.tools.connection.menu': 'Connection options',
   'settingAgent.tools.connection.create': 'Use a separate connection',
   'settingAgent.tools.connection.createAccount': 'Connect a separate account',
-  'settingAgent.tools.connection.createDesc': 'For this agent only',
-  'settingAgent.tools.connection.created': '{{name}} now has its own connection for this agent',
+  'settingAgent.tools.connection.createDesc': 'For this assistant only',
+  'settingAgent.tools.connection.created': '{{name}} now has its own connection for this assistant',
   'settingAgent.tools.connection.createdDesc':
     'It starts as a copy of the library one. Change how it signs in under Manage connection.',
   'settingAgent.tools.connection.createFailed':
     'Could not set up a separate connection for {{name}}',
   'settingAgent.tools.connection.manage': 'Manage connection',
   'settingAgent.tools.connection.switchFailed':
-    'Could not switch connections for {{name}}. This agent still uses its own connection.',
+    'Could not switch connections for {{name}}. This assistant still uses its own connection.',
   'settingAgent.tools.connection.useLibrary': 'Use the library connection',
   'settingAgent.tools.connection.useWorkspace': 'Use the workspace connection',
   'settingAgent.tools.connection.useLibraryConfirm.title':
     'Stop using a separate connection for {{name}}?',
   'settingAgent.tools.connection.useLibraryConfirm.desc':
-    "This agent's own connection and its credentials will be deleted. It will use the one in your library from now on.",
+    "This assistant's own connection and its credentials will be deleted. It will use the one in your library from now on.",
   'settingAgent.tools.connection.useWorkspaceConfirm.desc':
-    "This agent's own connection and its credentials will be deleted. It will use the one in the workspace library from now on.",
-  'settingAgent.tools.connection.removeConfirm.title': 'Remove {{name}} from this agent?',
+    "This assistant's own connection and its credentials will be deleted. It will use the one in the workspace library from now on.",
+  'settingAgent.tools.connection.removeConfirm.title': 'Remove {{name}} from this assistant?',
   'settingAgent.tools.connection.removeConfirm.desc':
-    'Only this agent has this connection. It will be deleted together with its credentials.',
-  'settingAgent.tools.connection.connectForAgent': 'Connect an app for this agent only',
+    'Only this assistant has this connection. It will be deleted together with its credentials.',
+  'settingAgent.tools.connection.connectForAgent': 'Connect an app for this assistant only',
   'settingAgent.tools.manageLibrary': 'Manage library',
-  'settingAgent.tools.remove': 'Remove from this agent',
+  'settingAgent.tools.remove': 'Remove from this assistant',
   'settingAgent.tools.type.builtin': 'Built-in tool',
   'settingAgent.tools.type.composio': 'Connected app',
   'settingAgent.tools.type.cli-connector': 'Connected app',
@@ -1652,17 +1656,17 @@ export default {
   'settingAgent.tools.type.lobehub-skill': 'Connected app',
   'settingAgent.tools.type.plugin': 'Connector',
   'settingAgent.tools.type.skill': 'Skill',
-  'settingAgent.driver.groupCli': 'Heterogeneous agent · local CLI',
+  'settingAgent.driver.groupCli': 'Heterogeneous assistant · local CLI',
   'settingAgent.driver.groupHarness': 'Built-in',
   'settingAgent.driver.groupExternal': 'External agent',
   'settingAgent.driver.externalCustom': 'Other external agent',
-  'settingAgent.driver.externalPicker.confirm': 'Use this agent',
+  'settingAgent.driver.externalPicker.confirm': 'Use this assistant',
   'settingAgent.driver.externalPicker.device': 'Runs on',
   'settingAgent.driver.externalPicker.devicePlaceholder': 'Select an online device',
   'settingAgent.driver.externalPicker.notAvailable': 'Not available on this device',
-  'settingAgent.driver.externalPicker.openclawAgent': 'OpenClaw agent',
+  'settingAgent.driver.externalPicker.openclawAgent': 'OpenClaw assistant',
   'settingAgent.driver.externalPicker.registerHint':
-    'To connect any other agent, register it on that device, then rescan:',
+    'To connect any other assistant, register it on that device, then rescan:',
   'settingAgent.driver.externalPicker.registered': 'Registered on this device · {{id}}',
   'settingAgent.driver.externalPicker.rescan': 'Rescan',
   'settingAgent.driver.externalPicker.scanFailed':
@@ -1689,7 +1693,7 @@ export default {
   'settingAgent.driver.switchTitle': 'Switch the driver to {{name}}?',
   'settingAgent.driver.switched': 'Switched to {{name}}',
   'settingAgent.driver.title': 'Driver',
-  'settingAgent.engine.desc': 'What runs this agent, and where it works.',
+  'settingAgent.engine.desc': 'What runs this assistant, and where it works.',
   'settingAgent.engine.heteroHint':
     'Where {{name}} runs and what it needs there is set under Environment.',
   'settingAgent.engine.configTitle': '{{name}} settings',
@@ -1699,7 +1703,7 @@ export default {
   'settingAgent.heteroDefaults.title': 'Default model and reasoning',
   'settingAgent.environment.title': 'Environment',
   'settingAgent.environment.desc': 'Where it runs, and what it needs there.',
-  'settingAgent.envPage.modeTitle': 'Choose how this agent runs',
+  'settingAgent.envPage.modeTitle': 'Choose how this assistant runs',
   'settingAgent.envPage.modes.cloud.title': 'Cloud machine',
   'settingAgent.envPage.modes.cloud.badge': 'Recommended',
   'settingAgent.envPage.modes.cloud.desc':
@@ -1714,7 +1718,7 @@ export default {
   'settingAgent.envPage.cloud.listTitle': 'Select a cloud machine',
   'settingAgent.envPage.cloud.manageAction': 'Manage cloud machines',
   'settingAgent.envPage.cloud.createAction': 'Create cloud machine',
-  'settingAgent.envPage.cloud.emptyTitle': 'Give this agent a dedicated cloud machine',
+  'settingAgent.envPage.cloud.emptyTitle': 'Give this assistant a dedicated cloud machine',
   'settingAgent.envPage.cloud.emptyDesc':
     'No local install required. Files and dependencies persist across conversations, and idle machines auto-sleep after 5 minutes at no cost.',
   'settingAgent.envPage.cloud.perkPersist': 'Persistent disk across sessions',
@@ -1731,7 +1735,8 @@ export default {
     'This environment is fixed by workspace policy. Members cannot switch it.',
   'settingAgent.envScope.banner.managerFixed':
     'Fixed for everyone: members can’t change it, and nobody can pick their own.',
-  'settingAgent.envScope.banner.memberFixed': 'Admins fixed this agent’s environment for everyone.',
+  'settingAgent.envScope.banner.memberFixed':
+    'Admins fixed this assistant’s environment for everyone.',
   'settingAgent.envScope.banner.self':
     'Only your runs change. Everyone else stays on the workspace default ({{name}}).',
   'settingAgent.envScope.banner.workspace':
@@ -1749,7 +1754,7 @@ export default {
     'Members can change the workspace default, or pick their own under Only me.',
   'settingAgent.envScope.memberPolicy.title': 'Members can change the environment',
   'settingAgent.envScope.privateOwner':
-    'Only you use this agent for now. Once it’s published, this becomes the workspace default. If you picked this computer, it stays your Only me choice.',
+    'Only you use this assistant for now. Once it’s published, this becomes the workspace default. If you picked this computer, it stays your Only me choice.',
   'settingAgent.envScope.runsOn': 'Your new topics run on',
   'settingAgent.envScope.source.default': 'Workspace default',
   'settingAgent.envScope.source.fixed': 'Fixed by admins',
@@ -1765,10 +1770,10 @@ export default {
   'settingAgent.readiness.switchToCloud': 'Switch to cloud machine',
   'settingAgent.instruction.title': 'Instruction',
   'settingAgent.instruction.description':
-    'Define the agent’s identity, responsibilities, working methods, and response style. These instructions apply in every conversation.',
+    'Define the assistant’s identity, responsibilities, working methods, and response style. These instructions apply in every conversation.',
   'settingAgent.instruction.platform.title': 'Maintained by the platform',
   'settingAgent.instruction.platform.description':
-    'This agent’s instruction and tools are kept up to date by the platform and cannot be edited here. Duplicate it to customize your own copy, which will no longer receive platform updates.',
+    'This assistant’s instruction and tools are kept up to date by the platform and cannot be edited here. Duplicate it to customize your own copy, which will no longer receive platform updates.',
   'settingAgent.instruction.platform.duplicate': 'Duplicate to customize',
   'settingAgent.knowledgePage.title': 'Knowledge base',
   'settingAgent.knowledgePage.desc': 'The knowledge bases and files it can search when it answers.',
@@ -1784,7 +1789,7 @@ export default {
   'settingAgent.knowledgePage.files.empty': 'No file attached yet',
   'settingAgent.knowledgePage.addLibrary': 'Add knowledge base',
   'settingAgent.knowledgePage.addFile': 'Add file',
-  'settingAgent.knowledgePage.remove': 'Remove from this agent',
+  'settingAgent.knowledgePage.remove': 'Remove from this assistant',
   'settingAgent.model.desc': 'The model it answers with.',
   'settingAgent.model.title': 'Model',
   'settingAgent.reasoning.desc': 'Thinking longer is more accurate, but slower and costlier.',
@@ -1792,12 +1797,12 @@ export default {
   'settingAgent.toolsPage.desc':
     'Connect what it can act on: look things up, read files, call your services.',
   'settingAgent.toolsPage.title': 'Tools and connectors',
-  'settingAgent.toolsPage.group.title': "This agent's tools",
-  'settingAgent.toolsPage.group.empty': 'No tools are turned on for this agent yet',
+  'settingAgent.toolsPage.group.title': "This assistant's tools",
+  'settingAgent.toolsPage.group.empty': 'No tools are turned on for this assistant yet',
   'settingAgent.skillsPage.title': 'Skills',
   'settingAgent.skillsPage.desc':
     'A skill is a set of steps it picks up only when a task needs them.',
-  'settingAgent.skillsPage.group.title': 'Turned on for this agent',
+  'settingAgent.skillsPage.group.title': 'Turned on for this assistant',
   'settingAgent.skills.source.builtin': 'Built-in',
   'settingAgent.skills.source.community': 'Marketplace',
   'settingAgent.skills.source.custom': 'Custom',
@@ -1824,12 +1829,12 @@ export default {
   'settingAgent.device.auto.title': 'Auto',
   'settingAgent.device.auto.desc': 'Uses your online device, or the cloud sandbox when none is.',
   'settingAgent.device.preboundDesc':
-    'The new agent will run its files and commands on this device.',
+    'The new assistant will run its files and commands on this device.',
   'settingAgent.modelPolicy.fixedTip':
-    'The model is fixed in Agent profile and cannot be switched while chatting.',
+    'The model is fixed in Assistant profile and cannot be switched while chatting.',
   'settingAgent.modelPolicy.title': 'Model',
   'settingAgent.runtimeConfig.reasoningEffortHint':
-    'Your default reasoning effort for this model. Shared by every agent using it; each topic keeps the effort it started with and can change it from the chat input.',
+    'Your default reasoning effort for this model. Shared by every assistant using it; each topic keeps the effort it started with and can change it from the chat input.',
   'settingAgent.runtimeConfig.title': 'Model & reasoning effort',
   'settingAgent.selectionPolicy.membersCannotSwitch': 'Locked',
   'settingAgent.selectionPolicy.membersCannotSwitchWhenShared': 'Locked when shared',
@@ -1841,11 +1846,11 @@ export default {
   'settingAgent.topicSharePolicy.membersCannotShare': 'Creator and owners only',
   'settingAgent.topicSharePolicy.title': 'Topic sharing',
   'settingAgent.toolsConfig.title': 'Tools',
-  'settingAgent.submit': 'Update agent',
-  'settingAgent.tag.desc': 'Agent tags will be displayed in the Marketplace',
+  'settingAgent.submit': 'Update assistant',
+  'settingAgent.tag.desc': 'Assistant tags will be displayed in the Marketplace',
   'settingAgent.tag.placeholder': 'Enter tag',
   'settingAgent.tag.title': 'Tag',
-  'settingAgent.title': 'Agent info',
+  'settingAgent.title': 'Assistant info',
   'settingAbout.debugLogs.desc':
     'Record more detailed logs while you reproduce a problem. Debug logs use more disk space and may include file paths and web addresses.',
   'settingAbout.debugLogs.devDesc': 'Development builds always record debug logs.',
@@ -1966,13 +1971,13 @@ export default {
   'settingChatAppearance.autoScrollOnStreaming.title': 'Auto-scroll during AI response',
   'settingChatAppearance.workflowStreamingExpand.title': 'Expand tool steps while running',
   'settingChatAppearance.followUpBehavior.desc':
-    'Queue follow-ups while the agent runs, or steer the current run',
+    'Queue follow-ups while the assistant runs, or steer the current run',
   'settingChatAppearance.followUpBehavior.options.queue': 'Queue',
   'settingChatAppearance.followUpBehavior.options.steer': 'Steer',
   'settingChatAppearance.followUpBehavior.restartUnsteerable.desc':
-    'For an agent that can’t take messages mid-run, stop its current run and start again with your message, instead of waiting for the run to finish',
+    'For an assistant that can’t take messages mid-run, stop its current run and start again with your message, instead of waiting for the run to finish',
   'settingChatAppearance.followUpBehavior.restartUnsteerable.title':
-    'Restart agents that can’t steer',
+    'Restart assistants that can’t steer',
   'settingChatAppearance.followUpBehavior.title': 'Follow-up behavior',
   'settingChatAppearance.fontSize.desc': 'Font size of messages',
   'settingChatAppearance.fontSize.marks.normal': 'Standard',
@@ -2005,7 +2010,7 @@ export default {
   'settingCommon.liteMode.desc': 'Simplify the interface and hide advanced features',
   'settingCommon.liteMode.title': 'Lite mode',
   'settingCommon.responseLanguage.auto': 'Automatic',
-  'settingCommon.responseLanguage.desc': 'Choose the agent’s reply language',
+  'settingCommon.responseLanguage.desc': 'Choose the assistant’s reply language',
   'settingCommon.responseLanguage.placeholder': 'Select response language',
   'settingCommon.responseLanguage.title': 'Response language',
   'settingCommon.themeMode.auto': 'Automatic',
@@ -2032,8 +2037,8 @@ export default {
   'settingGroup.systemPrompt.title': 'Orchestrator system prompt',
   'settingGroup.title': 'Group information',
   'settingGroupChat.allowDM.desc':
-    'When turned off, you can still send direct messages to the agent',
-  'settingGroupChat.allowDM.title': 'Allow direct messages from agent',
+    'When turned off, you can still send direct messages to the assistant',
+  'settingGroupChat.allowDM.title': 'Allow direct messages from assistant',
   'settingGroupChat.enableSupervisor.desc':
     'Enable the orchestrator feature to manage group conversations',
   'settingGroupChat.enableSupervisor.title': 'Enable orchestrator',
@@ -2044,7 +2049,7 @@ export default {
     'Group members aren’t affected. Some models can’t be used as the orchestrator model.',
   'settingGroupChat.model.title': 'Orchestrator model',
   'settingGroupChat.orchestratorTitle': 'Orchestrator',
-  'settingGroupChat.responseOrder.desc': 'Agents reply based on their order in the chat',
+  'settingGroupChat.responseOrder.desc': 'Assistants reply based on their order in the chat',
   'settingGroupChat.responseOrder.options.natural': 'Natural',
   'settingGroupChat.responseOrder.options.sequential': 'Sequential',
   'settingGroupChat.responseOrder.placeholder': 'Select reply order',
@@ -2065,9 +2070,9 @@ export default {
   'settingGroupChat.systemPrompt.title': 'Orchestrator system prompt',
   'settingGroupChat.title': 'Chat settings',
   'settingGroupMembers.addToGroup': 'Add to group',
-  'settingGroupMembers.availableAgents': 'Available agents',
+  'settingGroupMembers.availableAgents': 'Available assistants',
   'settingGroupMembers.createMember': 'Create member',
-  'settingGroupMembers.defaultAgent': 'Custom agent',
+  'settingGroupMembers.defaultAgent': 'Custom assistant',
   'settingGroupMembers.disableHost': 'Disable orchestrator',
   'settingGroupMembers.edit': 'Edit member',
   'settingGroupMembers.empty': 'This group has no members yet. Click + to add members.',
@@ -2077,7 +2082,7 @@ export default {
   'settingGroupMembers.host.description':
     'With an orchestrator, the group can run more automatically—great for open-ended tasks.',
   'settingGroupMembers.host.title': 'Orchestrator',
-  'settingGroupMembers.noAvailableAgents': 'No available agents',
+  'settingGroupMembers.noAvailableAgents': 'No available assistants',
   'settingGroupMembers.noDescription': 'No description',
   'settingGroupMembers.noMembersInGroup': 'No members in the group',
   'settingGroupMembers.owner': 'You (owner)',
@@ -2102,7 +2107,7 @@ export default {
   'settingModel.model.title': 'Model',
   'settingModel.params.title': 'Advanced parameters',
   'settingModel.params.panel.advanced': 'Advanced settings',
-  'settingModel.params.panel.agentTitle': 'Agent advanced settings',
+  'settingModel.params.panel.agentTitle': 'Assistant advanced settings',
   'settingModel.params.panel.chatMode': 'Mode',
   'settingModel.params.panel.contextCompression': 'Auto-compress context',
   'settingModel.params.panel.creativity': 'Creativity',
@@ -2124,8 +2129,8 @@ export default {
   'settingModel.reasoningEffort.options.medium': 'Medium',
   'settingModel.reasoningEffort.title': 'Reasoning effort',
   'settingModel.subAgentModel.desc':
-    'The model used by sub-agents this agent spawns. By default sub-agents follow the main agent’s current model (same provider, same model); pick a model here to override, or clear the selection to follow again.',
-  'settingModel.subAgentModel.followParent': 'Follow main agent model',
+    'The model used by sub-agents this assistant spawns. By default sub-agents follow the main assistant’s current model (same provider, same model); pick a model here to override, or clear the selection to follow again.',
+  'settingModel.subAgentModel.followParent': 'Follow main assistant model',
   'settingModel.submit': 'Update model settings',
   'settingModel.temperature.desc':
     'The higher the value, the more creative and imaginative the responses; the lower the value, the more rigorous the responses.',
@@ -2137,9 +2142,9 @@ export default {
     'How many possibilities to consider; a higher value accepts more potential answers, while a lower value tends to choose the most likely answer. It is not recommended to change this alongside the creativity level.',
   'settingModel.topP.title': 'Openness to ideas',
   'settingOpening.openingMessage.desc':
-    "The opening message displayed when the conversation starts, used to introduce the agent's features",
+    "The opening message displayed when the conversation starts, used to introduce the assistant's features",
   'settingOpening.openingMessage.placeholder':
-    'Hello, I am your custom agent. You can start chatting with me right away, or go to Agent settings to complete my information.',
+    'Hello, I am your custom assistant. You can start chatting with me right away, or go to Assistant settings to complete my information.',
   'settingOpening.openingMessage.title': 'Opening message',
   'settingOpening.openingQuestions.desc':
     'Guiding questions displayed at the beginning of the conversation',
@@ -2150,15 +2155,15 @@ export default {
   'settingOpening.openingQuestions.title': 'Opening questions',
   'settingOpening.title': 'Opening settings',
   'settingOpening.workingStatusText.desc':
-    'Shown in place of "Working" while this agent replies, e.g. on a channel\'s typing line. Leave empty for the default',
+    'Shown in place of "Working" while this assistant replies, e.g. on a channel\'s typing line. Leave empty for the default',
   'settingOpening.workingStatusText.placeholder': 'Working',
   'settingOpening.workingStatusText.title': 'Working status',
   'settingPlugin.title': 'Tool list',
   'settingGraphRuntime.enabled.desc':
-    'Route this agent through the graph runtime using the snapshot stored below.',
+    'Route this assistant through the graph runtime using the snapshot stored below.',
   'settingGraphRuntime.enabled.title': 'Enable graph runtime',
   'settingGraphRuntime.snapshot.desc':
-    'Paste the complete AgentGraph JSON snapshot. It is stored with this agent and used directly at runtime.',
+    'Paste the complete AgentGraph JSON snapshot. It is stored with this assistant and used directly at runtime.',
   'settingGraphRuntime.snapshot.placeholder':
     'Paste a AgentGraph JSON snapshot, for example: {"name":"...","nodes":{...},"terminal":"...","edges":[]}',
   'settingGraphRuntime.snapshot.title': 'Graph snapshot',
@@ -2317,7 +2322,7 @@ export default {
     'If using OpenAI text-to-speech service, make sure the OpenAI model service is enabled',
   'settingTTS.ttsService.title': 'Text-to-speech service',
   'settingTTS.voice.desc':
-    'Select a voice for the current agent, different TTS services support different voices',
+    'Select a voice for the current assistant, different TTS services support different voices',
   'settingTTS.voice.preview': 'Voice preview',
   'settingTTS.voice.title': 'Text-to-speech voice',
   'settingTool.crawler.desc':
@@ -2330,7 +2335,7 @@ export default {
   'settingTool.search.desc':
     'Order the services used to search the web. Higher items are tried first; disabled ones are skipped.',
   'settingTool.search.title': 'Search engines',
-  'skillGroup.agentConnectors': 'Agent connectors',
+  'skillGroup.agentConnectors': 'Assistant connectors',
   'skillGroup.builtinSkills': 'Built-in skills',
   'skillGroup.builtinTools': 'Built-in tools',
   'skillGroup.communityConnectors': 'OAuth connectors',
@@ -2375,39 +2380,39 @@ When I am ___, I need ___
   'skillView.connectorTabs.workspace': 'Workspace',
   'skillView.connectors': 'Connectors',
   'skillView.connectorsDesc':
-    'Connect the apps and tools your agents can use. Open one to see its account and tools.',
+    'Connect the apps and tools your assistants can use. Open one to see its account and tools.',
   'skillView.empty.description':
     'Find skills in the Marketplace, or import one from GitHub, a link, or a local file.',
   'skillView.empty.search': 'No skills match “{{keyword}}”',
   'skillView.empty.title': 'No skills yet',
   'skillView.privateConnectorsDesc':
-    'Only you can see these connectors, and only your private agents use them. Workspace agents never load them.',
+    'Only you can see these connectors, and only your private assistants use them. Workspace assistants never load them.',
   'skillView.privateConnectorsEmpty.desc':
-    'Add a custom connector here to keep it to yourself and your private agents.',
+    'Add a custom connector here to keep it to yourself and your private assistants.',
   'skillView.privateConnectorsEmpty.title': 'No private connectors yet',
   'skillView.search.placeholder': 'Search skills',
   'skillView.skills': 'Skills',
   'skillView.skillsDesc':
-    'Give your agents task-specific skills. Open a skill to see its instructions and resources.',
+    'Give your assistants task-specific skills. Open a skill to see its instructions and resources.',
   'skillView.workspaceConnectorsDesc':
-    'Shared with every member, and every agent in this workspace can use them. Open one to see its account and tools.',
+    'Shared with every member, and every assistant in this workspace can use them. Open one to see its account and tools.',
   'startConversation': 'Start conversation',
   'storage.actions.transfer.button': 'Move to…',
   'storage.actions.transfer.desc':
-    'Move agents and their data to another workspace or your personal account. The originals leave the current space. LobeAI cannot be moved; copy it instead.',
-  'storage.actions.transfer.title': 'Move agents',
+    'Move assistants and their data to another workspace or your personal account. The originals leave the current space. LobeAI cannot be moved; copy it instead.',
+  'storage.actions.transfer.title': 'Move assistants',
   'storage.actions.transferAgentGroups.button': 'Move to…',
   'storage.actions.transferAgentGroups.desc':
-    'Move groups, member agents, and group conversation data to another workspace or your personal account.',
+    'Move groups, member assistants, and group conversation data to another workspace or your personal account.',
   'storage.actions.transferAgentGroups.title': 'Move groups',
   'storage.actions.copyLobeAI.button': 'Copy to…',
   'storage.actions.copyLobeAI.desc':
     'Keep the originals and create independent copies in another workspace or your personal account. Topics and messages are optional.',
-  'storage.actions.copyLobeAI.title': 'Copy agents',
+  'storage.actions.copyLobeAI.title': 'Copy assistants',
   'storage.actions.copyAgentGroups.button': 'Copy to…',
   'storage.actions.copyAgentGroups.desc':
-    'Copy agent groups and their member agents into another workspace or personal account.',
-  'storage.actions.copyAgentGroups.title': 'Agent groups copy',
+    'Copy assistant groups and their member assistants into another workspace or personal account.',
+  'storage.actions.copyAgentGroups.title': 'Assistant groups copy',
   'storage.actions.export.button': 'Export',
   'storage.actions.export.download': 'Download',
   'storage.actions.export.downloadError': 'Download failed. Please try again.',
@@ -2418,11 +2423,11 @@ When I am ___, I need ___
   'storage.actions.export.ready': 'Last export: {{time}} · {{size}}',
   'storage.actions.export.rerun': 'Export again',
   'storage.actions.export.startError': 'Could not start the export. Please try again later.',
-  'storage.actions.export.exportType.agent': 'Export agent settings',
-  'storage.actions.export.exportType.agentWithMessage': 'Export agent and messages',
-  'storage.actions.export.exportType.all': 'Export global settings and all agent data',
-  'storage.actions.export.exportType.allAgent': 'Export all agent settings',
-  'storage.actions.export.exportType.allAgentWithMessage': 'Export all agents and messages',
+  'storage.actions.export.exportType.agent': 'Export assistant settings',
+  'storage.actions.export.exportType.agentWithMessage': 'Export assistant and messages',
+  'storage.actions.export.exportType.all': 'Export global settings and all assistant data',
+  'storage.actions.export.exportType.allAgent': 'Export all assistant settings',
+  'storage.actions.export.exportType.allAgentWithMessage': 'Export all assistants and messages',
   'storage.actions.export.exportType.globalSetting': 'Export global settings',
   'storage.actions.export.title': 'Export data',
   'storage.actions.import.button': 'Import',
@@ -2503,7 +2508,7 @@ When I am ___, I need ___
   'storageOverage.sandbox.rate': 'About {{regularMonthlyRate}}/GB/month.',
   'storageOverage.sandbox.consent.rate': 'About {{regularMonthlyRate}}/GB/month.',
   'storageOverage.sandbox.disableConfirm.blockWrites':
-    'If your workspace is still above the included size, agents will be unable to write to it.',
+    'If your workspace is still above the included size, assistants will be unable to write to it.',
   'storageOverage.subscriptionRequired.action': 'View plans',
   'storageOverage.subscriptionRequired.desc':
     'Subscribe to a plan to enable storage pay-as-you-go for overage usage.',
@@ -2545,12 +2550,12 @@ When I am ___, I need ___
     'Model used to generate names, descriptions, avatars, and tags',
   'systemAgent.agentMeta.title': 'Profile generation',
   'systemAgent.asr.modelDesc':
-    'Transcribes voice messages to Claude Code and other external agents, which only accept text. Voice input for those agents stays hidden while no model is set or its provider is not enabled.',
+    'Transcribes voice messages to Claude Code and other external agents, which only accept text. Voice input for those assistants stays hidden while no model is set or its provider is not enabled.',
   'systemAgent.asr.placeholder': 'Select a speech-to-text model',
   'systemAgent.asr.title': 'Voice message transcription',
   'systemAgent.expertise.modelDesc':
     'Model used to draft expertise domains and extract reusable experience from conversations.',
-  'systemAgent.expertise.title': 'Agent self-evolution',
+  'systemAgent.expertise.title': 'Assistant self-evolution',
   'systemAgent.fileEmbedding.modelDesc': 'Embeds file chunks and knowledge base search queries',
   'systemAgent.fileEmbedding.precedence':
     'In your personal space, this choice overrides the deployment default. System recommended uses DEFAULT_FILES_CONFIG or the built-in default.',
@@ -2564,7 +2569,7 @@ When I am ___, I need ___
   'systemAgent.goal.title': 'Goal creation',
   'systemAgent.customPrompt.addPrompt': 'Add custom prompt',
   'systemAgent.customPrompt.desc':
-    'Once filled out, the system agent will use the custom prompt when generating content',
+    'Once filled out, the system assistant will use the custom prompt when generating content',
   'systemAgent.customPrompt.placeholder': 'Please enter custom prompt',
   'systemAgent.customPrompt.title': 'Custom prompt',
   'systemAgent.followUpAction.label': 'Follow-up suggestions model',
@@ -2574,8 +2579,7 @@ When I am ___, I need ___
   'systemAgent.generationTopic.label': 'Model',
   'systemAgent.generationTopic.modelDesc': 'Model used to name AI image topics',
   'systemAgent.generationTopic.title': 'AI image topic naming',
-  'systemAgent.helpInfo':
-    'When creating a new agent, the default agent settings will be used as preset values.',
+  'systemAgent.helpInfo': 'New assistants start with these settings.',
   'systemAgent.inputCompletion.label': 'Model',
   'systemAgent.inputCompletion.modelDesc':
     'Suggests text while you type. When enabled, this model generates the suggestions.',
@@ -2614,7 +2618,7 @@ When I am ___, I need ___
   'systemAgent.verify.title': 'Task acceptance',
   'tab.about': 'About',
   'tab.advanced.toolsAndDiagnostics.title': 'Tools and diagnostics',
-  'tab.addAgentSkill': 'Add agent skill',
+  'tab.addAgentSkill': 'Add assistant skill',
   'tab.advanced.updateChannel.canary': 'Canary',
   'tab.advanced.updateChannel.canaryDesc':
     'Triggered on every PR merge, multiple builds per day. Most unstable.',
@@ -2628,7 +2632,7 @@ When I am ___, I need ___
   'tab.addCustomMcp': 'Add custom MCP connector',
   'tab.addCustomMcp.desc': 'Manually configure a custom MCP server',
   'tab.addCustomSkill': 'Add',
-  'tab.agent': 'Agent',
+  'tab.agent': 'Assistant',
   'tab.all': 'All',
   'tab.apikey': 'API keys',
   'tab.appearance': 'Appearance',
@@ -2692,7 +2696,7 @@ When I am ___, I need ___
   'trash.desc':
     'Deleted items stay here for {{days}} days and can be restored. After that they are removed permanently.',
   'trash.empty.desc':
-    'Topics, agents and messages you delete land here for {{days}} days before they are removed for good.',
+    'Topics, assistants and messages you delete land here for {{days}} days before they are removed for good.',
   'trash.empty.title': 'Trash is empty',
   'trash.emptyConfirm.content': 'Permanently delete {{count}} item(s)? This cannot be undone.',
   'trash.emptyConfirm.filteredTitle': 'Empty filtered items',
@@ -2725,7 +2729,7 @@ When I am ___, I need ___
     'This message already has a newer thread. Move that thread to trash first, then restore this one.',
   'trash.restore.failed.notFound': 'This item no longer exists.',
   'trash.restore.failed.parentTrashed':
-    'Its agent, topic, channel or previous message is still in the trash. Restore that first.',
+    'Its assistant, topic, channel or previous message is still in the trash. Restore that first.',
   'trash.restore.success': 'Restored',
   'trash.purge.blocked':
     '{{count}} item(s) are still finishing their work and stayed in the trash. Try again in a moment.',
@@ -2733,7 +2737,7 @@ When I am ___, I need ___
   'trash.title': 'Trash',
   'trash.side.private': 'Private',
   'trash.side.public': 'Public',
-  'trash.type.agent': 'Agent',
+  'trash.type.agent': 'Assistant',
   'trash.type.channel': 'Channel',
   'trash.type.channelThread': 'Channel thread',
   'trash.type.dashboard': 'Dashboard',
@@ -3425,9 +3429,9 @@ When I am ___, I need ___
   'workspace.billingPage.usage.messages': 'Messages',
   'workspace.billingPage.usage.model.unknown': 'Unknown model',
   'workspace.billingPage.usage.ops': 'Operations',
-  'workspace.billingPage.usage.privateAgents': 'Private agents',
+  'workspace.billingPage.usage.privateAgents': 'Private assistants',
   'workspace.billingPage.usage.privateAgentsTooltip':
-    'Number of private agents owned by this member. Owners can see the count for accounting, but not the agent content.',
+    'Number of private assistants owned by this member. Owners can see the count for accounting, but not the assistant content.',
   'workspace.billingPage.usage.quota.credits': 'Usage',
   'workspace.billingPage.usage.quota.currentPlan': 'You are on {{plan}} plan',
   'workspace.billingPage.usage.quota.seats': 'Member seats',
@@ -3448,7 +3452,7 @@ When I am ___, I need ___
   'workspace.apiKey.policy.title': 'API key creation',
   'workspace.apiKey.policy.updateFailed': 'Failed to update the API key creation policy',
   'workspace.apiKey.upgrade.benefits.integration.desc':
-    'Call workspace agents and resources from your own systems via the LobeHub API.',
+    'Call workspace assistants and resources from your own systems via the LobeHub API.',
   'workspace.apiKey.upgrade.benefits.integration.title': 'Programmatic access',
   'workspace.apiKey.upgrade.benefits.security.desc':
     'Requests stay bound to the workspace and can never exceed the issuer’s current permissions.',
@@ -3458,7 +3462,7 @@ When I am ___, I need ___
   'workspace.apiKey.upgrade.benefits.shared.title': 'Admin governance',
   'workspace.apiKey.upgrade.cta': 'Upgrade to Pro',
   'workspace.apiKey.upgrade.desc':
-    'Create workspace-scoped API keys to integrate workspace agents and data into your own workflows and services.',
+    'Create workspace-scoped API keys to integrate workspace assistants and data into your own workflows and services.',
   'workspace.apiKey.upgrade.title': 'Unlock workspace API keys for programmatic access',
   'workspace.auditLog.actions.billing.default_payment_method_changed':
     'Default payment method changed',
@@ -3475,9 +3479,9 @@ When I am ___, I need ___
   'workspace.auditLog.actions.budget.member_override_created': 'Member budget override created',
   'workspace.auditLog.actions.budget.member_override_removed': 'Member budget override removed',
   'workspace.auditLog.actions.budget.member_override_updated': 'Member budget override updated',
-  'workspace.auditLog.actions.budget.agent_created': 'Agent budget created',
-  'workspace.auditLog.actions.budget.agent_deleted': 'Agent budget deleted',
-  'workspace.auditLog.actions.budget.agent_updated': 'Agent budget updated',
+  'workspace.auditLog.actions.budget.agent_created': 'Assistant budget created',
+  'workspace.auditLog.actions.budget.agent_deleted': 'Assistant budget deleted',
+  'workspace.auditLog.actions.budget.agent_updated': 'Assistant budget updated',
   'workspace.auditLog.actions.budget.pool_created': 'Dedicated budget created',
   'workspace.auditLog.actions.budget.pool_deleted': 'Dedicated budget deleted',
   'workspace.auditLog.actions.budget.pool_updated': 'Dedicated budget updated',
@@ -3585,7 +3589,7 @@ When I am ___, I need ___
   'workspace.auditLog.detail.fields.currentTargetBalance': 'New target balance',
   'workspace.auditLog.detail.fields.currentThreshold': 'New threshold',
   'workspace.auditLog.detail.fields.currentVisibility': 'New visibility',
-  'workspace.auditLog.detail.fields.agentIds': 'Agent IDs',
+  'workspace.auditLog.detail.fields.agentIds': 'Assistant IDs',
   'workspace.auditLog.detail.fields.count': 'Count',
   'workspace.auditLog.detail.fields.credentialId': 'Credential ID',
   'workspace.auditLog.detail.fields.credentialKey': 'Credential key',
@@ -3604,7 +3608,7 @@ When I am ___, I need ___
   'workspace.auditLog.detail.fields.memberUserId': 'Member user ID',
   'workspace.auditLog.detail.fields.name': 'Name',
   'workspace.auditLog.detail.fields.oauthConnectionId': 'OAuth connection ID',
-  'workspace.auditLog.detail.fields.newAgentId': 'New agent ID',
+  'workspace.auditLog.detail.fields.newAgentId': 'New assistant ID',
   'workspace.auditLog.detail.fields.newKnowledgeBaseId': 'New knowledge base ID',
   'workspace.auditLog.detail.fields.operation': 'Operation',
   'workspace.auditLog.detail.fields.paymentMethodId': 'Payment method ID',
@@ -3635,8 +3639,8 @@ When I am ___, I need ___
   'workspace.auditLog.detail.fields.skipped': 'Skipped',
   'workspace.auditLog.detail.fields.slug': 'Slug',
   'workspace.auditLog.detail.fields.source': 'Source',
-  'workspace.auditLog.detail.fields.sourceAgentId': 'Source agent ID',
-  'workspace.auditLog.detail.fields.sourceAgentIds': 'Source agent IDs',
+  'workspace.auditLog.detail.fields.sourceAgentId': 'Source assistant ID',
+  'workspace.auditLog.detail.fields.sourceAgentIds': 'Source assistant IDs',
   'workspace.auditLog.detail.fields.sourceGroupIds': 'Source group IDs',
   'workspace.auditLog.detail.fields.sourceKbId': 'Source knowledge base ID',
   'workspace.auditLog.detail.fields.sourcePaymentMethodId': 'Source payment method ID',
@@ -3670,7 +3674,7 @@ When I am ___, I need ___
   'workspace.auditLog.loadFailed': 'Failed to load audit logs',
   'workspace.auditLog.loadMore': 'Load more',
   'workspace.auditLog.resourceTypes.api_key': 'API key',
-  'workspace.auditLog.resourceTypes.agent': 'Agent',
+  'workspace.auditLog.resourceTypes.agent': 'Assistant',
   'workspace.auditLog.resourceTypes.auto_top_up': 'Auto top-up',
   'workspace.auditLog.resourceTypes.device': 'Device',
   'workspace.auditLog.resourceTypes.budget': 'Budget',
@@ -3735,7 +3739,7 @@ When I am ___, I need ___
     'Before deleting, cancel any active subscription. Billing and spend history will be retained for audit.',
   'workspace.general.delete.confirm.title': 'Delete workspace',
   'workspace.general.delete.confirm.warning.items.agents':
-    'All agents, skills, and their configurations',
+    'All assistants, skills, and their configurations',
   'workspace.general.delete.confirm.warning.items.billing':
     'Subscription, budget settings, and auto top-up',
   'workspace.general.delete.confirm.warning.items.conversations': 'All messages, topics, and tasks',
@@ -3749,7 +3753,7 @@ When I am ___, I need ___
     'This cannot be undone. Spend and top-up history will be retained for audit only.',
   'workspace.general.delete.cta': 'Delete workspace',
   'workspace.general.delete.description':
-    'Permanently delete this workspace and everything inside it — agents, messages, files, members, and invitations. This action cannot be reversed.',
+    'Permanently delete this workspace and everything inside it — assistants, messages, files, members, and invitations. This action cannot be reversed.',
   'workspace.general.delete.failed': 'Failed to delete workspace',
   'workspace.general.delete.hint':
     'Cancel any active subscription before deletion. Billing history is kept for audit.',
@@ -3775,50 +3779,50 @@ When I am ___, I need ___
     'You will lose access to "{{name}}" immediately. You can rejoin only if you are invited again.',
   'workspace.general.transferAgents.modal.back': 'Back',
   'workspace.general.transferAgents.modal.backgroundMigration':
-    'Chat history is large, so it keeps migrating in the background. The agents are ready to use now; older topics light up one by one as they finish.',
+    'Chat history is large, so it keeps migrating in the background. The assistants are ready to use now; older topics light up one by one as they finish.',
   'workspace.general.transferAgents.modal.continue': 'Continue',
   'workspace.general.transferAgents.modal.done': 'Done',
-  'workspace.general.transferAgents.modal.failed': 'Failed to move agents',
+  'workspace.general.transferAgents.modal.failed': 'Failed to move assistants',
   'workspace.general.transferAgents.modal.goToTarget': 'Go to {{target}}',
   'workspace.general.transferAgents.modal.groupImpact.blocked':
-    "Some agents can't be moved on their own",
+    "Some assistants can't be moved on their own",
   'workspace.general.transferAgents.modal.groupImpact.blockedDesc':
     'They belong to a chat group rather than to you. Move the group instead, or remove them from it first, then try again.',
   'workspace.general.transferAgents.modal.groupImpact.blockedHeading': 'Blocked by their group',
   'workspace.general.transferAgents.modal.groupImpact.confirm': 'Move anyway',
   'workspace.general.transferAgents.modal.groupImpact.leaving':
-    'Moving an agent takes it out of its chat groups',
+    'Moving an assistant takes it out of its chat groups',
   'workspace.general.transferAgents.modal.groupImpact.leavingDesc':
-    'Each group keeps everything already said there — the agent just stops replying in it.',
+    'Each group keeps everything already said there — the assistant just stops replying in it.',
   'workspace.general.transferAgents.modal.groupImpact.leavingHeading': 'Will leave these groups',
   'workspace.general.transferAgents.modal.groupImpact.loadFailed':
     'Could not check chat group membership',
   'workspace.general.transferAgents.modal.groupImpact.privateGroup': 'A group you cannot see',
-  'workspace.general.transferAgents.modal.groupImpact.untitledAgent': 'Untitled agent',
+  'workspace.general.transferAgents.modal.groupImpact.untitledAgent': 'Untitled assistant',
   'workspace.general.transferAgents.modal.groupImpact.untitledGroup': 'Untitled group',
-  'workspace.general.transferAgents.modal.loadFailed': 'Failed to load agents',
+  'workspace.general.transferAgents.modal.loadFailed': 'Failed to load assistants',
   'workspace.general.transferAgents.modal.memberDesc':
     'Hands ownership to this member. They must accept before anything changes; settings and everyone’s conversations stay untouched.',
   'workspace.general.transferAgents.modal.memberGroup': 'Workspace members',
-  'workspace.general.transferAgents.modal.moveAgent': 'Move agent',
+  'workspace.general.transferAgents.modal.moveAgent': 'Move assistant',
   'workspace.general.transferAgents.modal.moveAgentDesc':
-    'You can move to personal or workspaces that have permission to create an agent. All associated data moves with the agent: topics, documents, custom connectors, file and knowledge base links, scheduled jobs, and related tasks. Multi-agent group associations will be removed, and moved connectors may need to be reauthorized.',
+    'You can move to personal or workspaces that have permission to create an assistant. All associated data moves with the assistant: topics, documents, custom connectors, file and knowledge base links, scheduled jobs, and related tasks. Multi-agent group associations will be removed, and moved connectors may need to be reauthorized.',
   'workspace.general.transferAgents.modal.moveTitle': 'Move',
-  'workspace.general.transferAgents.modal.noAgents': 'No agents in this workspace',
+  'workspace.general.transferAgents.modal.noAgents': 'No assistants in this workspace',
   'workspace.general.transferAgents.modal.requestSent': 'Transfer request sent',
   'workspace.general.transferAgents.modal.requestSentDesc':
     'Waiting for {{target}} to accept. Nothing changes until they do — you can withdraw the request from Notifications.',
-  'workspace.general.transferAgents.modal.selectAgents': 'Select agents to move to {{target}}.',
+  'workspace.general.transferAgents.modal.selectAgents': 'Select assistants to move to {{target}}.',
   'workspace.general.transferAgents.modal.sendRequest': 'Send transfer request',
   'workspace.general.transferAgents.modal.sendRequestCount': 'Send {{count}} transfer request(s)',
   'workspace.general.transferAgents.modal.selectPlaceholder':
     'Select workspace or personal account...',
   'workspace.general.transferAgents.modal.selectTarget':
-    'You can move to personal or workspaces that have permission to create an agent.',
+    'You can move to personal or workspaces that have permission to create an assistant.',
   'workspace.general.transferAgents.modal.selected': 'selected',
-  'workspace.general.transferAgents.modal.success': '{{count}} agent(s) moved',
-  'workspace.general.transferAgents.modal.title': 'Move agents',
-  'workspace.general.transferAgents.modal.transfer': 'Move {{count}} agent(s)',
+  'workspace.general.transferAgents.modal.success': '{{count}} assistant(s) moved',
+  'workspace.general.transferAgents.modal.title': 'Move assistants',
+  'workspace.general.transferAgents.modal.transfer': 'Move {{count}} assistant(s)',
   'workspace.general.transferAgents.modal.warning':
     'Multi-agent group associations will be removed, and moved connectors may need to be reauthorized.',
   'workspace.general.transferAgents.personalAccount': 'Personal account',
@@ -3831,10 +3835,10 @@ When I am ___, I need ___
   'workspace.general.transferTargetLabel': 'Move to',
   'workspace.general.transferAgentGroups.modal.back': 'Back',
   'workspace.general.transferAgentGroups.modal.backgroundMigration':
-    'Chat history is large, so it keeps migrating in the background. The agent group is ready to use now; older topics light up one by one as they finish.',
+    'Chat history is large, so it keeps migrating in the background. The assistant group is ready to use now; older topics light up one by one as they finish.',
   'workspace.general.transferAgentGroups.modal.continue': 'Continue',
   'workspace.general.transferAgentGroups.modal.done': 'Done',
-  'workspace.general.transferAgentGroups.modal.failed': 'Failed to transfer agent groups',
+  'workspace.general.transferAgentGroups.modal.failed': 'Failed to transfer assistant groups',
   'workspace.general.transferAgentGroups.modal.goToTarget': 'Go to {{target}}',
   'workspace.general.transferAgentGroups.modal.externalMembers':
     'Some members belong to their owners, not to the group',
@@ -3844,28 +3848,29 @@ When I am ___, I need ___
   'workspace.general.transferAgentGroups.modal.externalMembersHeading': 'Members staying behind',
   'workspace.general.transferAgentGroups.modal.externalMembersLoadFailed':
     'Could not check which members belong to their owners',
-  'workspace.general.transferAgentGroups.modal.untitledAgent': 'Untitled agent',
-  'workspace.general.transferAgentGroups.modal.loadFailed': 'Failed to load agent groups',
-  'workspace.general.transferAgentGroups.modal.noGroups': 'No agent groups in this workspace',
-  'workspace.general.transferAgentGroups.modal.selectGroups': 'Select agent groups to transfer.',
+  'workspace.general.transferAgentGroups.modal.untitledAgent': 'Untitled assistant',
+  'workspace.general.transferAgentGroups.modal.loadFailed': 'Failed to load assistant groups',
+  'workspace.general.transferAgentGroups.modal.noGroups': 'No assistant groups in this workspace',
+  'workspace.general.transferAgentGroups.modal.selectGroups':
+    'Select assistant groups to transfer.',
   'workspace.general.transferAgentGroups.modal.selectPlaceholder':
     'Select workspace or personal account...',
   'workspace.general.transferAgentGroups.modal.selectTarget':
-    'You can move to personal or workspaces that have permission to create an agent group.',
+    'You can move to personal or workspaces that have permission to create an assistant group.',
   'workspace.general.transferAgentGroups.modal.selected': 'selected',
-  'workspace.general.transferAgentGroups.modal.selectedGroup': 'Agent group to transfer.',
+  'workspace.general.transferAgentGroups.modal.selectedGroup': 'Assistant group to transfer.',
   'workspace.general.transferAgentGroups.modal.success':
-    '{{count}} agent group(s) transferred successfully',
-  'workspace.general.transferAgentGroups.modal.title': 'Move agent groups',
-  'workspace.general.transferAgentGroups.modal.transfer': 'Move {{count}} agent group(s)',
-  'workspace.general.transferAgentGroups.modal.untitledGroup': 'Untitled agent group',
+    '{{count}} assistant group(s) transferred successfully',
+  'workspace.general.transferAgentGroups.modal.title': 'Move assistant groups',
+  'workspace.general.transferAgentGroups.modal.transfer': 'Move {{count}} assistant group(s)',
+  'workspace.general.transferAgentGroups.modal.untitledGroup': 'Untitled assistant group',
   'workspace.general.copyLobeAI.modal.back': 'Back',
   'workspace.general.copyLobeAI.modal.continue': 'Continue',
   'workspace.general.copyLobeAI.modal.copyOptions.config.desc':
-    'Required. Copies the model, prompt, tools, and agent profile into a new agent.',
-  'workspace.general.copyLobeAI.modal.copyOptions.config.title': 'Agent configuration',
+    'Required. Copies the model, prompt, tools, and assistant profile into a new assistant.',
+  'workspace.general.copyLobeAI.modal.copyOptions.config.title': 'Assistant configuration',
   'workspace.general.copyLobeAI.modal.copyOptions.history.desc':
-    'Optional. Copies selected agents’ topics and messages into the new agents.',
+    'Optional. Copies selected assistants’ topics and messages into the new assistants.',
   'workspace.general.copyLobeAI.modal.copyOptions.history.title': 'Topics and messages',
   'workspace.general.copyLobeAI.modal.copyOptions.knowledgeBase.reason':
     'Not supported yet. Reconnect them in the target workspace or personal account after copying.',
@@ -3874,36 +3879,37 @@ When I am ___, I need ___
   'workspace.general.copyLobeAI.modal.copyOptions.required': 'Selected by default',
   'workspace.general.copyLobeAI.modal.copyOptions.title': 'Copy options',
   'workspace.general.copyLobeAI.modal.copyOptions.unsupported': 'Unavailable',
-  'workspace.general.copyLobeAI.modal.create': 'Copy {{count}} agent(s)',
+  'workspace.general.copyLobeAI.modal.create': 'Copy {{count}} assistant(s)',
   'workspace.general.copyLobeAI.modal.defaultInboxTitle': 'LobeAI',
   'workspace.general.copyLobeAI.modal.done': 'Done',
-  'workspace.general.copyLobeAI.modal.failed': 'Failed to copy agents',
+  'workspace.general.copyLobeAI.modal.failed': 'Failed to copy assistants',
   'workspace.general.copyLobeAI.modal.goToTarget': 'Go to {{target}}',
   'workspace.general.copyLobeAI.modal.includeHistory': 'Copy topics and messages',
   'workspace.general.copyLobeAI.modal.includeHistoryDesc':
-    'Optional. Copies selected agents’ conversation history into the new agents.',
-  'workspace.general.copyLobeAI.modal.loadFailed': 'Failed to load agents',
-  'workspace.general.copyLobeAI.modal.noAgents': 'No agents available to copy',
+    'Optional. Copies selected assistants’ conversation history into the new assistants.',
+  'workspace.general.copyLobeAI.modal.loadFailed': 'Failed to load assistants',
+  'workspace.general.copyLobeAI.modal.noAgents': 'No assistants available to copy',
   'workspace.general.copyLobeAI.modal.selected': 'selected',
   'workspace.general.copyLobeAI.modal.selectedAgent':
-    'This agent will be copied. The original stays where it is.',
+    'This assistant will be copied. The original stays where it is.',
   'workspace.general.copyLobeAI.modal.selectAgents':
-    'Select agents to copy. Originals stay where they are.',
+    'Select assistants to copy. Originals stay where they are.',
   'workspace.general.copyLobeAI.modal.selectPlaceholder': 'Select workspace or personal account...',
   'workspace.general.copyLobeAI.modal.selectTarget':
-    'You can copy to personal or workspaces that have permission to create an agent.',
-  'workspace.general.copyLobeAI.modal.success': '{{count}} agent(s) copied',
+    'You can copy to personal or workspaces that have permission to create an assistant.',
+  'workspace.general.copyLobeAI.modal.success': '{{count}} assistant(s) copied',
   'workspace.general.copyLobeAI.modal.backgroundCopy':
-    'Chat history is large, so it keeps copying in the background. The agents are ready to use now; topics light up one by one as they finish.',
-  'workspace.general.copyLobeAI.modal.title': 'Copy agents',
-  'workspace.general.copyLobeAI.modal.untitledAgent': 'Untitled agent',
+    'Chat history is large, so it keeps copying in the background. The assistants are ready to use now; topics light up one by one as they finish.',
+  'workspace.general.copyLobeAI.modal.title': 'Copy assistants',
+  'workspace.general.copyLobeAI.modal.untitledAgent': 'Untitled assistant',
   'workspace.general.copyAgentGroups.modal.back': 'Back',
   'workspace.general.copyAgentGroups.modal.backgroundCopy':
-    'Chat history is large, so it keeps copying in the background. The agent group is ready to use now; topics light up one by one as they finish.',
+    'Chat history is large, so it keeps copying in the background. The assistant group is ready to use now; topics light up one by one as they finish.',
   'workspace.general.copyAgentGroups.modal.continue': 'Continue',
   'workspace.general.copyAgentGroups.modal.copyOptions.config.desc':
-    'Required. Copies group metadata, members, member roles, and agent profiles.',
-  'workspace.general.copyAgentGroups.modal.copyOptions.config.title': 'Agent group configuration',
+    'Required. Copies group metadata, members, member roles, and assistant profiles.',
+  'workspace.general.copyAgentGroups.modal.copyOptions.config.title':
+    'Assistant group configuration',
   'workspace.general.copyAgentGroups.modal.copyOptions.history.desc':
     'Optional. Copies selected groups’ topics and messages into the new groups.',
   'workspace.general.copyAgentGroups.modal.copyOptions.history.title': 'Topics and messages',
@@ -3915,22 +3921,22 @@ When I am ___, I need ___
   'workspace.general.copyAgentGroups.modal.copyOptions.required': 'Selected by default',
   'workspace.general.copyAgentGroups.modal.copyOptions.title': 'Copy options',
   'workspace.general.copyAgentGroups.modal.copyOptions.unsupported': 'Unavailable',
-  'workspace.general.copyAgentGroups.modal.create': 'Copy {{count}} agent group(s)',
+  'workspace.general.copyAgentGroups.modal.create': 'Copy {{count}} assistant group(s)',
   'workspace.general.copyAgentGroups.modal.done': 'Done',
-  'workspace.general.copyAgentGroups.modal.failed': 'Failed to copy agent groups',
+  'workspace.general.copyAgentGroups.modal.failed': 'Failed to copy assistant groups',
   'workspace.general.copyAgentGroups.modal.goToTarget': 'Go to {{target}}',
-  'workspace.general.copyAgentGroups.modal.loadFailed': 'Failed to load agent groups',
-  'workspace.general.copyAgentGroups.modal.noGroups': 'No agent groups available to copy',
-  'workspace.general.copyAgentGroups.modal.selectGroups': 'Select agent groups to copy.',
+  'workspace.general.copyAgentGroups.modal.loadFailed': 'Failed to load assistant groups',
+  'workspace.general.copyAgentGroups.modal.noGroups': 'No assistant groups available to copy',
+  'workspace.general.copyAgentGroups.modal.selectGroups': 'Select assistant groups to copy.',
   'workspace.general.copyAgentGroups.modal.selectPlaceholder':
     'Select workspace or personal account...',
   'workspace.general.copyAgentGroups.modal.selectTarget':
-    'You can copy to personal or workspaces that have permission to create an agent group.',
+    'You can copy to personal or workspaces that have permission to create an assistant group.',
   'workspace.general.copyAgentGroups.modal.selected': 'selected',
-  'workspace.general.copyAgentGroups.modal.selectedGroup': 'Agent group to copy.',
-  'workspace.general.copyAgentGroups.modal.success': '{{count}} agent group(s) copied',
-  'workspace.general.copyAgentGroups.modal.title': 'Copy agent groups',
-  'workspace.general.copyAgentGroups.modal.untitledGroup': 'Untitled agent group',
+  'workspace.general.copyAgentGroups.modal.selectedGroup': 'Assistant group to copy.',
+  'workspace.general.copyAgentGroups.modal.success': '{{count}} assistant group(s) copied',
+  'workspace.general.copyAgentGroups.modal.title': 'Copy assistant groups',
+  'workspace.general.copyAgentGroups.modal.untitledGroup': 'Untitled assistant group',
   'workspace.general.transferPrimary.cta': 'Transfer ownership',
   'workspace.general.transferPrimary.description':
     'Transfer the owner role and billing responsibility to an admin in this workspace.',
@@ -3954,7 +3960,7 @@ When I am ___, I need ___
   'workspace.general.role.label': 'Your role',
   'workspace.general.save': 'Save',
   'workspace.general.scenarios.description':
-    'Pick the areas this workspace is mainly used for. We will recommend relevant agents based on your selection.',
+    'Pick the areas this workspace is mainly used for. We will recommend relevant assistants based on your selection.',
   'workspace.general.scenarios.hint': 'You can adjust these any time.',
   'workspace.general.scenarios.title': 'Scenarios',
   'workspace.general.subtitle': 'Manage your workspace name, URL, avatar and other settings',
@@ -4151,7 +4157,7 @@ When I am ___, I need ___
   'workspace.waitlistPage.submit': 'Join the waitlist',
   'workspace.waitlistPage.submitFailed': 'Failed to submit. Please try again.',
   'workspace.waitlistPage.submitHint': "We'll email you as soon as your access is approved.",
-  'workspace.waitlistPage.subtitle': 'Members, agents, and knowledge in one shared space.',
+  'workspace.waitlistPage.subtitle': 'Members, assistants, and knowledge in one shared space.',
   'workspace.waitlistPage.teamSizeLabel': 'How many people',
   'workspace.waitlistPage.teamSizeOption.1': 'Just me for now',
   'workspace.waitlistPage.teamSizeOption.2-10': '2–10',
@@ -4341,7 +4347,7 @@ When I am ___, I need ___
   'workspace.wizard.step1.features.admin': 'Centralized billing & admin controls',
   'workspace.wizard.step1.features.collaboration': 'Invite members to one shared workspace',
   'workspace.wizard.step1.features.roles': 'Roles & permissions',
-  'workspace.wizard.step1.features.sharedAssets': 'Shared agents, files & knowledge bases',
+  'workspace.wizard.step1.features.sharedAssets': 'Shared assistants, files & knowledge bases',
   'workspace.wizard.step1.features.sharedCredits': 'Shared team usage pool',
   'workspace.wizard.step1.formSubtitle': 'Give your workspace a name and URL.',
   'workspace.wizard.step1.formTitle': 'Setup your workspace',
@@ -4364,7 +4370,7 @@ When I am ___, I need ___
   'workspace.wizard.step1.slug.required': 'Workspace URL is required',
   'workspace.wizard.step1.slug.taken': 'This URL is already taken',
   'workspace.wizard.step1.slug.useSuggestion': 'Use "{{slug}}"',
-  'workspace.wizard.step1.subtitle': 'Unlock agent collaboration with your teammates',
+  'workspace.wizard.step1.subtitle': 'Unlock assistant collaboration with your teammates',
   'workspace.wizard.step1.title': 'Workspace details',
   'workspace.wizard.step2.billing.basicSummary': 'Up to 3 members · free',
   'workspace.wizard.step2.billing.freeSummary': 'Up to 3 members · free',
@@ -4416,7 +4422,8 @@ When I am ___, I need ___
   'workspace.wizard.step2.features.business.auditLog': 'Audit logs',
   'workspace.wizard.step2.features.pro.adminControls': 'Centralized billing and role management',
   'workspace.wizard.step2.features.pro.apiKey': 'Workspace API keys',
-  'workspace.wizard.step2.features.pro.collaboration': 'Invite members · share agents and files',
+  'workspace.wizard.step2.features.pro.collaboration':
+    'Invite members · share assistants and files',
   'workspace.wizard.step2.features.pro.memberBudget': 'Per-member budget control',
   'workspace.wizard.step2.features.pro.onDemand':
     'On-demand usage · Auto top-up (${{price}} per $1 of balance)',
@@ -4479,7 +4486,7 @@ When I am ___, I need ___
     'Only the workspace owner can delete this workspace. Transfer ownership first if needed.',
   // Not a role gate: the agent's author reserved topic sharing on the Permission page.
   'workspace.permission.topicShareRestricted':
-    'This agent only lets its creator and workspace owners share topics. Ask them if you need a link.',
+    'This assistant only lets its creator and workspace owners share topics. Ask them if you need a link.',
   'workspace.onboarding.title': 'Set up your workspace',
   'workspace.onboarding.stepLabel': 'Step {{current}} of {{total}}',
   'workspace.onboarding.skip': 'Skip',
@@ -4488,14 +4495,14 @@ When I am ___, I need ___
   'workspace.onboarding.finish': 'Finish',
   'workspace.onboarding.skipConfirm.title': 'Skip workspace setup?',
   'workspace.onboarding.skipConfirm.description':
-    'You can always customize LobeAI and add agents later in workspace settings.',
+    'You can always customize LobeAI and add assistants later in workspace settings.',
   'workspace.onboarding.skipConfirm.ok': 'Skip',
   'workspace.onboarding.skipConfirm.cancel': 'Continue setup',
   'workspace.onboarding.skipFailed': "Couldn't skip setup. Please try again.",
   'workspace.onboarding.toast.saved': 'Saved',
   'workspace.onboarding.toast.failed': 'Could not save. Please try again.',
   'workspace.onboarding.toast.installAgentsFailed':
-    "Couldn't add the selected agents. You can install them later from the marketplace.",
+    "Couldn't add the selected assistants. You can install them later from the marketplace.",
   'workspace.onboarding.step1.heading': 'Personalize LobeAI',
   'workspace.onboarding.step1.subtitle':
     'Give your workspace assistant an identity your team will recognize.',
@@ -4526,7 +4533,7 @@ When I am ___, I need ___
   'workspace.onboarding.step2.sentence.2': 'Which areas should I prioritize for your team?',
   'workspace.onboarding.step2.sentence.3': "Pick a few — I'll recommend matching teammates :)",
   'workspace.onboarding.step2.subtitle':
-    "Pick one or more — we'll suggest starter agents to match. You can change this later.",
+    "Pick one or more — we'll suggest starter assistants to match. You can change this later.",
   'workspace.onboarding.step2.scenario.business': 'Business & strategy',
   'workspace.onboarding.step2.scenario.coding': 'Programming & development',
   'workspace.onboarding.step2.scenario.creator': 'Creator economy',
@@ -4544,11 +4551,11 @@ When I am ___, I need ___
   'workspace.onboarding.step2.scenario.product': 'Product & management',
   'workspace.onboarding.step2.scenario.sales': 'Sales & customer relations',
   'workspace.onboarding.step2.scenario.writing': 'Content creation',
-  'workspace.onboarding.step3.heading': 'Add a few agents to your workspace',
+  'workspace.onboarding.step3.heading': 'Add a few assistants to your workspace',
   'workspace.onboarding.step3.subtitle': 'Pick a few to start — discover more anytime.',
   'workspace.onboarding.step3.categoryAll': 'All',
   'workspace.onboarding.step3.skipInstall': "Don't install any",
-  'workspace.onboarding.step3.installed': 'Added {{count}} agent(s) to your workspace',
+  'workspace.onboarding.step3.installed': 'Added {{count}} assistant(s) to your workspace',
   'workspace.onboarding.step3.empty': 'No recommendations available right now.',
   'workspace.onboarding.step4Invite.addMore': 'Add another email',
   'workspace.onboarding.step4Invite.currentTeam.heading': 'Your team so far',
@@ -4578,7 +4585,7 @@ When I am ___, I need ___
   'workspace.onboarding.flow.summary.maxSeats': 'Up to {{count}} members',
   'workspace.onboarding.flow.welcome.title': 'Welcome to {{name}} 👋',
   'workspace.onboarding.flow.welcome.description':
-    "I'm your team's agent steward. In the next few steps we'll connect your work apps, hire a team assistant and invite members, so agents become part of how your team works.",
+    "I'm your team's assistant steward. In the next few steps we'll connect your work apps, hire a team assistant and invite members, so assistants become part of how your team works.",
   'workspace.onboarding.flow.welcome.adminOnly':
     'Only admins see this setup. Members who join later use the configured workspace right away.',
   'workspace.onboarding.flow.connectApps.title': "Connect your team's work apps",
@@ -4673,7 +4680,8 @@ When I am ___, I need ___
   'workspace.onboarding.flow.channels.highlight': 'and anyone can hand me work.',
   'workspace.onboarding.flow.channels.showMore': 'More IM bots ({{count}})',
   'workspace.onboarding.flow.channels.showLess': 'Show less',
-  'workspace.onboarding.flow.channels.more': 'You can change IM bots anytime in Agent → IM Bots.',
+  'workspace.onboarding.flow.channels.more':
+    'You can change IM bots anytime in Assistant → IM Bots.',
   'workspace.onboarding.flow.channels.connect.back': 'Back to list',
   'workspace.onboarding.flow.channels.connect.category': 'IM bot',
   'workspace.onboarding.flow.channels.connect.description':
@@ -4692,7 +4700,7 @@ When I am ___, I need ___
   'workspace.onboarding.flow.channels.connect.attempt': 'Attempt {{count}}',
   'workspace.onboarding.flow.channels.connect.connectedTitle': '{{name}} connected',
   'workspace.onboarding.flow.channels.connect.connectedDesc':
-    'Members can now @{{name}} in your group to hand off work. Change it anytime in Agent → IM Bots.',
+    'Members can now @{{name}} in your group to hand off work. Change it anytime in Assistant → IM Bots.',
   'workspace.onboarding.flow.channels.connect.edit': 'Edit credentials',
   'workspace.onboarding.flow.channels.connect.failedTitle': "Couldn't connect {{name}}",
   'workspace.onboarding.flow.channels.connect.errorCode': 'Error code: {{code}}',
@@ -4738,13 +4746,13 @@ When I am ___, I need ___
   'workspace.onboarding.step4.subtitle':
     'Your workspace is set up. Jump in and start collaborating with your team.',
   'workspace.onboarding.step4.subtitleWithAgents':
-    '{{count}} agent(s) ready to help. Jump in and start collaborating with your team.',
+    '{{count}} assistant(s) ready to help. Jump in and start collaborating with your team.',
   'workspace.onboarding.step4.marketProfileNudge':
-    "We've set up a Community profile for <strong>{{name}}</strong> so workspace agents can be installed. <cta>Customize it in the Marketplace</cta>.",
+    "We've set up a Community profile for <strong>{{name}}</strong> so workspace assistants can be installed. <cta>Customize it in the Marketplace</cta>.",
   'workspace.onboarding.step4.marketProfileAdjust':
     "We've automatically created a Community profile for your workspace. <cta>Adjust it in the Marketplace</cta>.",
   'workspace.onboarding.step4.marketProfileCreate':
-    "We couldn't set up your Community profile automatically. <cta>Create one in the Marketplace</cta> so workspace agents can be shared.",
+    "We couldn't set up your Community profile automatically. <cta>Create one in the Marketplace</cta> so workspace assistants can be shared.",
   'workspace.onboarding.step4.cta': 'Enter workspace',
   'workspaceSetting.breadcrumb.settings': 'Settings',
   'workspaceSetting.devices.connectTitlePrivate': 'Add private device',
@@ -4767,29 +4775,29 @@ When I am ___, I need ___
     'Only the member who enrolled this device, a workspace owner or an admin can rename or remove it.',
   'workspaceSetting.devices.unknownEnroller': 'an unknown member',
   'workspaceSetting.group.admin': 'Admin',
-  'workspaceSetting.group.agent': 'Agent',
+  'workspaceSetting.group.agent': 'Assistant',
   'workspaceSetting.group.workspace': 'Workspace',
   'workspaceSetting.labels.actions.archive': 'Archive',
   'workspaceSetting.labels.actions.create': 'New label',
   'workspaceSetting.labels.actions.unarchive': 'Restore',
   'workspaceSetting.labels.archive.desc':
-    'This label will no longer be available to apply to agents. Agents with the label already applied will remain unchanged.',
+    'This label will no longer be available to apply to assistants. Assistants with the label already applied will remain unchanged.',
   'workspaceSetting.labels.archive.success': 'Label archived',
   'workspaceSetting.labels.archive.title': 'Archive "{{name}}"?',
   'workspaceSetting.labels.archivedEmpty': 'No archived labels',
   'workspaceSetting.labels.columns.created': 'Created',
   'workspaceSetting.labels.columns.description': 'Description',
   'workspaceSetting.labels.columns.name': 'Name',
-  'workspaceSetting.labels.columns.usage': 'Agents',
+  'workspaceSetting.labels.columns.usage': 'Assistants',
   'workspaceSetting.labels.delete.archiveHint':
     'To prevent future application of this label, archive the label instead.',
   'workspaceSetting.labels.delete.confirmHint': 'To confirm, type "delete" below:',
   'workspaceSetting.labels.delete.desc': 'Deletion cannot be undone.',
   'workspaceSetting.labels.delete.descUsed':
-    'This label will be removed from {{count}} agents. Deletion cannot be undone.',
+    'This label will be removed from {{count}} assistants. Deletion cannot be undone.',
   'workspaceSetting.labels.delete.success': 'Label deleted',
   'workspaceSetting.labels.delete.title': 'Delete the label "{{name}}"?',
-  'workspaceSetting.labels.empty': 'No labels yet. Create one to organize your agents.',
+  'workspaceSetting.labels.empty': 'No labels yet. Create one to organize your assistants.',
   'workspaceSetting.labels.filterEmpty': 'No labels match the filter',
   'workspaceSetting.labels.filterPlaceholder': 'Filter by name...',
   'workspaceSetting.labels.loadFailed': "Couldn't load labels",
@@ -4806,7 +4814,7 @@ When I am ___, I need ___
   'workspaceSetting.labels.scope.archived': 'Archived',
   'workspaceSetting.labels.scope.personal': 'Personal',
   'workspaceSetting.labels.scope.workspace': 'Workspace',
-  'workspaceSetting.labels.usage': '{{count}} agents',
+  'workspaceSetting.labels.usage': '{{count}} assistants',
   'workspaceSetting.tab.auditLog': 'Audit logs',
   'workspaceSetting.tab.general': 'General',
   'workspaceSetting.tab.labels': 'Labels',
@@ -4938,18 +4946,19 @@ When I am ___, I need ___
     'Show what you produced as a Work card under your reply, such as an image collection or a published link',
   'tools.builtins.lobe-webhook.title': 'Webhooks',
   'tools.builtins.lobe-webhook.description':
-    'Manage the custom webhooks of this agent: create a URL other systems call to run it, then test, pause or delete it',
+    'Manage the custom webhooks of this assistant: create a URL other systems call to run it, then test, pause or delete it',
   'tools.builtins.lobe-agent-builder.description':
-    'Configure agent metadata, model settings, plugins, and the system prompt',
-  'tools.builtins.lobe-agent-builder.title': 'Agent builder',
+    'Configure assistant metadata, model settings, plugins, and the system prompt',
+  'tools.builtins.lobe-agent-builder.title': 'Assistant builder',
   'tools.builtins.lobe-agent-documents.description':
-    'Manage agent-scoped documents (list, create, read, edit, remove, rename) and load rules. Not for your uploaded files — see knowledge base for those.',
+    'Manage assistant-scoped documents (list, create, read, edit, remove, rename) and load rules. Not for your uploaded files — see knowledge base for those.',
   'tools.builtins.lobe-agent-documents.title': 'Documents',
-  'tools.builtins.lobe-agent-management.description': 'Create, manage, and orchestrate AI agents',
-  'tools.builtins.lobe-agent-management.title': 'Agent management',
+  'tools.builtins.lobe-agent-management.description':
+    'Create, manage, and orchestrate AI assistants',
+  'tools.builtins.lobe-agent-management.title': 'Assistant management',
   'tools.builtins.lobe-agent.description':
-    'Built-in Lobe Agent capabilities: plan and todo management, sub-agent dispatch, and multimodal media analysis',
-  'tools.builtins.lobe-agent.title': 'Lobe Agent',
+    'Built-in Lobe Assistant capabilities: plan and todo management, sub-agent dispatch, and multimodal media analysis',
+  'tools.builtins.lobe-agent.title': 'Lobe Assistant',
   'tools.builtins.lobe-brief.description':
     'Report progress, deliver results, and request user decisions',
   'tools.builtins.lobe-brief.title': 'Brief tools',
@@ -4958,7 +4967,7 @@ When I am ___, I need ___
   'tools.builtins.lobe-creds.title': 'Credentials',
   'tools.builtins.lobe-group-agent-builder.description':
     'Configure group metadata, members, and shared content for multi-agent groups',
-  'tools.builtins.lobe-group-agent-builder.title': 'Group agent builder',
+  'tools.builtins.lobe-group-agent-builder.title': 'Group assistant builder',
   'tools.builtins.lobe-group-management.description':
     'Orchestrate and manage multi-agent group conversations',
   'tools.builtins.lobe-group-management.title': 'Group management',
@@ -4981,10 +4990,10 @@ When I am ___, I need ___
     'Manage connections to your desktop devices. List online devices, activate a device for remote operations, and check connection status.',
   'tools.builtins.lobe-remote-device.title': 'Remote device',
   'tools.builtins.lobe-skill-store.description':
-    'Browse and install agent skills from the LobeHub marketplace. Use this when you need extended capabilities or want to install a specific skill.',
+    'Browse and install assistant skills from the LobeHub marketplace. Use this when you need extended capabilities or want to install a specific skill.',
   'tools.builtins.lobe-skill-store.title': 'Skill store',
   'tools.builtins.builtin-skills.description':
-    "Activate and use reusable skill packages, and write this agent's own skills",
+    "Activate and use reusable skill packages, and write this assistant's own skills",
   'tools.builtins.builtin-skills.title': 'Skills',
   'tools.builtins.builtin-dashboard.description':
     'Build live monitoring widgets from sandboxed scripts, preview them with real data and put them on dashboards',
@@ -5003,25 +5012,25 @@ When I am ___, I need ___
   'tools.builtins.lobe-image-generation.description':
     'Generate images through LobeHub providers when the current chat model has no native image output.',
   'tools.builtins.lobe-image-generation.readme':
-    'Opt-in image generation for models without native image output. Enable this tool to use it in chat or agent mode; disable it to avoid exposing the tool.',
+    'Opt-in image generation for models without native image output. Enable this tool to use it in chat or assistant mode; disable it to avoid exposing the tool.',
   'tools.builtins.lobe-image-generation.title': 'Image generation',
   'tools.builtins.lobe-video-generation.description':
     'Generate videos through LobeHub providers from text or reference images.',
   'tools.builtins.lobe-video-generation.readme':
-    'Opt-in video generation. Enable this tool to use it in chat or agent mode; disable it to avoid exposing the tool.',
+    'Opt-in video generation. Enable this tool to use it in chat or assistant mode; disable it to avoid exposing the tool.',
   'tools.builtins.lobe-video-generation.title': 'Video generation',
   // ===== Builtin Agent Skills =====
   'tools.builtins.find-skills.description':
-    'Helps users discover and install agent skills when they ask "how do I do X", "find a skill for X", or want to extend capabilities',
+    'Helps users discover and install assistant skills when they ask "how do I do X", "find a skill for X", or want to extend capabilities',
   'tools.builtins.find-skills.title': 'Find skills',
   'tools.builtins.lobe-computer-use.title': 'Computer use',
   'tools.builtins.lobe-computer-use.description':
     'Use desktop applications, interact with controls, and capture the screen.',
   'tools.builtins.lobe-agent-browser.description':
-    'Browser automation CLI for AI agents. Use when tasks involve website or Electron interaction such as navigation, form filling, clicking, screenshot capture, scraping data, login flows, and end-to-end app testing.',
-  'tools.builtins.lobe-agent-browser.title': 'Agent Browser',
+    'Browser automation CLI for AI assistants. Use when tasks involve website or Electron interaction such as navigation, form filling, clicking, screenshot capture, scraping data, login flows, and end-to-end app testing.',
+  'tools.builtins.lobe-agent-browser.title': 'Assistant Browser',
   'tools.builtins.lobehub.description':
-    'Manage the LobeHub platform via CLI — knowledge bases, memory, agents, files, search, generation, and more.',
+    'Manage the LobeHub platform via CLI — knowledge bases, memory, assistants, files, search, generation, and more.',
   'tools.builtins.lobehub.title': 'LobeHub',
   'tools.builtins.task.description':
     'Task management and execution — create, track, review, and complete tasks via CLI.',
@@ -5030,7 +5039,7 @@ When I am ___, I need ___
   'tools.builtins.notInstalled': 'Not installed',
   'tools.builtins.uninstall': 'Uninstall',
   'tools.builtins.uninstallConfirm.desc':
-    'Are you sure you want to uninstall {{name}}? This connector will be removed from the current agent.',
+    'Are you sure you want to uninstall {{name}}? This connector will be removed from the current assistant.',
   'tools.builtins.uninstallConfirm.title': 'Uninstall {{name}}',
   'tools.builtins.uninstalled': 'Uninstalled',
   'tools.composio.addServer': 'Add server',
@@ -5279,7 +5288,7 @@ When I am ___, I need ___
 
   'tools.notInstalled': 'Not installed',
   'tools.notInstalledWarning':
-    'This tool is not currently installed, which may affect agent functionality.',
+    'This tool is not currently installed, which may affect assistant functionality.',
   'tools.picker.disabled': 'This model does not support tool calling.',
   'tools.picker.management': 'Manage tools',
   'tools.picker.emptyGroup': 'No tools in this group',
@@ -5295,7 +5304,7 @@ When I am ___, I need ___
   'tools.plugins.store': 'Add skill',
   'tools.privateConnector.tag': 'Private',
   'tools.privateConnector.tooltip':
-    'Your private connector: only you can see it, and only your private agents load it.',
+    'Your private connector: only you can see it, and only your private assistants load it.',
   'tools.search': 'Search skills...',
   'tools.status.disabled': 'Disabled',
   'tools.status.enabled': 'Enabled',
@@ -5411,7 +5420,7 @@ When I am ___, I need ___
     'Use a JSON object with a string value for every variable, such as {"NODE_ENV":"production"}.',
   'environments.form.rawInvalid': 'Line {{line}} is not KEY=value',
   'environments.form.removeEnv': 'Remove variable',
-  'environments.form.internetAccess': 'Agent internet access',
+  'environments.form.internetAccess': 'Assistant internet access',
   'environments.form.internetAccessHint':
     'Setup always has network access. This controls the conversation itself.',
   'environments.form.saved': 'Saved',
@@ -5461,15 +5470,15 @@ When I am ___, I need ___
   'environments.form.exclude': 'Regenerable paths',
   'environments.form.excludeHint':
     'One per line, relative to the copy. Listing a path says it can be rebuilt, so it is kept apart from your work and may be discarded to reclaim space. Anything named here that cannot be rebuilt is work you can lose.',
-  'environments.form.filesDesc': 'What this folder is called and what it holds for the agent.',
+  'environments.form.filesDesc': 'What this folder is called and what it holds for the assistant.',
   'environments.kind.code': 'Code',
   'environments.kind.codeDesc':
-    'Clone a repository, set variables and run setup before the agent starts.',
+    'Clone a repository, set variables and run setup before the assistant starts.',
   'environments.kind.files': 'Files',
   'environments.kind.filesDesc':
-    'Upload files for an agent to work on. Ready as soon as it is created.',
+    'Upload files for an assistant to work on. Ready as soon as it is created.',
   'environments.kind.filesHint':
-    'A folder you upload files to for an agent to work on. Nothing is cloned or installed, so there is no build — it is ready the moment it is created.',
+    'A folder you upload files to for an assistant to work on. Nothing is cloned or installed, so there is no build — it is ready the moment it is created.',
   'environments.kind.label': 'Type',
   'environments.meta.creatorTooltip': 'Created by {{name}}',
   'environments.meta.unknownCreator': 'Unknown',
@@ -5762,11 +5771,11 @@ When I am ___, I need ___
   'environments.instances.rebuildPersonalTagHint': 'Hidden on the public drive and no longer used.',
   'subscriptionAccounts.actions.rename': 'Rename',
   'subscriptionAccounts.actions.viewDetails': 'Details',
-  'subscriptionAccounts.activeRuns.empty': 'No agent is using this account right now.',
-  'subscriptionAccounts.activeRuns.loadFailed': "Couldn't load the agents using this account.",
+  'subscriptionAccounts.activeRuns.empty': 'No assistant is using this account right now.',
+  'subscriptionAccounts.activeRuns.loadFailed': "Couldn't load the assistants using this account.",
   'subscriptionAccounts.activeRuns.running': 'Running',
-  'subscriptionAccounts.activeRuns.title': 'Agents using it now',
-  'subscriptionAccounts.activeRuns.untitledAgent': 'Untitled agent',
+  'subscriptionAccounts.activeRuns.title': 'Assistants using it now',
+  'subscriptionAccounts.activeRuns.untitledAgent': 'Untitled assistant',
   'subscriptionAccounts.activeRuns.untitledTopic': 'Untitled topic',
   'subscriptionAccounts.activeRuns.waiting': 'Waiting',
   'subscriptionAccounts.filterEmpty': 'No account matches the filter.',
@@ -5827,13 +5836,13 @@ When I am ___, I need ___
   'subscriptionAccounts.updateFailed': "Couldn't update the account. Try again.",
   'subscriptionAccounts.visibility.privateAction': 'Make private',
   'subscriptionAccounts.visibility.privateConfirm.desc':
-    "Only you will see it. Other members' agents stop drawing on its quota.",
+    "Only you will see it. Other members' assistants stop drawing on its quota.",
   'subscriptionAccounts.visibility.privateConfirm.title': 'Make this account private?',
   'subscriptionAccounts.visibility.privateDone':
     'Made private. Only you can see it now; it shows a lock in the list.',
   'subscriptionAccounts.visibility.publicAction': 'Share with workspace',
   'subscriptionAccounts.visibility.publicConfirm.desc':
-    'Every member will see it, and their agents can draw on its quota. You can make it private again from the same menu.',
+    'Every member will see it, and their assistants can draw on its quota. You can make it private again from the same menu.',
   'subscriptionAccounts.visibility.publicConfirm.title': 'Share this account with the workspace?',
   'subscriptionAccounts.visibility.publicDone':
     'Shared. Everyone in this workspace can use it now.',
@@ -5864,35 +5873,35 @@ When I am ___, I need ___
   'taskLabels.form.noGroup': 'No group',
   'taskLabels.groupBadge': 'Group',
   'taskLabels.loadFailed': 'Failed to load labels',
-  'taskLabels.tabs.agent': 'Agent labels',
+  'taskLabels.tabs.agent': 'Assistant labels',
   'taskLabels.tabs.task': 'Task labels',
   'taskLabels.usage': '{{count}} tasks',
   'taskLabels.actions.more': 'More actions',
   'tab.automations': 'Automations',
   'webhooks.empty.desc':
-    'Open an agent and go to Agent profile → Webhook to create one. Every agent’s webhooks are listed here.',
+    'Open an assistant and go to its profile → Webhook to create one. Every assistant’s webhooks are listed here.',
   'webhooks.empty.title': 'No webhooks yet',
   'webhooks.desc':
-    'URLs any outside system can call to run an agent with what it sent. Each call uses credits. To create one, open an agent and go to Agent profile → Webhook.',
+    'URLs any outside system can call to run an assistant with what it sent. Each call uses credits. To create one, open an assistant and go to its profile → Webhook.',
   'automations.actions.more': 'More actions',
   'settingsSearch.tabKeywords.webhooks': 'webhooks, webhook url, callback, http trigger',
   'tab.webhooks': 'Webhooks',
   'settingsSearch.tabKeywords.automations': 'automations, events, event subscriptions, triggers',
   'automations.desc':
-    'Connector events your agents subscribed to. Each event runs the agent and uses credits. If events stop arriving, Check confirms the subscription with the connector and resumes paused delivery.',
+    'Connector events your assistants subscribed to. Each event runs the assistant and uses credits. If events stop arriving, Check confirms the subscription with the connector and resumes paused delivery.',
   'automations.descWorkspace':
-    'Connector events the agents in this workspace subscribed to. Each event runs the agent and uses credits. If events stop arriving, Check confirms the subscription with the connector and resumes paused delivery. Only the member who set one up or a workspace admin can check or delete it.',
+    'Connector events the assistants in this workspace subscribed to. Each event runs the assistant and uses credits. If events stop arriving, Check confirms the subscription with the connector and resumes paused delivery. Only the member who set one up or a workspace admin can check or delete it.',
   'automations.descAgent':
-    'Connector events this agent subscribed to. Each event runs the agent and uses credits. If events stop arriving, Check confirms the subscription with the connector and resumes paused delivery.',
+    'Connector events this assistant subscribed to. Each event runs the assistant and uses credits. If events stop arriving, Check confirms the subscription with the connector and resumes paused delivery.',
   'automations.columns.subscription': 'Subscription',
   'automations.columns.status': 'Status',
-  'automations.columns.target': 'Agent & topic',
+  'automations.columns.target': 'Assistant & topic',
   'automations.columns.topic': 'Topic',
   'automations.columns.lastDelivery': 'Last event',
   'automations.source.moreArgs': '{{text}} +{{count}}',
   'automations.untitledTopic': 'Untitled topic',
   'automations.error.channel_unavailable':
-    "Couldn't post the last result to the channel: the agent or its creator is no longer a member, or the channel was archived.",
+    "Couldn't post the last result to the channel: the assistant or its creator is no longer a member, or the channel was archived.",
   'automations.target.channel': 'Posts to {{channel}}',
   'automations.target.channelHidden': "Posts to a channel you're not in",
   'automations.target.channelThread': 'Posts to a thread in {{channel}}: {{thread}}',
@@ -5918,9 +5927,9 @@ When I am ___, I need ___
   'automations.error.wake_cap':
     'Events arrived too often, so some runs in the last 10 minutes were skipped.',
   'automations.error.insufficient_budget':
-    'Not enough credits to run the agent. Later events run once you top up.',
+    'Not enough credits to run the assistant. Later events run once you top up.',
   'automations.error.reconnectToResubscribe':
-    'Access was revoked and the subscription ended. Reconnect the connector, then delete this subscription and ask the agent to subscribe again.',
+    'Access was revoked and the subscription ended. Reconnect the connector, then delete this subscription and ask the assistant to subscribe again.',
   'automations.error.event_unavailable':
     'The connector no longer offers this event, so the subscription ended.',
   'automations.error.server_unreachable': "Could not reach the connector's server.",
@@ -5936,7 +5945,7 @@ When I am ___, I need ___
   'automations.rename.done': 'Renamed',
   'automations.rename.failed': "Couldn't rename it. Try again.",
   'automations.rename.hint':
-    'Only people see this name; the agent keeps using its identifier. Leave it empty to show "{{fallback}}".',
+    'Only people see this name; the assistant keeps using its identifier. Leave it empty to show "{{fallback}}".',
   'automations.rename.ok': 'Save',
   'automations.rename.title': 'Rename automation',
   'automations.actions.noPermission':
@@ -5949,14 +5958,14 @@ When I am ___, I need ___
   'automations.check.failed': "Couldn't finish the check. Try again",
   'automations.delete.title': 'Delete this subscription?',
   'automations.delete.content':
-    '{{event}} events from {{connector}} will no longer run "{{agent}}". To get them again, ask the agent to subscribe in a conversation.',
+    '{{event}} events from {{connector}} will no longer run "{{agent}}". To get them again, ask the assistant to subscribe in a conversation.',
   'automations.delete.ok': 'Delete',
   'automations.delete.cancel': 'Cancel',
   'automations.delete.failed': "Couldn't delete the subscription. Try again",
   'automations.delete.alreadyGone': 'This subscription was already removed',
   'automations.empty.title': 'No automations yet',
   'automations.empty.desc':
-    'Ask an agent to keep an eye on a connector for you, like "Tell me when CI fails on this PR". Subscriptions you approve show up here.',
+    'Ask an assistant to keep an eye on a connector for you, like "Tell me when CI fails on this PR". Subscriptions you approve show up here.',
   'creds.file.uploadFailedRetry': 'File upload failed. Check the file and try again.',
   'devices.share.failedRetry':
     "Couldn't share this device to {{name}}. Make sure the device is online, then try again.",

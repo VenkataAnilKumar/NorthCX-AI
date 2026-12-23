@@ -347,8 +347,8 @@ describe('validateCanvasProject · text components', () => {
     );
 
     expect(issues).toHaveLength(1);
-    expect(issues[0]).toMatchObject({ file: 'index.html', line: 6, rule: 'invalid-diagram' });
-    expect(issues[0].message).toContain('Parse error on line 6');
+    expect(issues[0]).toMatchObject({ file: 'index.html', line: 5, rule: 'invalid-diagram' });
+    expect(issues[0].message).toContain('Parse error on line 5');
   });
 
   it('rejects text that is not a diagram', () => {

@@ -53,9 +53,9 @@ export default {
   'consent.redirectUri': 'You will be redirected to after successful authorization',
   'consent.redirecting': 'Authorization successful, redirecting...',
   'consent.scope.agent-credential-write':
-    'Set the passwords, tokens and keys your agents sign in with',
-  'consent.scope.agent-read': 'View your agents and their settings',
-  'consent.scope.agent-write': 'Create, edit and delete your agents',
+    'Set the passwords, tokens and keys your assistants sign in with',
+  'consent.scope.agent-read': 'View your assistants and their settings',
+  'consent.scope.agent-write': 'Create, edit and delete your assistants',
   'consent.scope.chat-read': 'Read your conversations, topics and messages',
   'consent.scope.chat-write': 'Send messages and manage your conversations',
   'consent.scope.eval-read': 'View your evaluations and their results',
@@ -77,7 +77,7 @@ export default {
   'consent.scope.acceptance-review':
     'Comment on this acceptance and accept or send it back from its preview page',
   'consent.scope.agent-transfer':
-    'Move your agents to another workspace or hand them to another member',
+    'Move your assistants to another workspace or hand them to another member',
   'consent.scope.artifact-publish': 'Publish HTML pages to a public link',
   'consent.scope.dashboard-read': 'View your dashboards',
   'consent.scope.dashboard-write': 'Create and arrange your dashboards',
@@ -86,7 +86,7 @@ export default {
   'consent.scope.device-read': 'View your devices and sandboxes, their files and git state',
   'consent.scope.document-read': 'Read your documents and pages',
   'consent.scope.document-write': 'Create, edit and delete your documents and pages',
-  'consent.scope.bot-read': 'View the bots connected to your agents',
+  'consent.scope.bot-read': 'View the bots connected to your assistants',
   'consent.scope.bot-write': 'Connect, configure and remove your bots, and send messages as them',
   'consent.scope.email': 'Access your email address',
   'consent.scope.generation-read': 'View your generated images, videos and audio',
@@ -98,9 +98,9 @@ export default {
   'consent.scope.offline_access': 'Allow the client to access your data',
   'consent.scope.openid': 'Authenticate using your LobeHub account',
   'consent.scope.profile': 'Access your basic profile information (name, avatar, etc.)',
-  'consent.scope.run-read': 'View your agent runs, their status and live output',
+  'consent.scope.run-read': 'View your assistant runs, their status and live output',
   'consent.scope.run-write':
-    'Control your agent runs: cancel, steer, approve tool calls and send tool results',
+    'Control your assistant runs: cancel, steer, approve tool calls and send tool results',
   'consent.scope.share-read': 'View your public share links',
   'consent.scope.share-write': 'Create and revoke public share links to your content',
   'consent.scope.sync-read': 'Read your synchronized data',

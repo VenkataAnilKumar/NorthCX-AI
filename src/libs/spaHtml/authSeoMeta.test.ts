@@ -16,7 +16,7 @@ describe('buildAuthSeoEntry', () => {
 
     expect(entry.canonicalPath).toBe('/signup');
     expect(entry.title).toBe('Create account');
-    expect(entry.description).toBe('Start your agents collaboration space');
+    expect(entry.description).toBe('Start working with your assistants');
   });
 
   it('uses hand-translated zh-CN keys', async () => {

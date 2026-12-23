@@ -6,7 +6,6 @@ import WideScreenContainer from '@/features/WideScreenContainer';
 import { RouteSkeletonChromeProvider } from '@/spa/router/routeSkeletonChrome';
 
 import { MAX_WIDTH, SCROLL_PARENT_ID } from '../../features/const';
-import Footer from './Footer';
 import Header from './Header';
 import { styles } from './style';
 
@@ -35,8 +34,6 @@ const Layout = () => {
               <Outlet />
             </RouteSkeletonChromeProvider>
           </Flexbox>
-          <div {...stylex.props(styles.spacer)} />
-          <Footer />
         </WideScreenContainer>
       </Flexbox>
     </>

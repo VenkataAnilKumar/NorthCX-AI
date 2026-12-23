@@ -40,7 +40,6 @@ import InternLMProvider from './internlm';
 import JinaProvider from './jina';
 import KimiCodingPlanProvider from './kimiCodingPlan';
 import LMStudioProvider from './lmstudio';
-import LobeBaseProvider from './lobebase';
 import LobeHubProvider from './lobehub';
 import LongCatProvider from './longcat';
 import MagpieProvider from './magpie';
@@ -243,9 +242,8 @@ const SHARED_MODEL_PROVIDER_LIST: ModelProviderCard[] = [
   AntGroupProvider,
 ];
 
-// Business builds serve hosted models through LobeHub; LobeBase is for self-hosted deployments.
 const BUSINESS_MODEL_PROVIDER_LIST = [LobeHubProvider, ...SHARED_MODEL_PROVIDER_LIST];
-const SELF_HOSTED_MODEL_PROVIDER_LIST = [LobeBaseProvider, ...SHARED_MODEL_PROVIDER_LIST];
+const SELF_HOSTED_MODEL_PROVIDER_LIST = SHARED_MODEL_PROVIDER_LIST;
 
 /**
  * Built-in providers in display order.

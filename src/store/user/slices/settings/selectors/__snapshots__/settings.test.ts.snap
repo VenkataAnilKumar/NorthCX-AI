@@ -47,8 +47,8 @@ exports[`settingsSelectors > currentSettings > should merge DEFAULT_SETTINGS and
 exports[`settingsSelectors > currentSystemAgent > should merge DEFAULT_SYSTEM_AGENT_CONFIG and s.settings.systemAgent correctly 1`] = `
 {
   "agentMeta": {
-    "model": "deepseek-flash",
-    "provider": "lobebase",
+    "model": "gpt-5.6-luna",
+    "provider": "openai",
   },
   "asr": {
     "model": "gpt-4o-mini-transcribe",
@@ -61,12 +61,12 @@ exports[`settingsSelectors > currentSystemAgent > should merge DEFAULT_SYSTEM_AG
   },
   "contextCompression": {
     "model": "gpt-5.6-luna",
-    "provider": "lobebase",
+    "provider": "openai",
   },
   "enableAutoReply": true,
   "expertise": {
-    "model": "deepseek-flash",
-    "provider": "lobebase",
+    "model": "gpt-5.6-luna",
+    "provider": "openai",
   },
   "fileEmbedding": {
     "model": "text-embedding-3-small",
@@ -75,55 +75,55 @@ exports[`settingsSelectors > currentSystemAgent > should merge DEFAULT_SYSTEM_AG
   "followUpAction": {
     "enabled": false,
     "model": "gpt-5.6-luna",
-    "provider": "lobebase",
+    "provider": "openai",
   },
   "generationTopic": {
     "model": "gpt-5.6-luna",
-    "provider": "lobebase",
+    "provider": "openai",
   },
   "goal": {
-    "model": "deepseek-flash",
-    "provider": "lobebase",
+    "model": "gpt-5.6-luna",
+    "provider": "openai",
   },
   "inputCompletion": {
     "enabled": false,
     "model": "gpt-5.6-luna",
-    "provider": "lobebase",
+    "provider": "openai",
   },
   "memoryAnalysisAgentConfig": {
     "model": "gpt-5.6-luna",
-    "provider": "lobebase",
+    "provider": "openai",
   },
   "onboardingTaskRecommender": {
     "model": "gpt-5.6-luna",
-    "provider": "lobebase",
+    "provider": "openai",
   },
   "onboardingUnderstanding": {
     "model": "gpt-5.6-luna",
-    "provider": "lobebase",
+    "provider": "openai",
   },
   "promptRewrite": {
     "enabled": true,
     "model": "gpt-5.6-luna",
-    "provider": "lobebase",
+    "provider": "openai",
   },
   "replyMessage": "Custom auto reply",
   "thread": {
     "model": "gpt-5.6-luna",
-    "provider": "lobebase",
+    "provider": "openai",
   },
   "topic": {
     "model": "gpt-5.6-luna",
-    "provider": "lobebase",
+    "provider": "openai",
   },
   "topicAutoSummary": {
     "enabled": false,
-    "model": "deepseek-flash",
-    "provider": "lobebase",
+    "model": "gpt-5.6-luna",
+    "provider": "openai",
   },
   "translation": {
     "model": "gpt-5.6-luna",
-    "provider": "lobebase",
+    "provider": "openai",
   },
   "userMemoryEmbedding": {
     "model": "text-embedding-3-small",
@@ -131,7 +131,7 @@ exports[`settingsSelectors > currentSystemAgent > should merge DEFAULT_SYSTEM_AG
   },
   "userMemoryPersonaWriter": {
     "model": "gpt-5.6-luna",
-    "provider": "lobebase",
+    "provider": "openai",
   },
   "verify": {
     "model": "glm-5.3-flash",
@@ -162,8 +162,8 @@ exports[`settingsSelectors > defaultAgent > should merge DEFAULT_AGENT and s.set
       "historyCount": 20,
       "reasoningBudgetToken": 1024,
       "searchFCModel": {
-        "model": "deepseek-flash",
-        "provider": "lobebase",
+        "model": "gpt-5.6-luna",
+        "provider": "openai",
       },
       "searchMode": "auto",
       "selfIteration": {
@@ -179,7 +179,7 @@ exports[`settingsSelectors > defaultAgent > should merge DEFAULT_AGENT and s.set
       "top_p": 1,
     },
     "plugins": [],
-    "provider": "lobebase",
+    "provider": "openai",
     "systemRole": "user",
     "tts": {
       "showAllLocaleVoice": false,
@@ -209,8 +209,8 @@ exports[`settingsSelectors > defaultAgentConfig > should merge DEFAULT_AGENT_CON
     "historyCount": 20,
     "reasoningBudgetToken": 1024,
     "searchFCModel": {
-      "model": "deepseek-flash",
-      "provider": "lobebase",
+      "model": "gpt-5.6-luna",
+      "provider": "openai",
     },
     "searchMode": "auto",
     "selfIteration": {
@@ -226,7 +226,7 @@ exports[`settingsSelectors > defaultAgentConfig > should merge DEFAULT_AGENT_CON
     "top_p": 1,
   },
   "plugins": [],
-  "provider": "lobebase",
+  "provider": "openai",
   "systemRole": "custom role",
   "tts": {
     "showAllLocaleVoice": false,

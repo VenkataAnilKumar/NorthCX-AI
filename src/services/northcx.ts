@@ -109,6 +109,8 @@ class NorthCXClientService {
   tests = () => lambdaClient.northcx.tests.query();
   updateTest = (test: NorthCXTestDefinition) => lambdaClient.northcx.updateTest.mutate(test);
 
+  changeKnowledgeSource = (source: { id: string; name: string; staleAfterDays: number | null }) =>
+    lambdaClient.northcx.changeKnowledgeSource.mutate(source);
   createKnowledgeSource = (source: { id: string; name: string; staleAfterDays?: number }) =>
     lambdaClient.northcx.createKnowledgeSource.mutate(source);
   deleteDocument = (sourceId: string, externalId: string) =>

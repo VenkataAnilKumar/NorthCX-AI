@@ -24,7 +24,7 @@ const SKILL_CURATION_SKILL_IDENTIFIER = 'skill-curation';
  * - Prompt: its own (`systemRole`), plus the `skill-curation` skill for the method.
  * - Tools: `agent-signal-skill-curator` (the curated agent's skill reads/writes), the cloud
  *   sandbox to run `lh`, and the `lobehub` skill. Custom tool mode keeps it to exactly these.
- * - Model: DeepSeek flash (`DEFAULT_MODEL`), cheap enough to read hundreds of tool calls.
+ * - Model: `DEFAULT_MODEL`, cheap enough to read hundreds of tool calls.
  */
 export const SKILL_CURATOR: BuiltinAgentDefinition = {
   persist: {

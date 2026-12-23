@@ -229,8 +229,6 @@
   "filterBy.timePeriod.title": "Plage temporelle",
   "filterBy.timePeriod.week": "7 derniers jours",
   "filterBy.timePeriod.year": "Année dernière",
-  "footer.desc": "Évoluez avec les utilisateurs d'IA du monde entier. Devenez créateur pour soumettre vos agents et compétences à la Place de marché LobeHub.",
-  "footer.title": "Partagez dès aujourd'hui votre création sur la Place de marché LobeHub",
   "fork.alreadyForked": "Vous avez déjà forké cet agent. Redirection vers votre fork...",
   "fork.failed": "Échec du fork. Veuillez réessayer.",
   "fork.forkAndChat": "Forker et discuter",
