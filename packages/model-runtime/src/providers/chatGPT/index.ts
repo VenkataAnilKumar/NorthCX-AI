@@ -8,8 +8,8 @@ import { isToolAnchoringGPTModel } from '../openai/modelId';
 const CHATGPT_CODEX_BASE_URL = 'https://chatgpt.com/backend-api/codex';
 const CHATGPT_RESPONSES_LITE_HEADER = 'x-openai-internal-codex-responses-lite';
 const CHATGPT_RESPONSES_LITE_MODEL_IDS = new Set(['gpt-5.6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra']);
-// OpenAI sees this client name and version when someone signs in with ChatGPT, and may turn away one it
-// does not know. So they stay as they were, whatever this app's own version is.
+// The version OpenAI is told when someone signs in with ChatGPT. Its Codex service may offer fewer
+// models to a lower one, so it is not this app's own version.
 const CLIENT_VERSION = '2.3.11';
 const USER_AGENT = `LobeHub/${CLIENT_VERSION}`;
 

@@ -7,9 +7,6 @@ import { describe, expect, it, vi } from 'vitest';
 import { CHIEF_AGENT_ARTWORKS } from './artwork';
 import { createAgentPersonaTab } from './PersonaTab';
 
-const LEGACY_COCO =
-  'https://chat-cloud.lobeobjects.space/dc/ops-assets/29a341b373683443f4a933026e1610357604e3e38e60f5a4c0acf44a6d851ab6.webp';
-
 describe('createAgentPersonaTab', () => {
   const tab = createAgentPersonaTab('Ready-made tiles');
   const orders = CHIEF_AGENT_ARTWORKS.find((item) => item.id === 'orders')!;
@@ -37,15 +34,6 @@ describe('createAgentPersonaTab', () => {
     expect(screen.getByRole('radio', { name: /refunds/i })).toHaveAttribute(
       'aria-checked',
       'false',
-    );
-  });
-
-  it('marks the tile that stands in for a saved upstream character', () => {
-    render(<>{tab.render(vi.fn(), LEGACY_COCO)}</>);
-
-    expect(screen.getByRole('radio', { name: /accounts/i })).toHaveAttribute(
-      'aria-checked',
-      'true',
     );
   });
 

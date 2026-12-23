@@ -4,7 +4,6 @@ import type { SidebarAgentItem } from '@northcx/types';
 import { isDefaultAgentAvatar } from '@/components/AgentAvatar';
 import { AGENT_TILE_COLORS, getAgentTileTraits } from '@/components/AgentAvatar/tile';
 import { remoteAvatarSrc } from '@/components/Avatar/fallback';
-import { replaceLegacyPersona } from '@/components/Avatar/legacyPersona';
 
 /**
  * Cover color of the agent's tile: the color its owner picked, else the one
@@ -53,7 +52,7 @@ export const coverImageSrc = (item: SidebarAgentItem): string | undefined => {
   const { avatar } = item;
   if (typeof avatar !== 'string' || isDefaultAgentAvatar(avatar)) return undefined;
 
-  return remoteAvatarSrc(replaceLegacyPersona(avatar));
+  return remoteAvatarSrc(avatar);
 };
 
 const HUE_BINS = 12;

@@ -15,7 +15,7 @@ Manage agents (AI assistants with custom configurations).
 
 ## Accounts and inbox
 
-An agent can own addresses (an Agent Mail inbox at \`@lobe.id\`, or a login the
+An agent can own addresses (an Agent Mail inbox, or a login the
 user mounts) and receive mail on them.
 
 - \`lh agent account list [agentId] [--all] [-k <kind>] [--json]\` - List accounts (credentials are never returned)

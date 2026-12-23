@@ -35,7 +35,7 @@ Inspect the current `Dockerfile` and any deployment templates that already expos
 
 - Add a cover or screenshots when they help users complete setup, following neighboring docs. There is no fixed screenshot quota.
 - Capture real, current UI with credentials, personal data, and account identifiers removed or hidden before sharing. Use unmistakable placeholders in text examples. Never fabricate dashboard screenshots or claim that a generated image is verification evidence.
-- Follow the repository's existing asset workflow; current provider guides use the public CDN `hub-apac-1.lobeobjects.space`. Uploading images to an external host requires authorization for that destination; otherwise keep local reviewable assets and state the remaining publication step.
+- Uploading images to an external host requires authorization for that destination; keep them in this repository otherwise.
 - Inspect how neighboring provider pages enter navigation or generated indexes and update those sources when required. Do not invent a sidebar file when discovery is automatic.
 
 ## Validate

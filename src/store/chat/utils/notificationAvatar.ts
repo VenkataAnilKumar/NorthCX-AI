@@ -1,7 +1,5 @@
 import { parseAgentAvatar } from '@lobehub/ui';
 
-import { replaceLegacyPersona } from '@/components/Avatar/legacyPersona';
-
 const AVATAR_SIZE = 256;
 const FALLBACK_BACKGROUND = '#EBEBEB';
 const EMOJI_FONT_RATIO = 0.62;
@@ -87,8 +85,7 @@ export const renderAvatarToDataUrl = (
   cacheKey: string,
   meta: NotificationAvatarMeta,
 ): Promise<string | undefined> => {
-  const { backgroundColor } = meta;
-  const avatar = replaceLegacyPersona(meta.avatar);
+  const { avatar, backgroundColor } = meta;
   if (!avatar || typeof document === 'undefined') return Promise.resolve(undefined);
   // A picked Agent tile (`agent-avatar:<shape>:<color>`) is no emoji or image; drawing it as
   // text would print its value. It gets no picture, like the generated tile.

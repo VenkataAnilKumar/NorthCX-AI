@@ -1,8 +1,6 @@
 import { type AgentAvatarValue, parseAgentAvatar } from '@lobehub/ui';
 import { DEFAULT_AVATAR } from '@northcx/const';
 
-import { replaceLegacyPersona } from '@/components/Avatar/legacyPersona';
-
 /**
  * Whether an agent has no avatar of its own. Selectors still fill the legacy
  * default image in as a placeholder, so it counts as empty too.
@@ -54,7 +52,7 @@ export const resolveAgentAvatar = ({
   const choice = parseAgentAvatar(avatar);
   if (choice) return { choice, kind: 'generated', label, seed };
 
-  return { avatar: replaceLegacyPersona(avatar!), kind: 'custom', label, seed };
+  return { avatar: avatar!, kind: 'custom', label, seed };
 };
 
 const DOM_PROP = /^(?:on[A-Z]|aria-|data-)/;

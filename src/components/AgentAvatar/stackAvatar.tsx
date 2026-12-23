@@ -1,7 +1,5 @@
 import { type GroupAvatarProps, parseAgentAvatar } from '@lobehub/ui';
 
-import { replaceLegacyPersona } from '@/components/Avatar/legacyPersona';
-
 import AgentTile from './AgentTile';
 import { isGeneratedAgentAvatar } from './resolve';
 
@@ -20,7 +18,7 @@ export const toStackAvatar = <T extends StackAvatar & { seed?: string | null }>(
 ): StackAvatar => {
   const { avatar } = member;
   if (typeof avatar !== 'string' ? !!avatar : !isGeneratedAgentAvatar(avatar))
-    return { ...member, avatar: replaceLegacyPersona(avatar) };
+    return { ...member, avatar };
 
   const choice = typeof avatar === 'string' ? parseAgentAvatar(avatar) : undefined;
 

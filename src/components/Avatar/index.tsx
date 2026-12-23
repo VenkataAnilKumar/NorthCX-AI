@@ -11,7 +11,6 @@ import AgentTile from '@/components/AgentAvatar/AgentTile';
 import { pickDomProps } from '@/components/AgentAvatar/resolve';
 
 import { remoteAvatarSrc, resolveAvatar } from './fallback';
-import { replaceLegacyPersona } from './legacyPersona';
 import { useBrokenSrc } from './useBrokenSrc';
 
 export interface AvatarProps extends LobeAvatarProps {
@@ -41,18 +40,7 @@ export interface AvatarProps extends LobeAvatarProps {
  * two disagree, and on disagreement the library's own "UN" fallback wins.
  */
 const Avatar = memo<AvatarProps>(
-  ({
-    alt,
-    avatar: storedAvatar,
-    background,
-    brokenFallback,
-    name,
-    size = 48,
-    title,
-    unoptimized,
-    ...rest
-  }) => {
-    const avatar = replaceLegacyPersona(storedAvatar);
+  ({ alt, avatar, background, brokenFallback, name, size = 48, title, unoptimized, ...rest }) => {
     const src = remoteAvatarSrc(avatar);
     const [isBroken, markBroken] = useBrokenSrc(src);
 

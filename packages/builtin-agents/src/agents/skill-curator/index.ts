@@ -10,7 +10,7 @@ const SKILL_CURATOR_TOOL_IDENTIFIER = 'agent-signal-skill-curator';
 /** The cloud sandbox's runCommand runs `lh topic view`. */
 const CLOUD_SANDBOX_IDENTIFIER = 'lobe-cloud-sandbox';
 /** Teaches the `lh` CLI. */
-const LOBEHUB_SKILL_IDENTIFIER = 'lobehub';
+const LOBEHUB_SKILL_IDENTIFIER = 'northcx-app';
 /** How to distill transcripts into a skill (`@northcx/builtin-skills`). */
 const SKILL_CURATION_SKILL_IDENTIFIER = 'skill-curation';
 
@@ -23,7 +23,7 @@ const SKILL_CURATION_SKILL_IDENTIFIER = 'skill-curation';
  *
  * - Prompt: its own (`systemRole`), plus the `skill-curation` skill for the method.
  * - Tools: `agent-signal-skill-curator` (the curated agent's skill reads/writes), the cloud
- *   sandbox to run `lh`, and the `lobehub` skill. Custom tool mode keeps it to exactly these.
+ *   sandbox to run `lh`, and the `northcx-app` skill. Custom tool mode keeps it to exactly these.
  * - Model: `DEFAULT_MODEL`, cheap enough to read hundreds of tool calls.
  */
 export const SKILL_CURATOR: BuiltinAgentDefinition = {

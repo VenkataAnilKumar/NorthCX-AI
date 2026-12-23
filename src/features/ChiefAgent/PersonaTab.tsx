@@ -6,7 +6,6 @@ import * as stylex from '@stylexjs/stylex';
 import { Images } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { replaceLegacyPersona } from '@/components/Avatar/legacyPersona';
 import { ICON_SIZE } from '@/const/iconSize';
 
 import { CHIEF_AGENT_ARTWORKS } from './artwork';
@@ -41,10 +40,8 @@ const styles = stylex.create({
   tile: { display: 'block' },
 });
 
-const findArtwork = (avatar?: string | null) => {
-  const src = replaceLegacyPersona(avatar);
-  return src ? CHIEF_AGENT_ARTWORKS.find((item) => item.avatar === src) : undefined;
-};
+const findArtwork = (avatar?: string | null) =>
+  avatar ? CHIEF_AGENT_ARTWORKS.find((item) => item.avatar === avatar) : undefined;
 
 interface PersonaGridProps {
   onChange: (avatar: string) => void;
