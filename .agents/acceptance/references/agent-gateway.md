@@ -87,26 +87,27 @@ exactly why the gateway must already trust the signing key via
 ## Standard workflow
 
 ```bash
-# 1. Start Electron with CDP
-.agents/acceptance/scripts/electron-dev.sh start
+# 1. Start the app (docs/setup.md), then open it in a signed-in browser session (auth.md)
+SESSION=gateway-probe
+agent-browser --session "$SESSION" open http://localhost:3010/
 
 # 2. Navigate to a chat, switch runtime to Cloud Sandbox (gateway mode)
 
 # 3. Install the probe + helpers
-agent-browser --cdp 9222 eval --stdin \
+agent-browser --session "$SESSION" eval --stdin \
   < .agents/acceptance/scripts/agent-gateway/probe.js
 
 # 4. Send a tool-call message — manually or via type+press
-agent-browser --cdp 9222 eval "window.__PROBE_EVENT('SENT')"
+agent-browser --session "$SESSION" eval "window.__PROBE_EVENT('SENT')"
 
 # 5. Run the multi-switch driver (auto-picks active tab as BACK and the
 #    rightmost inactive tab as AWAY — edit ROUND_TRIPS / DWELL_MS in the
 #    file if you want different timing)
-agent-browser --cdp 9222 eval --stdin \
+agent-browser --session "$SESSION" eval --stdin \
   < .agents/acceptance/scripts/agent-gateway/tab-switch.js
 
 # 6. Wait for streaming to finish, then dump
-agent-browser --cdp 9222 eval --stdin \
+agent-browser --session "$SESSION" eval --stdin \
   < .agents/acceptance/scripts/agent-gateway/probe-dump.js \
   > /tmp/probe.json
 

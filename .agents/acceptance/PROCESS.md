@@ -3,7 +3,7 @@
 > **NorthCX rules, which win over everything below and over the `acceptance` skill:**
 >
 > - **Never send evidence to LobeHub.** Do not run a publishing `lh` command, and do not upload to `app.lobehub.com`. Reports and screenshots can show customers' details. Put the evidence in the pull request, or in the reply when there is none.
-> - **Verify on the web app.** `apps/desktop` and `apps/cli` are removed, so every step that uses Electron or `$CLI` no longer applies.
+> - **Verify on the web app.** `apps/desktop` and `apps/cli` are removed, so every step that uses Electron or `$CLI` no longer applies. The desktop scripts, such as `electron-dev.sh`, are gone too; old recipes and field notes still name them.
 > - These files came from LobeHub. The field notes and recipes keep its names and its `canary` branch; read `main` for `canary`.
 
 The `acceptance` skill owns the **contract**: what a check is, what counts as

@@ -5,7 +5,7 @@
 # test step. Background and failure modes: ../references/auth.md
 #
 # Usage:
-#   setup-auth.sh status        # check server + CLI + web + Electron readiness
+#   setup-auth.sh status        # check server + CLI + web readiness
 #   setup-auth.sh status --surface web  # check only the Web surface gate
 #   setup-auth.sh cli-seed      # configure CLI API-key auth from seeded local env
 #   setup-auth.sh cli           # interactive CLI device-code login (run by a human)
@@ -97,7 +97,7 @@ note() { printf '      %s\n' "$1"; }
 usage() {
   cat << EOF
 Usage:
-  $0 status [--surface all|cli|web|electron]
+  $0 status [--surface all|cli|web]
   $0 cli-seed
   $0 cli
   $0 open-chrome [--dry-run]
@@ -179,27 +179,7 @@ check_agent_browser() {
     ok "agent-browser available"
   else
     bad "agent-browser command not found"
-    note "install or expose agent-browser before Web/Electron UI testing"
-    return 1
-  fi
-}
-
-check_electron() {
-  local cdp_port="${CDP_PORT:-9222}"
-  if ! curl -s -o /dev/null --max-time 2 "http://localhost:$cdp_port/json/version" 2> /dev/null; then
-    note "electron: not running (CDP $cdp_port unreachable) — start with electron-dev.sh; check skipped"
-    return 0
-  fi
-  local probe result
-  probe="$(dirname "${BASH_SOURCE[0]}")/app-probe.sh"
-  result=$(bash "$probe" auth 2> /dev/null || true)
-  # agent-browser eval returns the JSON string with escaped quotes — normalize.
-  result="${result//\\/}"
-  if [[ "$result" == *'"isSignedIn":true'* ]]; then
-    ok "electron app signed in ($result)"
-  else
-    bad "electron app NOT signed in ($result)"
-    note "log in once manually inside the app (state persists across restarts)"
+    note "install or expose agent-browser before Web UI testing"
     return 1
   fi
 }
@@ -210,7 +190,7 @@ cmd_status() {
     case "$1" in
       --surface)
         if [[ $# -lt 2 ]]; then
-          echo "--surface requires one of: all, cli, web, electron" >&2
+          echo "--surface requires one of: all, cli, web" >&2
           return 2
         fi
         surface="${2:-}"
@@ -220,7 +200,7 @@ cmd_status() {
         surface="${1#*=}"
         shift
         ;;
-      all|cli|web|electron)
+      all|cli|web)
         surface="$1"
         shift
         ;;
@@ -237,9 +217,9 @@ cmd_status() {
   done
 
   case "$surface" in
-    all|cli|web|electron) ;;
+    all|cli|web) ;;
     "")
-      echo "--surface requires one of: all, cli, web, electron" >&2
+      echo "--surface requires one of: all, cli, web" >&2
       return 2
       ;;
     *)
@@ -256,7 +236,6 @@ cmd_status() {
       check_server || rc=1
       check_cli || rc=1
       check_web || rc=1
-      check_electron || rc=1
       ;;
     cli)
       check_server || rc=1
@@ -265,9 +244,6 @@ cmd_status() {
     web)
       check_server || rc=1
       check_web || rc=1
-      ;;
-    electron)
-      check_electron || rc=1
       ;;
   esac
   if [[ $rc -eq 0 ]]; then

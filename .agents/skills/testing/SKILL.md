@@ -76,10 +76,8 @@ exports never go missing.
 See `references/` for specific testing scenarios:
 
 - **Database Model testing**: `references/db-model-test.md`
-- **Electron IPC testing**: `references/electron-ipc-test.md`
 - **Zustand Store Action testing**: `references/zustand-store-action-test.md`
 - **Agent Runtime E2E testing**: `references/agent-runtime-e2e.md`
-- **Desktop Controller testing**: `references/desktop-controller-test.md`
 
 ## Fixing Failing Tests — Optimize or Delete?
 

@@ -1,6 +1,6 @@
 # PROJECT.md — acceptance commands
 
-> **In NorthCX, only the web app applies.** `apps/desktop` and `apps/cli` are removed, so skip the CLI and Electron parts below, and never publish to LobeHub ([PROCESS.md](./PROCESS.md) has the rules). To set the app up, start from [docs/setup.md](../../docs/setup.md); NorthCX screens also need a NorthCX server and an access key.
+> **In NorthCX, only the web app applies.** `apps/desktop` and `apps/cli` are removed, so skip the CLI and Electron parts that are left below, and never publish to LobeHub ([PROCESS.md](./PROCESS.md) has the rules). To set the app up, start from [docs/setup.md](../../docs/setup.md); NorthCX screens also need a NorthCX server and an access key.
 
 This file is the **commands** layer of LobeHub's acceptance setup: every
 LobeHub-specific command, port, service, surface, and probe. The `acceptance`
@@ -156,18 +156,17 @@ stale standalone install: a recently added workspace package fails to resolve �
 - **Seeding command:** `.agents/acceptance/scripts/init-dev-env.sh seed-user`.
 
 - **Setup helper:** `.agents/acceptance/scripts/setup-auth.sh` — `status` (all
-  surfaces), `status --surface <cli|web|electron>`, `cli-seed`, `cli` (interactive
+  surfaces), `status --surface <cli|web>`, `cli-seed`, `cli` (interactive
   device-code, user runs it), `web-seed`, `open-chrome`, `web` (inject a copied
   Cookie header), `web-verify`. Auth is a surface-scoped gate: pick the intended
   surface and check only it (do not block a Web test on CLI device-code auth).
 
 - **Per-surface status check:**
 
-  | Surface  | Mechanism                                     | One-key path             | Standard check                            |
-  | -------- | --------------------------------------------- | ------------------------ | ----------------------------------------- |
-  | CLI      | Seeded API key, device-code fallback          | `setup-auth.sh cli-seed` | `setup-auth.sh status --surface cli`      |
-  | Web      | Seeded better-auth login into `agent-browser` | `setup-auth.sh web-seed` | `setup-auth.sh status --surface web`      |
-  | Electron | The app's own persistent login state          | log in once in the app   | `setup-auth.sh status --surface electron` |
+  | Surface | Mechanism                                     | One-key path             | Standard check                       |
+  | ------- | --------------------------------------------- | ------------------------ | ------------------------------------ |
+  | CLI     | Seeded API key, device-code fallback          | `setup-auth.sh cli-seed` | `setup-auth.sh status --surface cli` |
+  | Web     | Seeded better-auth login into `agent-browser` | `setup-auth.sh web-seed` | `setup-auth.sh status --surface web` |
 
 - **Chrome-cookie fallback (Web only):** ordinary Chrome is only a source for
   copying the better-auth session cookie into the `agent-browser` session
@@ -259,57 +258,6 @@ stale standalone install: a recently added workspace package fails to resolve �
   or a frontend-only change in Electron (`PROCESS.md` Step 3). If a criterion
   cannot be exercised in an environment that runs the delivered branch, record
   that check `blocked` and report the gap — do not substitute the proxy for it.
-
-### Electron
-
-- Launch: `.agents/acceptance/scripts/electron-dev.sh start` — CDP port `9222`
-  (idempotent; `status` / `stop` / `restart`; env `CDP_PORT`, `ELECTRON_LOG`,
-  `ELECTRON_WAIT_S`, `RENDERER_WAIT_S`, `LOBE_LOGIN_STATE_DIR`, `KEEP_DATA`,
-  `SKIP_LOGIN_SAVE`). Connect with `agent-browser --cdp 9222 snapshot -i`.
-- Stop: `.agents/acceptance/scripts/electron-dev.sh stop` — always use this;
-  `pkill -f "Electron"` leaves helper processes (GPU, renderer, network) alive.
-- Login persistence: `stop` snapshots the login to
-  `~/.lobehub/agent-testing/electron-login`; `start` seeds each new instance
-  from it (`login-status` inspects it, `save-login <id>` captures a live one).
-  Sign in once, not once per run — and if an instance comes up signed out,
-  **inject the login state directly** (restore the snapshot, or mint it via
-  CLI/API seeding; recipes and the three token-rotation traps are in
-  `.agents/acceptance/references/auth.md`). **Never trigger the OAuth flow
-  (`requestAuthorization`)** — it opens a login page in the user's default
-  browser, against a per-instance localhost origin that usually can't even
-  complete. If no injectable state exists, report auth as blocked and ask for
-  one manual sign-in instead.
-- Local server: `.agents/acceptance/scripts/electron-dev.sh start-local [<id>]`
-  starts pool instance `<id>` (default 1, CDP `9222+id`) already signed in to the
-  local dev server (`SERVER_URL`, default `http://localhost:3010`) as the seeded
-  user — no OAuth page, no manual sign-in. It mints an access token with the local
-  server's own `JWKS_KEY` (`mint-desktop-login.mjs`, env from the repo-root
-  `.env`; refuses non-local hosts) and hands it to the dev build through
-  `LOBE_DESKTOP_DEV_REMOTE_LOGIN`. Use it whenever the change under test is
-  server-side. Its login is never saved into the shared snapshot. Agents the app
-  spawns (Codex, Claude Code) get the same login through the `lh` sign-in file.
-- Concurrent instances (N worktrees / parallel runs): `electron-dev.sh` drives a
-  pool — `start <id>` gives each its own CDP port, userData dir (with copied
-  login), Vite port, and IPC id, and labels every window with the checkout and
-  `#<id>` (dev builds only, from `LOBE_DESKTOP_INSTANCE_LABEL`) so a screenshot
-  shows which instance it came from. Drive each with a distinct
-  `agent-browser --session s<port> --cdp <port>`. Pool design, the collision
-  matrix, and the login-copy recipe: `.agents/acceptance/references/multi-instance.md`.
-- Instance rules live in `apps/desktop/scripts/devInstance.mts` (ports, profile,
-  IPC and label environment; the CDP check that the UI rendered; login snapshot
-  seeding and saving). `electron-dev.sh` calls it through `devInstanceCli.mts`,
-  and other launchers that run several checkouts import it, so change the
-  rules there rather than in the shell script.
-
-### Heterogeneous-agent compatibility (project skill)
-
-The live official-provider model matrix belongs to the
-`testing-heterogeneous-agents` project skill
-(`.agents/skills/testing-heterogeneous-agents/`). It extends Acceptance with the
-matrix semantics and harness while reusing the Electron environment, auth, and
-CDP commands above. It is manual-only: the user must explicitly invoke
-`/testing-heterogeneous-agents` in Claude Code or `$testing-heterogeneous-agents`
-in Codex. Do not automatically load or run it during other acceptance tasks.
 
 ### Bot channels (project skill)
 
@@ -460,14 +408,10 @@ support is not implemented. Native Windows is unsupported. See the skill's
 Deeper LobeHub-specific notes kept alongside the moved scripts:
 
 - `.agents/acceptance/references/auth.md` — per-surface auth mechanics, the seeded
-  web-login flow, the Electron OAuth+PKCE sign-in recipe and token-rotation traps,
-  and the Chrome cookie-injection fallback + failure modes.
+  web-login flow, and the Chrome cookie-injection fallback + failure modes.
 - `.agents/acceptance/references/agent-gateway.md` — the local agent-gateway
   closed-loop setup / probe / dump / analyze workflow (scripts under
   `.agents/acceptance/scripts/agent-gateway/`).
-- `.agents/acceptance/references/multi-instance.md` — the concurrent Electron
-  instance pool (N worktrees / parallel runs): per-instance CDP port, userData,
-  Vite port, IPC id, the collision matrix, and the login-copy recipe.
 - `.agents/acceptance/references/probe-field-notes.md` — historical, detailed
   LobeHub probe incidents and their original cross-reference ids.
 - `.agents/acceptance/references/common-mistakes-field-notes.md` — original
